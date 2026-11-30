@@ -242,6 +242,20 @@ directly. One remaining component has $x=1/(T-1)$.
 These finite branches give all residual possibilities for
 fixed $D$, without a bound on $a$.
 
+There is also an explicit bound for each fixed transfer.
+Write the remaining target at position $i$ in lowest
+terms as $N_i/M_i$. Then
+$x_i\le bN_i\le b2^b\prod_{j<i}x_j$. Induction gives
+$x_i\le(b2^b)^{2^{i-1}}$. In particular a repeated
+component $q^e$ satisfies
+$$
+q^e\le(b2^b)^{2^{b-1}} < (2bD)^D.
+$$
+Writing $L=e\log q$, this implies
+$D>L/\log(4L\log L)$. Indeed $b\le2\log D$ for $D\ge3$;
+if $D<L$, bound $\log(4D\log D)$ by
+$\log(4L\log L)$, and otherwise the claim is immediate.
+
 The remaining unknown simple-prime forest belongs to the
 binary group. Its odd factors in simple successors can
 only be other members of this forest or primes dividing

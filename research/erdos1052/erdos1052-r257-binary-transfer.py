@@ -1,0 +1,264 @@
+"""Check binary transfers in the three sole-257 prefixes of PR 97724."""
+
+from fractions import Fraction
+from importlib.util import module_from_spec, spec_from_file_location
+from itertools import combinations, product
+from math import isqrt, prod
+from pathlib import Path
+
+
+R = 257
+PREFIXES = (
+    (5056, ({3, 5, 19, 607}, {7, 223}, {31, 3967}), 223, 1127710),
+    (4840, ({3, 5, 19, 607}, {7, 223}, {4111}, {31}), 223, 1079542),
+    (3528, ({3, 5, 19}, {7, 223, 1783}, {31, 991}), 1783, 228223),
+)
+
+
+def load_filter():
+    path = Path(__file__).with_name("erdos1052-pure-forest-gap.py")
+    spec = spec_from_file_location("forest_gap", path)
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.could_be_prime
+
+
+could_be_prime = load_filter()
+
+
+def twos(n):
+    return (n & -n).bit_length() - 1
+
+
+def simple_abundance(primes):
+    return prod(Fraction(p + 1, p) for p in primes)
+
+
+def low_partitions(cutoff, groups, child, supplier_minimum, limit):
+    support = set().union(*groups)
+    # Each listed tree is linked through simple successors. No edge crosses trees.
+    for group in groups:
+        reached = {min(group)}
+        while True:
+            expanded = reached | {
+                q for q in group
+                if any((q + 1) % p == 0 or (p + 1) % q == 0 for p in reached)
+            }
+            if expanded == reached:
+                break
+            reached = expanded
+        assert reached == group
+        assert all((p + 1) % q for p in group for q in support - group)
+
+    allocations = []
+    for flags in product((False, True), repeat=len(groups)):
+        repeated_side = set().union(*(group for flag, group in zip(flags, groups) if flag))
+        on_repeated_side = child in repeated_side
+        spent = 1 + sum(twos(p + 1) for p in repeated_side) + on_repeated_side
+        special = Fraction(supplier_minimum + 1, supplier_minimum) if on_repeated_side else 1
+        allocations.append((
+            tuple(sorted(repeated_side)),
+            simple_abundance(repeated_side),
+            simple_abundance(support - repeated_side),
+            spent, special,
+        ))
+
+    survivors = []
+    for u in range(1, limit + 1):
+        transfer = R**u
+        width = transfer.bit_length()
+        target = Fraction(2**width, transfer)
+        binary_target = 2 / target
+        for repeated_side, repeated_low, binary_low, spent, special in allocations:
+            if spent > width or repeated_low >= target or binary_low >= binary_target:
+                continue
+            tail = special * Fraction(cutoff + 1, cutoff)**(width - spent)
+            if repeated_low * Fraction(R*R + 1, R*R) * tail >= target:
+                survivors.append((u, repeated_side))
+    return survivors
+
+
+def exclude_exceptional_partition():
+    u = 44
+    transfer = R**u
+    target = Fraction(transfer, 2**(transfer.bit_length() - 1))
+    lower = target * Fraction(2**32, 2**32 + 1)
+    abundance = simple_abundance((7, 31, 223, 991, 1783))
+    assert abundance * Fraction(4112, 4111) > target
+    stack = [(3528, abundance, (991, 1783), u - 1)]
+    visited = greatest_horizon = 0
+    while stack:
+        last, abundance, roots, remaining = stack.pop()
+        assert abundance < lower
+        tail_cost = 2 * len(roots) + 8 + 2 * remaining
+        horizon = int(tail_cost / (1 - abundance / lower)) + 1
+        assert horizon <= 20_000_000
+        visited += 1
+        greatest_horizon = max(greatest_horizon, horizon)
+        for size in range(len(roots) + 1):
+            for children in combinations(roots, size):
+                first = max(last, 228222) if 1783 in children else last
+                odd_part = prod(children)
+                for charge in range(remaining + 1):
+                    if 2 * odd_part > horizon + 1:
+                        break
+                    shift = max(1, ((first + 1) // odd_part).bit_length())
+                    successor = odd_part << shift
+                    while successor <= horizon + 1:
+                        q = successor - 1
+                        successor *= 2
+                        if q % 3 != 1 or q == 4111 or not could_be_prime(q):
+                            continue
+                        weight = abundance * Fraction(q + 1, q)
+                        if weight < target:
+                            updated = tuple(r for r in roots if r not in children) + (q,)
+                            stack.append((q, weight, updated, remaining - charge))
+                    odd_part *= R
+    return visited, greatest_horizon
+
+
+def connected_trees(support):
+    pending = set(support)
+    groups = []
+    while pending:
+        group = {min(pending)}
+        pending -= group
+        while True:
+            neighbours = {
+                q for q in pending
+                if any((q + 1) % p == 0 or (p + 1) % q == 0 for p in group)
+            }
+            if not neighbours:
+                break
+            group |= neighbours
+            pending -= neighbours
+        groups.append(group)
+    return groups
+
+
+def load_sole_branch():
+    path = Path(__file__).with_name("erdos1052-sole-repeat-list.py")
+    spec = spec_from_file_location("sole_repeat", path)
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def reconstruct_low_prefixes():
+    sole = load_sole_branch()
+    pure = sole.load_helper("large-repeat-pure-forest")
+    pure.CUTOFF = sole.CUTOFF
+    factors = pure.least_factors()
+    primes = [p for p in range(3, sole.CUTOFF + 1, 2) if factors[p] == p]
+    terminal, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
+    fermat_phases = {5: 1, 17: 2, 257: 3, 641: 5}
+    phase_states = set(
+        sole.initial_states(R, pure, terminal, fermat_phases, primes, minimum_e=1024)
+    )
+    weights = {state[1] for state in phase_states}
+    reconstructed = set()
+    supports = set()
+    trees, terminals = pure.pure_trees(R)
+    for _, weight, primes_in_prefix, _ in pure.forests(trees, (1 << len(terminals)) - 1):
+        if weight not in weights:
+            continue
+        roots = tuple(sorted(q for q in primes_in_prefix if not any(
+            p > q and (p + 1) % q == 0 for p in primes_in_prefix
+        )))
+        state = (sole.CUTOFF, weight, roots, sole.visible_width(primes_in_prefix), 3)
+        if state in phase_states:
+            reconstructed.add(state)
+            supports.add(tuple(sorted(primes_in_prefix)))
+    assert len(supports) == len(phase_states) == 13 and reconstructed == phase_states
+    assert all(5 in prefix for prefix in supports)
+    return sorted(supports), terminal, next_vertices
+
+
+def exclude_binary_allocation(u, binary_primes, terminal_tail, next_vertices):
+    """Exclude an allocation using the binary side at the 2,000 cutoff."""
+    transfer = R**u
+    target = Fraction(transfer, 2**(transfer.bit_length() - 1))
+    lower = target * Fraction(2**24, 2**24 + 1)
+    roots = tuple(sorted(q for q in binary_primes if not any(
+        p > q and (p + 1) % q == 0 for p in binary_primes
+    )))
+    stack = [(2000, simple_abundance(binary_primes), roots)]
+    visited = greatest_horizon = 0
+    while stack:
+        last, abundance, roots = stack.pop()
+        visited += 1
+        assert abundance < lower
+        deficit = 1 - abundance / lower
+        if Fraction(2 * len(roots), last) + terminal_tail(last, True) < deficit:
+            continue
+        horizon = 2 * last
+        while Fraction(2 * len(roots), horizon) + terminal_tail(horizon, True) >= deficit:
+            horizon *= 2
+            assert horizon < 2**60
+        greatest_horizon = max(greatest_horizon, horizon)
+        for p, children, _ in next_vertices(roots, last, horizon, True):
+            weight = abundance * Fraction(p + 1, p)
+            if weight < target:
+                new_roots = tuple(q for q in roots if q not in children) + (p,)
+                stack.append((p, weight, new_roots))
+    return visited, greatest_horizon
+
+
+def verify_full_low_screen():
+    supports, terminal_tail, next_vertices = reconstruct_low_prefixes()
+    found = []
+    visited = greatest_horizon = 0
+    for prefix in supports:
+        limit = 177 if 13 in prefix else 12
+        for u, repeated_side in low_partitions(2000, connected_trees(prefix), None, 1, limit):
+            binary_primes = set(prefix) - set(repeated_side)
+            found.append((u, tuple(sorted(binary_primes))))
+            states, bound = exclude_binary_allocation(u, binary_primes, terminal_tail, next_vertices)
+            visited += states
+            greatest_horizon = max(greatest_horizon, bound)
+    assert sorted(found) == [(9, (31, 991)), (54, (7, 13, 1663)), (124, (3, 5, 79))]
+    assert R**13 > 2**32 + 1
+    for exponent, prime in ((56, 5153), (296, 80513), (536, 4289)):
+        assert all(prime % d for d in range(2, isqrt(prime) + 1))
+        assert prime % 3 == 2 and pow(2, exponent, prime) == prime - 1
+    print(f"Full low screen: {visited} binary states, greatest horizon {greatest_horizon}.")
+
+
+def verify_higher_exponent_exclusions():
+    seed = load_sole_branch().load_helper("three-v11-seed")
+    seed.LUCAS.update({
+        474989023199233: (5, {2: 44, 3: 3}),
+        342625415401046017: (5, {2: 46, 3: 2, 541: 1}),
+        31525197391593473: (3, {2: 52, 7: 1}),
+        235541: (2, {2: 2, 5: 1, 11777: 1}),
+        11923211009: (3, {2: 8, 4337: 1, 10739: 1}),
+    })
+    for valuation, prime, children in (
+        (43, 474989023199233, (101, 317)),
+        (45, 342625415401046017, (235541, 11923211009)),
+        (48, 31525197391593473, ()),
+    ):
+        assert prime != R and seed.certified_prime(prime)
+        assert pow(R, 2**valuation, prime) == prime - 1
+        for q in children or (prime,):
+            assert q not in (5, R) and q % 3 == 2 and seed.certified_prime(q)
+            if children:
+                assert (prime + 1) % q == 0
+    print("Also excluded v_2(e) = 43, 45 and 48.")
+
+
+def verify():
+    verify_full_low_screen()
+    verify_higher_exponent_exclusions()
+    for index, case in enumerate(PREFIXES):
+        small = low_partitions(*case, limit=185)
+        assert small == ([] if index < 2 else [(44, (3, 5, 19))])
+        broader = low_partitions(*case, limit=1024)
+        remaining = sorted({u for u, _ in broader if u >= 186})
+        print(f"Prefix cutoff {case[0]}, surviving u through 1024: {remaining}")
+    print(f"Excluded u=44 in {exclude_exceptional_partition()}.")
+    print("All three prefixes require u >= 186.")
+
+
+if __name__ == "__main__":
+    verify()
