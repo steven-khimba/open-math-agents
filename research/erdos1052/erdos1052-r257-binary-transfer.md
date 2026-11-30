@@ -166,6 +166,38 @@ Together with the earlier exclusions this gives
 \(u\ge2169\) throughout the three-prefix branch. The
 next candidate \(u=2169\) occurs only in the 4,840 prefix.
 
+### Screening through 3500
+
+The same verifier excludes every transfer exponent in
+\(2170\le u\le3500\). The static partition test leaves
+the following allocations in that interval.
+
+| Prefix cutoff | Excluded on the binary side | Excluded on the repeated side |
+|---|---|---|
+| 5,056 | | 3192, 3378 |
+| 4,840 | 3192 | 2489, 2987, 3378 |
+| 3,528 | 2667, 2809, 3334, 3422 | 2489, 3014, 3031, 3378 |
+
+Thus a candidate with \(u\le3500\) must have \(u=2169\).
+In that remaining allocation, the visible binary primes
+are \(7,223,4111\), and the visible repeated-side simple
+primes are \(3,5,19,31,607\). The binary supplier of
+223 is at least 1,079,542 by the upstream prefix theorem.
+
+The prefix also requires at least one of
+\(8191,8221,16447,32887\). Neither 8191 nor 8221 can
+fit on the repeated side, and their product of abundance
+factors is too large on the binary side. The prime 32887
+must be binary if present, since it supplies 4111.
+The verifier pre-includes each of 16447 and 32887 in
+the binary forest in turn and exhausts both searches.
+It still starts at 4840, skips regenerating the pre-included
+prime and enforces the lower bound on any new supplier
+of 223. The odd part of each pre-included successor is
+already accounted for, so no unseen smaller child is lost.
+The remaining alternatives are 8191 on the binary side,
+8221 on the binary side, or 16447 on the repeated side.
+
 ## The primitive seed factor modulo 257
 
 In the subcase of [PR 97040](https://github.com/lefttosolve2/open-math-agents/pull/97040)

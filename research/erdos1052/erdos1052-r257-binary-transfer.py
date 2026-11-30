@@ -8,7 +8,8 @@ from pathlib import Path
 
 
 R = 257
-TRANSFER_LIMIT = 2168
+TRANSFER_LIMIT = 3500
+OPEN_TRANSFER = (4840, 2169)
 PREFIXES = (
     (5056, ({3, 5, 19, 607}, {7, 223}, {31, 3967}), 223, 1127710),
     (4840, ({3, 5, 19, 607}, {7, 223}, {4111}, {31}), 223, 1079542),
@@ -342,18 +343,23 @@ def verify_prefix_forest_exclusions(allocations):
     sole = load_sole_branch()
     terminal_tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
     binary_cases = {
-        (5056, 391), (4840, 186), (4840, 391), (4840, 1778), (4840, 2098),
-        (3528, 364), (3528, 1253), (3528, 1600), (3528, 1778),
+        (5056, 391), (4840, 186), (4840, 391), (4840, 1778), (4840, 2098), (4840, 3192),
+        (3528, 364), (3528, 1253), (3528, 1600), (3528, 1778), (3528, 2667),
+        (3528, 2809), (3528, 3334), (3528, 3422),
     }
     repeated_cases = {
-        (5056, 577), (5056, 1075),
+        (5056, 577), (5056, 1075), (5056, 3192), (5056, 3378),
         (4840, 312), (4840, 577), (4840, 703), (4840, 1075), (4840, 1201),
+        (4840, 2489), (4840, 2987), (4840, 3378),
         (3528, 320), (3528, 569), (3528, 845), (3528, 933), (3528, 1209), (3528, 1458),
-        (3528, 2125), (3528, 2142),
+        (3528, 2125), (3528, 2142), (3528, 2489), (3528, 3014), (3528, 3031), (3528, 3378),
     }
     cases = binary_cases | repeated_cases
-    assert {(cutoff, u) for cutoff, u, _, _ in allocations} == cases
+    assert {(cutoff, u) for cutoff, u, _, _ in allocations} == cases | {OPEN_TRANSFER}
     for cutoff, u, binary, repeated in allocations:
+        if (cutoff, u) == OPEN_TRANSFER:
+            verify_u2169_restrictions(binary, repeated, terminal_tail, next_vertices)
+            continue
         binary_target, repeated_target = transfer_targets(u)
         if (cutoff, u) in binary_cases:
             side = "binary"
@@ -369,6 +375,33 @@ def verify_prefix_forest_exclusions(allocations):
             cutoff, primes, target, lower, terminal_tail, next_vertices
         )
         print(f"Excluded cutoff {cutoff}, u={u}, on the {side} side: {states} states, horizon {horizon}.")
+
+
+def verify_u2169_restrictions(binary, repeated, terminal_tail, next_vertices):
+    """Use the next prescribed support prime to narrow the remaining allocation."""
+    assert binary == {7, 223, 4111}
+    assert repeated == (3, 5, 19, 31, 607)
+    target, repeated_target = transfer_targets(2169)
+    lower = target / (1 + Fraction(1, 2**((R**2169).bit_length() - 1)))
+    assert 32887 + 1 == 8 * 4111
+    assert 16447 + 1 == 64 * R
+    assert simple_abundance(binary | {8191, 8221}) > target
+    assert simple_abundance((*repeated, 8191)) > repeated_target
+    assert simple_abundance((*repeated, 8221)) > repeated_target
+
+    def exclude_with_forced_prime(forced):
+        def restricted_vertices(roots, last, horizon, simple_supplier):
+            for p, children, twos in next_vertices(roots, last, horizon, simple_supplier):
+                if p != forced and (223 not in children or p >= 1079542):
+                    yield p, children, twos
+
+        return exclude_forest_allocation(
+            4840, binary | {forced}, target, lower, terminal_tail, restricted_vertices
+        )
+
+    for forced in (16447, 32887):
+        states, horizon = exclude_with_forced_prime(forced)
+        print(f"Excluded binary prime {forced} for u=2169: {states} states, horizon {horizon}.")
 
 
 def verify():
@@ -393,7 +426,8 @@ def verify():
     verify_pure_layer_screen()
     verify_u889_exclusion()
     verify_prefix_forest_exclusions(allocations)
-    print(f"All three prefixes require u >= {TRANSFER_LIMIT + 1}.")
+    cutoff, u = OPEN_TRANSFER
+    print(f"Through {TRANSFER_LIMIT}, only u={u} at cutoff {cutoff} remains open.")
 
 
 if __name__ == "__main__":
