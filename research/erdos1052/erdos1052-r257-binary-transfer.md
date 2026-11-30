@@ -8,14 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge9401,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge9400.
+u\ge11001,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge11000.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge9401\). The binary width gives
-\(a\ge\lfloor\log_2(257^{9401})\rfloor=75260\), which
-rounds to \(a\ge75272\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge11001\). The binary width gives
+\(a\ge\lfloor\log_2(257^{11001})\rfloor=88069\), which
+rounds to \(a\ge88072\) in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
 also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
@@ -78,6 +78,17 @@ follows from the upstream certificate. The visible
 components used here are obtained by grouping its exact
 prime supports along the simple-supplier edges.
 
+The three cutoffs 5,056, 4,840 and 3,528 correspond
+to H2, H3 and H4 of that registered reduction,
+respectively. The full-origin abundance split is in
+[PR 95800](https://github.com/lefttosolve2/open-math-agents/pull/95800).
+For the related 607 support, the research bundle linked
+from [PR 72585](https://github.com/lefttosolve2/open-math-agents/pull/72585)
+certifies the range through transfer 4,000 under its
+two registered source equations. The layer bounds
+here apply to the selected cyclotomic factor and its
+complement using the widened windows below.
+
 ## The remaining partition for small transfer
 
 The [exact rational check](erdos1052-r257-binary-transfer.py)
@@ -123,8 +134,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge9401$
-forces at least 9400 units of valuation through simple
+Subtracting that single direct valuation from $u\ge11001$
+forces at least 11000 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -935,7 +946,7 @@ It would give
 \(h_d\ge D_d\ge k\), contradicting the same bound on
 \(r^{j_d}\omega_d=Q_d/r^{h_d}\). Thus \(j_d\ge1\).
 
-If \(j_d\le9400\), then \(j_d<k\), so
+If \(j_d\le11000\), then \(j_d<k\), so
 \(r^{j_d}\omega_d\) is strictly within 1 of
 the odd integer \(r^{j_d}\). It lies between the same
 two consecutive powers of 2. Hence
@@ -961,38 +972,38 @@ For this check the selected forest may spend one extra
 2-adic unit in the static partition test. Its lower
 target is still covered by the same conservative tail
 factor. The widened check first exhausts the allocations
-through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-9400)
-cover the indices through 9,400.
+through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-11000)
+cover the indices through 11,000.
 
 The initial factor \(B\) already satisfies the same
-lower bound \(j_1\ge9401\), with degree \(k\).
+lower bound \(j_1\ge11001\), with degree \(k\).
 The degrees of all layers sum to \(e\) and their
 returns sum to \(e-u\), so \(\sum_{d\mid m} j_d=u\).
 Consequently
 
 \[
- u\ge9401\,\tau(m).
+ u\ge11001\,\tau(m).
 \]
 
 The 2-adic costs give a second divisor bound:
 
 \[
  \left\lfloor u\log_2(257/256)\right\rfloor
- \ge 53\tau(m)-1.
+ \ge 62\tau(m)-1.
 \]
 
-Put \(G=257/256\). The exact inequality \(G^{9401}>2^{52}F\)
+Put \(G=257/256\). The exact inequality \(G^{11001}>2^{61}F\)
 and \(\omega_d>1/F\) give
-\(r^{j_d}\omega_d>2^{8j_d+52}\) for each \(d>1\).
+\(r^{j_d}\omega_d>2^{8j_d+61}\) for each \(d>1\).
 Since its abundance exceeds one, the integer cost
-\(C_d\) is at least \(8j_d+53\). This estimate also
+\(C_d\) is at least \(8j_d+62\). This estimate also
 holds when the exact rounding formula for \(C_d\) no
 longer applies. The initial factor contributes
-\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+52\).
+\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+61\).
 Summing and using the full simple forest's cost
 \(\lfloor\log_2(r^u)\rfloor\) gives the displayed
-inequality. The divisor bound above gives \(u\ge18802\)
-and \(a\ge150536\) when \(m>1\), and \(u\ge28203\)
+inequality. The divisor bound above gives \(u\ge22002\)
+and \(a\ge176152\) when \(m>1\), and \(u\ge33003\)
 when \(m\) is composite.
 
 When \(u<k\), every layer permits exact rounding, since
@@ -1009,6 +1020,123 @@ Equivalently, the distances of the fractional parts
 This restricts the simultaneous choices of the layer
 indices even when each index meets the individual lower
 bound.
+
+### Counting small layer deficits using logarithms
+
+There are effectively computable constants depending only
+on \(r=257\) such that, for every integer \(1\le L<k\),
+
+\[
+ \#\{d\mid m:j_d\le L\}\ll_r (\log(2L))^2.
+\]
+
+For every layer counted here, put
+\(b=1+\lfloor j_d\log_2 r\rfloor\). Exact rounding gives
+its log abundance as
+\[
+ b\log 2-j_d\log r-\log\omega_d ,
+\]
+with \(\omega_1=1+r^{-k}\) after accounting for the
+factor of 2 in the initial layer. The linear form is
+positive and nonzero since \(2^b\ne r^{j_d}\).
+The bases are fixed and \(b=O_r(j_d)\), so
+[Matveev's lower bound for linear forms in logarithms](https://www.mathnet.ru/eng/im314)
+gives \(b\log 2-j_d\log r\ge c_r j_d^{-C_r}\).
+The error satisfies \(|\log\omega_d|\le r^{-k}\).
+Hence each counted layer has log abundance at least
+\((c_r/2)L^{-C_r}\) for all sufficiently large \(L\).
+For the remaining finite range, \(2^b\ge r^{j_d}+1\)
+and \(r^{j_d}\omega_d<r^{j_d}+1/r\) supply a positive
+lower bound independent of \(k\). Shrinking the
+constant gives a bound of the form \(c'_r L^{-C_r}\)
+for all \(L\).
+
+A terminal \(p\) in any such layer satisfies
+\(p+1=2^b r^h\) for integers \(b\ge1\) and \(h\ge0\).
+The sum of the terminal-path ceilings \(2/(p-1)\)
+over all terminals above \(X\) is
+\(O_r(\log(2X)/X)\). For \(r^h\le X+1\), the
+sum over powers of 2 for each \(h\) is
+\(O(1/X)\) by a geometric series. The remaining
+\(h\) contribute \(O_r(1/X)\) by a second series.
+Taking \(X\) to be a sufficiently large constant
+times \(L^{C_r+2}\) puts the ceiling strictly below
+the minimum log abundance of a counted layer.
+Thus each counted layer owns a terminal at most
+\(X\). The layers are disjoint, and the number
+of pairs \((b,h)\) with \(2^b r^h\le X+1\) is
+\(O_r((\log(2X))^2)\), proving the claim.
+
+In particular, when \(u<k\) all layers are counted
+with \(L=u\), so \(\tau(m)\ll_r (\log(2u))^2\).
+For arbitrary \(u\), taking \(L=k-1\) leaves at
+most \(O_r((\log k)^2)\) layers below deficit \(k\).
+All other layers cost at least \(k\) each in the
+sum \(u=\sum_{d\mid m} j_d\).
+
+Without any rounding assumption, the first divisor
+index in the Möbius expansion is
+\(d/\operatorname{rad}(d)\). For \(d=1\) use index 1
+and add one to the initial binary coefficient.
+The error in approximating log abundance by
+\(C_d\log 2-j_d\log r\) is therefore
+\(O_r(r^{-k d/\operatorname{rad}(d)})\).
+The nonzero linear form has coefficients \(O_r(u)\),
+so its absolute value is at least \(c_r u^{-C_r}\).
+For \(k d/\operatorname{rad}(d)\ge K_r\log(2u)\),
+the error is smaller than half this lower bound.
+Positivity of the actual log abundance then makes
+the approximation positive and bounds the abundance
+away from 1. The same terminal count proves
+\[
+ \#\{d\mid m:k d/\operatorname{rad}(d)
+        \ge K_r\log(2u)\}\ll_r (\log(2u))^2.
+\]
+For example, if \(m=\ell^v\) for an odd prime
+\(\ell\), at most \(O_r(1+\log\log(3u))\) of its
+divisors miss this threshold. Thus
+\(v\ll_r (\log(2u))^2\).
+
+The same method gives a restriction on distinct
+prime factors of \(m\) without assuming exact rounding.
+Put \(R=r^k\), and let \(s\) count the distinct primes
+\(\ell\mid m\) above \(K\log(2u)\), for a sufficiently
+large constant \(K\) depending only on \(r\). For each
+squarefree divisor \(d\) of the product of those primes,
+the leading term of \(\log\omega_d\) is
+\(\mu(d)\log(1+R^{-1})\). For \(d>1\) the error is at
+most \(2R^{-\ell_{\min}}\), where \(\ell_{\min}\) is
+the least prime of \(d\). This follows by summing
+\(R^{-b}\) over the possible divisor indices
+\(b\ge\ell_{\min}\). For \(d=1\) the error is zero.
+
+The corresponding approximation to log abundance
+is a linear form in \(\log 2,\log r,\log(1+R^{-1})\),
+using \(C_1+1\) as the binary coefficient for the
+initial layer. It is nonzero because \(R+1\) has an
+odd prime factor coprime to \(r\), which occurs in
+neither of the first two bases. Its coefficients
+are \(O_r(u)\) and the height of the last rational
+base is \(O_r(k)\). Matveev's theorem therefore bounds
+its absolute value below by
+\(\exp(-K_0 k\log(2u))\) for an effective constant
+\(K_0\) depending only on \(r\). Taking \(K\) large enough
+makes the approximation error less than half that
+bound. Since the actual log abundance is positive,
+it is at least half the bound as well.
+
+The terminal-tail estimate now gives a distinct
+terminal below \(\exp(O_r(k\log(2u)))\) for each of
+these \(2^s\) layers. Counting pairs \((b,h)\) yields
+\[
+ 2^s\ll_r (k\log(2u))^2.
+\]
+For fixed \(k\), the prime counting upper bound
+\(\pi(x)\ll x/\log x\) handles the primes below
+\(K\log(2u)\). Thus
+\(\omega(m)=O_{r,k}(\log(2u)/\log\log(3u))\).
+This yields \(u\ge\exp(c_{r,k}\omega(m)\log\omega(m))\)
+for sufficiently large \(\omega(m)\).
 
 ### Layers without small primes
 
@@ -1036,7 +1164,7 @@ visible primes. The bounds are:
 |---:|---:|---:|---:|
 | 5,056 | 3 | 22,225 | 126 |
 | 4,840 | 4 | 22,225 | 126 |
-| 3,528 | 3 | 9,401 | 53 |
+| 3,528 | 3 | 22,225 | 126 |
 
 Each layer meeting the prefix must own at least one of
 its visible connected components, since simple supplier
@@ -1050,12 +1178,16 @@ Writing \(t=\tau(m)\), let \(g_X\) and \(J_X\) denote
 the second and third columns. Their contribution is
 
 \[
- u\ge9401t+(J_X-9401)\max(0,t-g_X).
+ u\ge11001t+(J_X-11001)\max(0,t-g_X).
 \]
 
 The cost bound also gains
-\(73\max(0,t-g_X)\) units above \(53t-1\) at cutoffs
-5,056 and 4,840.
+\(64\max(0,t-g_X)\) units above \(62t-1\) whenever the number of
+layers exceeds the number of visible components.
+With at least five layers, one layer avoids the visible
+components in every cutoff configuration. This gives
+\(u\ge4\cdot11001+22225=66229\) even at the
+4,840 cutoff, which has four visible components.
 
 ### A joint check for two repeated-seed layers
 
@@ -1208,7 +1340,7 @@ full period. Thus each displayed class requires at
 least two repeated roots and at least five dyadic
 units in the simple repeated forest.
 
-## Excluding deficits through 9,400
+## Excluding deficits through 11,000
 
 The static partition check leaves two allocations for
 \(5342\le u\le5467\), both with \(u=5342\). They share the
@@ -1250,20 +1382,21 @@ and its complement. Hence both require 131,071.
 
 At deficit 8,348 and cutoff 4,840, both forests
 require 16,842,751. At deficit 8,578 and cutoff
-3,528, both forests require 8,191. As above, each
-requirement follows by exhausting the corresponding
+3,528, both forests require 8,191. At deficit
+9,735 and cutoff 4,840, both require 16,842,751.
+Each requirement follows by exhausting the corresponding
 forest with the shared prime forbidden.
 
 Outside the collision cases, the exact prefix test leaves
-44 allocations. The same abundance search excludes each
+64 allocations. The same abundance search excludes each
 on the indicated side. A new supplier of the designated
 prefix prime must also meet that prefix's lower bound.
 
 | Prefix cutoff | Excluded on the complement | Excluded on the selected side |
 |---|---|---|
-| 5,056 | 5547, 7957, 8143, 8925, 9111 | 5733, 8348, 8534 |
-| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237 | 5468, 5733, 6045, 7254, 8143, 8534, 9111 |
-| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379 |
+| 5,056 | 5547, 7957, 8143, 8925, 9111, 9423, 9609 | 5733, 8348, 8534, 9814, 10000 |
+| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237, 9423, 9609, 9814, 10312, 10703 | 5468, 5733, 6045, 7254, 8143, 8534, 9111, 10000, 10126 |
+| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854, 9423, 9467, 9787, 10312, 10356, 10659, 10676 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379, 9743, 9992 |
 
 For each index \(j\), the selected forest uses the
 widened window from \(T_R(j)/F\) to \(F T_R(j)\);
