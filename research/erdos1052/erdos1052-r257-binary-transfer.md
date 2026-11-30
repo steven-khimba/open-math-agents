@@ -807,15 +807,16 @@ any sequence from this branch with \(a\) tending to infinity, both
 the number of simple binary descendants and
 \(a-\lfloor u\log_2 257\rfloor\) tend to infinity.
 
-## Three additional exclusions on the repeated exponent
+## Additional exclusions on the repeated exponent
 
 The [merged exponent reduction](https://github.com/lefttosolve2/open-math-agents/pull/49724)
 leaves the even phases $v_2(e)=10$ or $v_2(e)\ge19$,
 with several higher values excluded. Independent
-prime certificates give three more exclusions:
+prime certificates give four more exclusions:
 
 | $v_2(e)$ | Prime divisor of $257^{2^{v_2(e)}}+1$ | Forbidden simple prime forced |
 | ---: | ---: | ---: |
+| 42 | 79,164,837,199,873 | its successor supplies 39,582,418,599,937, then 163, then 41 |
 | 43 | 474,989,023,199,233 | 101 divides its successor |
 | 45 | 342,625,415,401,046,017 | 235,541 divides its successor |
 | 48 | 31,525,197,391,593,473 | the divisor itself |

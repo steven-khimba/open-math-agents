@@ -242,12 +242,19 @@ def verify_full_low_screen():
 def verify_higher_exponent_exclusions():
     seed = load_sole_branch().load_helper("three-v11-seed")
     seed.LUCAS.update({
+        79164837199873: (5, {2: 43, 3: 2}),
+        39582418599937: (5, {2: 42, 3: 2}),
         474989023199233: (5, {2: 44, 3: 3}),
         342625415401046017: (5, {2: 46, 3: 2, 541: 1}),
         31525197391593473: (3, {2: 52, 7: 1}),
         235541: (2, {2: 2, 5: 1, 11777: 1}),
         11923211009: (3, {2: 8, 4337: 1, 10739: 1}),
     })
+    path = (79164837199873, 39582418599937, 163, 41)
+    assert pow(R, 2**42, path[0]) == path[0] - 1
+    assert all(seed.certified_prime(p) and p not in (5, R) for p in path)
+    assert all((p + 1) % child == 0 for p, child in zip(path, path[1:]))
+    assert path[-1] % 3 == 2
     for valuation, prime, children in (
         (43, 474989023199233, (101, 317)),
         (45, 342625415401046017, (235541, 11923211009)),
@@ -259,7 +266,7 @@ def verify_higher_exponent_exclusions():
             assert q not in (5, R) and q % 3 == 2 and seed.certified_prime(q)
             if children:
                 assert (prime + 1) % q == 0
-    print("Also excluded v_2(e) = 43, 45 and 48.")
+    print("Also excluded v_2(e) = 42, 43, 45 and 48.")
 
 
 def verify_layer_rounding(transfers):
