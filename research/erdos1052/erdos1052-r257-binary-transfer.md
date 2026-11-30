@@ -8,14 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge18001,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge18000.
+u\ge20701,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge20700.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge18001\). The binary width gives
-\(a\ge\lfloor\log_2(257^{18001})\rfloor=144109\), which
-rounds to \(a\ge144120\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge20701\). The binary width gives
+\(a\ge\lfloor\log_2(257^{20701})\rfloor=165724\), which
+rounds to \(a\ge165736\) in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
 also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
@@ -134,8 +134,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge18001$
-forces at least 18000 units of valuation through simple
+Subtracting that single direct valuation from $u\ge20701$
+forces at least 20700 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -1022,6 +1022,96 @@ This follows by writing the merge prime as
 \(2r^hXY-1\) and using \(r^h\equiv1\pmod{256}\).
 If the merge is at depth 7, its cost is at least 2.
 
+### Combining the seed congruence with absent primes
+
+Take a prime index \(\ell>5\). In the disjoint
+two-path case, suppose both paths have at least
+26 unary edges from the roots, with all vertices
+on these edges above 223. At least one of those
+edges returns valuation at 257. If instead both
+paths have 28 such edges
+with at most one unit of return in total across
+them, then \(\ell\equiv11\pmod{15}\).
+
+Each root has dyadic cost 1 because it is
+\(1\bmod16\). The successor equation modulo 3
+forces \(b+h\) odd on these paths. With at most
+one unit of return, both root edges are therefore
+uncharged. Since \(PQ\equiv1\pmod5\), both roots
+are \(1\bmod5\). Indeed, an uncharged root edge
+with cost 1 can reach only 1 or 3 modulo 5:
+its child cannot be 0 or 4 because 19 supplies 5.
+At every preceding step, \(r\equiv2\pmod5\)
+and the only way to reach 1 with \(b+h\) odd
+and an eligible child is from residue 1 with
+\(b+h\equiv1\pmod4\).
+
+Every examined prime avoids residues 0 and
+\(-1\) modulo 7, 11 and 13. Only 223 supplies
+7, while 11 and 13 are absent in the three
+support configurations. The verifier combines
+these restrictions with the low binary bits.
+After a prefix the root is \(2^S r^H q-C\), where
+\(S,H\) are the costs seen and \(q\) is the
+current prime. A next edge updates \(C\) by
+\(2^S r^H\). If it uses up the binary precision,
+the root residue is fixed and the verifier keeps
+all compatible residues modulo the auxiliary prime,
+even if the unseen part could shrink that set.
+All other edges are enumerated with their allowed
+cost and return. Pairing root residues uses
+\(rPQ\equiv1\pmod{2^N}\), the visible total
+return budget, and the three values of \(rPQ\)
+modulo 7, 11 and 13 determined by \(\ell\bmod15\).
+At \(N=26\) the zero-return budget has no
+compatible pair. At \(N=28\) the one-unit budget
+leaves only index class 11.
+
+At fixed \(u\), both arms grow without bound as
+\(\ell\) increases in the two-terminal case. Their
+primes grow at least geometrically up each arm.
+Thus, for all sufficiently large \(\ell\) at fixed
+\(u\), disjoint arms satisfy the size and length
+conditions of these residue tests.
+
+There is a shorter restriction for one seed root
+above a merge. Its unary stem cannot start with
+eleven uncharged edges all of whose vertices
+exceed 19. The binary digits of \(-1/r\) modulo
+\(2^{20}\) are ones at positions 0 through 7
+and 16 through 19. The unary recurrence makes
+the gaps between consecutive positions precisely
+the dyadic costs, so the first eleven costs
+would be seven ones, a nine, and three ones.
+Seven inverse steps of \(q\mapsto2q-1\)
+that stay outside 0 and \(-1\) modulo 11
+require the root to be 1 or 6. The block with
+seven unit costs followed by cost 9 takes
+these residues backwards to 4 or 7, since the
+forward map of the block is \(q\mapsto2^{16}q-255\).
+Within the next three inverse doubling steps,
+both residues hit \(-1\) modulo 11.
+
+### Expanding two paths from their roots
+
+At any paired prefix, write \(P=AX-C\) and
+\(Q=BY-D\) with \(v_2(A)=S\) and \(v_2(B)=T\).
+If the next dyadic costs are \(b,c\), then
+\(X\equiv-1\pmod{2^b}\) and
+\(Y\equiv-1\pmod{2^c}\), regardless of returns.
+Consequently the exact seed equation gives
+\[
+ \min(8\ell,S+b,T+c)
+ \le v_2\bigl(r(A+C)(B+D)-1\bigr).
+\]
+For \(8\ell\) above the right-hand side, at least
+one arm therefore has a bounded next cost.
+At fixed total return this gives a finite set
+of expansions at each prefix, by expanding one
+eligible arm at a time. This restriction leaves
+open whether an infinite sequence of such
+expansions can occur.
+
 ## Additional exclusions on the repeated exponent
 
 The [merged exponent reduction](https://github.com/lefttosolve2/open-math-agents/pull/49724)
@@ -1150,7 +1240,7 @@ It would give
 \(h_d\ge D_d\ge k\), contradicting the same bound on
 \(r^{j_d}\omega_d=Q_d/r^{h_d}\). Thus \(j_d\ge1\).
 
-If \(j_d\le18000\), then \(j_d<k\), so
+If \(j_d\le20700\), then \(j_d<k\), so
 \(r^{j_d}\omega_d\) is strictly within 1 of
 the odd integer \(r^{j_d}\). It lies between the same
 two consecutive powers of 2. Hence
@@ -1176,38 +1266,38 @@ For this check the selected forest may spend one extra
 2-adic unit in the static partition test. Its lower
 target is still covered by the same conservative tail
 factor. The widened check first exhausts the allocations
-through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-18000)
-cover the indices through 18,000.
+through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-20700)
+cover the indices through 20,700.
 
 The initial factor \(B\) already satisfies the same
-lower bound \(j_1\ge18001\), with degree \(k\).
+lower bound \(j_1\ge20701\), with degree \(k\).
 The degrees of all layers sum to \(e\) and their
 returns sum to \(e-u\), so \(\sum_{d\mid m} j_d=u\).
 Consequently
 
 \[
- u\ge18001\,\tau(m).
+ u\ge20701\,\tau(m).
 \]
 
 The 2-adic costs give a second divisor bound:
 
 \[
  \left\lfloor u\log_2(257/256)\right\rfloor
- \ge 102\tau(m)-1.
+ \ge 117\tau(m)-1.
 \]
 
-Put \(G=257/256\). The exact inequality \(G^{18001}>2^{101}F\)
+Put \(G=257/256\). The exact inequality \(G^{20701}>2^{116}F\)
 and \(\omega_d>1/F\) give
-\(r^{j_d}\omega_d>2^{8j_d+101}\) for each \(d>1\).
+\(r^{j_d}\omega_d>2^{8j_d+116}\) for each \(d>1\).
 Since its abundance exceeds one, the integer cost
-\(C_d\) is at least \(8j_d+102\). This estimate also
+\(C_d\) is at least \(8j_d+117\). This estimate also
 holds when the exact rounding formula for \(C_d\) no
 longer applies. The initial factor contributes
-\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+101\).
+\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+116\).
 Summing and using the full simple forest's cost
 \(\lfloor\log_2(r^u)\rfloor\) gives the displayed
-inequality. The divisor bound above gives \(u\ge36002\)
-and \(a\ge288232\) when \(m>1\), and \(u\ge54003\)
+inequality. The divisor bound above gives \(u\ge41402\)
+and \(a\ge331448\) when \(m>1\), and \(u\ge62103\)
 when \(m\) is composite.
 
 When \(u<k\), every layer permits exact rounding, since
@@ -1382,15 +1472,15 @@ Writing \(t=\tau(m)\), let \(g_X\) and \(J_X\) denote
 the second and third columns. Their contribution is
 
 \[
- u\ge18001t+(J_X-18001)\max(0,t-g_X).
+ u\ge20701t+(J_X-20701)\max(0,t-g_X).
 \]
 
 The cost bound also gains
-\(24\max(0,t-g_X)\) units above \(102t-1\) whenever the number of
+\(9\max(0,t-g_X)\) units above \(117t-1\) whenever the number of
 layers exceeds the number of visible components.
 With at least five layers, one layer avoids the visible
 components in every cutoff configuration. This gives
-\(u\ge4\cdot18001+22225=94229\) even at the
+\(u\ge4\cdot20701+22225=105029\) even at the
 4,840 cutoff, which has four visible components.
 
 ### A joint check for two repeated-seed layers
@@ -1544,7 +1634,7 @@ full period. Thus each displayed class requires at
 least two repeated roots and at least five dyadic
 units in the simple repeated forest.
 
-## Excluding deficits through 18,000
+## Excluding deficits through 20,700
 
 The static partition check leaves two allocations for
 \(5342\le u\le5467\), both with \(u=5342\). They share the
@@ -1602,16 +1692,22 @@ needs both 131,071 and 524,287, while the complement
 needs at least one of them. At 16,499 and cutoff
 3,528 both forests need 16,447.
 
+At deficit 18,269 and cutoff 4,840 both forests need
+131,071. At cutoff 3,528 and deficit 20,082 the
+complement needs both 528,391 and 16,842,751, and
+the selected forest needs at least one of them.
+At 20,099 both forests need 131,071.
+
 Outside the collision cases, the exact prefix test leaves
-152 allocations. The same abundance search excludes each
+181 allocations. The same abundance search excludes each
 on the indicated side. A new supplier of the designated
 prefix prime must also meet that prefix's lower bound.
 
 | Prefix cutoff | Excluded on the complement | Excluded on the selected side |
 |---|---|---|
-| 5,056 | 5547, 7957, 8143, 8925, 9111, 9423, 9609, 13690, 14081, 17957 | 5733, 8348, 8534, 9814, 10000, 12224, 12410, 12615, 12801, 13113, 13299, 13876, 14267, 16882, 17068, 17380, 17566 |
-| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237, 9423, 9609, 9814, 10312, 10703, 12489, 13690, 14081, 15788, 16677, 16882, 17957 | 5468, 5733, 6045, 7254, 8143, 8534, 9111, 10000, 10126, 11023, 11201, 11521, 11912, 12224, 12410, 12615, 12801, 12987, 13299, 13876, 14002, 14267, 14393, 14970, 15290, 15468, 16179, 16756, 17068, 17254, 17380, 17566, 17645 |
-| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854, 9423, 9467, 9787, 10312, 10356, 10659, 10676, 11201, 11565, 11868, 12232, 12481, 12757, 13370, 13690, 13734, 14054, 14579, 14926, 14943, 15832, 16135, 16357, 16748, 17112, 17637, 17913, 17957 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379, 9743, 9992, 11023, 11548, 11912, 12437, 12801, 12845, 13121, 13646, 14010, 14259, 14535, 14623, 15290, 15468, 15815, 16179, 16704, 17024, 17068, 17388, 17593 |
+| 5,056 | 5547, 7957, 8143, 8925, 9111, 9423, 9609, 13690, 14081, 17957, 18846 | 5733, 8348, 8534, 9814, 10000, 12224, 12410, 12615, 12801, 13113, 13299, 13876, 14267, 16882, 17068, 17380, 17566, 18143, 18348, 18534, 19032 |
+| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237, 9423, 9609, 9814, 10312, 10703, 12489, 13690, 14081, 15788, 16677, 16882, 17957, 18348, 18846, 19237, 19735 | 5468, 5733, 6045, 7254, 8143, 8534, 9111, 10000, 10126, 11023, 11201, 11521, 11912, 12224, 12410, 12615, 12801, 12987, 13299, 13876, 14002, 14267, 14393, 14970, 15290, 15468, 16179, 16756, 17068, 17254, 17380, 17566, 17645, 18143, 18534, 18660, 19032, 20055, 20126, 20446 |
+| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854, 9423, 9467, 9787, 10312, 10356, 10659, 10676, 11201, 11565, 11868, 12232, 12481, 12757, 13370, 13690, 13734, 14054, 14579, 14926, 14943, 15832, 16135, 16357, 16748, 17112, 17637, 17913, 17957, 18321, 18526, 18846, 19735 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379, 9743, 9992, 11023, 11548, 11912, 12437, 12801, 12845, 13121, 13646, 14010, 14259, 14535, 14623, 15290, 15468, 15815, 16179, 16704, 17024, 17068, 17388, 17593, 18001, 18277, 18802, 18890, 19210, 19415, 19557, 20446, 20624 |
 
 For each index \(j\), the selected forest uses the
 widened window from \(T_R(j)/F\) to \(F T_R(j)\);

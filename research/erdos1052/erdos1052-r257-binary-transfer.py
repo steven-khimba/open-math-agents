@@ -10,7 +10,7 @@ from pathlib import Path
 R = 257
 TRANSFER_LIMIT = 3500
 LAYER_LIMIT = 5341
-HIGH_LAYER_LIMIT = 18000
+HIGH_LAYER_LIMIT = 20700
 WINDOW_SCALE = 2**96
 COMPLEMENT_CASES = {
     (5056, 391), (4840, 186), (4840, 391), (4840, 1778), (4840, 2098), (4840, 3192),
@@ -19,8 +19,8 @@ COMPLEMENT_CASES = {
 }
 COLLISION_ALLOCATIONS = {
     (5056, 5342), (4840, 5342), (4840, 6756), (4840, 8348), (4840, 9735),
-    (4840, 13113), (4840, 13504), (4840, 15859),
-    (3528, 6756), (3528, 7965), (3528, 8578), (3528, 16499),
+    (4840, 13113), (4840, 13504), (4840, 15859), (4840, 18269),
+    (3528, 6756), (3528, 7965), (3528, 8578), (3528, 16499), (3528, 20082), (3528, 20099),
 }
 PREFIXES = (
     (5056, ({3, 5, 19, 607}, {7, 223}, {31, 3967}), 223, 1127710),
@@ -591,6 +591,81 @@ def verify_power_of_two_root_constraints():
     print("Verified five phase classes requiring at least two repeated-seed roots.")
 
 
+def binary_suffix_residues(precision, prime, return_budget):
+    """Enclose the root residues while accounting for the visible return."""
+    modulus = 2**precision
+    allowed = set(range(1, prime - 1))
+    roots = {}
+    stack = [(0, 0, 0, allowed)]
+    while stack:
+        spent, charge, constant, current_residues = stack.pop()
+        coefficient = 2**spent * R**charge
+        next_constant = constant + coefficient
+        # A cost consuming the remaining bits hides the child modulo 2**precision.
+        root = -next_constant % modulus
+        if root % 16 == 1:
+            roots.setdefault((root, charge), set()).update(
+                (coefficient * q - constant) % prime for q in current_residues
+            )
+        for extra_charge in range(return_budget - charge + 1):
+            # The cost and charge add to 1 modulo 4 on the residue-1 paths.
+            first_cost = (1 - extra_charge) % 4 or 4
+            for cost in range(first_cost, precision - spent, 4):
+                multiplier = pow(2, cost, prime) * R**extra_charge % prime
+                child_residues = {
+                    q for q in allowed if (multiplier * q - 1) % prime in current_residues
+                }
+                if child_residues:
+                    stack.append((spent + cost, charge + extra_charge, next_constant, child_residues))
+    return roots
+
+def two_binary_path_index_classes(precision, return_budget):
+    modulus = 2**precision
+    seed_product = pow(R, -1, modulus)
+    primes = (7, 11, 13)
+    classes = (1, 2, 4, 7, 8, 11, 13, 14)
+    possible = set()
+    tables = [binary_suffix_residues(precision, prime, return_budget) for prime in primes]
+    for (p, charge_p) in tables[0]:
+        q = seed_product * pow(p, -1, modulus) % modulus
+        for charge_q in range(return_budget - charge_p + 1):
+            surviving = set(classes)
+            for prime, table in zip(primes, tables):
+                products = {
+                    p_mod * q_mod % prime
+                    for p_mod in table.get((p, charge_p), ())
+                    for q_mod in table.get((q, charge_q), ())
+                }
+                surviving = {
+                    index for index in surviving
+                    if (pow(2, 8 * index, prime) + 1) * pow(R, -1, prime) % prime in products
+                }
+                if not surviving:
+                    break
+            possible.update(surviving)
+    return possible
+
+
+def verify_binary_suffixes():
+    assert all(pow(2, 8 * 15, p) == 1 for p in (7, 11, 13))
+    assert two_binary_path_index_classes(26, 0) == set()
+    assert two_binary_path_index_classes(28, 1) == {11}
+
+    low_digits = -pow(R, -1, 2**20) % 2**20
+    assert [i for i in range(20) if low_digits >> i & 1] == [*range(8), *range(16, 20)]
+    allowed = set(range(1, 10))
+    possible = allowed
+    inverse_two = pow(2, -1, 11)
+    for _ in range(7):
+        possible = {q for q in allowed if (q + 1) * inverse_two % 11 in possible}
+    assert possible == {1, 6}
+    possible = {(q + 255) * pow(2**16, -1, 11) % 11 for q in possible}
+    for _ in range(3):
+        possible = {(q + 1) * inverse_two % 11 for q in possible} & allowed
+    assert not possible
+    print("Verified the modular restrictions on binary suffixes with at most one return.")
+
+
 def verify_layer_collisions(survivors):
     """Exclude exceptional allocations using disjoint simple support."""
     sole = load_sole_branch()
@@ -602,9 +677,10 @@ def verify_layer_collisions(survivors):
         (5056, 5342, repeated), (4840, 5342, repeated),
         (4840, 6756, (4111,)), (4840, 8348, (31, 4111)), (4840, 9735, (7, 31, 223)),
         (4840, 13113, (7, 31, 223, 4111)), (4840, 13504, (31,)),
-        (4840, 15859, (3, 5, 19, 31, 607)),
+        (4840, 15859, (3, 5, 19, 31, 607)), (4840, 18269, (7, 31, 223)),
         (3528, 6756, ()), (3528, 7965, (7, 223, 1783)), (3528, 8578, (3, 5, 19)),
-        (3528, 16499, (7, 223, 1783)),
+        (3528, 16499, (7, 223, 1783)), (3528, 20082, (31, 991)),
+        (3528, 20099, (3, 5, 7, 19, 223, 1783)),
     ]
     supplier_bounds = {cutoff: (child, minimum) for cutoff, _, child, minimum in PREFIXES}
 
@@ -668,6 +744,14 @@ def verify_layer_collisions(survivors):
     exclude(4840, 15859, (7, 223, 4111), forbidden=mandatory_repeated)
     exclude(3528, 16499, (7, 223, 1783), repeated_side=True, forbidden={16447})
     exclude(3528, 16499, (3, 5, 19, 31, 991), forbidden={16447})
+    exclude(4840, 18269, (7, 31, 223), repeated_side=True, forbidden={131071})
+    exclude(4840, 18269, (3, 5, 19, 607, 4111), forbidden={131071})
+    mandatory_complement = {528391, 16842751}
+    for q in sorted(mandatory_complement):
+        exclude(3528, 20082, (3, 5, 7, 19, 223, 1783), forbidden={q})
+    exclude(3528, 20082, (31, 991), repeated_side=True, forbidden=mandatory_complement)
+    exclude(3528, 20099, (3, 5, 7, 19, 223, 1783), repeated_side=True, forbidden={131071})
+    exclude(3528, 20099, (31, 991), forbidden={131071})
     print("Excluded exceptional allocations using prime collisions.")
 
 
@@ -682,11 +766,13 @@ def verify_additional_layer_deficits():
         (5056, 5547), (5056, 7957), (5056, 8143), (5056, 8925), (5056, 9111),
         (5056, 9423), (5056, 9609),
         (5056, 13690), (5056, 14081), (5056, 17957),
+        (5056, 18846),
         (4840, 5547), (4840, 6365), (4840, 6436), (4840, 6934), (4840, 7831),
         (4840, 7957), (4840, 8222), (4840, 8720), (4840, 8925), (4840, 9237),
         (4840, 9423), (4840, 9609), (4840, 9814), (4840, 10312), (4840, 10703),
         (4840, 12489),
         (4840, 13690), (4840, 14081), (4840, 15788), (4840, 16677), (4840, 16882), (4840, 17957),
+        (4840, 18348), (4840, 18846), (4840, 19237), (4840, 19735),
         (3528, 5520), (3528, 6045), (3528, 6392), (3528, 6409), (3528, 6934),
         (3528, 7298), (3528, 7601), (3528, 8214), (3528, 8490), (3528, 8854),
         (3528, 9423), (3528, 9467), (3528, 9787), (3528, 10312), (3528, 10356),
@@ -697,12 +783,14 @@ def verify_additional_layer_deficits():
         (3528, 14926), (3528, 14943),
         (3528, 15832), (3528, 16135), (3528, 16357), (3528, 16748),
         (3528, 17112), (3528, 17637), (3528, 17913), (3528, 17957),
+        (3528, 18321), (3528, 18526), (3528, 18846), (3528, 19735),
     }
     repeated_cases = {
         (5056, 5733), (5056, 8348), (5056, 8534), (5056, 9814), (5056, 10000),
         (5056, 12224), (5056, 12410), (5056, 12615), (5056, 12801),
         (5056, 13113), (5056, 13299), (5056, 13876), (5056, 14267),
         (5056, 16882), (5056, 17068), (5056, 17380), (5056, 17566),
+        (5056, 18143), (5056, 18348), (5056, 18534), (5056, 19032),
         (4840, 5468), (4840, 5733), (4840, 6045), (4840, 7254), (4840, 8143),
         (4840, 8534), (4840, 9111), (4840, 10000), (4840, 10126),
         (4840, 11023), (4840, 11201), (4840, 11521), (4840, 11912), (4840, 12224),
@@ -711,6 +799,8 @@ def verify_additional_layer_deficits():
         (4840, 14970), (4840, 15290), (4840, 15468),
         (4840, 16179), (4840, 16756), (4840, 17068), (4840, 17254), (4840, 17380),
         (4840, 17566), (4840, 17645),
+        (4840, 18143), (4840, 18534), (4840, 18660), (4840, 19032),
+        (4840, 20055), (4840, 20126), (4840, 20446),
         (3528, 5476), (3528, 5725), (3528, 6089), (3528, 7281), (3528, 7645), (3528, 8170),
         (3528, 8534), (3528, 9103), (3528, 9379), (3528, 9743), (3528, 9992),
         (3528, 11023), (3528, 11548), (3528, 11912), (3528, 12437), (3528, 12801),
@@ -719,6 +809,8 @@ def verify_additional_layer_deficits():
         (3528, 14623), (3528, 15290), (3528, 15468),
         (3528, 15815), (3528, 16179), (3528, 16704), (3528, 17024), (3528, 17068),
         (3528, 17388), (3528, 17593),
+        (3528, 18001), (3528, 18277), (3528, 18802), (3528, 18890), (3528, 19210),
+        (3528, 19415), (3528, 19557), (3528, 20446), (3528, 20624),
     }
     checked = set()
     collision_rows = []
@@ -753,11 +845,11 @@ def verify_additional_layer_deficits():
     assert checked == binary_cases | repeated_cases
     verify_layer_collisions(collision_rows)
     width = (R**(limit + 1)).bit_length() - 1
-    assert width == 144109 and width + (8 - width) % 16 == 144120
+    assert width == 165724 and width + (8 - width) % 16 == 165736
     ratio = Fraction(R, R - 1)
-    assert ratio**(limit + 1) > 2**101 * slack
+    assert ratio**(limit + 1) > 2**116 * slack
     two_layer_width = (R**(2 * (limit + 1))).bit_length() - 1
-    assert two_layer_width + (8 - two_layer_width) % 16 == 288232
+    assert two_layer_width + (8 - two_layer_width) % 16 == 331448
     print(f"Excluded all {len(checked)} remaining allocations through deficit {limit}.")
 
 
@@ -787,6 +879,7 @@ def verify():
     verify_repeated_layer_cuts()
     verify_two_layer_allocations()
     verify_power_of_two_root_constraints()
+    verify_binary_suffixes()
     verify_additional_layer_deficits()
     verify_layers_without_small_primes()
 
