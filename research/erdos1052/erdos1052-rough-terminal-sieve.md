@@ -160,3 +160,136 @@ Since the visible abundance is less than $2-\eta$, the
 required log tail has liminf at least
 $\log(2/(2-\eta))\ge\eta/2=2.5\cdot10^{-11}$.
 This contradiction proves the reciprocal-sum bound.
+
+## Sifting at the scale of each terminal
+
+Write $R$ for the repeated odd primes and, for $z\ge2$, put
+$$
+M_R(z)=\sum_{\substack{r\in R\\r\le z}}\frac1r,\qquad
+Q_R(z)=\prod_{\substack{r\in R\\r\le z}}(1-2/r)^{-1}.
+$$
+A scale-dependent version of the same sieve gives the following
+necessary condition. For any fixed $0<\delta\le1$, there are
+constants $c_\delta>0$, $A_\delta$ and $X_\delta$ such that if
+$a\ge A_\delta$, $X\ge X_\delta$ is a power of two, and $n$ has
+no repeated odd prime through $X$, then at some
+$\lfloor X^{1/16}\rfloor\le z\le a^{1/8}$ one has
+$$
+Q_R(z)\ge c_\delta\,(\log z)^{1-\delta}(\log X)^\delta.
+\tag{1}
+$$
+
+In particular, with $\delta=1$, if $r$ is the least repeated
+odd prime and both $a$ and $r$ are large, then
+$$
+M_R(a^{1/8})\ge \tfrac12\log\log r-O(1).
+\tag{2}
+$$
+Thus any family with bounded total repeated-prime reciprocal
+mass has a uniform bound on its least repeated odd prime for
+sufficiently large $a$, even if the number of repeated primes
+is unbounded. More generally, if along a sequence $a,r\to\infty$,
+then for every fixed $0<\epsilon<1/2$ there are scales
+$z\to\infty$, with $z\le a^{1/8}$, at which
+$M_R(z)\ge(1/2-\epsilon)\log\log z$. For this consequence take
+$\delta=2\epsilon$ in (1) and use
+$\log Q_R(z)\le 2M_R(z)+2$. The last inequality follows by
+expanding $-\log(1-2/p)$, bounding the terms of degree at
+least two by $6/p^2$, and summing over odd integers $p\ge3$.
+
+### Terminal counts in dyadic intervals
+
+Let $G_R(z)$ be the denominator of the quadratic sieve above
+when the admissible moduli exclude the primes in $R$.
+Every odd squarefree modulus $d\le z$ splits uniquely as
+$d=d_0d_1$, with $d_0$ supported outside $R$ and $d_1$ supported
+in $R$. Dropping the product restriction $d_0d_1\le z$ in the
+sum over these two parts gives
+$$
+G_\varnothing(z)\le G_R(z)
+\prod_{\substack{r\in R\\r\le z}}(1+1/h(r))
+=G_R(z)Q_R(z).
+$$
+The proof above for the empty set gives
+$G_\varnothing(z)\ge(\log z)^2/192$. The quadratic sieve
+therefore bounds the count of $D\le Y$ with
+$D(2^kD-1)$ avoiding all odd primes up to $z$ outside $R$
+by $192Q_R(z)Y/(\log z)^2+z^4$. This holds for every
+$Y\ge1$, every $k\ge1$, and every $R$.
+
+Consider terminal primes in $[P,2P)$, where $P$ is a large
+power of two, and take $z=\lfloor P^{1/16}\rfloor$. For
+$p+1=2^kD$, the odd part $D$ is supported in $R$, while $p>z$,
+so $D(2^kD-1)$ passes the sieve. For
+$k\le\lfloor(\log_2 P)/2\rfloor$, apply the count with
+$Y=2P/2^k$ and sum. As $\log z\ge(\log P)/32$ for large $P$,
+the main terms sum to at most $393216 Q_R(z)P/(\log P)^2$.
+The errors total at most $(\log_2 P)P^{1/4}$. For larger $k$,
+count all positive integers $D\le2P/2^k$, giving at most
+$4\sqrt P$ additional candidates. Hence the number of terminals
+in $[P,2P)$ is at most
+$$
+500000\,\frac{P Q_R(\lfloor P^{1/16}\rfloor)}{(\log P)^2}
+\tag{3}
+$$
+for all sufficiently large $P$, with an absolute threshold.
+
+### The required abundance above a pure prefix
+
+The simple forest through $X$ is pure and has abundance below
+$2-\eta$, for $\eta=1/20000000000$, as before. Its visible roots
+are at most $\lfloor\log_2(X+1)\rfloor$, since they have
+distinct Mersenne descendants. Their paths above $X$ and the
+repeated components cost at most
+$(2\log_2(X+1)+1)/X$ in log abundance. The paths from terminals
+greater than $a^2$ cost at most $2(a+1)/a^2$. These bounds
+hold even if $X>a^2$.
+
+All other simple primes above $X$ are covered by paths from
+terminals in $(X,a^2]$. For each terminal in $[P,2P)$ its path
+contributes at most $4/P$ in log abundance. By (3), this leaves
+the bound
+$$
+2000000\sum_{\substack{P=2^j\\X\le P\le a^2}}
+  \frac{Q_R(\lfloor P^{1/16}\rfloor)}{(\log P)^2}.
+\tag{4}
+$$
+For large enough $a$ and $X$, the required tail log abundance
+is at least $\eta/4$ and the two previous error bounds sum
+to less than $\eta/8$. Therefore the sum in (4), including its
+prefactor, is at least $\eta/8$. In particular this range of
+scales is nonempty. If every $Q_R(\lfloor P^{1/16}\rfloor)$
+in the sum were smaller than
+$c_\delta(\log P)^{1-\delta}(\log X)^\delta$, the bound in
+(4) would be at most
+$$
+2000000 c_\delta
+\left(\frac1{\log X}+\frac1{\delta\log 2}\right).
+$$
+Here the sum over $j$ was bounded by its first term and the
+integral over the remaining range extended to infinity.
+Choose $c_\delta$ so that this last bound is below $\eta/8$.
+There is thus a scale $P$ violating that strict inequality,
+and $\log P\ge\log z$ gives (1). For (2), take the greatest
+power of two strictly below $r$ and note that its logarithm
+is comparable to $\log r$.
+
+### Uniform abundance tails with bounded reciprocal mass
+
+Suppose $M_R(\infty)\le B$ throughout a family. In (3) we
+can use $Q_R(z)\le e^{2B+2}$. The total number of terminals
+through $X$ is $O_B(X/(\log X)^2)$. To see this, count those
+below $\sqrt X$ trivially and sum (3) over the other dyadic
+blocks. There are at most this many visible roots. Their
+paths above $X$ contribute $O_B(1/(\log X)^2)$ in log
+abundance. For the paths starting at terminals above $X$,
+sum (3) times $4/P$ over the dyadic blocks meeting $(X,\infty)$
+to get $O_B(1/\log X)$. The repeated components above $X$
+contribute at most $1/X$. This gives a uniform tail for the
+entire odd abundance, with no bound on the size of $R$.
+The diagonal-limit argument in the
+[bounded-count case](erdos1052-terminal-prime-bounds.md#a-uniform-abundance-tail-with-bounded-repeated-prime-count)
+now gives an infinite simple forest in any infinite family
+of bounded reciprocal mass, with limiting total odd
+abundance exactly 2 including the surviving repeated
+prime-power factors.
