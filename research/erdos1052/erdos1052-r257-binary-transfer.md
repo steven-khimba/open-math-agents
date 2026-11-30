@@ -119,6 +119,96 @@ Subtracting that single direct valuation from $u\ge186$
 forces at least 185 units of valuation through simple
 successors in the binary group.
 
+## The primitive seed factor modulo 257
+
+In the subcase of [PR 97040](https://github.com/lefttosolve2/open-math-agents/pull/97040)
+write \(a=8m\), with \(m>1\) odd. Its least primitive seed prime
+is the least prime divisor \(q\) of \(\Phi_{2a}(2)\). If this
+cyclotomic value is prime, the required bound on \(v_{257}(q+1)\)
+is zero whenever \(m\) has at least two distinct prime divisors.
+
+Indeed, the cyclotomic identities give
+\(\Phi_{2a}(2)=\Phi_{16m}(2)=\Phi_{2m}(256)=\Phi_m(-256)\).
+Since \(-256\equiv1\pmod{257}\),
+
+\[
+\Phi_{2a}(2)\equiv\Phi_m(1)
+=\begin{cases}
+ \ell& m=\ell^j\text{ for a prime }\ell,\\
+ 1& m\text{ has at least two distinct prime divisors}.
+\end{cases}
+\pmod{257}.
+\]
+
+The value at one follows by taking the limit in the cyclotomic
+factorisation of \((x^m-1)/(x-1)\), or by induction over divisors of
+\(m\). In the prime-value case, a positive return at \(q\) therefore
+requires \(m=\ell^j\) and \(\ell\equiv-1\pmod{257}\). The reduction
+in PR 97040 forces this return to be even. Expanding the prime-power
+cyclotomic sum one order further gives
+
+\[
+ q
+ =\sum_{i=0}^{\ell-1}(1-257)^{i\ell^{j-1}}
+ \equiv\ell-257\ell^{j-1}\frac{\ell(\ell-1)}{2}\pmod{257^2}.
+\]
+
+With \(\ell\equiv-1\pmod{257}\), the coefficient of \(257\) in
+the subtracted term is \((-1)^{j-1}\) modulo \(257\).
+Thus a positive return requires the finer condition
+\(\ell\equiv-1+257(-1)^{j-1}\pmod{257^2}\).
+
+For each fixed \(j\), requiring \(v_{257}(q+1)\ge k\) picks
+out exactly one residue class of \(\ell\) modulo \(257^k\)
+among positive integer inputs to the same sum. To see this,
+put \(g=1-257\) and \(G(L)=\sum_{i=0}^{L-1}g^{iL^{j-1}}\).
+For \(L'>L>0\), let \(b=v_{257}(L'-L)\). The integer powers
+\(L'^{j-1}\) and \(L^{j-1}\) agree modulo \(257^b\), so
+\(x'=g^{L'^{j-1}}\) and \(x=g^{L^{j-1}}\) agree modulo
+\(257^{b+1}\) by lifting the exponent. Thus, modulo
+\(257^{b+1}\), the difference \(G(L')-G(L)\) equals
+\(x^L(1+x+\cdots+x^{L'-L-1})\). Lifting the exponent again
+shows that this difference has valuation \(b\).
+Hence \(G\) induces a permutation of the residues modulo every
+\(257^k\), and the unique class mapping to \(-1\) lifts
+uniquely at each step.
+
+For composite cyclotomic values the residue controls the product
+of the prime factors and does not by itself control the least one.
+
+## The binary forest must grow with the exponent
+
+For a fixed bound \(N\) on the number of simple primes descended from
+the binary seed, the binary exponent \(a\) takes only finitely many
+values in the sole-\(257\) branch. The argument uses the
+[Evertse–Schlickewei–Schmidt theorem](https://annals.math.princeton.edu/2002/155-3/p04).
+
+The seed product is \(2^a+1=257\prod_i p_i\), where \(p_i\) are
+the simple roots. At each vertex replace \(p\) by one less than
+the product of its simple children, a power of 2 and a power of
+257. Because each simple prime has exactly one supplier, the
+trees use each vertex at most once. The fully expanded seed product,
+before collecting any like terms, has at most \(2^N\) signed
+\(\{2,257\}\)-units, each divisible by \(257\).
+
+Subtract \(2^a\) and 1 from this product. Choose an inclusion-minimal
+vanishing subsum containing \(-2^a\). Reducing modulo \(257\) forces
+the term \(-1\) to be present. Moving it to the right gives a sum
+equal to 1 with no nonempty vanishing subsum, since any proper
+vanishing subsum of the original minimal subsum could either be
+kept or removed to give a smaller one containing \(-2^a\).
+The multiplicative group of signed \(\{2,257\}\)-units has rank
+two. For each number of summands at most \(2^N+1\), its corresponding
+direct power has finite rank, so the theorem gives finitely many
+nondegenerate solutions. This bounds the possible values of \(2^a\).
+
+The exact binary forest product gives its 2-adic cost as
+\(a-\lfloor u\log_2 257\rfloor\), where \(u\) is the total binary
+transfer. Every simple vertex costs at least one. Consequently in
+any sequence from this branch with \(a\) tending to infinity, both
+the number of simple binary descendants and
+\(a-\lfloor u\log_2 257\rfloor\) tend to infinity.
+
 ## Three additional exclusions on the repeated exponent
 
 The [merged exponent reduction](https://github.com/lefttosolve2/open-math-agents/pull/49724)

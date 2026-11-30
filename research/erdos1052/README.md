@@ -17,6 +17,7 @@ The [problem remains open](https://lefttosolve.com/p/Erdos1052.erdos_1052).
 - The [seed reachability and comparison bounds](erdos1052-seed-and-mersenne.md) force specific Mersenne primes between solutions with the same core and binary exponents related by odd divisibility.
 - In the [sole-257 branch](erdos1052-r257-binary-transfer.md), the merged support restrictions and exact two-origin abundance bounds force binary transfer at least $257^{186}$.
 - The [shifted-root bounds](erdos1052-shifted-root-suppliers.md) limit every individual return valuation and give a quadratic exponent bound when different returning primes occupy different rooted trees.
+- The [combined return bound](erdos1052-return-forest-congruence.md) limits what any \(j\le r-1\) simple primes can jointly return to a repeated prime \(r\), including suppliers in different trees.
 - The [polynomial bound on self-transfer](erdos1052-self-transfer-polynomial.md) limits how much of a repeated exponent can be returned through a simple forest of bounded branching.
 - The [compressed supplier identities](erdos1052-compressed-suppliers.md) show that even after accounting for simple descendants, each repeated origin transfers less repeated-prime value than its own size.
 - For each fixed binary transfer, the [residual enumeration](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite) gives finitely many possible repeated cores. A certificate checks small transfers without limiting the repeated-prime count or the exponents in advance.
