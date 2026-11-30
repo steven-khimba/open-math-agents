@@ -93,15 +93,16 @@ $1\bmod3$, since 5 already supplies the unique simple
 requirements and excludes $u=44$ in 2,821 states with
 greatest horizon 16,208,387.
 
-For reference, the static partition test through 1,024
-leaves these possible exponents of the transfer, after
-the exclusion of 44:
+The static partition test through 1,024, together with
+the exclusions of [44](#the-remaining-partition-for-small-transfer)
+and [889](#exclusion-of-transfer-exponent-889), leaves the
+following transfer exponents:
 
 | Cutoff | Surviving $u\le1024$ |
 | --- | --- |
-| 5,056 | 391, 577, 889 |
-| 4,840 | 186, 312, 391, 577, 703, 889 |
-| 3,528 | 320, 364, 569, 845, 889, 933 |
+| 5,056 | 391, 577 |
+| 4,840 | 186, 312, 391, 577, 703 |
+| 3,528 | 320, 364, 569, 845, 933 |
 
 These are necessary conditions, with no existence claim.
 Finally, write $a=8m$ with $m$ odd. The only prime
@@ -492,7 +493,7 @@ At \(u=186\) the right side is 9. Since
 least surviving transfer allows at most three distinct
 prime divisors of \(m\).
 
-### The surviving transfer \(u=889\)
+### Concentration at the candidate transfer \(u=889\)
 
 Here \(\lfloor889\lambda\rfloor=5\), and (4) gives \(P_0=0\).
 The lower thresholds for \(k_d=j\), \(1\le j\le5\), are
@@ -545,7 +546,8 @@ each binary exponent \(8\ell^t\), \(1\le t\le j\).
 Since all layers after \(d=\ell\) are pure, the prime-power
 test above rules out \(j\ge3\) by taking \(d=\ell^3\).
 If \(j=2\), \(\ell\equiv2\pmod3\) is necessary, and
-\(2^{8\ell+1}-1\) must itself be prime.
+\(2^{8\ell+1}-1\) must itself be prime. The finite argument
+below excludes the transfer without requiring these restrictions.
 
 ## Terminal collisions between pure layers
 
@@ -637,6 +639,71 @@ If \(m=\ell^j\) and \(\ell\equiv2\) or \(3\bmod5\), each
 eligible \(b=\ell^f\) would have odd \(f\) and would also
 be \(2\) or \(3\bmod5\). Neither residue allows a pure
 negative layer, so in this case \(j\le9\).
+
+## Exclusion of transfer exponent 889
+
+Write \(T=257^{889}/2^{\lfloor\log_2(257^{889})\rfloor}\) for
+the abundance of the entire binary group. The simple
+vertices alone have abundance \(T/(1+2^{-a})\).
+The binary cost \(a-\lfloor\log_2(257^{889})\rfloor\)
+is nonnegative, so \(a\ge32\). Use
+\(L=T/(1+2^{-32})\) as a lower bound on the simple
+abundance. The exact comparison
+\(T<1+1/6433\) forces every binary simple prime to exceed
+6433. By the three prefix restrictions, 5 supplies 3 and
+19 supplies 5. Since both are simple, no binary prime can
+supply either. In particular each binary prime \(p\)
+satisfies \(p\equiv1\pmod3\) and \(5\nmid p+1\).
+
+A terminal of this forest has \(p+1=2^k257^h\), with
+\(k\ge1\) and \(h\ge0\). With a cutoff of 12,000,000,
+trial division leaves exactly these possible terminals up
+to the cutoff:
+
+\[
+ 8191,\ 16447,\ 131071,\ 263167,\ 524287,\ 528391,\ 2113567.
+\]
+
+For each \(h=0,1,2\) let \(S_h\) be the first \(2^k257^h\)
+with \(S_h-1\) above the cutoff. The log abundance of any
+path starting at a terminal is at most \(2/(p-1)\).
+Summing over all the potential terminals above the cutoff
+bounds their path contributions by
+
+\[
+ E=\sum_{h=0}^{2}\frac{4}{S_h-2}
+   +\frac{2\cdot257}{(257-1)(257^3-1)}.
+\]
+
+The first sum bounds the geometric tails for \(h\le2\).
+For larger \(h\), summing over all \(k\ge1\) first gives
+at most \(2/(257^h-1)\) at each \(h\), followed by another
+geometric bound. Terminal paths cover the forest, with
+overlaps only increasing the bound. Without 8191 their
+total is less than \(1-1/L\le\log L\), by exact rational
+comparison of \(E\) plus the six remaining path bounds.
+Thus 8191 must occur. Its abundance together with that of
+16447 already exceeds \(T\), so 16447 is absent.
+
+For \(q=8191\) or \(131071\), any parent with \(p+1<32q\)
+can have no other odd child or factor of 257. It therefore
+has \(p+1=2^kq\). The only admissible multipliers below 32
+are 2 and 8, since even \(k\) would give another supplier
+of 3. For \(q=8191\), the multiplier 2 exceeds the remaining
+abundance and \(8q-1\) is divisible by 7. For \(q=131071\),
+\(2q-1\) and \(8q-1\) are divisible by 11 and 13,
+respectively. Thus the path after 8191 adds at most
+\(2/(32\cdot8191-2)\), and the whole path from 131071 adds
+at most \(1/131071+2/(32\cdot131071-2)\).
+
+After accounting exactly for the factor \(8192/8191\),
+use these two bounds, the generic path bounds for the four
+other small terminals, and \(E\). Their sum is less than
+\(1-(8192/8191)/L\) by exact rational comparison, whereas
+that expression is a lower bound on
+\(\log(L/(8192/8191))\). This is the final contradiction.
+The [verifier](erdos1052-r257-binary-transfer.py) checks
+both rational comparisons and the terminal list.
 
 ## The binary forest must grow with the exponent
 

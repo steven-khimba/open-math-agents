@@ -286,6 +286,49 @@ def verify_pure_layer_screen():
     print("Excluded pure negative layers with reduced index below 1,000.")
 
 
+def verify_u889_exclusion():
+    """Bound binary forest abundance by the possible terminal paths."""
+    transfer = R**889
+    target = Fraction(transfer, 2**(transfer.bit_length() - 1))
+    lower = target * Fraction(2**32, 2**32 + 1)
+    cutoff = 12_000_000
+    assert transfer.bit_length() - 1 >= 32
+    assert target < 1 + Fraction(1, 6433)
+    assert 2 * R**3 - 1 > cutoff
+
+    # Sum geometric tails for h >= 3, then for each h < 3 above cutoff.
+    tail = Fraction(2 * R, (R - 1) * (R**3 - 1))
+    terminals = set()
+    for h in range(3):
+        successor = 2 * R**h
+        while successor - 1 <= cutoff:
+            p = successor - 1
+            if p > 6433 and p % 3 == 1 and successor % 5:
+                if all(p % d for d in range(3, isqrt(p) + 1, 2)):
+                    terminals.add(p)
+            successor *= 2
+        tail += Fraction(4, successor - 2)
+    assert terminals == {8191, 16447, 131071, 263167, 524287, 528391, 2113567}
+
+    without_8191 = tail + sum(Fraction(2, p - 1) for p in terminals - {8191})
+    assert without_8191 < 1 - 1 / lower
+    assert simple_abundance((8191, 16447)) > target
+
+    # Below a multiplier of 32, no extra odd child or factor of 257 fits.
+    # To avoid supplying 3, the multiplier then has to be 2 or 8.
+    assert 2 * min(6434, R) > 32
+    assert simple_abundance((8191, 2 * 8191 - 1)) > target
+    assert (8 * 8191 - 1) % 7 == 0
+    assert (2 * 131071 - 1) % 11 == 0
+    assert (8 * 131071 - 1) % 13 == 0
+
+    upper = tail + sum(Fraction(2, p - 1) for p in terminals - {8191, 16447, 131071})
+    upper += Fraction(2, 32 * 8191 - 2)
+    upper += Fraction(1, 131071) + Fraction(2, 32 * 131071 - 2)
+    assert upper < 1 - Fraction(8192, 8191) / lower
+    print("Excluded u=889 by the exact terminal and parent path bounds.")
+
+
 def verify():
     verify_full_low_screen()
     verify_higher_exponent_exclusions()
@@ -296,11 +339,12 @@ def verify():
         broader = low_partitions(*case, limit=1024)
         remaining = sorted({u for u, _ in broader if u >= 186})
         transfers.update(remaining)
-        print(f"Prefix cutoff {case[0]}, surviving u through 1024: {remaining}")
+        print(f"Prefix cutoff {case[0]}, static candidates u through 1024: {remaining}")
     print(f"Excluded u=44 in {exclude_exceptional_partition()}.")
     print("All three prefixes require u >= 186.")
     verify_layer_rounding(transfers)
     verify_pure_layer_screen()
+    verify_u889_exclusion()
 
 
 if __name__ == "__main__":
