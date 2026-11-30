@@ -8,6 +8,7 @@ from pathlib import Path
 
 
 R = 257
+TRANSFER_LIMIT = 2048
 PREFIXES = (
     (5056, ({3, 5, 19, 607}, {7, 223}, {31, 3967}), 223, 1127710),
     (4840, ({3, 5, 19, 607}, {7, 223}, {4111}, {31}), 223, 1079542),
@@ -174,15 +175,12 @@ def reconstruct_low_prefixes():
     return sorted(supports), terminal, next_vertices
 
 
-def exclude_binary_allocation(u, binary_primes, terminal_tail, next_vertices):
-    """Exclude an allocation using the binary side at the 2,000 cutoff."""
-    transfer = R**u
-    target = Fraction(transfer, 2**(transfer.bit_length() - 1))
-    lower = target * Fraction(2**24, 2**24 + 1)
-    roots = tuple(sorted(q for q in binary_primes if not any(
-        p > q and (p + 1) % q == 0 for p in binary_primes
+def exclude_forest_allocation(cutoff, primes, target, lower, terminal_tail, next_vertices):
+    """Exclude all simple forest completions of an origin allocation."""
+    roots = tuple(sorted(q for q in primes if not any(
+        p > q and (p + 1) % q == 0 for p in primes
     )))
-    stack = [(2000, simple_abundance(binary_primes), roots)]
+    stack = [(cutoff, simple_abundance(primes), roots)]
     visited = greatest_horizon = 0
     while stack:
         last, abundance, roots = stack.pop()
@@ -204,6 +202,12 @@ def exclude_binary_allocation(u, binary_primes, terminal_tail, next_vertices):
     return visited, greatest_horizon
 
 
+def transfer_targets(u):
+    transfer = R**u
+    binary = Fraction(transfer, 2**(transfer.bit_length() - 1))
+    return binary, 2 / binary
+
+
 def verify_full_low_screen():
     supports, terminal_tail, next_vertices = reconstruct_low_prefixes()
     found = []
@@ -213,7 +217,11 @@ def verify_full_low_screen():
         for u, repeated_side in low_partitions(2000, connected_trees(prefix), None, 1, limit):
             binary_primes = set(prefix) - set(repeated_side)
             found.append((u, tuple(sorted(binary_primes))))
-            states, bound = exclude_binary_allocation(u, binary_primes, terminal_tail, next_vertices)
+            target, _ = transfer_targets(u)
+            lower = target * Fraction(2**24, 2**24 + 1)
+            states, bound = exclude_forest_allocation(
+                2000, binary_primes, target, lower, terminal_tail, next_vertices
+            )
             visited += states
             greatest_horizon = max(greatest_horizon, bound)
     assert sorted(found) == [(9, (31, 991)), (54, (7, 13, 1663)), (124, (3, 5, 79))]
@@ -329,22 +337,62 @@ def verify_u889_exclusion():
     print("Excluded u=889 by the exact terminal and parent path bounds.")
 
 
+def verify_prefix_forest_exclusions(allocations):
+    """Check each closed static candidate on its constraining origin side."""
+    sole = load_sole_branch()
+    terminal_tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
+    binary_cases = {
+        (5056, 391), (4840, 186), (4840, 391), (4840, 1778),
+        (3528, 364), (3528, 1253), (3528, 1600), (3528, 1778),
+    }
+    repeated_cases = {
+        (5056, 577), (5056, 1075),
+        (4840, 312), (4840, 577), (4840, 703), (4840, 1075), (4840, 1201),
+        (3528, 320), (3528, 569), (3528, 845), (3528, 933), (3528, 1209), (3528, 1458),
+    }
+    cases = binary_cases | repeated_cases
+    assert {(cutoff, u) for cutoff, u, _, _ in allocations} == cases
+    for cutoff, u, binary, repeated in allocations:
+        binary_target, repeated_target = transfer_targets(u)
+        if (cutoff, u) in binary_cases:
+            side = "binary"
+            primes, target = binary, binary_target
+            # The binary cost is a - floor(log2(R**u)) and is nonnegative.
+            minimum_a = (R**u).bit_length() - 1
+            lower = target / (1 + Fraction(1, 2**minimum_a))
+        else:
+            side = "repeated"
+            primes, target = repeated, repeated_target
+            lower = target / (1 + Fraction(1, R**1024))
+        states, horizon = exclude_forest_allocation(
+            cutoff, primes, target, lower, terminal_tail, next_vertices
+        )
+        print(f"Excluded cutoff {cutoff}, u={u}, on the {side} side: {states} states, horizon {horizon}.")
+
+
 def verify():
     verify_full_low_screen()
     verify_higher_exponent_exclusions()
     transfers = set()
+    allocations = []
     for index, case in enumerate(PREFIXES):
         small = low_partitions(*case, limit=185)
         assert small == ([] if index < 2 else [(44, (3, 5, 19))])
-        broader = low_partitions(*case, limit=1024)
+        broader = low_partitions(*case, limit=TRANSFER_LIMIT)
         remaining = sorted({u for u, _ in broader if u >= 186})
+        support = set().union(*case[1])
+        for u, repeated in broader:
+            if u >= 186 and u != 889:
+                allocations.append((case[0], u, support - set(repeated), repeated))
         transfers.update(remaining)
-        print(f"Prefix cutoff {case[0]}, static candidates u through 1024: {remaining}")
+        print(f"Prefix cutoff {case[0]}, static candidates u through {TRANSFER_LIMIT}: {remaining}")
     print(f"Excluded u=44 in {exclude_exceptional_partition()}.")
     print("All three prefixes require u >= 186.")
-    verify_layer_rounding(transfers)
+    verify_layer_rounding({u for u in transfers if u <= 1024})
     verify_pure_layer_screen()
     verify_u889_exclusion()
+    verify_prefix_forest_exclusions(allocations)
+    print(f"All three prefixes require u >= {TRANSFER_LIMIT + 1}.")
 
 
 if __name__ == "__main__":

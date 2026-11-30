@@ -8,10 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge186,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge185.
+u\ge2049,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge2048.
 $$
 The upper bound on $a$ in this branch remains open.
+Since the incoming valuation at 257 cannot exceed \(e\),
+this gives \(e\ge2049\). The binary width gives
+\(a\ge\lfloor\log_2(257^{2049})\rfloor=16403\), which
+rounds to \(a\ge16408\) in the phase \(a\equiv8\pmod{16}\).
 
 ## Splitting each visible simple tree between the two origins
 
@@ -93,18 +97,19 @@ $1\bmod3$, since 5 already supplies the unique simple
 requirements and excludes $u=44$ in 2,821 states with
 greatest horizon 16,208,387.
 
-The static partition test through 1,024, together with
+The static partition test through 2,048, together with
 the exclusions of [44](#the-remaining-partition-for-small-transfer)
 and [889](#exclusion-of-transfer-exponent-889), leaves the
-following transfer exponents:
+following intermediate candidates:
 
 | Cutoff | Surviving $u\le1024$ |
 | --- | --- |
-| 5,056 | 391, 577 |
-| 4,840 | 186, 312, 391, 577, 703 |
-| 3,528 | 320, 364, 569, 845, 933 |
+| 5,056 | 391, 577, 1075 |
+| 4,840 | 186, 312, 391, 577, 703, 1075, 1201, 1778 |
+| 3,528 | 320, 364, 569, 845, 933, 1209, 1253, 1458, 1600, 1778 |
 
-These are necessary conditions, with no existence claim.
+The [completed forest search](#excluding-every-transfer-exponent-through-2048)
+excludes every row.
 Finally, write $a=8m$ with $m$ odd. The only prime
 congruent to 2 modulo 3 allowed in the binary seed is
 257: simple 5 cannot divide that seed because $4\mid a$,
@@ -116,9 +121,49 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge186$
-forces at least 185 units of valuation through simple
+Subtracting that single direct valuation from $u\ge2049$
+forces at least 2048 units of valuation through simple
 successors in the binary group.
+
+## Excluding every transfer exponent through 2048
+
+The [verifier](erdos1052-r257-binary-transfer.py) starts
+each intermediate candidate at its exact prefix cutoff.
+It visits remaining simple vertices in increasing order,
+tracking their abundance and the vertices still available
+as children. Any unseen simple vertex must have successor
+\(2^k257^h\) times the product of a subset of these
+available children. The enumeration permits arbitrary
+\(h\), and uses only the necessary primality filters and
+the condition \(p\equiv1\pmod3\), since the prefix
+already contains the unique supplier of 3.
+
+At a state of partial abundance \(A\) and required lower
+target \(L>A\), take a horizon \(H\) for which the
+unseen-path bound is less than \(1-A/L\). If there is
+no new vertex at or below \(H\), each future vertex is
+covered by a path above a current available child or
+by a path from an unseen terminal. The path bound and
+terminal tail therefore force total log abundance
+below \(\log L\). Every completion must instead
+include one of the next vertices enumerated up to \(H\).
+Multiplications that would already reach the strict
+upper target are discarded.
+
+On the repeated side the lower target for the simple
+vertices is \(T_R/(1+257^{-1024})\). On the binary side
+it is \(T_B/(1+2^{-f})\), where \(f=\lfloor\log_2(257^u)\rfloor\).
+Indeed the simple binary abundance is \(T_B/(1+2^{-a})\),
+and its 2-adic cost \(a-f\) is nonnegative. The sharper
+lower target is used in particular for \(u=186\), where
+\(f=1489\) and the binary search at cutoff 4840 exhausts
+in 439 states.
+
+The binary side excludes \(186,364,391,1253,1600,1778\) in their
+applicable prefixes. The repeated side excludes
+\(312,320,569,577,703,845,933,1075,1201,1209,1458\).
+Together with the earlier exclusions this gives
+\(u\ge2049\) throughout the three-prefix branch.
 
 ## The primitive seed factor modulo 257
 
