@@ -73,7 +73,8 @@ def next_vertices(r, debt, unavailable, roots, seen, horizon):
                 odd_part *= r
 
 
-def exclude_large_a(r, exponent, closure, minimum=4, odd_seed_roots_mod_sixteen=False):
+def exclude_large_a(r, exponent, closure, minimum=4, odd_seed_roots_mod_sixteen=False,
+                    max_horizon=MAX_HORIZON):
     simple, debt, width = closure
     power = r**exponent
     fixed_abundance = Fraction(power + 1, power) * prod(Fraction(p + 1, p) for p in simple)
@@ -92,7 +93,7 @@ def exclude_large_a(r, exponent, closure, minimum=4, odd_seed_roots_mod_sixteen=
         assert weight < target, (r, exponent, seen, weight, roots)
         deficit = 1 - weight / target
         horizon = int(Fraction(2 * len(roots) + 8 + 2 * remaining) / deficit) + 1
-        assert horizon <= MAX_HORIZON, (r, exponent, seen, horizon)
+        assert horizon <= max_horizon, (r, exponent, seen, horizon)
         if horizon <= seen:
             continue
         greatest_horizon = max(greatest_horizon, horizon)

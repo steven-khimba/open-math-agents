@@ -341,6 +341,37 @@ Controlling six or more terminals across the full branch still
 requires restrictions that connect the actual binary seed to the
 remaining prime trees.
 
+### Inherited seed restrictions without a terminal-count bound
+
+Write $a=8m$ with $m$ odd. For each odd divisor $d$ of $m$, the seed
+contains $2^{8d}+1$. A single certified prime factor of that partial
+seed can therefore exclude every such $m$. The
+[seed certificate](erdos1052-three-v11-seed.py) applies this test
+through forced closure and along particular successor paths. For
+example, $97\mid2^{24}+1$ forces a second valuation at simple 7, and
+the displayed prime chain for $d=13$ supplies 11 again. The chain's
+primality claims are checked by Lucas certificates. Some larger seed
+factors were located in the [Cunningham tables, base 2 plus, $n=4k$](https://homes.cerias.purdue.edu/~ssw/cun/pmain1126.txt).
+The certificate checks their primality and seed divisibility directly.
+
+For $d=17$ and $d=53$, the initial closures remain viable. Each
+closure enforces additional simple primes and spends part of the
+remaining 3-adic budget. The adaptive abundance search with that
+closure and $a\ge8d$ excludes these branches in 67 and 51,180 states,
+respectively.
+
+In total, $m$ has none of the divisors
+
+$$
+3,5,7,11,13,17,19,23,25,29,31,37,41,43,47,53,59,61,67,71,
+73,79,83,89,97,101,103,107,109,113,115,127,131,137,139,163,173,179.
+$$
+
+The fixed closure already rules out $m=1$ by its 2-adic cost.
+The least remaining odd $m$ is 149, so $a\ge1192$ in this branch,
+independently of the number of simple terminals. This lower bound
+leaves the branch open for larger exponents.
+
 
 ## Lower bound from primitive seed divisors
 
