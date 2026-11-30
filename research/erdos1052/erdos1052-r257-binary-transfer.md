@@ -8,14 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge13001,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge13000.
+u\ge15501,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge15500.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge13001\). The binary width gives
-\(a\ge\lfloor\log_2(257^{13001})\rfloor=104081\), which
-rounds to \(a\ge104088\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge15501\). The binary width gives
+\(a\ge\lfloor\log_2(257^{15501})\rfloor=124095\), which
+rounds to \(a\ge124104\) in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
 also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
@@ -134,8 +134,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge13001$
-forces at least 13000 units of valuation through simple
+Subtracting that single direct valuation from $u\ge15501$
+forces at least 15500 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -949,6 +949,14 @@ Their disjoint charges sum to at most \(u-1\).
 Thus the multiplicity of \(\ell\) in \(m\) is bounded
 as well, completing the bound on \(a\).
 
+In particular, at fixed \(u\) a sequence of
+prime-index layers with \(\ell\to\infty\) must have
+an unbounded number of vertices outside even its
+longest terminal-to-root path. With exactly two
+terminals, both arms must grow without bound,
+counting each arm up to their common vertex if
+they meet.
+
 ## Additional exclusions on the repeated exponent
 
 The [merged exponent reduction](https://github.com/lefttosolve2/open-math-agents/pull/49724)
@@ -1077,7 +1085,7 @@ It would give
 \(h_d\ge D_d\ge k\), contradicting the same bound on
 \(r^{j_d}\omega_d=Q_d/r^{h_d}\). Thus \(j_d\ge1\).
 
-If \(j_d\le13000\), then \(j_d<k\), so
+If \(j_d\le15500\), then \(j_d<k\), so
 \(r^{j_d}\omega_d\) is strictly within 1 of
 the odd integer \(r^{j_d}\). It lies between the same
 two consecutive powers of 2. Hence
@@ -1103,38 +1111,38 @@ For this check the selected forest may spend one extra
 2-adic unit in the static partition test. Its lower
 target is still covered by the same conservative tail
 factor. The widened check first exhausts the allocations
-through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-13000)
-cover the indices through 13,000.
+through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-15500)
+cover the indices through 15,500.
 
 The initial factor \(B\) already satisfies the same
-lower bound \(j_1\ge13001\), with degree \(k\).
+lower bound \(j_1\ge15501\), with degree \(k\).
 The degrees of all layers sum to \(e\) and their
 returns sum to \(e-u\), so \(\sum_{d\mid m} j_d=u\).
 Consequently
 
 \[
- u\ge13001\,\tau(m).
+ u\ge15501\,\tau(m).
 \]
 
 The 2-adic costs give a second divisor bound:
 
 \[
  \left\lfloor u\log_2(257/256)\right\rfloor
- \ge 74\tau(m)-1.
+ \ge 88\tau(m)-1.
 \]
 
-Put \(G=257/256\). The exact inequality \(G^{13001}>2^{73}F\)
+Put \(G=257/256\). The exact inequality \(G^{15501}>2^{87}F\)
 and \(\omega_d>1/F\) give
-\(r^{j_d}\omega_d>2^{8j_d+73}\) for each \(d>1\).
+\(r^{j_d}\omega_d>2^{8j_d+87}\) for each \(d>1\).
 Since its abundance exceeds one, the integer cost
-\(C_d\) is at least \(8j_d+74\). This estimate also
+\(C_d\) is at least \(8j_d+88\). This estimate also
 holds when the exact rounding formula for \(C_d\) no
 longer applies. The initial factor contributes
-\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+73\).
+\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+87\).
 Summing and using the full simple forest's cost
 \(\lfloor\log_2(r^u)\rfloor\) gives the displayed
-inequality. The divisor bound above gives \(u\ge26002\)
-and \(a\ge208168\) when \(m>1\), and \(u\ge39003\)
+inequality. The divisor bound above gives \(u\ge31002\)
+and \(a\ge248200\) when \(m>1\), and \(u\ge46503\)
 when \(m\) is composite.
 
 When \(u<k\), every layer permits exact rounding, since
@@ -1309,15 +1317,15 @@ Writing \(t=\tau(m)\), let \(g_X\) and \(J_X\) denote
 the second and third columns. Their contribution is
 
 \[
- u\ge13001t+(J_X-13001)\max(0,t-g_X).
+ u\ge15501t+(J_X-15501)\max(0,t-g_X).
 \]
 
 The cost bound also gains
-\(52\max(0,t-g_X)\) units above \(74t-1\) whenever the number of
+\(38\max(0,t-g_X)\) units above \(88t-1\) whenever the number of
 layers exceeds the number of visible components.
 With at least five layers, one layer avoids the visible
 components in every cutoff configuration. This gives
-\(u\ge4\cdot13001+22225=74229\) even at the
+\(u\ge4\cdot15501+22225=84229\) even at the
 4,840 cutoff, which has four visible components.
 
 ### A joint check for two repeated-seed layers
@@ -1471,7 +1479,7 @@ full period. Thus each displayed class requires at
 least two repeated roots and at least five dyadic
 units in the simple repeated forest.
 
-## Excluding deficits through 13,000
+## Excluding deficits through 15,500
 
 The static partition check leaves two allocations for
 \(5342\le u\le5467\), both with \(u=5342\). They share the
@@ -1518,16 +1526,22 @@ require 16,842,751. At deficit 8,578 and cutoff
 Each requirement follows by exhausting the corresponding
 forest with the shared prime forbidden.
 
+At cutoff 4,840 there are two more collisions. At
+deficit 13,113 the complement needs all three of
+2,147,483,647, 2,164,293,631 and 4,311,744,511.
+The selected forest needs at least one of the three.
+At 13,504 both forests need 131,071.
+
 Outside the collision cases, the exact prefix test leaves
-90 allocations. The same abundance search excludes each
+121 allocations. The same abundance search excludes each
 on the indicated side. A new supplier of the designated
 prefix prime must also meet that prefix's lower bound.
 
 | Prefix cutoff | Excluded on the complement | Excluded on the selected side |
 |---|---|---|
-| 5,056 | 5547, 7957, 8143, 8925, 9111, 9423, 9609 | 5733, 8348, 8534, 9814, 10000, 12224, 12410, 12615, 12801 |
-| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237, 9423, 9609, 9814, 10312, 10703, 12489 | 5468, 5733, 6045, 7254, 8143, 8534, 9111, 10000, 10126, 11023, 11201, 11521, 11912, 12224, 12410, 12615, 12801, 12987 |
-| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854, 9423, 9467, 9787, 10312, 10356, 10659, 10676, 11201, 11565, 11868, 12232, 12481, 12757 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379, 9743, 9992, 11023, 11548, 11912, 12437, 12801, 12845 |
+| 5,056 | 5547, 7957, 8143, 8925, 9111, 9423, 9609, 13690, 14081 | 5733, 8348, 8534, 9814, 10000, 12224, 12410, 12615, 12801, 13113, 13299, 13876, 14267 |
+| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237, 9423, 9609, 9814, 10312, 10703, 12489, 13690, 14081 | 5468, 5733, 6045, 7254, 8143, 8534, 9111, 10000, 10126, 11023, 11201, 11521, 11912, 12224, 12410, 12615, 12801, 12987, 13299, 13876, 14002, 14267, 14393, 14970, 15290, 15468 |
+| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854, 9423, 9467, 9787, 10312, 10356, 10659, 10676, 11201, 11565, 11868, 12232, 12481, 12757, 13370, 13690, 13734, 14054, 14579, 14926, 14943 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379, 9743, 9992, 11023, 11548, 11912, 12437, 12801, 12845, 13121, 13646, 14010, 14259, 14535, 14623, 15290, 15468 |
 
 For each index \(j\), the selected forest uses the
 widened window from \(T_R(j)/F\) to \(F T_R(j)\);
