@@ -869,15 +869,13 @@ targets are
 Here \(e\ge k\) and the separate bound on the actual binary
 transfer gives \(a\ge28040\). Put \(F=1+r^{-1024}\),
 which bounds \(1+r^{-k}\) uniformly in these phases.
-The verifier uses the strict upper targets \(T_R(j)\) and
-\(T_B(j)F\), and respective lower targets \(T_R(j)/F\)
-and \(T_B(j)/(1+2^{-28040})\). The prior static partition test
-remains valid with the enlarged \(X\) upper target. Its
-\(Y\) cost bound uses \(t\) rather than the ordinary
-origin's cost \(t+1\), since that earlier bound charged one
-unit to the repeated prime power itself. The tail factor
-\(1+257^{-2}\) in that test is still conservative, since
-it is at least \(1+r^{-k}\).
+This gives strict upper targets \(T_R(j)\) and \(T_B(j)F\),
+and respective lower targets \(T_R(j)/F\) and
+\(T_B(j)/(1+2^{-28040})\). The prior static partition test
+remains valid with these targets and cost \(t\) on the
+selected side. The verifier uses the wider windows and
+cost allowance in the next section, which also cover the
+initial factor \(B\).
 
 The [verifier](erdos1052-r257-binary-transfer.py) then
 exhausts all remaining allocations for \(1\le j\le3500\).
@@ -900,3 +898,76 @@ quotient \((r^e+1)/(r^k+1)>1\) supplies a simple root
 outside \(Y\), giving a strict inequality. Thus the cut
 index is strictly smaller than \(u\) unless \(e\) is a
 power of two.
+
+## A divisor bound for the repeated exponent
+
+Write \(e=km\) with \(k=2^{v_2(e)}\) and \(m\) odd. The
+valuation-ten exclusion gives \(k\ge2^{19}\). Factor
+the odd part of \(r^e+1\) into the initial factor
+\(B=(r^k+1)/2\) and the factors
+\(Q_d=\Phi_d(-r^k)\) for \(d\mid m,\ d>1\).
+These factors are pairwise coprime and squarefree, since
+all their primes occur to exponent one in \(n\). They
+give disjoint simple forests in the repeated group.
+
+For \(d>1\) put \(D_d=k\varphi(d)\) and write
+\(Q_d=r^{D_d}\omega_d\). The Möbius product and the
+same geometric-tail estimate as in (2), now with base
+\(r^k\), give
+
+\[
+ \frac{1}{1+r^{-k}}<\omega_d<1+r^{-k}.
+\]
+
+Let \(C_d\) be the 2-adic cost of the layer and \(h_d\)
+its total return at \(r\). Set \(j_d=D_d-h_d\). The
+layer's abundance is \(2^{C_d}/(r^{j_d}\omega_d)\),
+strictly between 1 and 2. If \(j_d\le0\), then
+\(r^{j_d}\omega_d<2\) forces \(C_d=1\). This would be
+a single simple prime \(q\) with \(q+1=2r^{h_d}\).
+It would give
+\(q/r^{h_d}=2-r^{-h_d}>1+r^{-k}\) since
+\(h_d\ge D_d\ge k\), contradicting the same bound on
+\(r^{j_d}\omega_d=Q_d/r^{h_d}\). Thus \(j_d\ge1\).
+
+If \(j_d\le3500\), then \(j_d<k\), so
+\(r^{j_d}\omega_d\) is strictly within 1 of
+the odd integer \(r^{j_d}\). It lies between the same
+two consecutive powers of 2. Hence
+\(C_d=1+\lfloor\log_2(r^{j_d})\rfloor\). For the selected
+layer \(Y\) and its simple complement \(X\) the targets
+now read
+
+\[
+ A_Y=\frac{T_R(j_d)}{\omega_d},\qquad
+ A_X=\frac{T_B(j_d)\omega_d}{(1+2^{-a})(1+r^{-e})}.
+\]
+
+In fact this rounding remains exact whenever
+\(j_d<k\,d/\operatorname{rad}(d)\), because the first
+nonzero term of the normalised Möbius product has
+exponent \(k\,d/\operatorname{rad}(d)\).
+
+The verifier checks these wider windows with the same
+prefixes. With \(F=1+r^{-1024}\), use upper targets
+\(F T_R(j_d),F T_B(j_d)\) and lower targets
+\(T_R(j_d)/F,\ T_B(j_d)/(F^2(1+2^{-28040}))\).
+For this check the selected forest may spend one extra
+2-adic unit in the static partition test. Its lower
+target is still covered by the same conservative tail
+factor. The widened check exhausts all allocations
+through \(j_d=3500\).
+
+The initial factor \(B\) already satisfies the same
+lower bound \(j_1\ge3501\), with degree \(k\).
+The degrees of all layers sum to \(e\) and their
+returns sum to \(e-u\), so \(\sum_{d\mid m} j_d=u\).
+Consequently
+
+\[
+ u\ge3501\,\tau(m).
+\]
+
+In particular, if \(e\) is not a power of 2 then
+\(u\ge7002\), which forces \(a\ge56056\) in its
+required congruence class.

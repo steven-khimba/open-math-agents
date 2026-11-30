@@ -40,7 +40,7 @@ def simple_abundance(primes):
     return prod(Fraction(p + 1, p) for p in primes)
 
 
-def low_partitions(cutoff, groups, child, supplier_minimum, limit, binary_slack=1):
+def low_partitions(cutoff, groups, child, supplier_minimum, limit, slack=1, extra_selected_cost=0):
     support = set().union(*groups)
     # Each listed tree is linked through simple successors. No edge crosses trees.
     for group in groups:
@@ -74,11 +74,13 @@ def low_partitions(cutoff, groups, child, supplier_minimum, limit, binary_slack=
         transfer = R**u
         width = transfer.bit_length()
         target = Fraction(2**width, transfer)
-        binary_target = (2 / target) * binary_slack
+        binary_target = (2 / target) * slack
+        selected_upper = target * slack
+        selected_cost = width + extra_selected_cost
         for repeated_side, repeated_low, binary_low, spent, special in allocations:
-            if spent > width or repeated_low >= target or binary_low >= binary_target:
+            if spent > selected_cost or repeated_low >= selected_upper or binary_low >= binary_target:
                 continue
-            tail = special * Fraction(cutoff + 1, cutoff)**(width - spent)
+            tail = special * Fraction(cutoff + 1, cutoff)**(selected_cost - spent)
             if repeated_low * Fraction(R*R + 1, R*R) * tail >= target:
                 survivors.append((u, repeated_side))
     return survivors
@@ -373,8 +375,8 @@ def verify_prefix_forest_exclusions(allocations):
         print(f"Excluded cutoff {cutoff}, u={u}, on the {side} side: {states} states, horizon {horizon}.")
 
 
-def verify_compulsory_cut():
-    """Screen the forest cut from (257**k + 1) / 2 for every k >= 1024."""
+def verify_repeated_layer_cuts():
+    """Screen the initial cut and the wider windows for individual layers."""
     sole = load_sole_branch()
     terminal_tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
     slack = 1 + Fraction(1, R**1024)
@@ -396,21 +398,21 @@ def verify_compulsory_cut():
     for cutoff, groups, child, supplier_minimum in PREFIXES:
         support = set().union(*groups)
         partitions = low_partitions(
-            cutoff, groups, child, supplier_minimum, TRANSFER_LIMIT, binary_slack=slack
+            cutoff, groups, child, supplier_minimum, TRANSFER_LIMIT, slack=slack, extra_selected_cost=1
         )
         for j, selected in partitions:
             complement_target, selected_target = transfer_targets(j)
             if j in (44, 889) or (cutoff, j) in COMPLEMENT_CASES:
                 primes = support - set(selected)
                 upper = complement_target * slack
-                lower = complement_target / binary_lower_factor
+                lower = complement_target / (slack**2 * binary_lower_factor)
             else:
                 primes = selected
-                upper = selected_target
+                upper = selected_target * slack
                 lower = selected_target / slack
             exclude_cut_row(cutoff, j, primes, upper, lower, child, supplier_minimum)
     print("Excluded the whole phase v_2(e)=10 in the three-prefix branch.")
-    print(f"All compulsory cut indices satisfy j >= {TRANSFER_LIMIT + 1}.")
+    print(f"All repeated-side layer deficits satisfy j >= {TRANSFER_LIMIT + 1}.")
 
 
 def verify():
@@ -436,7 +438,7 @@ def verify():
     verify_u889_exclusion()
     verify_prefix_forest_exclusions(allocations)
     print(f"All three prefixes require u >= {TRANSFER_LIMIT + 1}.")
-    verify_compulsory_cut()
+    verify_repeated_layer_cuts()
 
 
 if __name__ == "__main__":
