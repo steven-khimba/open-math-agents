@@ -1068,6 +1068,12 @@ Their disjoint charges sum to at most \(u-1\).
 Thus the multiplicity of \(\ell\) in \(m\) is bounded
 as well, completing the bound on \(a\).
 
+The bound on an individual prime index only uses
+the return budget of its own layer. Thus given a
+bound \(H\) on \(h_\ell\) and a bound \(K\) on the
+number of off-path vertices, the same finite tree
+bounds \(\ell\) independently of the global transfer.
+
 In particular, at fixed \(u\) a sequence of
 prime-index layers with \(\ell\to\infty\) must have
 an unbounded number of vertices outside even its
@@ -1075,6 +1081,104 @@ longest terminal-to-root path. With exactly two
 terminals, both arms must grow without bound,
 counting each arm up to their common vertex if
 they meet.
+
+### Both terminals are bounded at fixed layer return
+
+Fix a bound \(H\) on the layer return and take one of
+the finitely many rational targets
+\(T=2^{C_\ell-8\ell}r^{h_\ell+1}>1\) of the prime-index
+layer's abundance. Among finite unary prime paths
+with at most \(H\) units of return and abundance
+less than \(T\), there is an effective uniform gap
+\(\delta>0\) below \(T\).
+
+To find a gap, grow the tree of unary path prefixes,
+starting with abundance \(A=1\). At a prefix of
+abundance \(A<T\), retain a candidate next prime \(q\)
+only if
+
+\[
+ \frac{q+1}{q-1}\ge\frac{T+A}{2A}.
+\]
+
+There are finitely many choices at each prefix.
+If the test fails, the whole path starting at \(q\)
+has abundance at most \((q+1)/(q-1)\), so any such
+extension has abundance less than \((T+A)/2\).
+Every infinite retained path would have its next
+primes tend to infinity. The test then forces its
+abundance to tend to \(T\). After finitely many
+returns the path is pure, so its remaining abundance
+is irrational by the periodicity argument above.
+Since removing a finite prefix multiplies \(T\) by a
+rational factor, this is impossible. The prefix tree
+is finite, and the minimum of \((T-A)/2\) over its
+prefixes gives \(\delta\).
+
+In a two-terminal layer, take the arm from the smaller
+terminal up to but excluding any merge. Its abundance
+is at most \(T-\delta\). If the larger terminal is \(q\),
+its arm contributes at most \((q+1)/(q-1)\). Any common
+stem starts at the merge prime \(z\ge2q-1\), so it
+contributes at most \((z+1)/(z-1)\le q/(q-1)\).
+Even with the stem factor included, the total is at
+most \(T-\delta/2\) for all sufficiently large \(q\),
+with an explicit threshold. The actual abundance
+\(T/(1+256^{-\ell})\) exceeds this bound once \(\ell\)
+is large enough. This bounds both terminals effectively
+for return at most \(H\) and sufficiently large \(\ell\).
+For the remaining finitely many indices, every
+terminal is below the corresponding seed product.
+Together these give one effective bound for all
+prime indices at a given layer return budget.
+
+### A bound on the next gap of a limiting arm
+
+Suppose a fixed-transfer sequence of two-terminal
+prime-index layers with \(\ell\) tending to infinity
+has two infinite limiting paths. Remove the finite
+bottom prefixes up to the start of the eventual pure
+paths, whose starting primes are \(p_0,q_0\). Put
+\(X=\lim p_i/2^{S_i}\) and \(Y=\lim q_j/2^{T_j}\),
+where \(S_i,T_j\) are the cumulative dyadic costs.
+Then \(XY=R_0=2^J/r^m\) for integers \(J\) and \(m\ge1\).
+Indeed, the two pure tail abundances are
+\((p_0+1)/X\) and \((q_0+1)/Y\). Including the
+finite prefixes, their combined numerator is
+\(2^B r^H\) with \(H\le h_\ell\) along the sequence,
+by telescoping the prime recurrences. The layer
+target has odd part \(r^{h_\ell+1}\) after passing to
+a subsequence with constant \(h_\ell\). A merge
+and its upper stem, if present, tend to abundance
+one, since the merge prime tends to infinity.
+
+Let \(Z_i=R_0/(p_i/2^{S_i})\) and let
+\(b_i=S_{i+1}-S_i\). For all sufficiently large
+\(i\), the reduced fraction for \(Z_i\) has an even
+numerator and denominator \(D_i=r^m p_i\), and
+\(q_0-1<Z_i<q_0\). The geometric tail estimate gives
+\(0<Y-Z_i\le C2^{-S_i-b_i}\) for a fixed \(C>0\).
+Let \(N_i=\operatorname{ord}_{D_i q_0}(2)\).
+The repeating binary block of \(q_0-Z_i\) of length
+\(N_i\) ends in a one, since the block integer
+\((q_0-Z_i)(2^{N_i}-1)\) is odd.
+Its distance from any dyadic grid point at precision
+\(N_i\) is at least \(1/(D_i2^{N_i})\).
+
+If \(S_i+b_i>N_i+\log_2(CD_i)\), the first
+\(N_i\) binary digits of \(q_0-Y\) therefore equal
+that repeating block. The one in position \(N_i\)
+requires a partner path prime
+\(q_0+(2^{N_i}-1)Z_i\), by the pure path formula.
+It is a multiple of \(q_0\) greater than \(q_0\),
+which is impossible. Thus
+\[
+ S_i+b_i\le N_i+\log_2(CD_i).
+\]
+This rules out sufficiently large individual gaps,
+regardless of the current gap on the other arm.
+Both paths can still have infinitely many smaller
+gaps.
 
 ### The last steps of two disjoint binary paths
 
@@ -1195,7 +1299,7 @@ After division by \(2^b r^h\), continue with
 precision 33.
 
 The verifier also checks the larger return budget
-of seven without assuming that both roots are 1
+of ten without assuming that both roots are 1
 modulo 5. Their product is still 1 modulo 5, so
 their residues are \((1,1)\), \((2,3)\) or \((3,2)\).
 Start with both possible root residues 1 and 17
@@ -1207,18 +1311,28 @@ residue modulo 5 from
  q\equiv(p+1)2^{-(b+h)}\pmod5.
 \]
 It keeps residues 1, 2 and 3. It transports the
-allowed residues modulo 7, 11 and 13 from the
+allowed residues modulo 7, 11, 13, 17 and 31 from the
 deepest visible node up each path, applying the
 seed product tests to a common class of \(\ell\)
-modulo 15. When the remaining binary precision
+modulo 15. Those moduli all divide \(2^{120}-1\).
+A visible vertex cannot be zero modulo any of
+them since it exceeds 223. A residue of minus
+one would force another odd factor of the
+successor, since the unary child also exceeds
+223 and the repeated base is 257. Even the
+deepest visible vertex has a unary step left,
+as each decoded edge uses at least one bit
+and the decoder stops with at least one bit.
+When the remaining binary precision
 hides the next cost, the decoder leaves that edge
 unexamined. This only enlarges the candidate set.
-Both unordered root modes exhaust by precision 62.
-Thus, for \(\ell>7\), if the first 62 edges of both
+The \((2,3)\) mode exhausts by precision 47 and
+the \((1,1)\) mode by precision 85.
+Thus, for \(\ell>10\), if the first 85 edges of both
 arms are unary and their vertices exceed 223,
-they must return at least eight units altogether.
+they must return at least eleven units altogether.
 Such layers are disjoint, so there can be at most
-\(\lfloor (u-1)/8\rfloor\) of them.
+\(\lfloor (u-1)/11\rfloor\) of them.
 
 At fixed \(u\), both arms grow without bound as
 \(\ell\) increases in the two-terminal case. Their
@@ -1244,6 +1358,78 @@ these residues backwards to 4 or 7, since the
 forward map of the block is \(q\mapsto2^{16}q-255\).
 Within the next three inverse doubling steps,
 both residues hit \(-1\) modulo 11.
+
+### At least seven units near a merge
+
+Suppose a prime-index layer with \(\ell\ge19\) has
+one seed root and exactly two arms meeting at one
+merge. Assume the stem, the merge prime and the
+first 119 unary edges on both downward arms have
+all their vertices above 223. This region must
+return at least seven units at 257.
+
+For the [exact check](erdos1052-r257-binary-transfer.py),
+the root starts at \((2^{8\ell}+1)/r\).
+At a node down the stem write its exact value as
+\((2^{8\ell-S}+n)/D\), where \(D\) is a power of
+\(r\) and \(S\) is the dyadic cost already spent.
+The next cost is \(b=v_2(n+D)\), provided
+\(8\ell-S>b\). For each candidate return \(h\) with
+\(b+h\) odd, update to
+\[
+ S'=S+b,\qquad n'=(n+D)/2^b,\qquad D'=D r^h .
+\]
+At a unary step the updated value is the next
+prime. At the merge it is the product of the
+two arm roots. The verifier tries both options
+at every step within a budget of six.
+
+Moduli 5, 7, 11, 13 and 17 restrict the common
+index class modulo 15. In the three known
+support configurations, 19 already supplies 5
+and 223 supplies 7, while 11, 13 and 17 are absent.
+As a result a stem prime cannot be zero or minus
+one modulo any of these moduli. For the merge
+option, the two arm roots must multiply to
+\(n'/D'\) modulo \(2^{119}\). The last assertion
+uses \(S'+119\le 8\ell\), checked for every
+candidate. Their residues at the odd moduli
+must multiply to the updated exact residue for
+the same index class. The unary pair decoder
+lifts these conditions bit by bit, trying every
+admissible return on the two arms. Ten stem
+states pass the residue checks and the verifier
+exhausts all 80 merge and root-residue cases.
+
+At fixed \(u\) the size and length hypotheses
+hold for all sufficiently large \(\ell\) with this
+two-terminal shape, since both arms grow without
+bound. The budget of six is a restriction on
+the inspected region, independent of charges
+elsewhere in the layer.
+
+Consequently there is an absolute effective bound
+on the prime index of any layer with at most two
+terminals and at most six return units. A one-terminal
+layer is a path. In a two-terminal layer with large
+prime index, the disjoint and merged checks exclude
+the case where both arms have sufficiently long
+prefixes above 223. Otherwise one arm has at most
+119 vertices above the cutoff and at most
+\(\pi(223)=48\) at or below it. The other arm,
+extended through a merge if present, then gives a
+path with at most 167 vertices off it. The finite prefix
+argument with layer return at most six bounds its
+prime index independently of the global transfer.
+If every prime-index layer has this property and
+the global transfer is fixed, the prime-power
+obstruction also bounds each multiplicity, giving
+an effective bound on \(a\).
+
+For fixed \(u\), if \(M\) of the sufficiently large
+prime-index layers have two merging arms and \(D\)
+have two disjoint arms, the disjoint charge accounting
+gives \(7M+11D\le u-1\).
 
 ### A bound on the unary stem above a merge
 

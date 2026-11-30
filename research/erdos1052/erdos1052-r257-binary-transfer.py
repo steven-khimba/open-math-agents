@@ -1,6 +1,7 @@
 """Check binary transfers in the three sole-257 prefixes of PR 97724."""
 
 from fractions import Fraction
+from functools import lru_cache
 from importlib.util import module_from_spec, spec_from_file_location
 from itertools import combinations, product
 from math import ceil, floor, isqrt, prod
@@ -672,6 +673,7 @@ def decoded_binary_prefixes(prime_residue, precision, return_budget, root_mod5):
             ))
 
 
+@lru_cache(maxsize=100000)
 def binary_prefix_root_residues(edges, modulus):
     allowed = set(range(1, modulus - 1))
     residues = allowed
@@ -681,23 +683,25 @@ def binary_prefix_root_residues(edges, modulus):
     return residues
 
 
-def lift_binary_prefixes(return_budget, depth, root_residues_mod5):
-    primes = (7, 11, 13)
-    classes = (1, 2, 4, 7, 8, 11, 13, 14)
-    seed_residues = {
-        prime: {
-            index: (pow(2, 8 * index, prime) + 1) * pow(R, -1, prime) % prime
-            for index in classes
-        }
-        for prime in primes
+@lru_cache(maxsize=100000)
+def binary_pair_products(left, right, prime):
+    return {
+        x * y % prime
+        for x in binary_prefix_root_residues(left, prime)
+        for y in binary_prefix_root_residues(right, prime)
     }
-    lifts = {1, 17}  # Both root classes that are 1 modulo 16.
-    for precision in range(6, depth + 1):
+
+
+def lift_unary_pair(return_budget, depth, root_residues_mod5, numerator, denominator,
+                    odd_products, classes, first_precision, first_residues):
+    """Lift a pair whose dyadic product and odd-modulus target tables are known."""
+    lifts = set(first_residues)
+    for precision in range(first_precision + 1, depth + 1):
         modulus = 2**precision
         next_lifts = set()
         for old in lifts:
             for p in (old, old + modulus // 2):
-                q = pow(R * p, -1, modulus)
+                q = numerator * pow(denominator * p, -1, modulus) % modulus
                 for left, charge_p in decoded_binary_prefixes(
                     p, precision, return_budget, root_residues_mod5[0]
                 ):
@@ -705,21 +709,90 @@ def lift_binary_prefixes(return_budget, depth, root_residues_mod5):
                         q, precision, return_budget - charge_p, root_residues_mod5[1]
                     ):
                         surviving = set(classes)
-                        for prime in primes:
-                            products = {
-                                x * y % prime
-                                for x in binary_prefix_root_residues(left, prime)
-                                for y in binary_prefix_root_residues(right, prime)
-                            }
+                        for prime, target in odd_products.items():
+                            products = binary_pair_products(left, right, prime)
                             surviving = {
-                                index for index in surviving if seed_residues[prime][index] in products
+                                index for index in surviving if target[index] in products
                             }
                             if not surviving:
                                 break
                         if surviving:
                             next_lifts.add(p)
         lifts = next_lifts
+        if not lifts:
+            break
     return lifts
+
+
+def lift_binary_prefixes(return_budget, depth, root_residues_mod5):
+    primes = (7, 11, 13, 17, 31)
+    classes = (1, 2, 4, 7, 8, 11, 13, 14)
+    assert all(pow(2, 120, prime) == 1 for prime in primes)
+    seed_residues = {
+        prime: {
+            index: (pow(2, 8 * index, prime) + 1) * pow(R, -1, prime) % prime
+            for index in classes
+        }
+        for prime in primes
+    }
+    return lift_unary_pair(
+        return_budget, depth, root_residues_mod5, 1, R, seed_residues, classes, 5, (1, 17)
+    )
+
+
+def verify_merged_binary_paths():
+    """Check all six-unit prefixes for one stem ending at a fork."""
+    primes = (7, 11, 13, 17)
+    classes = (1, 2, 4, 7, 8, 11, 13, 14)
+    depth = 119
+    assert all(pow(2, 120, prime) == 1 for prime in (*primes, 5))
+    assert all({11, 13, 17}.isdisjoint(set.union(*components)) for _, components, _, _ in PREFIXES)
+
+    def residue(numerator, denominator, spent, index, modulus):
+        return (pow(2, 8 * index - spent, modulus) + numerator) * pow(denominator, -1, modulus) % modulus
+
+    # Actual node = (2**(8*index-spent) + numerator) / denominator.
+    stack = [(1, R, 0, 6, classes)]
+    stems = 0
+    forks = 0
+    while stack:
+        numerator, denominator, spent, remaining, possible = stack.pop()
+        if residue(numerator, denominator, spent, 1, 5) not in (1, 2, 3):
+            continue
+        eligible = tuple(
+            index for index in possible
+            if all(residue(numerator, denominator, spent, index, p) not in (0, p-1) for p in primes)
+        )
+        if not eligible:
+            continue
+        stems += 1
+        assert stems <= 10
+        cost = twos(numerator + denominator)
+        next_spent = spent + cost
+        assert next_spent + depth <= 8 * 19
+        next_numerator = (numerator + denominator) >> cost
+        for charge in range((1 - cost) % 2, remaining + 1, 2):
+            next_denominator = denominator * R**charge
+            next_remaining = remaining - charge
+            stack.append((next_numerator, next_denominator, next_spent, next_remaining, eligible))
+            targets = {
+                prime: {
+                    index: residue(next_numerator, next_denominator, next_spent, index, prime)
+                    for index in eligible
+                }
+                for prime in primes
+            }
+            mod5 = residue(next_numerator, next_denominator, next_spent, 1, 5)
+            for left in (1, 2, 3):
+                for right in range(left, 4):
+                    if left * right % 5 == mod5:
+                        forks += 1
+                        assert not lift_unary_pair(
+                            next_remaining, depth, (left, right),
+                            next_numerator, next_denominator, targets, eligible, 1, (1,)
+                        )
+    assert (stems, forks) == (10, 80)
+    print("Verified the merged binary paths with up to six returns.")
 
 
 def verify_binary_suffixes():
@@ -744,8 +817,8 @@ def verify_binary_suffixes():
             )
         }
         assert lifts == expected
-    assert not lift_binary_prefixes(7, 62, (1, 1))
-    assert not lift_binary_prefixes(7, 62, (2, 3))
+    assert not lift_binary_prefixes(10, 85, (1, 1))
+    assert not lift_binary_prefixes(10, 47, (2, 3))
 
     low_digits = -pow(R, -1, 2**20) % 2**20
     assert [i for i in range(20) if low_digits >> i & 1] == [*range(8), *range(16, 20)]
@@ -759,7 +832,8 @@ def verify_binary_suffixes():
     for _ in range(3):
         possible = {(q + 1) * inverse_two % 11 for q in possible} & allowed
     assert not possible
-    print("Verified the modular restrictions on binary suffixes with up to seven returns.")
+    print("Verified the modular restrictions on disjoint binary paths with up to ten returns.")
+    verify_merged_binary_paths()
 
 
 def verify_layer_collisions(survivors):
