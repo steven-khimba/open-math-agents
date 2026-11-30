@@ -293,3 +293,195 @@ now gives an infinite simple forest in any infinite family
 of bounded reciprocal mass, with limiting total odd
 abundance exactly 2 including the surviving repeated
 prime-power factors.
+
+## The reciprocal mass must come from even exponents
+
+The even-exponent repeated bases already satisfy a version of
+(1). Write $E$ for the odd primes with positive even exponent
+in $n$ and $U$ for the repeated odd primes with odd exponent,
+so $R=E\sqcup U$. Use $M_E,Q_E$ and $M_U,Q_U$ with the same
+definitions as for $R$. For every fixed $0<\delta\le1$ there
+are constants $b_\delta>0$, $A'_\delta$ and $X'_\delta$ such
+that, if $a\ge A'_\delta$, $X\ge X'_\delta$ is a power of two
+and there are no repeated odd primes through $X$, some
+$\lfloor X^{1/16}\rfloor\le z\le a^{1/8}$ satisfies
+$$
+Q_E(z)\ge b_\delta(\log z)^{1-\delta}(\log X)^\delta.
+\tag{5}
+$$
+In particular, as $a$ and the least repeated odd prime $r$
+grow,
+$$
+\sum_{\substack{p\le a^{1/8}\\p\text{ odd}\\
+                 v_p(n)>0\text{ even}}}\frac1p
+\ge \tfrac12\log\log r-O(1).
+\tag{6}
+$$
+For an escaping sequence $a,r\to\infty$, any fixed
+$0<\epsilon<1/2$ also gives scales $z\to\infty$ with
+$z\le a^{1/8}$ and $M_E(z)\ge(1/2-\epsilon)\log\log z$,
+by taking $\delta=2\epsilon$ in (5). In every family with
+bounded reciprocal mass of the even-exponent repeated bases,
+the least repeated odd prime is bounded for sufficiently
+large $a$. The reciprocal mass of the odd-exponent repeated
+bases may be unbounded in this hypothesis.
+
+### Sifting all bases with odd exponent
+
+Let $P$ be a large power of two and
+$z=\lfloor P^{1/16}\rfloor$. Consider odd primes $p\in[P,2P)$
+with odd exponent $e_p$ in $n$, including the simple primes.
+The exact balance implies that each odd prime $q\le z$ outside
+$R$ divides at most one of the odd-component successors
+$p^{e_p}+1$. Indeed its exponent in $n$ is either zero or one.
+Since $p+1\mid p^{e_p}+1$, at most $z$ primes in the block
+are exceptions to the condition that $p+1$ avoid all $q\le z$
+outside $R$. Also $p>z$. Thus, apart from those exceptions,
+$D=p+1$ satisfies the sieve condition for $D(D-1)$.
+The sieve with two distinct residues, now with $B=1$ and
+$Y=2P$, gives a reciprocal sum over the entire block bounded by
+$$
+\frac{393216 Q_R(z)}{(\log P)^2}+\frac{z^4+z}{P}
+\le \frac{500000 Q_R(z)}{(\log P)^2}
+\tag{7}
+$$
+for large $P$. As in (3), the threshold is absolute.
+
+### Preventing growth from odd exponents alone
+
+Suppose for every power of two $X\le P\le a^2$ the value
+$Q_E(\lfloor P^{1/16}\rfloor)$ is smaller than
+$b_\delta(\log P)^{1-\delta}(\log X)^\delta$.
+Choose $b_\delta$ small enough that
+$$
+500000e^4 b_\delta
+\left(\frac1{\log X}+\frac1{\delta\log 2}\right)<\eta/8
+\qquad(X\ge2).
+\tag{8}
+$$
+Whenever $M_U(z)\le 1$ at the sieve scale $z$,
+$Q_R(z)=Q_E(z)Q_U(z)\le e^4 Q_E(z)$. By (7) and the
+same geometric-scale summation as in (4), any collection of
+blocks from $X$ through $a^2$ with $M_U(z)\le1$ in each
+has total odd-exponent reciprocal sum less than $\eta/8$.
+
+Now $M_U(X)=0$. If there were a first prime $t\le a^2$ with
+$M_U(t)>1$, every block from $X$ up to and including the one
+containing $t$ would have sieve scale $z<P\le t$. Thus its
+sieve scale precedes the first crossing, and $M_U(z)\le1$.
+The block sum would then give $M_U(t)<\eta/8$, a contradiction.
+So all the blocks meet this hypothesis, and odd-exponent
+bases in $(X,a^2]$ contribute less than $\eta/8$ in log
+abundance.
+
+Above $a^2$ the odd-exponent bases contribute at most
+$(a+1)/a^2$ by the 2-adic balance. The even-exponent bases
+above $X$ contribute at most $1/X$ from their squared
+denominators. These two terms sum to less than $\eta/8$ for
+large $a,X$. There are no repeated bases through $X$, so the
+visible pure forest again requires a tail of at least
+$\eta/4$. This is impossible under the assumed bounds on
+$Q_E$. Taking $\log P\ge\log z$ at a violating scale proves
+(5). If $X>a^2$, the block sum is empty and the same abundance
+contradiction applies. The greatest power of two below $r$
+gives (6) from $\delta=1$ and $\log Q_E\le2M_E+2$.
+
+## Arbitrarily high divisibility of the repeated exponents
+
+Fix $s\ge0$ and let $H_s$ consist of the odd primes whose
+positive exponents in $n$ are divisible by $2^{s+1}$.
+Let $L_s=R\setminus H_s$. For large $a$ and large least
+repeated odd prime $r$,
+$$
+M_{H_s}(a^{1/8})\ge
+\frac{\log\log r}{1+2^s}-O_s(1).
+\tag{9}
+$$
+In particular, in a sequence where the least repeated odd
+prime tends to infinity, the reciprocal mass carried by
+exponents divisible by any prescribed power of two must
+tend to infinity. A family in which the positive odd
+exponents have bounded $2$-adic valuations therefore has
+a uniform bound on the least repeated odd prime for large
+$a$.
+
+For $0\le j\le s$, let $d=2^j$ and consider a base $p$ with
+$v_2(e_p)=j$. Its successor $p^{e_p}+1$ is divisible by
+$p^d+1$. Apply the sieve to $F(u)=u(u^d+1)$. At each odd
+prime $q$ the number of roots is
+$$
+\nu_j(q)=1+d\,\mathbf{1}_{q\equiv1\pmod{2d}}.
+$$
+Indeed, in the cyclic group of order $q-1$, the equation
+$u^d=-1$ has $d$ roots if $2d\mid q-1$ and none otherwise.
+The additional root is zero. With $g_j(q)=\nu_j(q)/q$, one
+has $g_j(q)\le2/3$ for every odd $q$. The quadratic sieve
+proof carries over with this density: the Chinese
+remainder theorem gives multiplicative root counts,
+the diagonal form is unchanged with $h_j(q)=1/g_j(q)-1$,
+and the error is still at most $z^4$ since
+$\nu_j([u,v])\le\nu_j(u)\nu_j(v)$ for the squarefree moduli.
+
+For clarity, the sieve denominator with no exclusions
+satisfies $G_{j,\varnothing}(z)\gg_j(\log z)^2$.
+Choose independently each odd prime $q\le w=z^\kappa$
+with probability $g_j(q)$, and let $D$ be their product.
+Its probability at a squarefree $D$ is
+$\prod_{q\le w,\ q\text{ odd}}(1-g_j(q))/h_j(D)$.
+By the prime estimate
+$\sum_{q\le w}(\log q)/q=O(\log w)$, the expected value
+of $\log D$ is $O_j(\log w)$. Choose a fixed
+$\kappa=\kappa_j>0$ small enough that this is at most
+$\frac12\log z$. Markov's inequality puts probability at
+least $1/2$ on $D\le z$. Meanwhile
+$$
+\sum_{\substack{q\le w\\q\text{ odd}}} g_j(q)
+=\sum_{\substack{q\le w\\q\text{ odd}}}\frac1q
+ +d\sum_{\substack{q\le w\\q\equiv1\pmod{2d}}}\frac1q
+=2\log\log w+O_j(1)
+$$
+by [Mertens' theorem for arithmetic progressions](https://people.math.carleton.ca/~williams/papers/pdf/057.pdf)
+and $\varphi(2d)=d$. The reciprocal of the normalising
+product is at least $\exp(\sum g_j(q))\gg_j(\log z)^2$.
+Summing the probabilities on $D\le z$ proves the claim.
+
+Splitting the moduli into their parts inside and outside
+$R$ gives, just as before,
+$$
+G_{j,R}(z)\ge G_{j,\varnothing}(z)
+ \prod_{\substack{q\le z\\q\in R}}(1-g_j(q)).
+$$
+The logarithm of the reciprocal product is at most
+$(1+2^s) M_R(z)+O_s(1)$, by $g_j(q)\le(1+2^s)/q$,
+$g_j(q)\le2/3$, and the convergence of $\sum_q q^{-2}$.
+For primes $p\in[P,2P)$ at $z=\lfloor P^{1/16}\rfloor$,
+the condition that $p^d+1$ avoid the odd primes at most $z$
+outside $R$ fails for at most $z$ such bases: each such
+divisor uses the unique available valuation at a simple
+prime. The sieve, including these exceptions, bounds the
+reciprocal sum of bases with $v_2(e_p)=j$ in the block.
+Summing over $0\le j\le s$, the bound is
+$$
+C_s\,\frac{\exp((1+2^s)M_R(z))}{(\log P)^2},
+\tag{10}
+$$
+for a constant $C_s$ and sufficiently large $P$.
+
+Now take $X$ to be the greatest power of two below $r$,
+and write $B=M_{H_s}(a^{1/8})$. For blocks
+$X\le P\le a^2$, one has $M_{H_s}(z)\le B$. For any such
+blocks with $M_{L_s}(z)\le1$, summing (10) bounds their
+total reciprocal mass in classes $j\le s$ by
+$$
+C'_s\frac{\exp((1+2^s)B)}{\log X}
+$$
+for a constant $C'_s$. If this is smaller than $\eta/8$,
+there is no first prime at most $a^2$ where $M_{L_s}$
+crosses 1. Every block through a putative crossing has
+sieve scale below it and their sum contradicts the
+crossing. So the bound applies to all blocks through
+$a^2$. Bases above $a^2$ cost at most $(a+1)/a^2$ in log
+abundance, and the bases in $H_s$ above $X$ cost at most
+$1/X$. Since the pure prefix through $X$ requires at
+least $\eta/4$ in log tail for large $a$, this proves that
+$C'_s\exp((1+2^s)B)/\log X\ge\eta/8$. This gives (9).
