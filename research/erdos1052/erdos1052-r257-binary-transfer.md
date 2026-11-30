@@ -8,14 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge5001,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge5000.
+u\ge5342,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge5341.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge5001\). The binary width gives
-\(a\ge\lfloor\log_2(257^{5001})\rfloor=40036\), which
-rounds to \(a\ge40040\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge5342\). The binary width gives
+\(a\ge\lfloor\log_2(257^{5342})\rfloor=42766\), which
+rounds to \(a\ge42776\) in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
 also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
@@ -123,8 +123,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge5001$
-forces at least 5000 units of valuation through simple
+Subtracting that single direct valuation from $u\ge5342$
+forces at least 5341 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -883,7 +883,7 @@ cost allowance in the next section, which also cover the
 initial factor \(B\).
 
 The [verifier](erdos1052-r257-binary-transfer.py) then
-exhausts all remaining allocations for \(1\le j\le5000\).
+exhausts all remaining allocations for \(1\le j\le5341\).
 In particular \(j=44\) is checked with the unrestricted
 terminal bound on the complement, and \(j=889\) is checked
 anew at all three cutoffs with the enlarged upper target.
@@ -935,7 +935,7 @@ It would give
 \(h_d\ge D_d\ge k\), contradicting the same bound on
 \(r^{j_d}\omega_d=Q_d/r^{h_d}\). Thus \(j_d\ge1\).
 
-If \(j_d\le5000\), then \(j_d<k\), so
+If \(j_d\le5341\), then \(j_d<k\), so
 \(r^{j_d}\omega_d\) is strictly within 1 of
 the odd integer \(r^{j_d}\). It lies between the same
 two consecutive powers of 2. Hence
@@ -961,39 +961,39 @@ For this check the selected forest may spend one extra
 2-adic unit in the static partition test. Its lower
 target is still covered by the same conservative tail
 factor. The widened check exhausts all allocations
-through \(j_d=5000\). The first remaining index in the
-static partition test is 5112, at cutoff 3528.
+through \(j_d=5341\). The next index, 5342, remains
+open at cutoff 4840.
 
 The initial factor \(B\) already satisfies the same
-lower bound \(j_1\ge5001\), with degree \(k\).
+lower bound \(j_1\ge5342\), with degree \(k\).
 The degrees of all layers sum to \(e\) and their
 returns sum to \(e-u\), so \(\sum_{d\mid m} j_d=u\).
 Consequently
 
 \[
- u\ge5001\,\tau(m).
+ u\ge5342\,\tau(m).
 \]
 
 The 2-adic costs give a second divisor bound:
 
 \[
  \left\lfloor u\log_2(257/256)\right\rfloor
- \ge 29\tau(m)-1.
+ \ge 31\tau(m)-1.
 \]
 
-Put \(G=257/256\). The exact inequality \(G^{5001}>2^{28}F\)
+Put \(G=257/256\). The exact inequality \(G^{5342}>2^{30}F\)
 and \(\omega_d>1/F\) give
-\(r^{j_d}\omega_d>2^{8j_d+28}\) for each \(d>1\).
+\(r^{j_d}\omega_d>2^{8j_d+30}\) for each \(d>1\).
 Since its abundance exceeds one, the integer cost
-\(C_d\) is at least \(8j_d+29\). This estimate also
+\(C_d\) is at least \(8j_d+31\). This estimate also
 holds when the exact rounding formula for \(C_d\) no
 longer applies. The initial factor contributes
-\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+28\).
+\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+30\).
 Summing and using the full simple forest's cost
 \(\lfloor\log_2(r^u)\rfloor\) gives the displayed
 inequality. In particular, if \(e\) is not a power of 2,
-then \(\tau(m)\ge2\) and \(G^{10134}<2^{57}\) gives
-\(u\ge10135\). It follows that \(a\ge81144\) in its
+then \(\tau(m)\ge2\) and \(G^{10845}<2^{61}\) gives
+\(u\ge10846\). It follows that \(a\ge86840\) in its
 required congruence class.
 
 When \(u<k\), every layer permits exact rounding, since
@@ -1051,20 +1051,20 @@ Writing \(t=\tau(m)\), let \(g_X\) and \(J_X\) denote
 the second and third columns. Their contribution is
 
 \[
- u\ge5001t+(J_X-5001)\max(0,t-g_X).
+ u\ge5342t+(J_X-5342)\max(0,t-g_X).
 \]
 
 The cost bound also gains
-\(97\max(0,t-g_X)\) units above \(29t-1\) at cutoffs
-5,056 and 4,840, and \(9\max(0,t-g_X)\) at 3,528.
+\(95\max(0,t-g_X)\) units above \(31t-1\) at cutoffs
+5,056 and 4,840, and \(7\max(0,t-g_X)\) at 3,528.
 For example, five layers require
-\(\lfloor u\log_2 G\rfloor\ge162\) in all three
-prefixes, so \(u\ge28803\).
+\(\lfloor u\log_2 G\rfloor\ge168\) in all three
+prefixes, so \(u\ge29870\).
 
 ### A joint check for two repeated-seed layers
 
 If \(m>1\) and \(u\le15002\), the bound
-\(u\ge5001\,\tau(m)\) forces \(\tau(m)=2\). Thus
+\(u\ge5342\,\tau(m)\) forces \(\tau(m)=2\). Thus
 \(m\) would be prime and there would be just the initial
 factor and one other cyclotomic factor. Since
 \(u<2^{19}\le k\), both layer indices round exactly.
@@ -1078,7 +1078,7 @@ Their visible supports must also be disjoint and have
 union equal to the visible repeated-side support in the
 ordinary binary-transfer partition. The verifier forms
 all such pairs from the wider cut windows. It uses
-\(j_i\ge5001\), the stronger bound for a layer with no
+\(j_i\ge5342\), the stronger bound for a layer with no
 visible primes where applicable, and both equalities
 above. It excludes each remaining pair by exhausting
 one of its two cut allocations. At the 4,840 cutoff
@@ -1088,3 +1088,99 @@ binary forest, which has an empty visible support.
 
 Consequently \(m>1\) forces \(u\ge15003\) and therefore
 \(a\ge120120\) in the phase \(a\equiv8\pmod{16}\).
+
+### A repeated-seed root needs an ordinary child
+
+Put \(v=v_2(e)\). A simple root \(q\mid r^e+1\) has
+\(v_2(\operatorname{ord}_q(r))=v+1\), since the order
+divides \(2e\) and does not divide \(e\). Hence
+\(q\equiv1\pmod{2^{v+1}}\). In particular when \(v\ge19\),
+its successor has 2-adic valuation exactly one.
+
+If that root were a terminal, write \(q=2r^h-1\).
+Here \(h>0\). The root congruence gives
+\(2^v\mid r^h-1\). Since \(r=257\equiv1\pmod4\) and
+\(v_2(r-1)=8\), lifting the exponent gives
+\(v_2(r^h-1)=8+v_2(h)\). Consequently \(h\) is a positive
+multiple of \(2^{v-8}\).
+
+Write \(e=th+s\) with \(0\le s<h\). Reduction modulo
+\(q\) gives \(q\mid 2^t+r^s\), since \(2r^h\equiv1\) and
+\(r^e\equiv-1\). This positive multiple of \(q\) is at
+least \(2r^h-1\). Thus
+\(2^t\ge2r^h-1-r^s>r^h>2^{8h}\), giving \(e>8h^2\).
+Together the two bounds imply
+
+\[
+ e>2^{2v-13},\qquad m=e/2^v>2^{v-13}.
+\]
+
+In particular no repeated-seed root can be terminal
+when \(e\) is a power of two in any remaining dyadic
+phase. More generally the same holds whenever the odd
+part of \(e\) is at most \(2^{v-13}\). In these cases each
+repeated-root tree contains at least two simple primes.
+
+If \(e=2^v\), a repeated-root tree with exactly two
+vertices must return valuation at both vertices. To
+see this, write the root and its one child as
+\(p+1=2r^h q\) and \(q+1=2^c r^j\). From
+\(p\equiv1\pmod{2^{v+1}}\) we get
+\(q\equiv r^{-h}\pmod{2^v}\). Thus \(q\equiv1\pmod4\)
+and \(c=1\). If \(j=0\) then \(q=1\), impossible.
+If \(h=0\) then \(p=4r^j-3\) and
+\(v_2(p-1)=10+v_2(j)\). Hence \(j\ge2^{v-9}\ge1024\).
+
+Choose \(t\) nearest to \(e/j\) and put \(s=e-tj\), so
+\(0\le t\le512\) and \(|s|\le j/2\). From \(4r^j\equiv3
+\pmod p\) and \(r^e\equiv-1\pmod p\), we have a positive
+multiple \(4^t+3^t r^s\) of \(p\) if \(s\ge0\), or
+\(4^t r^{-s}+3^t\) if \(s<0\). Either way it is at
+most \(2^{1025}r^{\lfloor j/2\rfloor}<r^j<p\).
+This contradiction forces \(h>0\). Neither vertex can
+be 3 or 5, since \(q\ge2r-1\) and \(p>q\); both are
+therefore \(1\bmod3\). Their successor equations then
+give that \(h\) and \(j\) are even. Thus every repeated-root
+tree either costs at least three dyadic units or consists
+of two vertices with one dyadic unit and a positive even
+return at each.
+
+At least one repeated-seed root contributes no direct
+return. Their odd product is \((r^e+1)/2\), which is
+\(129\bmod257\). If every root returned valuation
+directly, each would be \(-1\bmod257\) and their product
+would be \(1\) or \(-1\bmod257\). Thus in the power-of-two
+case at least one root tree has three or more simple
+vertices. If there are \(N\) repeated-seed roots, the
+simple repeated forest then costs at least \(2N+1\)
+dyadic units.
+
+For \(e=2^v\), write each repeated root as \(q_i=1+2e c_i\).
+The roots are \(1\bmod3\), so \(3\mid c_i\), and hence
+every root is at least \(6e+1\). If its immediate children
+have product \(P_i\) and its direct return is \(h_i\),
+the root equation gives \(r^{h_i}P_i\equiv1\pmod{2^v}\).
+Thus \(P_i\equiv1\pmod{256}\). Once \(P_i\) is given,
+the direct return is fixed modulo \(2^{v-8}\), since
+\(257\) has order \(2^{v-8}\) modulo \(2^v\).
+
+Expanding the product of the \(1+2e c_i\) and dividing
+its difference from 1 by \(2e\) gives
+\[
+ \sum_i c_i \equiv \frac{r^e-1}{4e}
+ \equiv -8128\pmod{2^{19}}.
+\]
+For the second congruence expand \(r=1+2^8\).
+The first two terms are \(64+8192(e-1)\). For
+\(i\ge3\), the \(i\)-th term after division by
+\(4e\) is divisible by \(2^{8i-2-v_2(i)}\),
+using \(i\binom ei=e\binom{e-1}{i-1}\).
+All these terms vanish modulo \(2^{19}\).
+Because the sum is positive and divisible by 3,
+it is at least \(1{,}040{,}448\).
+
+At the first surviving transfer \(u=5342\), the
+simple repeated forest has cost 42,766, so it has at
+most 21,382 roots. The preceding sum then forces
+some \(c_i\ge51\), hence some repeated root
+\(q_i\ge102e+1\ge53{,}477{,}377\).

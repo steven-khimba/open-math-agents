@@ -9,7 +9,7 @@ from pathlib import Path
 
 R = 257
 TRANSFER_LIMIT = 3500
-LAYER_LIMIT = 5000
+LAYER_LIMIT = 5341
 COMPLEMENT_CASES = {
     (5056, 391), (4840, 186), (4840, 391), (4840, 1778), (4840, 2098), (4840, 3192),
     (3528, 364), (3528, 1253), (3528, 1600), (3528, 1778), (3528, 2667),
@@ -422,7 +422,7 @@ def verify_repeated_layer_cuts():
         )
         for j, selected in partitions:
             complement_target, selected_target = transfer_targets(j)
-            if j in (44, 889) or (cutoff, j) in COMPLEMENT_CASES or (cutoff, j) in {
+            if j in (44, 889, 5156) or (cutoff, j) in COMPLEMENT_CASES or (cutoff, j) in {
                 (4840, 3690), (4840, 4081), (4840, 4579), (4840, 4658),
                 (3528, 3947), (3528, 4223), (3528, 4587), (3528, 4631), (3528, 4836),
             }:
@@ -438,9 +438,9 @@ def verify_repeated_layer_cuts():
     print(f"All repeated-side layer deficits satisfy j >= {LAYER_LIMIT + 1}.")
 
     ratio = Fraction(R, R - 1)
-    assert ratio**(LAYER_LIMIT + 1) > 2**28 * slack
-    assert ratio**10134 < 2**57
-    print("Verified the repeated-layer cost bound: floor(u log2(257/256)) >= 29 tau(m) - 1.")
+    assert ratio**(LAYER_LIMIT + 1) > 2**30 * slack
+    assert ratio**10845 < 2**61
+    print("Verified the repeated-layer cost bound: floor(u log2(257/256)) >= 31 tau(m) - 1.")
 
 
 def verify_layers_without_small_primes():
@@ -470,7 +470,7 @@ def verify_layers_without_small_primes():
             )
             checked += 1
         print(f"Cutoff {cutoff}: layers without small primes require j >= {limit + 1} ({checked} forest checks).")
-    assert ratio**28802 < 2**162
+    assert ratio**29869 < 2**168
 
 
 def verify_two_layer_allocations():
@@ -479,7 +479,7 @@ def verify_two_layer_allocations():
     terminal_tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
     slack = 1 + Fraction(1, R**1024)
     binary_error = 1 + Fraction(1, 2**40040)
-    limit = 3 * (LAYER_LIMIT + 1) - 1
+    limit = 15002
     widths = [0]
     transfer = 1
     for _ in range(limit):
