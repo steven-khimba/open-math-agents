@@ -206,3 +206,113 @@ is split among many immediate suppliers, this bound
 alone is weaker. The compressed identities above count
 those suppliers together whenever they descend from the
 same origin.
+
+## Fixing the binary transfer makes the other groups finite
+
+Let $D=D_{2^a}>1$ and
+$b=1+\lfloor\log_2 D\rfloor$. Call the odd prime-power
+components outside the binary group the residual components.
+The residual components include all repeated prime powers,
+and their abundance and 2-adic cost are determined by $D$:
+$$
+\prod_{w\text{ residual}}(1+1/w)=\frac{2^b}{D},\qquad
+\sum_{w\text{ residual}}v_2(w+1)=b .
+$$
+The first follows from $A_{2^a}=D/2^{b-1}$ and the full
+abundance 2. The second follows from the binary group's
+cost $a-(b-1)$ and the total cost $a+1$. In particular there
+are at most $b$ residual components. Each prime dividing
+$D$ must be the base of a repeated residual component.
+
+For fixed $D$, enumerate the residual components in
+increasing order. At a prefix with remaining target $T>1$
+and remaining cost $h$, the next component $x$ must satisfy
+$x\le hT/(T-1)$. If $x>h$, this follows from
+$(1+1/x)^h\le(1-h/x)^{-1}$, and otherwise the bound is
+immediate. Every odd denominator prime of $T$ must occur
+among the remaining bases. No base may occur twice. For
+two remaining components $x<y$ with $T=N/M$ in lowest terms,
+writing $\Delta=N-M$ gives
+$$
+(\Delta x-M)(\Delta y-M)=NM.
+$$
+Both factors are positive. The smaller factor is a divisor
+of $NM$ at most $\sqrt{NM}$, so this case can be enumerated
+directly. One remaining component has $x=1/(T-1)$.
+These finite branches give all residual possibilities for
+fixed $D$, without a bound on $a$.
+
+The remaining unknown simple-prime forest belongs to the
+binary group. Its odd factors in simple successors can
+only be other members of this forest or primes dividing
+$D$. A simple prime cannot use a base already assigned to
+a residual component. Its abundance is strictly below
+$T_0=D/2^{b-1}$, and is exactly $T_0/(1+2^{-a})$.
+Thus it is possible to bound $a$ by certifying a uniform
+gap below $T_0$ for the permitted simple forests.
+
+At a visible prefix of abundance $A<T_0$ with $j$ roots and
+total unspent valuation $d$ from $D$, take
+$c=2j+8+2d$ and $H=\lfloor2c/(1-A/T_0)\rfloor+1$.
+If the first new prime exceeds $H$, the logarithm of the
+remaining abundance is at most $c/H$. The current roots
+charge at most $2j/H$. A new terminal consuming any
+valuation from $D$ charges at most $2/H$, and there are at
+most $d$ such terminals. The rest are Mersenne primes,
+whose paths contribute at most $8/H$ as in the
+[pure-forest certificate](erdos1052-terminal-prime-bounds.md#a-strict-abundance-gap-for-pure-forests).
+It follows that the abundance in this branch is at most
+$A/(1-c/H)<T_0$. Otherwise the next prime is enumerated
+through $H$, using any subset of current roots and any
+divisor of the unspent transfer as the odd part of the
+successor. Values of abundance at least $T_0$ are rejected.
+If the search exhausts all states, its upper bounds give
+a finite bound on $a$. For each remaining $a$, close
+$2^a+1$ through simple successors, stopping at the primes
+dividing $D$. The closure must avoid all other residual
+bases and give exactly the required valuations. The full
+balance then decides the candidate.
+
+The [exact certificate](erdos1052-small-binary-transfer.py)
+checks all 56 odd transfers from 3 through 113. It visits
+301,110 residual states and 2,961 binary forest states
+with greatest horizon 1,697, then checks 14 complete
+binary seeds. It finds only $90$, whose transfer is 3.
+Consequently every other unitary perfect number with a
+repeated odd prime has binary transfer at least 115.
+One branch has repeated component $5^2$ and is checked
+by the existing
+[sole-core certificate](erdos1052-terminal-prime-bounds.md#classification-for-134-small-sole-repeated-cores).
+
+The binary-group cancellation is related to the
+[repeated-19 reduction in PR 46922](https://github.com/lefttosolve2/open-math-agents/pull/46922).
+That reduction uses an abundance identity to bound the
+complementary components in its single-prime branch. The
+enumeration here fixes the entire transfer product and
+allows any number and choice of repeated primes.
+
+As a consistency check, the certificate also independently
+excludes any other repeated-prime solution with $a\le9$.
+The transfer bound handles $a\le6$. At $a=7,8,9$, direct
+binary closure leaves respectively the transfer sets
+$\{129\}$, $\{129,257\}$ and $\{135,513\}$.
+For transfer 129 the two required repeated powers of
+3 and 43 leave at most six units of 2-adic cost. Prime 5
+contributes at most $6/5$ and uses at least one unit.
+All other available primes contribute at most $14/13$
+per unit, so the residual abundance is strictly below
+$256/129$. The same cost comparisons for transfers 135
+and 513 use a finite table through 200 and bound every
+additional cost unit by $201/200$.
+
+For transfer 257 at $a=8$, the table first forces simple
+3 and 5. Then 5 supplies 3, so no other simple prime is
+$2\bmod3$. The table now forces simple 7 and 13. With
+$257^e$ repeated, the four simple primes leave at most one
+additional component. Their simple abundance is $128/65$,
+so the value of that component would have to be
+$257(257^e+1)/(3\cdot257^e-257)$. For $e\ge2$ it lies
+strictly between 85 and 86, which is impossible. This
+small-$a$ check is weaker than the published lower bound
+$a>10$ for a sixth example by
+[Subbarao, Cook, Newberry and Weber](https://www.math.ualberta.ca/~subbarao/documents/Subbarao_Cook_Newberry_Weber1972.pdf).
