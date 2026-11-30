@@ -178,3 +178,150 @@ argument above excludes that. Any such infinite family therefore
 requires at least two distinct infinite chains in its limiting support.
 The remaining problem is to rule out a rational product of their
 individually irrational abundances under the prime and seed constraints.
+
+## Finiteness after removing forced trees
+
+Fix the full repeated odd component $C$, and optionally
+a fixed divisor $D$ of the seed $2^a+1$ in the class under
+consideration. Start at the odd prime factors of
+$D\prod_{r^e\parallel C}(r^e+1)$ and close under odd prime
+divisors of the successors of simple primes. This gives
+a finite set $F$ of simple primes, since the successors
+only give smaller odd primes and each repeated component
+was already included at the beginning. Reject a closure
+if a simple prime is forced twice or if it spends more
+of a repeated valuation than the exponent in $C$.
+
+Every simple prime in $F$ has its supplier accounted for.
+A successor from outside $F$ cannot supply any of them;
+a successor from a simple prime in $F$ cannot supply a
+simple prime outside $F$, by closure. Thus $F$ is a union
+of entire trees of the simple forest. Its terminal count
+$t_F$ is determined without knowing $a$ or any other odd
+components.
+
+**Claim.** For this $C$ and $D$, unitary perfect numbers
+with at most $t_F+1$ terminal simple primes can be
+effectively enumerated. This applies even when $t_F$ is
+large.
+
+The residual forest is empty or consists of one chain.
+Let $A$ be the abundance of $C$, $F$ and the current
+prefix of that chain. Discard $A\ge2$. If the next prime
+is $y$ then all residual factors from $y$ upwards
+contribute at most $(y+1)/(y-1)$. Enumerate the next
+prime only through $H=\lfloor1+2A/(2-A)\rfloor$. It has
+successor $2^u d$ for the first prime and $2^u d p$ after
+a previous prime $p$, where $d$ divides the unspent
+repeated component and $u\ge1$. For $y>H$ the total
+abundance is bounded above by $A(H+2)/H<2$, which also
+covers stopping at the prefix.
+
+This expanded tree is finite. Otherwise an infinite
+path exists and its abundance tends to 2: every
+successive choice obeys $y\le1+2A/(2-A)$, and the next
+primes $y$ tend to infinity. After a finite prefix, no
+repeated valuations remain in use, since their total
+budget is finite. The resulting infinite unary prime
+chain would therefore have rational abundance, namely
+2 divided by the finite rational factors. The
+[binary-periodicity argument](#infinite-unary-prime-chains-have-irrational-abundance)
+excludes this. The maximum of the finitely many bounds
+$A(H+2)/H$ is strictly less than 2, and bounds $a$
+effectively. For every remaining $a$, close under the
+full seed $2^a+1$, then check the two valuation balances
+and the terminal cap. The full closure includes every
+simple prime in a solution, since following its unique
+supplier upwards must eventually reach a repeated
+component or the seed.
+
+### A certificate when more residual terminals are allowed
+
+For a particular core it is possible to certify a gap
+below 2 with several residual terminals, when the
+following explicit search terminates. Let $L$ be the cap
+on residual terminals, and keep the number $t$ already
+seen and the set of current roots of the explored
+residual forest. If there are $b$ roots, any extension
+whose first new prime exceeds $H$ has log tail at most
+$c/H$ for $c=2(b+L-t)$. Each visible root has at most one
+path upwards, and otherwise an omitted prime has a new
+terminal descendant. The paths above $H$ contribute at
+most $2/H$ each. With $H=\lfloor2c/(1-A/2)\rfloor+1$
+when $c>0$, the upper bound $A/(1-c/H)$ is strictly
+below 2 and covers extensions beginning beyond $H$.
+When $c=0$ there can be no extension. The next prime
+through $H$ must have successor $2^u d$ times the
+product of a subset of the current roots. An empty
+subset adds a terminal and is allowed only below the
+cap. A nonempty subset consumes precisely those roots.
+The repeated part $d$ spends the corresponding
+valuation budget. This enumeration covers all possible
+next primes, while permitting extra candidates. Once
+every state is exhausted, the maximum of the rational
+upper bounds again gives a finite bound on $a$.
+
+The [certificate](erdos1052-two-core-terminal-cap.py)
+applies this search with at most six total terminals, exactly
+two repeated odd prime bases at most 1500 and both
+exponents in $\{2,3,4\}$. It checks 253,827 cores, of which
+111 need the adaptive search. That search exhausts 82,355 states,
+with greatest horizon 15,654,080,607,183 and greatest upper bound
+on $a$ equal to 40. Exact closure on the 304 full seeds that remain
+leaves no unitary perfect numbers in the box.
+
+Combining the certificate with the
+[two-terminal cutoff](erdos1052-terminal-prime-bounds.md#a-second-repeated-odd-prime-at-most-1500)
+also removes the bound on the bases when $a\ge10$ and there
+are exactly two terminals: if there are exactly two repeated
+odd primes, both are forced at most 1500.
+
+## Restrictions on the infinite chains
+
+In an infinite unary prime chain $q_{i+1}=2^{u_i}q_i-1$,
+once all primes exceed 5, reduction modulo 3 gives
+$q_i\equiv1\pmod3$ and odd $u_i$ after at most one step.
+Indeed, a term of residue 2 requires even $u_i$ and then
+moves to residue 1. Residue 1 requires odd $u_i$ and is
+preserved.
+
+For odd $u_i$, the remaining transitions modulo 5 are
+$$
+\begin{array}{c|cc}
+q_i\bmod5 & u_i\equiv1\pmod4 & u_i\equiv3\pmod4\\\hline
+1&1&2\\
+2&3&0\\
+3&0&3\\
+4&2&1
+\end{array}
+$$
+The transitions to zero are impossible. Thus eventually
+either $q_i\equiv1\pmod{15}$ and $u_i\equiv1\pmod4$ throughout,
+or $q_i\equiv13\pmod{15}$ and $u_i\equiv3\pmod4$ throughout.
+These conditions constrain the infinite chains in the
+diagonal limit.
+
+Rationality of the combined abundance imposes a further
+constraint on gaps across different chains. Write
+$S_{\ell,n}=\sum_{i=0}^{n-1}u_{\ell,i}$ for chain $\ell$,
+and let $x_\ell=\lim_n q_{\ell,n}/2^{S_{\ell,n}}$.
+Suppose the product of these limits over $h$ chains is
+$J/E$ with $E$ a positive integer, as would be required
+if their combined abundance were rational. At arbitrary
+truncation indices $n_\ell$, put
+$T=\sum_\ell S_{\ell,n_\ell}$. The product of the
+truncations lies strictly above $J/E$. Its denominator
+divides $2^T$, so the error is at least $1/(E2^T)$.
+On the other hand, each individual error is at most
+$2^{1-S_{\ell,n_\ell+1}}$, since the subsequent exponents
+increase by at least one. Telescoping the difference of
+the two products yields
+$$
+\min_\ell S_{\ell,n_\ell+1}\le
+T+\log_2\!\left(2E\sum_\ell\prod_{j\ne\ell} q_{j,0}\right).
+$$
+In particular the chains cannot simultaneously have gaps
+whose next positions all exceed the sum of the current
+positions by more than this fixed constant. This leaves
+the rational-product question open for nonperiodic chains
+with smaller gaps.

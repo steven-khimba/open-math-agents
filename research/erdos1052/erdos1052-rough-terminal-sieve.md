@@ -400,8 +400,8 @@ $$
 In particular, in a sequence where the least repeated odd
 prime tends to infinity, the reciprocal mass carried by
 exponents divisible by any prescribed power of two must
-tend to infinity. A family in which the positive odd
-exponents have bounded $2$-adic valuations therefore has
+tend to infinity. A family in which the positive exponents at odd primes
+have bounded $2$-adic valuations therefore has
 a uniform bound on the least repeated odd prime for large
 $a$.
 
@@ -485,3 +485,47 @@ abundance, and the bases in $H_s$ above $X$ cost at most
 $1/X$. Since the pure prefix through $X$ requires at
 least $\eta/4$ in log tail for large $a$, this proves that
 $C'_s\exp((1+2^s)B)/\log X\ge\eta/8$. This gives (9).
+
+### A bound retaining the supplier residue classes
+
+In (10), instead of the bound $(1+2^s)M_R(z)$ in the
+exponential, keep the sharper weight
+$\log\prod_{q\in R,\ q\le z}(1-g_j(q))^{-1}
+=\sum_{q\in R,\ q\le z}\nu_j(q)/q+O_s(1)$
+for each class $j\le s$. The first-crossing argument then
+implies that for some $j\le s$ and $z\le a^{1/8}$,
+$$
+\sum_{\substack{q\in H_s\\q\le z}}\frac{\nu_j(q)}q
+\ge \log\log r-O_s(1).
+\tag{11}
+$$
+Indeed, if every sum on the left at the sieve scales were
+less than $\log\log X-K_s$, the contribution of $H_s$
+to the exponential in each class would be at most
+$e^{-K_s}\log X$. Before the first crossing of
+$M_{L_s}>1$, the contribution of $L_s$ is at most
+$e^{1+2^s}$. Summing $(\log P)^{-2}$ over the blocks
+$X\le P\le a^2$ costs $O(1/\log X)$, so choosing $K_s$
+large makes the sum at most $\eta/8$. The same argument
+then prevents the crossing and contradicts the required
+odd abundance. Since $\log\log X=\log\log r+O(1)$, this
+gives (11).
+
+For an aggregate consequence put $t_q=v_2(e_q)$ and
+$u_q=v_2(q-1)$ and define
+$$
+F(t,u)=\sum_{i=0}^{t-1}\sum_{j=0}^{i}
+       (1+2^j\mathbf{1}_{u\ge j+1}).
+$$
+In any sequence with $a,r\to\infty$,
+$$
+\frac{1}{\log\log r}
+\sum_{\substack{q\ \mathrm{odd},\ q\mid n\\q\le a^{1/8}}}
+  \frac{F(t_q,u_q)}q \ \longrightarrow\ \infty.
+$$
+For each fixed $S$, apply (11) for $s=0,\ldots,S$. In each
+inequality extend to $a^{1/8}$ and add the other nonnegative
+weights with $0\le j\le s$. Their sum is bounded above by
+the sum with weight $F$, and gives a lower bound of
+$(S+1)\log\log r-O_S(1)$. Taking the liminf and then
+letting $S$ grow proves the assertion.

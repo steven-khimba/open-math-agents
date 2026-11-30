@@ -13,8 +13,8 @@ The [problem remains open](https://lefttosolve.com/p/Erdos1052.erdos_1052).
 - For the same dyadic range, [only nine sole repeated bases remain](erdos1052-terminal-prime-bounds.md#nine-possibilities-for-the-sole-repeated-base).
 - The [remaining exponent phases](erdos1052-terminal-prime-bounds.md#further-exponent-restrictions-on-the-nine-bases) force divisibility by 1,024 or 2,048 at several bases. The sole-257 branch also requires a dyadic exponent of at least 1,928.
 - For [sole base 5 with an odd repeated exponent](erdos1052-terminal-prime-bounds.md#the-low-forest-when-the-repeated-exponent-at-base-5-is-odd), the repeated exponent is at least 103 and the binary exponent at least 566. Only one simple forest survives through 300.
-
 - The [seed reachability and comparison bounds](erdos1052-seed-and-mersenne.md) force specific Mersenne primes between solutions with the same core and binary exponents related by odd divisibility.
+- The [forced-tree finiteness proof](erdos1052-one-terminal-chain.md#finiteness-after-removing-forced-trees) handles any fixed core with at most one residual terminal. Its [finite certificate](erdos1052-two-core-terminal-cap.py) excludes a box with two repeated primes and up to six total terminals.
 
 Run the exact certificates with Python 3.10 or later from this directory.
 
@@ -30,6 +30,7 @@ python3 erdos1052-small-sole-core.py
 python3 erdos1052-fifth-core.py
 python3 erdos1052-two-terminal-cutoff.py
 python3 erdos1052-two-small-repeats.py
+python3 erdos1052-two-core-terminal-cap.py
 python3 erdos1052-three-v11-terminal-bound.py --limit 1000
 python3 erdos1052-three-v11-seed.py
 python3 erdos1052-three-v11-small-seed-roots.py
