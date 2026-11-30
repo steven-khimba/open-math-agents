@@ -9,6 +9,7 @@ from pathlib import Path
 
 R = 257
 TRANSFER_LIMIT = 3500
+LAYER_LIMIT = 4267
 COMPLEMENT_CASES = {
     (5056, 391), (4840, 186), (4840, 391), (4840, 1778), (4840, 2098), (4840, 3192),
     (3528, 364), (3528, 1253), (3528, 1600), (3528, 1778), (3528, 2667),
@@ -70,8 +71,9 @@ def low_partitions(cutoff, groups, child, supplier_minimum, limit, slack=1, extr
         ))
 
     survivors = []
+    transfer = 1
     for u in range(1, limit + 1):
-        transfer = R**u
+        transfer *= R
         width = transfer.bit_length()
         target = Fraction(2**width, transfer)
         binary_target = (2 / target) * slack
@@ -80,7 +82,12 @@ def low_partitions(cutoff, groups, child, supplier_minimum, limit, slack=1, extr
         for repeated_side, repeated_low, binary_low, spent, special in allocations:
             if spent > selected_cost or repeated_low >= selected_upper or binary_low >= binary_target:
                 continue
-            tail = special * Fraction(cutoff + 1, cutoff)**(selected_cost - spent)
+            remaining_cost = selected_cost - spent
+            # Bernoulli gives (1 + 1/cutoff)**remaining_cost >= 2 here.
+            if remaining_cost >= cutoff:
+                survivors.append((u, repeated_side))
+                continue
+            tail = special * Fraction(cutoff + 1, cutoff)**remaining_cost
             if repeated_low * Fraction(R*R + 1, R*R) * tail >= target:
                 survivors.append((u, repeated_side))
     return survivors
@@ -405,11 +412,13 @@ def verify_repeated_layer_cuts():
     for cutoff, groups, child, supplier_minimum in PREFIXES:
         support = set().union(*groups)
         partitions = low_partitions(
-            cutoff, groups, child, supplier_minimum, TRANSFER_LIMIT, slack=slack, extra_selected_cost=1
+            cutoff, groups, child, supplier_minimum, LAYER_LIMIT, slack=slack, extra_selected_cost=1
         )
         for j, selected in partitions:
             complement_target, selected_target = transfer_targets(j)
-            if j in (44, 889) or (cutoff, j) in COMPLEMENT_CASES:
+            if j in (44, 889) or (cutoff, j) in COMPLEMENT_CASES or (cutoff, j) in {
+                (4840, 3690), (4840, 4081), (3528, 3947), (3528, 4223),
+            }:
                 primes = support - set(selected)
                 upper = complement_target * slack
                 lower = complement_target / (slack**2 * binary_lower_factor)
@@ -419,7 +428,12 @@ def verify_repeated_layer_cuts():
                 lower = selected_target / slack
             exclude_cut_row(cutoff, j, primes, upper, lower, child, supplier_minimum)
     print("Excluded the whole phase v_2(e)=10 in the three-prefix branch.")
-    print(f"All repeated-side layer deficits satisfy j >= {TRANSFER_LIMIT + 1}.")
+    print(f"All repeated-side layer deficits satisfy j >= {LAYER_LIMIT + 1}.")
+
+    ratio = Fraction(R, R - 1)
+    assert ratio**(LAYER_LIMIT + 1) > 2**24 * slack
+    assert ratio**8711 < 2**49
+    print("Verified the repeated-layer cost bound: floor(u log2(257/256)) >= 25 tau(m) - 1.")
 
 
 def verify():

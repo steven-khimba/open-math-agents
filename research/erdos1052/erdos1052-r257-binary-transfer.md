@@ -8,14 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge3501,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge3500.
+u\ge4268,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge4267.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge3501\). The binary width gives
-\(a\ge\lfloor\log_2(257^{3501})\rfloor=28027\), which
-rounds to \(a\ge28040\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge4268\). The binary width gives
+\(a\ge\lfloor\log_2(257^{4268})\rfloor=34168\), already
+in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
 also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
@@ -123,8 +123,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge3501$
-forces at least 3500 units of valuation through simple
+Subtracting that single direct valuation from $u\ge4268$
+forces at least 4267 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -879,7 +879,7 @@ cost allowance in the next section, which also cover the
 initial factor \(B\).
 
 The [verifier](erdos1052-r257-binary-transfer.py) then
-exhausts all remaining allocations for \(1\le j\le3500\).
+exhausts all remaining allocations for \(1\le j\le4267\).
 In particular \(j=44\) is checked with the unrestricted
 terminal bound on the complement, and \(j=889\) is checked
 anew at all three cutoffs with the enlarged upper target.
@@ -931,7 +931,7 @@ It would give
 \(h_d\ge D_d\ge k\), contradicting the same bound on
 \(r^{j_d}\omega_d=Q_d/r^{h_d}\). Thus \(j_d\ge1\).
 
-If \(j_d\le3500\), then \(j_d<k\), so
+If \(j_d\le4267\), then \(j_d<k\), so
 \(r^{j_d}\omega_d\) is strictly within 1 of
 the odd integer \(r^{j_d}\). It lies between the same
 two consecutive powers of 2. Hence
@@ -957,18 +957,52 @@ For this check the selected forest may spend one extra
 2-adic unit in the static partition test. Its lower
 target is still covered by the same conservative tail
 factor. The widened check exhausts all allocations
-through \(j_d=3500\).
+through \(j_d=4267\). The first remaining index in the
+static partition test is 4311, at cutoff 3528.
 
 The initial factor \(B\) already satisfies the same
-lower bound \(j_1\ge3501\), with degree \(k\).
+lower bound \(j_1\ge4268\), with degree \(k\).
 The degrees of all layers sum to \(e\) and their
 returns sum to \(e-u\), so \(\sum_{d\mid m} j_d=u\).
 Consequently
 
 \[
- u\ge3501\,\tau(m).
+ u\ge4268\,\tau(m).
 \]
 
-In particular, if \(e\) is not a power of 2 then
-\(u\ge7002\), which forces \(a\ge56056\) in its
+The 2-adic costs give a second divisor bound:
+
+\[
+ \left\lfloor u\log_2(257/256)\right\rfloor
+ \ge 25\tau(m)-1.
+\]
+
+Put \(G=257/256\). The exact inequality \(G^{4268}>2^{24}F\)
+and \(\omega_d>1/F\) give
+\(r^{j_d}\omega_d>2^{8j_d+24}\) for each \(d>1\).
+Since its abundance exceeds one, the integer cost
+\(C_d\) is at least \(8j_d+25\). This estimate also
+holds when the exact rounding formula for \(C_d\) no
+longer applies. The initial factor contributes
+\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+24\).
+Summing and using the full simple forest's cost
+\(\lfloor\log_2(r^u)\rfloor\) gives the displayed
+inequality. In particular, if \(e\) is not a power of 2,
+then \(\tau(m)\ge2\) and \(G^{8711}<2^{49}\) gives
+\(u\ge8712\). It follows that \(a\ge69752\) in its
 required congruence class.
+
+When \(u<k\), every layer permits exact rounding, since
+\(j_d\le u\). Put \(\lambda=\log_2 G\). Adding the exact
+costs shows that
+
+\[
+ \sum_{d\mid m}\lfloor\lambda j_d\rfloor+\tau(m)-1
+ =\lfloor\lambda u\rfloor.
+\]
+
+Equivalently, the distances of the fractional parts
+\(\{\lambda j_d\}\) to 1 sum to \(1-\{\lambda u\}<1\).
+This restricts the simultaneous choices of the layer
+indices even when each index meets the individual lower
+bound.
