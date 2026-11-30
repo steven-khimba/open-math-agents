@@ -8,14 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge11001,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge11000.
+u\ge13001,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge13000.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge11001\). The binary width gives
-\(a\ge\lfloor\log_2(257^{11001})\rfloor=88069\), which
-rounds to \(a\ge88072\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge13001\). The binary width gives
+\(a\ge\lfloor\log_2(257^{13001})\rfloor=104081\), which
+rounds to \(a\ge104088\) in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
 also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
@@ -134,8 +134,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge11001$
-forces at least 11000 units of valuation through simple
+Subtracting that single direct valuation from $u\ge13001$
+forces at least 13000 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -818,6 +818,66 @@ any sequence from this branch with \(a\) tending to infinity, both
 the number of simple binary descendants and
 \(a-\lfloor u\log_2 257\rfloor\) tend to infinity.
 
+### A bound for a single binary path at fixed transfer
+
+Fix \(u\) and suppose that the whole binary-origin
+simple forest is one nonempty path. Then \(a\) is
+effectively bounded. Write the path from terminal to
+root as \(p_0,\ldots,p_n\), with
+\(p_i+1=M_i p_{i-1}\) and \(M_i=2^{b_i}r^{h_i}\),
+\(b_i\ge1\), for \(i\ge1\). Since the seed contributes
+one unit at \(r\), \(\sum_i h_i\le u-1\).
+
+For sufficiently large \(a\), the path abundance
+\(T_B/(1+2^{-a})\) is at least
+\(A_0=2T_B/(T_B+1)>1\).
+The inequality \(p_i-1\ge2^i(p_0-1)\) and the
+geometric telescoping product bound the abundance
+by \((p_0+1)/(p_0-1)\). Thus the terminal satisfies
+\(p_0\le(A_0+1)/(A_0-1)\).
+
+Put \(D_j=\prod_{i=1}^{j}M_i\), \(D_0=1\), and
+\(S_j=\sum_{i=1}^{j}1/D_i\). The recurrence gives
+\(p_j=D_j(p_0-S_j)\), and the path abundance
+telescopes to \((p_0+1)/(p_0-S_n)\). The binary
+seed is \(r p_n=2^a+1\). Substituting it into the
+abundance target gives
+\[
+ S_*:=p_0-\frac{p_0+1}{T_B}
+   =S_n+\frac{1}{rD_n}.
+\]
+For any proper prefix of a solution,
+\[
+ \frac{1}{D_{j+1}}\le S_*-S_j
+ \le \frac{2+1/r}{D_{j+1}}.
+\]
+The upper bound follows from \(M_i\ge2\) in the tail.
+Each prefix has finitely many candidate next
+multipliers and the interval is explicit.
+
+An infinite tree of prefixes satisfying these bounds,
+primality, and the total return bound would have an
+infinite path by König's lemma. Its limit satisfies
+\(S_* =\sum_{i\ge1}1/D_i\). Only finitely many
+multipliers contain \(r\). After the last such
+multiplier the remaining sum, rescaled by the
+corresponding \(D_j\), is a binary expansion of a
+rational number. Its ones occur at cumulative sums
+of the remaining \(b_i\). Rational binary expansions
+are eventually periodic, including the all-ones
+alternative for dyadic rationals. Since there are
+infinitely many ones, the gaps \(b_i\) are eventually
+periodic too.
+
+One period of the prime recurrence is an affine
+map with a power of 2 as its multiplier. Modulo
+the odd prime at the start of a period, the map
+is a permutation. Some positive number of periods
+returns to residue zero, giving a later prime
+divisible by that smaller prime. This is impossible.
+The tree is finite, so enumerating its bounded next
+multipliers terminates and bounds the root and \(a\).
+
 ## Additional exclusions on the repeated exponent
 
 The [merged exponent reduction](https://github.com/lefttosolve2/open-math-agents/pull/49724)
@@ -946,7 +1006,7 @@ It would give
 \(h_d\ge D_d\ge k\), contradicting the same bound on
 \(r^{j_d}\omega_d=Q_d/r^{h_d}\). Thus \(j_d\ge1\).
 
-If \(j_d\le11000\), then \(j_d<k\), so
+If \(j_d\le13000\), then \(j_d<k\), so
 \(r^{j_d}\omega_d\) is strictly within 1 of
 the odd integer \(r^{j_d}\). It lies between the same
 two consecutive powers of 2. Hence
@@ -972,38 +1032,38 @@ For this check the selected forest may spend one extra
 2-adic unit in the static partition test. Its lower
 target is still covered by the same conservative tail
 factor. The widened check first exhausts the allocations
-through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-11000)
-cover the indices through 11,000.
+through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-13000)
+cover the indices through 13,000.
 
 The initial factor \(B\) already satisfies the same
-lower bound \(j_1\ge11001\), with degree \(k\).
+lower bound \(j_1\ge13001\), with degree \(k\).
 The degrees of all layers sum to \(e\) and their
 returns sum to \(e-u\), so \(\sum_{d\mid m} j_d=u\).
 Consequently
 
 \[
- u\ge11001\,\tau(m).
+ u\ge13001\,\tau(m).
 \]
 
 The 2-adic costs give a second divisor bound:
 
 \[
  \left\lfloor u\log_2(257/256)\right\rfloor
- \ge 62\tau(m)-1.
+ \ge 74\tau(m)-1.
 \]
 
-Put \(G=257/256\). The exact inequality \(G^{11001}>2^{61}F\)
+Put \(G=257/256\). The exact inequality \(G^{13001}>2^{73}F\)
 and \(\omega_d>1/F\) give
-\(r^{j_d}\omega_d>2^{8j_d+61}\) for each \(d>1\).
+\(r^{j_d}\omega_d>2^{8j_d+73}\) for each \(d>1\).
 Since its abundance exceeds one, the integer cost
-\(C_d\) is at least \(8j_d+62\). This estimate also
+\(C_d\) is at least \(8j_d+74\). This estimate also
 holds when the exact rounding formula for \(C_d\) no
 longer applies. The initial factor contributes
-\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+61\).
+\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+73\).
 Summing and using the full simple forest's cost
 \(\lfloor\log_2(r^u)\rfloor\) gives the displayed
-inequality. The divisor bound above gives \(u\ge22002\)
-and \(a\ge176152\) when \(m>1\), and \(u\ge33003\)
+inequality. The divisor bound above gives \(u\ge26002\)
+and \(a\ge208168\) when \(m>1\), and \(u\ge39003\)
 when \(m\) is composite.
 
 When \(u<k\), every layer permits exact rounding, since
@@ -1178,15 +1238,15 @@ Writing \(t=\tau(m)\), let \(g_X\) and \(J_X\) denote
 the second and third columns. Their contribution is
 
 \[
- u\ge11001t+(J_X-11001)\max(0,t-g_X).
+ u\ge13001t+(J_X-13001)\max(0,t-g_X).
 \]
 
 The cost bound also gains
-\(64\max(0,t-g_X)\) units above \(62t-1\) whenever the number of
+\(52\max(0,t-g_X)\) units above \(74t-1\) whenever the number of
 layers exceeds the number of visible components.
 With at least five layers, one layer avoids the visible
 components in every cutoff configuration. This gives
-\(u\ge4\cdot11001+22225=66229\) even at the
+\(u\ge4\cdot13001+22225=74229\) even at the
 4,840 cutoff, which has four visible components.
 
 ### A joint check for two repeated-seed layers
@@ -1340,7 +1400,7 @@ full period. Thus each displayed class requires at
 least two repeated roots and at least five dyadic
 units in the simple repeated forest.
 
-## Excluding deficits through 11,000
+## Excluding deficits through 13,000
 
 The static partition check leaves two allocations for
 \(5342\le u\le5467\), both with \(u=5342\). They share the
@@ -1388,15 +1448,15 @@ Each requirement follows by exhausting the corresponding
 forest with the shared prime forbidden.
 
 Outside the collision cases, the exact prefix test leaves
-64 allocations. The same abundance search excludes each
+90 allocations. The same abundance search excludes each
 on the indicated side. A new supplier of the designated
 prefix prime must also meet that prefix's lower bound.
 
 | Prefix cutoff | Excluded on the complement | Excluded on the selected side |
 |---|---|---|
-| 5,056 | 5547, 7957, 8143, 8925, 9111, 9423, 9609 | 5733, 8348, 8534, 9814, 10000 |
-| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237, 9423, 9609, 9814, 10312, 10703 | 5468, 5733, 6045, 7254, 8143, 8534, 9111, 10000, 10126 |
-| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854, 9423, 9467, 9787, 10312, 10356, 10659, 10676 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379, 9743, 9992 |
+| 5,056 | 5547, 7957, 8143, 8925, 9111, 9423, 9609 | 5733, 8348, 8534, 9814, 10000, 12224, 12410, 12615, 12801 |
+| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237, 9423, 9609, 9814, 10312, 10703, 12489 | 5468, 5733, 6045, 7254, 8143, 8534, 9111, 10000, 10126, 11023, 11201, 11521, 11912, 12224, 12410, 12615, 12801, 12987 |
+| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854, 9423, 9467, 9787, 10312, 10356, 10659, 10676, 11201, 11565, 11868, 12232, 12481, 12757 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379, 9743, 9992, 11023, 11548, 11912, 12437, 12801, 12845 |
 
 For each index \(j\), the selected forest uses the
 widened window from \(T_R(j)/F\) to \(F T_R(j)\);
@@ -1447,3 +1507,47 @@ Thus \(s=15\), and the coefficient is
 same consecutive doubling path would require
 at least 16 steps. Therefore each maximal path
 of this form contains at most one supplier of 257.
+
+### The cost of returning along an unbranched path
+
+Suppose \(e=k=2^v\) with \(v\ge45\). A path from
+a terminal returning \(h>0\) units at \(r\) to a
+repeated-seed root must contain a step with
+multiplier greater than 2.
+
+Indeed, suppose its \(L\) edges all double in the
+sense above. Then \(L\le14\). If the terminal is
+\(q=2^b r^h-1\) with \(b\ge2\), then
+\(v_2(q-1)=1\), so the root has
+\(v_2(p-1)=L+1<v+1\), impossible. Thus \(b=1\),
+when \(v_2(q-1)=9+v_2(h)\), so \(h\) is a positive
+multiple of \(k/2^{L+8}\). The root has the form
+\(p=Kr^h-(K-1)\) with \(K=2^{L+1}\le2^{15}\).
+The [shifted-root estimates (1) and (3)](erdos1052-shifted-root-suppliers.md)
+give \(h\le k/2\) and \(h^2<4k\), using
+\(\log_r K<15/8\) and \(\delta=\log_r(r/(r-1))<1/4\).
+Twice the least positive multiple of
+\(k/2^{L+8}\) already has square at least \(4k\).
+Hence \(h=k/2^{L+8}\) and \(t=k/h\le2^{22}\).
+The root divides \(K^t+(K-1)^t\), since
+\(r^k\equiv-1\pmod p\). But \(h\ge2^{23}\), so
+\(K^t+(K-1)^t\le 2^{1+15\cdot2^{22}}<r^h<p\),
+a contradiction.
+
+If a repeated-seed tree is a path with exactly one
+return, at its terminal, let \(S\) be its total
+2-adic cost. The recurrence writes its root as
+\(2^S r^h-C\), where the binary digits of \(C\)
+are ones at the strict partial sums of edge costs
+read from the root, including zero. If \(S\le v\),
+the root congruence gives \(C\equiv-1\pmod{2^S}\).
+Since \(0<C<2^S\), every bit below \(S\) is a one.
+All costs, including the terminal cost, must then be
+one, contradicting the preceding result.
+
+Thus every such path costs at least \(v+1\) units.
+If all returning trees have this form, their count
+\(M\) is at most
+\(\lfloor\lfloor\log_2(r^u)\rfloor/(v+1)\rfloor\).
+The [quadratic exponent bound (2)](erdos1052-shifted-root-suppliers.md)
+then gives \(k<2u+2M(u+\delta)\).
