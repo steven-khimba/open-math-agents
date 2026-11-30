@@ -730,3 +730,92 @@ Consequently the order of 2 divides $(q-1)/2$ and $q\equiv1\pmod{16}$.
 Thus the adaptive search may reject every candidate simple
 $p\equiv2\pmod3$ unless $p\equiv1\pmod{16}$. This restriction excludes
 the entire $4\mid a$ branch with $a\ge30$ in 253 states.
+
+### Complete classification for the core $5^4$
+
+Wall's number $146361946186458562560000$ is the only unitary perfect
+number whose sole repeated odd prime power is $5^4$. The last branch
+to exclude has $a\equiv2\pmod4$, $\gcd(a,15)=1$ and $a\ge34$.
+
+The forced core chain is $313\to157\to79$. The repeated component and
+that chain have abundance $128/125$ and 2-adic cost 7. The core chain
+supplies one factor of 5 through $79+1$, and the seed $2^a+1$ supplies
+at least one more because $a\equiv2\pmod4$. At most two factors of 5
+remain to be supplied by the additional simple forest. Its abundance
+is strictly below $U=125/64$. At each prefix, let $m$ be the smallest
+integer at least $\max(34,w-1)$ with $m\equiv2\pmod4$ and
+$\gcd(m,15)=1$, where $w$ is the current total 2-adic cost. The
+required additional abundance is at least $L=U2^m/(2^m+1)$.
+
+For a prefix of abundance $A<L$, skip all candidate next primes
+$p\le A/(U-A)$, since including one would give $A(1+1/p)\ge U$.
+If no new prime is at most $H$, the log tail is at most
+
+$$
+\frac{2(b+D)}{H}
++\sum_{\substack{p>H\\p\text{ Mersenne prime}}}\frac{2}{p-1},
+$$
+
+where $b$ is the number of visible roots and $D$ is the remaining
+5-adic budget. The first summand covers paths from visible roots and
+from new terminals that spend that budget. The second covers paths
+from new uncharged terminals. In the second sum, test every possible
+Mersenne exponent through 127 by necessary primality checks. For odd
+exponents $k\ge129$, use
+$2/(2^k-2)\le4/2^k$, whose sum is $16/(3\cdot 2^{129})$.
+If this total bound is strictly below $1-A/L$, a completion with
+abundance at least $L$ needs a new prime at most $H$.
+
+The [exact certificate](erdos1052-fifth-core.py) uses this test with an
+adaptive horizon at each state, then tries all possible smallest new
+primes through that horizon. It exhausts 203,535 states without
+reaching the required abundance interval. Its largest horizon is
+70,420,797,089,719,367. The horizon bounds each search step while the
+tail inequality covers larger primes. Together with the previous
+exclusions and exact check at $a<30$,
+this proves the classification.
+
+## Seed restrictions for a sole repeated base
+
+Suppose the sole repeated odd component is $r^e$, with
+$r\equiv2\pmod3$ and $e$ odd. Then $3$ is simple and already supplied
+by $r^e+1$. All other simple primes are therefore $1\pmod3$. The
+dyadic exponent $a$ is even, since an odd $a$ would supply another
+factor of 3 through $2^a+1$. Write $a=2^s m$ with $m$ odd. The
+partial seed $2^{2^s}+1$ is $2\pmod3$ and divides $2^a+1$. It must
+contain $r$ to odd valuation, since all of its other prime factors
+are simple and $1\pmod3$. In particular,
+
+$$
+r\mid 2^{2^s}+1,\qquad
+\operatorname{ord}_r(2)=2^{s+1},\qquad r\equiv1\pmod4.
+$$
+
+For odd $e$, the last congruence gives $v_2(r^e+1)=1$. The odd part of
+$r^e+1$ has exactly one factor 3, and every remaining prime factor is
+$1\pmod3$. Hence $r^e+1\equiv6\pmod9$ and $r^e\equiv5\pmod9$.
+This excludes $r\equiv8\pmod9$, and requires $e\equiv5\pmod6$ when
+$r\equiv2\pmod9$ or $e\equiv1\pmod6$ when $r\equiv5\pmod9$.
+
+For the sole repeated base $5$, with either parity of its exponent,
+suppose $a=2m$ for odd $m$. Then $v_5(m)\le1$, and every prime divisor
+of $m$ other than 5 is $1$ or $3\pmod8$. Indeed, any simple seed prime
+$q\equiv2\pmod3$ supplies 3, so at most one such prime exists.
+If $25\mid m$, the partial seed $4^{25}+1$ contains $5^3$ exactly and
+contains $41$ via the divisor $4^5+1=5^2\cdot41$. After removing the
+power of 5 its residue is $1\pmod3$, so the factor 41 would require a
+second distinct simple factor $2\pmod3$, a contradiction.
+
+For an odd divisor $d\mid m$ coprime to 5, the partial seed $4^d+1$
+contains exactly one factor of 5. Its other prime factors are all
+$1\pmod3$, by the same parity argument. The identity
+
+$$
+4^d+1=(2^d+1-2^{(d+1)/2})(2^d+1+2^{(d+1)/2})
+$$
+
+splits the seed into one factor $1\pmod3$ and the other $2\pmod3$.
+The factor divisible by 5 must be the latter. Substitution modulo
+3 and 5 gives this arrangement exactly for $d\equiv1,3\pmod8$.
+Taking $d$ to be each prime divisor of $m$ other than 5 gives the
+claimed restriction.

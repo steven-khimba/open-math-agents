@@ -4,7 +4,7 @@ These are partial results on the finiteness of unitary perfect numbers.
 The [problem remains open](https://lefttosolve.com/p/Erdos1052.erdos_1052).
 
 - The [forest bounds](erdos1052-terminal-prime-bounds.md#a-strict-abundance-gap-for-pure-forests) give a strict gap below 2 for the abundance of pure successor forests. This bounds the least repeated odd prime in any solution with sufficiently large exponent of 2.
-- The [sole repeated core classification](erdos1052-terminal-prime-bounds.md#classification-for-134-small-sole-repeated-cores) finds only 90 among 134 cases. The separate analysis of the core $5^4$ recovers Wall's number and restricts the possible exponents of 2 for any further example.
+- The [sole repeated core classification](erdos1052-terminal-prime-bounds.md#classification-for-134-small-sole-repeated-cores) finds only 90 among 134 cases. The [separate classification of the core $5^4$](erdos1052-terminal-prime-bounds.md#complete-classification-for-the-core-54) finds only Wall's number.
 - The [two-terminal bounds](erdos1052-terminal-prime-bounds.md#a-second-repeated-odd-prime-at-most-1500) force two repeated odd primes at most 1,500 when the exponent of 2 is at least 10.
 
 Run the exact certificates with Python 3.10 or later from this directory.
@@ -13,6 +13,7 @@ Run the exact certificates with Python 3.10 or later from this directory.
 python3 erdos1052-large-repeat-pure-forest.py
 python3 erdos1052-pure-forest-gap.py
 python3 erdos1052-small-sole-core.py
+python3 erdos1052-fifth-core.py
 python3 erdos1052-two-terminal-cutoff.py
 python3 erdos1052-two-small-repeats.py
 python3 erdos1052-three-v11-terminal-bound.py --limit 1000
