@@ -8,14 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge20701,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge20700.
+u\ge24201,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge24200.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge20701\). The binary width gives
-\(a\ge\lfloor\log_2(257^{20701})\rfloor=165724\), which
-rounds to \(a\ge165736\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge24201\). The binary width gives
+\(a\ge\lfloor\log_2(257^{24201})\rfloor=193744\), which
+rounds to \(a\ge193752\) in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
 also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
@@ -134,8 +134,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge20701$
-forces at least 20700 units of valuation through simple
+Subtracting that single direct valuation from $u\ge24201$
+forces at least 24200 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -785,6 +785,125 @@ that expression is a lower bound on
 The [verifier](erdos1052-r257-binary-transfer.py) checks
 both rational comparisons and the terminal list.
 
+## Bounding prime factors of the binary index
+
+Write \(a=8m\) and let \(L\) count the prime factors
+of \(m\) exceeding \(K\log(2u)\), where \(K\) is a
+sufficiently large effective constant. In the sole-257
+branch,
+
+\[
+ L=O(\log\log(3u)),\qquad
+ \omega(m)=O\!\left(\frac{\log(2u)}{\log\log(3u)}\right),
+ \qquad \Omega(m)=O((\log(2u))^2).
+\]
+
+Here \(\omega\) counts distinct primes and \(\Omega\)
+counts them with multiplicity.
+
+Take a squarefree divisor \(d\) that is a product of an odd
+number of these primes. The log abundance of its simple
+forest is
+
+\[
+ \log A_d=(C_d-8\varphi(d))\log 2+h_d\log r
+            -\sum_{c\mid d}\mu(d/c)\log(1+256^{-c}),
+ \qquad r=257.
+\]
+
+Here \(C_d\) is its dyadic cost and \(0\le h_d\le u-1\)
+is its return at \(r\). The \(c=1\) term contributes
+\(+\log(r/256)\) to \(\log A_d\), since \(\mu(d)=-1\).
+Writing \(\ell_d\) for the least prime of \(d\), the other
+terms have total absolute value at most
+\((256/255)256^{-\ell_d}\). Therefore \(\log A_d\)
+differs by at most this amount from
+
+\[
+ \Lambda_d=(C_d-8\varphi(d)-8)\log 2+(h_d+1)\log r.
+\]
+
+This form is nonzero by unique factorisation, since
+\(h_d+1>0\). Both coefficients are \(O(u)\) by
+\(0<\log A_d<\log 2\) and the bounded divisor sum above.
+[Matveev's theorem, Corollary 2.3](https://www.mathnet.ru/eng/im314)
+gives \(|\Lambda_d|\ge c_0(2u)^{-C_0}\) for fixed effective
+positive constants. With \(K\) large enough, the error is
+less than half this lower bound. Positivity of \(\log A_d\)
+then gives \(\log A_d\ge (c_0/2)(2u)^{-C_0}\).
+
+The [terminal tail estimate](#counting-small-layer-deficits-using-logarithms)
+is \(O(\log(2X)/X)\). Taking \(X\) to be a sufficiently
+large constant times \((2u)^{C_0+2}\) forces a terminal at
+most \(X\) in each of these layers. The layers are
+disjoint by the unique supplier property. Terminals
+have the form \(2^b r^h-1\), with \(b\ge1\) and
+\(h\ge0\), so at most \(O((\log(2u))^2)\) of them are
+available below \(X\). For \(L\ge1\) there are
+\(2^{L-1}\) odd subsets, proving the bound on \(L\).
+The prime-counting bound \(\pi(x)=O(x/\log x)\) applied
+to the primes below the threshold gives the bound on
+\(\omega(m)\). Equivalently, for sufficiently large
+\(\omega(m)\), the transfer exponent satisfies
+\(u\ge\exp(c\,\omega(m)\log\omega(m))\) for an
+effective constant \(c>0\).
+
+To count multiplicities, consider any layer with
+\(b=d/\operatorname{rad}(d)\ge K\log(2u)\).
+Every nonzero term in the Möbius divisor sum has
+\(c\ge b\), so the entire sum is \(O(256^{-b})\).
+The main form is now
+\((C_d-8\varphi(d))\log 2+h_d\log r\).
+It is nonzero if \(h_d>0\). If \(h_d=0\) and the
+divisor sum is positive, a zero main form would
+give negative log abundance, which is impossible.
+The same Matveev and terminal estimates therefore
+give \(O((\log(2u))^2)\) such layers satisfying
+either condition.
+
+For each \(\ell\mid m\) and each odd \(j\le v_\ell(m)\),
+the [prime-power layer](#negative-layers-that-must-be-charged)
+\(d=\ell^j\) has \(h_d>0\), since \(3\nmid m\) and
+\(\ell^{j-1}\equiv1\pmod3\). There are
+\(O(1+\log\log(3u))\) odd \(j\) per prime with
+\(\ell^{j-1}<K\log(2u)\). The bound on \(\omega(m)\)
+gives \(O(\log(2u))\) such exceptions in total.
+All the remaining odd indices are among the counted
+layers. At least half the indices up to each
+\(v_\ell(m)\) are odd, proving the bound on \(\Omega(m)\).
+
+The same bounds also give
+\[
+ \tau(m)\le
+ \exp\!\left(O\!\left(\frac{\log(2u)}{\log\log(3u)}\right)\right).
+\]
+For any fixed \(b=d/\operatorname{rad}(d)\), the divisors
+\(d\) with this value contain each prime of \(b\) to
+one more than its exponent in \(b\). Every other prime
+of \(m\) can occur to exponent zero or one. If some prime
+of \(m\) is absent from \(b\), exactly half the possible
+\(d\) have positive Möbius sign. At large \(b\) all these
+form positive divisor sums, so by the previous estimate
+the total number of layers in these classes for large \(b\) is
+\(O((\log(2u))^2)\). For small \(b\) there are
+\(O(\log(2u))\) possible integers \(b\), each with at
+most \(2^{\omega(m)}\) layers. Now fix one prime
+\(\ell\mid m\) when \(m>1\). All
+\(\tau(m)/(v_\ell(m)+1)\) divisors omitting \(\ell\)
+are in the classes just counted. Since
+\(v_\ell(m)\le\Omega(m)\), the displayed bound follows.
+
+The terminal count also applies with a local charge cutoff
+\(H\ge1\). Among layers with \(h_d\le H\), the coefficients
+of each form above are \(O(H)\), so the corresponding
+threshold can be reduced to \(K\log(2H)\) and the count to
+\(O((\log(2H))^2)\). Layers with \(h_d>H\) number at most
+\(\lfloor (u-1)/(H+1)\rfloor\), since their charges are
+disjoint.
+
+These estimates control the number of layers at fixed
+transfer. Individual prime indices can still grow.
+
 ## The binary forest must grow with the exponent
 
 For a fixed bound \(N\) on the number of simple primes descended from
@@ -1065,7 +1184,41 @@ return budget, and the three values of \(rPQ\)
 modulo 7, 11 and 13 determined by \(\ell\bmod15\).
 At \(N=26\) the zero-return budget has no
 compatible pair. At \(N=28\) the one-unit budget
-leaves only index class 11.
+leaves only index class 11 and the unordered pair
+\((29476737,64944001)\) of root residues. To lift
+one bit, try both lifts of one root and take the
+other root to be its inverse times \(r^{-1}\).
+The visible cost \(b=v_2(p+1)\) fixes \(h\) under
+the one-unit budget because \(b+h\equiv1\pmod4\).
+After division by \(2^b r^h\), continue with
+\(b\) fewer bits. There is no surviving pair at
+precision 33.
+
+The verifier also checks the larger return budget
+of seven without assuming that both roots are 1
+modulo 5. Their product is still 1 modulo 5, so
+their residues are \((1,1)\), \((2,3)\) or \((3,2)\).
+Start with both possible root residues 1 and 17
+modulo 32 and lift one bit at a time. At each
+visible edge the decoder tries all returns \(h\) in
+budget with \(b+h\) odd and calculates the child
+residue modulo 5 from
+\[
+ q\equiv(p+1)2^{-(b+h)}\pmod5.
+\]
+It keeps residues 1, 2 and 3. It transports the
+allowed residues modulo 7, 11 and 13 from the
+deepest visible node up each path, applying the
+seed product tests to a common class of \(\ell\)
+modulo 15. When the remaining binary precision
+hides the next cost, the decoder leaves that edge
+unexamined. This only enlarges the candidate set.
+Both unordered root modes exhaust by precision 62.
+Thus, for \(\ell>7\), if the first 62 edges of both
+arms are unary and their vertices exceed 223,
+they must return at least eight units altogether.
+Such layers are disjoint, so there can be at most
+\(\lfloor (u-1)/8\rfloor\) of them.
 
 At fixed \(u\), both arms grow without bound as
 \(\ell\) increases in the two-terminal case. Their
@@ -1091,6 +1244,66 @@ these residues backwards to 4 or 7, since the
 forward map of the block is \(q\mapsto2^{16}q-255\).
 Within the next three inverse doubling steps,
 both residues hit \(-1\) modulo 11.
+
+### A bound on the unary stem above a merge
+
+Suppose a prime-index layer has a single seed root
+\(P=(2^{8\ell}+1)/r\). At fixed \(u\), its initial
+unary stem has bounded length for all sufficiently
+large \(\ell\). Put
+
+\[
+ B=1+\lfloor\log_2(r^u)\rfloor,\qquad L=16u r^u+u.
+\]
+
+If \(8\ell>(L+1)B\), branching must occur before
+depth \(L\).
+
+Start with the rational reference \(x=1/r\), which
+agrees with \(P\) modulo \(2^{8\ell}\). For a unary
+edge \(p+1=2^br^h q\), update the reference by
+\(x\mapsto(x+1)/(2^br^h)\). Before each update
+write \(x=n/r^t\) with \(0<n<r^t\), \(n\) odd,
+and \(r\nmid n\). The cost is \(b=v_2(n+r^t)\)
+whenever the precision is greater than \(B\).
+The updated numerator is odd, positive and smaller
+than the updated denominator \(r^{t+h}\).
+It is a unit modulo \(r\) since \(n+r^t\) is.
+Throughout, \(t\le u\) by the total return bound,
+and each step loses at most \(B\) bits of precision.
+
+In a run with \(h=0\), the numerator update
+\(n\mapsto(n+r^t)/2^b\) is the first return to an
+odd representative under multiplication by
+\(2^{-1}\) modulo \(r^t\), taking representatives
+in \(1,\ldots,r^t-1\). From an odd representative
+the first step adds \(r^t\) and divides by 2.
+Each subsequent even representative just divides
+by 2. The order of 2 modulo \(r^t\) is
+\(D=16r^{t-1}\), by \(2^8\equiv-1\pmod r\)
+and \(v_r(2^{16}-1)=1\). A full cycle thus uses
+\(D\) binary steps and at most \(D\) unary edges.
+
+Over one cycle the actual prime evolves by
+\(p\mapsto(p+C)/2^D\) for an integer \(C\).
+The reference returns to \(n/r^t\), so
+\(C=n(2^D-1)/r^t\). This is a unit modulo \(r\)
+by lifting the exponent. The cycle therefore
+translates by a nonzero residue modulo \(r\).
+Within \(r\) cycles an actual vertex is divisible
+by \(r\), which is impossible for a simple prime.
+
+There are at most \(u-1\) edges with positive \(h\)
+and at most \(u\) pure runs. The cycle length can vary
+between runs, but each run has fewer than
+\(rD\le16r^u\) unary edges, proving the
+claimed bound. An earlier terminal is excluded by
+treating it as a step with \(q=1\). After \(d\le L\)
+steps including that update, the remaining precision
+is at least \(8\ell-dB>B\). The updated reference is
+less than 1 and differs from it by a rational with
+odd denominator and nonzero numerator less than
+\(r^u\), so it cannot agree with 1 to this precision.
 
 ### Expanding two paths from their roots
 
@@ -1240,7 +1453,7 @@ It would give
 \(h_d\ge D_d\ge k\), contradicting the same bound on
 \(r^{j_d}\omega_d=Q_d/r^{h_d}\). Thus \(j_d\ge1\).
 
-If \(j_d\le20700\), then \(j_d<k\), so
+If \(j_d\le24200\), then \(j_d<k\), so
 \(r^{j_d}\omega_d\) is strictly within 1 of
 the odd integer \(r^{j_d}\). It lies between the same
 two consecutive powers of 2. Hence
@@ -1266,38 +1479,38 @@ For this check the selected forest may spend one extra
 2-adic unit in the static partition test. Its lower
 target is still covered by the same conservative tail
 factor. The widened check first exhausts the allocations
-through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-20700)
-cover the indices through 20,700.
+through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-24200)
+cover the indices through 24,200.
 
 The initial factor \(B\) already satisfies the same
-lower bound \(j_1\ge20701\), with degree \(k\).
+lower bound \(j_1\ge24201\), with degree \(k\).
 The degrees of all layers sum to \(e\) and their
 returns sum to \(e-u\), so \(\sum_{d\mid m} j_d=u\).
 Consequently
 
 \[
- u\ge20701\,\tau(m).
+ u\ge24201\,\tau(m).
 \]
 
 The 2-adic costs give a second divisor bound:
 
 \[
  \left\lfloor u\log_2(257/256)\right\rfloor
- \ge 117\tau(m)-1.
+ \ge 137\tau(m)-1.
 \]
 
-Put \(G=257/256\). The exact inequality \(G^{20701}>2^{116}F\)
+Put \(G=257/256\). The exact inequality \(G^{24201}>2^{136}F\)
 and \(\omega_d>1/F\) give
-\(r^{j_d}\omega_d>2^{8j_d+116}\) for each \(d>1\).
+\(r^{j_d}\omega_d>2^{8j_d+136}\) for each \(d>1\).
 Since its abundance exceeds one, the integer cost
-\(C_d\) is at least \(8j_d+117\). This estimate also
+\(C_d\) is at least \(8j_d+137\). This estimate also
 holds when the exact rounding formula for \(C_d\) no
 longer applies. The initial factor contributes
-\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+116\).
+\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+136\).
 Summing and using the full simple forest's cost
 \(\lfloor\log_2(r^u)\rfloor\) gives the displayed
-inequality. The divisor bound above gives \(u\ge41402\)
-and \(a\ge331448\) when \(m>1\), and \(u\ge62103\)
+inequality. The divisor bound above gives \(u\ge48402\)
+and \(a\ge387496\) when \(m>1\), and \(u\ge72603\)
 when \(m\) is composite.
 
 When \(u<k\), every layer permits exact rounding, since
@@ -1456,9 +1669,9 @@ visible primes. The bounds are:
 
 | Prefix cutoff \(X\) | Maximum number of layers meeting the prefix | Lower bound on \(j_d\) for any other layer | Lower bound on \(C_d-8j_d\), for \(d>1\) |
 |---:|---:|---:|---:|
-| 5,056 | 3 | 22,225 | 126 |
-| 4,840 | 4 | 22,225 | 126 |
-| 3,528 | 3 | 22,225 | 126 |
+| 5,056 | 3 | 41,781 | 235 |
+| 4,840 | 4 | 41,781 | 235 |
+| 3,528 | 3 | 41,781 | 235 |
 
 Each layer meeting the prefix must own at least one of
 its visible connected components, since simple supplier
@@ -1472,15 +1685,15 @@ Writing \(t=\tau(m)\), let \(g_X\) and \(J_X\) denote
 the second and third columns. Their contribution is
 
 \[
- u\ge20701t+(J_X-20701)\max(0,t-g_X).
+ u\ge24201t+(J_X-24201)\max(0,t-g_X).
 \]
 
 The cost bound also gains
-\(9\max(0,t-g_X)\) units above \(117t-1\) whenever the number of
+\(98\max(0,t-g_X)\) units above \(137t-1\) whenever the number of
 layers exceeds the number of visible components.
 With at least five layers, one layer avoids the visible
 components in every cutoff configuration. This gives
-\(u\ge4\cdot20701+22225=105029\) even at the
+\(u\ge4\cdot24201+41781=138585\) even at the
 4,840 cutoff, which has four visible components.
 
 ### A joint check for two repeated-seed layers
@@ -1634,7 +1847,7 @@ full period. Thus each displayed class requires at
 least two repeated roots and at least five dyadic
 units in the simple repeated forest.
 
-## Excluding deficits through 20,700
+## Excluding deficits through 24,200
 
 The static partition check leaves two allocations for
 \(5342\le u\le5467\), both with \(u=5342\). They share the
@@ -1698,16 +1911,21 @@ complement needs both 528,391 and 16,842,751, and
 the selected forest needs at least one of them.
 At 20,099 both forests need 131,071.
 
+At cutoff 4,840 and deficit 22,038 both forests
+need 524,287. At cutoff 3,528, the shared prime
+is 263,167 at deficit 21,291 and 131,071 at
+deficit 23,824.
+
 Outside the collision cases, the exact prefix test leaves
-181 allocations. The same abundance search excludes each
+227 allocations. The same abundance search excludes each
 on the indicated side. A new supplier of the designated
 prefix prime must also meet that prefix's lower bound.
 
 | Prefix cutoff | Excluded on the complement | Excluded on the selected side |
 |---|---|---|
-| 5,056 | 5547, 7957, 8143, 8925, 9111, 9423, 9609, 13690, 14081, 17957, 18846 | 5733, 8348, 8534, 9814, 10000, 12224, 12410, 12615, 12801, 13113, 13299, 13876, 14267, 16882, 17068, 17380, 17566, 18143, 18348, 18534, 19032 |
-| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237, 9423, 9609, 9814, 10312, 10703, 12489, 13690, 14081, 15788, 16677, 16882, 17957, 18348, 18846, 19237, 19735 | 5468, 5733, 6045, 7254, 8143, 8534, 9111, 10000, 10126, 11023, 11201, 11521, 11912, 12224, 12410, 12615, 12801, 12987, 13299, 13876, 14002, 14267, 14393, 14970, 15290, 15468, 16179, 16756, 17068, 17254, 17380, 17566, 17645, 18143, 18534, 18660, 19032, 20055, 20126, 20446 |
-| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854, 9423, 9467, 9787, 10312, 10356, 10659, 10676, 11201, 11565, 11868, 12232, 12481, 12757, 13370, 13690, 13734, 14054, 14579, 14926, 14943, 15832, 16135, 16357, 16748, 17112, 17637, 17913, 17957, 18321, 18526, 18846, 19735 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379, 9743, 9992, 11023, 11548, 11912, 12437, 12801, 12845, 13121, 13646, 14010, 14259, 14535, 14623, 15290, 15468, 15815, 16179, 16704, 17024, 17068, 17388, 17593, 18001, 18277, 18802, 18890, 19210, 19415, 19557, 20446, 20624 |
+| 5,056 | 5547, 7957, 8143, 8925, 9111, 9423, 9609, 13690, 14081, 17957, 18846, 22615, 22801 | 5733, 8348, 8534, 9814, 10000, 12224, 12410, 12615, 12801, 13113, 13299, 13876, 14267, 16882, 17068, 17380, 17566, 18143, 18348, 18534, 19032, 21149, 21335, 21647, 21833, 22038, 22224, 23113, 23299 |
+| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237, 9423, 9609, 9814, 10312, 10703, 12489, 13690, 14081, 15788, 16677, 16882, 17957, 18348, 18846, 19237, 19735, 21149, 22615, 22801, 23113, 24002 | 5468, 5733, 6045, 7254, 8143, 8534, 9111, 10000, 10126, 11023, 11201, 11521, 11912, 12224, 12410, 12615, 12801, 12987, 13299, 13876, 14002, 14267, 14393, 14970, 15290, 15468, 16179, 16756, 17068, 17254, 17380, 17566, 17645, 18143, 18534, 18660, 19032, 20055, 20126, 20446, 21335, 21521, 21647, 21833, 21912, 22224, 22536, 22927, 23299, 23425 |
+| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854, 9423, 9467, 9787, 10312, 10356, 10659, 10676, 11201, 11565, 11868, 12232, 12481, 12757, 13370, 13690, 13734, 14054, 14579, 14926, 14943, 15832, 16135, 16357, 16748, 17112, 17637, 17913, 17957, 18321, 18526, 18846, 19735, 21379, 21904, 22588, 23069, 23113, 24002 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379, 9743, 9992, 11023, 11548, 11912, 12437, 12801, 12845, 13121, 13646, 14010, 14259, 14535, 14623, 15290, 15468, 15815, 16179, 16704, 17024, 17068, 17388, 17593, 18001, 18277, 18802, 18890, 19210, 19415, 19557, 20446, 20624, 20766, 20971, 21335, 21655, 21860, 22180, 22224, 22268, 22544, 22793, 23157, 23433, 23477, 23682, 24046 |
 
 For each index \(j\), the selected forest uses the
 widened window from \(T_R(j)/F\) to \(F T_R(j)\);
