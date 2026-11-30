@@ -873,6 +873,76 @@ for any repeated exponent and any number of simple primes.
 The family with a sole repeated base above 2,000 is finite by
 bounded-dyadic-exponent finiteness.
 
+### Nine possibilities for the sole repeated base
+
+For $a\ge14$, the sole repeated odd base is one of
+$3,5,11,17,19,23,41,53,257$. The
+[exact certificate](erdos1052-sole-repeat-list.py) starts with the
+previous bound $r\le2000$ and treats the primes at least 7. It
+enumerates the simple forest through 2,000 for each $r$. The
+successor of a simple prime can contain any power of $r$, and its
+other odd factors must be distinct simple children. The tree
+enumeration removes the factors of $r$ from the child list and
+keeps them in the tree's abundance numerator.
+
+For a log tail starting above $h$, the visible roots contribute
+at most $2b/h$, where $b$ is the number of available roots.
+Unseen terminal successors are either pure powers of 2 or have
+the form $2^k r^j$ with $j\ge1$. The certificate tests the
+latter for primality by necessary conditions up to $128h$ and
+bounds the rest by geometric sums in both exponents. The repeated
+component contributes at most $r^{-E}$ to log abundance when
+$e\ge E$. If the visible simple successors use $w$ factors of 2,
+then $a\ge w$, since the repeated component uses at least one
+more and the total is $a+1$.
+
+Suppose the visible forest contains simple 3 and a simple prime
+$t$ supplying it. This forces $a$ even, since an odd $a$ would
+supply 3 again. Every other simple prime except 3 is $1\pmod3$,
+and 3 cannot occur in the seed. For $s=v_2(a)$, the partial
+seed $F_s$ is odd and $2\pmod3$. Therefore at least one of $t$
+and $r$ is a divisor of $F_s$ of residue 2. If $t$ already
+has a visible supplier, only $r$ can play that role. The only
+Fermat prime divisors through 2,000 are 5, 17, 257 and 641,
+as verified by modular powers. For each permitted $s$, the
+certificate reserves the visible simple factors of $F_s$ for the
+seed, removes them from the available roots, and uses the least
+$a\ge\max(w,14)$ with the exact phase $a\equiv2^s\pmod{2^{s+1}}$
+in the abundance target. It also restricts future simple primes
+to residue 1 modulo 3.
+
+Twenty-five bases at least 7 survive the first cut. Fifteen
+are eliminated by adaptive abundance with the same geometric
+tail and no restriction on $e$ beyond $e\ge2$. For 83, 97 and
+257 the certificate also tests the low valuations $v$ of $e$.
+A prime at most 2,000 dividing $r^{2^v}+1$ must be an available
+simple root distinct from those reserved by the seed. A squared
+prime divisor makes that entire phase impossible. These tests
+force $8\mid e$ for 83, $16\mid e$ for 97, and $32\mid e$
+for 257. A second adaptive pass excludes 83 and 97. For 97,
+the remaining seed phase is $a\equiv2\pmod4$ with $t=5$.
+The value $a=14$ would supply 29 and 113 from the binary seed,
+so that pass can use $a\ge18$. For 257 the only remaining phase
+is $a\equiv8\pmod{16}$.
+
+The remaining phase for 641 would force the simple seed prime
+6700417, and hence its successive simple factors
+$3350209$ and $335021$. The first of these supplies 5, which
+supplies 3, and the second supplies 3 again. This eliminates
+641 for every repeated exponent.
+
+The same phase checks restrict seven of the remaining bases.
+
+| Base $r$ | Excluded values of $v_2(e)$ |
+| --- | --- |
+| 11 | 0, 3, 5 |
+| 17 | 0, 1, 4, 5, 6 |
+| 19 | 0, 1, 2, 4, 7 |
+| 23 | 0, 1, 3, 4, 5 |
+| 41 | 0, 1, 2, 3, 7 |
+| 53 | 0, 1, 2, 7 |
+| 257 | 0, 1, 2, 3, 4, 6 |
+
 ## A strict abundance gap for pure forests
 
 Call a set of odd primes pure if every odd divisor of any successor

@@ -19,15 +19,20 @@ def least_factors():
     return factors
 
 
-def pure_trees():
+def pure_trees(repeated=None):
+    """Build visible simple trees with factors of the optional repeated base."""
     factors = least_factors()
     trees, groups, terminals = {}, {}, []
     for p in range(3, CUTOFF + 1, 2):
-        if factors[p] != p:
+        if p == repeated or factors[p] != p:
             continue
         successor = p + 1
         numerator = successor & -successor
         odd_part = successor // numerator
+        if repeated is not None:
+            while odd_part % repeated == 0:
+                odd_part //= repeated
+                numerator *= repeated
         mask, vertices = 0, {p}
         if odd_part == 1:
             mask = 1 << len(terminals)
