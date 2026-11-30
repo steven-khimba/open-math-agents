@@ -9,7 +9,7 @@ from pathlib import Path
 
 R = 257
 TRANSFER_LIMIT = 3500
-LAYER_LIMIT = 4267
+LAYER_LIMIT = 5000
 COMPLEMENT_CASES = {
     (5056, 391), (4840, 186), (4840, 391), (4840, 1778), (4840, 2098), (4840, 3192),
     (3528, 364), (3528, 1253), (3528, 1600), (3528, 1778), (3528, 2667),
@@ -42,6 +42,7 @@ def simple_abundance(primes):
 
 
 def low_partitions(cutoff, groups, child, supplier_minimum, limit, slack=1, extra_selected_cost=0):
+    slack = Fraction(slack)
     support = set().union(*groups)
     # Each listed tree is linked through simple successors. No edge crosses trees.
     for group in groups:
@@ -75,12 +76,17 @@ def low_partitions(cutoff, groups, child, supplier_minimum, limit, slack=1, extr
     for u in range(1, limit + 1):
         transfer *= R
         width = transfer.bit_length()
-        target = Fraction(2**width, transfer)
-        binary_target = (2 / target) * slack
-        selected_upper = target * slack
+        selected_num = slack.numerator << width
+        selected_den = transfer * slack.denominator
+        binary_num = transfer * slack.numerator
+        binary_den = slack.denominator << (width - 1)
         selected_cost = width + extra_selected_cost
         for repeated_side, repeated_low, binary_low, spent, special in allocations:
-            if spent > selected_cost or repeated_low >= selected_upper or binary_low >= binary_target:
+            if spent > selected_cost:
+                continue
+            if repeated_low.numerator * selected_den >= repeated_low.denominator * selected_num:
+                continue
+            if binary_low.numerator * binary_den >= binary_low.denominator * binary_num:
                 continue
             remaining_cost = selected_cost - spent
             # Bernoulli gives (1 + 1/cutoff)**remaining_cost >= 2 here.
@@ -88,7 +94,7 @@ def low_partitions(cutoff, groups, child, supplier_minimum, limit, slack=1, extr
                 survivors.append((u, repeated_side))
                 continue
             tail = special * Fraction(cutoff + 1, cutoff)**remaining_cost
-            if repeated_low * Fraction(R*R + 1, R*R) * tail >= target:
+            if repeated_low * Fraction(R*R + 1, R*R) * tail >= Fraction(2**width, transfer):
                 survivors.append((u, repeated_side))
     return survivors
 
@@ -417,7 +423,8 @@ def verify_repeated_layer_cuts():
         for j, selected in partitions:
             complement_target, selected_target = transfer_targets(j)
             if j in (44, 889) or (cutoff, j) in COMPLEMENT_CASES or (cutoff, j) in {
-                (4840, 3690), (4840, 4081), (3528, 3947), (3528, 4223),
+                (4840, 3690), (4840, 4081), (4840, 4579), (4840, 4658),
+                (3528, 3947), (3528, 4223), (3528, 4587), (3528, 4631), (3528, 4836),
             }:
                 primes = support - set(selected)
                 upper = complement_target * slack
@@ -431,9 +438,124 @@ def verify_repeated_layer_cuts():
     print(f"All repeated-side layer deficits satisfy j >= {LAYER_LIMIT + 1}.")
 
     ratio = Fraction(R, R - 1)
-    assert ratio**(LAYER_LIMIT + 1) > 2**24 * slack
-    assert ratio**8711 < 2**49
-    print("Verified the repeated-layer cost bound: floor(u log2(257/256)) >= 25 tau(m) - 1.")
+    assert ratio**(LAYER_LIMIT + 1) > 2**28 * slack
+    assert ratio**10134 < 2**57
+    print("Verified the repeated-layer cost bound: floor(u log2(257/256)) >= 29 tau(m) - 1.")
+
+
+def verify_layers_without_small_primes():
+    """Bound a repeated layer whose simple forest avoids the whole prefix."""
+    sole = load_sole_branch()
+    terminal_tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
+    slack = 1 + Fraction(1, R**1024)
+    ratio = Fraction(R, R - 1)
+    limits = {5056: (22224, 125), 4840: (22224, 125), 3528: (6755, 37)}
+    for cutoff, groups, _, _ in PREFIXES:
+        limit, excess = limits[cutoff]
+        assert ratio**(limit + 1) > 2**excess * slack
+        minimum_complement = simple_abundance(set().union(*groups)) / slack
+        maximum_selected = slack / (1 - terminal_tail(cutoff, True))
+        transfer = R**LAYER_LIMIT
+        checked = 0
+        for j in range(LAYER_LIMIT + 1, limit + 1):
+            transfer *= R
+            dyadic = 1 << (transfer.bit_length() - 1)
+            if transfer * minimum_complement.denominator <= dyadic * minimum_complement.numerator:
+                continue
+            if 2 * dyadic * maximum_selected.denominator > transfer * maximum_selected.numerator:
+                continue
+            target = Fraction(2 * dyadic, transfer)
+            exclude_forest_allocation(
+                cutoff, (), target * slack, target / slack, terminal_tail, next_vertices
+            )
+            checked += 1
+        print(f"Cutoff {cutoff}: layers without small primes require j >= {limit + 1} ({checked} forest checks).")
+    assert ratio**28802 < 2**162
+
+
+def verify_two_layer_allocations():
+    """Combine the two repeated-source cuts when the odd part is prime."""
+    sole = load_sole_branch()
+    terminal_tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
+    slack = 1 + Fraction(1, R**1024)
+    binary_error = 1 + Fraction(1, 2**40040)
+    limit = 3 * (LAYER_LIMIT + 1) - 1
+    widths = [0]
+    transfer = 1
+    for _ in range(limit):
+        transfer *= R
+        widths.append(transfer.bit_length() - 1)
+    on_selected = {
+        5056: {5547, 5733, 8143, 8348},
+        4840: {5468, 5733, 7254},
+        3528: {5112, 5200, 5476, 5725, 6089, 7281, 7298, 7645, 8170, 8534},
+    }
+    on_complement = {
+        5056: {5156, 5342, 7957},
+        4840: {5156, 5547, 6934},
+        3528: {5156, 5520, 6392, 6409, 6934},
+    }
+    empty_lower = {5056: 22225, 4840: 22225, 3528: 6756}
+
+    for case in PREFIXES:
+        cutoff, groups, child, supplier_minimum = case
+        support = set().union(*groups)
+        cuts = {
+            (j, frozenset(selected))
+            for j, selected in low_partitions(
+                *case, limit - LAYER_LIMIT - 1, slack=slack, extra_selected_cost=1
+            )
+            if j > LAYER_LIMIT and (selected or j >= empty_lower[cutoff])
+        }
+        ordered_cuts = sorted(cuts, key=lambda row: (row[0], tuple(sorted(row[1]))))
+        routed_indices = on_selected[cutoff] | on_complement[cutoff]
+        checked = set()
+
+        def restricted_vertices(roots, last, horizon, simple_supplier):
+            for p, children, twos in next_vertices(roots, last, horizon, simple_supplier):
+                if (p + 1) % 5 and (child not in children or p >= supplier_minimum):
+                    yield p, children, twos
+
+        for u, repeated in low_partitions(*case, limit):
+            if u < 10135:
+                continue
+            repeated = frozenset(repeated)
+            for j, selected in ordered_cuts:
+                other = u - j
+                if j > other or not selected <= repeated or (other, repeated - selected) not in cuts:
+                    continue
+                if widths[u] != widths[j] + widths[other] + 1:
+                    continue
+                if cutoff == 4840 and u == 13690 and repeated == support:
+                    if (u, frozenset()) not in checked:
+                        target, _ = transfer_targets(u)
+                        lower = target / (1 + Fraction(1, 2**widths[u]))
+                        exclude_forest_allocation(
+                            cutoff, (), target, lower, terminal_tail, restricted_vertices
+                        )
+                        checked.add((u, frozenset()))
+                    continue
+
+                pair = ((j, selected), (other, repeated - selected))
+                chosen = next(
+                    (row for row in pair if row[0] in routed_indices),
+                    None,
+                )
+                assert chosen is not None, (cutoff, u, pair)
+                if chosen in checked:
+                    continue
+                index, primes = chosen
+                binary_target, selected_target = transfer_targets(index)
+                if index in on_selected[cutoff]:
+                    upper, lower = selected_target * slack, selected_target / slack
+                else:
+                    primes = support - primes
+                    upper, lower = binary_target * slack, binary_target / (slack**2 * binary_error)
+                exclude_forest_allocation(
+                    cutoff, primes, upper, lower, terminal_tail, restricted_vertices
+                )
+                checked.add(chosen)
+        print(f"Cutoff {cutoff}: excluded two-layer transfers through {limit} ({len(checked)} forest checks).")
 
 
 def verify():
@@ -460,6 +582,8 @@ def verify():
     verify_prefix_forest_exclusions(allocations)
     print(f"All three prefixes require u >= {TRANSFER_LIMIT + 1}.")
     verify_repeated_layer_cuts()
+    verify_layers_without_small_primes()
+    verify_two_layer_allocations()
 
 
 if __name__ == "__main__":

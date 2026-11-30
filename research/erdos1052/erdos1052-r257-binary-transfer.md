@@ -8,14 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge4268,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge4267.
+u\ge5001,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge5000.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge4268\). The binary width gives
-\(a\ge\lfloor\log_2(257^{4268})\rfloor=34168\), already
-in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge5001\). The binary width gives
+\(a\ge\lfloor\log_2(257^{5001})\rfloor=40036\), which
+rounds to \(a\ge40040\) in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
 also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
@@ -123,8 +123,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge4268$
-forces at least 4267 units of valuation through simple
+Subtracting that single direct valuation from $u\ge5001$
+forces at least 5000 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -833,7 +833,11 @@ This uses the compulsory divisor from
 with an independent exact-rational replay using the three
 prefixes above. This certificate excludes the phase within
 those prefixes. The Lean PR has a separate bound of 88 for
-its registered target.
+its registered target. The exact PR head
+`c5a7ed2031806ff40f25f79eb18d0bd0027d283f`
+also replayed successfully with Lean 4.33.1 against its
+own ancestor sources. The axiom audit of `OMA.solution`
+reported only `propext`, `Classical.choice` and `Quot.sound`.
 
 Write \(r=257\) and \(k=2^{v_2(e)}\), where \(k\ge1024\)
 in the remaining phases. Then \(e/k\) is odd, so
@@ -879,7 +883,7 @@ cost allowance in the next section, which also cover the
 initial factor \(B\).
 
 The [verifier](erdos1052-r257-binary-transfer.py) then
-exhausts all remaining allocations for \(1\le j\le4267\).
+exhausts all remaining allocations for \(1\le j\le5000\).
 In particular \(j=44\) is checked with the unrestricted
 terminal bound on the complement, and \(j=889\) is checked
 anew at all three cutoffs with the enlarged upper target.
@@ -931,7 +935,7 @@ It would give
 \(h_d\ge D_d\ge k\), contradicting the same bound on
 \(r^{j_d}\omega_d=Q_d/r^{h_d}\). Thus \(j_d\ge1\).
 
-If \(j_d\le4267\), then \(j_d<k\), so
+If \(j_d\le5000\), then \(j_d<k\), so
 \(r^{j_d}\omega_d\) is strictly within 1 of
 the odd integer \(r^{j_d}\). It lies between the same
 two consecutive powers of 2. Hence
@@ -957,39 +961,39 @@ For this check the selected forest may spend one extra
 2-adic unit in the static partition test. Its lower
 target is still covered by the same conservative tail
 factor. The widened check exhausts all allocations
-through \(j_d=4267\). The first remaining index in the
-static partition test is 4311, at cutoff 3528.
+through \(j_d=5000\). The first remaining index in the
+static partition test is 5112, at cutoff 3528.
 
 The initial factor \(B\) already satisfies the same
-lower bound \(j_1\ge4268\), with degree \(k\).
+lower bound \(j_1\ge5001\), with degree \(k\).
 The degrees of all layers sum to \(e\) and their
 returns sum to \(e-u\), so \(\sum_{d\mid m} j_d=u\).
 Consequently
 
 \[
- u\ge4268\,\tau(m).
+ u\ge5001\,\tau(m).
 \]
 
 The 2-adic costs give a second divisor bound:
 
 \[
  \left\lfloor u\log_2(257/256)\right\rfloor
- \ge 25\tau(m)-1.
+ \ge 29\tau(m)-1.
 \]
 
-Put \(G=257/256\). The exact inequality \(G^{4268}>2^{24}F\)
+Put \(G=257/256\). The exact inequality \(G^{5001}>2^{28}F\)
 and \(\omega_d>1/F\) give
-\(r^{j_d}\omega_d>2^{8j_d+24}\) for each \(d>1\).
+\(r^{j_d}\omega_d>2^{8j_d+28}\) for each \(d>1\).
 Since its abundance exceeds one, the integer cost
-\(C_d\) is at least \(8j_d+25\). This estimate also
+\(C_d\) is at least \(8j_d+29\). This estimate also
 holds when the exact rounding formula for \(C_d\) no
 longer applies. The initial factor contributes
-\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+24\).
+\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+28\).
 Summing and using the full simple forest's cost
 \(\lfloor\log_2(r^u)\rfloor\) gives the displayed
 inequality. In particular, if \(e\) is not a power of 2,
-then \(\tau(m)\ge2\) and \(G^{8711}<2^{49}\) gives
-\(u\ge8712\). It follows that \(a\ge69752\) in its
+then \(\tau(m)\ge2\) and \(G^{10134}<2^{57}\) gives
+\(u\ge10135\). It follows that \(a\ge81144\) in its
 required congruence class.
 
 When \(u<k\), every layer permits exact rounding, since
@@ -1006,3 +1010,81 @@ Equivalently, the distances of the fractional parts
 This restricts the simultaneous choices of the layer
 indices even when each index meets the individual lower
 bound.
+
+### Layers without small primes
+
+Let \(X\) be the cutoff for the known support and let
+\(E_X\) be the usual terminal tail at \(X\). If a
+layer contains no simple prime at most \(X\), its
+abundance is at most \(1/(1-E_X)\). The same bound
+holds for the product of the abundances of all such
+layers, since their terminal sets are disjoint and the
+tail covers their union once. In particular, when
+\(u<k\) so that each index rounds exactly, the set \(I\)
+of these layers obeys
+
+\[
+ \prod_{d\in I} T_R(j_d)\le\frac{F^{|I|}}{1-E_X}.
+\]
+
+The verifier screens a single layer without small primes
+using this tail and the abundance of the whole visible
+prefix, which must fit in the complement. It then
+exhausts the surviving forest states, starting with no
+visible primes. The bounds are:
+
+| Prefix cutoff \(X\) | Maximum number of layers meeting the prefix | Lower bound on \(j_d\) for any other layer | Lower bound on \(C_d-8j_d\), for \(d>1\) |
+|---:|---:|---:|---:|
+| 5,056 | 3 | 22,225 | 126 |
+| 4,840 | 4 | 22,225 | 126 |
+| 3,528 | 3 | 6,756 | 38 |
+
+Each layer meeting the prefix must own at least one of
+its visible connected components, since simple supplier
+edges never cross between layers. This gives the second
+column. The last column follows by comparing
+\(G^{j_d}\omega_d\) with the appropriate power of 2 exactly,
+as in the preceding cost bound. The initial layer has
+one unit less in the same comparison.
+
+Writing \(t=\tau(m)\), let \(g_X\) and \(J_X\) denote
+the second and third columns. Their contribution is
+
+\[
+ u\ge5001t+(J_X-5001)\max(0,t-g_X).
+\]
+
+The cost bound also gains
+\(97\max(0,t-g_X)\) units above \(29t-1\) at cutoffs
+5,056 and 4,840, and \(9\max(0,t-g_X)\) at 3,528.
+For example, five layers require
+\(\lfloor u\log_2 G\rfloor\ge162\) in all three
+prefixes, so \(u\ge28803\).
+
+### A joint check for two repeated-seed layers
+
+If \(m>1\) and \(u\le15002\), the bound
+\(u\ge5001\,\tau(m)\) forces \(\tau(m)=2\). Thus
+\(m\) would be prime and there would be just the initial
+factor and one other cyclotomic factor. Since
+\(u<2^{19}\le k\), both layer indices round exactly.
+For \(f(j)=\lfloor\log_2(r^j)\rfloor\) they must satisfy
+
+\[
+ j_1+j_2=u,\qquad f(j_1)+f(j_2)+1=f(u).
+\]
+
+Their visible supports must also be disjoint and have
+union equal to the visible repeated-side support in the
+ordinary binary-transfer partition. The verifier forms
+all such pairs from the wider cut windows. It uses
+\(j_i\ge5001\), the stronger bound for a layer with no
+visible primes where applicable, and both equalities
+above. It excludes each remaining pair by exhausting
+one of its two cut allocations. At the 4,840 cutoff
+the candidate \(u=13690\) with all visible primes on
+the repeated side is excluded directly by the ordinary
+binary forest, which has an empty visible support.
+
+Consequently \(m>1\) forces \(u\ge15003\) and therefore
+\(a\ge120120\) in the phase \(a\equiv8\pmod{16}\).
