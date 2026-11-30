@@ -617,6 +617,46 @@ $\tau(m)\le1$.
 
 [Bang's theorem in Motose, Theorem 2](https://citeseerx.ist.psu.edu/document?doi=05248db1a8347c809a611b56d4827000f630856d&repid=rep1&type=pdf).
 
+### Primitive factors of repeated components
+
+Suppose the repeated odd support is nonempty and let
+$Q=\max R$. For each $q^{e_q}$ in that support, define
+
+$$
+ b_q=\#\{d\mid e_q:e_q/d\text{ is odd and }2d\ge Q\}.
+$$
+
+Then $B\ge\sum_{q\in R}b_q$, so the preceding lower bound
+on $L$ can use this sum in place of $B$. For each counted
+$d$, the [Bang–Zsigmondy theorem](https://doi.org/10.1007/BF01692444)
+gives a prime $p$ of order $2d$ for $q$, since $q$ is odd
+and $2d\ge4$. Then
+$p\mid q^d+1\mid q^{e_q}+1$ and $p\ge2d+1>Q$, so it is
+a simple root. Distinct $d$ for a fixed $q$ give distinct
+orders. Different repeated components cannot supply the
+same simple prime. In particular, if
+$2^{v_2(e_q)+1}\ge Q$, the component supplies at least
+$\tau(e_q/2^{v_2(e_q)})$ distinct simple roots.
+
+There is a complementary restriction even when $Q$ is
+large. From each repeated $q$, choose one prime of order
+$2e_q$ for $q$. A chosen factor that is repeated gives
+an edge $q\to p$ on the repeated bases. A directed cycle
+$q_1\to\cdots\to q_j\to q_1$ satisfies
+
+$$
+ \prod_{i=1}^{j}\frac{e_{q_i}}{q_i}<2^{-j},
+$$
+
+by multiplying the inequalities $q_{i+1}>2e_{q_i}$.
+In particular, following these edges from a vertex with
+$e_q\ge q/2$ eventually reaches a simple factor or a
+repeated vertex with $e_q<q/2$. This applies to every
+vertex with $e_q>q^\beta$ for $\beta\ge1$. Other factors of the
+repeated components may still supply edges within that
+set, and a repeated exit may receive several chosen
+factors up to its available valuation.
+
 ## A uniform abundance tail with bounded repeated-prime count
 
 Write $R$ for the repeated prime bases, without bounding their
