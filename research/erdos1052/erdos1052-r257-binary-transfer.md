@@ -16,6 +16,8 @@ Since the incoming valuation at 257 cannot exceed \(e\),
 this gives \(e\ge2169\). The binary width gives
 \(a\ge\lfloor\log_2(257^{2169})\rfloor=17364\), which
 rounds to \(a\ge17368\) in the phase \(a\equiv8\pmod{16}\).
+The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
+also rules out \(v_2(e)=10\).
 
 ## Splitting each visible simple tree between the two origins
 
@@ -195,8 +197,19 @@ It still starts at 4840, skips regenerating the pre-included
 prime and enforces the lower bound on any new supplier
 of 223. The odd part of each pre-included successor is
 already accounted for, so no unseen smaller child is lost.
-The remaining alternatives are 8191 on the binary side,
-8221 on the binary side, or 16447 on the repeated side.
+The verifier then checks the two origin sides together.
+If the binary side contains 8191, it must contain 263167.
+The repeated side always requires 263167 as well. Since
+this prime is simple, the two sides cannot share it, so
+8191 is excluded. If the binary side contains 8221, it
+must contain 131071. The repeated side must contain at
+least one of 131071 and 16447, so it must contain 16447
+in this case. Thus 16447 is mandatory on the repeated
+side. Inserting that prime and excluding each of
+253951, 263167 and 35737357524991 in turn exhausts the
+repeated-side search. All four primes must therefore
+belong to the repeated side. The transfer \(u=2169\)
+remains open in the higher dyadic phases.
 
 ## The primitive seed factor modulo 257
 
@@ -833,3 +846,65 @@ In each row the forbidden prime is $2\bmod3$, is distinct
 from 5 and 257, and so would supply a second factor of
 the simple prime 3. The Python verifier checks the
 divisibilities, residues and Lucas certificates.
+
+## Excluding valuation ten by a compulsory forest cut
+
+This uses the compulsory divisor from
+[kzkaktus's PR 112023](https://github.com/lefttosolve2/open-math-agents/pull/112023)
+with an independent exact-rational replay using the three
+prefixes above. This certificate excludes the phase within
+those prefixes. The Lean PR has a separate bound of 88 for
+its registered target.
+
+Write \(r=257\), \(k=1024\), and assume \(v_2(e)=10\).
+Then \(e/k\) is odd, so \(B=(r^k+1)/2\) divides \(r^e+1\)
+and is odd. Its prime factors are distinct and simple,
+since \(r\) is the only repeated odd prime and it does
+not divide \(r^e+1\). Take the union \(Y\) of the simple
+trees from the roots dividing \(B\), and write \(X\) for
+the other simple primes. The two sets are closed under
+simple supplier edges, since every simple prime has
+exactly one supplier. Let \(t\) be the total 2-adic cost
+of \(Y\) and \(s\) its total outgoing valuation at \(r\).
+Its roots are exactly the prime factors of \(B\), so
+
+\[
+ A_Y=\prod_{p\in Y}\frac{p+1}{p}
+     =\frac{2^t r^s}{B}.
+\]
+
+The set \(Y\) is nonempty, so \(t\ge1\). Since \(1<A_Y<2\),
+we have \(2^t r^s<r^k+1\), hence \(s<k\).
+Put \(j=k-s\), so \(1\le j\le1024\). The same strict
+abundance inequalities give \(2^{t+1}>r^j\) and
+\(2^t<r^j+r^{-s}\le r^j+1\). Thus
+\(t=\lfloor\log_2(r^j)\rfloor\) exactly. With
+\(T_B(j)=r^j/2^t\) and \(T_R(j)=2/T_B(j)\), the two
+targets are
+
+\[
+ A_Y=\frac{T_R(j)}{1+r^{-k}},\qquad
+ A_X=\frac{T_B(j)(1+r^{-k})}{(1+2^{-a})(1+r^{-e})}.
+\]
+
+Here \(e\ge k\) and the separate bound on the actual binary
+transfer gives \(a\ge17368\). Therefore the verifier uses
+the strict upper targets \(T_R(j)\) and \(T_B(j)(1+r^{-k})\)
+and respective lower targets \(T_R(j)/(1+r^{-k})\) and
+\(T_B(j)/(1+2^{-17368})\). The prior static partition test
+remains valid with the enlarged \(X\) upper target. Its
+\(Y\) cost bound uses \(t\) rather than the ordinary
+origin's cost \(t+1\), since that earlier bound charged one
+unit to the repeated prime power itself. The tail factor
+\(1+257^{-2}\) in that test is still conservative, since
+it is at least \(1+r^{-k}\).
+
+The [verifier](erdos1052-r257-binary-transfer.py) then
+exhausts all 16 remaining allocations for \(1\le j\le1024\).
+In particular \(j=44\) is checked with the unrestricted
+terminal bound on the complement, and \(j=889\) is checked
+anew at all three cutoffs with the enlarged upper target.
+These checks do not assume that the cut index \(j\) is the
+actual binary transfer exponent \(u\). The remaining
+dyadic phases of \(e\) in this branch are among
+\(v_2(e)\ge19\), subject to the known exclusions.

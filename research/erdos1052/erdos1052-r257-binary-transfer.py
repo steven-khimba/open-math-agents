@@ -36,7 +36,7 @@ def simple_abundance(primes):
     return prod(Fraction(p + 1, p) for p in primes)
 
 
-def low_partitions(cutoff, groups, child, supplier_minimum, limit):
+def low_partitions(cutoff, groups, child, supplier_minimum, limit, binary_slack=1):
     support = set().union(*groups)
     # Each listed tree is linked through simple successors. No edge crosses trees.
     for group in groups:
@@ -70,7 +70,7 @@ def low_partitions(cutoff, groups, child, supplier_minimum, limit):
         transfer = R**u
         width = transfer.bit_length()
         target = Fraction(2**width, transfer)
-        binary_target = 2 / target
+        binary_target = (2 / target) * binary_slack
         for repeated_side, repeated_low, binary_low, spent, special in allocations:
             if spent > width or repeated_low >= target or binary_low >= binary_target:
                 continue
@@ -385,23 +385,80 @@ def verify_u2169_restrictions(binary, repeated, terminal_tail, next_vertices):
     lower = target / (1 + Fraction(1, 2**((R**2169).bit_length() - 1)))
     assert 32887 + 1 == 8 * 4111
     assert 16447 + 1 == 64 * R
+    assert 8191 + 1 == 2**13
+    assert 8221 + 1 == 2 * 4111
     assert simple_abundance(binary | {8191, 8221}) > target
     assert simple_abundance((*repeated, 8191)) > repeated_target
     assert simple_abundance((*repeated, 8221)) > repeated_target
 
-    def exclude_with_forced_prime(forced):
+    def exclude_with_requirements(primes, upper, lower_bound, forced=None, absent=()):
+        initial = set(primes)
+        if forced is not None:
+            initial.add(forced)
+
         def restricted_vertices(roots, last, horizon, simple_supplier):
             for p, children, twos in next_vertices(roots, last, horizon, simple_supplier):
-                if p != forced and (223 not in children or p >= 1079542):
+                if p != forced and p not in absent and (223 not in children or p >= 1079542):
                     yield p, children, twos
 
         return exclude_forest_allocation(
-            4840, binary | {forced}, target, lower, terminal_tail, restricted_vertices
+            4840, initial, upper, lower_bound, terminal_tail, restricted_vertices
         )
 
     for forced in (16447, 32887):
-        states, horizon = exclude_with_forced_prime(forced)
+        states, horizon = exclude_with_requirements(binary, target, lower, forced=forced)
         print(f"Excluded binary prime {forced} for u=2169: {states} states, horizon {horizon}.")
+
+    repeated_lower = repeated_target / (1 + Fraction(1, R**1024))
+    for forced, absent in ((8191, 263167), (8221, 131071)):
+        exclude_with_requirements(binary, target, lower, forced=forced, absent=(absent,))
+        print(f"Binary prime {forced} forces {absent} for u=2169.")
+
+    exclude_with_requirements(repeated, repeated_target, repeated_lower, absent=(263167,))
+    exclude_with_requirements(repeated, repeated_target, repeated_lower, absent=(131071, 16447))
+    for p in (253951, 263167, 35737357524991):
+        exclude_with_requirements(repeated, repeated_target, repeated_lower, forced=16447, absent=(p,))
+    print("Transfer u=2169 forces 16447, 253951, 263167 and 35737357524991 on the repeated side.")
+
+
+def verify_level_ten_cut():
+    """Exclude the closed forest cut from (257**1024 + 1) / 2."""
+    sole = load_sole_branch()
+    terminal_tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
+    cut_exponent = 1024
+    slack = 1 + Fraction(1, R**cut_exponent)
+    binary_lower_factor = 1 + Fraction(1, 2**17368)
+    minimum_a = (R**OPEN_TRANSFER[1]).bit_length() - 1
+    assert minimum_a + (8 - minimum_a) % 16 == 17368
+
+    def exclude_cut_row(cutoff, j, primes, upper, lower, child, supplier_minimum):
+        def restricted_vertices(roots, last, horizon, simple_supplier):
+            for p, children, twos in next_vertices(roots, last, horizon, simple_supplier):
+                if (p + 1) % 5 and (child not in children or p >= supplier_minimum):
+                    yield p, children, twos
+
+        states, horizon = exclude_forest_allocation(
+            cutoff, primes, upper, lower, terminal_tail, restricted_vertices
+        )
+        print(f"Excluded compulsory cut {cutoff}, j={j}: {states} states, horizon {horizon}.")
+
+    for cutoff, groups, child, supplier_minimum in PREFIXES:
+        support = set().union(*groups)
+        partitions = low_partitions(
+            cutoff, groups, child, supplier_minimum, cut_exponent, binary_slack=slack
+        )
+        for j, selected in partitions:
+            complement_target, selected_target = transfer_targets(j)
+            if j in (44, 186, 364, 391, 889):
+                primes = support - set(selected)
+                upper = complement_target * slack
+                lower = complement_target / binary_lower_factor
+            else:
+                primes = selected
+                upper = selected_target
+                lower = selected_target / slack
+            exclude_cut_row(cutoff, j, primes, upper, lower, child, supplier_minimum)
+    print("Excluded the whole phase v_2(e)=10 in the three-prefix branch.")
 
 
 def verify():
@@ -428,6 +485,7 @@ def verify():
     verify_prefix_forest_exclusions(allocations)
     cutoff, u = OPEN_TRANSFER
     print(f"Through {TRANSFER_LIMIT}, only u={u} at cutoff {cutoff} remains open.")
+    verify_level_ten_cut()
 
 
 if __name__ == "__main__":
