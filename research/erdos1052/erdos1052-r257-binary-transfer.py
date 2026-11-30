@@ -260,10 +260,30 @@ def verify_layer_rounding(transfers):
     assert pow(2, 24, 97) == 96 and 98 % 7**2 == 0
     assert (2**9 - 1) % 7 == 0
     assert Fraction(1, 257) - Fraction(1, 256**3) > Fraction(4, 3 * 511)
+    x = 256
+    assert Fraction(x, x + 1) - Fraction(1, x**2) > Fraction(99, 100)
+    assert Fraction(4 * x, 3 * (4 * x - 1)) < Fraction(334, 1000)
+    assert Fraction(x, 2 * x - 1) < Fraction(502, 1000)
+    assert Fraction(2 * x, 8 * (2 * x - 1) - 2) < Fraction(126, 1000)
     assert (R**186).bit_length() - 1 - 8 * 186 == 1
     assert 186 - 1 - 176 < 2**4 - 1
     assert (R**889).bit_length() - 1 - 8 * 889 == 5
     print("Verified the exact layer thresholds and the u=889 concentration comparison.")
+
+
+def verify_pure_layer_screen():
+    """Exclude the required prime pair for odd reduced indices below 1,000."""
+    for b in range(5, 1000, 6):
+        exponent = 8 * b + 1
+        if any(exponent % d == 0 for d in range(3, isqrt(exponent) + 1, 2)):
+            continue
+        if any(pow(2, exponent, d) == 1 or pow(2, exponent + 1, d) == 3
+               for d in range(5, 200001, 2)):
+            continue
+        terminal = 2**exponent - 1
+        assert any(pow(3, prime - 1, prime) != 1
+                   for prime in (terminal, 2 * terminal - 1)), b
+    print("Excluded pure negative layers with reduced index below 1,000.")
 
 
 def verify():
@@ -280,6 +300,7 @@ def verify():
     print(f"Excluded u=44 in {exclude_exceptional_partition()}.")
     print("All three prefixes require u >= 186.")
     verify_layer_rounding(transfers)
+    verify_pure_layer_screen()
 
 
 if __name__ == "__main__":

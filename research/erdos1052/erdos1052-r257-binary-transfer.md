@@ -547,6 +547,97 @@ test above rules out \(j\ge3\) by taking \(d=\ell^3\).
 If \(j=2\), \(\ell\equiv2\pmod3\) is necessary, and
 \(2^{8\ell+1}-1\) must itself be prime.
 
+## Terminal collisions between pure layers
+
+For a negative layer \(g_d<0\), put \(b=d/\operatorname{rad}(d)\)
+and \(x=2^{8b}\). The leading term of \(g_d\) is
+\(-\log_2(1+1/x)\). The next term has the opposite sign and
+starts at an exponent at least three times as large.
+The geometric-tail argument in (2) then gives, for a pure layer,
+
+\[
+ \frac{1+1/x}{1+1/x^3}<2^{-g_d}<1+1/x.
+\]
+
+Every vertex of this pure layer exceeds \(x\). Its log
+abundance exceeds \(1/(x+1)-1/x^3>99/(100x)\).
+All terminals are Mersenne primes. Apart from the candidate
+terminal \(M=2x-1\), their exponents are odd and at least
+\(8b+3\). Summing the terminal-path estimates bounds their
+log contribution by \(1/[3x(1-1/(4x))]<334/(1000x)\).
+It follows that \(M\) must be a terminal prime.
+
+The contribution of \(M\) alone is less than
+\(1/M<502/(1000x)\), so it must have a simple parent \(p\).
+If \(p+1\ge8M\), the path above \(M\) adds at most
+\(2/(8M-2)<126/(1000x)\). Even together the three upper
+bounds would fall short of \(99/(100x)\). Therefore
+\(p+1\) is \(2M\), \(4M\) or \(6M\). The middle value
+makes \(p\) divisible by 3. The last makes \(p\equiv2\pmod3\),
+giving a second simple supplier of 3 alongside 5.
+Hence the parent is \(p=2M-1=4x-3\).
+
+Two pure negative layers with the same \(b\) are impossible:
+both require the same terminal, and the forests are disjoint.
+
+Let \(B(m)\) count the divisors \(b\) of \(m/\operatorname{rad}(m)\)
+with \(b\equiv2\pmod3\) that are not perfect cubes. Each
+pure negative layer uses a distinct such divisor. Indeed
+\(8b+1\) must be prime and \(3\nmid m\). If \(b=z^3\), then
+\(8b+1=(2z)^3+1\) is composite. One can further screen
+the parent \(2^{8b+2}-3\), which is divisible by 11 whenever
+\(b\equiv2\pmod5\). The exponent \(8b+1\) is itself
+divisible by 5 whenever \(b\equiv3\pmod5\).
+
+The [exact arithmetic verifier](erdos1052-r257-binary-transfer.py)
+excludes every \(b<1000\). For each eligible exponent it
+finds a proper divisor of the terminal or parent, or a
+base-3 Fermat witness for one of them. Thus if
+\(m/\operatorname{rad}(m)<1000\) the bound below holds with
+\(B(m)=0\), and the \(u=889\) possibility \(m=\ell^2\)
+requires \(\ell\ge1000\) and \(\ell\equiv1\) or \(4\bmod5\).
+
+At most \(B(m)\) negative layers can be pure. Each of the
+\(P-P_0\) charged positive layers spends at least one unit
+in addition to \(177k_d\), as in (4). Of the charged negative
+layers, at most \(\sum k_d\) already have their mandatory
+unit counted in \(177k_d\). Using (3) and \(\sum h_d=u-1\)
+therefore gives
+
+\[
+ \tau(m)-B(m)+175P_0\le u-176\lfloor u\lambda\rfloor.
+ \tag{6}
+\]
+
+At most half the divisors of \(m/\operatorname{rad}(m)\)
+are \(2\bmod3\). The signed sum of their residues modulo
+3 factors into sums over prime exponents. For a prime
+\(2\bmod3\) the sum is alternating from 1 and equals 0
+or 1. All the other factors give positive sums.
+Thus \(\tau(m)\le2(u-176\lfloor u\lambda\rfloor)\). If
+\(m\) is squarefree, then \(B(m)=0\) and the bound holds
+without the factor of two.
+
+At \(u=186\), (6) gives \(\tau(m)-B(m)\le10\).
+If \(m\) has three distinct prime divisors, it must be
+squarefree: exponents \((1,1,2)\) already give
+\(\tau(m)-\lfloor\prod_i e_i/2\rfloor=11\), where
+\(e_i\) are the prime exponents of \(m\).
+With two prime divisors the possible nondecreasing
+exponent pairs are \((1,1),(1,2),(1,3),(1,4),(2,2),(2,3)\).
+In particular \((1,5)\) has at most one admissible \(b\):
+only the odd exponents 1 and 3 could give \(2\bmod3\),
+and exponent 3 gives a cube. With one prime divisor,
+the exponent is at most 14. At exponent 15 the only
+candidates among \(b=\ell^f\) have \(f\in\{1,5,7,11,13\}\),
+giving \(\tau(m)-B(m)\ge16-5=11\).
+These counts also exclude larger exponent vectors since
+any new admissible \(b\) is a distinct new divisor of \(m\).
+If \(m=\ell^j\) and \(\ell\equiv2\) or \(3\bmod5\), each
+eligible \(b=\ell^f\) would have odd \(f\) and would also
+be \(2\) or \(3\bmod5\). Neither residue allows a pure
+negative layer, so in this case \(j\le9\).
+
 ## The binary forest must grow with the exponent
 
 For a fixed bound \(N\) on the number of simple primes descended from
