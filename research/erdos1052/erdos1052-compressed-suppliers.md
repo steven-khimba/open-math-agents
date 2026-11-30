@@ -118,6 +118,38 @@ on a directed cycle itself. At least
 $e_q-\lfloor\log_q(2^a+1)\rfloor$ units of its valuation
 are internal to that component, since $D_{2^a}\le2^a+1$.
 
+### The integer budget between components
+
+In the contracted graph, multiply the odd prime powers
+on the edges from processed to unprocessed vertices.
+Initially this integer is $D_{2^a}$, and at the end it
+is 1. Processing a strongly connected component replaces
+its external incoming product $I$ with its external
+outgoing product $O$. The strict dissipation shows
+$I>O$, and both products are odd. The frontier product
+therefore falls by at least 2 at every step. In particular
+the number of strongly connected components on the
+repeated origins is at most $(D_{2^a}-1)/2$.
+
+Let $A_C$ be the product of the abundances of the groups
+at the origins in a component, let $c_C$ be their total
+2-adic cost, and retain $I,O$ as above. Cancelling the
+internal transfers in (1) gives
+$$
+A_C=\frac{2^{c_C}O}{I}\ge 1+\frac{1}{I}
+\ge1+\frac{1}{D_{2^a}}.
+$$
+Therefore at least one prime power in the groups of this
+component is at most $k_C(D_{2^a}+1)$, where $k_C$ is the
+number of repeated origins and assigned simple primes in
+it. Indeed $\log A_C\ge1/(D_{2^a}+1)$ while the sum of its
+log abundance factors is at most $k_C$ divided by its
+least prime power. These bounds control the number of
+components and force a small component or a simple
+descendant when the binary transfer is bounded. They do
+not bound the internal size of a strongly connected
+component.
+
 ## The outgoing valuations determine the 2-adic cost
 
 By (1), $\log_2(w/D_w)<c_w<1+\log_2(w/D_w)$.
