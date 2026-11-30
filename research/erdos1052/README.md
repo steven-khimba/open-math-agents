@@ -7,7 +7,7 @@ The [problem remains open](https://lefttosolve.com/p/Erdos1052.erdos_1052).
 - The [sole repeated core classification](erdos1052-terminal-prime-bounds.md#classification-for-134-small-sole-repeated-cores) finds only 90 among 134 cases. The [separate classification of the core $5^4$](erdos1052-terminal-prime-bounds.md#complete-classification-for-the-core-54) finds only Wall's number.
 - The [two-terminal bounds](erdos1052-terminal-prime-bounds.md#a-second-repeated-odd-prime-at-most-1500) force two repeated odd primes at most 1,500 when the exponent of 2 is at least 10.
 - The [seed obstructions for the core $3^{11}$](erdos1052-terminal-prime-bounds.md#inherited-seed-restrictions-without-a-terminal-count-bound) force the exponent of 2 to be at least 1,576 in the class $a\equiv8\pmod{16}$.
-- The [stripped minimum 31 case](erdos1052-terminal-prime-bounds.md#stripped-minimum-31-forces-37) forces 37 as the second residual prime and restricts the third to 47, 53 or 61.
+- The [two remaining stripped cases](erdos1052-terminal-prime-bounds.md#a-sharper-tail-bound-for-the-two-stripped-minima) force the prefixes $(23,31)$ and $(31,37,47)$, respectively.
 
 Run the exact certificates with Python 3.10 or later from this directory.
 
@@ -21,6 +21,7 @@ python3 erdos1052-two-small-repeats.py
 python3 erdos1052-three-v11-terminal-bound.py --limit 1000
 python3 erdos1052-three-v11-seed.py
 python3 erdos1052-stripped-minimum31.py
+python3 erdos1052-stripped-tail.py
 ```
 
 The Lean files cover supporting arithmetic and uniqueness for a fixed repeated core and dyadic exponent. The complete forest arguments use the proofs in the notes and the exact certificates above.

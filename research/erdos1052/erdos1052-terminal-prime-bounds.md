@@ -463,7 +463,68 @@ occur. Among the other candidates below 61, the upstream
 hypotheses exclude 43, and the successors of 41 and 59 use
 the unavailable primes 7 and 5. Thus the first three primes
 of $Q$ are one of $(31,37,47)$, $(31,37,53)$ or $(31,37,61)$.
-The certificate leaves these three prefixes open.
+### A sharper tail bound for the two stripped minima
+
+Fix a horizon $h$ and consider only completions with all their
+unseen primes above $h$. Choose a single smaller unseen child for
+each unseen prime with such a child. A simple prime has at most
+one parent, so this gives disjoint paths. A path starts at a prime
+$p$ whose successor has no unseen odd prime factor other than 3.
+If its successor has no available simple child and uses no copy
+of 3, it starts at a Mersenne prime. Charge these paths to the
+Mersenne tail as before.
+
+Otherwise, count one unit for each available simple child of $p$
+and one unit for each copy of 3 in $p+1$. Across all path starts,
+each available simple prime is charged at most once and the sum
+of charges to 3 is at most the remaining number of copies.
+For a path starting at $p>4h$, each of its units can be priced at
+$2/(4h)$, which alone covers the path's log abundance.
+For $h<p\le4h$, enumerate the possible starts from the available
+odd factors. Bound the log abundance of each path by $2/(p-1)$,
+or improve this by using $1/p$ for the first prime and considering
+its possible next parent. The next parent is $2p-1$ or at least
+$4p-1$. The former contributes at most its own path bound if it
+is a possible prime. The latter contributes at most $2/(4p-2)$.
+Repeat the improvement twice.
+
+Divide each enumerated path bound by the number of units it uses.
+Price each available simple prime at the maximum of its resulting
+per-unit bounds and $2/(4h)$, and do the same with one common price
+for a copy of 3. The sum of these prices, counting each available
+copy of 3, bounds all charged paths. Add the Mersenne tail to obtain
+a bound for the entire unseen set. This argument applies regardless
+of which path starts actually occur.
+
+The [exact certificate](erdos1052-stripped-tail.py) uses this
+bound to exclude both $(31,37,53)$ and $(31,37,61)$ in 46,318 and
+79,005 states. Thus the minimum-31 branch starts $(31,37,47)$.
+The certificate also excludes fourth prime 53 in 51,675 states.
+If 61 is the fourth prime, at least one of 71 and 73 must occur.
+If 61 is absent, both 71 and 73 occur. Indeed, absence of 61
+then also means absence of 53, and the two omission tests in the
+certificate force 71 and 73. No other eligible prime precedes
+these primes. In particular, 59 needs 5 and 67 is forbidden.
+
+After the prefix $(31,37,47,71,73)$, the certificate also forces
+127. The available prime factors are 31, 47, 71 and 73, and the
+remaining number of copies of 3 is two. A number between 73 and
+127 whose successor uses any of those available primes can only
+be 93 or 123, both composite. For a successor with no such
+factor, the form $2^k3^j$ with $0\le j\le2$ leaves only
+$96$ strictly between 74 and 128, and 95 is composite. Thus
+127 immediately follows 73 in this case. The minimum-31 branch
+has three surviving prefixes.
+
+- $(31,37,47,61,71)$
+- $(31,37,47,61,73)$
+- $(31,37,47,71,73,127)$
+
+The same certificate excludes minimum 23 with 31 absent in
+58,220 states. Since 29 requires the unavailable factor 5
+in its successor, the minimum-23 branch starts $(23,31)$.
+The two live branches of the upstream H4 now have prefixes
+$(23,31)$ and $(31,37,47)$.
 
 ## Lower bound from primitive seed divisors
 
