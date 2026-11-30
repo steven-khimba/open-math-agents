@@ -558,6 +558,113 @@ def verify_two_layer_allocations():
         print(f"Cutoff {cutoff}: excluded two-layer transfers through {limit} ({len(checked)} forest checks).")
 
 
+def verify_power_of_two_root_constraints():
+    """Check the periodic obstructions to a single repeated-seed root."""
+    for prime, first, period in ((7, 19, 2), (127, 24, 6), (379, 20, 18), (997, 20, 82), (1801, 32, 60)):
+        assert all(prime % d for d in range(2, isqrt(prime) + 1))
+        value = pow(R, 2**first, prime)
+        assert value == prime - 3 and pow(value, 2**period, prime) == value
+        for cutoff, groups, _, _ in PREFIXES:
+            support = set().union(*groups)
+            assert prime <= cutoff
+            if prime == 7:
+                assert 223 in support and (223 + 1) % prime == 0
+            else:
+                assert prime not in support
+    print("Verified five phase classes requiring at least two repeated-seed roots.")
+
+
+def verify_first_transfer_collisions():
+    """Screen the first transfer using the disjointness of the two forests."""
+    sole = load_sole_branch()
+    tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
+    survivors = [
+        (case[0], u, repeated)
+        for case in PREFIXES
+        for u, repeated in low_partitions(*case, 5467)
+        if u > LAYER_LIMIT
+    ]
+    repeated = (3, 5, 7, 19, 223, 607)
+    assert survivors == [(5056, 5342, repeated), (4840, 5342, repeated)]
+    binary_target, repeated_target = transfer_targets(5342)
+    binary_lower = binary_target / (1 + Fraction(1, 2**42766))
+    slack = 1 + Fraction(1, R**1024)
+    mandatory_repeated = {131071, 263167, 524287, 528391}
+
+    def exclude(cutoff, primes, upper, lower, forbidden=(), required=None, repeated_side=False):
+        def restricted_vertices(roots, last, horizon, simple_supplier):
+            for p, children, twos in next_vertices(roots, last, horizon, simple_supplier):
+                if required is not None and last < required < p:
+                    continue
+                if (p + 1) % 5 == 0 or p in forbidden:
+                    continue
+                if repeated_side and 223 in children and p < 1079542:
+                    continue
+                yield p, children, twos
+
+        return exclude_forest_allocation(cutoff, primes, upper, lower, tail, restricted_vertices)
+
+    exclude(5056, (31, 3967), binary_target, binary_lower)
+    binary = (31, 4111)
+    exclude(4840, binary, binary_target, binary_lower, forbidden={8191, 8221})
+    for q in sorted(mandatory_repeated):
+        exclude(4840, repeated, repeated_target * slack, repeated_target / slack,
+                forbidden={q}, repeated_side=True)
+    exclude(4840, binary, binary_target, binary_lower, forbidden={263167}, required=8221)
+    exclude(4840, binary, binary_target, binary_lower, forbidden=mandatory_repeated, required=8191)
+    assert (R**5342).bit_length() - 1 == 42766
+    print("Both forests cannot coexist at u=5342. No static allocations for 5343 <= u <= 5467.")
+
+
+def verify_additional_total_transfers():
+    """Exhaust the remaining static allocations in the next interval."""
+    limit = 6755
+    sole = load_sole_branch()
+    tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
+    slack = 1 + Fraction(1, R**1024)
+    binary_cases = {
+        (5056, 5547),
+        (4840, 5547), (4840, 6365), (4840, 6436),
+        (3528, 5520), (3528, 6045), (3528, 6392), (3528, 6409),
+    }
+    repeated_cases = {
+        (5056, 5733),
+        (4840, 5468), (4840, 5733), (4840, 6045),
+        (3528, 5476), (3528, 5725), (3528, 6089),
+    }
+    checked = set()
+
+    for case in PREFIXES:
+        cutoff, groups, child, supplier_minimum = case
+        support = set().union(*groups)
+
+        def restricted_vertices(roots, last, horizon, simple_supplier):
+            for p, children, twos in next_vertices(roots, last, horizon, simple_supplier):
+                if (p + 1) % 5 and (child not in children or p >= supplier_minimum):
+                    yield p, children, twos
+
+        for u, repeated in low_partitions(*case, limit):
+            if u <= 5467:
+                continue
+            row = (cutoff, u)
+            binary_target, repeated_target = transfer_targets(u)
+            if row in binary_cases:
+                primes = support - set(repeated)
+                upper = binary_target
+                width = (R**u).bit_length() - 1
+                lower = upper / (1 + Fraction(1, 2**width))
+            else:
+                assert row in repeated_cases, (row, repeated)
+                primes = repeated
+                upper, lower = repeated_target * slack, repeated_target / slack
+            exclude_forest_allocation(cutoff, primes, upper, lower, tail, restricted_vertices)
+            checked.add(row)
+    assert checked == binary_cases | repeated_cases
+    width = (R**(limit + 1)).bit_length() - 1
+    assert width == 54085 and width + (8 - width) % 16 == 54088
+    print(f"Excluded all {len(checked)} remaining allocations through total transfer {limit}.")
+
+
 def verify():
     verify_full_low_screen()
     verify_higher_exponent_exclusions()
@@ -584,6 +691,9 @@ def verify():
     verify_repeated_layer_cuts()
     verify_layers_without_small_primes()
     verify_two_layer_allocations()
+    verify_power_of_two_root_constraints()
+    verify_first_transfer_collisions()
+    verify_additional_total_transfers()
 
 
 if __name__ == "__main__":

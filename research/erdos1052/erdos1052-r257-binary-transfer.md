@@ -8,14 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge5342,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge5341.
+u\ge6756,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge6755.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge5342\). The binary width gives
-\(a\ge\lfloor\log_2(257^{5342})\rfloor=42766\), which
-rounds to \(a\ge42776\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge6756\). The binary width gives
+\(a\ge\lfloor\log_2(257^{6756})\rfloor=54085\), which
+rounds to \(a\ge54088\) in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
 also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
@@ -123,8 +123,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge5342$
-forces at least 5341 units of valuation through simple
+Subtracting that single direct valuation from $u\ge6756$
+forces at least 6755 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -1121,8 +1121,9 @@ phase. More generally the same holds whenever the odd
 part of \(e\) is at most \(2^{v-13}\). In these cases each
 repeated-root tree contains at least two simple primes.
 
-If \(e=2^v\), a repeated-root tree with exactly two
-vertices must return valuation at both vertices. To
+If \(m<2^{v-17}\), a repeated-root tree with exactly two
+vertices must return valuation at both vertices. This
+includes \(e=2^v\) in all remaining phases. To
 see this, write the root and its one child as
 \(p+1=2r^h q\) and \(q+1=2^c r^j\). From
 \(p\equiv1\pmod{2^{v+1}}\) we get
@@ -1132,11 +1133,12 @@ If \(h=0\) then \(p=4r^j-3\) and
 \(v_2(p-1)=10+v_2(j)\). Hence \(j\ge2^{v-9}\ge1024\).
 
 Choose \(t\) nearest to \(e/j\) and put \(s=e-tj\), so
-\(0\le t\le512\) and \(|s|\le j/2\). From \(4r^j\equiv3
+\(0\le t\le512m\) and \(|s|\le j/2\). From \(4r^j\equiv3
 \pmod p\) and \(r^e\equiv-1\pmod p\), we have a positive
 multiple \(4^t+3^t r^s\) of \(p\) if \(s\ge0\), or
 \(4^t r^{-s}+3^t\) if \(s<0\). Either way it is at
-most \(2^{1025}r^{\lfloor j/2\rfloor}<r^j<p\).
+most \(2^{1+1024m}r^{\lfloor j/2\rfloor}<r^j<p\),
+since \(1+1024m<2^{v-7}\le 8\lceil j/2\rceil\).
 This contradiction forces \(h>0\). Neither vertex can
 be 3 or 5, since \(q\ge2r-1\) and \(p>q\); both are
 therefore \(1\bmod3\). Their successor equations then
@@ -1179,8 +1181,78 @@ All these terms vanish modulo \(2^{19}\).
 Because the sum is positive and divisible by 3,
 it is at least \(1{,}040{,}448\).
 
-At the first surviving transfer \(u=5342\), the
-simple repeated forest has cost 42,766, so it has at
-most 21,382 roots. The preceding sum then forces
-some \(c_i\ge51\), hence some repeated root
-\(q_i\ge102e+1\ge53{,}477{,}377\).
+At the first surviving transfer \(u=6756\), the
+simple repeated forest has cost 54,085, so it has at
+most 27,042 roots. The preceding sum then forces
+some \(c_i\ge39\), hence some repeated root
+\(q_i\ge78e+1\ge40{,}894{,}465\).
+
+### Phases that require more than one repeated root
+
+If \(e=2^v\) and there is only one repeated-seed root,
+it is \(q=(r^e+1)/2\). Its successor is
+\((r^{2^v}+3)/2\). A prime divisor of this successor
+can require a second root by contradicting the known
+simple support:
+
+| Class of \(v\) | Prime that would divide \(q+1\) |
+|---|---:|
+| \(v\equiv1\pmod2\) | 7 |
+| \(v\equiv0\pmod6\) | 127 |
+| \(v\equiv2\pmod{18}\) | 379 |
+| \(v\equiv20\pmod{82}\) | 997 |
+| \(v\equiv32\pmod{60}\) | 1801 |
+
+The prime 7 is already supplied by 223. The other
+four primes are absent in every prefix. The verifier
+certifies the prime witnesses and each periodic residue
+by checking \(r^{2^v}\equiv-3\) at the first
+representative \(v\ge19\), and then squaring for one
+full period. Thus each displayed class requires at
+least two repeated roots and at least five dyadic
+units in the simple repeated forest.
+
+## Excluding total transfer through 6,755
+
+The static partition check leaves two allocations for
+\(5342\le u\le5467\), both with \(u=5342\). They share the
+repeated prefix \(\{3,5,7,19,223,607\}\). The binary prefix
+is \(\{31,3967\}\) at cutoff 5,056 and \(\{31,4111\}\) at
+cutoff 4,840. The exact binary forest search excludes the
+first allocation by its abundance window alone.
+
+For cutoff 4,840, the binary forest must contain 8,191 or
+8,221. The repeated forest must contain all four primes
+131,071, 263,167, 524,287 and 528,391. Each necessity
+follows by exhausting the corresponding forest with the
+stated primes forbidden. Every new vertex must avoid
+supplying 5, which already has its supplier 19. A new
+supplier of 223 on the repeated side is at least 1,079,542.
+
+If 8,221 is binary, the binary forest also needs 263,167.
+If 8,191 is binary, it needs at least one of the four
+mandatory repeated primes. The conditional searches start
+from the original prefix and select new primes in increasing
+order. A search requiring a prime \(q\) discards a candidate
+\(p>q\) if the last selected vertex is below \(q\). In both
+cases a simple prime would belong to both forests, which
+contradicts their disjointness.
+
+The binary search uses the window between
+\(T_B(5342)/(1+2^{-42766})\) and \(T_B(5342)\).
+The repeated search uses the conservative window between
+\(T_R(5342)/F\) and \(F T_R(5342)\), with \(F=1+257^{-1024}\).
+
+For \(5468\le u\le6755\), the exact prefix test leaves
+15 allocations. The same abundance search excludes each
+on the indicated side. A new supplier of the designated
+prefix prime must also meet that prefix's lower bound.
+
+| Prefix cutoff | Excluded on the binary side | Excluded on the repeated side |
+|---|---|---|
+| 5,056 | 5547 | 5733 |
+| 4,840 | 5547, 6365, 6436 | 5468, 5733, 6045 |
+| 3,528 | 5520, 6045, 6392, 6409 | 5476, 5725, 6089 |
+
+This argument concerns the two full origin forests.
+The individual layer bound remains \(j_d\ge5342\).
