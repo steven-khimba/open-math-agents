@@ -1,0 +1,185 @@
+{
+  "problem": "oeis-a402459",
+  "scanner_source_sha256": "b1715afc5518c76b71e4096029dc54f38557846055312a1427c5a65d36a91ce3",
+  "prior_local_audits": {
+    "through_normalised_width": 77,
+    "root_count": 190494,
+    "certificates": [
+      {
+        "bound": 100000000000000000,
+        "root_count": 87339,
+        "certificate_sha256": "c31e7c9148eb9e07ad879b0427f3902327e6c2956f86f058c054c1c25f6cda8c"
+      },
+      {
+        "width": 72,
+        "lower": 100000000000000001,
+        "upper": 106132934438229810,
+        "root_count": 5719,
+        "certificate_sha256": "f6f9e1d9aabc8d8faf7a8d913dcdce59b426bce3baa01b28c9fb66110e37b50b"
+      },
+      {
+        "width": 73,
+        "lower": 150094635296999121,
+        "upper": 183827634803390650,
+        "root_count": 14335,
+        "certificate_sha256": "7d29569592f81734fc7b835e704a467ca2cb1a14a88457cc592a7a4aa0a745a2"
+      },
+      {
+        "width": 74,
+        "lower": 259971534277923443,
+        "upper": 318398803314689430,
+        "root_count": 16374,
+        "certificate_sha256": "bb7f752ed793a8f97ee7658945878c5586f31cc32ea51b7841ba4cc09641dee1"
+      },
+      {
+        "width": 75,
+        "lower": 450283905890997363,
+        "upper": 551482904410171951,
+        "root_count": 19209,
+        "certificate_sha256": "120d44ede587622e6bb5c67a417a9ed26598e40b023717919eca15ad334aa1dc"
+      },
+      {
+        "width": 76,
+        "lower": 779914602833770327,
+        "upper": 955196409944068290,
+        "root_count": 22092,
+        "certificate_sha256": "e0efe687d5b72b4716c867e8677abfe179790d06018bfdf95a32505fbc34dfdd"
+      },
+      {
+        "width": 77,
+        "lower": 1350851717672992089,
+        "upper": 1654448713230515855,
+        "root_count": 25426,
+        "certificate_sha256": "146fe0eda898f8d62c7d460218d4325a072826df276161ff011310a7405c4e2d"
+      }
+    ]
+  },
+  "archived_audits": [
+    {
+      "lower": 2339743808501310979,
+      "upper": 2865589229832204871,
+      "width": 78,
+      "root_count": 29431,
+      "root_sha256": "238f1b4306811e48440be824835d418fa4158e82d20e8bd6dfd75e22496bf667",
+      "scanner_sha256": "fd5c160f3144ab7a8045bc4104a8c69fa1b0ce32eb8b9081059147244935637e",
+      "cutoff": 450283905890997363,
+      "empty_norm_forms": 0,
+      "roots_excluded_by_orbits": 29431,
+      "signed_norm_witnesses": 1197572,
+      "distinct_prime_factors": 62795,
+      "unresolved_roots": 0,
+      "certificate_file": "width78.jsonl.gz",
+      "certificate_uncompressed_sha256": "1b26fc7b418d8aa34cecaf97b5d8ebf2d4d1fec2c9e72a7fd0d7a7ff00ec2554",
+      "certificate_archive_sha256": "911898e81a4c06165a133032a7b9e6fbeb05abace745bf4e81fc83298b9e6df3",
+      "unpaired_root_file": "width78-unpaired-roots.txt.gz",
+      "unpaired_root_archive_sha256": "f3e822451121fce78abd14a983638cc6cfe522c47c1a13dcd6f6ea6b65915878",
+      "shards": [
+        {
+          "index": 0,
+          "root_count": 3743,
+          "root_sha256": "1d980f8efa4e04d2ef7537eb0914206fee304e25e0a74ba228b2c1e0d1f8fa2b"
+        },
+        {
+          "index": 1,
+          "root_count": 3595,
+          "root_sha256": "a6a20d9ab6b8bf85d6770ecb6da08585939e23b15112f4e51de11117657f3876"
+        },
+        {
+          "index": 2,
+          "root_count": 3761,
+          "root_sha256": "105d50928cabd9635ea5de03b4649289a39ca754bca5bb30b0d474bf99e0d29b"
+        },
+        {
+          "index": 3,
+          "root_count": 3638,
+          "root_sha256": "a372ddb514c96e1a19b86f1bce0089ed3c648b8aa0897bebf8619c459b357cce"
+        },
+        {
+          "index": 4,
+          "root_count": 3691,
+          "root_sha256": "f845e42d7664d52e6acf02189b07fb9ffffffbad19a225aac1bc4f4041329972"
+        },
+        {
+          "index": 5,
+          "root_count": 3629,
+          "root_sha256": "63bc1f5ea0695bb6c0ff63f4af864c6f29a1b36c106fb47ebccc8f630716a643"
+        },
+        {
+          "index": 6,
+          "root_count": 3715,
+          "root_sha256": "ea6ef49c38a2f8d83548d18280d8ff65b809075b9876d7b22c5fcb43e3cd9d23"
+        },
+        {
+          "index": 7,
+          "root_count": 3659,
+          "root_sha256": "cb4338a0a9b02065677fe8d8d4987502d6ecd7de937035de98098594810c23c7"
+        }
+      ]
+    },
+    {
+      "lower": 4052555153018976267,
+      "upper": 4963346139691547567,
+      "width": 79,
+      "root_count": 33700,
+      "root_sha256": "cad4e7bc36860de3dcd39f916daf75b60537284a212942061b53276b9b8b56af",
+      "scanner_sha256": "fd5c160f3144ab7a8045bc4104a8c69fa1b0ce32eb8b9081059147244935637e",
+      "cutoff": 1350851717672992089,
+      "empty_norm_forms": 31452,
+      "roots_excluded_by_orbits": 2248,
+      "signed_norm_witnesses": 34716,
+      "distinct_prime_factors": 71837,
+      "unresolved_roots": 0,
+      "certificate_file": "width79.jsonl.gz",
+      "certificate_uncompressed_sha256": "18bd59c3827b239cc7a5d2285b4d0d14819a33da1592dfb405eaf1c424a198c4",
+      "certificate_archive_sha256": "fff6286c26a7e15e4ad6b1539b813786292539f92215e3e0af9db542ea7d09d9",
+      "unpaired_root_file": "width79-unpaired-roots.txt.gz",
+      "unpaired_root_archive_sha256": "7ec5add8e3b714cc348be8d43fbece2d1f05db46e589a51a34a03c3a203d1686",
+      "shards": [
+        {
+          "index": 0,
+          "root_count": 4229,
+          "root_sha256": "7256306f7f7350b1a0798fce5f097e72b6dda1b525559accd2bac3aae2bb6d7d"
+        },
+        {
+          "index": 1,
+          "root_count": 4152,
+          "root_sha256": "d66d2f279fe9ae261be46d14519786080179cd89b0aeaf2aa8790ab65450831a"
+        },
+        {
+          "index": 2,
+          "root_count": 4225,
+          "root_sha256": "b38403b003fad5fe45ee7d1d3976d602fd4f51106fbd49a532e2234fb7d83e36"
+        },
+        {
+          "index": 3,
+          "root_count": 4173,
+          "root_sha256": "534509ecaf2dfe8290047c61ca6d1d6433bf49a14bfe8a32b05b535feaa17462"
+        },
+        {
+          "index": 4,
+          "root_count": 4219,
+          "root_sha256": "07292328c89a383b5680c6e04a14e98ad23f75bdd7afaa8a04231cd8ca7ef5a9"
+        },
+        {
+          "index": 5,
+          "root_count": 4146,
+          "root_sha256": "db7708b6e749cea6eaecd5c89eba037365e6256f89e138b35607e8abc777b426"
+        },
+        {
+          "index": 6,
+          "root_count": 4234,
+          "root_sha256": "b185c7b66f2347927ce96e30103b2c80293cab5cbae965462f1bb36e8a363f6e"
+        },
+        {
+          "index": 7,
+          "root_count": 4322,
+          "root_sha256": "e4923d98a8288dd7f906b05508098e5e3be57e80cb245f6e63d0ad010102ff82"
+        }
+      ]
+    }
+  ],
+  "cumulative_exclusions": {
+    "through_normalised_width": 79,
+    "root_count": 253625
+  }
+}
