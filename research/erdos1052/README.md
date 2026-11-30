@@ -12,6 +12,7 @@ The [problem remains open](https://lefttosolve.com/p/Erdos1052.erdos_1052).
 - The [sole repeated base is at most 2,000](erdos1052-terminal-prime-bounds.md#a-uniform-bound-on-the-sole-repeated-base) whenever the exponent of 2 is at least 14, with no restriction on the repeated exponent.
 - For the same dyadic range, [only nine sole repeated bases remain](erdos1052-terminal-prime-bounds.md#nine-possibilities-for-the-sole-repeated-base).
 - The [remaining exponent phases](erdos1052-terminal-prime-bounds.md#further-exponent-restrictions-on-the-nine-bases) force divisibility by 1,024 or 2,048 at several bases. The sole-257 branch also requires a dyadic exponent of at least 1,928.
+- For [sole base 5 with an odd repeated exponent](erdos1052-terminal-prime-bounds.md#the-low-forest-when-the-repeated-exponent-at-base-5-is-odd), the repeated exponent is at least 103 and the binary exponent at least 566. Only one simple forest survives through 300.
 
 Run the exact certificates with Python 3.10 or later from this directory.
 
@@ -20,6 +21,8 @@ python3 erdos1052-large-repeat-pure-forest.py
 python3 erdos1052-sole-large-repeat.py
 python3 erdos1052-sole-repeat-list.py
 python3 erdos1052-sole-core-exponent-phases.py
+python3 erdos1052-odd-core-divisors.py
+python3 erdos1052-five-odd-forest.py
 python3 erdos1052-pure-forest-gap.py
 python3 erdos1052-small-sole-core.py
 python3 erdos1052-fifth-core.py

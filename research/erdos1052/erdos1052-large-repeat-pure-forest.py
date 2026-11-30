@@ -19,12 +19,12 @@ def least_factors():
     return factors
 
 
-def pure_trees(repeated=None):
+def pure_trees(repeated=None, eligible=None):
     """Build visible simple trees with factors of the optional repeated base."""
     factors = least_factors()
     trees, groups, terminals = {}, {}, []
     for p in range(3, CUTOFF + 1, 2):
-        if p == repeated or factors[p] != p:
+        if p == repeated or factors[p] != p or (eligible is not None and not eligible(p)):
             continue
         successor = p + 1
         numerator = successor & -successor
@@ -53,20 +53,20 @@ def pure_trees(repeated=None):
     return groups, terminals
 
 
-def forests(groups, available, weight=Fraction(1), used=0, vertices=frozenset(), roots=0):
-    if weight >= 2:
+def forests(groups, available, weight=Fraction(1), used=0, vertices=frozenset(), roots=0, upper=2):
+    if weight >= upper:
         return
     if not available:
         yield used, weight, vertices, roots
         return
     first = available & -available
-    yield from forests(groups, available ^ first, weight, used, vertices, roots)
+    yield from forests(groups, available ^ first, weight, used, vertices, roots, upper)
     for mask, options in groups.items():
         if mask & first and not mask & ~available:
             for root_weight, root_vertices in options:
                 yield from forests(
                     groups, available ^ mask, weight * root_weight, used | mask,
-                    vertices | root_vertices, roots + 1,
+                    vertices | root_vertices, roots + 1, upper,
                 )
 
 

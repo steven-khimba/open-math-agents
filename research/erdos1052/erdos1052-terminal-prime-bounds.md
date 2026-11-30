@@ -1025,6 +1025,96 @@ Together these checks exclude 2,351 divisibility classes for
 $m$. The smallest odd $m>1$ surviving these exclusions is
 241, so $a\ge1928$ in the sole-257 branch.
 
+### The odd parts of the repeated exponents at bases 5 and 11
+
+For a sole repeated component $5^e$ with $e$ odd, the core
+supplies simple 3. Hence all other simple primes are $1\pmod3$.
+If $d\mid e$, then $5^d+1$ divides the core successor, has
+valuation one at 2, and must contain exactly one factor of 3.
+The quotient $(5^d+1)/6$ is $1\pmod3$, because all its prime
+factors are simple of residue 1. Thus $5^d\equiv5\pmod9$,
+or $d\equiv1\pmod6$. In particular every prime divisor of
+$e$ is 1 modulo 3.
+
+The [odd-divisor certificate](erdos1052-odd-core-divisors.py)
+excludes every such prime divisor below 103. It checks odd
+divisors of $5^d+1$ of residue 2 modulo 3 and forced simple
+successor paths. For example, $43\mid e$ would force 1549
+and 9547, whose successors both supply simple 31. Hence
+$e\ge103$ in the odd-exponent base-5 branch.
+
+For sole base 11 and $a\ge14$, the low-forest test makes 5
+the simple supplier of 3 and puts 5 in the binary seed. The
+remaining repeated-exponent valuations are 1 and at least
+11. In valuation 1, put $e=2d_0$ with $d_0$ odd. For each
+prime $d\mid d_0$, the same certificate checks the partial
+successor $11^{2d}+1$. An odd factor of residue 2 modulo 3
+is forbidden, including 5 since it already has its supplier.
+A doubled simple factor is also forbidden. For $d=89$, the
+partial successor supplies both 61 and 46993. Prime 61
+supplies 31, and 46993 supplies 23497, which also supplies
+31. The certificate excludes every odd prime $d<97$ and
+independently checks the $e=2$ case in the required dyadic
+range. Thus $e\ge194$ for base 11.
+
+### The low forest when the repeated exponent at base 5 is odd
+
+Continue with sole base 5, $a\ge14$ and $e$ odd. Simple 3
+is supplied by the repeated component, so the argument in
+the sole-base seed restrictions forces $a=2m$ with $m$ odd.
+If $5\mid m$, then $4^5+1$ divides the binary seed and
+supplies 41, another prime of residue 2 modulo 3. Thus
+$5\nmid m$. The split of $4^d+1$ for each odd divisor $d$
+of $m$ forces every prime divisor of $m$ to be 1 or 3
+modulo 8. In particular $a\equiv2$ or $6\pmod{16}$.
+The repeated exponent is at least 103 by the preceding
+certificate.
+
+The [forest certificate](erdos1052-five-odd-forest.py)
+enumerates the simple forest through 300 after removing 3,
+which is supplied externally and has abundance $4/3$. The
+remaining simple abundance is strictly below $3/2$ and at
+least $(3/2)2^a/((2^a+1)(1+5^{-103}))$. The dyadic
+width of the visible simple factors, plus the contributions
+from 3 and the repeated component, bounds $a$ from below.
+
+For a path beginning above cutoff $h$ with visible children,
+the certificate checks candidate starts through $4h$ and
+divides each path's log-cap among the available children it
+uses. The maximum charge assigned to each child can be
+spent at most once. Starts beyond $4h$ can be paid at
+$2/(4h)$ per visible child. Unseen terminals are bounded
+separately by their smooth successor forms.
+
+Exactly three candidate supports survive through 300. Each
+contains $7,13,19,31,37,61,73,79,103,127$. The additional
+simple primes in the three cases are 199, 157, or both.
+Any small prime supplied by the binary seed or a forced
+simple successor path from that seed must be an available
+root in one of these forests.
+
+For example, $3\mid m$ would supply 13 again when 103
+already supplies it, and $11\mid m$ forces 2113, whose
+successor supplies 7 again. The verified seed witnesses
+exclude every eligible prime divisor of $m$ below 283,
+so $a\ge566$. With that lower bound, repeating the adaptive
+abundance comparison excludes the choices containing only
+157 or only 199 in 6 and 4 states, respectively. There
+is consequently just one possible set of simple primes
+at most 300 after omitting the already supplied 3:
+\[
+\{7,13,19,31,37,61,73,79,103,127,157,199\}.
+\]
+
+Every available root in this forest is at most 199.
+An ordinary seed prime has order $4d$ for 2 with $d\mid m$,
+and a simple core prime has order $2d$ for 5 with $d\mid e$.
+In either case $d=1$ only gives an already accounted small
+factor, 5 for the seed and 3 for the core. For $d>1$ the
+prime is at least $4\cdot283+1$ or $2\cdot103+1$,
+respectively. Consequently every available root at the
+300 cutoff has a simple supplier above the cutoff.
+
 ## A strict abundance gap for pure forests
 
 Call a set of odd primes pure if every odd divisor of any successor
