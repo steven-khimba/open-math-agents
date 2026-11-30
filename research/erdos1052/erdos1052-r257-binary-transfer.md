@@ -878,6 +878,77 @@ divisible by that smaller prime. This is impossible.
 The tree is finite, so enumerating its bounded next
 multipliers terminates and bounds the root and \(a\).
 
+### Prime-index layers with bounded branching off a path
+
+Fix \(u\) and a nonnegative integer \(K\). Suppose
+that in every prime-index binary layer a path from
+a terminal to its root contains all but at most
+\(K\) simple vertices of that layer. Then \(a\) is
+effectively bounded. The other binary layers can have arbitrary
+branching. The argument applies the
+[irrationality of infinite unary-chain abundance](erdos1052-one-terminal-chain.md#infinite-unary-prime-chains-have-irrational-abundance)
+to a single cyclotomic layer.
+
+Write \(a=8m\) and take a prime \(\ell\mid m\).
+The layer from \(\Phi_{16\ell}(2)=(256^\ell+1)/r\)
+has simple abundance
+\[
+ A_\ell=
+ \frac{2^{C_\ell-8\ell}r^{h_\ell+1}}{1+256^{-\ell}},
+\]
+where \(C_\ell\) is its dyadic cost and \(h_\ell\) is
+its charge at \(r\). Since \(h_\ell\le u-1\) and
+\(1<A_\ell<2\), there are finitely many possible
+numerators \(T=2^{C_\ell-8\ell}r^{h_\ell+1}\),
+and each is a rational number greater than 1.
+
+Fix one such \(T\). Enumerate the primes of the
+layer in increasing order and mark which belong
+to the path. For a finite prefix of abundance
+\(A<T\), if the full abundance is at most
+\((T+A)/2\), then \(T/(1+256^{-\ell})\le (T+A)/2\)
+gives an explicit upper bound on \(\ell\).
+Otherwise there is a next prime \(q\), and the
+geometric path estimate and the \(K\) off-path
+vertices give
+\[
+ \frac{T+A}{2A}<
+ \left(1+\frac1q\right)^K\frac{q+1}{q-1}.
+\]
+This bounds \(q\) effectively, since the right side
+decreases to 1. Every genuine solution is either
+accounted for by one of the recorded bounds on
+\(\ell\) or extends an enumerated prefix.
+
+The tree keeps at most \(K\) primes marked off the
+path. For the marked path, require consecutive
+primes to satisfy the integer multiplier recurrence
+above, and require at most \(K+u-1\) of those
+multipliers to be other than powers of 2. Every
+genuine solution satisfies the latter restriction.
+At most \(u-1\) multipliers contain \(r\). An odd
+factor distinct from \(r\) in any other multiplier
+comes from an off-path child, and unique supply
+permits at most \(K\) such edges.
+
+An infinite branch would have next primes tending
+to infinity, so the displayed bound forces its
+total abundance to be \(T\). Its off-path abundance
+is a finite rational product. Thus its infinite
+path has rational abundance and its multipliers
+are eventually powers of 2. The periodicity
+argument above produces a composite prime term,
+a contradiction. The tree is therefore finite and
+its recorded bounds give an effective bound on
+\(\ell\).
+
+For each fixed \(\ell\), the prime-power layers at
+\(d=\ell^j\) with odd \(j\) must be charged by the
+[negative-layer obstruction](#negative-layers-that-must-be-charged).
+Their disjoint charges sum to at most \(u-1\).
+Thus the multiplicity of \(\ell\) in \(m\) is bounded
+as well, completing the bound on \(a\).
+
 ## Additional exclusions on the repeated exponent
 
 The [merged exponent reduction](https://github.com/lefttosolve2/open-math-agents/pull/49724)

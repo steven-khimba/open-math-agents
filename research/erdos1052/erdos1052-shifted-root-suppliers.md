@@ -111,6 +111,59 @@ $d^2+2dM\delta$ after expanding to get (2).
 When all charged nodes are roots, (4) gives
 $H^2<eMd$, which implies $e<2d+Md$.
 
+## Returns separated below one branch point
+
+Suppose \(r=257\) is the sole repeated odd prime. Write
+\(u=e-H\) for its external return. If all \(M\) returning
+vertices lie strictly below one uncharged vertex \(z\), and each
+child subtree of \(z\) contains at most one return, then
+\[
+ e<2u+2M\left(u+\log_r\frac{6r}{r-1}\right).
+\]
+For \(M=0\) we simply have \(e=u\). The estimate bounds
+\(e\) quadratically in \(u\) since
+\(M\le\lfloor\log_2(r^u)\rfloor\).
+
+Let \(p_0\) be the repeated-seed root above \(z\) and
+let \(Q\) be the product of the other seed roots.
+All their trees are uncharged. Substitute the uncharged
+side subtrees along the path from \(p_0\) to \(z\) to
+write \(p_0=Az-D\), with \(0\le D<A\). Since
+\(r^e+1=2Qp_0\), each child \(p\) of \(z\) divides
+\(r^e+c\), where \(c=1+2Q(A+D)\).
+
+For each child \(p_i\) whose subtree contains a return,
+isolate that unique return \(h_i>0\) as above to obtain
+\(p_i=K_i r^{h_i}-C_i\), with \(0<C_i<K_i\).
+Every folded uncharged subtree has root less than the
+product of its original dyadic coefficients, by induction
+from the successor equation. The factors contributing to
+\(Q\), \(A\) and the \(K_i\) use disjoint vertices and
+exclude \(z\) itself. The whole simple repeated forest
+costs \(B=\lfloor\log_2(r^u)\rfloor\), so
+\[
+ QA\prod_i K_i\le 2^{B-1}<r^u.
+\]
+
+Take \(t\) nearest to \(e/h_i\) and \(s=e-th_i\).
+Modulo \(p_i\), the equation \(r^e\equiv-c\) shows
+that \(p_i\) divides \(cK_i^t+C_i^t r^s\) if
+\(s\ge0\), or \(cK_i^t r^{-s}+C_i^t\) otherwise.
+This positive multiple is at most
+\((c+1)K_i^t r^{|s|}\), while
+\(p_i>(1-1/r)K_i r^{h_i}\).
+Using \(|s|\le h_i/2\) and \(t\le e/h_i+1/2\) gives
+\[
+ (h_i-\gamma)^2<2e\log_r K_i+\gamma^2,
+ \qquad \gamma=\log_r\frac{(c+1)r}{r-1}.
+\]
+Set \(W=\sum_i\log_r K_i\). Cauchy–Schwarz gives
+\((e-u-M\gamma)^2<M(2eW+M\gamma^2)\).
+Expanding and dropping the positive term
+\(u^2+2uM\gamma\) yields \(e<2u+2M(W+\gamma)\).
+Since \(c+1\le6QA\), the coefficient budget gives
+\(W+\gamma<u+\log_r(6r/(r-1))\), as claimed.
+
 ## A cost-weighted bound and the sole-257 application
 
 Write $\ell=\log_r2$ and $k_i=\log_2 K_i$.
