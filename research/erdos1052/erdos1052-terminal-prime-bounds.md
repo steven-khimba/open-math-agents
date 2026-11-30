@@ -773,6 +773,106 @@ divisors of $m$.
 There is no additional restriction of this type from primes up to
 $X$ when $s\ge11$.
 
+### A uniform bound on the sole repeated base
+
+Suppose $a=v_2(n)\ge14$ and there is a sole repeated odd base
+$r>100000$. The low-forest certificate above forces $64\mid a$.
+It also supplies simple 3 from simple 5 and supplies 5 from a
+visible simple prime. Consequently every simple odd prime other
+than 5 is $1\pmod3$. Write $a=2^s m$ with $m$ odd, and
+$F_s=2^{2^s}+1$. The seed contains $F_s\equiv2\pmod3$.
+Since 5 is already supplied, any divisor of $F_s$ of residue 2
+modulo 3 contains a repeated prime of that residue, so $r\mid F_s$
+and $r\equiv2\pmod3$. The exponent $e$ of $r$ is even, since
+$3\mid r^e+1$ for odd $e$ and 3 already has its supplier.
+
+The [exact certificate](erdos1052-sole-large-repeat.py) excludes
+$s=6,\ldots,19$. It uses the following two tests.
+
+- Pairwise coprime divisors of $F_s$ of residue 2 modulo 3 each
+  force a distinct repeated prime. The blocks themselves can
+  be composite.
+- A certified prime divisor of $F_s$ of residue 1 modulo 3
+  may force a path of simple primes by following successive
+  factors of $p+1$. If the path meets a forbidden small root,
+  some member of the path must be repeated. The path has only
+  residue-1 primes, so it requires a repeated base distinct
+  from the residue-2 one already supplied by $F_s$. If the path
+  leads to a divisor of residue 2 coprime to $F_s$, that divisor
+  also requires a separate repeated base unless the path
+  already does.
+
+A forbidden small root is an odd prime at most 100,000 outside
+the union of visible roots of the 33 low forests. Such a prime
+cannot be supplied from above the cutoff, since it would either
+be absent or already have its visible supplier. For example,
+when $s=17$, the seed forces the prime 31065037602817. Its
+successor has the forbidden small factor 67, so that seed prime
+must be repeated. The Fermat witnesses can be located in the
+[published Fermat factor tables](https://www.fermatsearch.org/factors/composite.php).
+The certificate independently checks modular divisibility,
+coprimality, any required primality, and the set of visible roots.
+These same tests also give lower bounds on the number of repeated
+bases when there are at most 35 and all exceed 100,000.
+
+For the single-base case, the pure-forest abundance gap below
+gives $r\le X=750000000000$. Indeed, if $r>X$, the forest
+through $X$ is pure and has at most eight roots, because there
+are only eight possible Mersenne terminals at that cutoff.
+Its log tail is bounded by $16/X$, the Mersenne terminal tail,
+$(2+4/X)/X$ from charged terminals, and $(X+1)^{-2}$ from
+the repeated component. The exact comparison leaves the full
+abundance below the minimum for $a\ge64$.
+
+Finally, $r\mid F_s$ implies $\operatorname{ord}_r(2)=2^{s+1}$.
+For $s\ge20$, this gives $r\equiv1\pmod8$, so 2 is a quadratic
+residue and $r\equiv1\pmod{2^{s+2}}$. Enumerating that
+progression through $X$, testing $r\equiv2\pmod3$ and
+$2^{2^s}\equiv-1\pmod r$, leaves only $(s,r)=(23,167772161)$.
+
+The certificate then excludes the last base by an adaptive
+abundance search on those same 33 initial forests. The target
+for the simple abundance is
+$(2^{65}/(2^{64}+1))/(1+r^{-2})$, since $a\ge64$ and the
+repeated exponent is at least two. Beyond a trial horizon $h$,
+paths from the visible roots contribute at most $2b/h$ in
+log abundance, where $b$ is the number of roots. New terminals
+are Mersenne primes or have $p+1=2^k r^j$ for $j\ge1$.
+The search checks the latter candidates through $256h$ and
+sums the remaining geometric tails. It discards candidates
+$p\not\equiv1\pmod3$ and candidates supplying the already
+supplied 5. Once the log bound is below the deficit, the next
+simple prime must occur by $h$ with successor of the form
+$2^k r^j$ times a product of visible roots. The exact
+enumeration exhausts 343 states with largest horizon
+521,532,772,288.
+
+For $2000<r\le100000$, the same approach uses a pure cutoff of
+2,000 and a single repeated base. All 22 initial forest candidates
+supply 3 from 5 and supply 5 from another visible prime. This forces
+$4\mid a$, since odd $a$ supplies 3 from the seed and $a\equiv2
+\pmod4$ supplies 5. Thus $r\mid F_s$ with $s\ge2$ and
+$r\equiv2\pmod3$. The Fermat order scan over this smaller interval
+leaves only $(s,r)=(4,65537)$.
+
+The 20 refined forests for this pair use $a\ge16$, with
+$a\equiv16\pmod{32}$. The exponent $e$ is even. Its valuations
+$1,2,3$ are impossible because the corresponding partial successors
+$r^{2^v}+1$ would supply the forbidden small roots $5,17,257$,
+respectively. Hence $16\mid e$, and the repeated abundance is at
+most $1+r^{-16}$. In the adaptive search, if the displayed simple
+successors use $w$ factors of 2, the remaining repeated component
+requires at least one more factor of 2. The search therefore uses
+the least $a\ge w$ with $a\equiv16\pmod{32}$ in its abundance
+target. The remaining base is excluded in 7,070 states, with
+largest horizon 302,245,290,172,819,882,115,068.
+
+Consequently every unitary perfect number with exactly one
+repeated odd base and $a\ge14$ has that base at most 2,000,
+for any repeated exponent and any number of simple primes.
+The family with a sole repeated base above 2,000 is finite by
+bounded-dyadic-exponent finiteness.
+
 ## A strict abundance gap for pure forests
 
 Call a set of odd primes pure if every odd divisor of any successor
