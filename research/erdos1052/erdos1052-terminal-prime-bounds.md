@@ -943,6 +943,88 @@ The same phase checks restrict seven of the remaining bases.
 | 53 | 0, 1, 2, 7 |
 | 257 | 0, 1, 2, 3, 4, 6 |
 
+### Further exponent restrictions on the nine bases
+
+The [mandatory core factor certificate](erdos1052-sole-core-exponent-phases.py)
+uses the same cutoff to identify the visible supplier $t$ of 3.
+The permitted pairs $(t,v_2(a))$ are $(5,1)$ for bases
+11, 19, 23, 41 and 53, $(5,1),(5,2),(11,2)$ for base 17,
+and $(5,3)$ for base 257. All other simple odd primes except
+3 are $1\pmod3$. When $v_2(a)=1$ and $t=5$, the binary seed
+supplies 5, so the repeated component and subsequent simple
+successors cannot supply it again.
+
+For $v=v_2(e)$, where $e$ is the repeated exponent,
+$r^{2^v}+1\mid r^e+1$. Every odd divisor of $r^e+1$
+has only simple prime factors. Thus a divisor of residue 2
+modulo 3 requires the exceptional prime $t$ to be available
+and to divide that divisor. The same argument applies to
+any odd divisor coprime to $r$ at the end of a forced simple
+successor path. The certificate verifies the divisibility
+and modular obstructions directly. Candidate divisors were
+located using [FactorDB](https://factordb.com/), and the paths
+with large primes include Lucas certificates.
+
+For example, $65537\mid257^{32}+1$ would supply another
+simple prime of residue 2 modulo 3. For $v=12$ at that
+base, the core forces simple 319489, which supplies 743,
+again of residue 2. At base 17 and $v=2$, the core forces
+41761, which supplies 19 and 157, with 157 supplying 79.
+The two simple primes 19 and 79 cannot both supply 5.
+Combining these checks with the preceding low-cutoff tests gives
+
+| Sole repeated base | Restriction on the repeated exponent $e$ |
+| --- | --- |
+| 11 | $v_2(e)=1$ or $v_2(e)\ge11$ |
+| 17 | $512\mid e$ |
+| 19, 23, 41 | $2048\mid e$ |
+| 53 | $1024\mid e$ |
+| 257 | $v_2(e)=10$ or $v_2(e)\ge16$ |
+
+There is also a binary seed restriction for bases 11, 19, 23,
+41 and 53. All five have $a=2m$ with $m$ odd and 5
+supplied by the seed. The orders of 2 modulo 11, 19 and 23
+exclude those bases from this seed phase. If 41 occurred in
+the seed then $5\mid m$ and $25\mid2^a+1$, contradicting
+simple 5. If 53 occurred then $13\mid m$ and the seed also
+supplies 1613, a second prime of residue 2 modulo 3. Thus
+every seed prime other than 5 is $1\pmod3$ for these five bases.
+For each odd divisor $d$ of $m$, use the split
+\[
+4^d+1=(2^d+1-2^{(d+1)/2})(2^d+1+2^{(d+1)/2}).
+\]
+The factor of residue 2 modulo 3 must contain 5.
+The residues modulo 3 and 5 give $d\equiv1,3\pmod8$.
+In particular, every prime divisor of $a/2$ is $1$ or
+$3\pmod8$ in these five branches.
+
+### The binary seed for the sole repeated base 257
+
+Write $a=8m$ with $m$ odd. Taking $e\ge1024$ in the
+2,000-cutoff forest test leaves 13 prefixes. In each, 5
+already has a visible supplier. None of the available small
+roots is $1\pmod{32}$, so 257 is the only seed prime at most
+2,000. Every other seed prime $q$ is $1\pmod{32}$ by its
+order and the quadratic character of 2, as in the $3^{11}$
+case above.
+
+For a certified $q\mid 2^{8d}+1$, follow its forced simple
+successors until they reach the cutoff, ignoring occurrences
+of the repeated base 257. A squared or twice supplied simple
+factor is impossible. An interior prime of residue 2 modulo
+3 would supply another copy of 3. The factors at the boundary
+must all be available roots of the same low prefix. In
+particular, a path above the cutoff cannot supply 5 again.
+A contradiction excludes every odd $m$ divisible by $d$.
+
+The certificate transfers earlier modular witnesses only
+after checking their paths against this boundary. It also
+checks all possible seed primes through $10^7$ and computes
+the corresponding odd divisors $d$ by their orders of 2.
+Together these checks exclude 2,351 divisibility classes for
+$m$. The smallest odd $m>1$ surviving these exclusions is
+241, so $a\ge1928$ in the sole-257 branch.
+
 ## A strict abundance gap for pure forests
 
 Call a set of odd primes pure if every odd divisor of any successor

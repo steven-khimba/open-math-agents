@@ -76,7 +76,7 @@ def tail_helpers(r, fifth):
 
 
 def initial_states(r, pure, terminal_tail, fermat, primes, minimum_a=14, minimum_e=2,
-                   core_phase=None):
+                   core_phase=None, modes=None):
     forced = set()
     if core_phase is not None:
         for p in primes:
@@ -103,6 +103,8 @@ def initial_states(r, pure, terminal_tail, fermat, primes, minimum_a=14, minimum
             continue
         supplier = next((p for p in vertices if 3 in vertices and p % 3 == 2), None)
         if supplier is None:
+            if modes is not None:
+                modes.add((None, None))
             states.append((CUTOFF, weight, tuple(q for q in roots if q not in forced), width, None))
             continue
 
@@ -118,6 +120,8 @@ def initial_states(r, pure, terminal_tail, fermat, primes, minimum_a=14, minimum
             pending = tuple(q for q in roots if q not in binary and q not in forced)
             target = odd_target(width, phase, minimum_a)
             if weight >= target * (1 - tight_tail - Fraction(2 * len(pending), CUTOFF)):
+                if modes is not None:
+                    modes.add((supplier, phase))
                 states.append((CUTOFF, weight, pending, width, phase))
     return states
 

@@ -11,6 +11,7 @@ The [problem remains open](https://lefttosolve.com/p/Erdos1052.erdos_1052).
 - The [two remaining stripped cases](erdos1052-terminal-prime-bounds.md#a-sharper-tail-bound-for-the-two-stripped-minima) force the prefixes $(23,31)$ and $(31,37,47)$, respectively.
 - The [sole repeated base is at most 2,000](erdos1052-terminal-prime-bounds.md#a-uniform-bound-on-the-sole-repeated-base) whenever the exponent of 2 is at least 14, with no restriction on the repeated exponent.
 - For the same dyadic range, [only nine sole repeated bases remain](erdos1052-terminal-prime-bounds.md#nine-possibilities-for-the-sole-repeated-base).
+- The [remaining exponent phases](erdos1052-terminal-prime-bounds.md#further-exponent-restrictions-on-the-nine-bases) force divisibility by 1,024 or 2,048 at several bases. The sole-257 branch also requires a dyadic exponent of at least 1,928.
 
 Run the exact certificates with Python 3.10 or later from this directory.
 
@@ -18,6 +19,7 @@ Run the exact certificates with Python 3.10 or later from this directory.
 python3 erdos1052-large-repeat-pure-forest.py
 python3 erdos1052-sole-large-repeat.py
 python3 erdos1052-sole-repeat-list.py
+python3 erdos1052-sole-core-exponent-phases.py
 python3 erdos1052-pure-forest-gap.py
 python3 erdos1052-small-sole-core.py
 python3 erdos1052-fifth-core.py
