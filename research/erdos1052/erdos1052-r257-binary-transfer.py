@@ -259,8 +259,9 @@ def verify_layer_rounding(transfers):
         assert 0 <= u - 1 - 177 * units < 176
     assert pow(2, 24, 97) == 96 and 98 % 7**2 == 0
     assert (2**9 - 1) % 7 == 0
+    assert Fraction(1, 257) - Fraction(1, 256**3) > Fraction(4, 3 * 511)
     assert (R**186).bit_length() - 1 - 8 * 186 == 1
-    assert 186 - 1 - 176 < (2**3 - 1) + 4
+    assert 186 - 1 - 176 < 2**4 - 1
     assert (R**889).bit_length() - 1 - 8 * 889 == 5
     print("Verified the exact layer thresholds and the u=889 concentration comparison.")
 

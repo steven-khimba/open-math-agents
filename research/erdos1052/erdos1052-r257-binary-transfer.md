@@ -429,7 +429,27 @@ layer to supply 177 units. All the surviving values
 176, so every positive layer must contribute at least one
 unit of indirect valuation in each of those cases.
 
-### Prime-power layers that must be charged
+### Negative layers that must be charged
+
+Every squarefree layer with \(\mu(d)=-1\) must be charged.
+If it were pure, its abundance would be \(2^{-g_d}<1+1/256\)
+by (2), so all its vertices would exceed 256. Its natural
+log abundance would also satisfy
+
+\[
+ -g_d\log 2>\log(1+1/256)-\log(1+1/256^3)
+ \ge \frac1{257}-\frac1{256^3}.
+\]
+
+All terminals would be Mersenne primes with odd exponents.
+The first exponent above 8 gives \(2^9-1=511\), which is
+composite. The terminal-path bound, summed over all odd
+exponents at least 11 as in the
+[Mersenne terminal proof](erdos1052-seed-and-mersenne.md#an-odd-multiple-of-the-binary-exponent-forces-a-mersenne-terminal),
+would give a log abundance at most
+\(2/[3\cdot256(1-1/512)]\), strictly below the lower bound.
+Thus among all nontrivial squarefree layers at most one
+may be uncharged, and it must have positive Möbius sign.
 
 Suppose \(d=\ell^j\) and set \(A=8\ell^{j-1}\). A pure layer,
 meaning \(h_d=0\), would have cost \(8\varphi(d)=A(\ell-1)\)
@@ -454,8 +474,9 @@ branch. It would put the prime 97 from \(2^{24}+1\) in
 the seed, and \(97+1\) would supply \(7^2\). For the remaining
 \(\ell\ne3\), a prime-power layer must be charged whenever
 \(\ell^{j-1}\equiv1\pmod3\), since \(A+1>3\) would be
-divisible by 3. Let \(M\) count these mandatory layers,
-including all prime-index layers. They all have \(g_d<0\).
+divisible by 3. Let \(M\) count these mandatory prime-power
+layers together with the squarefree layers of negative
+Möbius sign, counting each layer once. They all have \(g_d<0\).
 The bound \(h_d\ge177 k_d\) already counts their mandatory
 unit if \(k_d>0\), and at most \(\sum k_d\) of them can
 have \(k_d>0\). The remaining mandatory layers each cost
@@ -467,7 +488,7 @@ in (4). Consequently
 \]
 
 At \(u=186\) the right side is 9. Since
-\(P\ge2^{\omega(m)-1}-1\) and \(M\ge\omega(m)\), the
+\(P+M\ge2^{\omega(m)}-1\), the
 least surviving transfer allows at most three distinct
 prime divisors of \(m\).
 
