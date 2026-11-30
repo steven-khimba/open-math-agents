@@ -8,16 +8,16 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge2169,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge2168.
+u\ge3501,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge3500.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge2169\). The binary width gives
-\(a\ge\lfloor\log_2(257^{2169})\rfloor=17364\), which
-rounds to \(a\ge17368\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge3501\). The binary width gives
+\(a\ge\lfloor\log_2(257^{3501})\rfloor=28027\), which
+rounds to \(a\ge28040\) in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
-also rules out \(v_2(e)=10\).
+also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
 ## Splitting each visible simple tree between the two origins
 
@@ -123,8 +123,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge2169$
-forces at least 2168 units of valuation through simple
+Subtracting that single direct valuation from $u\ge3501$
+forces at least 3500 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -168,48 +168,26 @@ Together with the earlier exclusions this gives
 \(u\ge2169\) throughout the three-prefix branch. The
 next candidate \(u=2169\) occurs only in the 4,840 prefix.
 
-### Screening through 3500
+### Excluding every transfer exponent through 3500
 
 The same verifier excludes every transfer exponent in
-\(2170\le u\le3500\). The static partition test leaves
+\(2169\le u\le3500\). The static partition test leaves
 the following allocations in that interval.
 
 | Prefix cutoff | Excluded on the binary side | Excluded on the repeated side |
 |---|---|---|
 | 5,056 | | 3192, 3378 |
-| 4,840 | 3192 | 2489, 2987, 3378 |
+| 4,840 | 3192 | 2169, 2489, 2987, 3378 |
 | 3,528 | 2667, 2809, 3334, 3422 | 2489, 3014, 3031, 3378 |
 
-Thus a candidate with \(u\le3500\) must have \(u=2169\).
-In that remaining allocation, the visible binary primes
-are \(7,223,4111\), and the visible repeated-side simple
-primes are \(3,5,19,31,607\). The binary supplier of
-223 is at least 1,079,542 by the upstream prefix theorem.
-
-The prefix also requires at least one of
-\(8191,8221,16447,32887\). Neither 8191 nor 8221 can
-fit on the repeated side, and their product of abundance
-factors is too large on the binary side. The prime 32887
-must be binary if present, since it supplies 4111.
-The verifier pre-includes each of 16447 and 32887 in
-the binary forest in turn and exhausts both searches.
-It still starts at 4840, skips regenerating the pre-included
-prime and enforces the lower bound on any new supplier
-of 223. The odd part of each pre-included successor is
-already accounted for, so no unseen smaller child is lost.
-The verifier then checks the two origin sides together.
-If the binary side contains 8191, it must contain 263167.
-The repeated side always requires 263167 as well. Since
-this prime is simple, the two sides cannot share it, so
-8191 is excluded. If the binary side contains 8221, it
-must contain 131071. The repeated side must contain at
-least one of 131071 and 16447, so it must contain 16447
-in this case. Thus 16447 is mandatory on the repeated
-side. Inserting that prime and excluding each of
-253951, 263167 and 35737357524991 in turn exhausts the
-repeated-side search. All four primes must therefore
-belong to the repeated side. The transfer \(u=2169\)
-remains open in the higher dyadic phases.
+For \(u=2169\), the repeated-side prefix is
+\(\{3,5,19,31,607\}\), with available children 31 and
+607. The repeated-side verifier exhausts this allocation
+in 4,642 states. Its largest horizon is
+18,736,596,505,459,687,132. The previous \(2^{60}\)
+guard stopped before reaching that horizon; the new
+\(2^{66}\) guard allows the same exact search to finish.
+This closes every \(u\le3500\).
 
 ## The primitive seed factor modulo 257
 
@@ -856,8 +834,9 @@ prefixes above. This certificate excludes the phase within
 those prefixes. The Lean PR has a separate bound of 88 for
 its registered target.
 
-Write \(r=257\), \(k=1024\), and assume \(v_2(e)=10\).
-Then \(e/k\) is odd, so \(B=(r^k+1)/2\) divides \(r^e+1\)
+Write \(r=257\) and \(k=2^{v_2(e)}\), where \(k\ge1024\)
+in the remaining phases. Then \(e/k\) is odd, so
+\(B=(r^k+1)/2\) divides \(r^e+1\)
 and is odd. Its prime factors are distinct and simple,
 since \(r\) is the only repeated odd prime and it does
 not divide \(r^e+1\). Take the union \(Y\) of the simple
@@ -875,7 +854,7 @@ Its roots are exactly the prime factors of \(B\), so
 
 The set \(Y\) is nonempty, so \(t\ge1\). Since \(1<A_Y<2\),
 we have \(2^t r^s<r^k+1\), hence \(s<k\).
-Put \(j=k-s\), so \(1\le j\le1024\). The same strict
+Put \(j=k-s\), so \(1\le j\le k\). The same strict
 abundance inequalities give \(2^{t+1}>r^j\) and
 \(2^t<r^j+r^{-s}\le r^j+1\). Thus
 \(t=\lfloor\log_2(r^j)\rfloor\) exactly. With
@@ -888,10 +867,11 @@ targets are
 \]
 
 Here \(e\ge k\) and the separate bound on the actual binary
-transfer gives \(a\ge17368\). Therefore the verifier uses
-the strict upper targets \(T_R(j)\) and \(T_B(j)(1+r^{-k})\)
-and respective lower targets \(T_R(j)/(1+r^{-k})\) and
-\(T_B(j)/(1+2^{-17368})\). The prior static partition test
+transfer gives \(a\ge28040\). Put \(F=1+r^{-1024}\),
+which bounds \(1+r^{-k}\) uniformly in these phases.
+The verifier uses the strict upper targets \(T_R(j)\) and
+\(T_B(j)F\), and respective lower targets \(T_R(j)/F\)
+and \(T_B(j)/(1+2^{-28040})\). The prior static partition test
 remains valid with the enlarged \(X\) upper target. Its
 \(Y\) cost bound uses \(t\) rather than the ordinary
 origin's cost \(t+1\), since that earlier bound charged one
@@ -900,11 +880,23 @@ unit to the repeated prime power itself. The tail factor
 it is at least \(1+r^{-k}\).
 
 The [verifier](erdos1052-r257-binary-transfer.py) then
-exhausts all 16 remaining allocations for \(1\le j\le1024\).
+exhausts all remaining allocations for \(1\le j\le3500\).
 In particular \(j=44\) is checked with the unrestricted
 terminal bound on the complement, and \(j=889\) is checked
 anew at all three cutoffs with the enlarged upper target.
 These checks do not assume that the cut index \(j\) is the
-actual binary transfer exponent \(u\). The remaining
-dyadic phases of \(e\) in this branch are among
-\(v_2(e)\ge19\), subject to the known exclusions.
+actual binary transfer exponent \(u\). Since \(j\le k\),
+this excludes \(k=1024\) and therefore \(v_2(e)=10\).
+The remaining dyadic phases of \(e\) in this branch are
+among \(v_2(e)\ge19\), subject to the known exclusions.
+
+The cut also satisfies \(j\le u\). Indeed the full
+repeated group has 2-adic cost
+\(1+\lfloor\log_2(r^u)\rfloor\), and the repeated origin
+itself contributes exactly one unit. Since \(Y\) is a
+subset of its simple forest,
+\(t\le\lfloor\log_2(r^u)\rfloor\). For \(e>k\) the odd
+quotient \((r^e+1)/(r^k+1)>1\) supplies a simple root
+outside \(Y\), giving a strict inequality. Thus the cut
+index is strictly smaller than \(u\) unless \(e\) is a
+power of two.

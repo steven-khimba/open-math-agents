@@ -9,7 +9,11 @@ from pathlib import Path
 
 R = 257
 TRANSFER_LIMIT = 3500
-OPEN_TRANSFER = (4840, 2169)
+COMPLEMENT_CASES = {
+    (5056, 391), (4840, 186), (4840, 391), (4840, 1778), (4840, 2098), (4840, 3192),
+    (3528, 364), (3528, 1253), (3528, 1600), (3528, 1778), (3528, 2667),
+    (3528, 2809), (3528, 3334), (3528, 3422),
+}
 PREFIXES = (
     (5056, ({3, 5, 19, 607}, {7, 223}, {31, 3967}), 223, 1127710),
     (4840, ({3, 5, 19, 607}, {7, 223}, {4111}, {31}), 223, 1079542),
@@ -193,7 +197,7 @@ def exclude_forest_allocation(cutoff, primes, target, lower, terminal_tail, next
         horizon = 2 * last
         while Fraction(2 * len(roots), horizon) + terminal_tail(horizon, True) >= deficit:
             horizon *= 2
-            assert horizon < 2**60
+            assert horizon < 2**66
         greatest_horizon = max(greatest_horizon, horizon)
         for p, children, _ in next_vertices(roots, last, horizon, True):
             weight = abundance * Fraction(p + 1, p)
@@ -342,26 +346,18 @@ def verify_prefix_forest_exclusions(allocations):
     """Check each closed static candidate on its constraining origin side."""
     sole = load_sole_branch()
     terminal_tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
-    binary_cases = {
-        (5056, 391), (4840, 186), (4840, 391), (4840, 1778), (4840, 2098), (4840, 3192),
-        (3528, 364), (3528, 1253), (3528, 1600), (3528, 1778), (3528, 2667),
-        (3528, 2809), (3528, 3334), (3528, 3422),
-    }
     repeated_cases = {
         (5056, 577), (5056, 1075), (5056, 3192), (5056, 3378),
         (4840, 312), (4840, 577), (4840, 703), (4840, 1075), (4840, 1201),
-        (4840, 2489), (4840, 2987), (4840, 3378),
+        (4840, 2169), (4840, 2489), (4840, 2987), (4840, 3378),
         (3528, 320), (3528, 569), (3528, 845), (3528, 933), (3528, 1209), (3528, 1458),
         (3528, 2125), (3528, 2142), (3528, 2489), (3528, 3014), (3528, 3031), (3528, 3378),
     }
-    cases = binary_cases | repeated_cases
-    assert {(cutoff, u) for cutoff, u, _, _ in allocations} == cases | {OPEN_TRANSFER}
+    cases = COMPLEMENT_CASES | repeated_cases
+    assert {(cutoff, u) for cutoff, u, _, _ in allocations} == cases
     for cutoff, u, binary, repeated in allocations:
-        if (cutoff, u) == OPEN_TRANSFER:
-            verify_u2169_restrictions(binary, repeated, terminal_tail, next_vertices)
-            continue
         binary_target, repeated_target = transfer_targets(u)
-        if (cutoff, u) in binary_cases:
+        if (cutoff, u) in COMPLEMENT_CASES:
             side = "binary"
             primes, target = binary, binary_target
             # The binary cost is a - floor(log2(R**u)) and is nonnegative.
@@ -377,59 +373,14 @@ def verify_prefix_forest_exclusions(allocations):
         print(f"Excluded cutoff {cutoff}, u={u}, on the {side} side: {states} states, horizon {horizon}.")
 
 
-def verify_u2169_restrictions(binary, repeated, terminal_tail, next_vertices):
-    """Use the next prescribed support prime to narrow the remaining allocation."""
-    assert binary == {7, 223, 4111}
-    assert repeated == (3, 5, 19, 31, 607)
-    target, repeated_target = transfer_targets(2169)
-    lower = target / (1 + Fraction(1, 2**((R**2169).bit_length() - 1)))
-    assert 32887 + 1 == 8 * 4111
-    assert 16447 + 1 == 64 * R
-    assert 8191 + 1 == 2**13
-    assert 8221 + 1 == 2 * 4111
-    assert simple_abundance(binary | {8191, 8221}) > target
-    assert simple_abundance((*repeated, 8191)) > repeated_target
-    assert simple_abundance((*repeated, 8221)) > repeated_target
-
-    def exclude_with_requirements(primes, upper, lower_bound, forced=None, absent=()):
-        initial = set(primes)
-        if forced is not None:
-            initial.add(forced)
-
-        def restricted_vertices(roots, last, horizon, simple_supplier):
-            for p, children, twos in next_vertices(roots, last, horizon, simple_supplier):
-                if p != forced and p not in absent and (223 not in children or p >= 1079542):
-                    yield p, children, twos
-
-        return exclude_forest_allocation(
-            4840, initial, upper, lower_bound, terminal_tail, restricted_vertices
-        )
-
-    for forced in (16447, 32887):
-        states, horizon = exclude_with_requirements(binary, target, lower, forced=forced)
-        print(f"Excluded binary prime {forced} for u=2169: {states} states, horizon {horizon}.")
-
-    repeated_lower = repeated_target / (1 + Fraction(1, R**1024))
-    for forced, absent in ((8191, 263167), (8221, 131071)):
-        exclude_with_requirements(binary, target, lower, forced=forced, absent=(absent,))
-        print(f"Binary prime {forced} forces {absent} for u=2169.")
-
-    exclude_with_requirements(repeated, repeated_target, repeated_lower, absent=(263167,))
-    exclude_with_requirements(repeated, repeated_target, repeated_lower, absent=(131071, 16447))
-    for p in (253951, 263167, 35737357524991):
-        exclude_with_requirements(repeated, repeated_target, repeated_lower, forced=16447, absent=(p,))
-    print("Transfer u=2169 forces 16447, 253951, 263167 and 35737357524991 on the repeated side.")
-
-
-def verify_level_ten_cut():
-    """Exclude the closed forest cut from (257**1024 + 1) / 2."""
+def verify_compulsory_cut():
+    """Screen the forest cut from (257**k + 1) / 2 for every k >= 1024."""
     sole = load_sole_branch()
     terminal_tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
-    cut_exponent = 1024
-    slack = 1 + Fraction(1, R**cut_exponent)
-    binary_lower_factor = 1 + Fraction(1, 2**17368)
-    minimum_a = (R**OPEN_TRANSFER[1]).bit_length() - 1
-    assert minimum_a + (8 - minimum_a) % 16 == 17368
+    slack = 1 + Fraction(1, R**1024)
+    width = (R**(TRANSFER_LIMIT + 1)).bit_length() - 1
+    minimum_a = width + (8 - width) % 16
+    binary_lower_factor = 1 + Fraction(1, 2**minimum_a)
 
     def exclude_cut_row(cutoff, j, primes, upper, lower, child, supplier_minimum):
         def restricted_vertices(roots, last, horizon, simple_supplier):
@@ -445,11 +396,11 @@ def verify_level_ten_cut():
     for cutoff, groups, child, supplier_minimum in PREFIXES:
         support = set().union(*groups)
         partitions = low_partitions(
-            cutoff, groups, child, supplier_minimum, cut_exponent, binary_slack=slack
+            cutoff, groups, child, supplier_minimum, TRANSFER_LIMIT, binary_slack=slack
         )
         for j, selected in partitions:
             complement_target, selected_target = transfer_targets(j)
-            if j in (44, 186, 364, 391, 889):
+            if j in (44, 889) or (cutoff, j) in COMPLEMENT_CASES:
                 primes = support - set(selected)
                 upper = complement_target * slack
                 lower = complement_target / binary_lower_factor
@@ -459,6 +410,7 @@ def verify_level_ten_cut():
                 lower = selected_target / slack
             exclude_cut_row(cutoff, j, primes, upper, lower, child, supplier_minimum)
     print("Excluded the whole phase v_2(e)=10 in the three-prefix branch.")
+    print(f"All compulsory cut indices satisfy j >= {TRANSFER_LIMIT + 1}.")
 
 
 def verify():
@@ -483,9 +435,8 @@ def verify():
     verify_pure_layer_screen()
     verify_u889_exclusion()
     verify_prefix_forest_exclusions(allocations)
-    cutoff, u = OPEN_TRANSFER
-    print(f"Through {TRANSFER_LIMIT}, only u={u} at cutoff {cutoff} remains open.")
-    verify_level_ten_cut()
+    print(f"All three prefixes require u >= {TRANSFER_LIMIT + 1}.")
+    verify_compulsory_cut()
 
 
 if __name__ == "__main__":
