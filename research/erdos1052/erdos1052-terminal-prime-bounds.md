@@ -657,6 +657,20 @@ repeated components may still supply edges within that
 set, and a repeated exit may receive several chosen
 factors up to its available valuation.
 
+For $\beta\ge2$, the contribution from all order-$2e_q$
+factors of sources with $e_q>q^\beta$ to a fixed target
+$p$ is at most
+$$
+ \pi(p^{1/\beta})\left(\frac{p}{2\beta}+1\right).
+$$
+Indeed $2e_q\mid p-1$ gives $e_q<p/2$ and
+$q<p^{1/\beta}$. Each source contributes at most
+$(e_q\log q+\log 2)/\log p<p/(2\beta)+1$ units.
+Thus if $p$ itself has $e_p>p^\beta$, these factors
+account for less than a $p^{-1/2}$ fraction of its
+required valuation. Its other suppliers must provide
+the rest.
+
 ## A uniform abundance tail with bounded repeated-prime count
 
 Write $R$ for the repeated prime bases, without bounding their
