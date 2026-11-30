@@ -176,6 +176,33 @@ uniquely at each step.
 For composite cyclotomic values the residue controls the product
 of the prime factors and does not by itself control the least one.
 
+The prime-valued case also forces \(c>1\) in the decomposition
+\(q+1=2\cdot257^v c\) from PR 97040. Suppose \(c=1\). Since
+\(q>1\), \(v>0\), so \(m=\ell^j\) as above. Set
+\(t=\ell^{j-1}\). The first nonconstant term in
+\(q=\sum_{i=0}^{\ell-1}(-256)^{it}\) gives
+\(v_2(q-1)=8t\). But \(q-1=2(257^v-1)\) gives
+\(v_2(q-1)=9+v_2(v)\), by lifting the exponent. When \(t=1\)
+these valuations already disagree. For \(t\ge3\), the
+alternating sum gives \(q<256^{(\ell-1)t}\). Hence
+\(257^v=(q+1)/2<257^{(\ell-1)t}\). Together the two
+inequalities would give
+
+\[
+  t^2 < 2^{8t-9}\le v<(\ell-1)t<t^2,
+\]
+
+since \(t\ge\ell\) and \(2^{8t-9}>t^2\) for \(t\ge3\).
+Thus \(q\) has an ordinary simple child whenever the
+cyclotomic value is prime.
+
+More precisely, when \(m=\ell^j\) and \(v>0\), for \(j=1\)
+the identity \(v_2(257^v c-1)=7\) gives
+\(c\equiv129\pmod{256}\). For \(j\ge2\), the same size
+bound \(v<(\ell-1)t\) holds because \(c\ge1\). Hence
+\(v_2(257^v-1)=8+v_2(v)<8t-1=v_2(257^v c-1)\).
+Subtracting proves \(v_2(c-1)=8+v_2(v)\).
+
 ## The binary forest must grow with the exponent
 
 For a fixed bound \(N\) on the number of simple primes descended from
