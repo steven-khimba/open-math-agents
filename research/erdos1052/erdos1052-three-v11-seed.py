@@ -36,6 +36,8 @@ SMALL_WITNESSES = {
     113: 3617,
     115: 18401,
     131: 1211489,
+    211: 94529,
+    227: 50849,
     79: 286297736737,
 }
 THIRTEEN_CHAIN = (
@@ -57,17 +59,54 @@ COLLISIONS = (
     (127, (131101681409,), 7),
     (137, (457024161409,), 43),
     (139, (934309676929,), 7),
+    (151, (53058511043237064262021661839681, 609912029), 7),
+    (157, (2024020769633129857, 167), 7),
     (163, (551211233,), 7),
+    (167, (109857033950628973150800380121227622775122904993,), 7),
     (173, (166081,), 7),
     (179, (6925153,), 17),
+    (181, (314001128134468111824455232504871308929,), 7),
+    (191, (6113, 1019), 17),
+    (193, (37057,), 7),
+    (223, (784961, 43609), 7),
+    (233, (7457,), 11),
+    (239, (7649,), 17),
+)
+# Upstream #98913 supplies this chain. Its final successor contains 29 twice.
+PATH_149 = (255373980342366346612993, 127686990171183173306497, 4911038083507045127173)
+STRIPPED_COLLISIONS = (
+    (229, (43969,)),
+    (317, (182593, 91297, 239)),
+    (359, (11489,)),
+    (373, (23873, 173, 29)),
+    (457, (131617, 65809)),
+    (587, (131489,)),
+    (991, (348833, 1237, 619)),
 )
 ADAPTIVE_WITNESSES = {17: 383521, 53: 1697}
 FORBIDDEN_ODD_DIVISORS = tuple(sorted(
-    SMALL_WITNESSES.keys() | ADAPTIVE_WITNESSES.keys() | {13} | {d for d, _, _ in COLLISIONS}
+    SMALL_WITNESSES.keys() | ADAPTIVE_WITNESSES.keys() | {13, 149} | {d for d, _, _ in COLLISIONS}
 ))
 
 # (Lucas witness, factorisation of q-1).
 LUCAS = {
+    255373980342366346612993: (5, {2: 8, 3: 3, 73: 1, 149: 1, 193: 1, 17599749180031: 1}),
+    127686990171183173306497: (5, {2: 7, 3: 3, 73: 1, 149: 1, 193: 1, 17599749180031: 1}),
+    17599749180031: (3, {2: 1, 3: 2, 5: 1, 683: 1, 286314449: 1}),
+    4911038083507045127173: (2, {2: 2, 3: 1, 37: 1, 11060896584475326863: 1}),
+    11060896584475326863: (5, {2: 1, 7: 1, 13: 1, 42089: 1, 1443943953469: 1}),
+    1443943953469: (2, {2: 2, 3: 3, 13369851421: 1}),
+    53058511043237064262021661839681:
+        (19, {2: 6, 3: 3, 5: 1, 7: 1, 151: 1, 677: 1, 1381: 1, 173624569: 1, 35790914947: 1}),
+    2024020769633129857: (5, {2: 7, 3: 1, 83: 1, 157: 1, 907: 1, 20897: 1, 21341: 1}),
+    109857033950628973150800380121227622775122904993:
+        (5, {2: 5, 3: 1, 167: 1, 787: 1, 67878331813: 1, 128272710617725286334033004951: 1}),
+    128272710617725286334033004951: (3, {2: 1, 3: 2, 5: 2, 157: 1, 1849934249: 1, 981444652784527: 1}),
+    981444652784527: (5, {2: 1, 3: 1, 7: 1, 937: 1, 48989: 1, 509071: 1}),
+    314001128134468111824455232504871308929:
+        (3, {2: 7, 53: 1, 181: 1, 4637: 1, 20481089189573: 1, 2692629810207157: 1}),
+    20481089189573: (2, {2: 2, 11: 1, 59: 1, 7889479657: 1}),
+    2692629810207157: (2, {2: 2, 3: 1, 120047: 1, 1869149729: 1}),
     25342605037666235678081: (3, {2: 7, 5: 1, 59: 1, 69439: 1, 41771: 1, 231388057: 1}),
     2964586199370767: (10, {2: 1, 17: 1, 2683: 1, 126961: 1, 255973: 1}),
     1035817877926014488587133818491976759389034764353:
@@ -102,11 +141,38 @@ def certified_prime(q):
     )
 
 
-def check_collision(d, path, repeated_child, already_forced):
+def check_path(d, path):
     assert all(certified_prime(p) for p in path)
     assert pow(2, 8 * d, path[0]) == path[0] - 1
     assert all((p + 1) % q == 0 for p, q in zip(path, path[1:]))
-    assert (path[-1] + 1) % repeated_child == 0 and repeated_child in already_forced
+
+
+def small_component_scores(sole_core, fixed, *, stripped, score_limit):
+    forbidden = FORBIDDEN_ODD_DIVISORS
+    if stripped:
+        forbidden += tuple(d for d, _ in STRIPPED_COLLISIONS)
+    prime_divisors = tuple(d for d in forbidden if certified_prime(d))
+    primes, _, width = fixed
+    scores = {}
+    # A component of score W+2J has root q < 2**(W+2J).
+    for q in range(33, 1 << score_limit, 32):
+        odd_exponent = (q - 1) // ((q - 1) & -(q - 1))
+        for d in prime_divisors:
+            while odd_exponent % d == 0:
+                odd_exponent //= d
+        if q == 257 or pow(2, 8 * odd_exponent, q) != q - 1 or not certified_prime(q):
+            continue
+        closure = sole_core.forced_closure(3, 11, seed=257 * q)
+        if closure is None:
+            continue
+        vertices, debt, cost = closure
+        component = vertices - primes
+        if stripped and 5 in component and 19 not in component:
+            continue
+        score = cost - width + 2 * (fixed[1] - debt)
+        if score <= score_limit:
+            scores[q] = score
+    return scores
 
 
 def verify():
@@ -134,7 +200,15 @@ def verify():
     assert all((p + 1) % q == 0 for p, q in zip(chain, chain[1:]))
     assert (chain[-1] + 1) % 11 == 0 and 11 in fixed[0]
     for d, path, child in COLLISIONS:
-        check_collision(d, path, child, fixed[0])
+        check_path(d, path)
+        assert (path[-1] + 1) % child == 0 and child in fixed[0]
+
+    check_path(149, PATH_149)
+    assert (PATH_149[-1] + 1) % 29**2 == 0
+
+    for d, path in STRIPPED_COLLISIONS:
+        check_path(d, path)
+        assert (path[-1] + 1) % 5 == 0 and path[-1] != 19
 
     for d, q in ADAPTIVE_WITNESSES.items():
         assert certified_prime(q) and pow(2, 8 * d, q) == q - 1
@@ -149,9 +223,12 @@ def verify():
     assert next(
         m for m in range(3, 200, 2)
         if all(m % d for d in FORBIDDEN_ODD_DIVISORS)
-    ) == 149
+    ) == 197
+    assert small_component_scores(sole_core, fixed, stripped=False, score_limit=15) == {11489: 15}
+    assert small_component_scores(sole_core, fixed, stripped=True, score_limit=16) == {27617: 16}
+    print("Every additional seed tree has score at least 15, or 16 when 19 is present.")
     print(f"Excluded odd-part divisors: {FORBIDDEN_ODD_DIVISORS}.")
-    print("The exponent of 2 is at least 1,192 in this branch.")
+    print("The exponent of 2 is at least 1,576 in this branch.")
 
 
 if __name__ == "__main__":

@@ -363,15 +363,107 @@ respectively.
 In total, $m$ has none of the divisors
 
 $$
-3,5,7,11,13,17,19,23,25,29,31,37,41,43,47,53,59,61,67,71,
-73,79,83,89,97,101,103,107,109,113,115,127,131,137,139,163,173,179.
+\begin{gathered}
+3,5,7,11,13,17,19,23,25,29,31,37,41,43,47,53,59,61,67,71,\
+73,79,83,89,97,101,103,107,109,113,115,127,131,137,139,149,\
+151,157,163,167,173,179,181,191,193,211,223,227,233,239.
+\end{gathered}
 $$
 
-The fixed closure already rules out $m=1$ by its 2-adic cost.
-The least remaining odd $m$ is 149, so $a\ge1192$ in this branch,
-independently of the number of simple terminals. This lower bound
-leaves the branch open for larger exponents.
+The first prime in the chain for $d=149$ is
+$255373980342366346612993$. Two successor steps give the prime
+$4911038083507045127173$, whose successor is divisible by $29^2$.
+The chain is from [upstream PR #98913](https://github.com/lefttosolve2/open-math-agents/pull/98913).
+It only uses the simple-prime valuation at 29, so applies throughout the
+sole-$3^{11}$ case when $149\mid m$. The fixed closure already rules out
+$m=1$ by its 2-adic cost. The least remaining odd $m$ is 197, so $a\ge1576$
+independently of the number of simple terminals.
 
+### Further seed restrictions when 19 is present
+
+Whenever 19 occurs, its successor supplies the full valuation at 5.
+The seed certificate gives seven additional forbidden divisors of $m$,
+namely $229,317,359,373,457,587,991$. Each forces a seed prime with a
+successor path to another supplier of 5. For example,
+$11489\mid 2^{8\cdot359}+1$ and $5\mid11490$, so $359\mid m$ would
+supply 5 twice.
+
+There is also a constraint on each component rooted at a prime $q$ of
+$2^a+1$ other than 257. Let $W$ and $J$ be the sums of the valuations
+at 2 and 3 of the successors in this component. All simple primes
+apart from $q$ cancel in the component product, giving
+
+$$
+q\prod_{p\text{ in the component}}\frac{p+1}{p}=2^W3^J.
+$$
+
+In particular, $q<2^{W+2J}$. The multiplicative order of 2 modulo
+$q$ is $16d$ for some $d\mid m$. Since $q\equiv1\pmod{16}$, the
+quadratic character of 2 is positive, so the order divides $(q-1)/2$
+and $q\equiv1\pmod{32}$. In the finite check for $W+2J\le s$,
+let $u$ be the odd part of $q-1$ with all forbidden prime factors of
+$m$ removed. Then $d\mid u$, so $2^{8u}\equiv-1\pmod q$. Taking
+$s=15$ leaves only $q=11489$ with $W+2J=15$. When 19 is present
+that root is excluded by the double supply of 5. Taking $s=16$
+with 19 present leaves only $q=27617$ with $W+2J=16$. These checks
+are necessary conditions on individual components.
+
+If $R$ is the number of seed primes other than 257, the available
+sums of the two valuations are $a+1-18$ and 6. Therefore
+$a\ge5+15R$, or $a\ge5+16R$ when 19 is present. In particular,
+$R\ge\tau(m)-1$ by the primitive seed divisor bound below.
+
+### Stripped minimum 31 forces 37
+
+In [upstream PR #98647](https://github.com/lefttosolve2/open-math-agents/pull/98647),
+the stripped residual set $Q$ satisfies
+
+$$
+(2^a+1)2^{21}\prod_{q\in Q}(q+1)
+=2^{a+1}(3^5\cdot19\cdot257)\prod_{q\in Q}q,
+\qquad a\ge128,\quad a\equiv8\pmod{16}.
+$$
+
+The excluded primes are those stated in the upstream reduction.
+If $\min Q=31$, remove 31 and its successor 32. The remaining
+abundance must lie between $U\,2^{128}/(2^{128}+1)$ and $U$, with
+the upper endpoint strict, where $U=2\cdot1186569\cdot31/(2^{21}\cdot32)$.
+The seed consumes the factor 257 on the right. The available odd
+factors for the remaining successors are five copies of 3, one of
+19, one of 31, and one per new simple prime. The search begins with
+available primes $(19,31)$ and no further primes seen.
+
+If the current product is $A$ and the largest prime seen is $x$,
+any next prime at or below $\lfloor A/(U-A)\rfloor$ would reach or
+exceed $U$. Put $c=\max(x,\lfloor A/(U-A)\rfloor)$. At a horizon
+$h\ge c$, if every further prime exceeds $h$, the remaining log
+abundance is bounded by $2(r+b)/h$ plus the Mersenne terminal tail.
+Here $r$ is the number of available simple primes and $b$ is the
+remaining number of copies of 3. Indeed, each chain can start by
+consuming an available prime or a copy of 3, or at a Mersenne prime.
+The first two kinds start above $h$ and each contributes at most
+$2/h$. The Mersenne tail uses the same exact upper bound as the
+[$5^4$ certificate](erdos1052-fifth-core.py).
+
+Once that tail bound is below $1-A/L$, where
+$L=U\,2^{128}/(2^{128}+1)$, every possible completion must have a
+next prime in $(c,h]$. This follows from $\log(L/A)\ge1-A/L$. The
+[exact certificate](erdos1052-stripped-minimum31.py) enumerates
+those successors, spends each available odd factor at most once,
+and excludes 37 from the search. The stack is exhausted in 1,299
+states, with maximum horizon 3,004. Thus 37 must be the second
+prime in $Q$ whenever the first is 31.
+
+Now remove 37 as well. Its successor $38=2\cdot19$ spends the
+available 19 and leaves the available primes $(31,37)$ with
+the same five copies of 3. The certificate repeats the search
+with 47, 53 and 61 all excluded. It exhausts 130 states, with
+maximum horizon 1,532. At least one of these three primes must
+occur. Among the other candidates below 61, the upstream
+hypotheses exclude 43, and the successors of 41 and 59 use
+the unavailable primes 7 and 5. Thus the first three primes
+of $Q$ are one of $(31,37,47)$, $(31,37,53)$ or $(31,37,61)$.
+The certificate leaves these three prefixes open.
 
 ## Lower bound from primitive seed divisors
 
