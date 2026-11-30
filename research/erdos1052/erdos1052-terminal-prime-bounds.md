@@ -1208,6 +1208,8 @@ on a base, and does not bound its exponent or the total repeated count.
 
 ### A bound without a repeated-prime-count hypothesis
 
+The [rough-terminal sieve](erdos1052-rough-terminal-sieve.md) gives a subpolynomial bound on the least repeated base and a lower bound on the reciprocal mass below that scale. The simpler harmonic estimate follows.
+
 Put $\eta=1/200000000000$. For every fixed $\alpha$ with
 $(1+\eta)^{-1}<\alpha<1$, every unitary perfect number with sufficiently
 large $a$ has a repeated odd prime at most $a^\alpha$.
