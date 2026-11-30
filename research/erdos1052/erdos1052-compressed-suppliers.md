@@ -150,6 +150,16 @@ descendant when the binary transfer is bounded. They do
 not bound the internal size of a strongly connected
 component.
 
+The ratio $I/O$ also fixes its 2-adic cost exactly:
+$c_C=\lceil\log_2(I/O)\rceil$ since $1<A_C<2$.
+Thus $k_C\le c_C\le\lceil\log_2 D_{2^a}\rceil$.
+With the repeated bases in a fixed finite set, the
+[$S$-unit argument](erdos1052-self-transfer-polynomial.md#a-fixed-set-of-repeated-bases-and-bounded-simple-descendants)
+implies that if a repeated exponent tends to infinity,
+its own group has a growing number of simple
+descendants. Hence the external ratio $I/O$ of its
+strongly connected component must also tend to infinity.
+
 ## The outgoing valuations determine the 2-adic cost
 
 By (1), $\log_2(w/D_w)<c_w<1+\log_2(w/D_w)$.
