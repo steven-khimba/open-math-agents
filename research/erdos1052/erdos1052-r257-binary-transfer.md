@@ -351,6 +351,181 @@ the resulting inequality is
  \ge s(2^{\omega(m)}-1)+\tau(m)-1.
 \]
 
+## Exact rounding across the binary seed layers
+
+In the sole Fermat case of the preceding section put
+\(\lambda=\log_2(1+2^{-s})\). For a divisor \(d>1\) of \(m\),
+write \(g_d=\log_2 Q_d-s\varphi(d)\), and let \(h_d\) be the
+total valuation at \(r\) from successors of simple vertices
+in the layer forest. Then \(\sum h_d=u-1\), since the seed
+itself contributes one. The Möbius product gives
+
+\[
+ g_d=\sum_{b\mid d}\mu(d/b)\log_2(1+2^{-sb}).
+\]
+
+The sign of \(g_d\) is \((-1)^{\omega(d)}\), the coefficient
+at the first nonzero term \(b=d/\operatorname{rad}(d)\).
+The geometric tail after any one term of this series is
+strictly smaller than that term in absolute value. Indeed
+\(\log(1+x)\le x\) and \(\log(1+x)\ge x/(1+x)\), while
+the terms in the tail have base powers bounded by the
+geometric progression with ratio \(2^{-s}\).
+The coefficient at the second nonzero term, obtained by
+multiplying the first index by the least prime dividing \(d\),
+has the opposite sign. Applying the same tail estimate from
+the second term yields
+
+\[
+ |g_d|<\lambda,\qquad
+ |g_d-\mu(d)\lambda|<\log_2(1+2^{-3s}).
+ \tag{2}
+\]
+
+For the second inequality, when \(d\) is squarefree the
+second term starts at an odd index at least 3. Otherwise
+the first term starts there and \(\mu(d)=0\).
+
+The layer forest abundance is \(2^{C_d}r^{h_d}/Q_d\),
+where \(C_d\) is its 2-adic cost. This abundance lies
+strictly between 1 and 2. Hence
+
+\[
+ C_d=s\varphi(d)-s h_d+\lceil g_d-\lambda h_d\rceil.
+\]
+
+Let \(P\) count the layers with \(g_d>0\), and let \(P_0\)
+count those with \(g_d>0\) and \(h_d=0\). For \(h_d>0\)
+put \(k_d=\lfloor\lambda h_d-g_d\rfloor\), a nonnegative
+integer by (2), and put \(k_d=0\) if \(h_d=0\).
+Summing the costs and using
+\(\sum_{d\mid m,d>1}\varphi(d)=m-1\) gives the exact identity
+
+\[
+ \sum_{d>1} k_d=\lfloor u\lambda\rfloor+P_0.
+ \tag{3}
+\]
+
+An uncharged positive layer has abundance \(2^{1-g_d}\),
+which exceeds \(2^{1-\lambda}\). Two such layers would have
+product exceeding 2, so \(P_0\le1\). Moreover the abundance
+of the entire binary forest is \(2^{\{u\lambda\}}\). Thus
+\(P_0=1\) requires \(\{u\lambda\}>1-\lambda\).
+
+For \(r=257\), one has \(\lambda<1/177\). A layer with
+\(k_d>0\) costs at least \(177 k_d\) units of \(h_d\),
+since \(k_d\le\lambda h_d-g_d<\lambda(h_d+1)\).
+If \(g_d>0\) and \(h_d>0\), there is an extra unit:
+\(h_d\ge177 k_d+1\). Therefore
+
+\[
+ P+176P_0\le u-1-177\lfloor u\lambda\rfloor.
+ \tag{4}
+\]
+
+In particular, \(u\ge186\) forces at least one individual
+layer to supply 177 units. All the surviving values
+\(u\le1024\) in the table above have right side less than
+176, so every positive layer must contribute at least one
+unit of indirect valuation in each of those cases.
+
+### Prime-power layers that must be charged
+
+Suppose \(d=\ell^j\) and set \(A=8\ell^{j-1}\). A pure layer,
+meaning \(h_d=0\), would have cost \(8\varphi(d)=A(\ell-1)\)
+and abundance
+
+\[
+ \frac{2^{A(\ell-1)}}{Q_d}=\frac{1+2^{-A}}{1+2^{-A\ell}}.
+\]
+
+Its terminal primes are all Mersenne primes, since the
+forest has neither repeated-prime return nor any simple
+children at a terminal. The terminal-path estimate in the
+[Mersenne terminal proof](erdos1052-seed-and-mersenne.md#an-odd-multiple-of-the-binary-exponent-forces-a-mersenne-terminal)
+uses only this abundance identity and the pure descending
+forest. It therefore applies directly to the layer and
+forces \(2^{A+1}-1\) to be a terminal prime.
+In particular every prime-index layer must be charged,
+since \(A=8\) there and \(2^9-1\) is composite.
+
+An index prime \(\ell=3\) is impossible in the sole-257
+branch. It would put the prime 97 from \(2^{24}+1\) in
+the seed, and \(97+1\) would supply \(7^2\). For the remaining
+\(\ell\ne3\), a prime-power layer must be charged whenever
+\(\ell^{j-1}\equiv1\pmod3\), since \(A+1>3\) would be
+divisible by 3. Let \(M\) count these mandatory layers,
+including all prime-index layers. They all have \(g_d<0\).
+The bound \(h_d\ge177 k_d\) already counts their mandatory
+unit if \(k_d>0\), and at most \(\sum k_d\) of them can
+have \(k_d>0\). The remaining mandatory layers each cost
+at least one, in addition to the positive layers counted
+in (4). Consequently
+
+\[
+ P+M+175P_0\le u-1-176\lfloor u\lambda\rfloor.
+\]
+
+At \(u=186\) the right side is 9. Since
+\(P\ge2^{\omega(m)-1}-1\) and \(M\ge\omega(m)\), the
+least surviving transfer allows at most three distinct
+prime divisors of \(m\).
+
+### The surviving transfer \(u=889\)
+
+Here \(\lfloor889\lambda\rfloor=5\), and (4) gives \(P_0=0\).
+The lower thresholds for \(k_d=j\), \(1\le j\le5\), are
+
+\[
+ h_d\ge N_j+\mu(d),\qquad
+ (N_1,N_2,N_3,N_4,N_5)=(178,356,534,712,889).
+ \tag{5}
+\]
+
+For each \(j\) the two inequalities
+\(2^{(N_j-1)\lambda}(1+2^{-24})<2^j
+<2^{N_j\lambda}/(1+2^{-24})\) are exact rational
+comparisons. In particular (2) gives (5).
+
+Start by charging one unit to each of the \(P\) positive
+layers. A layer with \(k_d=j>0\) then costs at least
+\(178j\) additional units, with at most one saving if it is
+a negative squarefree layer or a positive nonsquarefree
+layer, and one more saving if \(j=5\). There are at most
+\(P+1\) layers of the two types that can save a unit:
+among the squarefree divisors other than 1 there is one
+more negative layer than positive layer. Thus if the five
+units of \(k_d\) are split among layers, the total charge is
+at least \(P+890-(P+1)=889\). Only \(u-1=888\) units are
+available.
+
+A single layer must therefore have \(k_d=5\). It can save
+at most two units, so the total charge is at least
+\(P+888\). This forces \(P=0\), which means \(m=\ell^j\)
+for an odd prime \(\ell\), and the unique squarefree
+layer \(d=\ell\) supplies all 888 indirect units.
+If \(j>1\) the top layer is consequently pure, so the
+least primitive seed prime in PR 97040 has \(v_{257}(q+1)=0\)
+in that slice.
+
+In fact \(j\le2\). For \(1\le t<j\), remove the forests
+for \(d=\ell^{t+1},\ldots,\ell^j\) and replace \(a\) by
+\(a_t=8\ell^t\). Each removed layer has \(h_d=0\) and
+\(g_d<0\), so its cost is \(8\varphi(d)\) and its root
+product is exactly the seed factor removed. The removed
+forests have no suppliers into the retained set and no
+external suppliers other than their seed factors. The
+sum of their costs is \(a-a_t\). The odd valuation
+identities for the retained primes and the 2-adic
+identity therefore still hold at \(a_t\). This produces
+unitary perfect numbers with the same repeated core at
+each binary exponent \(8\ell^t\), \(1\le t\le j\).
+
+Since all layers after \(d=\ell\) are pure, the prime-power
+test above rules out \(j\ge3\) by taking \(d=\ell^3\).
+If \(j=2\), \(\ell\equiv2\pmod3\) is necessary, and
+\(2^{8\ell+1}-1\) must itself be prime.
+
 ## The binary forest must grow with the exponent
 
 For a fixed bound \(N\) on the number of simple primes descended from

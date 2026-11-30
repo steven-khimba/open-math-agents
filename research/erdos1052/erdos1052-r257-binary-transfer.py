@@ -247,17 +247,38 @@ def verify_higher_exponent_exclusions():
     print("Also excluded v_2(e) = 43, 45 and 48.")
 
 
+def verify_layer_rounding(transfers):
+    """Check the rational comparisons used in the exact layer bounds."""
+    f = Fraction(R, R - 1)
+    remainder = 1 + Fraction(1, 2**24)
+    assert f**177 < 2
+    for k, threshold in enumerate((178, 356, 534, 712, 889), 1):
+        assert f**(threshold - 1) * remainder < 2**k < f**threshold / remainder
+    for u in transfers:
+        units = (R**u).bit_length() - 1 - 8 * u
+        assert 0 <= u - 1 - 177 * units < 176
+    assert pow(2, 24, 97) == 96 and 98 % 7**2 == 0
+    assert (2**9 - 1) % 7 == 0
+    assert (R**186).bit_length() - 1 - 8 * 186 == 1
+    assert 186 - 1 - 176 < (2**3 - 1) + 4
+    assert (R**889).bit_length() - 1 - 8 * 889 == 5
+    print("Verified the exact layer thresholds and the u=889 concentration comparison.")
+
+
 def verify():
     verify_full_low_screen()
     verify_higher_exponent_exclusions()
+    transfers = set()
     for index, case in enumerate(PREFIXES):
         small = low_partitions(*case, limit=185)
         assert small == ([] if index < 2 else [(44, (3, 5, 19))])
         broader = low_partitions(*case, limit=1024)
         remaining = sorted({u for u, _ in broader if u >= 186})
+        transfers.update(remaining)
         print(f"Prefix cutoff {case[0]}, surviving u through 1024: {remaining}")
     print(f"Excluded u=44 in {exclude_exceptional_partition()}.")
     print("All three prefixes require u >= 186.")
+    verify_layer_rounding(transfers)
 
 
 if __name__ == "__main__":
