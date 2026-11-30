@@ -1,0 +1,732 @@
+# Terminal prime bounds for Erdős 1052
+
+A terminal simple odd prime of a unitary perfect number is an odd prime
+with exponent one whose successor has no simple odd prime divisor.
+Use the [prime-factor forest](erdos1052-one-terminal-chain.md#from-the-balance-to-a-single-chain),
+where an edge points from a supplier to a simple odd divisor of its
+successor. Each vertex has at most one parent and the prime decreases
+along each edge. If there is only one terminal vertex then the graph is
+a single chain. More generally, assigning each vertex to one of its
+descendant terminals partitions the simple-prime factors into subsets
+of ascending chains.
+
+A chain starting at $q$ contributes at most $(q+1)/(q-1)$ to abundance.
+This follows by telescoping along the lower bound $q_j\ge2^j(q-1)+1$.
+If the first parent is at least $p$, the upper bound sharpens to
+$(1+1/q)(p+1)/(p-1)$. The same reasoning applies to any prescribed finite
+prefix.
+
+## Classification with at most one terminal
+
+For every finite set of odd primes, the product of $1+1/p^2$ is less
+than $61/50$. An elementary rational certificate uses the product over
+the odd primes through 100 and bounds the tail over every odd integer
+$n\ge101$. The tail's sum of $1/n^2$ is at most
+
+$$
+\sum_{n=101,103,\ldots}\frac1{n(n-2)}=\frac1{198}.
+$$
+
+For a finite set of nonnegative $x_i$ with sum less than one,
+$\prod_i(1+x_i)\le1/(1-\sum_i x_i)$, by expanding the lower bound
+$\prod_i(1-x_i)\ge1-\sum_i x_i$. Thus the tail product is at most
+$198/197$. Multiplying the finite head by that factor gives a rational
+number less than $61/50$. This bounds the abundance of all repeated odd
+prime powers. If one or more specified primes are simple, the bound
+can be divided by $1+1/p^2$ for each such prime, since none can be in the
+repeated component.
+
+If the exponent of 2 is $a\ge4$, the odd abundance is at least $32/17$.
+No simple primes would give abundance less than $61/50$. With a single
+terminal simple prime $q\ge5$, the chain gives at most $3/2$, and the
+product is below $183/100<32/17$.
+
+The remaining terminal candidate is 3. If its parent is absent or
+differs from 5, an existing parent is at least 11. The simple-prime
+chain then gives at most $(4/3)(12/10)=8/5$. The repeated part excludes
+3, so the odd abundance is less than $(8/5)(61/50)(9/10)=1098/625$,
+again below $32/17$.
+
+If the parent is 5, its parent, when present, is at least 19 because
+the first possibility 9 is composite. The chain contributes at most
+$(4/3)(6/5)(20/18)=16/9$. The repeated part excludes both 3 and 5, and
+the odd abundance is less than $(16/9)(61/50)(9/10)(25/26)=122/65$,
+which is strictly below $32/17$.
+
+Therefore every unitary perfect number of exponent $a\ge4$ has at
+least two terminal simple odd primes. The known classification at
+$a\le3$ leaves precisely 6, 60 and 90, each of which has one terminal.
+[Lean classification for the small exponents](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos1052.erdos_1052.R8.H1.lean)
+
+## A finite list when there are two terminals
+
+For a solution with $a\ge4$ and terminal primes $q<r$, define
+$H(x)=x^2(x+1)/[(x^2+1)(x-1)]$. Apply the chain bound to both
+terminals and exclude both primes from the repeated component.
+This gives an upper bound $(61/50)H(q)H(r)$ for odd abundance.
+The function $H$ decreases for $x>1$, since its logarithmic derivative
+is $2/[x(x^2+1)]-2/(x^2-1)<0$.
+
+If $q\ge5$, the upper bound at $q=5$ and $r=1000$ is below $32/17$.
+Checking primes below 1000 by the exact rational bound, and excluding
+$r+1$ divisible by the other terminal $q$, leaves only
+
+$$
+(5,7),\ (5,11),\ (5,13),\ (5,17),\ (5,23),\ (7,11).
+$$
+
+If $q=3$, use the beginning of its chain to bound just that chain.
+A parent of 3 other than 5 is either 11 or at least 23, since 17
+would supply too many factors of 3. If the chain starts with 3 and
+5, a parent of 5 other than 19 is at least 79. The smaller candidates
+are composite or would supply 3 again. Write $T$ for the known
+simple primes on this chain, and $J$ for its abundance ceiling.
+The total odd abundance is less than
+
+$$
+\frac{61}{50}\frac{J H(r)}{\prod_{p\in T}(1+1/p^2)}.
+$$
+
+For each row below the upper bound at $r=1000$ is below $32/17$.
+Testing the smaller primes $r$, with $r\notin T$ and no $p\in T$
+dividing $r+1$, gives the remaining possibilities.
+
+| Start of the chain from 3 | $T$ | $J$ | Possible second terminal $r$ |
+| --- | --- | --- | --- |
+| No parent of 3 | $3$ | $4/3$ | 7 |
+| Parent 11 | $3,11$ | $8/5$ | 7, 13, 19 |
+| Parent at least 23 | $3$ | $(4/3)(12/11)$ | 7 |
+| Parent 5 with no further parent | $3,5$ | $8/5$ | 7, 13 |
+| Parents 5, then 19 | $3,5,19$ | $16/9$ | 7, 13, 31, 43, 61, 67, 73, 97, 103, 127, 157, 163, 181, 193, 211, 223, 241, 271, 277, 283, 307, 313, 331, 337 |
+| Parent 5, then a prime at least 79 | $3,5$ | $(8/5)(40/39)$ | 7, 13 |
+
+In particular both terminal primes are at most 337 in any two-terminal
+solution with $a\ge4$. This controls their starting primes, while the
+lengths of their ancestor chains can still vary.
+
+At $a\ge10$, the minimum odd abundance increases to $2048/1025$.
+The same comparisons leave only terminal pairs
+$(3,7),(3,13),(5,7),(5,11),(5,13)$, and a terminal 3 must have a
+simple parent.
+
+The last three pairs can be excluded by improving the path bound for
+the second terminal. A chain from 5 contributes at most $4/3$.
+From 7 the first parent is either 13 or at least 41, because 27 is
+composite. After 13, the first three parent candidates 25, 51 and 77
+are composite, so a further parent is at least 103. The resulting
+bound for the chain from 7 is the larger of
+$(8/7)(42/40)$ and $(8/7)(14/13)(104/102)$.
+From 11 the first parent is at least 43, giving
+$(12/11)(44/42)$. From 13 it is at least 103, giving
+$(14/13)(104/102)$.
+
+Combining these bounds with $4/3$ and the repeated-component bound,
+with both terminals removed from that bound, gives ceilings
+$95648/49725$, $484/273$ and $22204/13005$, respectively.
+All three fall below $2048/1025$. Thus with two terminals and
+$a\ge10$ the only pairs are $(3,7)$ and $(3,13)$, with a simple parent
+for 3. The exponent $a$ is even: for odd $a$ the binary seed supplies
+3, which prevents any simple parent from supplying it again.
+In the $(3,13)$ case, 7 is repeated since $7\mid13+1$ and 13 is terminal.
+
+### Excluding the pair $(3,13)$
+
+Use the tighter global ceiling $M=3801/3125$ for the product of
+$1+1/p^2$ over odd primes. The exact product over primes through 1000
+times $1998/1997$ is below $M$. The tail estimate is the same
+telescoping comparison used above, starting at 1001.
+
+For a simple prime use the corrected factor
+$F(p)=(1+1/p)/(1+1/p^2)=p(p+1)/(p^2+1)$. The odd abundance is at most
+$M$ times the product of these factors. A path starting at $p$ has
+corrected product at most $H(p)=F(p)p/(p-1)$ by the chain bound,
+retaining the correction at $p$ and dropping those higher up the path.
+Every simple prime belongs to at least one path to a terminal. If two
+paths share vertices, multiplying their separate bounds is still an
+upper bound because $F(p)>1$.
+
+The path from 3 has corrected product at most
+$C_3=F(3)F(5)F(19)F(37)F(73)H(1021)$. With a known prefix ending in
+$p$, successive parent candidates have the form $2kp-1$ for $k\ge1$.
+The lines in the table give the first deviation from the prefix used
+in $C_3$. An absent parent gives a smaller product than the same
+row's bound. The final line checks all candidates through 1021.
+
+| Known prefix from 3 | Lower bound for a deviating parent | Corrected upper bound |
+| --- | --- | --- |
+| $3$ | $11$ | $F(3)H(11)$ |
+| $3,5$ | $29$ | $F(3)F(5)H(29)$ |
+| $3,5,19$ | $75$ | $F(3)F(5)F(19)H(75)$ |
+| $3,5,19,37$ | $147$ | $F(3)F(5)F(19)F(37)H(147)$ |
+| $3,5,19,37,73$ | $1021$ for any parent | $C_3$ |
+
+For 13 the first prime candidate is 103 and the next is 181. After
+103 the first prime candidate is 617. This bounds the corrected path
+product by the larger of $F(13)H(181)$ and
+$C_{13}=F(13)F(103)H(617)$, which is $C_{13}$. The exact rational
+comparisons give $MC_3C_{13}<2048/1025$.
+
+Thus whenever $a\ge10$ and there are exactly two terminal simple odd
+primes, they must be 3 and 7, $a$ must be even, and 3 must have a
+simple parent.
+
+### A repeated odd prime at most 250
+
+Suppose $a\ge14$ and all repeated odd primes exceed 250. Inspect the
+simple forest at primes up to $X=100000$. Keep a vertex if its successor
+and the successors of all its simple descendants are free of repeated
+odd prime divisors. Call these the visible primes. A visible prime has
+a successor whose odd part is the product of its distinct simple
+children, each occurring once by the exact valuation identity.
+
+The graph on the visible primes contains both terminals and all
+descendants of every visible vertex. Since every vertex has at most
+one upward supplier, the two paths either remain disjoint below $X$
+or meet at one vertex and share the rest of their path. A unary
+parent of $p$ is of the form $2^k p-1$. A common parent of the tips
+$p,q$ is of the form $2^k pq-1$. The certificate recursively lists
+the unary prefixes rooted at 3 and 7 and pairs those with disjoint
+vertex sets. It also lists every possible common parent of the two
+tip primes and every visible unary continuation above that parent.
+For a given number, take the entry containing every visible vertex,
+so the next prime above any tip in that entry is the first omitted
+one. Shorter enumerated prefixes only add extra comparisons.
+
+Write $A$ for the exact product of the visible abundance factors.
+There are at most two tails if the paths have yet to join, and at
+most one otherwise. Let $p$ be the last visible prime on a path and
+$q$ its next prime. If $q\le X$, its own successor or that of a
+descendant contains a repeated prime $r\ge251$. In the first case
+$q+1\ge2pr$. In the second case the offending descendant lies in a
+different child subtree, since $p$ and its descendants are visible.
+The other child is at least as large as the offending descendant,
+which is greater than $r$ since its even successor is divisible by
+$r$. Then $q+1$ is at least twice the product of $p$ and that other
+child. Either way, $q\ge 2\cdot251 p-1$. Therefore each tail contributes
+at most $(y+1)/(y-1)$ for $y=\min(X+1,2\cdot251p-1)$ by geometric
+growth. If unjoined tails later meet, counting their common factors
+twice preserves the upper bound.
+
+The repeated component contributes less than $100063/100000$, checked
+by the exact product over odd primes in $(250,30000]$ times $59998/59997$.
+The latter factor follows by telescoping over odd integers starting
+at 30001. The upper bound for the odd abundance is $A$ times the
+corrected tail ceilings for the tips and this repeated-component ceiling.
+
+The [exact Python certificate](erdos1052-two-terminal-cutoff.py)
+checks 540 unjoined shapes and 145 joined shapes. For every shape,
+the upper bound is below $32768/16385$ or its lower bound exceeds 2.
+The largest upper bound below $32768/16385$ is less than $1.99986$.
+The smallest lower bound above 2 is $1024/511$. The true odd abundance
+lies in $[32768/16385,2)$ when $a\ge14$, a contradiction.
+
+For $a=10$, the factor $2^{10}+1=5^2\cdot41$ forces 5 to be repeated.
+For $a=12$, the seed contains 17, and 17 must be repeated since
+$17+1$ is divisible by $3^2$ but 3 is simple. The odd exponents are
+already excluded. It follows that every
+unitary perfect number with $a\ge10$ and exactly two terminal simple
+odd primes has a repeated odd prime at most 250.
+
+### A second repeated odd prime at most 1500
+
+Suppose $a\ge14$ and there is only one repeated prime at most 1500.
+By the preceding result it is a prime $r\le250$. Inspect the forest
+through $X=100000$ again, now declaring a vertex visible if neither
+its successor nor the successor of any simple descendant has a
+repeated prime divisor greater than 1500. Thus $r$ may occur in the
+odd part of any visible successor. Visible unary parents now have
+the form $2^j r^k p-1$ for $j\ge1$, $k\ge0$, and a visible join has
+the form $2^j r^k pq-1$. The same first-omitted-parent argument gives
+the lower bound $y=\min(X+1,3002p-1)$ above a visible tip $p$, and
+$(y+1)/(y-1)$ is the associated abundance ceiling. A later join may
+only make the product of separate tail ceilings larger than needed.
+
+All repeated primes other than $r$ together contribute less than
+$250021/250000$. The certificate checks this by multiplying the
+exact factors $1+1/p^2$ for primes in $(1500,100000]$ and using the
+same telescoping tail bound $199998/199997$ above that interval.
+For each visible shape, let $A$ be its visible simple abundance and
+$U$ be the product of $A$, the geometric simple tail ceilings and
+the bound on the large repeated component. Set $L=32768/16385$.
+The exact enumeration verifies $U<L$ for every shape with $A<2$.
+For such a shape, writing $x=r^{e_r}$, the abundance identity requires
+
+$$
+A(1+1/x)<2,\qquad x\le U/(L-U).
+$$
+
+These tests leave 41 pairs of a shape and a repeated power. Every
+odd prime $p\le1500$ dividing $x+1$ must be simple, since it cannot
+be $r$. It is necessarily visible because its successor and all
+descendant successors are too small to contain a repeated prime
+greater than 1500. It must occur to exponent one in $x+1$, and must
+be a tip of the visible forest, since its unique supplier is $x$.
+All 41 pairs fail at least one of these two tests. The
+[exact Python certificate](erdos1052-two-small-repeats.py) checks
+the prime enumeration, interval comparisons and root conditions.
+
+For $a=10$, 5 is repeated. If 41 is repeated there are two small
+repeated primes. If 41 is simple, the seed supplies it and its
+successor supplies terminals 3 and 7. Hence the displayed three
+primes exhaust the simple forest. The odd abundance is then less
+than $(4/3)(8/7)(42/41)(61/50)<2048/1025$, a contradiction.
+For $a=12$, 17 is repeated and $241\mid 2^{12}+1$. Either 241 is
+repeated or it is simple and its successor $242=2\cdot11^2$ forces
+11 to be repeated. These cases complete the claim for $a\ge10$.
+
+## Six terminals for the 3 to the eleventh branch
+
+Suppose $3^{11}$ is the entire repeated odd component and
+$a\equiv8\pmod{16}$. Then $257\mid 2^a+1$ and
+$3^{11}+1=4\cdot67\cdot661$. The three roots force these chains, with
+the arrows here excluding factors of 3:
+
+- $257\to43\to11$.
+- $67\to17$.
+- $661\to331\to83\to7$.
+
+Let $F=\{7,11,17,43,67,83,257,331,661\}$. All the simple primes in $F$
+already have their unique source, and their successors have no odd
+simple factors outside $F$. Consequently the graph on the remaining
+simple primes is disjoint from these chains. Its terminals have
+successors of the form $2^s3^e$. The product of the core abundance and
+the fixed simple abundances is $262144/187353$.
+
+The fixed contribution to the valuation of 2 on the product side of
+the balance is 18, including the contribution from $3^{11}+1$. This
+forces $a+1\ge18$ and hence $a\ge24$. The remaining simple primes
+supply six factors of 3 counted with multiplicity. Their abundance is
+at least
+
+$$
+\frac{187353}{131072}\frac{2^{24}}{2^{24}+1},
+$$
+
+which is greater than $729/512$.
+
+The first possible extra terminals are 5, 23 and 31. A chain assigned
+to 5 has contribution at most $(6/5)(20/18)=4/3$, since 9 is composite
+and the first possible parent is 19. A chain assigned to 23 has
+contribution at most $(24/23)(138/136)=18/17$, since 45 and 91 are
+composite. A terminal at least 31 contributes at most $16/15$. Without
+5, two chains give at most $(24/22)(32/30)$. With 5 and a terminal at
+least 31, the bound is $(4/3)(16/15)$. With 5 and 23 the bound is
+$(4/3)(18/17)$. Each is below $729/512$. Thus the remaining graph must
+have at least three terminals, and the full graph at least six.
+
+### The case of exactly six terminals
+
+The [exact cutoff certificate](erdos1052-three-v11-terminal-bound.py)
+verifies that if there are exactly three terminals outside $F$, they
+are $5,23,31$. It also forces the additional simple primes 19 and 37,
+so the chain $37\to19\to5$ occurs. The contributions from
+$5,19,37,23,31$ sum to 12 powers of 2, giving $a+1\ge30$ and hence
+$a\ge40$ in this case. After the contributions from terminals 5 and
+23, four factors of 3 must still come from nonterminal vertices
+outside $F$.
+
+To reproduce the certificate, run
+`python3 erdos1052-three-v11-terminal-bound.py --limit 1000`.
+It uses exact rational comparisons. The path calculation enumerates
+eligible prime parents through 1000, then bounds any ancestor chain
+above that cutoff by the elementary chain ceiling. It tests triples
+of distinct candidate terminals, with an extra allowance for unseen
+large terminals and a conservative budget using the terminal
+contributions to the valuation of 3. The final cutoff computation
+charges the full descendant subtrees and combines only disjoint
+terminal sets. Excluding either 19 or 37 gives an abundance ceiling
+below the required minimum.
+
+Controlling six or more terminals across the full branch still
+requires restrictions that connect the actual binary seed to the
+remaining prime trees.
+
+
+## Lower bound from primitive seed divisors
+
+Write $a=2^s m$ with $m$ odd, let $R$ be the set of repeated odd primes,
+and let $B$ be the number of distinct odd prime divisors of
+$\sigma^*(C)$ outside $R$. Put
+
+$$
+R_s=\{r\in R:\operatorname{ord}_r(2)=2^{s+1}d
+                       \text{ for some } d\mid m\},
+\qquad
+\epsilon=\begin{cases}1&s=0,\ 3\mid m,\\0&\text{otherwise}.\end{cases}
+$$
+
+The total number $L$ of terminal simple primes satisfies
+
+$$
+L\ge B+\tau(m)-\epsilon-|R_s|.
+$$
+
+For each $d\mid m$, Bang's theorem supplies a prime of order
+$2^{s+1}d$ for 2, with the sole exception where this order is 6.
+The order-two case uses 3 directly. Distinct $d$ give distinct primes.
+Each divides $2^{2^s d}+1$, hence $2^a+1$ because $m/d$ is odd.
+At most $|R_s|$ of them are repeated primes. All the others are
+simple seed roots. They are disjoint from the $B$ simple roots
+supplied by $\sigma^*(C)$, by the exact valuation-one identity.
+Every root has a terminal descendant, and two roots cannot share
+one because every vertex has at most one parent. This proves the bound.
+
+For example, if 3 is the sole repeated odd prime, $a$ is even and there
+are at most two terminal simple primes, then $a$ is itself a power of
+two. Here $R_s$ is empty and $\epsilon=0$. The integer $3^e+1$
+has at least one odd prime divisor for $e\ge2$: when $e$ is even it has
+valuation one at 2 and exceeds 2, and when $e$ is odd the quotient
+$(3^e+1)/4$ is odd and exceeds one. Its odd prime divisors are all
+outside the repeated component. Therefore $B\ge1$, forcing
+$\tau(m)\le1$.
+
+[Bang's theorem in Motose, Theorem 2](https://citeseerx.ist.psu.edu/document?doi=05248db1a8347c809a611b56d4827000f630856d&repid=rep1&type=pdf).
+
+## A uniform abundance tail with bounded repeated-prime count
+
+Write $R$ for the repeated prime bases, without bounding their
+exponents or the number of terminals. For $0<s<1$ set
+
+$$
+S_R(s)=\frac1{2^s-1}\prod_{r\in R}\frac1{1-r^{-s}}.
+$$
+
+Each terminal $q$ has $q+1=2^k\prod_{r\in R}r^{h_r}$ with $k\ge1$
+and $h_r\ge0$. Summing $(q+1)^{-s}$ over all terms of this form,
+including those for which $q$ is composite, gives $S_R(s)$. For
+$X\ge2$, the number of terminals at most $X$ is at most
+$(X+1)^s S_R(s)$. Each such terminal's path contributes at most
+$2/X$ to the logarithm of the simple abundance from primes above $X$.
+Each terminal $q>X$ contributes at most $2/(q-1)$ along its full
+path. Since $2/(q-1)\le4/(q+1)$, the sum of these contributions is
+at most $4(X+1)^{s-1}S_R(s)$. The paths may overlap, which only
+increases this estimate because all factors are greater than one.
+Together these yield
+
+$$
+\log\!\prod_{\substack{p>X\\p\text{ simple}}}(1+1/p)
+\le 7 (X+1)^{s-1} S_R(s).
+$$
+
+If $|R|\le K$, then $S_R(s)\le (2^s-1)^{-1}(1-3^{-s})^{-K}$,
+so the bound is uniform even when the repeated bases vary. The
+repeated primes above $X$ contribute at most
+$\sum_{n>X}1/n^2$ to the logarithm. In particular the whole odd
+abundance has a uniform tail in any family with bounded $|R|$.
+
+An infinite family of distinct such numbers must have a sequence
+with $a\to\infty$ by the
+[bounded-dyadic-exponent finiteness theorem](https://github.com/lefttosolve2/open-math-agents/pull/41143).
+On a diagonal subsequence the exponent of each odd prime is eventually
+constant or tends to infinity, and at most $K$ primes have limiting
+exponent at least two. The uniform tail bound allows the odd abundance
+to pass to the limit, where it equals 2. A prime whose exponent tends
+to infinity contributes 1. The limit must have infinitely many simple
+primes. Otherwise only finitely many nontrivial factors would remain,
+and each $(p^e+1)/p^e$ has positive 2-adic valuation. A product equal
+to 2 would require exactly one such factor, and a factor from an odd
+prime power is strictly below 2.
+
+The limit therefore gives an infinite simple-prime forest with
+total odd abundance exactly 2, including the surviving repeated
+prime-power factors. This is a necessary condition for an infinite
+family of bounded repeated-prime count. It does not bound that count
+for unrestricted families or rule out the limiting forest.
+
+### A forced low forest when all repeated primes are large
+
+Suppose $a\ge14$, all repeated odd primes exceed $X=100000$, and
+$P_R=\prod_{r\in R}(1-1/r)^{-1}\le(1+1/X)^{35}$. The latter bound
+holds in particular if there are at most 35 repeated bases. There is
+no bound on the number of terminals in this argument. For a simple
+prime $p\le X$, the odd part of $p+1$
+is a squarefree product of simple children. In particular a terminal
+at most $X$ must be a Mersenne prime. All children and descendants of
+a visible prime are themselves at most $X$.
+
+For each prime $p\le X$, factor $p+1$ and recursively try to construct
+the tree below $p$. A terminal has a unique leaf label. A nonterminal
+is possible only if each child has a tree and their leaf sets are
+disjoint. If two child trees shared a vertex, they would share one of
+its terminal descendants, so disjoint leaf sets suffice. This constructs
+at most one tree for each root $p$. Its abundance is $2^u/p$, where $u$
+is the sum of the 2-adic valuations of the displayed successors.
+Taking forests of these trees with disjoint leaf sets enumerates every
+possible forest up to $X$, including one whose roots all have suppliers
+above $X$ or outside the simple forest.
+
+There are just five possible visible Mersenne terminals, namely
+$3,7,31,127,8191$. To cover the simple vertices above $X$, follow
+an upward path from each visible root and each terminal above $X$.
+These paths cover the tail, possibly with overlap, because every
+simple vertex has a descendant terminal. Each visible root costs at
+most $2/X$ in the log abundance of its path above $X$. For each unseen
+terminal $q>X$, its full path costs at most
+$2/(q-1)\le (2+4/X)/(q+1)$, using $q-1\ge X$.
+
+Uncharged unseen terminals have successors $2^k$ for odd $k\ge17$,
+since a Mersenne prime's exponent is prime. The sum of $1/(q+1)$ over
+these is at most $4/(3\cdot 131072)$. For charged unseen terminals,
+sum over all even successors $2^k d$ with $d>1$ supported on the
+repeated bases. The sum over $k\ge1$ is 1, and the sum over odd parts
+is $P_R-1\le(1+1/X)^{35}-1$. Since $r\ge X+1$, the repeated log
+abundance is bounded by $\sum_{r\in R}1/r^2\le (X+1)^{-1}\log P_R
+\le35/[X(X+1)]$. Let $C$ be the sum of the resulting log bounds. For
+visible abundance $A$, the necessary interval is
+$L(1-C)\le A<2$, where $L$ is the minimum total odd abundance and
+$e^{-C}\ge1-C$.
+
+With $L=32768/16385$, the [exact certificate](erdos1052-large-repeat-pure-forest.py)
+leaves 38 initial forests. Every one has simple 3, 5 and 7, and a
+visible prime supplying 5. Prime 5 itself supplies 3. Thus the seed
+$2^a+1$ supplies neither 3 nor 5, so $4\mid a$. The primes
+$17,257,65537,641$ all have successors divisible by 3 and cannot be
+simple because 5 already supplies 3. None can be repeated since they
+are below $X$. Their orders of 2 are $8,16,32,64$, respectively, so
+their absence from the seed rules out $a\equiv4,8,16,32$ modulo
+$8,16,32,64$, respectively. This forces $64\mid a$.
+
+The charged tail now admits a sharper bound. A charged terminal
+$q>X$ has $q+1=2^kd$ coprime to 3 because 3 is simple, and
+$q\not\equiv 0\pmod 3$ because $q$ is prime. Thus
+$2^kd\equiv2\pmod 3$, which admits only one parity of $k$ for each
+odd part $d$. Accordingly the sum over $k\ge1$ is at most $2/3$.
+Use this and $L=2^{65}/(2^{64}+1)$ in the second pass. The resulting
+33 forests all contain simple primes $3,5,7,19,31,223$. Their visible
+terminals are $3,7,31$, with 8191 optional. The only visible prime
+congruent to 1 modulo 128 in any survivor is 37633, for which
+$2^{(37633-1)/4}\equiv1\pmod{37633}$ and $v_2(37633-1)=8$.
+Any divisor of the seed has multiplicative order of 2 with 2-adic
+valuation $v_2(a)+1\ge7$, making 37633 ineligible. Hence every prime
+factor of the seed exceeds $100000$.
+
+The possible visible roots in those 33 forests are
+$19,31,223,607,991,1783,3967,7927,7933,8191,16381,19423,37633,37657,63463,63487$.
+Every odd prime at most $X$ dividing a repeated component's successor
+must be one of these roots, since it is simple and its unique supplier
+is outside the simple forest.
+
+If $a\equiv64\pmod{128}$, the seed includes both prime factors of
+$2^{64}+1=274177\cdot67280421310721$. The second prime must be repeated
+because its successor would resupply 3 if it were simple. The first
+prime is either repeated or simple and supplies 137089, which cannot
+be simple because its successor would resupply 5. Thus this branch
+forces repeated bases $67280421310721$ and at least one of
+$137089,274177$. The certificate uses forbidden small roots to exclude
+2-adic exponent valuations $0,1,2,4,6$ at $67280421310721$. In the
+case of exactly two repeated bases, it also forces the other exponent
+to be divisible by 8. For 137089 the low valuations $0,1,2$ are ruled
+out by forbidden roots. For 274177 the valuations $1,2$ are ruled out
+in the same way, while an odd exponent would force a third repeated
+base, 137089, from $274177+1$.
+
+Writing $a=2^s m$ with $m$ odd, the absence of small seed factors also
+restricts $m$. For any prime $p\le X$, write the order of 2 modulo $p$
+as $2^{s+1}d$ with $d$ odd if its 2-adic valuation is $s+1$. Then
+$p\mid2^a+1$ exactly when $d\mid m$. The certificate enumerates all
+such orders and produces the following divisibility-minimal forbidden
+divisors of $m$.
+
+| $s$ | Forbidden divisors of $m$ |
+| --- | --- |
+| 6 | 3, 13, 23, 31, 55, 59, 77, 119, 157, 181, 223, 235, 331 |
+| 7 | 7, 9, 15, 19, 23, 51, 71, 89, 101, 149 |
+| 8 | 13, 37, 41, 63, 75, 79, 85, 93 |
+| 9 | 5, 39 |
+| 10 | 3, 5 |
+
+There is no additional restriction of this type from primes up to
+$X$ when $s\ge11$.
+
+## A strict abundance gap for pure forests
+
+Call a set of odd primes pure if every odd divisor of any successor
+$p+1$ is in the set, each odd prime appears at most once in that
+successor, and each prime has at most one supplier in the set. There
+is no bound on the number of trees, terminals or vertices. A finite
+pure forest of abundance below 2 has abundance strictly below
+
+$$
+L = 2 - \frac{1}{20000000000}.
+$$
+
+The same statement holds for an infinite product below or equal to 2
+if the forest has infinitely many vertices. Every finite prefix of
+such a forest has abundance strictly below 2.
+
+### Exhausting every prefix that could reach the interval
+
+Start with the exact pure-forest enumeration through $X=100000$.
+Each visible root can contribute at most $2/X$ in logarithmic tail
+abundance, and the unseen Mersenne terminals contribute at most
+$(2+4/X)4/(3\cdot131072)$ by the preceding bound. Thus only seven
+prefixes can extend to abundance in $[L,2)$, or to 2 in the infinite
+case. A prefix keeps its current abundance $A$, the last prime range
+examined, and the roots of its visible trees.
+
+At any prefix with $A<L$ and $b$ visible roots, set
+
+$$
+H=\left\lfloor\frac{2b+8}{1-A/L}\right\rfloor+1.
+$$
+
+If there were no new prime at most $H$, the entire tail would be
+covered by paths from the $b$ visible roots and new terminals above
+$H$. The log abundance of the first paths is at most $2b/H$.
+Each new terminal has successor $2^k>H+1$. Summing $4/2^k$ over all
+such powers bounds the total log abundance of those paths by $8/H$.
+Thus the log tail is at most $(2b+8)/H<1-A/L$, and the total
+abundance is strictly below $L$ by $e^{-t}\ge1-t$.
+
+Otherwise the smallest new prime $p\le H$ is either a Mersenne
+terminal or has exact successor $p+1=2^k\prod_{q\in D}q$, where $D$
+is a nonempty subset of the visible roots. An already supplied
+visible child would violate uniqueness. A child larger than the
+previous cutoff would contradict minimality of $p$. Try every such
+prime through $H$, discard weights at least 2, and update the roots
+by removing $D$ and inserting $p$. The new cutoff is $p$.
+
+The [exact certificate](erdos1052-pure-forest-gap.py) visits 374
+states. No prefix reaches $L$ and all searches exhaust their possible
+next vertices, with greatest horizon $5960169532829$. The prime filter
+only rejects integers that cannot be prime, so any composite passing
+the filter adds harmless extra states. The whole traversal terminates
+because primes strictly increase and all horizons are below the checked
+finite maximum. This rules out every forest in the stated interval.
+
+### A bound for the least repeated prime for any bounded count
+
+Suppose $a\ge14$, all repeated odd primes exceed $Y=10^{13}$, and
+$P_R-1=\prod_{r\in R}(1-1/r)^{-1}-1\le1/200000000000$. The preceding
+large-repeat theorem gives $64\mid a$, since this mass bound implies
+$P_R\le(1+1/100000)^{35}$. The finite simple forest through $Y$ is pure
+and its abundance $A<2$ therefore satisfies $A<L$.
+
+There are at most $\lfloor\log_2(Y+1)\rfloor$ visible Mersenne
+terminals and at most that many visible roots. Their tail paths and
+those from unseen uncharged terminals contribute at most
+$(2\lfloor\log_2(Y+1)\rfloor+8)/Y$ to the log tail. The charged
+terminals contribute at most $(2+4/Y)(P_R-1)$ by the same geometric
+sum over successors. The repeated log abundance is at most
+$\log(P_R)/(Y+1)\le(P_R-1)/(Y+1)$. Call the sum of the three bounds
+$C$. The certificate checks $L<(2^{65}/(2^{64}+1))(1-C)$ with the
+stated constants. This contradicts the minimum odd abundance, so a
+solution with $a\ge14$ either has a repeated prime at most $10^{13}$
+or has $P_R-1>1/200000000000$.
+
+For every integer $K\ge0$, set
+$B(K)=\max(10^{13},200000000001K)$. If there are at most $K$ repeated
+bases, all greater than $B(K)$, then
+
+$$
+P_R\le e^{K/B(K)}\le\frac{1}{1-K/B(K)}
+\le 1+\frac{1}{200000000000}.
+$$
+
+The obstruction therefore forces a repeated odd prime at most $B(K)$
+for every unitary perfect number with $a\ge14$ and at most $K$ repeated
+odd primes. In particular, a family with bounded repeated-prime count
+cannot have all of its repeated bases tend to infinity. The bound is
+on a base, and does not bound its exponent or the total repeated count.
+
+### A bound without a repeated-prime-count hypothesis
+
+Put $\eta=1/200000000000$. For every fixed $\alpha$ with
+$(1+\eta)^{-1}<\alpha<1$, every unitary perfect number with sufficiently
+large $a$ has a repeated odd prime at most $a^\alpha$.
+
+Indeed, the sum of $v_2(p^e+1)$ over all odd components is $a+1$, so
+there are at most $a+1$ repeated bases. Suppose they all exceed
+$x=a^\alpha$, and put $z=a(\log a)^2$. The part of $P_R$ from bases in
+$(x,z]$ is at most the product over all primes in that interval.
+By [Mertens' product theorem](https://geodesic.mathdoc.fr/item/JRAM_1874__77_148241/),
+this upper bound is asymptotic to $\log z/\log x\to1/\alpha$.
+The part from bases greater than $z$ is at most
+$\exp((a+1)/(z-1))=1+o(1)$. The resulting upper bound on $P_R$ is
+eventually strictly below $1+\eta$, while $x$ eventually exceeds
+$10^{13}$. This contradicts the preceding obstruction. For example,
+$\alpha=1-10^{-12}$ meets the required strict inequality.
+
+## Classification for 134 small sole repeated cores
+
+Suppose the repeated odd part consists of a single prime power $r^e$,
+where $r\le200$ is an odd prime and $e\in\{2,3,4\}$. Excluding
+$5^4$, the only unitary perfect number in this class is $90$, with
+repeated odd part $3^2$. The certificate permits any number of
+simple primes or terminals, and any dyadic exponent.
+
+Start with $r^e+1$ and factor every forced simple successor recursively.
+Every odd prime other than $r$ is simple, so a squared factor or a
+second supplier is impossible. All odd factors of a simple successor
+are smaller than the simple prime, so the closure is finite. The
+closure fixes a disjoint forest $F$ and spends some of the $r$-adic
+valuation and some of the available $a+1$ powers of 2. Every member of
+$F$ already has a supplier. No additional simple prime can contain a
+member of $F$ in its successor, and every forced simple descendant is
+already accounted for.
+
+For the remaining forest, maintain its visible abundance $A$, its
+roots, the unspent $r$-valuation $D$, and the total visible 2-adic
+cost $w$, including the fixed forest and core. The exact balance
+requires $a\ge w-1$. If $U$ denotes 2 divided by the abundance of the
+fixed odd components, then the extra forest has abundance strictly
+below $U$ and at least $L=U2^m/(2^m+1)$, where $m$ is the greater of
+the branch's lower bound for $a$ and $w-1$.
+
+With $b$ visible roots and $A<L$, use an adaptive horizon
+
+$$
+H=\left\lfloor\frac{2b+8+2D}{1-A/L}\right\rfloor+1.
+$$
+
+If no further prime lies at most $H$, the root-path contribution to
+log tail abundance is at most $2b/H$. Unseen uncharged terminals
+contribute at most $8/H$, as in the pure case. An unseen terminal
+containing a factor $r$ in its successor spends at least one of the
+remaining $D$ valuation units, so their paths contribute at most
+$2D/H$. Hence the full tail falls short of the required abundance.
+Otherwise the next prime is of the form $2^k r^j\prod_{q\in C}q-1$,
+where $C$ is a subset of current roots, $0\le j\le D$, and $k\ge1$.
+Enumerating these values updates the valuation budget and the minimum
+possible $a$ simultaneously. The search allows the seed to leave the
+entire $r$-valuation budget to simple primes, a safe relaxation.
+
+For bounded $a$, adding the full seed $2^a+1$ to the forced closure
+determines the entire odd support. Each simple-prime tree must have a
+root furnished by the seed or repeated component, since ascending
+through distinct simple suppliers cannot continue forever in a finite
+number. Thus exact closure and the two valuation balances decide each
+of $a=1,2,3$, while the adaptive certificate treats $a\ge4$.
+
+The [exact certificate](erdos1052-small-sole-core.py) rejects 120 of
+the 134 cores by closure, two by the abundance of the forced factors,
+and the large-$a$ cases of the remaining twelve by 62,105 adaptive
+states. Its greatest horizon is 275511493115651. The full seed test
+returns only $90$. The ordinary mathematical proof uses the finite
+certificate and has not been formalised in Lean.
+
+### Restrictions on the exceptional core $5^4$
+
+The same certificate tests every $a<30$, where the only solution is
+$146361946186458562560000$ at $a=18$, the fifth known example.
+[Wall, *The Fifth Unitary Perfect Number*](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B1919CB85AE1D97A7BAD3842B6E2AFB4/S000843950006598Xa.pdf/the-fifth-unitary-perfect-number.pdf)
+
+For $a\ge30$, any additional solution with sole repeated core $5^4$
+must have $a\equiv2\pmod4$ with $\gcd(a,15)=1$.
+If $a/d$ is an odd integer, the partial seed $2^d+1$ is forced and can
+be included in the initial closure. Taking $d=1,6,10$ and running the
+adaptive search excludes odd $a$, or $a\equiv2\pmod4$ divisible by 3
+or 5. The finite cases below the respective lower bounds are covered
+by the full seed check.
+
+To exclude all multiples of four, suppose $4\mid a$. Every prime
+dividing $2^a+1$ is simple because 5 does not divide the seed. The
+seed is $2\pmod3$, so it has a prime divisor $q\equiv2\pmod3$. Its
+successor supplies 3, which is simple. Therefore no other simple
+prime can be $2\pmod3$. Moreover $v_2(\operatorname{ord}_q(2))$ is
+$v_2(a)+1\ge3$, so $q\equiv1\pmod8$. The supplementary law for
+quadratic reciprocity makes 2 a quadratic residue modulo $q$.
+Consequently the order of 2 divides $(q-1)/2$ and $q\equiv1\pmod{16}$.
+Thus the adaptive search may reject every candidate simple
+$p\equiv2\pmod3$ unless $p\equiv1\pmod{16}$. This restriction excludes
+the entire $4\mid a$ branch with $a\ge30$ in 253 states.
