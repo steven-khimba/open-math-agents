@@ -74,6 +74,8 @@ COLLISIONS = (
 )
 # Upstream #98913 supplies this chain. Its final successor contains 29 twice.
 PATH_149 = (255373980342366346612993, 127686990171183173306497, 4911038083507045127173)
+# Upstream #98911 supplies this chain. Its final successor contains 5 twice.
+PATH_197 = (16655723119873239323195041, 29582957743223, 2972447, 10321, 397, 199)
 STRIPPED_COLLISIONS = (
     (229, (43969,)),
     (317, (182593, 91297, 239)),
@@ -85,11 +87,14 @@ STRIPPED_COLLISIONS = (
 )
 ADAPTIVE_WITNESSES = {17: 383521, 53: 1697}
 FORBIDDEN_ODD_DIVISORS = tuple(sorted(
-    SMALL_WITNESSES.keys() | ADAPTIVE_WITNESSES.keys() | {13, 149} | {d for d, _, _ in COLLISIONS}
+    SMALL_WITNESSES.keys() | ADAPTIVE_WITNESSES.keys() | {13, 149, 197, 257} | {d for d, _, _ in COLLISIONS}
 ))
 
 # (Lucas witness, factorisation of q-1).
 LUCAS = {
+    16655723119873239323195041:
+        (21, {2: 5, 3: 1, 5: 1, 13: 1, 197: 1, 1879: 1, 19419649: 1, 371316733: 1}),
+    29582957743223: (5, {2: 1, 13: 2, 15349: 1, 5702231: 1}),
     255373980342366346612993: (5, {2: 8, 3: 3, 73: 1, 149: 1, 193: 1, 17599749180031: 1}),
     127686990171183173306497: (5, {2: 7, 3: 3, 73: 1, 149: 1, 193: 1, 17599749180031: 1}),
     17599749180031: (3, {2: 1, 3: 2, 5: 1, 683: 1, 286314449: 1}),
@@ -206,6 +211,10 @@ def verify():
     check_path(149, PATH_149)
     assert (PATH_149[-1] + 1) % 29**2 == 0
 
+    check_path(197, PATH_197)
+    assert (PATH_197[-1] + 1) % 5**2 == 0
+    assert pow(2, 8 * 257, 257**2) == 257**2 - 1
+
     for d, path in STRIPPED_COLLISIONS:
         check_path(d, path)
         assert (path[-1] + 1) % 5 == 0 and path[-1] != 19
@@ -221,14 +230,14 @@ def verify():
 
     assert fixed[2] > 8 + 1
     assert next(
-        m for m in range(3, 200, 2)
+        m for m in range(3, 201, 2)
         if all(m % d for d in FORBIDDEN_ODD_DIVISORS)
-    ) == 197
+    ) == 199
     assert small_component_scores(sole_core, fixed, stripped=False, score_limit=15) == {11489: 15}
     assert small_component_scores(sole_core, fixed, stripped=True, score_limit=16) == {27617: 16}
     print("Every additional seed tree has score at least 15, or 16 when 19 is present.")
     print(f"Excluded odd-part divisors: {FORBIDDEN_ODD_DIVISORS}.")
-    print("The exponent of 2 is at least 1,576 in this branch.")
+    print("The exponent of 2 is at least 1,592 in this branch.")
 
 
 if __name__ == "__main__":

@@ -366,7 +366,7 @@ $$
 \begin{gathered}
 3,5,7,11,13,17,19,23,25,29,31,37,41,43,47,53,59,61,67,71,\
 73,79,83,89,97,101,103,107,109,113,115,127,131,137,139,149,\
-151,157,163,167,173,179,181,191,193,211,223,227,233,239.
+151,157,163,167,173,179,181,191,193,197,211,223,227,233,239,257.
 \end{gathered}
 $$
 
@@ -375,9 +375,14 @@ $255373980342366346612993$. Two successor steps give the prime
 $4911038083507045127173$, whose successor is divisible by $29^2$.
 The chain is from [upstream PR #98913](https://github.com/lefttosolve2/open-math-agents/pull/98913).
 It only uses the simple-prime valuation at 29, so applies throughout the
-sole-$3^{11}$ case when $149\mid m$. The fixed closure already rules out
-$m=1$ by its 2-adic cost. The least remaining odd $m$ is 197, so $a\ge1576$
-independently of the number of simple terminals.
+sole-$3^{11}$ case when $149\mid m$. The chain in
+[upstream PR #98911](https://github.com/lefttosolve2/open-math-agents/pull/98911)
+similarly applies whenever $197\mid m$, since the final successor
+$199+1$ contains $5^2$. If $257\mid m$, the seed would contain
+$257^2$, as $2^{8\cdot257}\equiv-1\pmod{257^2}$. The fixed
+closure rules out $m=1$ by its 2-adic cost. The least remaining odd
+$m$ is 199, so $a\ge1592$ independently of the number of simple
+terminals.
 
 ### Further seed restrictions when 19 is present
 
@@ -412,6 +417,52 @@ If $R$ is the number of seed primes other than 257, the available
 sums of the two valuations are $a+1-18$ and 6. Therefore
 $a\ge5+15R$, or $a\ge5+16R$ when 19 is present. In particular,
 $R\ge\tau(m)-1$ by the primitive seed divisor bound below.
+
+### All additional seed primes exceed $10^9$
+
+The [small-seed certificate](erdos1052-three-v11-small-seed-roots.py)
+starts from the independently checked divisors above. It considers
+each prime $q\le10^9$ with $q\equiv1\pmod{32}$ other than 257.
+The sieve marks the index class $k\equiv-32^{-1}\pmod p$ for
+every odd prime $p\le\sqrt{10^9}$, leaving $32k+1=p$ unmarked
+at that step. Every composite in the progression has one of
+these prime divisors.
+
+Let $u$ be the odd part of $q-1$. To divide $2^{8m}+1$, the prime
+has to pass $2^{8u}\equiv-1\pmod q$. Successively remove prime
+factors from $u$ while preserving this congruence. The result is
+the odd factor $d$ of $\operatorname{ord}_q(2)=16d$. Any odd
+multiple of $d$ then forces the same $q$ into the seed.
+
+If $d$ is a multiple of a forbidden divisor, the congruence class
+is already impossible. Otherwise follow the complete successor
+closure of the core and seeds 257 and $q$. If it violates a simple
+prime valuation or uses too many copies of 3, exclude $d$ directly.
+For every other closure, apply the exact adaptive abundance
+search with $a\ge128$. Its targets and horizon are as in the
+sole-core certificate. Every closure is excluded. For example, this
+rules out $739\mid m$ via 47297 in 143 states and $863\mid m$
+via 27617 in 18,694 states. The check for $4521971\mid m$,
+via 144703073, takes 107,077 states. These exclusions hold
+independently of which small primes occur in the residual set.
+The earlier restrictions conditional on 19 now hold throughout
+this sole-core branch.
+
+The scan excludes 147,424 new divisors of $m$ directly and 536
+more by adaptive abundance, with 157,128 adaptive states in total.
+Combining the exclusion of $229\mid m$ with the earlier list and
+one further seed witness gives $a\ge1928$. In the extra check,
+$199\mid m$ forces the prime $1835550529$, whose successor would
+supply 11 again. That witness was found in
+[FactorDB's entry for the exponent 1592](https://factordb.com/index.php?id=1100000000001260193)
+and is verified by trial division and modular exponentiation.
+The least odd $m>1$ allowed by these particular exclusions is 241.
+
+In particular, every prime factor of $(2^a+1)/257$ exceeds $10^9$.
+For each corresponding tree the relation $q<2^{W+2J}$ then gives
+$W+2J\ge30$. If there are $R$ additional seed roots, summing the
+available valuations sharpens the earlier estimate to
+$a\ge5+30R$.
 
 ### Stripped minimum 31 forces 37
 
