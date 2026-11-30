@@ -8,14 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge6756,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge6755.
+u\ge7001,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge7000.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge6756\). The binary width gives
-\(a\ge\lfloor\log_2(257^{6756})\rfloor=54085\), which
-rounds to \(a\ge54088\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge7001\). The binary width gives
+\(a\ge\lfloor\log_2(257^{7001})\rfloor=56047\), which
+rounds to \(a\ge56056\) in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
 also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
@@ -123,8 +123,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge6756$
-forces at least 6755 units of valuation through simple
+Subtracting that single direct valuation from $u\ge7001$
+forces at least 7000 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -935,7 +935,7 @@ It would give
 \(h_d\ge D_d\ge k\), contradicting the same bound on
 \(r^{j_d}\omega_d=Q_d/r^{h_d}\). Thus \(j_d\ge1\).
 
-If \(j_d\le5341\), then \(j_d<k\), so
+If \(j_d\le7000\), then \(j_d<k\), so
 \(r^{j_d}\omega_d\) is strictly within 1 of
 the odd integer \(r^{j_d}\). It lies between the same
 two consecutive powers of 2. Hence
@@ -960,41 +960,40 @@ prefixes. With \(F=1+r^{-1024}\), use upper targets
 For this check the selected forest may spend one extra
 2-adic unit in the static partition test. Its lower
 target is still covered by the same conservative tail
-factor. The widened check exhausts all allocations
-through \(j_d=5341\). The next index, 5342, remains
-open at cutoff 4840.
+factor. The widened check first exhausts the allocations
+through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-7000)
+cover the indices through 7,000.
 
 The initial factor \(B\) already satisfies the same
-lower bound \(j_1\ge5342\), with degree \(k\).
+lower bound \(j_1\ge7001\), with degree \(k\).
 The degrees of all layers sum to \(e\) and their
 returns sum to \(e-u\), so \(\sum_{d\mid m} j_d=u\).
 Consequently
 
 \[
- u\ge5342\,\tau(m).
+ u\ge7001\,\tau(m).
 \]
 
 The 2-adic costs give a second divisor bound:
 
 \[
  \left\lfloor u\log_2(257/256)\right\rfloor
- \ge 31\tau(m)-1.
+ \ge 40\tau(m)-1.
 \]
 
-Put \(G=257/256\). The exact inequality \(G^{5342}>2^{30}F\)
+Put \(G=257/256\). The exact inequality \(G^{7001}>2^{39}F\)
 and \(\omega_d>1/F\) give
-\(r^{j_d}\omega_d>2^{8j_d+30}\) for each \(d>1\).
+\(r^{j_d}\omega_d>2^{8j_d+39}\) for each \(d>1\).
 Since its abundance exceeds one, the integer cost
-\(C_d\) is at least \(8j_d+31\). This estimate also
+\(C_d\) is at least \(8j_d+40\). This estimate also
 holds when the exact rounding formula for \(C_d\) no
 longer applies. The initial factor contributes
-\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+30\).
+\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+39\).
 Summing and using the full simple forest's cost
 \(\lfloor\log_2(r^u)\rfloor\) gives the displayed
-inequality. In particular, if \(e\) is not a power of 2,
-then \(\tau(m)\ge2\) and \(G^{10845}<2^{61}\) gives
-\(u\ge10846\). It follows that \(a\ge86840\) in its
-required congruence class.
+inequality. If the odd part \(m\) is composite, then
+\(\tau(m)\ge3\) and \(G^{21157}<2^{119}\) gives
+\(u\ge21158\).
 
 When \(u<k\), every layer permits exact rounding, since
 \(j_d\le u\). Put \(\lambda=\log_2 G\). Adding the exact
@@ -1037,7 +1036,7 @@ visible primes. The bounds are:
 |---:|---:|---:|---:|
 | 5,056 | 3 | 22,225 | 126 |
 | 4,840 | 4 | 22,225 | 126 |
-| 3,528 | 3 | 6,756 | 38 |
+| 3,528 | 3 | 7,001 | 40 |
 
 Each layer meeting the prefix must own at least one of
 its visible connected components, since simple supplier
@@ -1051,19 +1050,18 @@ Writing \(t=\tau(m)\), let \(g_X\) and \(J_X\) denote
 the second and third columns. Their contribution is
 
 \[
- u\ge5342t+(J_X-5342)\max(0,t-g_X).
+ u\ge7001t+(J_X-7001)\max(0,t-g_X).
 \]
 
 The cost bound also gains
-\(95\max(0,t-g_X)\) units above \(31t-1\) at cutoffs
-5,056 and 4,840, and \(7\max(0,t-g_X)\) at 3,528.
-For example, five layers require
-\(\lfloor u\log_2 G\rfloor\ge168\) in all three
-prefixes, so \(u\ge29870\).
+\(86\max(0,t-g_X)\) units above \(40t-1\) at cutoffs
+5,056 and 4,840. For example, five layers require
+\(\lfloor u\log_2 G\rfloor\ge199\) in all three
+prefixes, so \(u\ge35381\).
 
 ### A joint check for two repeated-seed layers
 
-If \(m>1\) and \(u\le15002\), the bound
+If \(m>1\) and \(u\le15002\), even the initial bound
 \(u\ge5342\,\tau(m)\) forces \(\tau(m)=2\). Thus
 \(m\) would be prime and there would be just the initial
 factor and one other cyclotomic factor. Since
@@ -1181,11 +1179,11 @@ All these terms vanish modulo \(2^{19}\).
 Because the sum is positive and divisible by 3,
 it is at least \(1{,}040{,}448\).
 
-At the first surviving transfer \(u=6756\), the
-simple repeated forest has cost 54,085, so it has at
-most 27,042 roots. The preceding sum then forces
-some \(c_i\ge39\), hence some repeated root
-\(q_i\ge78e+1\ge40{,}894{,}465\).
+For any transfer \(u\), the simple repeated forest
+has cost \(\lfloor\log_2(r^u)\rfloor\). The bound
+\(2N+1\) on this cost and the positive lower bound
+on \(\sum_i c_i\) constrain the largest repeated root
+through \(\max_i c_i\ge\lceil1{,}040{,}448/N\rceil\).
 
 ### Phases that require more than one repeated root
 
@@ -1212,7 +1210,7 @@ full period. Thus each displayed class requires at
 least two repeated roots and at least five dyadic
 units in the simple repeated forest.
 
-## Excluding total transfer through 6,755
+## Excluding deficits through 7,000
 
 The static partition check leaves two allocations for
 \(5342\le u\le5467\), both with \(u=5342\). They share the
@@ -1238,21 +1236,31 @@ order. A search requiring a prime \(q\) discards a candidate
 cases a simple prime would belong to both forests, which
 contradicts their disjointness.
 
-The binary search uses the window between
-\(T_B(5342)/(1+2^{-42766})\) and \(T_B(5342)\).
-The repeated search uses the conservative window between
-\(T_R(5342)/F\) and \(F T_R(5342)\), with \(F=1+257^{-1024}\).
+At deficit 6,756 and cutoff 4,840, the selected
+prefix is \(\{4111\}\). The selected forest needs
+263,167, 524,287 and 528,391. Its complement needs
+131,071 or 16,447, and in either case must also
+contain one of those three selected primes. At cutoff
+3,528 the selected prefix is empty and both forests
+need 8,191. These searches give a collision in each
+allocation.
 
-For \(5468\le u\le6755\), the exact prefix test leaves
-15 allocations. The same abundance search excludes each
+Outside the collision cases, the exact prefix test leaves
+17 allocations. The same abundance search excludes each
 on the indicated side. A new supplier of the designated
 prefix prime must also meet that prefix's lower bound.
 
-| Prefix cutoff | Excluded on the binary side | Excluded on the repeated side |
+| Prefix cutoff | Excluded on the complement | Excluded on the selected side |
 |---|---|---|
 | 5,056 | 5547 | 5733 |
-| 4,840 | 5547, 6365, 6436 | 5468, 5733, 6045 |
-| 3,528 | 5520, 6045, 6392, 6409 | 5476, 5725, 6089 |
+| 4,840 | 5547, 6365, 6436, 6934 | 5468, 5733, 6045 |
+| 3,528 | 5520, 6045, 6392, 6409, 6934 | 5476, 5725, 6089 |
 
-This argument concerns the two full origin forests.
-The individual layer bound remains \(j_d\ge5342\).
+For each index \(j\), the selected forest uses the
+widened window from \(T_R(j)/F\) to \(F T_R(j)\);
+its complement uses the window from
+\(T_B(j)/(F^2(1+2^{-28040}))\) to \(F T_B(j)\).
+With \(F=1+257^{-1024}\), these windows cover the
+two full origin forests and the split into one
+repeated-seed layer and its complement. The certificate
+therefore applies to each separate layer.
