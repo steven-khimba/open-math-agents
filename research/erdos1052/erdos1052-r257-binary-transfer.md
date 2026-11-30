@@ -203,6 +203,154 @@ bound \(v<(\ell-1)t\) holds because \(c\ge1\). Hence
 \(v_2(257^v-1)=8+v_2(v)<8t-1=v_2(257^v c-1)\).
 Subtracting proves \(v_2(c-1)=8+v_2(v)\).
 
+## A finiteness criterion from the primitive successors
+
+Suppose \(a=8m\) with \(m>1\) odd. Let \(Q=\Phi_{16m}(2)\).
+The exponent \(a\) is bounded under the following three uniform
+bounds: the number of distinct prime factors of \(m\), the number
+of prime factors of \(Q\) counted with multiplicity, and the set of
+odd prime divisors of \(q+1\) for every prime \(q\mid Q\). The
+valuations at those odd primes can be arbitrary. The argument
+assumes \(v_2(q+1)=1\) for each \(q\mid Q\).
+
+To prove this, put
+
+\[
+ U=\prod_{\substack{d\mid m\\\mu(m/d)=1}}(2^{8d}+1),
+ \qquad
+ V=\prod_{\substack{d\mid m\\\mu(m/d)=-1}}(2^{8d}+1).
+\]
+
+The cyclotomic factorisation gives \(U=VQ\). Expand each
+occurrence of \(q\mid Q\) in \(Q\) as \((q+1)-1\).
+In the uncollected identity \(U-VQ=0\), all terms are
+signed units supported on 2 and the bounded set of odd primes.
+The first two bounds ensure a bounded number of terms.
+
+The term from \(U\) choosing \(2^{8d}\) in every factor
+is \(2^L\), where \(L=8\sum_{\mu(m/d)=1}d\).
+Select a minimal vanishing subsum containing that term.
+It contains a negative term \(T\), which necessarily came
+from \(VQ\) since every term of \(U\) is positive.
+Divide by \(2^L\) and move the selected \(U\) term to the right.
+The resulting signed unit equation has a fixed right side
+and no nonempty vanishing subsum among the terms on the left.
+The [Evertse–Schlickewei–Schmidt theorem](https://annals.math.princeton.edu/2002/155-3/p04)
+therefore gives only finitely many possible ratios \(T/2^L\).
+
+Write \(L'=8\sum_{\mu(m/d)=-1}d\) and let \(M\) bound the
+number of occurrences of prime factors of \(Q\).
+Every term of \(VQ\) has 2-adic valuation at most \(L'+M\),
+since each selected \(q+1\) costs one unit. In particular
+
+\[
+ -v_2(T/2^L)\ge L-L'-M=8\varphi(m)-M.
+\]
+
+Thus \(\varphi(m)\) is bounded. For odd \(m\) one has
+\(\varphi(m)\ge\sqrt m\) by multiplying
+\(p^{j-1}(p-1)\ge p^{j/2}\) over its prime powers.
+This bounds \(m\) and hence \(a\).
+
+**Application to PR 97040 when \(Q\) is prime.**
+If \(v>0\) in \(Q+1=2\cdot257^v c\), the residue modulo
+257 forces \(m\) to be a prime power. Therefore a uniform
+cutoff on the ordinary primes in \(c\), valid simultaneously
+for every \(v\), implies a bound on \(a\) in this case by the
+criterion with \(M=1\). If \(v=0\), squarefreeness and the same
+cutoff bound \(c\) and therefore \(Q\), which has order \(2a\)
+for the base 2 in this branch. A single cutoff uniform in
+\(v\) would therefore suffice on the whole prime-valued
+subcase. The PR's remaining child-prime question asks for a
+cutoff for each fixed \(v\), so the distinction matters.
+
+## Ordinary children in the squarefree seed layers
+
+Still in the sole-\(257\) branch, write \(a=8m\), with \(m\)
+odd and \(257\nmid m\). Every squarefree divisor \(d>1\) of
+\(m\) forces an ordinary child of a seed prime in its layer
+\(Q_d=\Phi_{16d}(2)\). The child primes obtained from different
+layers are distinct.
+
+In fact \(Q_d=\Phi_d(-256)\), and for \(d>1\) the constant
+and linear coefficients of \(\Phi_d(X)\) are 1 and
+\(-\mu(d)\), by expanding the cyclotomic product at zero.
+Therefore
+
+\[
+ Q_d\equiv1+256\mu(d)\equiv257\pmod{512}.
+\]
+
+The seed contains the product of the \(Q_d\) over all
+divisors \(d\) of \(m\), with \(Q_1=257\). Because the
+257-adic valuation of the seed is one and all other seed
+primes are simple, the \(Q_d\) for \(d>1\) are squarefree,
+pairwise coprime and coprime to 257. For any \(q\mid Q_d\),
+the order of 2 modulo \(q\) is \(16d\). Indeed, a prime in a
+cyclotomic value either has the stated order or divides its
+index and already divides a lower layer. The latter is
+excluded by the squarefree seed. Equivalently, take the least
+odd \(d_0\) such that \(q\mid 2^{8d_0}+1\). Then
+\(d_0\mid d\), and \(q\) divides \(Q_{d_0}\) by minimality.
+Coprimality of the seed layers gives \(d_0=d\).
+Since the seed exponent is \(8\) times an odd integer,
+this means the exact order is \(16d\).
+
+In particular \(v_2(q+1)=1\). If \(q\) has no ordinary
+child, its successor has the form \(q+1=2\cdot257^v\),
+which gives \(q\equiv1\pmod{512}\). If all the primes in
+\(Q_d\) had this form, their product would also be 1 modulo
+512, contradicting the layer residue. Thus each squarefree
+layer \(d>1\) has a seed prime with an ordinary child.
+Each such child has a unique supplier, and it is outside
+the seed because it is already supplied by the corresponding
+seed prime.
+
+There is a stronger bound on the 2-adic cost. In the simple
+forest of any layer, replace each vertex recursively with
+the positive integer
+\(w^*=2^{k_w}\prod_z z^*-1\), where \(k_w=v_2(w+1)\)
+and the product runs over its simple children. This drops
+the factor \(257^h\) from the true successor. Because
+\(2^{k_w}257^h\equiv2^{k_w}\pmod{512}\), the replacement
+preserves each vertex modulo 512. If the subtree has
+total cost \(C_w\), induction gives \(1\le w^*<2^{C_w}\).
+Multiplying the replacements of all its roots, a
+nontrivial squarefree layer of cost \(C\) has a positive
+root product congruent to 257 modulo 512 and less than
+\(2^C\). It therefore costs at least nine.
+
+The layer forests are disjoint because simple vertices
+have unique suppliers. Every other divisor layer \(d>1\)
+has a nonempty forest and costs at least one. Writing
+\(\omega(m)\) for the number of distinct prime factors
+and \(\tau(m)\) for the number of positive divisors yields
+
+\[
+ a-\lfloor u\log_2 257\rfloor
+ \ge 8(2^{\omega(m)}-1)+\tau(m)-1.
+\]
+
+A uniform finite set of allowed children for the squarefree
+layers alone would bound \(\omega(m)\). Combined with a
+uniform bound on the number of prime factors of the top
+layer and a uniform finite set of allowed odd factors of
+the top-layer shifts, this gives finiteness by the preceding
+criterion.
+
+The same cost bound holds for a sole repeated Fermat
+prime \(r=2^s+1\), with \(s\ge2\) a power of two, when
+\(a=sm\) and \(m\) is odd and coprime to \(r\). In place
+of 512 use \(2^{s+1}\), so the nontrivial squarefree
+layers have root product congruent to \(1+2^s\) and cost
+at least \(s+1\). If the total binary transfer is \(r^u\),
+the resulting inequality is
+
+\[
+ a-\lfloor u\log_2r\rfloor
+ \ge s(2^{\omega(m)}-1)+\tau(m)-1.
+\]
+
 ## The binary forest must grow with the exponent
 
 For a fixed bound \(N\) on the number of simple primes descended from
