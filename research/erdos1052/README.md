@@ -14,6 +14,8 @@ The [problem remains open](https://lefttosolve.com/p/Erdos1052.erdos_1052).
 - The [remaining exponent phases](erdos1052-terminal-prime-bounds.md#further-exponent-restrictions-on-the-nine-bases) force divisibility by 1,024 or 2,048 at several bases. The sole-257 branch also requires a dyadic exponent of at least 1,928.
 - For [sole base 5 with an odd repeated exponent](erdos1052-terminal-prime-bounds.md#the-low-forest-when-the-repeated-exponent-at-base-5-is-odd), the repeated exponent is at least 103 and the binary exponent at least 566. Only one simple forest survives through 300.
 
+- The [seed reachability and comparison bounds](erdos1052-seed-and-mersenne.md) force specific Mersenne primes between solutions with the same core and binary exponents related by odd divisibility.
+
 Run the exact certificates with Python 3.10 or later from this directory.
 
 ```sh
