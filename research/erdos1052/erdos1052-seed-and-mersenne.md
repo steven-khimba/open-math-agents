@@ -31,6 +31,60 @@ of the graph on the odd primes receives seed factors whose
 product exceeds $2^{w_T-1}O_T$. These seed factors are
 disjoint between distinct source components.
 
+## Reciprocal weight of the binary seed
+
+Write \(a=km\) with \(k\) a power of two and \(m\) odd,
+and set \(w=\omega(m)\). For all positive \(a\),
+\[
+ \sum_{p\mid 2^a+1}\frac1p
+ \le \frac1{2k}\sum_{d\mid m}\frac{1+\log(kd)}d
+ \ll \frac{\log(2+w)\,\log(2k(2+w))}{k},
+\]
+where the sum on the left is over distinct primes.
+
+The order of 2 at every prime in the seed has the
+form \(2kd\) for a unique \(d\mid m\), since it
+divides \(2a\) and does not divide \(a\). The primes
+of order \(2kd\) all divide \(2^{kd}+1\le3^{kd}\),
+so there are at most \(kd\) of them. In increasing
+order the \(i\)-th is at least \(2kdi+1\), since
+all are 1 modulo \(2kd\). The harmonic sum over
+that progression proves the first inequality.
+
+Write \(S=\sum_{d\mid m}1/d\). A truncated geometric
+sum at each prime \(\ell\mid m\) gives
+\[
+ \sum_{d\mid m}\frac{\log d}{d}
+ \le S\sum_{\ell\mid m}\frac{\log\ell}{\ell-1}.
+\]
+Split the prime divisors at \(X=(w+2)^2\). The at most
+\(w\) larger primes contribute bounded factors to
+\(S\le\prod_{\ell\mid m}(1-1/\ell)^{-1}\) and a bounded
+sum to the right-hand logarithmic moment. For the
+smaller primes, the Euler product through \(X\)
+is \(O(\log X)\), and the sum of
+\(\log\ell/(\ell-1)\) is \(O(\log X)\) by Chebyshev.
+For the Euler product bound one can compare with
+\(\zeta(1+1/\log X)\), since the ratio of the two
+products is bounded by the exponential of
+\(O((\log X)^{-1}\sum_{p\le X}\log p/(p-1))\).
+This proves the second inequality.
+
+The merged [overlap bound in PR 104809](https://github.com/lefttosolve2/open-math-agents/pull/104809)
+gives weight at least \(1/36\) at \(a\ge4\) from the
+odd components away from base 3 whose half-successor
+shares a prime with its complementary divisor in
+\(n\). Their weight uses denominators \(p^{e_p}+1\).
+Removing seed primes costs at most the sum above.
+Thus, along any sequence with
+\(k/(\log(2+\omega(m)))^2\to\infty\), the exterior
+overlapping components alone eventually contribute
+at least \(1/72\). This applies with arbitrary
+repeated-prime support in that regime. At fixed
+support, the [binary factorisation bound](erdos1052-compressed-suppliers.md#bounds-on-the-odd-parts-of-the-source-exponents)
+also relates \(\omega(m)\) to the transfer from
+the binary origin.
+
 ## An odd multiple of the binary exponent forces a Mersenne terminal
 
 Suppose two distinct unitary perfect numbers $n,m$ have the

@@ -217,6 +217,275 @@ alone is weaker. The compressed identities above count
 those suppliers together whenever they descend from the
 same origin.
 
+## Bounds on the odd parts of the source exponents
+
+Fix the set \(R\) of repeated odd primes and put \(s=|R|\).
+Take any origin \(q^e\), including \(q=2\) with \(e=a\).
+Write \(e=km\) with \(k\) a power of two and \(m\) odd.
+For a repeated origin, let \(H\) be the valuation at \(q\)
+supplied by all other origins after collapsing the simple
+forest. For the binary origin put \(H=1+\log D_{2^a}\).
+Then
+
+\[
+ \omega(m)=O_R\!\left(\frac{\log(2H)}{\log\log(3H)}\right),
+ \qquad \Omega(m)=O_R((\log(2H))^{s+1}),
+ \qquad
+ \tau(m)\le \exp\!\left(O_R\!\left(
+             \frac{\log(2H)}{\log\log(3H)}\right)\right).
+\]
+
+Here \(\omega\) counts distinct primes, \(\Omega\) counts
+them with multiplicity, and \(\tau\) counts divisors.
+The constants are effective for each fixed set \(R\).
+
+### The budget of a layer
+
+For \(d\mid m\), use the factor
+\(F_d=\Phi_d(-q^k)\) if \(d>1\), and \(F_1=q^k+1\).
+Their product is \(q^e+1\). Each layer contains the
+simple roots of its factor and their simple descendants.
+Simple roots belong to only one layer by valuation one,
+and their descendants are disjoint by unique supply.
+With \(C_d\) the total dyadic cost and \(h_{r,d}\) the
+valuation at \(r\in R\), including direct factors of
+\(F_d\) in both, cancellation gives the simple abundance
+
+\[
+ A_d=\frac{2^{C_d}\prod_{r\in R}r^{h_{r,d}}}{F_d},
+ \qquad 1\le A_d<2.
+\]
+
+Write \(F_d=q^{k\varphi(d)}\exp(g_d)\) and
+\(b=d/\operatorname{rad}(d)\). The Möbius product gives
+\[
+ g_d=\sum_{c\mid d}\mu(d/c)\log(1+q^{-kc}).
+\]
+This includes \(d=1\). The first nonzero term has
+\(c=b\), and all subsequent terms have \(c\ge3b\).
+The geometric tail after any displayed term has smaller
+absolute value than that term, since consecutive indices
+are odd and \(q^k\ge2\). For \(d>1\) the second
+nonzero term has sign opposite the first. Consequently
+\(g_d\) has the sign \((-1)^{\omega(d)}\),
+\(|g_d|=O(q^{-kb})\), and \(\exp(g_d)\le1+q^{-k}\).
+
+For an odd \(q\), put \(j_d=k\varphi(d)-h_{q,d}\).
+Every \(j_d\) is positive. If \(j_d<0\), the abundance
+is at least \(q/(1+q^{-k})>2\). If \(j_d=0\),
+\(A_d<2\) forces \(C_d\le1\) and \(h_{r,d}=0\)
+for \(r\ne q\), since \(q\ge3\). No factor \(F_d\)
+is divisible by \(q\). Thus \(C_d=0\), or \(d=1\)
+and \(C_d=1\) already spent on the initial factor,
+would leave no simple vertices and give \(h_{q,d}=0\).
+In the remaining case \(C_d=1\), the layer consists
+of a single simple root \(P=2q^{k\varphi(d)}-1\)
+with \(F_d=P\). This would give
+\(\exp(g_d)=2-q^{-k\varphi(d)}>1+q^{-k}\).
+Summing the positive \(j_d\) gives \(H\) by the odd
+valuation balance. In particular every repeated
+origin requires at least \(\tau(m)\) units from
+other origins at its own base.
+
+The linear form \(\Lambda_d=\log A_d+g_d\) is
+\[
+ \begin{cases}
+ C_d\log 2-j_d\log q+\displaystyle\sum_{r\in R,\,r\ne q}h_{r,d}\log r,
+       &q\ne2,\\[3pt]
+ (C_d-k\varphi(d))\log 2+\displaystyle\sum_{r\in R}h_{r,d}\log r,
+       &q=2.
+ \end{cases}
+\]
+In the repeated case \(j_d\le H\), and the other
+terms are nonnegative and total \(j_d\log q+O(1)\).
+In the binary case the odd transfer valuations are
+bounded by \(\log D_{2^a}\), and the coefficient of
+\(\log2\) is bounded by the abundance identity.
+Thus all coefficients are \(O_R(H)\).
+
+### Counting layers by terminal primes
+
+For \(q\ne2\), \(\Lambda_d\ne0\) by \(j_d>0\).
+For \(q=2\), this holds if some \(h_{r,d}>0\) or
+if \(g_d>0\), since in the latter case
+\(\log A_d\ge0\). For any such layer
+[Matveev's theorem](https://www.mathnet.ru/eng/im314)
+gives \(|\Lambda_d|\ge c_R(2H)^{-M_R}\).
+For \(kb\ge K_R\log(2H)\) the error \(|g_d|\)
+is less than half this lower bound. Positivity of
+the resulting log abundance forces a nonempty
+simple forest.
+
+Each terminal has the form \(2^t\prod_{r\in R}r^{u_r}-1\).
+There are \(O_R((\log(2X))^{s+1})\) candidates
+through \(X\), by counting exponent vectors.
+Each terminal \(P\) bounds the log abundance of
+the path above it by \(2/(P-1)\).
+Summing these bounds on dyadic blocks gives
+\(O_R((\log(2X))^{s+1}/X)\) for terminals above \(X\).
+Taking \(X=(2H)^{O_R(1)}\) with sufficiently large
+exponent forces a terminal through \(X\) in each
+counted layer. Since layers are disjoint, there are
+\(O_R((\log(2H))^{s+1})\) of them.
+
+If \(k\ge K_R\log(2H)\), this counts all repeated-source
+layers and all positive squarefree binary layers. For
+\(m>1\) the latter include \(2^{\omega(m)-1}-1\)
+even nonempty subsets of the primes of \(m\).
+Hence \(\omega(m)=O_R(\log\log(3H))\) in this range.
+
+Otherwise count the squarefree \(d\) that are products
+of odd numbers of the primes of \(m\) exceeding
+\(K'_R\log(2H)\). The leading term of \(g_d\) is
+\(-\log(1+q^{-k})\). The modified form
+\(\Lambda_d+\log(1+q^{-k})\) is nonzero. Its
+exponential has valuation \(-j_d-k\) at an odd
+source \(q\). At a binary source its exponential
+has an odd numerator divisible by \(2^k+1\) and
+denominator a power of two. The extra rational base
+has height \(O_R(k)\), so Matveev gives a lower
+bound \(\exp(-O_R(k\log(2H)))\). The other terms
+of \(g_d\) have absolute sum \(O(q^{-k\ell})\)
+for \(\ell\) the least prime of \(d\). With
+\(K'_R\) large enough this sum is less than half
+the Matveev bound. Each layer therefore has a
+distinct terminal through \(\exp(O_R(k\log(2H)))\).
+Since \(k<K_R\log(2H)\), there are at most
+polylogarithmically many such terminals. Counting
+odd subsets gives \(O_R(\log\log(3H))\) large
+primes of \(m\). The prime-counting bound for the
+smaller primes proves the asserted bound on \(\omega(m)\).
+
+### Multiplicities and pure binary layers
+
+For a repeated source, every prime-power layer
+\(d=\ell^j\) is counted once \(k\ell^{j-1}\)
+exceeds the threshold. Only
+\(O_R(1+\log\log(3H))\) indices per prime can lie
+below it. This proves the claimed bound on
+\(\Omega(m)\) for repeated sources.
+
+For a binary source, a layer with all \(h_{r,d}=0\)
+and \(g_d<0\) has \(C_d=k\varphi(d)\).
+Put \(x=2^{kb}\) and consider \(x\ge256\).
+By the leading term and the geometric tail,
+\[
+ \log(1+1/x)-2/x^3\le\log A_d<\log(1+1/x).
+\]
+Every simple vertex exceeds \(x\) and the log
+abundance exceeds \(99/(100x)\).
+If \(kb\) is odd, the first possible odd Mersenne
+exponent above \(kb\) is \(kb+2\). The log path
+bounds sum to at most \(2/[3x(1-1/(2x))]\), which is
+too small. If \(kb\) is even, sum over odd exponents
+starting at \(kb+3\). Their log path bounds total
+less than \(334/(1000x)\). This forces the terminal
+\(P=2x-1\). Its own contribution is less than
+\(502/(1000x)\), so it must have a parent with
+successor less than \(8P\), since otherwise the
+additional path contributes less than \(126/(1000x)\).
+The successor is \(2P\), \(4P\), or \(6P\).
+The second would make the parent composite modulo 3.
+The third requires 3 either as a return or as a
+simple vertex, while the layer has no return and
+every vertex exceeds \(x\). Thus \(2P-1=4x-3\)
+must also be prime.
+
+In particular, for each fixed \(b\) there can be at
+most one such pure layer, because both would use the
+same terminal. For a prime-power layer \(d=\ell^j\)
+with \(b=\ell^{j-1}\), a progression of indices
+of period at most 22 rules out purity when \(kb\ge8\).
+For \(k=1\) this is the odd \(kb\) case above.
+Write \(k=2^t\) for \(t\ge1\).
+
+- For odd \(t\) and \(\ell\notin\{3,5\}\), even
+  \(j-1\) makes \(kb+1\) divisible by 3.
+- For even \(t\) and \(\ell\ne5\), take
+  \(j-1\equiv0\pmod4\). Then \(kb\equiv k\pmod5\).
+  If this is 4, the Mersenne exponent is divisible
+  by 5. If it is 1, the parent is divisible by 11
+  since \(2^8\equiv3\pmod{11}\) and \(kb+2\equiv8\pmod{10}\).
+- For \(\ell=3\), choose \(j-1\) modulo 4 to
+  make \(kb\equiv1\pmod5\), using that 3 generates
+  the units modulo 5.
+- For \(\ell=5\), choose \(j-1\) modulo 22 to
+  make \(kb\equiv17\pmod{23}\), since 5 generates
+  the units modulo 23. The parent is then divisible
+  by 47 because 2 has order 23 and \(2^{19}\equiv3\pmod{47}\).
+
+The terminal exponent and parent in these cases
+exceed the primes used to exclude them. Thus at
+least a \(1/22\) fraction of the prime-power indices,
+up to an additive constant per prime, must be
+charged above the threshold. The high charged
+layers already counted, together with the
+\(O_R(1+\log\log(3H))\) exceptions per prime below
+the threshold, prove the bound on binary \(\Omega(m)\).
+
+For either source there are \(O_R(\log(2H))\)
+possible integers \(b\) below the threshold and at
+most \(2^{\omega(m)}\) layers for each. The high
+layers are already counted for repeated sources.
+For binary sources the additional pure negative
+layers use distinct \(b\mid m/\operatorname{rad}(m)\).
+For any \(\ell\mid m\),
+\[
+ \tau(m)-\tau(m/\operatorname{rad}(m))
+ \ge \frac{\tau(m)}{v_\ell(m)+1}.
+\]
+The bounds on \(\omega(m)\) and \(\Omega(m)\)
+now give the asserted bound on \(\tau(m)\) for both
+sources.
+
+### Size of a repeated component at fixed external valuation
+
+For a repeated origin \(q^e\), let \(O\) be the
+product that its group supplies at the other
+repeated bases. Its abundance is \(A=2^C O/q^H\).
+Thus \(C\le 1+H\log_2 q\), and
+\(2^{C-1}<q^H/O\). There are at most \(C\)
+prime-power components in the group. With the
+group abundance written in lowest terms, its
+numerator \(N\) satisfies \(N<2q^H\). As in the
+residual enumeration below, increasing components
+\(x_i\) satisfy \(x_i\le CN\prod_{j<i}x_j\).
+It follows that \(q^e\le(CN)^{2^{C-1}}\). Using
+\(\log(2C)\le2H\log q\) gives
+\[
+ e<3H\frac{q^H}{O}.
+\]
+In particular, bounded external valuation at a
+fixed base bounds its exponent effectively. If
+\(H_q\) denotes this valuation at each repeated base,
+multiplying these bounds and cancelling all
+transfers between repeated origins gives
+\[
+ \prod_{q\in R}\frac{e_q}{H_q}<3^{|R|}D_{2^a}.
+\]
+
+The [Lean supplier-count inequality in PR 96332](https://github.com/lefttosolve2/open-math-agents/pull/96332)
+also bounds the number \(N\) of terminals in this
+group with positive return at \(q\). For each such
+terminal write \(P+1=2^b q^h w\) with \(h>0\).
+The cofactor \(w\) uses primes from \(R\setminus\{q\}\).
+If \(M\) distinct cofactors occur, the Lean inequality
+gives \(2N^3\le9MCe\), since the sums of \(b\) and
+\(h\) are bounded by \(C\) and \(e\).
+Also the sum of \(\log w\) over the distinct cofactors
+is at most \(\log O\). For \(s>1\), at most
+\(O_R((1+Y)^{s-1})\) cofactors have logarithm at most
+\(Y\). Taking \(Y\) a sufficiently small constant
+times \(M^{1/(s-1)}\) bounds \(M\) by
+\(O_R((1+\log O)^{(s-1)/s})\). For \(s=1\), \(M\le1\).
+Consequently
+\[
+ N=O_R\!\left((Ce)^{1/3}
+                (1+\log O)^{(s-1)/(3s)}\right).
+\]
+This bound applies to terminals returning at \(q\).
+Their other odd factors spend the whole-group budget \(O\).
+
 ## Fixing the binary transfer makes the other groups finite
 
 Let $D=D_{2^a}>1$ and
@@ -265,6 +534,49 @@ Writing $L=e\log q$, this implies
 $D>L/\log(4L\log L)$. Indeed $b\le2\log D$ for $D\ge3$;
 if $D<L$, bound $\log(4D\log D)$ by
 $\log(4L\log L)$, and otherwise the claim is immediate.
+
+### A reduction to exterior dyadic bands at bounded transfer
+
+The [Lean theorem on exterior bands and seed divisors](https://github.com/lefttosolve2/open-math-agents/blob/baf842af626ca6414d80320bf4f0c9ae0b113175/reductions/Erdos1052.erdos_1052.R4.H1.R2.H2.R1.H2.R3.lean#L1652)
+gives finiteness if both the number of odd divisors
+of \(a\) and the number of exterior overlapping
+bands are uniformly bounded. An exterior component
+has base outside the binary seed. An overlapping
+row is one where the half-successor has a common
+factor with its complementary divisor in \(n\).
+
+When \(D\) is bounded, the residual enumeration
+gives only finitely many sets \(R\). The
+[binary factorisation bound](#bounds-on-the-odd-parts-of-the-source-exponents)
+therefore bounds the number of odd divisors of
+\(a\). There are also boundedly many residual rows,
+and boundedly many binary-group simple rows with a
+repeated odd factor in their successor, since each
+such row spends at least one unit of the valuations
+in \(D\). On any other binary-group simple row
+all odd factors of the half-successor occur to
+exponent one in \(n\), so overlap requires
+\(4\mid p+1\). Consequently bounded-transfer finiteness
+would follow from a uniform bound on the number of
+dyadic bands occupied by exterior binary-group
+simple primes \(p\) with \(4\mid p+1\) and no repeated
+odd factor in \(p+1\).
+
+The same Lean file proves a
+[positive weight outside finitely many bands or order classes](https://github.com/lefttosolve2/open-math-agents/blob/baf842af626ca6414d80320bf4f0c9ae0b113175/reductions/Erdos1052.erdos_1052.R4.H1.R2.H2.R1.H2.R3.lean#L1560).
+At bounded \(D\) one can cover the seed with its
+at most \(\tau(\operatorname{odd}(a))\) order classes.
+Add the bands of the residual rows and of the
+binary-group rows whose successors contain a repeated odd
+factor. The number of these labels is uniformly bounded.
+For any fixed number of additional labels, the Lean result
+then forces a positive total weight \(\sum 1/(p+1)\) outside
+all the labels in sufficiently large solutions. Every vertex
+contributing to this weight is an exterior binary-group
+simple prime \(p\equiv3\pmod4\) whose successor is free of
+repeated odd primes.
+
+### Exact searches on the binary forest
 
 The remaining unknown simple-prime forest belongs to the
 binary group. Its odd factors in simple successors can
