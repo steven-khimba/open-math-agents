@@ -8,14 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge2049,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge2048.
+u\ge2169,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge2168.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge2049\). The binary width gives
-\(a\ge\lfloor\log_2(257^{2049})\rfloor=16403\), which
-rounds to \(a\ge16408\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge2169\). The binary width gives
+\(a\ge\lfloor\log_2(257^{2169})\rfloor=17364\), which
+rounds to \(a\ge17368\) in the phase \(a\equiv8\pmod{16}\).
 
 ## Splitting each visible simple tree between the two origins
 
@@ -97,7 +97,7 @@ $1\bmod3$, since 5 already supplies the unique simple
 requirements and excludes $u=44$ in 2,821 states with
 greatest horizon 16,208,387.
 
-The static partition test through 2,048, together with
+The static partition test through 2,168, together with
 the exclusions of [44](#the-remaining-partition-for-small-transfer)
 and [889](#exclusion-of-transfer-exponent-889), leaves the
 following intermediate candidates:
@@ -105,10 +105,10 @@ following intermediate candidates:
 | Cutoff | Surviving $u\le1024$ |
 | --- | --- |
 | 5,056 | 391, 577, 1075 |
-| 4,840 | 186, 312, 391, 577, 703, 1075, 1201, 1778 |
-| 3,528 | 320, 364, 569, 845, 933, 1209, 1253, 1458, 1600, 1778 |
+| 4,840 | 186, 312, 391, 577, 703, 1075, 1201, 1778, 2098 |
+| 3,528 | 320, 364, 569, 845, 933, 1209, 1253, 1458, 1600, 1778, 2125, 2142 |
 
-The [completed forest search](#excluding-every-transfer-exponent-through-2048)
+The [completed forest search](#excluding-every-transfer-exponent-through-2168)
 excludes every row.
 Finally, write $a=8m$ with $m$ odd. The only prime
 congruent to 2 modulo 3 allowed in the binary seed is
@@ -121,11 +121,11 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge2049$
-forces at least 2048 units of valuation through simple
+Subtracting that single direct valuation from $u\ge2169$
+forces at least 2168 units of valuation through simple
 successors in the binary group.
 
-## Excluding every transfer exponent through 2048
+## Excluding every transfer exponent through 2168
 
 The [verifier](erdos1052-r257-binary-transfer.py) starts
 each intermediate candidate at its exact prefix cutoff.
@@ -159,11 +159,12 @@ lower target is used in particular for \(u=186\), where
 \(f=1489\) and the binary search at cutoff 4840 exhausts
 in 439 states.
 
-The binary side excludes \(186,364,391,1253,1600,1778\) in their
+The binary side excludes \(186,364,391,1253,1600,1778,2098\) in their
 applicable prefixes. The repeated side excludes
-\(312,320,569,577,703,845,933,1075,1201,1209,1458\).
+\(312,320,569,577,703,845,933,1075,1201,1209,1458,2125,2142\).
 Together with the earlier exclusions this gives
-\(u\ge2049\) throughout the three-prefix branch.
+\(u\ge2169\) throughout the three-prefix branch. The
+next candidate \(u=2169\) occurs only in the 4,840 prefix.
 
 ## The primitive seed factor modulo 257
 

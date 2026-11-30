@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 R = 257
-TRANSFER_LIMIT = 2048
+TRANSFER_LIMIT = 2168
 PREFIXES = (
     (5056, ({3, 5, 19, 607}, {7, 223}, {31, 3967}), 223, 1127710),
     (4840, ({3, 5, 19, 607}, {7, 223}, {4111}, {31}), 223, 1079542),
@@ -342,13 +342,14 @@ def verify_prefix_forest_exclusions(allocations):
     sole = load_sole_branch()
     terminal_tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
     binary_cases = {
-        (5056, 391), (4840, 186), (4840, 391), (4840, 1778),
+        (5056, 391), (4840, 186), (4840, 391), (4840, 1778), (4840, 2098),
         (3528, 364), (3528, 1253), (3528, 1600), (3528, 1778),
     }
     repeated_cases = {
         (5056, 577), (5056, 1075),
         (4840, 312), (4840, 577), (4840, 703), (4840, 1075), (4840, 1201),
         (3528, 320), (3528, 569), (3528, 845), (3528, 933), (3528, 1209), (3528, 1458),
+        (3528, 2125), (3528, 2142),
     }
     cases = binary_cases | repeated_cases
     assert {(cutoff, u) for cutoff, u, _, _ in allocations} == cases
