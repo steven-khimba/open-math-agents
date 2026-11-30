@@ -15,6 +15,10 @@ COMPLEMENT_CASES = {
     (3528, 364), (3528, 1253), (3528, 1600), (3528, 1778), (3528, 2667),
     (3528, 2809), (3528, 3334), (3528, 3422),
 }
+COLLISION_ALLOCATIONS = {
+    (5056, 5342), (4840, 5342), (4840, 6756), (4840, 8348),
+    (3528, 6756), (3528, 7965), (3528, 8578),
+}
 PREFIXES = (
     (5056, ({3, 5, 19, 607}, {7, 223}, {31, 3967}), 223, 1127710),
     (4840, ({3, 5, 19, 607}, {7, 223}, {4111}, {31}), 223, 1079542),
@@ -575,7 +579,7 @@ def verify_power_of_two_root_constraints():
 
 
 def verify_layer_collisions():
-    """Use disjoint support to exclude deficits 5342 and 6756."""
+    """Exclude exceptional allocations using disjoint simple support."""
     sole = load_sole_branch()
     tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
     slack = 1 + Fraction(1, R**1024)
@@ -583,13 +587,14 @@ def verify_layer_collisions():
     survivors = [
         (case[0], u, repeated)
         for case in PREFIXES
-        for u, repeated in low_partitions(*case, 6756, slack=slack, extra_selected_cost=1)
-        if u in {5342, 6756}
+        for u, repeated in low_partitions(*case, 8578, slack=slack, extra_selected_cost=1)
+        if (case[0], u) in COLLISION_ALLOCATIONS
     ]
     repeated = (3, 5, 7, 19, 223, 607)
     assert survivors == [
         (5056, 5342, repeated), (4840, 5342, repeated),
-        (4840, 6756, (4111,)), (3528, 6756, ()),
+        (4840, 6756, (4111,)), (4840, 8348, (31, 4111)),
+        (3528, 6756, ()), (3528, 7965, (7, 223, 1783)), (3528, 8578, (3, 5, 19)),
     ]
     supplier_bounds = {cutoff: (child, minimum) for cutoff, _, child, minimum in PREFIXES}
 
@@ -633,25 +638,35 @@ def verify_layer_collisions():
 
     exclude(3528, 6756, (), repeated_side=True, forbidden={8191})
     exclude(3528, 6756, (3, 5, 7, 19, 31, 223, 991, 1783), forbidden={8191})
-    print("Excluded deficits 5342 and 6756 using prime collisions.")
+    exclude(3528, 7965, (7, 223, 1783), repeated_side=True, forbidden={131071})
+    exclude(3528, 7965, (3, 5, 19, 31, 991), forbidden={131071})
+    exclude(4840, 8348, (31, 4111), repeated_side=True, forbidden={16842751})
+    exclude(4840, 8348, (3, 5, 7, 19, 223, 607), forbidden={16842751})
+    exclude(3528, 8578, (3, 5, 19), repeated_side=True, forbidden={8191})
+    exclude(3528, 8578, (7, 31, 223, 991, 1783), forbidden={8191})
+    print("Excluded exceptional allocations using prime collisions.")
 
 
 def verify_additional_layer_deficits():
     """Exhaust the other allocations, including the wider layer windows."""
-    limit = 7000
+    limit = 9400
     sole = load_sole_branch()
     tail, next_vertices = sole.tail_helpers(R, sole.load_helper("fifth-core"))
     slack = 1 + Fraction(1, R**1024)
     binary_error = 1 + Fraction(1, 2**28040)
     binary_cases = {
-        (5056, 5547),
-        (4840, 5547), (4840, 6365), (4840, 6436), (4840, 6934),
+        (5056, 5547), (5056, 7957), (5056, 8143), (5056, 8925), (5056, 9111),
+        (4840, 5547), (4840, 6365), (4840, 6436), (4840, 6934), (4840, 7831),
+        (4840, 7957), (4840, 8222), (4840, 8720), (4840, 8925), (4840, 9237),
         (3528, 5520), (3528, 6045), (3528, 6392), (3528, 6409), (3528, 6934),
+        (3528, 7298), (3528, 7601), (3528, 8214), (3528, 8490), (3528, 8854),
     }
     repeated_cases = {
-        (5056, 5733),
-        (4840, 5468), (4840, 5733), (4840, 6045),
-        (3528, 5476), (3528, 5725), (3528, 6089),
+        (5056, 5733), (5056, 8348), (5056, 8534),
+        (4840, 5468), (4840, 5733), (4840, 6045), (4840, 7254), (4840, 8143),
+        (4840, 8534), (4840, 9111),
+        (3528, 5476), (3528, 5725), (3528, 6089), (3528, 7281), (3528, 7645), (3528, 8170),
+        (3528, 8534), (3528, 9103), (3528, 9379),
     }
     checked = set()
 
@@ -665,9 +680,9 @@ def verify_additional_layer_deficits():
                     yield p, children, twos
 
         for u, repeated in low_partitions(*case, limit, slack=slack, extra_selected_cost=1):
-            if u <= LAYER_LIMIT or u in {5342, 6756}:
-                continue
             row = (cutoff, u)
+            if u <= LAYER_LIMIT or row in COLLISION_ALLOCATIONS:
+                continue
             binary_target, repeated_target = transfer_targets(u)
             if row in binary_cases:
                 primes = support - set(repeated)
@@ -681,11 +696,11 @@ def verify_additional_layer_deficits():
             checked.add(row)
     assert checked == binary_cases | repeated_cases
     width = (R**(limit + 1)).bit_length() - 1
-    assert width == 56047 and width + (8 - width) % 16 == 56056
+    assert width == 75260 and width + (8 - width) % 16 == 75272
     ratio = Fraction(R, R - 1)
-    assert ratio**7001 > 2**39 * slack
-    assert ratio**21157 < 2**119
-    assert ratio**35380 < 2**199
+    assert ratio**(limit + 1) > 2**52 * slack
+    two_layer_width = (R**(2 * (limit + 1))).bit_length() - 1
+    assert two_layer_width + (8 - two_layer_width) % 16 == 150536
     print(f"Excluded all {len(checked)} remaining allocations through deficit {limit}.")
 
 

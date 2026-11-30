@@ -8,14 +8,14 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge7001,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge7000.
+u\ge9401,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge9400.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge7001\). The binary width gives
-\(a\ge\lfloor\log_2(257^{7001})\rfloor=56047\), which
-rounds to \(a\ge56056\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge9401\). The binary width gives
+\(a\ge\lfloor\log_2(257^{9401})\rfloor=75260\), which
+rounds to \(a\ge75272\) in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
 also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
@@ -123,8 +123,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge7001$
-forces at least 7000 units of valuation through simple
+Subtracting that single direct valuation from $u\ge9401$
+forces at least 9400 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -935,7 +935,7 @@ It would give
 \(h_d\ge D_d\ge k\), contradicting the same bound on
 \(r^{j_d}\omega_d=Q_d/r^{h_d}\). Thus \(j_d\ge1\).
 
-If \(j_d\le7000\), then \(j_d<k\), so
+If \(j_d\le9400\), then \(j_d<k\), so
 \(r^{j_d}\omega_d\) is strictly within 1 of
 the odd integer \(r^{j_d}\). It lies between the same
 two consecutive powers of 2. Hence
@@ -961,39 +961,39 @@ For this check the selected forest may spend one extra
 2-adic unit in the static partition test. Its lower
 target is still covered by the same conservative tail
 factor. The widened check first exhausts the allocations
-through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-7000)
-cover the indices through 7,000.
+through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-9400)
+cover the indices through 9,400.
 
 The initial factor \(B\) already satisfies the same
-lower bound \(j_1\ge7001\), with degree \(k\).
+lower bound \(j_1\ge9401\), with degree \(k\).
 The degrees of all layers sum to \(e\) and their
 returns sum to \(e-u\), so \(\sum_{d\mid m} j_d=u\).
 Consequently
 
 \[
- u\ge7001\,\tau(m).
+ u\ge9401\,\tau(m).
 \]
 
 The 2-adic costs give a second divisor bound:
 
 \[
  \left\lfloor u\log_2(257/256)\right\rfloor
- \ge 40\tau(m)-1.
+ \ge 53\tau(m)-1.
 \]
 
-Put \(G=257/256\). The exact inequality \(G^{7001}>2^{39}F\)
+Put \(G=257/256\). The exact inequality \(G^{9401}>2^{52}F\)
 and \(\omega_d>1/F\) give
-\(r^{j_d}\omega_d>2^{8j_d+39}\) for each \(d>1\).
+\(r^{j_d}\omega_d>2^{8j_d+52}\) for each \(d>1\).
 Since its abundance exceeds one, the integer cost
-\(C_d\) is at least \(8j_d+40\). This estimate also
+\(C_d\) is at least \(8j_d+53\). This estimate also
 holds when the exact rounding formula for \(C_d\) no
 longer applies. The initial factor contributes
-\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+39\).
+\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+52\).
 Summing and using the full simple forest's cost
 \(\lfloor\log_2(r^u)\rfloor\) gives the displayed
-inequality. If the odd part \(m\) is composite, then
-\(\tau(m)\ge3\) and \(G^{21157}<2^{119}\) gives
-\(u\ge21158\).
+inequality. The divisor bound above gives \(u\ge18802\)
+and \(a\ge150536\) when \(m>1\), and \(u\ge28203\)
+when \(m\) is composite.
 
 When \(u<k\), every layer permits exact rounding, since
 \(j_d\le u\). Put \(\lambda=\log_2 G\). Adding the exact
@@ -1036,7 +1036,7 @@ visible primes. The bounds are:
 |---:|---:|---:|---:|
 | 5,056 | 3 | 22,225 | 126 |
 | 4,840 | 4 | 22,225 | 126 |
-| 3,528 | 3 | 7,001 | 40 |
+| 3,528 | 3 | 9,401 | 53 |
 
 Each layer meeting the prefix must own at least one of
 its visible connected components, since simple supplier
@@ -1050,14 +1050,12 @@ Writing \(t=\tau(m)\), let \(g_X\) and \(J_X\) denote
 the second and third columns. Their contribution is
 
 \[
- u\ge7001t+(J_X-7001)\max(0,t-g_X).
+ u\ge9401t+(J_X-9401)\max(0,t-g_X).
 \]
 
 The cost bound also gains
-\(86\max(0,t-g_X)\) units above \(40t-1\) at cutoffs
-5,056 and 4,840. For example, five layers require
-\(\lfloor u\log_2 G\rfloor\ge199\) in all three
-prefixes, so \(u\ge35381\).
+\(73\max(0,t-g_X)\) units above \(53t-1\) at cutoffs
+5,056 and 4,840.
 
 ### A joint check for two repeated-seed layers
 
@@ -1210,7 +1208,7 @@ full period. Thus each displayed class requires at
 least two repeated roots and at least five dyadic
 units in the simple repeated forest.
 
-## Excluding deficits through 7,000
+## Excluding deficits through 9,400
 
 The static partition check leaves two allocations for
 \(5342\le u\le5467\), both with \(u=5342\). They share the
@@ -1245,16 +1243,27 @@ contain one of those three selected primes. At cutoff
 need 8,191. These searches give a collision in each
 allocation.
 
+At deficit 7,965, the only allocation is at cutoff
+3,528. The selected prefix is \(\{7,223,1783\}\).
+Forbidding 131,071 exhausts both the selected forest
+and its complement. Hence both require 131,071.
+
+At deficit 8,348 and cutoff 4,840, both forests
+require 16,842,751. At deficit 8,578 and cutoff
+3,528, both forests require 8,191. As above, each
+requirement follows by exhausting the corresponding
+forest with the shared prime forbidden.
+
 Outside the collision cases, the exact prefix test leaves
-17 allocations. The same abundance search excludes each
+44 allocations. The same abundance search excludes each
 on the indicated side. A new supplier of the designated
 prefix prime must also meet that prefix's lower bound.
 
 | Prefix cutoff | Excluded on the complement | Excluded on the selected side |
 |---|---|---|
-| 5,056 | 5547 | 5733 |
-| 4,840 | 5547, 6365, 6436, 6934 | 5468, 5733, 6045 |
-| 3,528 | 5520, 6045, 6392, 6409, 6934 | 5476, 5725, 6089 |
+| 5,056 | 5547, 7957, 8143, 8925, 9111 | 5733, 8348, 8534 |
+| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237 | 5468, 5733, 6045, 7254, 8143, 8534, 9111 |
+| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379 |
 
 For each index \(j\), the selected forest uses the
 widened window from \(T_R(j)/F\) to \(F T_R(j)\);
@@ -1264,3 +1273,44 @@ With \(F=1+257^{-1024}\), these windows cover the
 two full origin forests and the split into one
 repeated-seed layer and its complement. The certificate
 therefore applies to each separate layer.
+
+## Weighted paths with a compulsory larger step
+
+The [weighted divisibility chains used for Erdős #1196 and #1217](https://arxiv.org/abs/2605.00301)
+suggest tracking the mass lost along a supplier path.
+Here an edge from a child \(q\) to its parent \(p\)
+satisfies \(q\mid p+1\). For primes above the prefix
+cutoff, both are \(1\bmod3\). The multiplier \((p+1)/q\)
+is even and \(2\bmod3\), so it is 2 or at least 8.
+Accordingly \(p-1\ge2(q-1)\) always, and
+\(p-1\ge8(q-1)\) when \(p\ne2q-1\).
+
+Let \(q=q_0,q_1,\ldots\) be a path from any simple
+prime above the cutoff towards its suppliers. If
+congruences force a multiplier of at least 8 within
+the first \(s\) edges, every path position
+\(i\ge s\) has \(q_i-1\ge4\cdot2^i(q-1)\).
+Summing the weights \(1/(q_i-1)\) gives the bound
+
+\[
+ \sum_i \frac1{q_i-1}
+ \le \frac{2-3/2^{s+1}}{q-1}.
+\]
+
+It also bounds the logarithm of the path's abundance.
+For \(q\equiv3\pmod5\), the first doubling step
+would give a multiple of 5, so \(s=1\). For
+\(q\equiv2\pmod5\), the second would give a multiple
+of 5, so \(s=2\). The coefficients are \(5/4\) and
+\(13/8\), respectively.
+
+Any prime \(q\) that supplies 257 satisfies
+\(q\equiv-1\pmod{257}\). Along consecutive doubling
+steps we have \(q_i\equiv1-2^{i+1}\pmod{257}\).
+Since 2 has order 16 modulo 257, the prime at
+step 15 would be a proper multiple of 257.
+Thus \(s=15\), and the coefficient is
+\(2-3/65536\). A second supplier of 257 on the
+same consecutive doubling path would require
+at least 16 steps. Therefore each maximal path
+of this form contains at most one supplier of 257.
