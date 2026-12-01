@@ -138,8 +138,43 @@ Mersenne exponent \(d\ge353\), \(d\equiv1\pmod {32}\), together with
 the existing lower bound on \(\ell\).
 
 This proves that every \(B>0\) configuration belongs to a highly
-constrained all-Mersenne terminal family. It does not exclude that
-family.
+constrained all-Mersenne terminal family. In fact the global binary
+constraints exclude it, as follows.
+
+Let \(A=v_2(n)\) be the binary exponent and let
+\(b=d+c+z\) be the residual dyadic cost. From (5)--(6), the residual
+abundance is \(2^b/T\). It lies strictly between one and two, so \(b\)
+is exactly the bit length of \(T=p^e\). The total dyadic cost of all
+odd rows is \(A+1\), hence
+\[
+                              b\le A+1.              \tag{9a}
+\]
+By (6a), \(e\ge9\), and therefore
+\(T\ge3^9>2^{14}\). Thus \(b\ge15\) and (9a) gives \(A\ge14\).
+
+The existing sole-repeated-base theorem now applies: when \(A\ge14\),
+the only possible repeated odd bases are
+\[
+             3,5,11,17,19,23,41,53,257.
+\]
+The only Mersenne prime in this list is \(p=3\). Equation (5) becomes
+\[
+                    3^e+1=4qr,qquad
+ q=2^c-1,quad r=2^z-1.                            \tag{9b}
+\]
+Here \(c,z\) are prime and are 1 modulo 8 by (6c), so in particular
+they exceed 3. Modulo 9, equation (9b) gives \(qr\equiv7\pmod9\).
+For a prime index greater than 3, a Mersenne prime is 1 or 4 modulo 9
+according as its index is 1 or 5 modulo 6. The product can be 7 only
+when both factors are 4, so
+\[
+                         c\equiv z\equiv5\pmod6.     \tag{9c}
+\]
+Consequently \(q\equiv r\equiv3\pmod7\). The right side of (9b) is
+then 1 modulo 7, while its left side is \(3^e+1\); this would require
+\(3^e\equiv0\pmod7\), an impossibility.
+
+Therefore the entire \(B>0\) Mersenne-supplier branch is excluded.
 
 ## When the cofactor is prime
 
@@ -183,11 +218,9 @@ Mersenne primes. This branch remains open.
 For a Mersenne repeated supplier in a three-row primitive
 configuration, either:
 
-1. the third base occurs in \(H\), in which case all three bases are
-   Mersenne, the two simple rows are terminal, \(T=p^e\), and \(e\)
-   is prime or a prime square; or
+1. the third base occurs in \(H\), in which case the forced
+   all-Mersenne terminal family is globally impossible; or
 2. \(H=q\) is prime, \(e\) is prime, and the third row has one of the
    restricted shapes in (11)--(12).
 
-The first alternative is much narrower than the general Mersenne-base
-case, but neither alternative is excluded here.
+Only the prime-cofactor alternative remains.

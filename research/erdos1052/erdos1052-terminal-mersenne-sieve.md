@@ -29,8 +29,51 @@ where `p,q,r,e` are odd primes, `d>=3`, and
        e\ge51{,}539{,}607{,}551,
        \qquad c>11{,}596{,}411{,}698{,}525.
   \]
+* The recipient has exact order
+  \[
+       \operatorname{ord}_q(p)=2e,
+       \qquad e\mid2^{c-1}-1.
+  \]
+  If `e<r`, then `e=2^s-1` is itself Mersenne prime, where
+  `s` is the least positive residue of `c` modulo `z`; moreover
+  `d<=s<z` and `c=s mod z`.
 
-These are necessary conditions, not an exclusion of the family.
+These local congruence conditions can be combined with the global
+sole-repeated-base theorem to exclude the family completely.
+
+## Global closure by the sole-repeated-base bound
+
+In this family the odd component `p^e` is repeated (`e>=3`), while
+the components `q` and `r` are simple.  Every odd component in the
+binary group is simple by definition.  Thus `p` is the sole repeated
+odd base of the putative unitary perfect number.
+
+Write `a=v2(n)`.  If `a>=14`, the independently certified theorem in
+`erdos1052-terminal-prime-bounds.md` gives `p<=2000` for every unitary
+perfect number with a sole repeated odd base, with no restriction on
+its repeated exponent or on the number of simple primes.  This
+contradicts
+\[
+                  p=2^d r-1\ge3\cdot2^{33}-1>2000.
+\]
+
+If `a<14`, use the compressed supplier identity.  The binary origin's
+odd repeated transfer `D_(2^a)` satisfies
+\[
+                  D_(2^a)\le2^a+1.
+\]
+No residual successor returns a factor `p`: indeed `p^e+1` has odd
+part `rq`, while `q+1` and `r+1` are powers of two.  Hence all `e`
+copies of the sole repeated base `p` must be supplied by the binary
+group, so in fact
+\[
+                  p^e\mid D_(2^a)\le2^a+1.
+\]
+In particular `p<=2^a+1<=8193`, again contradicting
+`p>=3*2^33-1`.
+
+Therefore no unitary perfect number can realise the surviving
+terminal Mersenne family.
 
 ## The Fermat-prime congruence
 
@@ -99,3 +142,16 @@ the following lower bound much larger.  Finally
  q=H_e(p)>p^{e-2},\qquad p>2^{d+z-1},
 \]
 and `q+1=2^c`, which yields the displayed bound on `c`.
+
+Finally, `e` is prime and `q` divides the `2e`-th cyclotomic layer,
+not `p+1`, so `ord_q(p)=2e`.  Since
+`q-1=2(2^(c-1)-1)`, this gives the displayed divisibility.  Also
+`q>p>r`, hence `c>z`.  Reduction of `H_e(p)=q` modulo `r`, where
+`p=-1`, gives
+\[
+                         e=2^c-1\pmod r.            \tag{2}
+\]
+If `e<r`, put `s` for the nonzero residue of `c` modulo the prime
+`z`.  Both sides of (2) then lie strictly between zero and `r`, so
+`e=2^s-1`.  Primality makes `s` prime, while `2^d` dividing `e+1`
+gives `d<=s`.
