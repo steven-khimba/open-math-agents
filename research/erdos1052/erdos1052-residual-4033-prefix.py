@@ -6,6 +6,7 @@ from functools import cache
 from math import gcd, prod
 from pathlib import Path
 from runpy import run_path
+from sys import argv
 from typing import NamedTuple
 
 
@@ -23,6 +24,38 @@ class Component(NamedTuple):
 
 def abundance(value):
     return Fraction(value + 1, value)
+
+
+def verify_strong_connectivity(residual):
+    """Exclude a proper source component in the residual successor graph."""
+    transfer = residual["TRANSFER"]
+    target = residual["TARGET"]
+    reserved_product = prod(residual["RESERVED"])
+
+    # A source component must contain both seed bases. If it contains only
+    # 109, the abundance must be 110/109, forcing the lone power 109 itself.
+    assert [int(seed * target) for seed in (1, 37, 109)] == [1, 37, 110]
+    assert MINIMUM_EXPONENTS[109] > 1
+    numerators = [numerator for numerator in range(transfer + 1, (transfer * target).numerator)
+                  if numerator % 8 == 0 and gcd(numerator, reserved_product) == 1]
+    assert numerators == [4048, 4064, 4072]
+
+    seed_upper = prod(abundance(prime**exponent) for prime, exponent in MINIMUM_EXPONENTS.items())
+    # At dyadic cost three, both seed powers and a 109 supplier use all slots.
+    assert seed_upper * abundance(7411) < Fraction(4072, transfer)
+    # At cost four, a supplier of cost >=2 also uses every remaining slot.
+    inside = Fraction(4048, transfer)
+    assert seed_upper * abundance(7411) < inside
+    # For a cost-one supplier, bound the value of the sole fourth component.
+    low = int(1 / (inside - 1)) + 1
+    high = int(1 / (inside / (seed_upper * abundance(13297)) - 1))
+    assert (low, high) == (269, 275)
+    assert not any((value + 1) % 4 == 2 and gcd(value * (value + 1), reserved_product) == 1
+                   for value in range(low, high + 1, 2))
+
+    # At cost five, the least component cannot belong to either side.
+    inside = Fraction(4064, transfer)
+    assert max(inside, target / inside) < abundance(121)
 
 
 def exact_small_count(target, count, required, last):
@@ -78,7 +111,7 @@ def smooth_choices(bases, low, high, width):
     yield from walk(0, 1)
 
 
-def verify_prefixes(firsts, residual, primes_below, factor_counts, limit):
+def verify_prefixes(firsts, residual, primes_below, factor_counts, limit, collect_seconds=False):
     avoids_reserved, twos = residual["avoids_reserved"], residual["twos"]
     target, cost = residual["TARGET"], residual["COST"]
     reserved_product = prod(residual["RESERVED"])
@@ -153,6 +186,7 @@ def verify_prefixes(firsts, residual, primes_below, factor_counts, limit):
 
     def has_open_branch(first):
         visited = 0
+        open_seconds = []
 
         def visit(remaining, width, last, used, supplied, repeats):
             nonlocal visited
@@ -225,7 +259,9 @@ def verify_prefixes(firsts, residual, primes_below, factor_counts, limit):
                 new_repeat = atom.base not in MINIMUM_EXPONENTS and atom.exponent > 1
                 if visit(remaining / abundance(value), width - atom.cost, value, enlarged, incoming,
                          max(0, repeats - new_repeat)):
-                    return True
+                    if not collect_seconds or len(used) > 1:
+                        return True
+                    open_seconds.append(value)
             return False
 
         first_atom = by_value[first]
@@ -234,14 +270,16 @@ def verify_prefixes(firsts, residual, primes_below, factor_counts, limit):
             supplied[p] = supplied.get(p, 0) + exponent
         possible = visit(target / abundance(first), cost - first_atom.cost, first,
                          {first_atom.base: first_atom.exponent}, supplied, 2 - (first_atom.exponent > 1))
-        return possible, visited
+        if collect_seconds:
+            assert not possible, f"Unenumerated second component after {first}"
+        return possible or bool(open_seconds), visited, tuple(open_seconds)
 
-    survivors = []
+    survivors = {}
     for first in firsts:
-        possible, visits = has_open_branch(first)
+        possible, visits, open_seconds = has_open_branch(first)
         print(f"{first}: {'open' if possible else 'excluded'} ({visits:,} prefix states).")
         if possible:
-            survivors.append(first)
+            survivors[first] = open_seconds
     return survivors
 
 
@@ -257,9 +295,23 @@ def main():
     residual["verify_mandatory_exponents"]()
     firsts = residual["check_least_component"](primes_below, factor_counts)
     survivors = verify_prefixes(firsts, residual, primes_below, factor_counts, PREFIX_LIMIT)
-    assert survivors == [67, 73, 121, 157]
+    assert tuple(survivors) == (67, 73, 121, 157)
     assert not verify_prefixes([157], residual, primes_below, factor_counts, 1_500_000)
     print("Least residual component lies in [67, 73, 121].")
+    verify_strong_connectivity(residual)
+    print("The residual successor graph must be strongly connected.")
+    if argv[1:] == ["--second-components"]:
+        seconds = verify_prefixes([67, 73, 121], residual, primes_below, factor_counts, 1_500_000,
+                                  collect_seconds=True)
+        assert seconds == {
+            67: (1531, 1597, 1621, 1627, 1657, 1681, 1723, 1753, 1801, 1873, 1933, 2017, 2083,
+                 2137, 2251, 2293, 2593, 2707, 2797, 2803),
+            73: (541, 547, 577, 613, 631, 661, 673, 691, 733, 757, 787, 823, 841, 877, 967, 997,
+                 1033, 1051, 1093, 1153, 1201, 1213, 1237, 1297, 1321, 1381, 1453, 1621, 1657, 1681),
+            121: (157, 193, 241, 277),
+        }
+        for first, values in seconds.items():
+            print(f"{first}: {len(values)} second components remain in {list(values)}.")
 
 
 if __name__ == "__main__":

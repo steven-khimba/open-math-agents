@@ -155,6 +155,52 @@ prefix states. Any candidate above the factorisation limit of
 \(150000000\) leaves its branch open. The surviving starts are
 necessary conditions for a completion of this binary closure.
 
+At the larger prefix bound, a replay over all second components
+leaves 20 possibilities after 67, 30 after 73, and four after
+121. The respective maxima are 2803, 1681, and 277. After
+121 the four possibilities are 157, 193, 241, and 277.
+
+## The residual successor graph is strongly connected
+
+Let \(S\) be a source strongly connected component of the
+successor graph. There is no edge into \(S\) from the rest of
+the residual graph. Multiplying the abundance factors in \(S\)
+and cancelling the internal supplies gives
+\[
+ A(S)=\frac{2^{b}M}{D_S},
+\]
+where \(b\) is the dyadic cost in \(S\), \(M\) is the odd
+product of supplies leaving it, and \(D_S\) is the product of
+the seed primes in \(S\). Since \(1<A(S)\le4096/4033\),
+an integer numerator is impossible for \(D_S=1\) or \(37\).
+For \(D_S=109\) the numerator would be 110. Its dyadic cost
+is one, so \(S\) would consist of the lone power 109, contrary
+to the minimum exponent four. Thus both seeds lie in \(S\).
+
+Suppose \(S\) is proper. It has at least three vertices since
+the two seed powers cannot supply one another. The numerator
+is a multiple of eight strictly between 4033 and 4096 and is
+coprime to \(3\cdot5\cdot7\cdot13\). The possibilities are
+4072, 4048, and 4064, of costs three, four, and five.
+
+- At cost three there is only one vertex beyond the two seed
+  powers. It must supply 109, so its value is at least 7411.
+  The abundance of these three powers is below \(4072/4033\).
+- At cost four, the two seed powers and a 109 supplier of cost
+  at least two also exhaust the budget. The same abundance
+  bound falls below \(4048/4033\). Hence the supplier has cost
+  one and is at least 13297. With only three vertices the
+  abundance is still too low. A fourth vertex must have cost
+  one and a value between 269 and 275, by dividing the required
+  abundance by the upper bound for the other three. No such
+  power meets the cost and reserved-prime restrictions.
+- At cost five the abundance of either side, \(4064/4033\)
+  or \(4096/4064\), is smaller than the abundance of even the
+  largest possible least component, 121.
+
+Every finite directed graph has a source strongly connected
+component, so the exclusions force the whole graph to be one.
+
 ## A third repeated base below 15,000
 
 Suppose all other repeated bases are at least
@@ -271,4 +317,5 @@ Run the certificate with:
 ~~~sh
 python3 erdos1052-residual-4033.py
 python3 erdos1052-residual-4033-prefix.py
+python3 erdos1052-residual-4033-prefix.py --second-components
 ~~~
