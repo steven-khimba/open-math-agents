@@ -450,5 +450,7 @@ branch leaves the recipient anonymous. No seeded or fixed base
 can be designated. This relaxation fails in 47,833 states, with
 largest next-value bound 1,607,624,015,914. Together with the
 previous classes, this excludes the pair \((13,37)\) completely.
-The two-simple case with first simple prime 13 now excludes 28 of
-its 31 possible second simple primes. Only 29, 41 and 61 remain.
+The [separate replay for the pair (13, 61)](erdos1052-residual-641-square-pair-13-61.md)
+also excludes every exponent of 641. With first simple prime 13,
+29 of the 31 possible second simple primes are excluded. The
+remaining choices are 29 and 41.
