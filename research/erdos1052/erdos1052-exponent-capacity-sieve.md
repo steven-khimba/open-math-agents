@@ -302,3 +302,208 @@ Thus
 The restriction uses the bounded truncated mass
 assumption and permits arbitrary multiplicity in
 the transfer.
+
+## Two cutoffs for the large-exponent sieve
+
+The preceding estimates can be strengthened by retaining the
+primality residue at every sieve prime, including the primes with
+large receiving exponents. The other improvement is to use the
+capacities at most one below \(r\) over a longer range than the
+polynomial bound \(q^B\) above \(r\).
+
+Fix \(s\ge0\). There are positive constants \(c_s,\gamma_s,\eta_s\)
+such that for sufficiently large least repeated odd prime \(r\),
+uniformly for integers \(B\ge1\) with \(B+1\le r^{c_s}\),
+\[
+ \sum_{\substack{q\le a^{2\gamma_s/(B+1)}\\
+             q\text{ odd prime},\ e_q>q^B,\ 2^{s+1}\mid e_q}}
+ \frac1q\ge\eta_s\log r.
+ \tag{6}
+\]
+All constants and the threshold for \(r\) may depend on \(s\).
+In particular one can take \(B=\lfloor r^{c_s/2}\rfloor\) for
+large \(r\). For this choice the number of repeated primes
+counted in (6) is at least \(\exp(r^{\delta_s})\) for some
+\(\delta_s>0\). Indeed, the reciprocal sum of all primes through
+\(\exp(r^{\eta_s/4})\) is at most
+\((\eta_s/4)\log r+O(1)\). A positive multiple of \(\log r\)
+therefore remains at higher primes, each of reciprocal at most
+\(\exp(-r^{\eta_s/4})\). In particular the maximum repeated
+exponent is at least \(\exp(B r^{\delta_s})\), after reducing
+\(\delta_s\) if needed. The cutoff in (6) also implies
+\(\log a\gg_s (B+1)r^{\delta_s}\).
+
+### Two ranges of forbidden roots
+
+Use a dyadic block \(Z\le p<2Z\) and count odd prime bases \(p\)
+whose exponent phase is \(j=v_2(e_p)\le s\). Put \(e_q=0\) for
+absent bases. Since \(e_p/2^j\) is odd, every odd prime divisor
+of \(p^{2^j}+1\) divides \(p^{e_p}+1\). By exact incoming
+valuation balance, there are at most \(e_q\) distinct bases in
+the counted class with \(q\mid p^{2^j}+1\), for each odd prime
+\(q\).
+
+Set \(z_*=Z^{1/8}\), and take two cutoffs
+\[
+ y_0=Z^{\gamma_s},\qquad y_1=Z^{\gamma_s/(B+1)},
+\]
+where \(\gamma_s>0\) is a sufficiently small fixed constant.
+Sieve out zero at all odd primes through \(y_0\). Sieve out the
+roots of \(p^{2^j}+1\) as well at odd primes \(q<r\) through
+\(y_0\), and at all odd primes \(q\le y_1\) outside
+\(V_B=\{q:e_q>q^B\}\). The number of counted bases that must
+first be deleted to meet these extra restrictions is at most
+\[
+ \sum_{q<r,\ q\le y_0} e_q+
+ \sum_{q\le y_1,\ q\notin V_B}e_q
+ \le y_0+y_1^{B+1}\le2 Z^{\gamma_s}.
+\]
+The first bound uses \(e_q\le1\) for \(q<r\). Both deductions
+are valid even if \(y_1\) is too small to contain any odd primes.
+
+The polynomial has exactly \(2^j\) roots at an odd prime
+\(q\equiv1\pmod{2^{j+1}}\), and none at other odd primes. This is
+because in the cyclic group modulo \(q\) the solutions of
+\(x^{2^j}=-1\) are exactly the elements of order \(2^{j+1}\).
+These roots are distinct from zero. Let \(\mathcal L\) be the
+primes selected for the extra restrictions, and write
+\[
+ H_j=2^j\sum_{\substack{q\in\mathcal L\\q\equiv1\bmod 2^{j+1}}}\frac1q.
+\]
+The number of forbidden residues at each sieve prime is
+\(\nu(q)=1+2^j\mathbf1_{q\in\mathcal L,\ q\equiv1\bmod 2^{j+1}}\),
+which is less than \(q\). In particular the zero residue is
+still forbidden at \(q\in V_B\).
+
+For clarity, the local counting error and the progression sum
+can be handled separately. In the quadratic upper-bound sieve,
+extend \(g(q)=\nu(q)/q\) and \(h(q)=1/g(q)-1\)
+multiplicatively on the odd squarefree moduli supported on the
+sieve primes. Let \(G=\sum_{d\le z_*}1/h(d)\) on this support.
+The [quadratic weights](erdos1052-rough-terminal-sieve.md#a-uniform-sieve-estimate)
+have main factor \(1/G\) and satisfy \(|g(d)\lambda_d|\le1\).
+The residue count modulo \([d,e]\) has error at most
+\(\nu([d,e])\) in the interval of length \(Z\), by the Chinese
+remainder theorem. Thus the absolute error after summing the
+weights is at most
+\[
+ \sum_{d,e\le z_*}\frac{\nu([d,e])}{g(d)g(e)}
+ =\sum_{d,e\le z_*}\frac{de}{\nu((d,e))}\le z_*^4.
+\]
+For the denominator compare with the Euler product up to \(y_0\).
+The product weights put inclusion probability \(\nu(q)/q\) at
+prime \(q\). Their expected log modulus is
+\(\sum_{q\le y_0}\nu(q)\log q/q\ll_s\log y_0\).
+By choosing \(\gamma_s\) small, at least half the weight lies on
+moduli at most \(z_*\) by Markov's inequality. It follows that
+\[
+ G\gg_s\prod_{3\le q\le y_0}(1-\nu(q)/q)^{-1}
+   \gg_s\log Z\,\exp(H_j).
+\]
+The first-residue product gives the Mertens factor \(\log y_0\).
+The extra multiplier at an applicable prime is
+\((q-1)/(q-1-2^j)\ge\exp(2^j/q)\).
+After dividing by \(Z\), the sieve and deleted exceptions bound
+the reciprocal mass of the counted bases in the block by
+\[
+ \ll_s (\log Z)^{-1}\exp(-H_j)+Z^{-1/2}.
+ \tag{7}
+\]
+Here \(z_*^4=Z^{1/2}\) and we may take \(\gamma_s<1/2\).
+
+### Summing before a first crossing
+
+Let \(X\) be the largest power of two strictly below \(r\), and use
+all dyadic blocks starting at \(X\le Z\le a^2\). Split the tall
+bases \(V_B\) into \(V_{B,s}=\{q\in V_B:2^{s+1}\mid e_q\}\)
+and the remaining set \(L=V_B\setminus V_{B,s}\). Define
+\[
+ W=\max_{0\le j\le s}2^j
+   \sum_{\substack{q\in V_{B,s},\ q\le a^{2\gamma_s/(B+1)}\\
+                   q\equiv1\bmod 2^{j+1}}}\frac1q.
+\]
+Up to the first prime \(t\) for which the reciprocal mass of
+\(L\) through \(t\) exceeds one, include every block through
+its block even if the block contains primes above \(t\). Its
+sieve cutoffs are below the block start, so the mass of \(L\)
+through \(y_1\) is at most one in all the included blocks. We
+only need such a crossing at \(t\le a^2\). If none occurs,
+use the full block range.
+
+For the progression estimates, fixed-modulus
+[Mertens estimates in arithmetic progressions](https://doi.org/10.1016/0022-314X(74)90032-8)
+give, uniformly for \(0\le j\le s\) and \(x\ge3\),
+\[
+ 2^j\sum_{\substack{3\le q\le x\\q\equiv1\bmod 2^{j+1}}}\frac1q
+      =\log\log x+O_s(1),
+\]
+since \(\varphi(2^{j+1})=2^j\). Taking differences between
+endpoints only changes the absolute \(O_s(1)\) error. This gives
+three bounds for (7):
+
+- When \(y_0<r\), all polynomial roots through \(y_0\) are
+  forbidden. The main term in (7) is \(O_s((\log Z)^{-2})\),
+  whose sum is \(O_s(1/\log r)\).
+- When \(y_1<r\le y_0\), all polynomial roots at primes below
+  \(r\) are forbidden. The main term is
+  \(O_s(1/(\log Z\log r))\). The two endpoints for \(\log Z\)
+  differ by a factor \(B+1\), so the sum is
+  \(O_s((1+\log(B+1))/\log r)\).
+- When \(y_1\ge r\), the extra roots are forbidden at every
+  prime through \(y_1\) outside \(V_B\). The omitted weight
+  \(2^j\sum_{q\in V_B,\ q\le y_1,\ q\equiv1\bmod 2^{j+1}}1/q\)
+  is at most \(W+2^s\) by the cutoff and crossing hypotheses.
+  It is also at most \(\log(\log y_1/\log r)+O_s(1)\),
+  since \(V_B\) has no primes below \(r\). The main term is
+  therefore
+  \[
+   \ll_s \frac{B+1}{(\log Z)^2}
+      \exp\!\left(\min\!\left(W,\log\frac{\log Z}{U_0}\right)\right),
+   \qquad U_0=\frac{(B+1)\log r}{\gamma_s}.
+  \]
+  Summing over dyadic blocks with \(\log Z\ge U_0\) bounds
+  this by \(O_s((W+1)/\log r)\). In the integral, put
+  \(u=\log(\log Z/U_0)\); the remaining integral is
+  \(\int_0^\infty\exp(-u+\min(W,u))\,du=W+1\).
+  The initial discretisation term is no larger than the same
+  bound, since the block majorant is decreasing in \(\log Z\).
+
+The cumulative reciprocal mass bound for all phases \(j\le s\)
+is consequently
+\[
+ O_s\!\left(\frac{1+\log(B+1)+W}{\log r}+r^{-1/2}\right).
+ \tag{8}
+\]
+Choose \(c_s>0\) and \(\omega_s>0\) sufficiently small. For
+\(B+1\le r^{c_s}\) and \(W\le\omega_s\log r\), (8) is less
+than \(1/2\) and less than one fourth the fixed log abundance gap
+for a pure forest, for all sufficiently large \(r\). This rules
+out a crossing through \(a^2\), since \(L\) consists of bases of
+phases \(j\le s\) and the included blocks would contain its mass
+through the alleged crossing. There is no initial mass below
+\(X\), since \(X<r\).
+
+The same bound therefore covers all simple bases at least \(X\)
+through \(a^2\). Their log abundance is at most their reciprocal
+mass. Simple bases above \(a^2\) contribute \(O(1/a)\) by the
+2-adic row budget. The odd prefix below \(X\) is a pure forest,
+the repeated components contribute \(O(1/r)\), and the binary
+component contributes \(O(2^{-a})\) to log abundance. Here
+\(a\to\infty\) as \(r\to\infty\), since the binary transfer
+has at least one repeated-prime factor and is at most \(2^a+1\).
+The total cannot reach \(\log 2\), a contradiction. If \(X>a^2\),
+the block range is empty and the same contradiction follows
+from the two tail estimates alone. Thus \(W>\omega_s\log r\).
+Since \(W\) is at most \(2^s\) times the unweighted mass in
+(6), this proves (6).
+
+For any fixed \(\theta>0\), one can also cap the receiving-prime
+cutoff in (6) at \(U=(\log(3+a))^{r^\theta}\), with constants
+allowed to depend on \(\theta\). To see this, cap the polynomial
+sieve range for \(q\notin V_B\) at \(\min(y_1,U)\), leaving the
+range below \(r\) unchanged. For large \(r\) one has \(U>r\).
+The preceding estimates apply up to \(y_1=U\), with \(W\)
+measured only through the smaller cutoff. The later blocks have
+main term \(O_s(\exp(W)/(\log Z\log U))\). Summed to \(a^2\)
+this is \(O_s(\exp(W)r^{-\theta})\). Taking \(\omega_s\) also
+less than \(\theta/2\) gives the same contradiction.
