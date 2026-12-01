@@ -193,3 +193,33 @@ it generates all prime powers below the resulting bound. The
 replay visits 34 states, with largest next-value bound 251,897,
 and exhausts the case. Thus sixteen additional repeated bases
 require at least two simple rows.
+
+## Two simple rows with first value at least 17
+
+If sixteen additional repeated bases occur with exactly two simple
+rows \(x<y\), there are 19 rows and every row has dyadic cost one.
+Thus \(x,y\equiv1\pmod4\). Using the square abundance bound for the
+repeats and \((1+1/x)^2\) for the simple rows gives \(x<41\). The
+only choices at or above 17 are 17, 29 and 37. Bounding the product
+before inserting \(y\) gives \(y\le53\) if \(x=29\) and \(y\le39\)
+if \(x=37\), ruling out 37 as the first simple row. With \(x=17\),
+if \(y\ge58\) the same caps force each of \(3^2,5^2,7^2\), whose
+successors oversupply \(5^2\). Hence \(y\le57\).
+
+The [two-simple replay](erdos1052-residual-641-square-two-simple.py)
+checks the resulting seven pairs. Four pairs, \((17,29),(17,41),
+(17,53),(29,53)\), supply at least three copies of 3 directly from
+their two simple rows. The resulting exponent floor at 3 makes the
+remaining abundance too small. Both \((29,37)\) and \((29,41)\)
+force \(3^2,5^2,7^2\) by the square cap and fail by oversupply of 5.
+
+This leaves \((17,37)\) as the sole possible pair with first value
+at least 17. In this pair the square caps force \(3^2,5^2\). A
+second upper bound incorporates the missing odd successor supplies
+at the fixed rows. It allocates one slot per prime and tracks which
+one-unit demands can be met by each prime power. Powers above 10,000
+are still allowed and are granted unrestricted supply masks at their
+maximum possible abundance. This relaxation forces \(11^2\); its
+successor then requires repeated 61. The same replay shows that if
+\(13^2\) is absent in this pair, \(19^2\) is necessary. It does not
+exclude the remaining pair.
