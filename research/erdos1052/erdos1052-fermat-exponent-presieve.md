@@ -1,0 +1,16 @@
+# Screening the finite Fermat exponent ranges
+
+The [exponent horizons](erdos1052-fermat-exponent-horizons.md) put the four central exponents in finite ranges. The [order and abundance replay](erdos1052-fermat-exponent-presieve.py) screens those ranges without factoring the entire successor of any high power. It uses every odd prime below 32,768 and the separately certified baseline factors. The initial ranges already omit the complete phase exclusions listed in the [layer budget](erdos1052-fermat-exponent-layer-budget.md) and in the [singleton reduction](erdos1052-residual-641-square-five-seventeen-source.md).
+
+| Pair | Base | Exterior overflow | Too many rows | Abundance too small | Retained by this screen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| (5, 17) | 641 | 56 | 860 | 94 | 13,679 |
+| (5, 17), after singleton | 205441 | 0 | 6 | 1 | 839 |
+| (13, 29) | 641 | 697 | 81 | 18 | 2,899 |
+| (13, 29), after singleton | 205441 | 45 | 45 | 19 | 876 |
+
+For each candidate exponent \(e=2^s m\), a prime of even order \(n\) for the central base occurs in the odd successor exactly when \(e\equiv n/2\pmod n\). The replay records these primes and determines their multiplicities by modular exponentiation. The copies supplied to each frozen exterior base must fit its remaining capacity. For each divisor \(d\mid m\), a primitive divisor has order \(2^{s+1}d\). If the known factors contain none of that order, reserve another internal row with base at least \(2^{s+1}d+1\). All exterior bases and initially seeded bases are in the order table, so a missing order cannot be assigned to any of those bases. The distinct orders give distinct recipients. In the \((5,17)\) even phases with \(s\ge2\), the required \(5\bmod8\) row is distinct from every central recipient and from the seeded bases.
+
+Every known internal destination has an exponent floor from the incoming copies and the requirement that its dyadic cost be one. For each remaining free slot, use the smallest available abundance bound at a distinct optional base. An optional base above the table cannot improve these bounds, since its minimum square exceeds the last selected value. For this upper bound the optional bases may overlap the unspecified layer recipients. The resulting product can only overestimate the attainable abundance. If it is below the required target, the exponent is impossible. For example, 2,640 on 205441 in the post-singleton \((5,17)\) case is within the height and layer-count limits, but the row floors put the abundance below its target.
+
+The counts are for this screen, which combines some previously known constraints with the new order catalogue and abundance bounds. Further exact phase exclusions apply independently to its retained exponents.
