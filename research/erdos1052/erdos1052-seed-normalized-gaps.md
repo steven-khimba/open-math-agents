@@ -87,3 +87,10 @@ If \(3\mid m\), simple 13 is a seed root. It supplies 7, so this
 phase requires 7 in the transfer support and has
 \(W>(8/5)(14/13)=112/65\). In particular all surviving powers of 7
 with \(a\equiv2\pmod4\) and \(W\le112/65\) require \(3\nmid m\).
+
+For \(T=7^e>65\) and \(3\mid m\), removing the separate root 13
+together with \(5\to3\) leaves a forest omitting 3 and 13, with
+abundance reduced by the factor \(112/65\). The exact replay finds
+the gap \([1.087,1.111)\) in 222 states. For \(1.873\le W<1.9\),
+it gives \(2^a<121744<2^{18}\). Since \(a\equiv6\pmod{12}\), this
+leaves only \(a=6\), incompatible with \(T>65\).

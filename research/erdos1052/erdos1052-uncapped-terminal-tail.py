@@ -31,7 +31,8 @@ def bounded_children(roots, maximum, index=0, product=1, children=()):
         yield from bounded_children(roots, maximum, i + 1, product * factor, (*children, factor))
 
 
-def make_next_rows(support, smooth_numbers, could_be_prime):
+def make_next_rows(support, smooth_numbers, could_be_prime, omitted=()):
+    excluded = set(support).union(omitted)
     def next_rows(roots, cutoff, horizon):
         for product, children in bounded_children(roots, (horizon + 1) // 2):
             for multiplier in smooth_numbers(support, (horizon + 1) // (2 * product)):
@@ -40,7 +41,7 @@ def make_next_rows(support, smooth_numbers, could_be_prime):
                 successor = odd << power
                 while successor <= horizon + 1:
                     prime = successor - 1
-                    if prime not in support and could_be_prime(prime):
+                    if prime not in excluded and could_be_prime(prime):
                         yield prime, children
                     successor *= 2
     return next_rows
@@ -95,8 +96,8 @@ def verifier():
     smooth_numbers = run_path(str(directory / 'erdos1052-unbounded-return-forests.py'))['smooth_numbers']
 
     @cache
-    def by_support(support):
-        next_rows = make_next_rows(support, smooth_numbers, helper['could_be_prime'])
+    def by_support(support, omitted=()):
+        next_rows = make_next_rows(support, smooth_numbers, helper['could_be_prime'], omitted)
         terminal_deficit = make_terminal_deficit(support, next_rows)
         return partial(verify_gap, support=support, next_rows=next_rows,
                        terminal_deficit=terminal_deficit)

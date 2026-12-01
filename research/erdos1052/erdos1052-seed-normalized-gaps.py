@@ -82,6 +82,13 @@ def verify():
     assert three * lower0 / (separate_lower - three * lower0) < 128
     assert upper_seed_factor * lower0 / (separate_lower - upper_seed_factor * lower0) < 2**64
 
+    lower, upper = Fraction(1087, 1000), Fraction(1111, 1000)
+    assert by_support((7,), (13,))(lower, upper, omit_three=True) == 222
+    component = Fraction(112, 65)
+    assert component * lower / (Fraction(1873, 1000) - component * lower) == 121744
+    assert 121744 < 2**18 and Fraction(19, 10) < component * upper
+    print('With a congruent to 6 modulo 12, powers of 7 also exclude [1.873, 1.9).', flush=True)
+
 
 if __name__ == '__main__':
     verify()
