@@ -465,3 +465,23 @@ The [separate replay for the pair (13, 61)](erdos1052-residual-641-square-pair-1
 also excludes every exponent of 641. With first simple prime 13,
 29 of the 31 possible second simple primes are excluded. The
 remaining choices are 29 and 41.
+
+### Excluding \(5^4\) for \((13,29)\)
+
+If the repeated row on base 5 is \(5^4\), its ledger is saturated.
+The ordered abundance cap forces \(11^2\), leaving input
+\(61\cdot313\cdot641^2\) and abundance \(7847583744/7844950933\).
+The exact replay at \(641^2\) fails in 28,782 states. At \(641^3\),
+the successor overfills 3. The known-successor relaxation then
+excludes all remaining odd exponents and all exponent classes with
+2-adic valuation one through five.
+
+For exponents divisible by 64, the odd successor of 641 has only
+prime factors congruent to 1 modulo 128. None of the fixed or
+mandatory bases qualifies, and 641 cannot supply itself, so at most
+ten rows are possible recipients. The Lean-checked threshold from
+\((13,37)\) therefore applies here too. The anonymous-recipient replay
+excludes this last exponent class in 26,318 states, with largest
+next-value bound 4,167,852,659,283. With the earlier exclusions of \(5^5\) and
+\(5^6\), the pair \((13,29)\) therefore requires the exponent
+on 5 to be at least seven.
