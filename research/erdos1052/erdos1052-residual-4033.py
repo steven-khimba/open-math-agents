@@ -474,14 +474,18 @@ def check_seventh_base_after_121_157(could_be_prime, factor_counts):
 
 
 def check_eighth_base_after_121_157(could_be_prime, factor_counts):
-    """Exclude exactly seven repeated bases on four remaining fourths."""
+    """Exclude exactly seven repeated bases on six remaining fourths."""
     assert factor_counts(1321) == {1321: 1} and factor_counts(1322) == {2: 1, 661: 1}
     assert factor_counts(1237) == {1237: 1} and factor_counts(1238) == {2: 1, 619: 1}
+    assert factor_counts(1153) == {1153: 1} and factor_counts(1154) == {2: 1, 577: 1}
+    assert factor_counts(1213) == {1213: 1} and factor_counts(1214) == {2: 1, 607: 1}
     assert factor_counts(6241) == {79: 2} and factor_counts(6242) == {2: 1, 3121: 1}
     # Valuations 0, 1 and 2 at 3061 force new bases through these
     # successors. At 3121 the odd phase supplies the reserved prime 7.
     for base, valuation, prime in ((3061, 0, 1531), (3061, 1, 76801), (3061, 2, 41),
-                                   (3121, 1, 101), (3121, 2, 23833), (4447, 0, 139)):
+                                   (3121, 1, 101), (3121, 2, 23833), (4447, 0, 139),
+                                   (577, 0, 17), (577, 2, 41), (9319, 1, 43421881), (9319, 2, 9985057),
+                                   (607, 0, 19), (5179, 2, 353)):
         assert factor_counts(prime) == {prime: 1}
         assert pow(base, 1 << valuation, prime) == prime - 1
     assert (3121 + 1) % 7 == 0
@@ -489,10 +493,15 @@ def check_eighth_base_after_121_157(could_be_prime, factor_counts):
     assert (23833 + 1) % 17 == 0 and 101 < 121 and 1321 < 1531 < 3491 < 6121
     assert 121 < 139 < 157 and (4447**2 + 1) % 5 == 0
     assert (619 + 1) % 5 == 0 and (619**2 + 1) % 13 == 0
+    assert (577**2 + 1) % 5 == 0 and (9319 + 1) % 5 == 0
+    assert (43421881 + 1) % 7 == 0 and (9985057 + 1) % 41 == 0
+    assert (607**2 + 1) % 5 == 0 and (5179 + 1) % 5 == 0 and (5179**2 + 1) % 13 == 0
+    assert 157 < 353 < 1213
 
     reserved_product = prod(RESERVED)
     cases = ((1321, 661, 8, 6121, 3061, 8), (1321, 661, 8, 6133, 3067, 2),
-             (1321, 661, 8, 6241, 3121, 8), (1237, 619, 4, 8893, 4447, 4))
+             (1321, 661, 8, 6241, 3121, 8), (1237, 619, 4, 8893, 4447, 4),
+             (1153, 577, 8, 18637, 9319, 8), (1213, 607, 4, 10357, 5179, 8))
     for third, source, source_minimum, fourth, extra, minimum in cases:
         assert factor_counts(fourth + 1) == {2: 1, extra: 1} and third < extra < fourth
         if fourth != 6241:

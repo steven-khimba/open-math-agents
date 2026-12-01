@@ -409,6 +409,11 @@ states respectively, and the eight-base replay closes the
 last fourth prefix of each third component.
 For third component 1093, a separate replay leaves 862
 fourth values between 162601 and 325453.
+The segmented replay also leaves only 18637 after 1153,
+11617 after 1201, and 10357 after 1213. The supports after
+\((1153,18637)\) and \((1213,10357)\) within this branch
+require at least eight repeated bases, as checked by the
+same large-supplier deletion argument.
 
 ## A fifth repeated base when the least component is 67
 

@@ -34,7 +34,14 @@ SEGMENTED_EXCLUSIONS_AFTER_121 = (
 )
 LARGE_SEGMENT_EXCLUSIONS_AFTER_121 = ((121, 157, 1621), (121, 157, 1753))
 FOURTH_EXCLUSIONS_AFTER_121_157 = (
-    (121, 157, 1153, 36241), (121, 157, 1201, 19861), (121, 157, 1213, 15913),
+    (121, 157, 1153, 18757), (121, 157, 1153, 18793), (121, 157, 1153, 19237),
+    (121, 157, 1153, 19321), (121, 157, 1153, 19441), (121, 157, 1153, 24841),
+    (121, 157, 1153, 25237), (121, 157, 1153, 25321), (121, 157, 1153, 27697),
+    (121, 157, 1153, 30517), (121, 157, 1153, 31153), (121, 157, 1153, 36241),
+    (121, 157, 1201, 11497), (121, 157, 1201, 11701), (121, 157, 1201, 13297),
+    (121, 157, 1201, 13381), (121, 157, 1201, 19861), (121, 157, 1213, 10453),
+    (121, 157, 1213, 10657), (121, 157, 1213, 11317), (121, 157, 1213, 11617),
+    (121, 157, 1213, 15913),
     (121, 157, 1237, 9013), (121, 157, 1237, 11617),
     (121, 157, 1321, 6121), (121, 157, 1321, 6133),
 )
@@ -405,18 +412,24 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
                 return False
             if remaining == 1:
                 return width == 0 and repeats == 0 and len(used) % 2 == 0 and supplied == used
-            if require_strong and not can_connect(used, supplied):
-                return False
-
             # Modulo 3 the total residual component count is even.
             count = width - (len(used) + width) % 2
             required = {p: e for p, e in supplied.items() if p not in used}
-            if len(required) > count or not count:
-                return False
+            missing_seeds = 0
             for p, exponent in MINIMUM_EXPONENTS.items():
                 if p not in used:
+                    missing_seeds += 1
                     required[p] = max(required.get(p, 0), exponent)
-            if len(required) > count:
+            if not count or len(required) > count:
+                return False
+            maximum_cost = width
+            if segment_limit is not None:
+                minimum_count = max(len(required), repeats + missing_seeds)
+                minimum_count += (len(used) + minimum_count) % 2
+                if minimum_count > count:
+                    return False
+                maximum_cost -= max(1, minimum_count) - 1
+            if require_strong and not can_connect(used, supplied):
                 return False
 
             gap = remaining - 1
@@ -449,6 +462,8 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
             def exact_atoms(candidates):
                 for value in sorted(candidates):
                     if not low <= value <= high:
+                        continue
+                    if segment_limit is not None and (value % 2 == 0 or twos(value + 1) > maximum_cost):
                         continue
                     if value > factor_limit:
                         if segment_limit is not None and len(required) == count:
@@ -491,7 +506,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
             for atom in candidates:
                 if atom is None:
                     return True  # A potentially admissible value exceeded the factorisation limit.
-                if atom.cost > width or atom.base in used:
+                if atom.cost > maximum_cost or atom.base in used:
                     continue
                 if atom.exponent < required.get(atom.base, 1):
                     continue
