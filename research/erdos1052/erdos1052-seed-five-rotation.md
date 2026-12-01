@@ -193,6 +193,18 @@ gives 34 frozen-arm cases and five fully growing prefixes.
 The pair branches close by 63 bits. The five triple branches
 occur at positions 11, 13, 15, 19 and 23 and close by 162 bits.
 
+## Remaining residues modulo 64
+
+Starting from the remaining shifts \(3,15,15\) modulo 16,
+all markers through bit 5 are pure. There are ten allowed
+prefixes modulo 64. Two have two frozen arms modulo 3.
+Three have one such arm and fail the pair test by 50 bits.
+Negate each remaining shift modulo 64 to obtain the five
+possible sorted endpoint triples
+\[
+(1,1,13),\quad (1,33,45),\quad (13,33,33),\quad
+(33,49,61),\quad (45,49,49).
+\]
+These cases remain open for one weighted step.
+
 Run `python3 erdos1052-seed-five-rotation.py` in this directory.
-The residue pattern \((13,1,1)\bmod16\) remains open for one
-weighted step.

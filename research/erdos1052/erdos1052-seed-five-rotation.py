@@ -224,6 +224,40 @@ def verify_high_phase_25():
     print('Residues (29,25,25) mod 32: rejected all branches.', flush=True)
 
 
+def verify_remaining_mod64():
+    states = {(UNIT_ENDING, THREE_UNITS, THREE_UNITS)}
+    for position in (4, 5):
+        next_states = set()
+        for arms in states:
+            left, middle, right = (arm.shift for arm in arms)
+            parity = ((5 * left * middle * right + 1) >> position) & 1
+            for i, j in product((0, 1), repeat=2):
+                bits = (i, j, parity ^ i ^ j)
+                next_arms = tuple(extend(arm, position, 1) if marked else arm
+                                  for arm, marked in zip(arms, bits, strict=True))
+                if None not in next_arms:
+                    next_states.add(tuple(sorted(next_arms)))
+        states = next_states
+
+    pairs = []
+    doubles = 0
+    residues = set()
+    mod3 = PRIMES.index(3)
+    for arms in states:
+        frozen = [arm for arm in arms if arm.residue_masks[mod3] == 1 << 2]
+        if len(frozen) >= 2:
+            doubles += 1
+        elif frozen:
+            first, second = [arm for arm in arms if arm != frozen[0]]
+            pairs.append(pair_with_frozen_shift(frozen[0].shift, first, second, 6, 50))
+        else:
+            residues.add(tuple(sorted(-arm.shift % 64 for arm in arms)))
+    assert doubles == 2
+    assert sorted(pairs) == [(27, 13), (40, 37), (50, 38)]
+    assert residues == {(1, 1, 13), (1, 33, 45), (13, 33, 33), (33, 49, 61), (45, 49, 49)}
+    print('Remaining sorted endpoint residues modulo 64:', sorted(residues), flush=True)
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Run without Python optimization.')
@@ -254,6 +288,7 @@ def verify():
             (10, (16, 53, 42), (3, 100, 1223))):
         verify_charge_position(position, pair_summary, triple_summary)
     verify_high_phase_25()
+    verify_remaining_mod64()
 
 
 if __name__ == '__main__':
