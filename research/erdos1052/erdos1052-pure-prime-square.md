@@ -716,9 +716,13 @@ at \(U,U+1\) for \(U=K\), and the third stem at
 \(U+2,U+3\). In the case \(T\equiv1259\) with a
 later third stem, it pins the third stem at \(U,U+1\)
 for \(U=T\), with the formerly idle stem resuming
-at \(U+2,U+3\). In both arrangements there is
-single occupancy before \(U\). Every normal switch
-before \(U\) is 1 modulo 1260.
+at \(U+2,U+3\). There is also one arrangement
+when the later third stem has \(T\equiv1\pmod{1260}\):
+the old idle stem occupies \(U,U+1\) for \(U=T-2\),
+then the third stem starts at \(U+2,U+3\).
+In all three arrangements there is single occupancy
+before \(U\), and every normal switch before \(U\)
+is 1 modulo 1260.
 
 The stem at \(U,U+1\) has residue \(-2\) at the
 latter scale modulo every test prime. It supplies
@@ -755,9 +759,10 @@ at scale \(2E-1\le P-2\) as before. Each pre-switch
 run then forces its idle length divisible by
 \(2P\), and each start is 1 modulo \(2P\).
 Let \(j\) denote the last pre-switch start. The
-stem occupying \(R\) last appeared at \(j-1\);
-in the close case it has virtual scale zero and
-\(j=1\). Its idle length is \(R-j\), congruent
+stem occupying \(R\) last appeared at \(j-1\).
+When it is a new terminal at \(R\), it has instead
+virtual scale zero and we use \(j=1\).
+Its idle length is \(R-j\), congruent
 to \(U+1\) modulo \(2P\). The first \(2E-1\)
 vertices of its block force the positive sign
 modulo \(2^E+1\), giving \(2P\mid U+1\).
@@ -777,7 +782,7 @@ The start \(R\) meets every new buffer, since
 \(P\le U+1\), \(U\le5k\), and \(B\ge315k\).
 The iteration forces the positive integer
 \(U+1\) divisible by unbounded powers of two.
-This excludes both arrangements.
+This excludes all three arrangements.
 
 #### The remaining three-terminal case
 
@@ -833,6 +838,46 @@ by the
 [divisor-count bound](erdos1052-semiprime-shapes.md#a-subquadratic-divisor-count-for-arbitrary-transfer).
 Consequently this case requires
 \(\Omega(D)\ge3^{1268}\).
+
+Every preceding switch is at least 5,225,220 scales
+before \(T\), because its start is 1 modulo \(P_1\).
+Thus it also meets the second enlarged buffer.
+At the original phase \(T\equiv1\), the finite
+replay leaves two arrangements after ruling out
+the two-scale branch. Either the third stem alone
+starts at \(T\) in place of the previously active
+one, or scale \(T-1\) is empty and the third and the
+previously idle stems both start at \(T\).
+
+In the latter arrangement the formerly active stem
+last appeared at \(T-2\), and the scaled deficit at
+\(T\) is two. Let \(P_2\) be the 15,776-bit period.
+The old stem has residue 1 modulo \(2^g-1\) for
+every odd prime \(g\mid P_2\). In fact \(P_2\mid B\)
+and all its earlier idle lengths were multiples of
+\(P_2\), so \(x\) and all vertices on its unary runs
+have residue 1 modulo \(2^g-1\). A return with odd
+cost \(c\) is impossible if some prime divisor \(g\)
+of \(c\) divides \(P_2\), because the new vertex is
+then divisible by \(2^g-1\) and exceeds it.
+The least odd prime missing from \(P_2\) is 1,163.
+Hence the earliest possible return is at \(T+1161\).
+
+Until the old stem can return, both active stems
+must occupy every scale. Skipping two vertices
+would give deficit four. Skipping one would give
+deficit three and force all three stems to occupy
+the next scale and every later scale through \(B\).
+The stem that just skipped a scale cannot do so
+by a cost-two step. Thus the third stem runs
+consecutively from \(T\) through \(T+1160\). For
+a prime \(p\le1162\) with full base-2 order, these
+vertices have residues
+\(1+2^{j+1}(2^{B+T-1}-1)\). They can all be prime
+only if \(p-1\mid B+T-1\). Since \(p-1\mid P_2\), it
+also divides \(T-K\). The 73 full-order primes
+in this range give a 244-bit divisor of \(T-K\)
+in the vacancy case.
 
 ## Positive layers must spend transfer at even reduced exponent
 

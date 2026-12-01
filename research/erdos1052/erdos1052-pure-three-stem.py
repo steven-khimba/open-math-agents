@@ -121,12 +121,18 @@ def verify():
         # In the surviving residue 1259, the first two stems do not
         # switch before the third appears. The third fills just two
         # scales, then the previously idle stem supplies a complete pair.
-        states = reachable(initial, -8, 40, third, 0, trace_through=3 if third == 1259 else None)
+        states = reachable(initial, -8, 40, third, 0, trace_through=3 if third in (1, 1259) else None)
         if states:
             later[third] = len(states)
             if third == 1259:
                 prefix = ((0,),) * 8 + ((2,), (2,), (1,), (1,))
                 assert {trace for _, _, trace in states} == {prefix}
+            elif third == 1:
+                assert {trace for _, _, trace in states} == {
+                    ((0,),) * 8 + ((2,),) * 4,
+                    ((0,),) * 7 + ((),) + ((1, 2),) * 4,
+                    ((0,),) * 6 + ((1,),) * 2 + ((2,),) * 4,
+                }
     assert later == {1: 139, 1259: 7}
     print('Third-terminal gaps at least 10 require T = 1 or 1259 modulo 1260.')
 
@@ -187,6 +193,14 @@ def verify():
     assert sum(larger_period % p == 0 for p in primes if p > 2) == 1_269
     print('The remaining three-terminal phase has a 15,776-bit switch period '
           'with 1,269 distinct odd prime factors.')
+
+    first_missing = next(p for p in primes if p > 2 and larger_period % p)
+    assert first_missing == 1163
+    double_run_witnesses = full_order_primes(primes, first_missing - 1)
+    double_run_period = lcm(*(p - 1 for p in double_run_witnesses))
+    assert len(double_run_witnesses) == 73
+    assert double_run_period % phase == 0 and double_run_period.bit_length() == 244
+    print('A vacancy before the third terminal forces a 244-bit divisor of its gap.')
 
 
 if __name__ == '__main__':
