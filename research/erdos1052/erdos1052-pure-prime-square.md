@@ -152,57 +152,6 @@ equals \(\Phi_{2r}(x)\equiv1\pmod{x}\), and \(-x<Q(0)<0\).
 It follows that \(Q(0)=1-x\), giving difference one with
 \(f-1\ge3\) terminals, a contradiction.
 
-### A long stem before the first fork
-
-For fixed \(f\) and sufficiently large \(B\), some subtree with
-exactly one terminal has \(h_v\ge B\). This is an excess of at
-least \(B\) dyadic units on a stem with no fork, including its
-root if the whole tree is unary.
-
-Every zero \(z\) of a tree polynomial lies in the disk
-\(\lvert z-1/2\rvert<1/2\). Outside that disk all the terminal
-polynomials have absolute value at least one, since the disk
-\(\lvert 2^e z-1\rvert<1\) is contained in it for \(e\ge1\).
-Then the parent recurrence \(2^u\prod_j P_j(z)-1\) preserves the
-lower bound one. In particular every zero satisfies
-\(\operatorname{Re}z>|z|^2\).
-
-Write \(L\) for the total number of terminals. In the monic
-polynomial obtained from the full product \(Q\), let \(-A\) and
-\(E\) be the coefficients of degree \(L-1\) and \(L-2\), using
-\(E=0\) if \(L=1\). When combining normalized child polynomials,
-the first coefficient just below the leading one adds across the
-children. The subtraction in the parent recurrence contributes
-another \(-2^{-h_v}\) to that coefficient exactly when the degree
-is one. Thus
-\[
- A=\sum_{v:\,L_v=1}2^{-h_v}.
-\]
-The zeros \(z_i\), counted with multiplicity, have sum \(A\),
-and \(2E=A^2-\sum_i z_i^2\). Conjugation makes the sum of
-squares real. Since \(0<\operatorname{Re} z_i\) and
-\(\operatorname{Re}(z_i^2)\le(\operatorname{Re}z_i)^2\), we
-have \(E\ge0\). In the other direction the disk bound gives
-\(\operatorname{Re}(z_i^2)\ge 2(\operatorname{Re}z_i)^2-
-\operatorname{Re}z_i\), so Cauchy's inequality gives
-\[
- 0\le E\le \frac{A^2+A}{2}-\frac{A^2}{L}.
-\]
-
-The normalized cyclotomic factor is
-\(\prod_{c\mid r}(1+x^{-c})^{\mu(r/c)}\). In a negative layer
-\(\mu(r)=-1\), and the other factors start at \(c\ge3\).
-Its expansion is therefore \(1-1/x+1/x^2+O_f(x^{-3})\).
-On the other side, dividing \(Q(x)\) by \(x^f\) gives
-\(1-A/x+E/x^2+O_f(x^{-3})\), since \(L<f\) and all the
-zeros lie inside the unit disk. Equality gives
-\(A=1+O_f(x^{-1})\) and \((1-A)x=1-E+O_f(x^{-1})\).
-The coefficient bounds then imply \(0<1-A<2/x\) for
-sufficiently large \(B\), uniformly for the given \(f\).
-If all rank-one excesses were at most \(B-1\), their dyadic
-sum \(A\) would be a multiple of \(2/x\), contrary to that
-strict interval below one.
-
 ## Replay and consequences
 
 The [certificate](erdos1052-pure-prime-square.py) checks these
@@ -313,6 +262,135 @@ total. Hence
 The strict inequality follows from \(x\ge8U\). This contradicts
 the lower bound on the normalized abundance, proving the claim
 without a final cutoff on \(k\).
+
+## A long stem before the first fork
+
+For every \(k\ge4\), some subtree with exactly one terminal
+has excess cost \(h_v\ge B+12\). The bound is uniform in
+\(f=\varphi(\operatorname{rad}(d))\).
+
+First the compulsory path from \(2x-1\) occupies all scales
+from 1 through 10, with unit cost at each step. Set
+\(H=11\) and \(U=2^{11}\). Since \(315\mid B\), the
+Mersenne exponents \(B+3,B+5,B+7,B+9\) are composite.
+So the only possible additional visible terminal is at
+scale 11. All vertices are 1 modulo 3, since a prime
+2 modulo 3 would supply a factor of 3 forbidden in this
+pure layer. A unary edge therefore has odd cost.
+If the compulsory path misses a scale at most 9, it
+loses at least four visible units. If it first misses
+scale 10, it also misses scale 11 because the step from
+9 to 11 would have even cost. Either way its visible
+weight is at most \((U-4)/U\). The possible extra
+visible terminal adds one unit and the two visible
+tails add at most two. Unseen terminal paths beyond
+11 add at most \(2/3\) units. The resulting bound is
+again \(x\log A\le x(1-1/(3U))/(x-1)<1-1/x\), a
+contradiction. Merges are above the visible cutoff, so
+the first ten vertices have polynomials \(2^eX-(2^e-1)\)
+for \(1\le e\le10\).
+
+Every zero \(z\) of a tree polynomial lies in
+\(\lvert z-1/2\rvert<1/2\). Outside that disk each terminal
+polynomial has absolute value at least one, since the disk
+\(\lvert2^e z-1\rvert<1\) is contained in it for \(e\ge1\).
+The parent recurrence \(2^u\prod_jP_j(z)-1\) preserves the
+lower bound one. In particular \(\operatorname{Re}z>|z|^2\).
+Let \(z_i\) be the zeros of the full forest polynomial \(Q\),
+including multiplicity, and put \(S_n=\sum_i z_i^n\).
+Write \(-\alpha\) and \(E\) for the first two coefficients below
+the leading one in the monic normalization of \(Q\).
+Then \(\alpha=S_1>0\), and \(S_2=\alpha^2-2E\). All \(S_n\) are real
+by conjugation, and \(\lvert S_n\rvert\le \alpha\) for \(n\ge2\)
+by the disk bound.
+
+The leading coefficient of \(Q\) is \(x^{f-L}\) for \(L\)
+terminals. Set \(y=1/x\) and \(R=Q(x)/x^f\).
+Taking logarithms of the root product gives
+\[
+ -\log R = \alpha y + S_2 y^2/2 + \varepsilon,\qquad
+ |\varepsilon|\le \frac{\alpha y^3}{3(1-y)}.
+\]
+From the cyclotomic product for a negative layer,
+\[
+ -\log R=\log(1+y)+\delta,\qquad
+ |\delta|\le\frac{y^3}{1-y^2}.
+\]
+The terms other than \(\log(1+y)\) have odd indices at least
+three. In particular \(\lvert-\log R-y\rvert<y^2\) for
+\(y\le1/256\). The root product also gives
+\(\lvert-\log R-\alpha y\rvert\le \alpha y^2/(2(1-y))\), whence
+\(1-2y\le \alpha\le1+2y\). Comparing the second-order terms
+now yields
+\[
+ \frac{1-\alpha}{y}=\frac{1+S_2}{2}+\theta,\qquad |\theta|<2y.
+\]
+Indeed the error in \(\log(1+y)-y+y^2/2\) is at most \(y^3/3\).
+
+For each terminal \(i\), let \(a_i\) be the sum of
+\(2^{-h_v}\) on its stem of one-terminal subtrees and let
+\(s_i\) be the largest excess on that stem. The polynomial
+recurrence gives \(\alpha=\sum_i a_i\). Its second coefficient is
+\[
+ E=\sum_{i<j}a_i a_j-\sum_{v:\,L_v=2}2^{-h_v}.
+\]
+The first coefficient adds across children and takes another
+\(-2^{-h_v}\) at degree one. The second coefficient adds the
+products of first coefficients from distinct children and
+subtracts \(2^{-h_v}\) at degree two. This yields the formulas
+also for terminals and for the product over forest roots.
+
+In particular \(S_2=\alpha^2-2E\) equals
+\(\sum_i a_i^2+2\sum_{v:L_v=2}2^{-h_v}\). The compulsory
+stem includes the first ten scales, so one \(a_i\) is
+at least \(1-2^{-10}\). It follows that
+\[
+ \frac{1-\alpha}{y}> 1-2^{-10}+2^{-21}-2y>1-2^{-10}.
+\]
+
+For a fixed pair of terminals, the vertices with exactly that
+pair as descendants form a chain, if any. Its first excess is
+at least \(s_i+s_j+1\) and the excesses strictly increase,
+so its contribution subtracted from \(E\) is at most
+\(2^{-s_i-s_j}\le a_i a_j\). For the compulsory terminal
+\(i\), \(a_i\ge3/4\) and \(s_i\ge2\) from the first two
+vertices. For the second terminal \(j\) proved above, write
+\(t\le2k-1\) for its offset. Then \(a_j\ge2^{-t}\) and
+\(s_j\ge t\), so this pair alone contributes at least
+\(2^{-t-1}\ge2^{-2k}\) after subtraction. Consequently
+\[
+ \frac{1-\alpha}{y}
+ <\frac{1+(1+2y)^2}{2}-2^{-2k}+2y
+ < 1+5y-2^{-2k}<1,
+\]
+where \(B\ge315k\). Within \((1-2^{-10},1)\) the only
+multiple of \(2^{-11}\) is \(1-2^{-11}\). To exclude it,
+let \(a_0\) be the contribution from the compulsory stem.
+If that stem reaches scale 11, then \(a_0\ge1-2^{-11}\)
+and the same lower bound using \(S_2\ge a_0^2\) places
+\((1-\alpha)/y\) strictly above \(1-2^{-11}\).
+
+If it misses scale 11, it also misses scale 12 by the
+odd edge cost. Thus \(a_0\le1-3\cdot2^{-12}\). Let
+\(\beta=\alpha-a_0\le2^{-10}+2y\). Contributions to
+\(S_2\) from the other stems and the two-terminal chains
+among them are at most \(\beta^2\), by the pair bound
+above. At most one two-terminal chain contains the
+compulsory terminal. Its contribution to \(S_2\) is
+at most \(2^{1-s_0}\beta\le2^{-9}\beta\).
+Consequently
+\[
+ S_2\le (1-3\cdot2^{-12})^2+(2^{-10}+2y)^2
+            +2^{-9}(2^{-10}+2y)<1-2^{-10}-4y.
+\]
+The last inequality holds for \(y\le2^{-20}\) by
+substitution at the upper endpoint. The logarithm bound
+then places \((1-\alpha)/y\) strictly below \(1-2^{-11}\).
+
+If every one-terminal excess were at most \(B+11\),
+then \((1-\alpha)/y\) would be a multiple of \(2^{-11}\).
+Both cases exclude the only such multiple in the required
+interval, proving \(h_v\ge B+12\) with no bound on \(f\).
 
 ## Consequences for transfer and the \(k=2\) branch
 
