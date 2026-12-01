@@ -1,0 +1,95 @@
+"""Exact abundance-gap certificate for the binary transfer 243.
+
+This adapts the existing bounded-terminal forest enumeration and records
+all rational upper bounds at which a true forest can leave the search.
+"""
+
+import argparse
+from fractions import Fraction
+from math import gcd, prod
+from pathlib import Path
+import runpy
+
+if not __debug__:
+    raise RuntimeError('Run without Python optimisation: certificate assertions are required')
+
+lib = runpy.run_path(str(Path(__file__).with_name('erdos1052-bounded-terminal-transfer.py')))
+child_sets, charges, divisors = lib['child_sets'], lib['charges'], lib['divisors']
+small_primes = lib['SMALL_PRIMES']
+
+
+def verify(terminal_cap: int, state_limit: int) -> tuple[int, int, Fraction, int]:
+    transfer = 243
+    target = Fraction(transfer, 128)
+    transfer_divisors = divisors(transfer)
+    stack = [((), 0, transfer, Fraction(1), 2)]
+    min_gap = target - 1
+    visited = 0
+    greatest_horizon = 0
+    while stack:
+        roots, leaves, budget, weight, last = stack.pop()
+        visited += 1
+        if visited > state_limit:
+            raise RuntimeError(f'exceeded {state_limit:,} states')
+        paths = len(roots) + terminal_cap - leaves
+        ratio = target / weight
+        horizon = 2 + int(4 * paths / (ratio - 1))
+        greatest_horizon = max(greatest_horizon, horizon)
+        tail_cap = weight * Fraction(horizon + 1, horizon - 1) ** paths
+        assert tail_cap < target
+        min_gap = min(min_gap, target - weight, target - tail_cap)
+        for children, retained in child_sets(roots, leaves < terminal_cap):
+            child_product = prod(children)
+            for charge in charges(transfer_divisors, (horizon + 1) // (2 * child_product)):
+                odd_part = child_product * charge
+                if 2 * odd_part > horizon + 1:
+                    break
+                if budget % charge:
+                    continue
+                twos = max(1, ((last + 1) // odd_part).bit_length())
+                successor = odd_part << twos
+                while successor <= horizon + 1:
+                    p = successor - 1
+                    if ratio.denominator * (p + 1) ** paths < ratio.numerator * (p - 1) ** paths:
+                        break_cap = weight * Fraction(p + 1, p - 1) ** paths
+                        assert break_cap < target
+                        min_gap = min(min_gap, target - break_cap)
+                        break
+                    if (gcd(p, transfer) == 1
+                            and all(p == q or p % q for q in small_primes)
+                            and pow(2, p - 1, p) == 1):
+                        abundance = weight * Fraction(p + 1, p)
+                        if abundance < target:
+                            stack.append(((*retained, p), leaves + (not children),
+                                          budget // charge, abundance, p))
+                    successor *= 2
+    ratio_bound = target / min_gap
+    integer_bound = ratio_bound.numerator // ratio_bound.denominator
+    assert integer_bound >= 2
+    a_bound = (integer_bound - 1).bit_length() - 1
+    return visited, greatest_horizon, min_gap, a_bound
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--terminals', type=int, default=5)
+    parser.add_argument('--state-limit', type=int, default=200_000)
+    args = parser.parse_args()
+    if args.terminals < 1:
+        parser.error('terminal cap must be positive')
+    states, horizon, gap, bound = verify(args.terminals, args.state_limit)
+    if args.terminals == 5:
+        assert states == 149_105 and horizon == 596_490_394_104_994 and bound == 50
+    if args.terminals == 6:
+        assert states == 1_693_734 and horizon == 12_361_767_433_361_896 and bound == 59
+        assert gap == Fraction(
+            309696343321589995922746601614699466961978840232130145005625811853360633290783799535,
+            118473107876543676579242609371414142043960018670783204472490490767796120623902912166192280161656998528,
+        )
+    print(f'terminal cap={args.terminals}; states={states:,}; horizon={horizon:,}')
+    print(f'exact minimum gap={gap}')
+    print(f'binary exponent a<={bound}')
+
+
+if __name__ == '__main__':
+    main()
