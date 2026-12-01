@@ -2,7 +2,8 @@
 
 from fractions import Fraction
 from functools import cache
-from math import isqrt
+from itertools import combinations
+from math import isqrt, prod
 from pathlib import Path
 from runpy import run_path
 
@@ -212,6 +213,40 @@ def verify_two_terminal_offset():
     print('A pure negative layer with two terminals requires K = 1 modulo 1260.')
 
 
+def verify_positive_layers(verify_gap):
+    """Exclude positive pure layers at every even B >= 4."""
+    # For B >= 36, the existing pure-forest gap below two suffices.
+    assert Fraction(2, 1 + Fraction(1, 1 << 36)) > 2 - Fraction(1, 20_000_000_000)
+
+    for binary_index in range(10, 36, 2):
+        x = 1 << binary_index
+        center = Fraction(2 * x, x + 1)
+        tail = Fraction(1, x * (x * x - 1))
+        count, _ = verify_gap(center, center / (1 - tail))
+        print(f'No pure positive layer at B={binary_index}: {count:,} states.')
+
+    for binary_index, known_primes, first_unknown, required in (
+        (4, (3, 5, 7), 11, ()),
+        (6, (5, 7), 11, (3,)),  # B = 2b and b = 3 force 3 | d.
+        (8, (3,), 5, ()),
+    ):
+        x = 1 << binary_index
+        tail = Fraction(1, x**(first_unknown - 2) * (x * x - 1))
+        count = 0
+        for length in range(len(known_primes) + 1):
+            for present in combinations(known_primes, length):
+                present = required + present
+                center = Fraction(2)
+                for size in range(len(present) + 1):
+                    for subset in combinations(present, size):
+                        exponent = prod(subset)
+                        power = x**exponent
+                        center *= Fraction(power, power + 1)**((-1)**size)
+                states, _ = verify_gap(center * (1 - tail), center / (1 - tail))
+                count += states
+        print(f'No pure positive layer at B={binary_index}: {count:,} states.')
+
+
 def verify():
     assert all(pow(2, MODULUS, p) == 1 for p in VERTEX_MODULI)
     surviving = [b for b in range(0, MODULUS, 4) if viable_profiles(b)]
@@ -246,6 +281,7 @@ def verify():
         print(f'No pure negative layer at k={k}: cutoff {horizon}, {states:,} states.')
 
     verify_small_dyadic_parts(pure_gap['verify_gap'])
+    verify_positive_layers(pure_gap['verify_gap'])
     verify_two_terminal_offset()
 
 

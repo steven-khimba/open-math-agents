@@ -73,18 +73,18 @@ Let \(J=\Omega(D)\), \(T=\tau(m)\), and \(M=3^3 5^2 7^2\).
 For \(k\ge4\), put \(\tau(m/M)=0\) if \(M\nmid m\).
 Then
 \[
-  T-\tau(m/M)\le J+1.
+  T-\tau(m/M)\le J.
   \tag{1}
 \]
-In particular \(T\le J+1\) unless \(M\mid m\).
+In particular \(T\le J\) unless \(M\mid m\).
 
 The [negative-layer sieve](erdos1052-pure-prime-square.md)
 requires \(315\mid d/\operatorname{rad}(d)\) for a pure
-negative layer. This means \(M\mid d\). There is at most
-one pure positive layer, since each has abundance at least
-\(2/(1+2^{-k})\ge32/17\), and their product must be below 2.
+negative layer. This means \(M\mid d\). The
+[positive-layer replay](erdos1052-pure-prime-square.md#positive-layers-must-spend-transfer-at-even-reduced-exponent)
+excludes every pure positive layer for \(k\ge4\).
 Consequently all divisors of \(m\) outside the multiples
-of \(M\), with at most one exception, spend positive transfer.
+of \(M\) spend positive transfer.
 Each such layer spends a prime factor of \(D\) counted with
 multiplicity. This gives (1).
 
@@ -96,14 +96,14 @@ at 5 below 2, and at 7 below 2 are, respectively,
   \frac{3T}{u+1},\qquad \frac{2T}{v+1},\qquad
   \frac{2T}{w+1}.
 \]
-Each count is at most \(J+1\) by (1). Multiplying gives
+Each count is at most \(J\) by (1). Multiplying gives
 \[
-  12tT^2\le (J+1)^3 .
+  12tT^2\le (J)^3 .
   \tag{2}
 \]
 Thus any fixed upper bound on one of \(u,v,w\) gives a
-linear bound on \(T\) in terms of \(J+1\). Without that
-restriction, \(T\le (J+1)^{3/2}/\sqrt{12t}\) in this case.
+linear bound on \(T\) in terms of \(J\). Without that
+restriction, \(T\le (J)^{3/2}/\sqrt{12t}\) in this case.
 
 One can retain all three restrictions together. Set
 \(z=(12t/T)^{1/3}\). For
@@ -112,7 +112,7 @@ we have \(0<x_i<1\) and \(x_1x_2x_3=z^3\).
 Concavity of \(s\mapsto\log(1-e^s)\) for \(s<0\) gives
 \(\prod_i(1-x_i)\le(1-z)^3\). By (1),
 \[
-  J+1\ge T\bigl(1-(1-z)^3\bigr).
+  J\ge T\bigl(1-(1-z)^3\bigr).
   \tag{3}
 \]
 This uses the union of the three divisor restrictions, including
@@ -126,7 +126,7 @@ a terminal. The reduced indices divisible by \(315\) number
 \(p\mid m_0\) of multiplicity \(e\), the exponent in \(b\)
 can be any of \(0,\ldots,e-1\). This yields the sharper count
 \[
-  T-(u-2)(v-1)(w-1)\prod_{p\mid m_0}v_p(m_0)\le J+1.
+  T-(u-2)(v-1)(w-1)\prod_{p\mid m_0}v_p(m_0)\le J.
   \tag{4}
 \]
 
@@ -135,7 +135,7 @@ At \(k=1\) the noninitial layers all spend transfer, so
 layer by the same abundance argument, and only index 3
 can be pure negative, so \(T\le J+2\). The
 [existing replay](erdos1052-pure-prime-square.md#extending-the-cutoff-for-larger-dyadic-parts)
-gives \(T\le J+1\) throughout \(4\le k\le2048\), even
+gives \(T\le J\) throughout \(4\le k\le2048\), even
 when \(M\mid m\). The subquadratic bound for larger \(k\)
 allows arbitrarily many binary terminals and arbitrary odd
 transfer support.

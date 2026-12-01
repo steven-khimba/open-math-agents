@@ -829,16 +829,61 @@ factors, including 3. Every one divides \(b=B/k\),
 hence its square divides the odd part \(m\) of the
 exponent. The divisors of the product of those
 squares that omit 3 all spend binary transfer
-with at most one exception by the
+by the
 [divisor-count bound](erdos1052-semiprime-shapes.md#a-subquadratic-divisor-count-for-arbitrary-transfer).
 Consequently this case requires
-\(\Omega(D)\ge3^{1268}-1\).
+\(\Omega(D)\ge3^{1268}\).
+
+## Positive layers must spend transfer at even reduced exponent
+
+A positive layer has no pure completion when \(B=kb\)
+is even and at least four. Thus every positive layer
+at \(k\ge4\) spends transfer. At \(k=2\) the same holds
+for non-squarefree positive layers, since those have
+\(B\ge6\).
+
+Write \(g_d\) for the logarithm of the normalized
+cyclotomic factor and \(x=2^B\). A pure positive layer
+has abundance \(2\exp(-g_d)\). The leading term of
+\(g_d\) is \(\log(1+1/x)\) and the remaining series
+starts with the opposite sign. Each successive term
+is smaller than the preceding term's remaining
+geometric bound, so \(g_d\le\log(1+1/x)\). For
+\(B\ge36\) even the lower abundance
+\(2/(1+2^{-B})\) lies above the
+[unconditional pure-forest gap](erdos1052-terminal-prime-bounds.md#a-strict-abundance-gap-for-pure-forests).
+
+For even \(B\) from 10 to 34 the
+[positive-layer replay](erdos1052-pure-prime-square.py)
+uses center \(C=2/(1+1/x)\) and
+\(\varepsilon=1/(x(x^2-1))\). The omitted odd terms
+have absolute sum strictly below \(\varepsilon\),
+so the abundance lies in
+\([C,C/(1-\varepsilon))\). The existing pure-forest
+interval verifier excludes each such interval with
+no terminal cap.
+
+At \(B=4,6,8\) the replay splits on the small primes in
+\(\operatorname{rad}(d)\). At \(B=4,6\) it keeps the
+primes through 7, and at \(B=8\) it keeps just 3.
+For \(B=6\), the only possibility is \(k=2,b=3\),
+so 3 is compulsory. If \(S\) is the retained subset,
+the refined center is
+\[
+ C=2 \prod_{I\subseteq S}
+ \left(1+x^{-\prod_{p\in I}p}\right)^{-(-1)^{|I|}} .
+\]
+Here an empty product of primes is one. The omitted
+indices are odd and at least the first unavailable prime
+\(u\), so the logarithmic error is strictly smaller
+than \(\varepsilon=x^{-(u-2)}/(x^2-1)\). The abundance
+lies in \([C(1-\varepsilon),C/(1-\varepsilon))\).
+The exact verifier excludes all of these intervals.
 
 ## Consequences for transfer and the \(k=2\) branch
 
-If \(k\ge4\) and the whole binary abundance is below \(4/3\),
-the positive layers must also spend return. Thus with \(J\)
-units of return available outside the initial layer,
+If \(k\ge4\), every positive layer must spend return.
+Thus with \(J\) units of return available outside the initial layer,
 \[
  \tau(m)-1-\tau(m/(3^3 5^2 7^2))\le J ,
 \]
