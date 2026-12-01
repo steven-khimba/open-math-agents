@@ -15,6 +15,8 @@ ABUNDANCE = TWO_SIMPLE['abundance']
 TABLE_LIMIT = 370
 EXPECTED = (17, 29, 37, 41, 61, 73, 89, 97, 101, 113, 137, 241)
 EXHAUSTED = {
+    17: (84892, 1_519_314_022_065),
+    73: (76009, 78_030_149_077_219),
     89: (33, 45_950),
     97: (2669, 54_670_782_241),
     101: (1005, 399_314_020),
@@ -120,7 +122,7 @@ def verify():
         result = search(occupied, floors, factor, first_exponent)
         assert result == expected, (second, result)
         print(f'Excluded pair (13, {second}) in {result[0]:,} states (largest bound {result[1]:,}).')
-    assert tuple(survivors) == (17, 29, 37, 41, 61, 73)
+    assert tuple(survivors) == (29, 37, 41, 61)
     print('Remaining second simple rows:', ', '.join(map(str, survivors)))
     return survivors
 

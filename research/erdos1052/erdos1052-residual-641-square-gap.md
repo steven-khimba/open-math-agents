@@ -265,10 +265,12 @@ The cap also certifies that primes outside the table cannot improve
 any of the optional entries used in the test.
 
 This procedure excludes 19 of the 31 pairs with initial simple
-13. The exact ordered search then excludes six further pairs:
+13. The exact ordered search then excludes eight further pairs:
 
 | Second simple row | States in ordered search | Largest next-value bound |
 | ---: | ---: | ---: |
+| 17 | 84,892 | 1,519,314,022,065 |
+| 73 | 76,009 | 78,030,149,077,219 |
 | 89 | 33 | 45,950 |
 | 97 | 2,669 | 54,670,782,241 |
 | 101 | 1,005 | 399,314,020 |
@@ -276,7 +278,6 @@ This procedure excludes 19 of the 31 pairs with initial simple
 | 137 | 18 | 3,276 |
 | 241 | 18 | 1,393 |
 
-The remaining second simple rows are 17, 29, 37, 41, 61 and 73.
-Each of these cases requires \(3^2\), and the cases 29 and 37 also
-require \(7^2\). The row 73 requires \(5^2\), in which case the
-repeated base 7 has even exponent at least four.
+The remaining second simple rows are 29, 37, 41 and 61. Each of
+these cases requires \(3^2\), and the cases 29 and 37 also require
+\(7^2\).
