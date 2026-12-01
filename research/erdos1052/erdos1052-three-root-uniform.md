@@ -1,7 +1,8 @@
 # Three pure paths at large fixed Fermat seeds
 
-Fix three odd prime anchors. A pure path has prime vertices and steps
-\(p\mapsto2^u p-1\), with integral \(u\ge1\). For every fixed
+Fix three positive odd anchors, which need not be prime. A pure path
+has prime vertices after its anchor and steps \(p\mapsto2^u p-1\),
+with integral \(u\ge1\). Its endpoint is prime. For every fixed
 power of two \(b\ge16\), there are only finitely many solutions of
 \[
  (1+2^b)P_1P_2P_3=2^a+1
@@ -11,8 +12,8 @@ The proof combines numerical congruences at fixed precision with a
 finite-state periodicity check. Run
 `python3 erdos1052-three-root-uniform.py` in this directory to check it.
 
-The [three-root reduction](erdos1052-three-moving-pure-roots.md) and
-the [uniform two-root theorem](erdos1052-fixed-seed-uniform.md) show
+The [layer count with arbitrary anchors](erdos1052-charged-layer-count.md)
+and the [uniform two-root theorem](erdos1052-fixed-seed-odd-anchors.md) show
 that any infinite family at this seed can be taken to have all three
 roots growing, \(a=bm\) for growing odd primes \(m\), and each endpoint
 of order \(2bm\) for base 2. Write each root as \(2^{S_i}x_i-V_i\)
@@ -42,12 +43,14 @@ From residue one at a marker, a reverse step of gap \(g\) gives
 residue \(2^{1-g}\) modulo 3 and 5. A gap \(1\bmod4\) therefore keeps
 residue one in both primes. Any even gap gives residue \(-1\) modulo
 3, and a gap \(3\bmod4\) gives residue \(-1\) modulo 5. The vertex
-before it in the forward path is then the prime 3 or 5 respectively.
-Rerooting at that prime makes the new marker the final one in the
-shift. This is called a freeze in the verifier. Cost before the new
-anchor is bounded because the original path grows strictly and the
-new anchor is at most 5. Thus rerooting preserves any fixed precision
-eventually. In particular three frozen shifts cannot occur in an
+before it in the forward path is divisible by 3 or 5 respectively.
+If that predecessor is the initial anchor, there are no further
+markers. Otherwise it is a prime and must equal 3 or 5; rerooting at
+it makes the new marker the final one in the shift. This is called
+a freeze in the verifier. Cost before the new anchor is bounded
+because the original path grows strictly and the new anchor is at
+most 5. Thus rerooting preserves any fixed precision eventually.
+In particular three frozen shifts cannot occur in an
 infinite family: the exact positive integer \((1+2^b)V_1V_2V_3+1\)
 would have to vanish modulo arbitrary powers of two.
 
@@ -151,13 +154,13 @@ The small Fermat exponents \(b=2,4,8\) require separate checks. The case
 
 ## Four roots are necessary for each first growing prime layer
 
-Fix \(b\ge16\) a power of two, an odd \(D\), and \(k\) fixed odd
-prime anchors. Consider an unbounded family
+Fix \(b\ge16\) a power of two, an odd \(D\), and \(k\) fixed positive
+odd anchors. Consider an unbounded family
 \(D\prod_{i=1}^k P_i=2^{bm}+1\) with pure endpoints and odd \(m\).
 On a subsequence write \(\ell_1,\ldots,\ell_r\) for the distinct
 prime factors of \(m\) that tend to infinity, with multiplicities
 \(e_1,\ldots,e_r\) fixed on that subsequence. The
-[layer count](erdos1052-three-moving-pure-roots.md#factoring-the-exponent)
+[layer count](erdos1052-charged-layer-count.md)
 already bounds the total multiplicity, so this choice is possible.
 Then
 \[
@@ -178,8 +181,8 @@ exponent. Thus the first layer takes at least four endpoint copies.
 
 Each higher layer is a quotient with denominator \(2^{b\ell_i^{j-1}}+1\)
 and numerator \(2^{b\ell_i^j}+1\), asymptotic to
-\(2^{b(\ell_i^j-\ell_i^{j-1})}\). The single-root obstruction in
-the three-root reduction gives at least two endpoint copies. Summing
+\(2^{b(\ell_i^j-\ell_i^{j-1})}\). The single-root layer obstruction
+for arbitrary odd anchors gives at least two endpoint copies. Summing
 these costs proves the bound. In particular with at most five arms
 and fixed \(b\ge16\), at most one odd index prime can grow, and its
 multiplicity is one.
