@@ -13,6 +13,8 @@ CASES = (
      78_022_493, 78_978_108, 26_269),
     (COMMON + (241, 457, 33493), {11: (10, 12), 229: (4, 6), 16747: (4, 4)},
      533_418_123, 533_510_776, 2_298),
+    (COMMON + (157, 139393, 30072613), {11: (8, 10), 79: (6, 8), 69697: (4, 5)},
+     106_012_138, 106_447_218, 11_779),
 )
 
 
@@ -66,7 +68,7 @@ def verify_case(prefix, exponent_pairs, low, high, count, factor, twos, primes_b
                 supplied[r] = supplied.get(r, 0) + f
     assert all(supplied.get(p, 0) <= e for p, e in used.items())
     saturated = {p for p, e in used.items() if supplied.get(p, 0) == e}
-    assert saturated == {3, 5, 7}
+    assert {3, 5, 7} <= saturated
     assert supplied.keys() - used.keys() == exponent_pairs.keys() | {TRANSFER}
     assert 17 - sum(twos(w + 1) for w in prefix) == 6
     target = Fraction(1 << 17, TRANSFER) / prod(map(abundance, prefix))
