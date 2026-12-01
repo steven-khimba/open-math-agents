@@ -9,3 +9,9 @@ Consequently, a residual group with only two rows and a simple row of cost >=2 c
 Write p=2^t-1 and q=2^c-1. Since e>=3, q>p and c>t. Reducing the quotient q=(p^e+1)/(p+1) modulo 2^t gives q ≡ e (mod 2^t), hence e ≡ -1 (mod 2^t). In particular e>=p. Also q ≡1 (mod p) gives 2^(c-1) ≡1 (mod p). The order of 2 modulo p is t, so t divides c-1. For p>=7, e ≡7 (mod 8). The case p=3,e=3,q=7 supplies an exact two-row residual balance with T=27 and total cost 5; that transfer is excluded by a separate argument. The general Mersenne-constrained family is not ruled out here.
 
 The primality of e also follows without a primitive-divisor theorem. If e=uv with odd u,v>1, then both (p^u+1)/(p+1) and (p^e+1)/(p^u+1) are odd integers greater than one. Their product is q, contradicting its primality. The earlier conclusion that p+1 is a power of two is used to establish the displayed quotient equality.
+
+## Congruence restrictions on the two-row family
+
+The case p=3 has only e=3 and q=7. Here 3^e+5=2^(c+2). Since q=2^c−1 is prime and exceeds p, c is an odd prime. For c≥5, reduction modulo 64 gives 3^e≡−5, hence e≡11 modulo 16. Reduction modulo 17 then makes the left side 12, whereas an odd power of 2 is 2, 8, 15 or 9. Thus c=3, e=3. The cited transfer-27 exclusion rules out this residual configuration in an actual solution.
+
+For p=2^t−1 with t≡3 modulo 4, p≥7 and c is an odd prime larger than t. The earlier congruence e≡−1 modulo 2^t gives e≡3 modulo 4. In the equation p^e+2^t+1=2^(t+c), reduction modulo 5 makes the left side 2. Thus t+c≡1 modulo 4 and c≡2 modulo 4, impossible for an odd prime. Consequently an actual two-row example with a high-cost simple row would require the Mersenne exponent t to be a prime congruent to 1 modulo 4. This condition does not exclude that remaining family.
