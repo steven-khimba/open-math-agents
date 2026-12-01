@@ -2,8 +2,10 @@
 
 from bisect import bisect_left, bisect_right
 from fractions import Fraction
-from functools import cache
-from math import gcd, prod
+from functools import cache, lru_cache
+from heapq import merge
+from itertools import chain
+from math import gcd, isqrt, lcm, prod
 from pathlib import Path
 from runpy import run_path
 from sys import argv
@@ -12,7 +14,19 @@ from typing import NamedTuple
 
 PREFIX_LIMIT = 100_000
 FACTOR_LIMIT = 150_000_000
+SEGMENT_SIZE = 32_768
+SEGMENT_LIMIT = 20_000_000
+SEGMENT_FACTOR_LIMIT = 50_000_000_000
+MASS_SCALE = 1 << 52
 MINIMUM_EXPONENTS = {37: 3, 109: 4}
+
+SEGMENTED_EXCLUSIONS = (
+    (67, 2083), (67, 2137), (67, 2251), (67, 2293), (67, 2593), (67, 2707),
+    (67, 2797), (67, 2803), (73, 1621), (73, 1657), (73, 1681),
+)
+SEGMENTED_EXCLUSIONS_AFTER_121 = (
+    (121, 157, 1297), (121, 193, 541), (121, 193, 673), (121, 277, 313), (121, 277, 361),
+)
 
 
 class Component(NamedTuple):
@@ -111,10 +125,19 @@ def smooth_choices(bases, low, high, width):
     yield from walk(0, 1)
 
 
-def verify_prefixes(firsts, residual, primes_below, factor_counts, limit, prefix_length=None):
+def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix_length=None, *,
+                    segment_limit=None, factor_limit=FACTOR_LIMIT, require_strong=False, minimum_repeated=4):
+    """Replay closures from individual starts or fixed increasing prefixes."""
     avoids_reserved, twos = residual["avoids_reserved"], residual["twos"]
     target, cost = residual["TARGET"], residual["COST"]
-    reserved_product = prod(residual["RESERVED"])
+    reserved = residual["RESERVED"]
+    reserved_product = prod(reserved)
+    assert residual["SMALL_SIMPLE_LIMIT"] < limit <= factor_limit
+    assert len(MINIMUM_EXPONENTS) <= minimum_repeated <= cost
+
+    def allows_atom(value):
+        # A strongly connected graph has no vertex with a purely dyadic successor.
+        return value % 2 == 1 and avoids_reserved(value) and (not require_strong or bool(value & (value + 1)))
 
     def component(value, base, exponent):
         return Component(value, base, exponent, twos(value + 1))
@@ -125,29 +148,130 @@ def verify_prefixes(firsts, residual, primes_below, factor_counts, limit, prefix
 
     initial_atoms = []
     for prime in primes_below(limit + 1):
-        if prime in residual["RESERVED"]:
+        if prime in reserved:
             continue
         exponent = MINIMUM_EXPONENTS.get(prime, 1)
         value = prime**exponent
         while value <= limit:
-            if value > residual["SMALL_SIMPLE_LIMIT"] and avoids_reserved(value):
+            if value > residual["SMALL_SIMPLE_LIMIT"] and allows_atom(value):
                 initial_atoms.append(component(value, prime, exponent))
             value *= prime
             exponent += 1
     atoms = sorted(initial_atoms, key=lambda atom: atom.value)
     values = [atom.value for atom in atoms]
     by_value = {atom.value: atom for atom in atoms}
+    repeated_atoms = [atom for atom in atoms if atom.exponent > 1]
+    repeated_values = [atom.value for atom in repeated_atoms]
+
+    if segment_limit is not None:
+        assert limit < segment_limit <= factor_limit
+        marking_primes = tuple(primes_below(isqrt(segment_limit) + 1))
+        exponent_period = lcm(*(p - 1 for p in reserved))
+        cost_lists = {}
+        for atom in atoms:
+            cost_lists.setdefault(atom.cost, []).append(atom.value)
+
+        def mass(value):
+            return (MASS_SCALE + value) // (value + 1)
+
+        @lru_cache(maxsize=50_000)
+        def required_masses(base, exponent, low):
+            # Admissibility is periodic in the exponent modulo exponent_period.
+            # The dyadic cost is one for even exponents and v2(base+1) for odd ones.
+            masses = []
+            for parity, charge in ((0, 1), (1, twos(base + 1))):
+                value = base**(exponent + (parity - exponent) % 2)
+                step = base * base
+                while value < low:
+                    value *= step
+                for _ in range(exponent_period // 2):
+                    if avoids_reserved(value):
+                        masses.append((charge, mass(value)))
+                        break
+                    value *= step
+            return tuple(masses)
+
+        @lru_cache(maxsize=28_000)
+        def free_masses(low, budget, slots):
+            # Treat unidentified large components as best-case cost-one options.
+            large = mass(max(low, limit + 1))
+            table = [[large * min(charge, count) for count in range(slots + 1)]
+                     for charge in range(budget + 1)]
+            for charge in range(1, budget + 1):
+                options = cost_lists.get(charge, ())
+                start = bisect_left(options, low)
+                for value in options[start:start + min(slots, budget // charge)]:
+                    addition = mass(value)
+                    for used in range(budget, charge - 1, -1):
+                        for count in range(1, slots + 1):
+                            table[used][count] = max(table[used][count], table[used - charge][count - 1] + addition)
+            return tuple(row[-1] for row in table)
+
+        def mass_upper(required, low, width, count):
+            free = free_masses(low, width, count - len(required))
+            at_cost = [0] + [-1] * width
+            for base, exponent in required.items():
+                next_at_cost = [-1] * (width + 1)
+                for charge, bound in required_masses(base, exponent, low):
+                    for used in range(charge, width + 1):
+                        partial = at_cost[used - charge]
+                        if partial >= 0:
+                            next_at_cost[used] = max(next_at_cost[used], partial + bound)
+                at_cost = next_at_cost
+            return max((bound + free[width - used] for used, bound in enumerate(at_cost) if bound >= 0), default=0)
+
+        @lru_cache(maxsize=32)
+        def segment_primes(start):
+            length = min(SEGMENT_SIZE, segment_limit - start + 1)
+            marked = bytearray(b"\x01") * length
+            for prime in marking_primes:
+                if prime * prime >= start + length:
+                    break
+                offset = max(prime * prime, (start + prime - 1) // prime * prime) - start
+                if offset < length:
+                    marked[offset::prime] = b"\x00" * ((length - 1 - offset) // prime + 1)
+            # primes_below supplies only odd marking primes.
+            return tuple(start + offset for offset in range(1 - start % 2, length, 2)
+                         if marked[offset] and start + offset > 2)
+
+        def segment_atoms(low, high):
+            def primes():
+                start = low // SEGMENT_SIZE * SEGMENT_SIZE
+                for block in range(start, high + 1, SEGMENT_SIZE):
+                    for prime in segment_primes(block):
+                        if (low <= prime <= high and prime not in reserved
+                                and prime not in MINIMUM_EXPONENTS and allows_atom(prime)):
+                            yield component(prime, prime, 1)
+
+            powers = []
+            for prime in marking_primes:
+                if prime * prime > high:
+                    break
+                if prime in reserved:
+                    continue
+                exponent = max(2, MINIMUM_EXPONENTS.get(prime, 1))
+                value = prime**exponent
+                while value < low:
+                    value *= prime
+                    exponent += 1
+                while value <= high:
+                    if allows_atom(value):
+                        powers.append(component(value, prime, exponent))
+                    value *= prime
+                    exponent += 1
+            key = lambda atom: atom.value
+            yield from merge(primes(), sorted(powers, key=key), key=key)
 
     @cache
     def admissible_large_atom(value):
-        assert value <= FACTOR_LIMIT
-        if not avoids_reserved(value):
+        assert value <= factor_limit
+        if not allows_atom(value):
             return None
         factorisation = factor_counts(value)
         if len(factorisation) != 1:
             return None
         base, exponent = next(iter(factorisation.items()))
-        if base in residual["RESERVED"] or exponent < MINIMUM_EXPONENTS.get(base, 1):
+        if base in reserved or exponent < MINIMUM_EXPONENTS.get(base, 1):
             return None
         return component(value, base, exponent)
 
@@ -167,24 +291,41 @@ def verify_prefixes(firsts, residual, primes_below, factor_counts, limit, prefix
         extra_repeated = max(0, repeats - len(required.keys() - MINIMUM_EXPONENTS.keys()))
         if extra_repeated > remaining:
             return Fraction(0)
-        positions = [remaining - extra_repeated, extra_repeated]
-        for j in range(bisect_left(values, low), len(atoms)):
-            atom = atoms[j]
-            if atom.base in required or atom.base in occupied:
-                continue
-            if positions[0]:
-                upper *= abundance(atom.value)
-                positions[0] -= 1
-            if positions[1] and atom.exponent > 1:
-                upper *= abundance(atom.value)
-                positions[1] -= 1
-            if not any(positions):
-                break
         # A value can be used in both relaxations above. An unlisted value
         # cannot have more abundance than a component at the cutoff.
-        return upper * abundance(max(low, limit + 1))**sum(positions)
+        for catalogue, keys, slots in ((atoms, values, remaining - extra_repeated),
+                                       (repeated_atoms, repeated_values, extra_repeated)):
+            for j in range(bisect_left(keys, low), len(catalogue)):
+                if not slots:
+                    break
+                atom = catalogue[j]
+                if atom.base not in required and atom.base not in occupied:
+                    upper *= abundance(atom.value)
+                    slots -= 1
+            upper *= abundance(max(low, limit + 1))**slots
+        return upper
 
-    def has_open_branch(first):
+    def extend(atom, used, supplied):
+        enlarged = used | {atom.base: atom.exponent}
+        incoming = supplied.copy()
+        for prime, exponent in successors(atom).items():
+            incoming[prime] = supplied.get(prime, 0) + exponent
+        if any(incoming.get(prime, 0) > exponent for prime, exponent in enlarged.items()):
+            return None
+        return enlarged, incoming
+
+    def can_connect(used, supplied):
+        # Each chosen base must reach an unchosen base and be reachable from
+        # one. Only an unmet exponent can admit a future incoming edge.
+        edges = {p: successors(component(p**e, p, e)).keys() for p, e in used.items()}
+        outward = {p for p, targets in edges.items() if not targets <= used.keys()}
+        inward = {p for p, e in used.items() if supplied.get(p, 0) < e}
+        for _ in used:
+            outward.update(p for p, targets in edges.items() if targets & outward)
+            inward.update(q for p in tuple(inward) for q in edges[p] if q in used)
+        return len(outward) == len(inward) == len(used)
+
+    def has_open_branch(prefix):
         visited = 0
         open_prefixes = []
 
@@ -195,6 +336,8 @@ def verify_prefixes(firsts, residual, primes_below, factor_counts, limit, prefix
                 return False
             if remaining == 1:
                 return width == 0 and repeats == 0 and len(used) % 2 == 0 and supplied == used
+            if require_strong and not can_connect(used, supplied):
+                return False
 
             # Modulo 3 the total residual component count is even.
             count = width - (len(used) + width) % 2
@@ -209,78 +352,118 @@ def verify_prefixes(firsts, residual, primes_below, factor_counts, limit, prefix
 
             gap = remaining - 1
             low = max(last + 2, (gap.denominator + gap.numerator - 1) // gap.numerator)
-            if upper_abundance(required, used, count, low, repeats) < remaining:
+
+            def enough_abundance(first):
+                # If A is the remaining product, then 1 - 1/A <= sum 1/(w+1).
+                # Use rounded-up integer masses, so this test stays exact.
+                if segment_limit is not None and mass_upper(required, first, width, count) * remaining.numerator < (
+                        (remaining.numerator - remaining.denominator) * MASS_SCALE):
+                    return False
+                return upper_abundance(required, used, count, first, repeats) >= remaining
+
+            if not enough_abundance(low):
                 return False
             high = int(count * remaining / gap)
-            if high > 2 * low and len(required) >= count - 2:
+            def tighten_high(lower, upper):
                 # The upper abundance decreases as the least future value rises.
-                lower_bound = low
-                while lower_bound < high:
-                    middle = (lower_bound + high + 1) // 2
+                while lower < upper:
+                    middle = (lower + upper + 1) // 2
                     if upper_abundance(required, used, count, middle, repeats) >= remaining:
-                        lower_bound = middle
+                        lower = middle
                     else:
-                        high = middle - 1
+                        upper = middle - 1
+                return upper
+
+            if high > 2 * low and len(required) >= count - 2:
+                high = tighten_high(low, high)
+
+            def exact_atoms(candidates):
+                for value in sorted(candidates):
+                    if not low <= value <= high:
+                        continue
+                    if value > factor_limit:
+                        if gcd(value * (value + 1), reserved_product) == 1:
+                            yield None
+                        continue
+                    atom = by_value.get(value) if value <= limit else admissible_large_atom(value)
+                    if atom is not None:
+                        yield atom
 
             if count == 1 or (count == 2 and required):
-                candidates = set(exact_small_count(remaining, count, required, last))
+                candidates = exact_atoms(set(exact_small_count(remaining, count, required, last)))
             elif len(required) >= count - 1:
-                candidates = set(forced_choices(required, low, high))
+                possible = set(forced_choices(required, low, high))
                 if len(required) == count - 1:
                     bases = [(p, None) for p in required]
                     bases += [(p, e - supplied.get(p, 0)) for p, e in used.items()
                               if e > supplied.get(p, 0)]
-                    candidates.update(smooth_choices(sorted(bases), low, high, width - len(required)))
+                    possible.update(smooth_choices(sorted(bases), low, high, width - len(required)))
+                candidates = exact_atoms(possible)
             else:
-                if upper_abundance(required, used, count, max(low, limit + 1), repeats) >= remaining:
-                    return True
+                cut = max(low, limit + 1)
+                if high >= cut and enough_abundance(cut):
+                    if segment_limit is None:
+                        return True
+                    if high > segment_limit and enough_abundance(max(low, segment_limit + 1)):
+                        return True
+                    high = tighten_high(cut, min(high, segment_limit))
+                else:
+                    high = min(high, limit)
                 start = bisect_left(values, low)
                 end = bisect_right(values, min(high, limit))
-                candidates = values[start:end]
+                candidates = atoms[start:end]
+                if high >= cut:
+                    candidates = chain(candidates, segment_atoms(cut, high))
 
-            for value in sorted(candidates):
-                if not low <= value <= high:
-                    continue
-                if value > FACTOR_LIMIT:
-                    if gcd(value * (value + 1), reserved_product) == 1:
-                        return True
-                    continue
-                atom = by_value.get(value) if value <= limit else admissible_large_atom(value)
-                if atom is None or atom.cost > width or atom.base in used:
+            for atom in candidates:
+                if atom is None:
+                    return True  # A potentially admissible value exceeded the factorisation limit.
+                if atom.cost > width or atom.base in used:
                     continue
                 if atom.exponent < required.get(atom.base, 1):
                     continue
-                incoming = supplied.copy()
-                for p, exponent in successors(atom).items():
-                    incoming[p] = supplied.get(p, 0) + exponent
-                enlarged = used | {atom.base: atom.exponent}
-                if any(incoming.get(p, 0) > exponent for p, exponent in enlarged.items()):
+                extended = extend(atom, used, supplied)
+                if extended is None:
                     continue
+                enlarged, incoming = extended
                 new_repeat = atom.base not in MINIMUM_EXPONENTS and atom.exponent > 1
-                if visit(remaining / abundance(value), width - atom.cost, value, enlarged, incoming,
-                         max(0, repeats - new_repeat)):
+                if visit(remaining / abundance(atom.value), width - atom.cost, atom.value,
+                         enlarged, incoming, max(0, repeats - new_repeat)):
                     if prefix_length is None or len(used) >= prefix_length:
                         return True
-                    assert len(used) == prefix_length - 1, f"Unenumerated prefix after {first}"
-                    open_prefixes.append(tuple(p**e for p, e in used.items()) + (value,))
+                    assert len(used) == prefix_length - 1, f"Unenumerated prefix after {prefix}"
+                    open_prefixes.append(tuple(p**e for p, e in used.items()) + (atom.value,))
             return False
 
-        first_atom = by_value[first]
+        assert prefix and all(a < b for a, b in zip(prefix, prefix[1:]))
+        remaining, width = target, cost
+        repeats = minimum_repeated - len(MINIMUM_EXPONENTS)
+        used = {}
         supplied = {p: 1 for p in MINIMUM_EXPONENTS}
-        for p, exponent in successors(first_atom).items():
-            supplied[p] = supplied.get(p, 0) + exponent
-        possible = visit(target / abundance(first), cost - first_atom.cost, first,
-                         {first_atom.base: first_atom.exponent}, supplied, 2 - (first_atom.exponent > 1))
+        for value in prefix:
+            atom = by_value[value]
+            if atom.base in used or atom.cost > width:
+                return False, visited, ()
+            extended = extend(atom, used, supplied)
+            if extended is None:
+                return False, visited, ()
+            used, supplied = extended
+            remaining /= abundance(value)
+            width -= atom.cost
+            repeats = max(0, repeats - (atom.base not in MINIMUM_EXPONENTS and atom.exponent > 1))
+        possible = visit(remaining, width, prefix[-1], used, supplied, repeats)
         if prefix_length is not None:
-            assert not possible, f"Unenumerated prefix after {first}"
+            assert not possible, f"Unenumerated prefix after {prefix}"
         return possible or bool(open_prefixes), visited, tuple(open_prefixes)
 
     survivors = {}
-    for first in firsts:
-        possible, visits, open_prefixes = has_open_branch(first)
-        print(f"{first}: {'open' if possible else 'excluded'} ({visits:,} prefix states).")
+    for start in starts:
+        prefix = (start,) if isinstance(start, int) else start
+        possible, visits, open_prefixes = has_open_branch(prefix)
+        label = ", ".join(map(str, prefix))
+        print(f"{label}: {'open' if possible else 'excluded'} ({visits:,} prefix states).", flush=True)
         if possible:
-            survivors[first] = open_prefixes
+            survivors[start] = open_prefixes
     return survivors
 
 
@@ -295,6 +478,14 @@ def main():
     assert binary["binary_group"](18, residual["TRANSFER"], set()) == residual["RESERVED"]
     residual["verify_mandatory_exponents"]()
     firsts = residual["check_least_component"](primes_below, factor_counts)
+    if argv[1:2] == ["--segmented-prefixes"]:
+        verify_strong_connectivity(residual)
+        starts = tuple(tuple(map(int, prefix.split(","))) for prefix in argv[2:]) or SEGMENTED_EXCLUSIONS
+        assert all(start in SEGMENTED_EXCLUSIONS for start in starts), starts
+        assert not verify_prefixes(starts, residual, primes_below, factor_counts, 1_500_000,
+                                   segment_limit=SEGMENT_LIMIT, factor_limit=SEGMENT_FACTOR_LIMIT,
+                                   require_strong=True)
+        return
     survivors = verify_prefixes(firsts, residual, primes_below, factor_counts, PREFIX_LIMIT)
     assert tuple(survivors) == (67, 73, 121, 157)
     assert not verify_prefixes([157], residual, primes_below, factor_counts, 1_500_000)
@@ -314,7 +505,7 @@ def main():
         }
         for first, values in seconds.items():
             print(f"{first}: {len(values)} second components remain in {list(values)}.")
-    elif argv[1:] == ["--third-after-121"]:
+    elif argv[1:] in (["--third-after-121"], ["--segmented-after-121"]):
         triples = verify_prefixes([121], residual, primes_below, factor_counts, 1_500_000, prefix_length=3)
         pairs = tuple((second, third) for _, second, third in triples[121])
         assert pairs == (
@@ -324,6 +515,13 @@ def main():
             (241, 421), (241, 457), (241, 577), (241, 613), (241, 661), (277, 313), (277, 361),
         )
         print(f"121: {len(pairs)} second and third component pairs remain in {list(pairs)}.")
+        if argv[1:] == ["--segmented-after-121"]:
+            pure = run_path(str(directory / "erdos1052-pure-forest-gap.py"))
+            residual["check_extra_bases_after_121"](pure["could_be_prime"], factor_counts)
+            assert all(prefix[1:] in pairs for prefix in SEGMENTED_EXCLUSIONS_AFTER_121)
+            assert not verify_prefixes(SEGMENTED_EXCLUSIONS_AFTER_121, residual, primes_below, factor_counts, 1_500_000,
+                                       segment_limit=SEGMENT_LIMIT, factor_limit=SEGMENT_FACTOR_LIMIT,
+                                       require_strong=True, minimum_repeated=6)
 
 
 if __name__ == "__main__":

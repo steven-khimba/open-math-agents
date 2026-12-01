@@ -155,13 +155,31 @@ prefix states. Any candidate above the factorisation limit of
 \(150000000\) leaves its branch open. The surviving starts are
 necessary conditions for a completion of this binary closure.
 
-At the larger prefix bound, a replay over all second components
-leaves 20 possibilities after 67, 30 after 73, and four after
-121. The respective maxima are 2803, 1681, and 277. After
-121 the four possibilities are 157, 193, 241, and 277.
-Enumerating the third component after 121 leaves 25 triples
-in the same replay. The respective second components have
-14, two, seven, and two possible third components.
+At the larger catalogue bound, a replay over all second
+components initially leaves 20 possibilities after 67, 30
+after 73, and four after 121. The segmented replay below
+excludes eight more after 67 and three more after 73. The
+remaining 12 and 27 possibilities have maxima 2017 and 1453.
+
+The third-component replay initially leaves 25 triples
+after 121. A strengthened segmented replay uses the
+six-repeated-base bound below to exclude every continuation
+of \((121,193)\) and \((121,277)\), as well as
+\((121,157,1297)\). This leaves 20 triples after 121, with
+second component 157 or 241. Across all three first
+components there are 41 surviving two-component prefixes.
+
+The segmented replay extends generic candidate enumeration
+beyond the catalogue using an exact segmented prime sieve
+and direct enumeration of higher prime powers. It uses
+\(1-1/A\le\sum_w 1/(w+1)\) for a remaining product \(A\).
+Rounded-up integer bounds on these reciprocals allow a
+knapsack over dyadic cost. Strong connectivity also requires
+every chosen vertex to be able to reach a future vertex and
+to be reachable from one. The replay checks those conditions
+through the known edges and remaining incoming valuations.
+It keeps viable branches open at the generic cap of
+20,000,000 or the separate factorisation cap of 50,000,000,000.
 
 ## The residual successor graph is strongly connected
 
@@ -413,4 +431,6 @@ python3 erdos1052-residual-4033.py
 python3 erdos1052-residual-4033-prefix.py
 python3 erdos1052-residual-4033-prefix.py --second-components
 python3 erdos1052-residual-4033-prefix.py --third-after-121
+python3 erdos1052-residual-4033-prefix.py --segmented-prefixes
+python3 erdos1052-residual-4033-prefix.py --segmented-after-121
 ~~~
