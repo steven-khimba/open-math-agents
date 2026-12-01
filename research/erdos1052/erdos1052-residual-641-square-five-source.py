@@ -55,6 +55,12 @@ def verify_inputs():
             assert len(powers) != 1 or next(iter(powers.values())) == 1
     assert tuple(e for e in range(640) if pow(3, e, SEED) == SEED - 1) == (320,)
     assert pow(3, 640, SEED) == 1
+    assert (3**10 + 1) % (2 * 5**2) == 0
+    assert (pow(3, 136, 2 * 17**2) + 1) % (2 * 17**2) == 0
+    for base in (3, SEED):
+        assert pow(base, 16, 17) == 1
+        assert tuple(e for e in range(16) if pow(base, e, 17) == 16) == (8,)
+    assert (pow(3, 320, SEED**2) + 1) % SEED**2 == 285 * SEED
 
 
 def verify_single_seed():
