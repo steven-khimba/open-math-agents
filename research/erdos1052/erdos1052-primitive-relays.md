@@ -77,3 +77,112 @@ A weaker constraint does not require the terminal transfer to return to the same
  \gcd(d,D)\mid 2^S+V+1\le2^{S+1}.
 \]
 Indeed \(z\equiv1\pmod d\) by the order condition, and \(x\equiv-1\pmod D\) in the affine identity for \(z\). Thus a terminal's transfer sharing many factors with the root half-order consumes at least \(\log_2\gcd(d,D)-1\) dyadic units along the path. Since \(d\mid e\), this only charges the common part with the origin exponent and may be small relative to the origin's logarithmic size.
+
+## Several paths and the source phase
+
+The path divisibility condition allows nonprimitive roots, different
+receiving primes, and terminals of any dyadic cost. Start at a full
+origin \(p^e\), where \(p\) can be two, and set \(t=v_2(e)\). Let
+\(z\) be a simple prime root dividing \(p^e+1\). Its order for
+the base \(p\) divides \(2e\) but does not divide \(e\), so the
+order has 2-part \(2^{t+1}\) and \(z\equiv1\bmod2^{t+1}\).
+
+Suppose the simple path from a terminal \(x\) up to \(z\) has
+only unary edges \(y\mapsto2^b y-1\), and the terminal has
+\(x+1=2^c q^h\) with \(c,h\ge1\) and a single odd receiving
+prime \(q\). Let \(S\) be the total edge cost and \(C=S+c\) the
+total dyadic cost of the simple rows on the path, including
+the terminal. The shift identity gives
+\[
+ z=2^C q^h-A,\qquad A=2^S+V,\qquad 0\le V\le2^S-1.
+\]
+If \(C\le t+1\), reducing modulo \(2^C\) gives
+\(A+1\equiv0\bmod2^C\). But
+\(0<A+1\le2^{S+1}\le2^C\), so equality holds throughout.
+In particular \(c=1\) and \(V=2^S-1\), so every edge has
+unit cost. Now \(z=2^C(q^h-1)+1\). Reducing this expression
+modulo \(2^{t+1}\) and lifting the exponent at two gives
+\[
+ v_2(h)\ \ge\ \max\{0,t+1-C-\nu(q)\},
+ \qquad \nu(q)=v_2(q^2-1)-1 .
+ \tag{4}
+\]
+If \(C>t+1\), (4) holds trivially. If the origin supplies
+\(q\) directly with no simple path, (4) also holds with
+\(C=0\): the order condition gives \(q\equiv1\bmod2^{t+1}\),
+so \(\nu(q)\ge t+1\) if \(t\ge1\), and \(\nu(q)\ge2\) otherwise.
+
+For a genuine simple path with \(C\le t+1\), there is also a
+bound independent of the source exponent. Its terminal is
+\(x=2q^h-1\), and its unit chain at depth \(j\) is
+\[
+ 2^j(x-1)+1\equiv1-2^{j+1}\pmod q.
+\]
+At depth \(\operatorname{ord}_q(2)-1\) this would be a
+multiple of \(q\) exceeding \(q\). Thus every short path has
+\(C<\operatorname{ord}_q(2)\). In particular there is no such
+path with total cost in
+\[
+ [\operatorname{ord}_q(2),\,t+1].
+\]
+This constraint depends on the receiver alone, so it applies
+simultaneously to all its short returning paths.
+
+For a repeated base \(q\), suppose every incoming contribution
+is either direct from a full origin, or from a path of the
+specified kind. Write \(t_q=v_2(e_q)\) and let \(T_q\) be the
+least of the origin phases among these contributions. At
+least one incoming valuation \(h\) has \(v_2(h)\le t_q\),
+since their sum is \(e_q\). Equation (4) forces its path
+to cost at least
+\[
+ (T_q+1-\nu(q)-t_q)_+,\qquad (u)_+=\max(u,0).
+\]
+For a set of such receiving bases these lower bounds sum to
+at most \(a+1\), where \(a=v_2(n)\). Indeed the paths selected
+for different \(q\) cannot share a simple row. Each shared row
+would have a unique continuation down its sole odd factor
+and hence the same receiving prime. Direct contributions
+have cost zero, and the total cost of all odd rows is \(a+1\).
+
+For another consequence, suppose all self returns at \(p\)
+from its own origin use paths of this kind and each costs
+at most \(K\). Their combined valuation is a multiple of
+\(2^{\max(0,t+1-K-\nu(p))}\). Since this power divides \(e_p\),
+the external valuation \(H=e_p-\sum h\) is a multiple of it
+as well. The external valuation is positive by the
+[compressed supplier inequality](erdos1052-compressed-suppliers.md#each-repeated-origin-strictly-loses-size).
+Thus at least one path must exceed \(K\) whenever
+\(H<2^{t+1-K-\nu(p)}\). Equivalently, if every self return
+uses these pure paths, then their maximum cost is at least
+\(t+1-\nu(p)-v_2(H)\) whenever that lower bound is positive.
+Self returns then necessarily exist because in their absence
+\(H=e_p\). These phase restrictions use exact valuations
+and remain valid when the return is split over many terminals.
+
+### Terminal products with several receiving primes
+
+The same short-path calculation gives a congruence without
+requiring the terminal to have just one odd factor. If
+\(x+1=2^c D\) with \(D\) odd and the path above \(x\) is
+unary, put \(C=S+c\) as before. For \(C\le t+1\) the
+argument with \(z=2^C D-A\) again forces equality
+\(A=2^C-1\), hence \(c=1\) and unit edges. It follows that
+\[
+ D\equiv1\pmod{2^{t+1-C}}.
+\]
+If a chosen collection of origins all has phase at least
+\(T\), and its transfers consist of direct factors and
+complete terminal products along such paths of cost at most
+\(K\le T+1\), the product of those transfers is therefore
+\(1\bmod2^{T+1-K}\). In this product each terminal is
+included with all its odd factors. If the collection supplies
+exactly that part of \(\prod_{q\in Q}q^{e_q}\) left over
+after external transfers \(E\), for a set \(Q\) of receiving
+primes, then
+\[
+ \prod_{q\in Q}q^{e_q}\equiv E\pmod{2^{T+1-K}}.
+\]
+This test measures the net transfer at the cut even when
+different primes in a terminal product cancel modulo a
+power of two.
