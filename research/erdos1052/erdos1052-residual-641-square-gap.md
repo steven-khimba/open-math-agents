@@ -388,3 +388,30 @@ has exponent above four, the abundance is again too small. At
 exponent four, the entirety of its odd successor must leave
 the component, and no outgoing value in the window is divisible
 by that successor.
+
+The ordered replay excludes every source containing the central
+seed and exactly one of 19 and 61, over all sizes from three up to
+one short of the entire graph. It also excludes sources with all
+three seeds and size four through eight.
+
+For each larger proper source containing all the seeds, replay the
+at most four rows outside it. Every factor of the source output at
+an unfixed recipient must enter this complement. The complement must
+deliver the difference between the fixed rows' remaining demands
+and the source output they have already received. This determines
+both the input and the output of the complement. The replay excludes
+all these complements, using the earlier exclusion of \(31^2\).
+Without that earlier exclusion the only surviving complement is the
+singleton \(31^2\), for source output 116281.
+
+If \(641^2\) is the source singleton, all twelve rows after it must
+make up one strongly connected component with odd outgoing product
+\(11^2\cdot13\cdot37=58201\). The exact replay for this target
+excludes it in 66,627 states, with largest next-value bound
+1,231,518,426,605.
+
+The ordered replays with \(641^4\) and \(641^6\) also fail, in
+5,827 and 5,824 states respectively. Thus \((13,37)\) can only
+occur if all thirteen unassigned rows make up one strongly connected
+component, with even exponent at least eight on 641 and odd
+outgoing product 58201.

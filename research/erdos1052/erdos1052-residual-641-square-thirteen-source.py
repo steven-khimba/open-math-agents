@@ -37,11 +37,17 @@ def first_exponent(prime, exponent):
     return None
 
 
-def exclude_multivertex_source(width, output, fixed, seed, input_exponent, seed_floor, first_return):
-    """Replay a putative multi-row source with only the given external seed."""
-    target = Fraction(2**width * output, seed**input_exponent)
-    outgoing = FACTOR(output)
-    outside = fixed.keys() | {19, 61}
+def exclude_multivertex_source(width, output, fixed, seed, input_exponent, seed_floor, first_return, peers):
+    """Replay a putative multi-row source with the given external inputs."""
+    inputs = Counter({seed: input_exponent} | dict.fromkeys(peers, 1))
+    outside = fixed.keys() | ({19, 61} - set(peers))
+    floors = dict.fromkeys(peers, 4) | {seed: seed_floor}
+    return exclude_rows(width, inputs, FACTOR(output), outside, floors, (seed, first_return))
+
+
+def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None):
+    target = Fraction(2**width * prod(p**e for p, e in outgoing.items()),
+                      prod(p**e for p, e in inputs.items()))
     visits = largest_limit = 0
 
     def visit(remaining, rows, last, occupied, incoming, exterior, numerator, denominator):
@@ -52,7 +58,7 @@ def exclude_multivertex_source(width, output, fixed, seed, input_exponent, seed_
             return
         if remaining < 1 or rows < 1:
             return
-        mandatory = {p: max(e, seed_floor if p == seed else 2) for p, e in incoming.items() if p not in occupied}
+        mandatory = {p: max(e, floors.get(p, 2)) for p, e in incoming.items() if p not in occupied}
         optional = rows - len(mandatory)
         if optional < 0:
             return
@@ -60,9 +66,11 @@ def exclude_multivertex_source(width, output, fixed, seed, input_exponent, seed_
         if None in starts.values():
             return
         limit = NEXT_LIMIT(remaining, rows, last, tuple(p**e for p, e in starts.items()))
-        if incoming[seed] < occupied.get(seed, seed_floor):
-            # Some future row must return at least one factor of the seed.
-            limit = min(limit, NEXT_LIMIT(remaining, rows, last, (first_return,)))
+        if return_seed is not None:
+            seed, first_return = return_seed
+            if incoming[seed] < occupied.get(seed, floors[seed]):
+                # Some future row must return at least one factor of the seed.
+                limit = min(limit, NEXT_LIMIT(remaining, rows, last, (first_return,)))
         if limit <= last:
             return
         largest_limit = max(largest_limit, limit)
@@ -73,7 +81,7 @@ def exclude_multivertex_source(width, output, fixed, seed, input_exponent, seed_
         def try_value(value, prime, exponent):
             if not last < value <= limit or value % 4 != 1 or prime in forbidden:
                 return
-            if exponent < max(seed_floor if prime == seed else 2, incoming[prime]):
+            if exponent < max(floors.get(prime, 2), incoming[prime]):
                 return
             left = remaining / ABUNDANCE(value)
             if left < 1 or ((left == 1) != (rows == 1)):
@@ -119,7 +127,7 @@ def exclude_multivertex_source(width, output, fixed, seed, input_exponent, seed_
                 exponent += step
                 value *= prime**step
 
-    visit(target, width, 1, {}, Counter({seed: input_exponent}), Counter(),
+    visit(target, width, 1, {}, inputs, Counter(),
           set(FACTOR(target.numerator)), set(FACTOR(target.denominator)))
     return visits, largest_limit
 
@@ -146,6 +154,68 @@ def verify_small_sources(seed, input_exponent, minimum_exponent, caps):
                    output_windows(input_product, 3, cap * ABUNDANCE(other**4), caps))
 
 
+def source_replays(fixed, seed, input_exponent, seed_floor, first_return, peers, target, caps, costs):
+    input_product = seed**input_exponent * prod(peers)
+    results = {}
+    for cost in costs:
+        outputs = tuple(output_windows(input_product, cost, target, caps))
+        if not outputs:
+            continue
+        searches = [exclude_multivertex_source(cost, output, fixed, seed, input_exponent,
+                                               seed_floor, first_return, peers) for output in outputs]
+        results[cost] = len(outputs), sum(visits for visits, _ in searches), max(limit for _, limit in searches)
+    return results
+
+
+def complement_replays(fixed, seed, input_exponent, target, caps, width):
+    source_input = seed**input_exponent * 19 * 61
+    outside = fixed.keys() | {seed, 19, 61}
+    results = {}
+    for source_size in range(9, width):
+        outputs = tuple(output_windows(source_input, source_size, target, caps))
+        remaining = width - source_size
+        searches = []
+        for output in outputs:
+            emission = FACTOR(output)
+            inputs = Counter({p: e for p, e in emission.items() if p not in fixed})
+            if inputs.keys() & outside or len(inputs) > remaining:
+                continue
+            outgoing = Counter({p: e - emission[p] for p, e in caps.items() if e > emission[p]})
+            # The full residual replay already excluded the row 31².
+            searches.append(exclude_rows(remaining, inputs, outgoing, outside, {31: 4}))
+        results[source_size] = (len(outputs), len(searches), sum(visits for visits, _ in searches),
+                                max(limit for _, limit in searches))
+    return results
+
+
+def verify_proper_sources(fixed, seed, input_exponent, seed_floor, first_return, target, caps, width):
+    expected = {
+        (641, (19,)): (529, 3_712, 998_003_373),
+        (641, (61,)): (1_703, 80_740, 1_634_578_929_390),
+        (641, (19, 61)): (15_700, 57_228, 111_220_537_144),
+        (205_441, (19,)): (264, 1_300, 601_497_253),
+        (205_441, (61,)): (847, 17_700, 6_409_887_256_124),
+        (205_441, (19, 61)): (7_819, 30_313, 189_999_222_969),
+    }
+    for peers, costs in (((19,), range(3, width)), ((61,), range(3, width)), ((19, 61), range(4, 9))):
+        replay = source_replays(fixed, seed, input_exponent, seed_floor, first_return, peers, target, caps, costs)
+        count = sum(outputs for outputs, _, _ in replay.values())
+        states = sum(visits for _, visits, _ in replay.values())
+        largest = max(limit for _, _, limit in replay.values())
+        assert (count, states, largest) == expected[seed, peers], (seed, peers, replay)
+        print(f'Seed {seed} with other inputs {peers}: excluded {count:,} targets in {states:,} states.', flush=True)
+    replay = complement_replays(fixed, seed, input_exponent, target, caps, width)
+    expected_complements = {
+        641: {9: (256, 239, 775, 7_526_278), 10: (126, 118, 197, 2_557_830),
+              11: (63, 56, 56, 77_600), 12: (33, 13, 13, 0)},
+        205_441: {9: (126, 118, 197, 2_557_830), 10: (63, 56, 56, 77_600), 11: (33, 13, 13, 0)},
+    }
+    assert replay == expected_complements[seed], (seed, replay)
+    count = sum(outputs for outputs, _, _, _ in replay.values())
+    checked = sum(candidates for _, candidates, _, _ in replay.values())
+    print(f'Seed {seed}: excluded complements for {count:,} proper-source targets ({checked:,} replays).', flush=True)
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Run the verifier without Python optimization.')
@@ -170,14 +240,7 @@ def verify():
 
     expected = {3: (15, 33, 159_755), 4: (7, 27, 167_254), 5: (4, 29, 116_541),
                 6: (2, 25, 548_205), 9: (1, 1_771, 50_253_012_692)}
-    results = {}
-    for cost in range(3, width + 1):
-        outputs = tuple(output_windows(SEED**2, cost, target, caps))
-        if not outputs:
-            continue
-        searches = [exclude_multivertex_source(cost, output, FIXED, SEED, 2, 4, FIRST_RETURN)
-                    for output in outputs]
-        results[cost] = len(outputs), sum(visits for visits, _ in searches), max(limit for _, limit in searches)
+    results = source_replays(FIXED, SEED, 2, 4, FIRST_RETURN, (), target, caps, range(3, width + 1))
     assert results == expected, results
     verify_small_sources(SEED, 2, 4, caps)
     print('The only source with input 641² is the singleton with output 205441.')
@@ -194,18 +257,26 @@ def verify():
     assert ABUNDANCE(successor**2) * ABUNDANCE(2 * successor - 1) < Fraction(successor + 3, successor)
     expected_next = {3: (7, 16, 58_697), 4: (4, 14, 67_900),
                      5: (2, 14, 78_916), 8: (1, 199, 31_433_530)}
-    results_next = {}
-    for cost in range(3, width):
-        outputs = tuple(output_windows(successor, cost, target_next, caps_next))
-        if not outputs:
-            continue
-        searches = [exclude_multivertex_source(cost, output, fixed_next, successor, 1, 2, 2 * successor - 1)
-                    for output in outputs]
-        results_next[cost] = len(outputs), sum(visits for visits, _ in searches), max(limit for _, limit in searches)
+    results_next = source_replays(fixed_next, successor, 1, 2, 2 * successor - 1, (),
+                                  target_next, caps_next, range(3, width))
     assert results_next == expected_next, results_next
     verify_small_sources(successor, 1, 2, caps_next)
     print(f'After removing the singleton, excluded {sum(n for n, _, _ in results_next.values())} targets '
           f'with only input 205441 in {sum(n for _, n, _ in results_next.values()):,} states.')
+    verify_proper_sources(FIXED, SEED, 2, 4, FIRST_RETURN, target, caps, width)
+    verify_proper_sources(fixed_next, successor, 1, 2, 2 * successor - 1, target_next, caps_next, width - 1)
+    full_output = prod(p**e for p, e in caps_next.items())
+    assert full_output == 58_201
+    result = exclude_multivertex_source(width - 1, full_output, fixed_next, successor, 1, 2,
+                                        2 * successor - 1, (19, 61))
+    assert result == (66_627, 1_231_518_426_605), result
+    print('The full component after removing 641² fails in 66,627 states.')
+    floors = {17: 6, 19: 4, 31: 4, 61: 4}
+    first = run_path(str(DIRECTORY / 'erdos1052-residual-641-square-thirteen.py'))['first_exponent']
+    for exponent, expected in ((4, (5_827, 19_650_539_783)), (6, (5_824, 17_331_086_323))):
+        result = ORDERED['branch'](FIXED | {SEED: exponent}, floors, FACTOR, first)
+        assert result == expected, (exponent, result)
+    print('The exponents four and six on 641 also fail; the remaining exponent is even and at least eight.')
 
 
 if __name__ == '__main__':
