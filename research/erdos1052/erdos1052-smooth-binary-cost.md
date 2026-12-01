@@ -105,6 +105,49 @@ logarithms in (1), use \(2^N\le2^B\), and absorb
 leaves at least \(\delta\log a-O_S(1)\) after the
 \(\log(K_S(B+1))\) term.
 
+## Counting only the vertices that transfer odd factors
+
+Let (m) be the number of simple vertices with (A_v>1), in the
+notation of the successor expansion. Partition these vertices into
+ancestry chains of lengths (m_1,ldots,m_k), each ordered from
+ancestor to descendant. Set
+[
+  H=prod_{j=1}^k(1+m_j).
+]
+The empty partition has (H=1). In (1), (2^N) can be replaced
+by (H), as can the exponents in the varying-support and odd-origin
+bounds below. The singleton partition gives (H=2^m).
+
+Each term of the expansion chooses the multiplier (2^{b_v}A_v)
+at an included vertex (v), or chooses (-1) and ends that branch.
+An included vertex therefore has all its ancestors included. Its odd
+monomial is the origin multiplier (A_0) times the product of (A_v)
+over the included vertices with (A_v>1). In any chain the included
+vertices form a prefix, which allows at most (H) distinct odd
+monomials. The subtracted constant contributes at most one more,
+hence (t-1le H). The coefficient estimate
+(Cle(2^N+1)2^B) still uses the total number of raw terms.
+Since (Nle B), it still gives (log(tC)=O(B+1)).
+
+If (ell>0) vertices with (A_v>1) have no proper descendant
+with (A_u>1), assign each of the (m) vertices to one such
+descendant, allowing assignment to itself. Each assignment class
+forms a chain, so the arithmetic-geometric mean inequality gives
+[
+ Hle (1+m/ell)^ell.
+]
+At fixed (S) and bounded (mle m_0), this proves
+(B+1gg_{S,m_0}a/(1+log a)^{2^{m_0}}), regardless of the
+number of simple vertices with (A_v=1). For fixed (S) and
+(0<delta<1), a family with (Ble a^{1-delta}) must have
+(Hgg_{S,delta}log a/loglog a). Thus
+[
+ mgelog_2log a-log_2loglog a-O_{S,delta}(1).
+]
+If also (ellle L) for a fixed positive integer (L), the bound
+(Hle(1+m)^L) gives
+(mgg_{S,delta,L}(log a/loglog a)^{1/L}).
+
 ## Varying support of bounded cardinality
 
 The dependence on the primes in (1) can be kept explicit.
