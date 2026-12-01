@@ -1,6 +1,6 @@
 # Three-row primitive suppliers with `v2(p+1)>=2`
 
-Let the residual bases be exactly `p,q,r`.  Assume the simple
+Let the residual bases be exactly the distinct odd primes `p,q,r`.  Assume the simple
 high-cost row `q` has unique immediate supplier `p^e`, where `e>=3`
 is odd, `q` does not divide `p+1`, and `v_q(p^e+1)=1`.  Use the
 standard residual closure under odd successor factors.  Put
@@ -37,13 +37,15 @@ Therefore
 
     q+1=2^c r^t                                  (2)
 
-for some `t>=0`.  Let the third row be `r^f`.  It receives `a`
+where `c=v2(q+1)>=2` and `t>=0`.  Let the third row be `r^f`.  It receives `a`
 copies from `p+1` and `t` from `q+1`, so `f>=a+t`.  Base `q` is
 already saturated by `p^e+1`; consequently
 
-    r^f+1=2^z p^k,        0<=k<=e.                (3)
+    r^f+1=2^z p^k,        0<=k<=e,               (3)
 
-### A repeated third row is impossible
+where `z=v2(r^f+1)>=1`.
+
+### A nonterminal third row is impossible
 
 Suppose `k>0`.  If `f` is even then `z=1`.  Reduction of (3) modulo
 `r^a` gives `1=2(-1)^k`.  Thus `k` is odd and `r^a|3`, so
@@ -77,10 +79,10 @@ number greater than 2 with exact 2-adic valuation one; an odd
     H_e=q,           q+1=2^c,
     f=1,             T=p^e,                         (5)
 
-where `e` is prime and `e=-1 mod 4`.  In addition `H=e mod 2^d`
-and `q=-1 mod 2^d` give `e=-1 mod 2^d`.  Here `c>d`: for `e>=3`,
+where `e` is prime and `e=-1 mod 4`.  Here `c>d`: for `e>=3`,
 `q=H_e>p`, while `p=2^d r-1>2^d-1`; hence the Mersenne value
-`q=2^c-1` has exponent larger than `d`.
+`q=2^c-1` has exponent larger than `d`.  Consequently `q=-1 mod 2^d`;
+combined with `H=e mod 2^d`, this gives `e=-1 mod 2^d`.
 
 Thus both `q` and `r` are terminal simple Mersenne primes.  This is a
 narrow exceptional family, not an exclusion.  It necessarily has
