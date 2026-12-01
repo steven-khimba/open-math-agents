@@ -154,3 +154,53 @@ In particular \(h\gg e\) requires cost or logarithmic
 transfer of order at least \(e/\log e\) outside the
 supplier's subtree. The ratio bound for \(U\) gives
 the same lower bound on \(\log(p^e/(x-1))\).
+
+### A supplier cannot carry almost the whole origin size
+
+[Yu's Theorem 2](https://matwbn.icm.edu.pl/ksiazki/aa/aa89/aa8944.pdf#page=3)
+improves this for distinct fixed primes \(p,q\).
+Take the ordered bases \(p,-(U+V)\) with coefficients
+\(e,-1\). The second coefficient has minimum \(q\)-adic
+valuation, so the distinguished coefficient bound
+\(B_2\) can be set to \(1\), and \(B=e\).
+With \(Y=1+\log U\), all data except the second height and
+\(e\) are fixed. The theorem gives
+\[
+ h\ll_{p,q}\max\bigl(Y\log(C/\delta),\ \delta e\bigr)
+\]
+for \(0<\delta\le\delta_0\) with \(C,\delta_0\) depending
+only on the two primes. Taking
+\(\delta=\min(\delta_0,C/2)\min(1,Y/e)\) gives
+\[
+ h\ll_{p,q}Y\bigl(1+\log^+(e/Y)\bigr).
+\]
+If \(h\ge\theta e\) for any fixed \(\theta>0\), this forces
+\(\log U\gg_{p,q,\theta}e\) for large \(e\), since
+\(t(1+\log(1/t))\to0\) as \(t\to0^+\).
+Thus the outside cost or log transfer must be of order
+at least \(e\).
+
+Put \(L=e\log p\) and \(H=h\log q\). The even successor
+\(x+1\ge 2q^h\) gives \(x-1\ge q^h\), so
+\(\log U\le L-H\). If \(H\ge L/2\), the preceding
+estimate forces \(L-H\gg_{p,q} L\). In the case
+\(p=q\) the elementary bound \(H<\log(2U)\) gives
+\(H\le(L+\log 2)/2\). Hence for either case
+\[
+ H\le(1-\varepsilon_{p,q})L+O_{p,q}(1)
+\]
+for a fixed \(\varepsilon_{p,q}>0\). Direct transfer from
+the origin has \(O_{p,q}(1+\log e)\) log weight by
+lifting the exponent. On a cycle with fixed repeated
+support and non-cycle intake \(o(L)\), where \(L\) is the
+maximum origin log size, the log weights of the cycle
+edges are \(L-o(L)\) by the
+[cycle balance](erdos1052-compressed-suppliers.md#a-cycle-with-concentrated-transfers).
+More quantitatively, let \(F_0\) be the total non-cycle
+intake and \(M_i\) the log weight left over on one cycle edge
+after choosing one physical supplier. The chosen weight is
+at least \(L_i-F_0-M_i\) for its source of log size \(L_i\).
+Comparing with the per-supplier bound and using
+\(L-L_i\le F_0\) gives \(L\ll_R 1+F_0+M_i\).
+This needs only one edge and places no concentration
+condition on the other edges.
