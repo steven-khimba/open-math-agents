@@ -139,12 +139,15 @@ The separate [65537 frontier replay](erdos1052-residual-65537-prefix.py)
 forces the increasing prefix \((3,5,7,13)\). It then finds
 fifth components 67, 73 and 109. The exact segmented replay
 excludes 67 in 842,233 prefix states, leaving 73 and 109.
-With fifth component 109, the only possible sixth
-components are 157, 193 and 241. The
+With fifth component 109, the sixth-component screen
+leaves 157, 193 and 241. The
 [narrow 109 replays](erdos1052-residual-65537-109-caps.py)
 exclude \((3,5,7,13,109,193,841,9340957)\) and
 \((3,5,7,13,109,241,457,33493)\), checking 26,269 and
-2,298 prime powers. At the start
+2,298 prime powers. The [full 241 replay](erdos1052-residual-65537-109-241.py)
+uses the latter exclusion and closes the entire sixth
+branch in 2,838,488 prefix states, leaving 157 and 193.
+At the start
 \((3,5,7,13,109,157,138577)\), the frontier replay
 rules out a five-component tail and leaves seven
 unit-cost components. In that tail the repeated
