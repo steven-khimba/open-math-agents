@@ -1,0 +1,72 @@
+# Direct transfers a bounded distance above a power of two
+
+Fix \(K\ge1\). Suppose the total binary transfer of a unitary perfect
+number is \(D=2^b+k\), where \(1\le k\le K\) is odd, and all of the
+transfer is supplied directly by \(2^a+1\), with \(a=v_2(n)\). For
+\(2^b\ge16K\), a nonempty binary simple forest must contain a smallest
+Mersenne terminal with precisely one possible exponent. It is the odd
+integer in the pair
+\[
+ b-\lfloor\log_2 k\rfloor,\qquad b-\lfloor\log_2 k\rfloor+1.
+\]
+This exponent and the corresponding Mersenne number must both be
+prime. Consequently, for each fixed \(K\), the set of indices \(b\) admitting
+such a direct transfer and a nonempty binary simple forest has natural
+density zero. There is no bound on binary seed roots or on branching.
+
+The exact simple forest abundance and its reciprocal deficit are
+\[
+ A=\frac{1+k2^{-b}}{1+2^{-a}},\qquad
+ \delta=1-\frac1A=2^{-b}\frac{k-2^{b-a}}{1+k2^{-b}}.
+\]
+If the forest is nonempty, the seed contains \(D\) and at least one
+simple prime factor, so \(2^a+1\ge3D\) and \(a\ge b+2\). Hence
+\[
+ 2^{-b}\frac{k-1/4}{1+k2^{-b}}\le\delta<k2^{-b}.
+\]
+Also \(A<1+K2^{-b}\le4/3\), so 3 cannot be in the forest. As all
+repeated transfer is direct, every binary terminal has successor a
+power of two. Its value is \(2^\ell-1\) for a prime \(\ell\ge3\).
+Terminal exponents are odd and distinct.
+
+Let \(\ell_0\) be the smallest terminal exponent. The single
+corresponding row gives \(\delta\ge 2^{-\ell_0}\). The
+[ancestry-chain bound](erdos1052-direct-fermat-pure-forest.md#exact-abundance-and-leaf-bounds)
+gives \(\delta\le\sum_\ell 2^{1-\ell}\), even with branching. Thus
+\[
+ 2^{-\ell_0}\le\delta\le\tfrac83\,2^{-\ell_0}.
+\]
+Combining the bounds on \(\delta\) gives
+\[
+ b-\log_2 k<\ell_0\le b-\log_2 k+
+ \log_2\!\left(\frac{8k(1+k2^{-b})}{3(k-1/4)}\right).
+\]
+The logarithm on the right is strictly less than two: its argument is
+at most \((8/3)(4/3)(17/16)=34/9<4\). Thus the displayed pair contains
+every possibility. The count of indices \(b\le X\) meeting this prime
+condition for some \(k\le K\) is at most
+\((\lfloor\log_2 K\rfloor+2)\pi(X+1)\), up to a fixed finite initial
+range, and \(\pi(X+1)=o(X)\).
+
+For \(k=1\) the strict lower endpoint additionally excludes \(\ell_0=b\).
+Thus a nonempty entirely direct forest at \(D=2^b+1\) requires **even
+\(b\)** for \(b\ge4\), without assuming \(b\) is a power of two.
+The empty forest case has \(D=2^a+1\) and still requires a residual check.
+
+## The direct assumption is automatic for prime transfers
+
+Let \(D=q=2^b+k>3\) be prime and keep the same bounds on \(b,k\).
+Regardless of where the binary transfer is supplied, the simple
+forest abundance is below \(4/3\). No row in the binary group can
+supply a factor 3: because \(q\ne3\), that factor would go to a
+simple 3 in the same forest. Thus \(a\) is even, and each simple
+prime root of the binary seed is \(1\bmod3\). Indeed, a prime root
+\(2\bmod3\) would supply 3 in its successor. The direct repeated part
+of \(2^a+1\) is therefore \(2\bmod3\), hence nontrivial. It divides
+the prime \(q\), so it equals \(q\) and \(q\equiv2\pmod3\).
+
+For \(k>1\), the binary forest cannot be empty: that would give
+\(q=2^a+1\), which by its dyadic range forces \(a=b\) and \(k=1\).
+Thus all prime transfers \(2^b+k\) with \(1<k\le K\) are ruled out
+outside the same density-zero set of **indices** \(b\). The estimate
+counts indices among all positive integers.
