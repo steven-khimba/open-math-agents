@@ -1,9 +1,9 @@
 # Finiteness with terminal outputs and one interior multiplier 5
 
 Fix an odd total binary transfer \(T\) in a unitary perfect
-number. Suppose the only Fermat number that can have a nontrivial
-common divisor with \(T\) is 5, where a Fermat number means
-\(2^{2^n}+1\) with \(n\ge0\). Suppose the binary simple forest
+number. Suppose a Fermat number \(2^{2^n}+1\) can have a
+nontrivial common divisor with \(T\) only for \(1\le n\le6\).
+Suppose the binary simple forest
 has at most three seed roots, each simple tree is a unary path,
 and the product of repeated odd outputs at all interior rows
 divides 5. There are finitely many such unitary perfect numbers.
@@ -12,10 +12,10 @@ The condition excludes factors of 3 in \(T\).
 In particular this holds at every fixed \(T=5^e\), without a bound
 on \(e\) or a mantissa restriction, when the repeated odd outputs
 outside the seed and the terminals have product dividing 5.
-For example, it also applies at every fixed \(T=5^e7^f\).
-Equivalently, 5 is the only allowed prime factor of \(T\) for
-which the order of 2 is a power of two. Terminal rows may
-spend any remaining factors of \(T\).
+For example, it also applies at every fixed \(T=5^e7^f17^g\).
+It also allows prime factors of the two composite Fermat
+numbers \(2^{32}+1\) and \(2^{64}+1\). Terminal rows may spend
+any remaining factors of \(T\).
 
 ## Reading the arms from their terminals
 
@@ -49,13 +49,53 @@ Reducing the seed equation modulo \(m\) gives \(E=2^b+1\).
 ## Nonunit direct seed
 
 If \(D_0>1\), the Fermat value \(E\) has a common divisor with \(T\)
-and must equal 5. Therefore \(D_0=5\), and no root was fixed.
-Two growing endpoints at seed 5 and budget dividing 5 are
+and belongs to the six stated Fermat values. The effective
+seed \(E\) may incorporate a fixed endpoint. Two growing
+endpoints at seed 5 and budget dividing 5 are
 excluded by the
 [49-bit weighted pair certificate](erdos1052-charged-two-root-prefix.md#finite-certificates).
 Three are excluded by the
 [seed-five one-charge theorem](erdos1052-seed-five-rotation.md).
 These bounds allow arbitrary fixed positive odd anchors.
+
+The [Fermat replay](erdos1052-fermat-budget-five.py) covers
+the other five seeds. In these cases \(b=4,8,16,32,64\).
+The growing roots have order \(2bm\), so they are
+\(1\pmod8\). The quadratic character of 2 is then one,
+placing the order in the divisors of \((P-1)/2\) and forcing
+\(P\equiv1\pmod{4b}\). The replay therefore keeps only the low
+shift \(-1\pmod{4b}\) on every arm. It uses the common exponent
+CRT test at the auxiliary primes through 43 except 17,
+retaining all allowed residues at 17 in the individual path masks.
+
+For any dyadic \(b\ge4\), the same low word rules out a
+charge strictly before its final bit. Before such a charge,
+all lower bits are pure unit markers. The weighted marker
+then has gap one and leaves the earlier prime at residue
+two modulo 3, since its reverse map is \(r\mapsto r+1\)
+and zero is excluded. Its contribution \(5\cdot2^j\) has no
+bit at \(j+1\). If that next bit is still prescribed to be
+one, it must be another unit marker, forcing a zero residue
+modulo 3. Thus any charge is at reverse position
+\(\log_2(4b)-1\) or later.
+
+| Direct seed | Pair rejection | Pair peak states | Triple rejection | Triple peak states |
+| ---: | ---: | ---: | ---: | ---: |
+| 17 | 70 bits | 18 | 152 bits | 11,288 |
+| 257 | 51 bits | 16 | 158 bits | 43,408 |
+| 65,537 | 60 bits | 8 | 110 bits | 1,460 |
+| \(2^{32}+1\) | 80 bits | 10 | 149 bits | 2,867 |
+| \(2^{64}+1\) | 138 bits | 14 | 171 bits | 2,161 |
+
+The pair check uses the positive shift congruence and the same
+nonzero predecessor masks. A fixed predecessor on one arm
+would force the remaining endpoint \(P\) to satisfy
+\(E'P/2^j\to1\) for a fixed odd \(E'>1\), which is ruled out
+by the [single-root argument](erdos1052-charged-layer-count.md#a-single-root-cannot-absorb-a-growing-layer).
+After the charge, one freeze therefore suffices for pairs
+and two for triples. Before the charge, a freeze at an
+auxiliary prime other than 5 is already permanent, and at
+most one freeze at 5 can be avoided by a later weighted step.
 
 ## Unit direct seed
 
@@ -69,6 +109,7 @@ For a direct replay, run this from the research directory:
 
 ```sh
 python3 -c "from runpy import run_path; run_path('erdos1052-charged-two-root-prefix.py')['verify_case'](3, 5, 57, 564)"
+python3 erdos1052-fermat-budget-five.py
 ```
 
 If \(D_0=1\) and \(a\) is even, all endpoint orders for 2 are
