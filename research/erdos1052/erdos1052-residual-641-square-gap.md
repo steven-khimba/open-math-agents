@@ -296,3 +296,15 @@ three as the exponent on 641. With second simple row 37, the ordered
 replay with \(641^3\) takes 80 states and largest bound 63,167.
 With this second simple row, odd multiples of nine are also excluded
 by \(v_3(641^e+1)=1+v_3(e)\) for odd \(e\), since 3 has exponent two.
+
+For second simple row 41, base 5 is again mandatory. The power
+\(5^3\) overfills 3, and ordered replays exclude \(5^4\) and \(5^5\)
+in 33 and 40 states. To cover all larger exponents at once, reserve
+the row for 5, allow it unlimited capacity, and omit all of its
+outgoing supplies. Its abundance is between 1 and \(A(5^6)\),
+so the exact target for the remaining rows widens to the closed
+interval with these two divisors. The ordered replay excludes
+this relaxation in 74 states, with largest next-value bound
+63,004. The remaining case therefore uses \(5^2\). The odd successor
+of \(7^2\) would supply \(5^2\) in addition to the 5 from the simple
+row 13, so the mandatory base 7 has even exponent at least four.

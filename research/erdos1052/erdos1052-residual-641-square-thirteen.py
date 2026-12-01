@@ -153,6 +153,19 @@ def verify_open_pair_cuts(survivors, primes, factor, search):
     assert result == (80, 63_167), result
     print('Pair (13, 37) excludes 641 cubed in 80 states.')
 
+    occupied, floors = survivors[41]
+    assert 5 not in occupied and TWO_SIMPLE['incoming_for'](occupied, factor)[5] == 1
+    assert TWO_SIMPLE['incoming_for'](occupied | {5: 3}, factor)[3] > occupied[3]
+    for exponent, expected in ((4, (33, 2190)), (5, (40, 1664))):
+        result = search(occupied | {5: exponent}, floors, factor, first_exponent)
+        assert result == expected, (exponent, result)
+    result = search(occupied, floors, factor, first_exponent, relaxed_row=(5, 6))
+    assert result == (74, 63_004), result
+    occupied = occupied | {5: 2}
+    assert TWO_SIMPLE['incoming_for'](occupied | {7: 2}, factor)[5] > occupied[5]
+    survivors[41] = occupied, floors | {7: 4}
+    print('Pair (13, 41) requires 5 squared and 7 to an even exponent at least four.')
+
 
 if __name__ == '__main__':
     verify()

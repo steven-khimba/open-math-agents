@@ -86,15 +86,32 @@ def bounded_successor_factors(value, known, new_places):
     return result
 
 
-def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_exponent']):
+def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_exponent'],
+           relaxed_row=None):
     supplied = TWO_SIMPLE['incoming_for'](fixed, factor)
     target = TARGET / prod(ABUNDANCE(p**e) for p, e in fixed.items())
+    ratio = Fraction(1)
+    if relaxed_row is not None:
+        # Consume this base's place, but drop its outgoing supplies and let
+        # its contribution vary anywhere between 1 and its abundance cap.
+        prime, minimum_exponent = relaxed_row
+        assert prime not in fixed
+        ratio = ABUNDANCE(prime**minimum_exponent)
+        target /= ratio
+        fixed = fixed | {prime: float('inf')}
     visits = largest_limit = 0
 
     def visit(remaining, width, last, occupied, incoming, chosen, numerator_primes, denominator_primes):
         nonlocal visits, largest_limit
         visits += 1
-        if remaining == 1:
+        if relaxed_row is not None:
+            if width == 0:
+                assert not remaining <= 1 <= remaining * ratio, chosen
+                return
+            # The next-value bound needs a lower endpoint above 1. Treat
+            # a wider interval here as an inconclusive replay.
+            assert remaining > 1, (remaining, width, chosen)
+        elif remaining == 1:
             assert width != 0 or incoming != occupied, chosen
             return
         if remaining < 1 or width <= 0:
@@ -129,7 +146,10 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
             if any(successor % p == 0 for p in saturated):
                 return
             rest = remaining / ABUNDANCE(value)
-            if rest < 1 or ((rest == 1) != (width == 1)):
+            if relaxed_row is not None:
+                if rest * ratio < 1:
+                    return
+            elif rest < 1 or ((rest == 1) != (width == 1)):
                 return
             # With no unassigned base slot, the successor has to factor
             # entirely over nonsaturated known recipients. More generally
@@ -148,7 +168,7 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
                   {p for p in numerator_primes | {prime} if rest.numerator % p == 0},
                   {p for p in denominator_primes | successors.keys() if rest.denominator % p == 0})
 
-        if width <= 2:
+        if relaxed_row is None and width <= 2:
             for value in tail_candidates(remaining, width, last, mandatory, numerator_primes | denominator_primes):
                 powers = factor(value)
                 if len(powers) == 1:
@@ -171,8 +191,9 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
                 exponent += step
                 value *= prime**step
 
-    visit(target, 19 - len(fixed), 1, fixed, supplied, (),
-          set(factor(target.numerator)), set(factor(target.denominator)))
+    numerator_primes = set(factor(target.numerator)) if relaxed_row is None else set()
+    denominator_primes = set(factor(target.denominator)) if relaxed_row is None else set()
+    visit(target, 19 - len(fixed), 1, fixed, supplied, (), numerator_primes, denominator_primes)
     return visits, largest_limit
 
 
