@@ -372,6 +372,27 @@ This bounds the size of the possible limiting abundance
 set. Deciding membership of a particular required
 dyadic rational remains open.
 
+The same covering argument works for four tails with
+\(x=841/1000\) in place of \(81/100\). The larger
+[integer certificate](erdos1052-four-path-cover.cpp)
+keeps residues modulo \(7\cdot11\cdot13\cdot17\cdot19\cdot23\).
+It transports the first ten costs in each class exactly
+and bounds the remaining geometric sum by multiplying
+it by the previous maximum row sum. Each scaled integer
+weight and row sum is rounded upwards. After 86 steps
+in class 1 the maximum is at most \(97010996/10^8\), and
+after three steps in class 3 it is at most
+\(94673713/10^8\). Both are below 1. The four-tail
+product set therefore has Hausdorff dimension at most
+\(4\log_2(1000/841)<1\), with the same conclusion for
+finite initial forests and bounded-transfer limits
+having four binary terminals.
+
+```sh
+c++ -O3 -std=c++20 erdos1052-four-path-cover.cpp -o /tmp/erdos1052-four-path-cover
+/tmp/erdos1052-four-path-cover
+```
+
 ## Large exponents at fixed transfer with two binary terminals
 
 Fix a binary transfer \(D>1\) and count only the
@@ -444,6 +465,36 @@ These hold without fixing the transfer. The argument
 leaves odd indices with at most four divisors, namely
 \(1,\ell,\ell^2,\ell^3,\ell_1\ell_2\) for distinct
 odd primes in the final case.
+
+### Transferring two order lemmas from other problems
+
+The LTE argument in [Mersenne square factors](https://github.com/lefttosolve2/open-math-agents/pull/118498)
+also works for the binary plus seed. If \(p\) is
+primitive with \(\operatorname{ord}_p(2)=2a\), then
+\(p\nmid2^a-1\) and \(p-1=2ah\) with \(p\nmid h\).
+Thus
+\[
+ v_p(2^a+1)=v_p(2^{2a}-1)=v_p(2^{p-1}-1).
+\]
+For an odd prime index \(t>3\), this applies to every
+prime divisor of \((2^t+1)/3\), since 3 is the only
+possible order-two prime and occurs exactly once.
+Squaring in this seed therefore requires a base-2
+Wieferich prime of order \(2t\). Neither 1093 nor
+3511 has an order of that form. This does not rule
+out other Wieferich primes.
+
+The growth argument in the [MathOverflow order formula](https://github.com/lefttosolve2/open-math-agents/pull/117276)
+also gives an elementary proof that the LCM of the
+orders of 2 over all prime divisors of \(2^a+1\) is
+\(2a\), except at \(a=3\). If the LCM is \(2a/t\),
+all its local orders have the same dyadic valuation
+as \(2a\), so \(t\) is odd. With \(x=2^{a/t}\), each
+prime of \(x^t+1\) divides \(x+1\). Lifting the
+exponent gives \(x^t+1\mid(x+1)t\), impossible for
+odd \(t\ge3\) except \((x,t)=(2,3)\). This identity
+uses all prime factors, including even valuations.
+The odd-valuation version needs a separate argument.
 
 ### An exact gap for forests with forks
 
@@ -667,6 +718,59 @@ terminals. The [pure negative layer test](erdos1052-compressed-suppliers.md#cons
 excludes a pure layer at prime index for \(k\ge8\).
 Thus \(m=1\).
 
+### The exponent shapes with four binary terminals
+
+Fix \(D\) and allow at most four binary terminals.
+If \(k\) stays fixed, in an unbounded family the odd
+index has one of the forms \(\ell,\ell^2,q\ell\), where
+\(\ell\) is a growing prime and \(q\) is a fixed odd
+prime. Two growing primes would use two terminals each
+in their own layers and a fifth in their product layer.
+For the sole growing prime write \(m=d\ell^v\) along
+a subsequence. For every \(c\mid d\), the \(c\ell\) layer
+requires two terminals by the same cyclotomic limit
+as in the three-terminal proof. Thus \(d=1\) or \(q\).
+When \(d=q\), the layers \(\ell\) and \(q\ell\) exhaust
+all four terminals, so \(v=1\).
+
+If \(d=1\) and \(v\ge3\), the \(\ell\)-layer takes
+at least two terminals. Both the \(\ell^2\) and
+\(\ell^3\) layers have simple primitive roots and they
+cannot both be pure by the [consecutive negative-layer test](erdos1052-compressed-suppliers.md#consecutive-pure-layers-of-prime-power-index).
+The charged layer uses two terminals and the other
+uses at least one, exceeding four. If \(v=2\), the
+\(\ell^2\) layer needs two terminals, since a charged
+one-terminal layer violates the unary gap and a pure
+one-terminal layer violates the bit-block argument.
+
+Thus in either composite case the two growing layers
+have two terminals each. The fixed layers are supplied
+directly to the repeated part, giving the divisibility
+conditions
+\[
+ 2^{kq}+1\mid D\quad(m=q\ell),\qquad
+ 2^k+1\mid D\quad(m=\ell^2).
+\]
+For powers of 3 these require \(k=1\), since otherwise
+the left side is 2 modulo 3. In the first case \(q=3\)
+by \(v_3(2^q+1)=1+v_3(q)\). In the second case the
+\(\ell^2\) layer cannot be pure: the negative-layer
+test at reduced exponent \(k\ell=\ell\) would force
+\(2^{\ell+1}-1\) to be prime. Thus for \(D=3^u\) the
+fixed-\(k\) composite exponents reduce to \(3\ell\)
+and \(\ell^2\), with positive return in the latter's
+top layer.
+
+If \(k\) grows, the initial layer cannot be pure, since
+its abundance would tend to 2 or more. It needs two
+terminals. If \(m\) is composite, the only way to have
+at most two additional terminal-bearing layers is
+\(m=\ell^2\). Both prime-power layers would then have
+one terminal, so both must be pure by the unary gap.
+Consecutive purity is impossible by the same test.
+Consequently \(m=1\) or \(m\) is prime, with both layers
+charged when \(m\) is prime.
+
 ### Unary paths from a Fermat seed
 
 Suppose \(a=k\) is a large power of two.
@@ -732,6 +836,65 @@ root, contradicting its order \(2a\). Thus the
 component containing this charged root must have a
 fork, independently of how many other components
 there are.
+
+### Allowing Wieferich transfer primes
+
+There is a second way to end a long pure run. All
+its nodes except possibly the last have residue 1
+modulo 3 because their unary successors do not
+supply 3. Thus every edge between these nodes has
+odd dyadic cost. It is enough to show that any
+reference cycle for the active denominator contains
+an even edge, or that its affine map translates
+nontrivially at an active prime as above.
+
+This extends the charged-unary exclusion to fixed
+\(D=3^u1093^v3511^w\). The orders at 1093 and 3511
+are 364 and 1755 respectively, and their valuations
+\(v_r(2^{\operatorname{ord}_r(2)}-1)\) are both 2.
+If either occurs to exponent \(f\ge2\) in the active
+denominator, then \(v_r(L)=f-2\), since neither
+prime divides the other orders. Translation at
+that prime then ends the run. With both exponents
+at most one, translation at 3 works when the active
+3-exponent \(e\) is at least 4, since
+\(v_3(1755)=3\). If 3511 is absent, any active
+\(e\ge1\) suffices because \(3\nmid364\). More
+generally an active 3 gives the same conclusion
+for any support whose other primes have orders
+prime to 3, even if they are Wieferich primes.
+
+The remaining active denominators involving 3511
+are \(3511\,3^e\) and \(1093\cdot3511\,3^e\)
+for \(0\le e\le3\). The [orbit check](erdos1052-fermat-wieferich-orbits.cpp)
+exhausts the reduced odd numerators for each
+denominator \(d\). It follows the permutation
+\(n\mapsto(n+d)/2^{v_2(n+d)}\) on odd reduced
+residues. Each cycle has an even edge, ruling out
+long pure runs for these eight denominators.
+
+The case with no active 3 and only 1093 in the
+nontrivial denominator can occur on a unary path
+whose first charged edge uses 1093. The first
+reference numerator is 1. Until a node spends 3,
+its reference numerator stays 1 modulo 3: the
+actual nodes are 1 modulo 3, the edge cost is odd,
+and the denominator and all odd multipliers are 1
+modulo 3. Since the order modulo each power of
+1093 is even, the orbit of any numerator \(n\) under
+multiplication by \(2^{-1}\) contains \(d-n\). The
+latter is even and is 0 modulo 3. Halving it until
+it is odd gives an odd orbit member 0 modulo 3,
+contradicting the reference invariant on a long
+pure run. Thus all pure runs remain bounded. The
+number of charged edges is bounded by the fixed
+transfer, giving the same terminal bound or forcing
+a fork in the charged component.
+
+```sh
+c++ -O3 -std=c++20 erdos1052-fermat-wieferich-orbits.cpp -o /tmp/erdos1052-fermat-wieferich-orbits
+/tmp/erdos1052-fermat-wieferich-orbits
+```
 
 ### Removing a simple seed root
 
@@ -864,6 +1027,57 @@ all five auxiliary primes satisfy the required order valuation
 and no node on that path equals either of these bases.
 The denominator after the first edge is divisible by
 \(3q\), so the argument bounds \(P\), again impossible.
+
+### Two early forks at four terminals
+
+Fix \(D=3^u\) and consider growing \(a=2^s\) with
+\(12\mid s\). With at most four binary terminals,
+a surviving binary forest has exactly two roots and
+two terminals in each component. Both first forks
+are within a bounded distance of their roots.
+
+With only one root, peeling would produce an odd
+index \(t=2^s-1\) divisible by \(4095=2^{12}-1\).
+For every divisor \(c\mid4095\) the layer with index
+\(t/c\) has a primitive prime of order \(2t/c\),
+whose size grows beyond the fixed transfer support.
+These are distinct simple seed roots and require
+more than four terminals. The same complementary
+index argument gives at least \(\tau(M)\) terminals
+in any unbounded fixed-transfer family with a
+fixed odd divisor \(M\) of its exponent, even if
+its dyadic part varies.
+
+Four roots would all be unary, including a root of
+residue 2 modulo 3, which is impossible by charged
+transport. With three roots there can only be one
+charged root, since each root of residue 2 modulo 3
+needs a fork and contributes two leaves. The other
+two components are unary, so their roots are 1
+modulo 11 by the cost-one argument. Hence 11 is a
+simple child at the charged root. With only two
+terminals in that component, a fixed child forces
+a bound by the same transport argument as above.
+
+With two roots and a one-plus-three split, the
+charged root has three terminals and the unary
+root forces both 11 and 19 as its immediate children.
+Together these consume at least two terminals.
+If there is another child, its subtree is unary,
+and regarding \(11\cdot19\) as part of the first odd
+multiplier gives the charged transport contradiction.
+If there is no other child, the seed root is bounded
+by the fixed transfer and the two fixed children.
+
+Thus the only possible split is two plus two. On
+the charged side, bounded pure runs and bounded
+charges force a fork at bounded depth. On the
+other side, if the first ten edges were unary,
+their cost-one recurrence would force its root
+to be 1 modulo 11. That would again force a fixed
+11 child on the two-terminal charged side and
+bound its root. The remaining two-fork case is
+open.
 
 ### A uniform abundance cap for powers of 3
 
