@@ -305,3 +305,79 @@ log abundance gap and the specified \(M\). The odd
 product restricted to bases at most \(H\) converges to
 a product below 2 with at least that gap, and the same
 uniform tail argument rules out mass at most \(M\).
+
+### Large exponents with a prescribed power of two
+
+Fix \(B\ge1\), \(s\ge0\), and \(M>0\). There are constants
+\(H,C\) such that, if \(a\) is sufficiently large and there
+are no repeated odd bases at most \(H\), then
+\[
+ \sum_{\substack{p\le(\log(3+a))^C\\p\ {\rm odd},\
+               e_p>p^B,\ 2^{s+1}\mid e_p}}\frac1p>M .
+ \tag{4}
+\]
+In particular this conclusion applies eventually to families
+whose least repeated odd prime tends to infinity.
+
+For the proof use the same ledger deletion on bases of
+exponent phase \(j=v_2(e_p)\le s\), counting the base rather
+than its full power. If \(q\) is an odd factor of
+\(p^{2^j}+1\), then \(q\mid p^{e_p}+1\). Each such base
+therefore consumes at least one unit of the seed-subtracted
+odd valuation at \(q\). The sum of the charges \(1/(p+1)\)
+of deleted bases, over all these phases, remains at most
+\(tD_\delta\).
+
+For retained bases in a dyadic block \(Z\), sieve out zero
+at every odd prime, and the roots of \(p^{2^j}+1\) at
+low-capacity primes as in (1). There are exactly \(2^j\)
+additional residues at primes \(q\equiv1\bmod 2^{j+1}\)
+and none at the other primes. All local densities are less
+than one. The argument for (1) gives the bound
+\[
+ \ll_s \frac{1}{\log Z}
+      \exp\!\left(-2^j
+          \sum_{\substack{q\in L_Z\\q\equiv1\bmod 2^{j+1}}}\frac1q
+          \right) + Z^{-1/2}
+ \tag{5}
+\]
+for the block charge. In fact the maximal number \(\nu\) of
+forbidden residues is bounded in terms of \(s\), so the
+Selberg error is \(O_s(z^{4+2\log_3(2^s+1)})\).
+Take \(z\) a sufficiently small fixed power of \(Z\) and
+use the same expected-log comparison to the Euler product.
+The extra local factor at a prime in the indicated progression
+is \((1-1/q)/(1-(2^j+1)/q)\ge\exp(2^j/q)\).
+
+Put \(U=(\log(3+a))^C\), and suppose the mass on the left of
+(4) is at most \(M\). Call bases with \(e_p>p^B\) and
+\(v_2(e_p)\le s\) the low-phase high-exponent bases.
+Up to their first crossing of reciprocal mass 1, each
+block has at most that mass 1 through its sieve cutoff
+\(Y(2Z+1)<Z\). This applies also to the block containing
+the crossing. Through \(\min(U,Y(2Z+1))\), all other
+primes except those counted in (4) and the low-phase
+high-exponent bases have \(e_p\le p^B\), and hence lie
+in \(L_Z\) for large \(Z\).
+
+Mertens' estimate in the fixed progression then gives
+\[
+ 2^j\sum_{\substack{q\in L_Z\\q\equiv1\bmod 2^{j+1}}}\frac1q
+ \ge \log\log\min(U,Y(2Z+1))-O_s(1)-2^s(M+1).
+\]
+Thus (5), summed as in (3), gives arbitrarily small
+combined charge for all phases \(j\le s\) through
+\(a^2\), or through the crossing block if it comes
+first. Choose \(t\) small, then \(H\) and \(C\) large,
+depending on \(B,s,M\). There is no initial low-phase
+mass through \(H\) by hypothesis. A crossing would use
+charge more than \(1/2\), since \(1/p\le2/(p+1)\) and
+the deleted bases were already included in the bound.
+Choose the total upper bound below \(1/2\) to rule this out.
+
+With no crossing, the argument covers all simple rows
+through \(a^2\) and makes their charge above \(H\) as
+small as required by the pure-forest gap. The other
+tails are bounded as in the proof of (3). The pure
+forest through \(H\) then contradicts the full
+abundance, proving (4).

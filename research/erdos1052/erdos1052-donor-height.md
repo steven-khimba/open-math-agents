@@ -102,3 +102,77 @@ factor above that row. This is a restriction on where the other
 valuation comes from. It does not bound the charge of the original
 height-gap rows, since their far supplies can come from repeated
 powers with negligible individual charge.
+
+## A cut by donor base and its exponent contribution
+
+For odd primes \(p,r\), define
+\(b_p(r)=v_p(r^{p-1}-1)\). If \(p\mid r^{e_r}+1\), put
+\(d=\operatorname{ord}_p(r)/2\). Then \(e_r/d\) is odd,
+\(2d\mid p-1\), and lifting the exponent twice gives
+\[
+ v_p(r^{e_r}+1)=v_p(r^d+1)+v_p(e_r)=b_p(r)+v_p(e_r).
+\]
+Indeed \(p\nmid d\), \(p\nmid r^d-1\) and
+\(p\nmid(p-1)/(2d)\). The first term depends only on the
+donor base. The sum of both terms is also an upper bound
+when \(p\nmid r^{e_r}+1\).
+
+For all sufficiently large \(B\), uniformly for odd primes
+\(p\le B^{1/4}\),
+\[
+ \sum_{\substack{r\le B\\r\text{ odd prime}}} b_p(r)
+ \le 7B/\log B.
+\tag{2}
+\]
+There are \(p-1\) solutions of \(u^{p-1}\equiv1\pmod{p^j}\),
+all units. Each of the \(p-1\) solutions modulo \(p\) lifts
+uniquely, since the derivative is nonzero modulo \(p\).
+For \(p^j\le\sqrt B\), Brun–Titchmarsh applied to these
+classes gives a total over \(j\) bounded by
+\(4B\sum_{j\ge1}p^{1-j}/\log B\le6B/\log B\).
+For \(p^j>\sqrt B\) use the bound \(B/p^j+1\) per class,
+and only \(j\le(p-1)\log B/\log p\) can contribute. The
+remaining sum is at most
+\(\tfrac32p\sqrt B+p^2\log B/\log p=o(B/\log B)\),
+uniformly for \(p\le B^{1/4}\). This proves (2).
+
+For a set of odd receiving primes \(P\subset[W,B^{1/4}]\)
+with \(W\ge3\), define
+\[
+ D(P,B)=\sum_{p\in P}(V_p-7B/\log B)_+\log p,
+ \qquad
+ J(P,B)=\sum_{\substack{r>B\\r\text{ odd base of }n}}
+               \sum_{\substack{p\in P\\ p\mid r^{e_r}+1}} b_p(r)\log p.
+\]
+Using the exact odd ledger and (2) at each \(p\) gives
+\[
+ D(P,B)\le J(P,B)+
+ \sum_{r\text{ odd base of }n}\sum_{p\in P}v_p(e_r)\log p,
+ \qquad e_r=v_r(n).
+\tag{3}
+\]
+The final term in (3) is at most
+\(\sum_{r:e_r\ge W}\log e_r\). If \(e_r\le F(a)\) for all
+odd bases and \(a=v_2(n)\), the dyadic row budget bounds this
+by \((a+1)\log F(a)\). It is zero when \(F(a)<W\).
+An unconditional bound for the same term is
+\((\log W)/(W\log3)\cdot\log n\), since \((\log u)/u\)
+decreases for \(u\ge W\) and \(e_r\log3\le e_r\log r\).
+Either upper bound can be used in (3).
+
+In the [high-valuation bands](erdos1052-receiving-columns.md#a-stronger-condition-from-the-full-incoming-ledger),
+write \(Y=Y(2Z+1)\), take \(B=Z/Y\), and let \(P\) be any
+of the high receiving primes in \([W,Y]\), where \(W\ge3\).
+Then \(Y\le B^{1/4}\) for sufficiently large \(Z\). Each
+such prime has \(V_p>tZ/[p(1+\log p)^\delta]\), so
+\(7B/\log B=o(V_p)\) uniformly for fixed \(t>0\) and
+\(0<\delta<1\). Consequently (3) bounds the total demanded
+weight \((1-o(1))\sum_{p\in P}V_p\log p\) by two terms.
+The base term uses only donor bases above \(Z/Y\), and
+a contribution through the exponent term uses donors with
+exponents at least \(W\). If the exponent term accounts
+for at least half the demand, then
+\(\log n\gg (W/\log W)\sum_{p\in P}V_p\log p\).
+The estimate permits large contributions to \(J(P,B)\)
+from very large bases, even when the number of rows is bounded
+by the dyadic budget.
