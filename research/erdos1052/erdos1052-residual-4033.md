@@ -200,6 +200,13 @@ and bound the remaining unknown base by deleting large simple
 suppliers. The numerical replay with six repeated bases excludes
 the two fixed-support thirds.
 
+The [1153 six-base certificate](erdos1052-residual-4033-sixth-73-1153.py)
+also raises the minimum for \((73,1153)\) to six. It first
+bounds the smaller of the two unknown repeated bases below 2500,
+then bounds the larger below 100000. Of 200,362 bounded supports,
+105 need a finer exponent check. Exact abundance and delivery of
+109 rule out all of them.
+
 The segmented replay extends generic candidate enumeration
 beyond the catalogue using an exact segmented prime sieve
 and direct enumeration of higher prime powers. It uses
@@ -676,4 +683,5 @@ python3 erdos1052-residual-4033-1093-support.py
 python3 erdos1052-residual-4033-ninth-1093.py --replay
 python3 erdos1052-residual-4033-757-prefixes.py --replay
 python3 erdos1052-residual-4033-sixth-73-1093.py --replay-frontier
+python3 erdos1052-residual-4033-sixth-73-1153.py
 ~~~
