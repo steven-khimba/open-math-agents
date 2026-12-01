@@ -48,10 +48,38 @@ def distribution(primes, absent, *, conditional_three_free=False):
     return masses
 
 
-def density(masses, lengths, mean, extra_risk):
-    margins = [(m, max(0, PROBABILITY_SCALE - ceiling(
-        PROBABILITY_SCALE * (extra_risk + mean * LOG_SCALE / m)))) for m in MARGINS]
-    numerator = sum(count * max(probability * lengths[i + m] for m, probability in margins)
+def split_three_free_distribution(primes, forbidden):
+    """Keep separate lower masses for avoiding or hitting a forbidden prime below the cutoff."""
+    avoiding = [PROBABILITY_SCALE] + [0] * MAX_BIN
+    hitting = [0] * (MAX_BIN + 1)
+    for p in primes:
+        if p >= PRIME_CUTOFF:
+            break
+        if p == 3:
+            continue
+        step = weight(p)
+        next_avoiding = [0] * (MAX_BIN + 1)
+        next_hitting = [0] * (MAX_BIN + 1)
+        for i in range(MAX_BIN + 1):
+            avoiding_previous = next_avoiding[i - step] if i >= step and p not in forbidden else 0
+            hitting_previous = next_hitting[i - step] if i >= step else 0
+            newly_hit = (p - 1) * avoiding[i - step] if i >= step and p in forbidden else 0
+            next_avoiding[i] = ((p - 1) * avoiding[i] + avoiding_previous) // p
+            next_hitting[i] = (p * ((p - 1) * hitting[i] + hitting_previous) + newly_hit) // p**2
+        avoiding, hitting = next_avoiding, next_hitting
+    return avoiding, hitting
+
+
+def density(masses, lengths, mean, extra_risk, *, additional=None):
+    def probability(risk, margin):
+        return max(0, PROBABILITY_SCALE - ceiling(
+            PROBABILITY_SCALE * (risk + mean * LOG_SCALE / margin)))
+
+    extra_lengths, extra_avoidance_risk = additional or ([0] * len(lengths), Fraction(0))
+    margins = [(m, probability(extra_risk, m), probability(extra_avoidance_risk, m))
+               for m in MARGINS]
+    numerator = sum(count * max(base * lengths[i + m] + extra * extra_lengths[i + m]
+                                for m, base, extra in margins)
                     for i, count in enumerate(masses) if count)
     return Fraction(numerator, PROBABILITY_SCALE**2 * LENGTH_SCALE)
 
@@ -59,6 +87,21 @@ def density(masses, lengths, mean, extra_risk):
 def interval_measure(gaps, factor, upper):
     return sum(max(Fraction(0), min(Fraction(b, 1000), upper) - factor * Fraction(a, 1000))
                for a, b in gaps)
+
+
+def additional_shaped_measure(base_gaps, shapes, intervals, factor):
+    def inflated(bounds, scale=Fraction(1), loss=Fraction(1)):
+        return intervals['union']([(Fraction(1), scale)] + [
+            (scale * factor * loss * Fraction(a, 1000), scale * Fraction(b, 1000))
+            for a, b in bounds
+        ])
+
+    remaining = [(Fraction(1), Fraction(2))]
+    for gaps, scale, loss in shapes:
+        remaining = intervals['intersection'](remaining, inflated(gaps, scale, loss))
+    baseline = inflated(base_gaps)
+    combined = intervals['union'](baseline + remaining)
+    return sum(b - a for a, b in combined) - sum(b - a for a, b in baseline)
 
 
 def main():
@@ -98,22 +141,46 @@ def main():
                                                             Fraction(4, 3))) for factor in factors]
     captured = sum(density(distribution(primes, forbidden - {p}), captured_lengths, mean, extra_risk) / p
                    for p in (5, 17, 257, 641, 65_537))
-    conditional_three_free = distribution(primes, frozenset(), conditional_three_free=True)
-    ternary_values = []
-    for budget, gaps in ((1, ternary['GAPS']), (2, ternary['TWO_THREE_GAPS'])):
+    one_gaps, two_gaps = ternary['GAPS'], ternary['TWO_THREE_GAPS']
+    pure_gaps = intervals['NO_THREE_GAPS']
+    one_shapes = (
+        (pure_gaps, Fraction(1), Fraction(258, 257)),
+        (pure_gaps, Fraction(6, 5), Fraction(1)),
+    )
+    two_shapes = (
+        (one_gaps, Fraction(1), Fraction(258, 257)),
+        (pure_gaps, Fraction(1), Fraction(18, 17)),
+        (one_gaps, Fraction(6, 5), Fraction(1)),
+    )
+    avoiding, hitting = split_three_free_distribution(primes, forbidden)
+    three_free = distribution(primes, frozenset(), conditional_three_free=True)
+
+    def ternary_density(gaps, shapes, valuation):
         lengths = [int(LENGTH_SCALE * interval_measure(gaps, factor, Fraction(2)))
                    for factor in factors]
-        ternary_values.append(Fraction(2, 3**(budget + 1)) * density(
-            conditional_three_free, lengths, mean, Fraction(0)))
+        extra = [int(LENGTH_SCALE * additional_shaped_measure(gaps, shapes, intervals, factor))
+                 for factor in factors]
+        multiplier = Fraction(2, 3**(valuation + 1))
+        base = multiplier * density(three_free, lengths, mean, Fraction(0))
+        refined = multiplier * (
+            density(hitting, lengths, mean, Fraction(0)) +
+            density(avoiding, lengths, mean, Fraction(0), additional=(extra, extra_risk))
+        )
+        return refined, base
 
-    combined = mandatory_three + upper_three + captured + sum(ternary_values)
+    one_three, one_three_base = ternary_density(one_gaps, one_shapes, 1)
+    two_three, two_three_base = ternary_density(two_gaps, two_shapes, 2)
+
+    combined = mandatory_three + upper_three + captured + one_three + two_three
     print(f'Mandatory simple 3 below 4/3: {float(mandatory_three):.4%}')
     print(f'Remaining intervals with simple 3: {float(upper_three):.4%}')
     print(f'Direct Fermat divisors: {float(captured):.4%}')
-    for budget, value in enumerate(ternary_values, start=1):
-        print(f'Exactly {budget} factors of 3: {float(value):.4%}')
+    print(f'Exactly one factor of 3: {float(one_three):.4%} (formerly {float(one_three_base):.4%})')
+    print(f'Exactly two factors of 3: {float(two_three):.4%} (formerly {float(two_three_base):.4%})')
     print(f'Certified combined density: {float(combined):.4%}')
-    assert combined > Fraction(293, 1_000)
+    assert one_three > Fraction(763, 10_000)
+    assert two_three > Fraction(192, 100_000)
+    assert combined > Fraction(3356, 10_000)
 
 
 if __name__ == '__main__':

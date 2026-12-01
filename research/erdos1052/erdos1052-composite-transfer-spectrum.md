@@ -410,6 +410,30 @@ Fermat-divisor primes congruent to 2 modulo 3 as above.
    most \(K(M)\). The remaining forest omits simple 3 and has
    at most one unit of return at 3. Use the existing 21
    one-return gaps with inflation \(K(M)\).
+
+   For even \(a\), let \(B_s\) be the part of \(F_s\) supported
+   on primes \(2\bmod3\). All but at most one prime-power factor
+   of \(B_s\) must appear directly in the transfer. Any exception
+   must be a prime to exponent one whose successor has valuation
+   one at 3. It supplies the sole unit of 3 in the binary forest.
+
+   If \(M\) avoids \(\mathcal B\), there is also a pure remainder.
+   For odd \(a\) the seed spends 3 directly, so the first deletion
+   already leaves a pure forest omitting 3. For even \(a\) the
+   simple-root product in the initial layer is 2 modulo 3 since
+   its direct repeated factors are all 1 modulo 3. Thus one
+   of its roots spends the sole unit at 3. At \(k=2\) it is
+   terminal 5, which contributes \(6/5\) and remains isolated
+   after deletion. At \(k=4,16\) the mandatory simple roots 17
+   and 65537 would spend two units at 3, which is impossible.
+   At \(k=8,32\) the root spending 3 is 257 or 641,
+   respectively. For \(k\ge64\) every initial root is at least
+   \(4k+1\ge257\) by the same order argument as in the first
+   class. Deleting the seed root spending 3 costs at most
+   another factor \(258/257\). Use the intersection of the pure
+   no-3 intervals at scale 1 with loss \(K(M)\,258/257\) and
+   at scale \(6/5\) with loss \(K(M)\). Take its union with the
+   one-return intervals.
 4. **Exactly two units at 3.** Write \(D=9M\) with \(3\nmid M\).
    The same deletion leaves at most two returns at 3. The
    [generalisable gap verifier](erdos1052-semiprime-three-intervals.py)
@@ -418,6 +442,21 @@ Fermat-divisor primes congruent to 2 modulo 3 as above.
    \([1.018,1.021)\), \([1.922,1.929)\) and \([1.937,2)\).
    The bound on unseen charged terminals is two reciprocal
    tails instead of one. No terminal cap is used.
+
+   When \(M\) avoids \(\mathcal B\), the same root deletion
+   reduces the budget further. For odd \(a\) at least one unit
+   was spent directly. At \(k=2\), terminal 5 spends one unit
+   and can be divided out at scale \(6/5\). At \(k=4,16\), the
+   roots 17 and 65537 spend both units. Deleting the root in
+   those cases leaves a pure no-3 forest at loss at most
+   \(18/17\) in addition to \(K(M)\). In the other even cases
+   at least one unit is spent at an initial root of size at
+   least 257. Deleting that root adds at most \(258/257\) to
+   the loss. Thus intersect the one-return intervals at scale
+   1 with loss \(K(M)\,258/257\), the pure no-3 intervals at
+   scale 1 with loss \(K(M)\,18/17\), and the one-return
+   intervals at scale \(6/5\) with loss \(K(M)\). Take the union
+   with the generic two-return intervals.
 
 ### Counting with the distribution of the charge
 
@@ -429,7 +468,7 @@ by the Chinese remainder theorem, with mass
 up to 2000, discarding the rest. After adding prime \(p\), the
 true bin masses satisfy
 \[
- p,C_i^{\rm new}=(p-1)C_i^{\rm old}+C_{i-w_p}^{\rm new},
+ pC_i^{\rm new}=(p-1)C_i^{\rm old}+C_{i-w_p}^{\rm new},
 \]
 with the second term omitted for negative indices or a prime
 required to be absent. Rounded-down scaled integers preserve
@@ -453,6 +492,26 @@ the bins themselves are disjoint. The fixed scaling \(D=cM\)
 contributes a density factor \(1/c\); for \(c=3,9\) also multiply
 by \(2/3\) and skip prime 3 in the distribution of \(M\).
 
+For \(v_3(D)=1,2\), split each bin for \(M\) into the mass \(C_i\)
+avoiding \(\mathcal B\) below \(P\) and the mass \(H_i\) hitting
+at least one such prime. When adding a forbidden prime \(p\),
+the avoiding mass becomes \((1-1/p)C_i\). The hitting mass
+obeys
+\[
+ H_i^{\rm new}=\frac{p-1}{p}H_i^{\rm old}
+ +\frac{H_{i-w_p}^{\rm new}}p
+ +\frac{p-1}{p^2}C_{i-w_p}^{\rm old}.
+\]
+The last term starts the first hit. A non-forbidden prime uses
+the ordinary recurrence separately on each mass. In the avoiding
+part count the generic intervals and the additional shaped
+intervals outside them separately, using the same tail margin.
+The extra intervals also need the union bound for a forbidden
+prime above \(P\). The hitting part uses only the generic
+intervals. Each bin chooses its best margin. The resulting
+contributions are 7.6468 percentage points for exactly one
+factor of 3 and 0.1922 points for exactly two.
+
 The [convolution certificate](erdos1052-transfer-density-convolution.py)
 rechecks the gaps and evaluates these four disjoint families
 at \(P=20000\). It counts the upper intervals in the first
@@ -461,7 +520,7 @@ exponent bounds on compact subintervals again exclude all but
 finitely many actual transfers there. Taking compact exhaustion
 and adding the disjoint lower bounds gives the displayed
 combined density among odd transfer values in dyadic blocks.
-The exact lower bound exceeds **29.30 percent**.
+The exact lower bound exceeds **33.56 percent**.
 
 ```sh
 python3 erdos1052-transfer-density-convolution.py
