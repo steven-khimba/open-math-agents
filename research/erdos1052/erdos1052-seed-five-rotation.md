@@ -259,6 +259,34 @@ The four remaining sorted endpoint triples modulo 128 are
 \[
 (1,1,77),\qquad (1,13,65),\qquad (13,97,97),\qquad (61,97,113).
 \]
-They remain open for a charge at position 15 or later.
+### Two complete exclusions using common exponent classes
+
+Use the common-exponent test even before the charge occurs.
+Each pure or weighted prefix restricts the possible residues
+of each endpoint modulo the auxiliary primes. Their products
+must agree with \((4^m+1)/5\) for the *same* exponent class
+at every prime. Test this by intersecting the permitted
+classes of \(m\), as in the coupled triple sieve.
+
+At each position, test all admissible charges from the
+uncharged prefixes that still have three growing arms.
+Continue the pure prefixes with the common-exponent filter,
+splitting off the first frozen arm as above.
+
+| Endpoint residues modulo 128 | Pure frontier ends at | Branches with two permanent freezes | Frozen pairs and final rejection | Held-arm waits and final rejection |
+| --- | ---: | ---: | ---: | ---: |
+| \((1,1,77)\) | 54 bits | 118 | 394 by 96 bits | 110 by 72 bits |
+| \((1,13,65)\) | 71 bits | 876 | 3,397 by 102 bits | 830 by 91 bits |
+
+After applying the common-exponent test, the direct charges
+and held-arm charges supply the remaining cases.
+
+| Endpoint residues modulo 128 | Charged pairs and final rejection | Charged triples and final rejection | Peak states in a triple replay |
+| --- | ---: | ---: | ---: |
+| \((1,1,77)\) | 486 by 82 bits | 130 by 121 bits | 1,277 |
+| \((1,13,65)\) | 4,100 by 110 bits | 937 by 131 bits | 508 |
+
+The two classes \((13,97,97)\) and \((61,97,113)\) remain
+open for a charge at position 15 or later.
 
 Run `python3 erdos1052-seed-five-rotation.py` in this directory.

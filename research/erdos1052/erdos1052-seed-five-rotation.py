@@ -13,6 +13,9 @@ PRIMES = WEIGHTED['PRIMES']
 NONZERO = WEIGHTED['NONZERO']
 extend = WEIGHTED['extend']
 endpoint_mask = WEIGHTED['endpoint_mask']
+multiply_masks = WEIGHTED['multiply_masks']
+members = WEIGHTED['members']
+seed_exponent_masks = lru_cache(maxsize=1)(WEIGHTED['exponent_masks'])
 UNIT_ENDING = extend(Arm(1, 0, NONZERO, 1), 1, 1)
 TWO_UNITS = extend(UNIT_ENDING, 2, 1)
 THREE_UNITS = extend(TWO_UNITS, 3, 1)
@@ -24,6 +27,7 @@ FOUR_UNITS = extend(THREE_UNITS, 4, 1)
 FIVE_UNITS = extend(FOUR_UNITS, 5, 1)
 REMAINING_MOD64 = {(1, 1, 13), (1, 33, 45), (13, 33, 33), (33, 49, 61), (45, 49, 49)}
 AFTER_EARLY_FREEZES_MOD64 = {(1, 1, 13), (13, 33, 33), (33, 49, 61)}
+MOD128_AFTER_EARLY_FREEZES = {(1, 1, 77), (1, 13, 65), (13, 97, 97), (61, 97, 113)}
 
 
 def is_frozen(arm):
@@ -34,35 +38,29 @@ def is_frozen(arm):
 def first_charge_prefixes(charge_position):
     states = {(UNIT_ENDING, TWO_UNITS, TWO_UNITS),
               (UNIT_ENDING, THREE_UNITS, THREE_UNITS)}
-    for position in range(4, charge_position + 1):
-        next_states = set()
-        for arms in states:
-            left, middle, right = (arm.shift for arm in arms)
-            parity = ((5 * left * middle * right + 1) >> position) & 1
-            for i, j in product((0, 1), repeat=2):
-                bits = (i, j, parity ^ i ^ j)
-                if position == charge_position:
-                    charge_choices = tuple(
-                        index for index, (arm, marked) in enumerate(zip(arms, bits, strict=True))
-                        if marked and (position - arm.last_marker) % 2 == 0
-                    )
-                else:
-                    charge_choices = (None,)
-                for charged_index in charge_choices:
-                    candidates = [
-                        extend(arm, position, 5 if index == charged_index else 1)
-                        if marked else arm
-                        for index, (arm, marked) in enumerate(zip(arms, bits, strict=True))
-                    ]
-                    if None in candidates:
-                        continue
-                    if charged_index is None:
-                        next_states.add(tuple(sorted(candidates)))
-                    elif sum(map(is_frozen, candidates)) < 2:
-                        charged = candidates.pop(charged_index)
-                        next_states.add((charged, *sorted(candidates)))
-        states = next_states
-    return states
+    for position in range(4, charge_position):
+        states = pure_triple_extensions(states, position)
+    return charged_triple_extensions(states, charge_position)
+
+
+def charged_triple_extensions(states, position):
+    next_states = set()
+    for arms in states:
+        left, middle, right = (arm.shift for arm in arms)
+        parity = ((5 * left * middle * right + 1) >> position) & 1
+        for i, j in product((0, 1), repeat=2):
+            bits = (i, j, parity ^ i ^ j)
+            for charged_index, (chosen, marked) in enumerate(zip(arms, bits, strict=True)):
+                if not marked or (position <= 22 and (position - chosen.last_marker) % 2):
+                    continue
+                candidates = [
+                    extend(arm, position, 5 if index == charged_index else 1) if marked else arm
+                    for index, (arm, marked) in enumerate(zip(arms, bits, strict=True))
+                ]
+                if None not in candidates and sum(map(is_frozen, candidates)) < 2:
+                    charged = candidates.pop(charged_index)
+                    next_states.add((charged, *sorted(candidates)))
+    return next_states
 
 
 def pair_with_frozen_shift(frozen_shift, first_arm, second_arm, start, precision):
@@ -95,42 +93,39 @@ def pair_with_frozen_shift(frozen_shift, first_arm, second_arm, start, precision
     raise AssertionError('The pair adjacent to the frozen shift survived.')
 
 
-def triple_with_fixed_charge(charged, first_pure, second_pure, start, precision):
-    all_exponents, masks_by_prime = WEIGHTED['exponent_masks'](2)
-    multiply_masks = WEIGHTED['multiply_masks']
-    members = WEIGHTED['members']
+@lru_cache(maxsize=131072)
+def endpoint_masks(arm):
+    return tuple(endpoint_mask(arm, i, p) for i, p in enumerate(PRIMES))
 
-    @lru_cache(maxsize=131072)
-    def arm_conditions(arm):
-        roots = tuple(endpoint_mask(arm, i, p) for i, p in enumerate(PRIMES))
-        return roots, is_frozen(arm)
 
-    @lru_cache(maxsize=131072)
-    def product_exponents(index, left, middle, right):
-        prime = PRIMES[index]
-        pair = multiply_masks(left, middle, prime)
-        possible = multiply_masks(pair, right, prime)
-        result = 0
-        for residue in members(possible):
-            result |= masks_by_prime[index].get(residue, 0)
-        return result
+@lru_cache(maxsize=131072)
+def product_exponents(index, left, middle, right):
+    _, masks_by_prime = seed_exponent_masks(2)
+    prime = PRIMES[index]
+    pair = multiply_masks(left, middle, prime)
+    possible = multiply_masks(pair, right, prime)
+    result = 0
+    for residue in members(possible):
+        result |= masks_by_prime[index].get(residue, 0)
+    return result
 
-    def compatible(arms):
-        conditions = tuple(map(arm_conditions, arms))
-        if sum(frozen for _, frozen in conditions) >= 2:
+
+def compatible_exponents(arms):
+    masks = tuple(map(endpoint_masks, arms))
+    exponents, _ = seed_exponent_masks(2)
+    for index, full in enumerate(NONZERO):
+        roots = sorted(arm[index] for arm in masks)
+        if not roots[0]:
             return False
-        exponents = all_exponents
-        for index, full in enumerate(NONZERO):
-            roots = sorted(masks[index] for masks, _ in conditions)
-            if not roots[0]:
-                return False
-            if full in roots:
-                continue
-            exponents &= product_exponents(index, *roots)
-            if not exponents:
-                return False
-        return True
+        if full in roots:
+            continue
+        exponents &= product_exponents(index, *roots)
+        if not exponents:
+            return False
+    return True
 
+
+def triple_with_fixed_charge(charged, first_pure, second_pure, start, precision):
     states = {(charged, *sorted((first_pure, second_pure)))}
     peak = 1
     for position in range(start, precision):
@@ -148,7 +143,8 @@ def triple_with_fixed_charge(charged, first_pure, second_pure, start, precision)
                            for arm, marked in zip(arms, bits, strict=True))
                 if a is not None and b is not None and c is not None:
                     candidates.add((a, *sorted((b, c))))
-        states = {candidate for candidate in candidates if compatible(candidate)}
+        states = {candidate for candidate in candidates
+                  if sum(map(is_frozen, candidate)) < 2 and compatible_exponents(candidate)}
         peak = max(peak, len(states))
         if not states:
             return position + 1, peak
@@ -353,8 +349,60 @@ def verify_remaining_mod128():
     for residues, expected in rejected.items():
         assert verify_early_freezes(residues, 6) == (*expected, (0, 0, 0), [])
     remaining = classes - rejected.keys()
-    assert remaining == {(1, 1, 77), (1, 13, 65), (13, 97, 97), (61, 97, 113)}
+    assert remaining == MOD128_AFTER_EARLY_FREEZES
     print('Remaining sorted endpoint residues modulo 128:', sorted(remaining), flush=True)
+
+
+def verify_mod128_class(residues, pure_depth, pair_summary, double_count,
+                        rescue_summary, charged_pair_summary, triple_summary):
+    states = {arms for arms in pure_triple_extensions(remaining_phase_shifts(), 6)
+              if tuple(sorted(-arm.shift % 128 for arm in arms)) == residues}
+    assert len(states) == 1
+    pair_results = []
+    doubles = 0
+    rescue_depths = []
+    charged_prefixes = set()
+    empty_depth = None
+    for position in range(7, pure_depth):
+        if position >= 15:
+            charged_prefixes.update((position, arms) for arms in charged_triple_extensions(states, position)
+                                    if compatible_exponents(arms))
+        next_states = set()
+        for arms in sorted(pure_triple_extensions(states, position)):
+            if not compatible_exponents(arms):
+                continue
+            frozen = sorted((arm for arm in arms if is_frozen(arm)),
+                            key=lambda arm: (frozen_only_at_five(arm), arm))
+            if not frozen:
+                next_states.add(arms)
+                continue
+            if sum(not frozen_only_at_five(arm) for arm in frozen) >= 2:
+                doubles += 1
+                continue
+            held = frozen[0]
+            remaining = list(arms)
+            remaining.remove(held)
+            pair_results.append(pair_with_frozen_shift(held.shift, *remaining, position + 1, pair_summary[1]))
+            if frozen_only_at_five(held):
+                depth, cases = charged_rescues(held, *remaining, position + 1, 15, rescue_summary[1])
+                rescue_depths.append(depth)
+                charged_prefixes.update((charge_position, candidate) for charge_position, candidate in cases
+                                        if compatible_exponents(candidate))
+        states = next_states
+        if not states:
+            empty_depth = position + 1
+            break
+    assert (empty_depth, rejection_summary(pair_results), doubles) == (pure_depth, pair_summary, double_count)
+    assert (len(rescue_depths), max(rescue_depths)) == rescue_summary
+    assert len(charged_prefixes) == charged_pair_summary[0] + triple_summary[0]
+
+    results_by_kind = {'pair': [], 'triple': []}
+    for position, arms in sorted(charged_prefixes):
+        kind, result = reject_prefix(arms, position + 1, charged_pair_summary[1], triple_summary[1])
+        results_by_kind[kind].append(result)
+    assert rejection_summary(results_by_kind['pair']) == charged_pair_summary
+    assert rejection_summary(results_by_kind['triple']) == triple_summary
+    print(f'Residues {residues} mod 128: rejected all branches.', flush=True)
 
 
 def verify():
@@ -401,6 +449,8 @@ def verify():
     assert verify_early_freezes((45, 49, 49)) == (7, (4, 63, 63), 1, [14, 19], (2, 34, 5), [])
     print('Residues (1,33,45) and (45,49,49) mod 64: rejected all branches.', flush=True)
     verify_remaining_mod128()
+    verify_mod128_class((1, 1, 77), 54, (394, 96, 62), 118, (110, 72), (486, 82, 37), (130, 121, 1277))
+    verify_mod128_class((1, 13, 65), 71, (3397, 102, 72), 876, (830, 91), (4100, 110, 83), (937, 131, 508))
 
 
 if __name__ == '__main__':
