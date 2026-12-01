@@ -7,7 +7,6 @@
 namespace {
 using Number = std::uint64_t;
 constexpr Number scale = 100'000'000;
-constexpr Number numerator = 841;
 constexpr Number denominator = 1000;
 constexpr Number modulus = 7 * 11 * 13 * 17 * 19 * 23;
 constexpr std::array primes = {7, 11, 13, 17, 19, 23};
@@ -17,6 +16,7 @@ Number ceil_divide(Number n, Number d) {
     return n / d + (n % d != 0);
 }
 
+template<Number numerator>
 bool verify(int phase, int blocks, const std::vector<int>& residues,
             const std::vector<int>& index) {
     std::array<Number, short_costs * 4 + 4> weights{};
@@ -74,9 +74,10 @@ bool verify(int phase, int blocks, const std::vector<int>& residues,
 } // namespace
 
 int main() {
-    constexpr Number n2 = numerator * numerator;
+    constexpr Number n2 = 841 * 841;
     constexpr Number d2 = denominator * denominator;
     static_assert(2 * n2 * n2 > d2 * d2);
+    static_assert(2ULL * 841 * 880 * 880 * 880 * 880 > d2 * d2 * denominator);
     std::vector<int> index(modulus);
     std::vector<int> residues;
     for (int r = 0; r < static_cast<int>(modulus); ++r) {
@@ -87,5 +88,6 @@ int main() {
             index[r] = static_cast<int>(residues.size());
         }
     }
-    return verify(1, 86, residues, index) && verify(3, 3, residues, index) ? 0 : 1;
+    return verify<841>(1, 86, residues, index) && verify<841>(3, 3, residues, index)
+        && verify<880>(3, 24, residues, index) ? 0 : 1;
 }

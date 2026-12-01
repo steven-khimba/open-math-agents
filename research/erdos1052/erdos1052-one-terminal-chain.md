@@ -276,6 +276,43 @@ also removes the bound on the bases when $a\ge10$ and there
 are exactly two terminals: if there are exactly two repeated
 odd primes, both are forced at most 1500.
 
+## Gap prefixes that cannot recur
+
+Let \(q_{i+1}=2^{u_i}q_i-1\) be an infinite chain of odd
+primes, with every \(u_i\ge1\). Fix any tail, write its first
+prime as \(p\), and reduce its gap word \((u_0,u_1,\ldots)\)
+modulo \(d=\operatorname{ord}_p(2)\). Some finite prefix of
+this reduced word has no second occurrence within the tail.
+
+To prove this, let \(g_n\) be the affine map on
+\(\mathbb F_p\) obtained by composing the first \(n\) steps,
+each of the form \(x\mapsto2^{u_i}x-1\). These maps belong
+to a finite group. For \(L\ge1\) let \(H_L\) consist of
+the maps \(g_n\) at positive positions \(n\) where the
+next \(L\) reduced letters match the initial \(L\) letters.
+If every prefix recurs, these nested finite sets are
+nonempty, so \(H=\bigcap_{L\ge1}H_L\) is nonempty.
+
+For \(g,h\in H\) and any \(L\), first choose a positive
+return position \(m\) for \(h\) at length \(L\). Then
+choose a positive return position \(n\) for \(g\) at
+length \(m+L\). The block starting at \(n\) repeats the
+first \(m\) affine steps, followed by the same \(L\)
+letters seen at \(m\). Thus \(n+m\) is a return at
+length \(L\), and \(g_{n+m}=h g\). It follows that
+\(h g\in H\). Every nonempty finite subsemigroup of a
+group contains the identity, by taking positive powers
+of one of its elements. Some positive \(n\) therefore has
+\(g_n=1\), which implies \(q_n\equiv p\equiv0\pmod p\).
+Since the chain is strictly increasing, \(q_n\) is composite.
+
+In particular, no prime chain has an eventually uniformly
+recurrent gap word, meaning one in which every finite block
+occurs with bounded gaps. The same proof applies to ordinary
+prefix recurrence after reduction modulo \(d\), even when
+the unreduced gap word uses unbounded step sizes. It leaves
+open products of pure tails whose prefixes do not recur.
+
 ## Restrictions on the infinite chains
 
 In an infinite unary prime chain $q_{i+1}=2^{u_i}q_i-1$,
@@ -387,6 +424,21 @@ product set therefore has Hausdorff dimension at most
 \(4\log_2(1000/841)<1\), with the same conclusion for
 finite initial forests and bounded-transfer limits
 having four binary terminals.
+
+The same certificate at \(x=880/1000\) gives peak row sum
+\(61367957/10^8\) after 24 steps in class 3. Thus an
+individual class 3 tail has dimension at most
+\(\log_2(1000/880)\) by the same covering count. For five
+tails of which at least four are class 3, use the sharper
+bound on those four and the original bound on the other.
+The product set has dimension at most
+\[
+4\log_2(1000/880)+\log_2(1000/841)<1.
+\]
+The strict inequality is equivalent to the integer check
+\(2\cdot841\cdot880^4>1000^5\). This covers five tails
+with the stated class restriction and still leaves
+membership of a fixed rational target open.
 
 ```sh
 c++ -O3 -std=c++20 erdos1052-four-path-cover.cpp -o /tmp/erdos1052-four-path-cover
