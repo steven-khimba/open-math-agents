@@ -1,4 +1,4 @@
-"""Exclude the fourth components 233641 and 233881 after (73, 757, 1753)."""
+"""Exclude selected fourth components after (73, 757, 1753)."""
 
 from argparse import ArgumentParser
 from collections import Counter
@@ -10,6 +10,8 @@ from runpy import run_path
 ADDITIONAL_FLOORS = {
     233641: {197: 5, 593: 5},
     233881: {11: 9, 10631: 3},
+    233941: {53: 9, 2207: 5},
+    234193: {19: 9, 6163: 5},
 }
 
 

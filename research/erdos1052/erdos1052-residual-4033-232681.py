@@ -37,7 +37,7 @@ def certify_successor_factors(trial_factor):
 
 def verify_shape(fourth):
     prefix = (73, 757, 1753, fourth)
-    new_base = {232681: 116341, 232741: 116371, 233161: 1597, 233437: 116719}[fourth]
+    new_base = {232681: 116341, 232741: 116371, 233161: 1597, 233437: 116719, 233917: 116959}[fourth]
     base_floors = {37: 3, 109: 4, 379: 2, 877: 2, new_base: 2}
     directory = Path(__file__).parent
     residual = run_path(str(directory / 'erdos1052-residual-4033.py'))
@@ -118,7 +118,7 @@ def verify_shape(fourth):
         for p in extra:
             can_be_simple = p >= low and allowed(p) and len(factors(p + 1).keys() - known - extra - {2}) <= free
             extended[p] = 1 if can_be_simple else 2
-        if fourth == 233437:
+        if fourth in (233437, 233917):
             for p, exponent in extended.items():
                 if p == base:
                     continue
@@ -150,15 +150,21 @@ def verify_shape(fourth):
                 roots = factors(w)
                 if len(roots) != 1 or not roots.keys().isdisjoint(bases):
                     continue
-                assert fourth == 233437
+                assert fourth in (233437, 233917)
                 active_bases = bases | roots.keys()
-                low_phases = ({41, 1721441}, {17, 97}, {1601})
-                assert all(not phase <= active_bases for phase in low_phases)
+                low_phases = {4: {41, 1721441}, 8: {17, 97}, 16: {1601}}
+                # The exponent is divisible by four. Below each successive
+                # multiple of 32, the smaller phases need extra support.
+                floor = extended[109]
+                first_compatible = next(
+                    e for e in range(4 * ((floor + 3) // 4), floor + 32, 4)
+                    if e % 32 == 0 or low_phases[e & -e] <= active_bases
+                )
                 recipients = sum(p % 109 == 1 for p in active_bases)
                 supplied = 1 + sum(valuation(p + 1, 109) for p in (*prefix, w))
                 supplied += sum(valuation(p**108 - 1, 109) + recipients
                                 for p in extended.keys() - {109} if can_return_109(p))
-                assert supplied < 32, (base, w, supplied)
+                assert supplied < first_compatible, (base, w, supplied, first_compatible)
         floors[base] = valuation(value, base) + 1
     cap = bound(floors)
     assert target > cap
@@ -274,6 +280,10 @@ def verify_shape(fourth):
     relative = target / (cap * simple_loss * abundance(power_cutoff))
     assert relative > 1
     upper = maximum_for(relative)
+    if fourth == 233917:
+        # Neither forced successor at exponent four of 877 can be simple.
+        # They fall outside the small and the large simple intervals.
+        assert 7057 < low <= upper < 41912953 < horizon
     segment = bytearray(b'\x01') * (upper - low + 1)
     for prime in (2, *primes_below(isqrt(upper) + 1)):
         offset = max(prime**2, ((low + prime - 1) // prime) * prime) - low
@@ -336,11 +346,11 @@ def verify(fourth=232681):
         run_path(str(remaining))['verify'](floors)
     else:
         remaining = Path(__file__).with_name('erdos1052-residual-4033-232681-two.py')
-        run_path(str(remaining))['verify'](fourth)
+        run_path(str(remaining))['verify'](fourth, verified_floors=floors if fourth == 233917 else None)
 
 
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--fourth', type=int, choices=(232681, 232741, 233161, 233437), default=232681)
+    parser.add_argument('--fourth', type=int, choices=(232681, 232741, 233161, 233437, 233917), default=232681)
     args = parser.parse_args()
     verify(args.fourth)

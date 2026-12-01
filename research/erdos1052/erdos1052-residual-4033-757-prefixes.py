@@ -122,6 +122,11 @@ def verify_two_slot_prefix(prefix, residual, factor_counts, primes_below, could_
                     required[base] = valuation(value, base) + 1
         elif len(extras) > 2 or (len(extras) == 2 and abundance(value) * prod(map(abundance, powers)) < target):
             required[base] = valuation(value, base) + 1
+    if prefix == (73, 841, 1453, 54517, 45244117):
+        local = run_path(str(Path(__file__).with_name('erdos1052-residual-4033-841-45244117.py')))
+        required.update(local['verify_low_power'](
+            prefix, residual, factor_counts, primes_below, could_be_prime,
+        ))
     print(f'{prefix} after minimum-power tests: {required}', flush=True)
 
     repeat_cap = prod(abundance(least_power(p, e, low)) for p, e in required.items())
@@ -240,6 +245,7 @@ def main():
     exclusions = {
         757: frozenset((73, 757, 1753, fourth) for fourth in (232597, 232633, 232753, 232801, 233173)),
         733: frozenset((73, 733, 1933, 70501, fifth) for fifth in (109528213, 136522993)),
+        841: frozenset(((73, 841, 1453, 54517, 45244117),)),
         877: frozenset(((73, 877, 1381, 32041, 28100833),)),
     }
     for certified in exclusions.values():
@@ -266,16 +272,13 @@ def main():
         certified = exclusions.get(second, frozenset())
         if second == 757:
             three_slot = run_path(str(directory / 'erdos1052-residual-4033-232681.py'))
-            for fourth in (232681, 232741, 233161, 233437):
+            for fourth in (232681, 232741, 233161, 233437, 233917):
                 three_slot['verify'](fourth)
                 certified = certified | {(73, 757, 1753, fourth)}
             six_supports = run_path(str(directory / 'erdos1052-residual-4033-233641.py'))
             for fourth in six_supports['ADDITIONAL_FLOORS']:
                 six_supports['verify'](fourth)
                 certified = certified | {(73, 757, 1753, fourth)}
-            fifth = run_path(str(directory / 'erdos1052-residual-4033-233917-40711861.py'))
-            fifth['verify']()
-            certified = certified | {(73, 757, 1753, 233917, 40711861)}
         if second == 997:
             local = run_path(str(directory / 'erdos1052-residual-4033-73-997-39601.py'))
             local['verify']()

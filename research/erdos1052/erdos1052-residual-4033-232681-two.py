@@ -1,4 +1,4 @@
-"""Exclude two unforced repeated bases at the fourths 232681, 232741, and 233161."""
+"""Exclude two unforced repeated bases after selected fourth components."""
 
 from bisect import bisect_right
 from collections import Counter
@@ -20,8 +20,10 @@ def integer_root(value, exponent):
     return low
 
 
-def verify(fourth=232681):
-    assert fourth in (232681, 232741, 233161)
+def verify(fourth=232681, *, verified_floors=None):
+    if not __debug__:
+        raise RuntimeError('Run without Python -O so the certificate assertions are checked.')
+    assert fourth in (232681, 232741, 233161, 233917)
     supplies_73 = fourth == 233161
     directory = Path(__file__).parent
     residual = run_path(str(directory / 'erdos1052-residual-4033.py'))
@@ -69,47 +71,54 @@ def verify(fourth=232681):
     def bound(exponents):
         return prod(abundance(least_power(p, e, cutoff)) for p, e in exponents.items())
 
-    # Certify the raised floors directly. If a candidate power forces two
-    # or three extra bases, assign the best possible abundances to them.
-    # Any remaining free component must be a supported prime, or outside
-    # the computed interval. A forced extra below the low bound cannot be
-    # simple and must receive a repeated power.
-    for base in (877, 109, fourth_base, 379, 37):
-        value = least_power(base, floors[base], cutoff)
-        extra = factor_counts(value + 1).keys() - known - {2}
-        assert len(extra) in (2, 3)
-        free = 3 - len(extra)
-        enlarged = floors.copy()
-        for p in extra:
-            can_be_simple = p >= cutoff and allowed(p) and len(factor_counts(p + 1).keys() - known - extra - {2}) <= free
-            enlarged[p] = 1 if can_be_simple else 2
-        cap = abundance(value) * bound({p: e for p, e in enlarged.items() if p != base})
-        if free == 0:
-            if cap >= target:
-                # All slots are spoken for. Below the search limit,
-                # every successor factor must belong to this support.
-                visible = enlarged.keys() | set(prefix)
-                minima = []
-                for p, e in enlarged.items():
-                    if p == base:
-                        continue
-                    power = least_power(p, e, cutoff)
-                    while power < 10**15 and factor_counts(power + 1).keys() - visible - {2}:
-                        power = least_power(p, valuation(power, p) + 1, cutoff)
-                    minima.append(power)
-                cap = abundance(value) * prod(map(abundance, minima))
-            assert cap < target, (fourth, base)
-        else:
-            relative = target / cap
-            assert relative > 1
-            first = max(cutoff, (1 / (target / abundance(value) - 1)).__ceil__())
-            last = (1 / (relative - 1)).__floor__()
-            bases = enlarged.keys() | set(prefix)
-            assert all(len(factor_counts(w)) != 1 or not factor_counts(w).keys().isdisjoint(bases)
-                       for w in smooth_values(first, last, bases)), base
-        floors[base] = valuation(value, base) + 1
-    assert floors == {37: 8, 109: 5 if supplies_73 else 9, 379: 5, 877: 4,
-                      fourth_base: {232681: 3, 232741: 5, 233161: 4}[fourth]}
+    if fourth == 233917:
+        # The shape replay already excluded the low powers, including
+        # their last free components by a support-specific return bound.
+        assert verified_floors == {37: 6, 109: 5, 379: 5, 877: 4, 116959: 3}
+        floors = verified_floors
+    else:
+        assert verified_floors is None
+        # Certify the raised floors directly. If a candidate power forces two
+        # or three extra bases, assign the best possible abundances to them.
+        # Any remaining free component must be a supported prime, or outside
+        # the computed interval. A forced extra below the low bound cannot be
+        # simple and must receive a repeated power.
+        for base in (877, 109, fourth_base, 379, 37):
+            value = least_power(base, floors[base], cutoff)
+            extra = factor_counts(value + 1).keys() - known - {2}
+            assert len(extra) in (2, 3)
+            free = 3 - len(extra)
+            enlarged = floors.copy()
+            for p in extra:
+                can_be_simple = p >= cutoff and allowed(p) and len(factor_counts(p + 1).keys() - known - extra - {2}) <= free
+                enlarged[p] = 1 if can_be_simple else 2
+            cap = abundance(value) * bound({p: e for p, e in enlarged.items() if p != base})
+            if free == 0:
+                if cap >= target:
+                    # All slots are spoken for. Below the search limit,
+                    # every successor factor must belong to this support.
+                    visible = enlarged.keys() | set(prefix)
+                    minima = []
+                    for p, e in enlarged.items():
+                        if p == base:
+                            continue
+                        power = least_power(p, e, cutoff)
+                        while power < 10**15 and factor_counts(power + 1).keys() - visible - {2}:
+                            power = least_power(p, valuation(power, p) + 1, cutoff)
+                        minima.append(power)
+                    cap = abundance(value) * prod(map(abundance, minima))
+                assert cap < target, (fourth, base)
+            else:
+                relative = target / cap
+                assert relative > 1
+                first = max(cutoff, (1 / (target / abundance(value) - 1)).__ceil__())
+                last = (1 / (relative - 1)).__floor__()
+                bases = enlarged.keys() | set(prefix)
+                assert all(len(factor_counts(w)) != 1 or not factor_counts(w).keys().isdisjoint(bases)
+                           for w in smooth_values(first, last, bases)), base
+            floors[base] = valuation(value, base) + 1
+        assert floors == {37: 8, 109: 5 if supplies_73 else 9, 379: 5, 877: 4,
+                          fourth_base: {232681: 3, 232741: 5, 233161: 4}[fourth]}
 
     # The low exponent phases at 109 constrain which optional bases can
     # return 109. All fixed vertices are unavailable as primitive-factor
@@ -130,7 +139,15 @@ def verify(fourth=232681):
     assert {17, 19, 41, 89, 97, 439, 1601, 7057, 10529, 1721441, 41912953, 103308219233}.isdisjoint(known)
 
     base_cutoff = 10_000_000_000
-    assert max(7057, 41912953) < cutoff < base_cutoff < 103308219233
+    assert cutoff < base_cutoff < 103308219233
+    if fourth == 233917:
+        # If 41912953 were simple, it would force two further repeated
+        # bases alongside 7057, exceeding the two optional bases.
+        assert factor_counts(41912954) == {2: 1, 229: 1, 91513: 1}
+        assert max(7057, 229, 91513) < cutoff < 41912953 < base_cutoff
+        assert {7057, 229, 91513}.isdisjoint(known)
+    else:
+        assert max(7057, 41912953) < cutoff
     assert (103308219233 + 1) % 3 == 0
     assert support['upper_baseline'](base_cutoff) == 5
     # Valuations two and three at 109 fix the optional support to
@@ -151,6 +168,12 @@ def verify(fourth=232681):
         assert max(17, 47, 1601, 1721441) < cutoff
         assert 8 - 1 == 7 and 12 - 1 >= 7 and 32 - 1 - 3 * (5 + 3) == 7
         horizon = 2 * 109**7 - 1
+    elif fourth == 233917:
+        # Exponent eight at 109 requires two non-returning bases and
+        # leaves at least seven returns to the later simple.
+        assert 8 - 1 == 7 and 12 - 1 >= 7
+        assert 32 - 1 - 2 * (5 + 1) >= 7 and 32 - 1 - (5 + 2) >= 7
+        horizon = 2 * 109**7 - 1
     else:
         # At exponent 32 or higher, the primitive-factor budget allows
         # one lift per repeated supplier if both return, or at most two
@@ -161,10 +184,8 @@ def verify(fourth=232681):
 
     # At exponent eight, 37 forces an optional base above base_cutoff.
     # At exponent four, 877 fixes both optional bases as 7057 and 41912953.
-    for p in (7057, 41912953):
-        assert p < cutoff
     assert bound(floors | {7057: 2, 41912953: 2}) * abundance(horizon) < target
-    generic = {**floors, 37: 9, 877: 5}
+    generic = {**floors, 37: 7 if fourth == 233917 else 9, 877: 5}
     generic_cap = bound(generic)
     relative = target / (generic_cap * abundance(horizon))
     assert relative > 1
@@ -263,7 +284,7 @@ def verify(fourth=232681):
             # Neither 37 nor 877 can have an odd exponent without 19
             # or 439 respectively. Any low phase at 109 needs 1601,
             # since the other low-phase pairs are below base_cutoff.
-            improved = {**large_generic, 37: 9 if smaller == 19 else 16,
+            improved = {**large_generic, 37: generic[37] if smaller == 19 else 16,
                         877: 5 if smaller == 439 else 8, 109: 16 if smaller == 1601 else 32}
             cap = bound(improved) * abundance(base_cutoff**2)
         ratio = remaining / cap
