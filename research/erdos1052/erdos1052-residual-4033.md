@@ -165,8 +165,9 @@ possibilities after 67 and also \((73,1297)\),
 \((73,967)\), \((73,787)\), \((73,691)\) and \((73,631)\).
 The five-base replay with
 a segmented cap of 250 million also excludes \((73,1201)\)
-in 6,959,529 prefix states. With a cap of 700 million it
-excludes \((73,1153)\) in 23,231,755 prefix states.
+in 6,959,529 prefix states. With a cap of 300 million it
+excludes \((73,1033)\) in 22,280,934 prefix states, and with
+a cap of 700 million it excludes \((73,1153)\) in 23,231,755.
 At this stage the least residual component is 73 or 121.
 
 The third-component replay initially leaves 25 triples
@@ -181,9 +182,9 @@ The strengthened fourth replay closes every continuation
 of \((121,241)\) and every third component after \((121,157)\)
 except 1093. The final replay below closes this last branch
 after 121. The six-base replay also excludes \((73,1093)\),
-leaving the following 13 second components after 73.
+leaving the following 12 second components after 73.
 \[
-541,547,577,613,661,673,733,757,823,841,877,997,1033 .
+541,547,577,613,661,673,733,757,823,841,877,997 .
 \]
 
 Within \((73,757)\), the
