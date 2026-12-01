@@ -107,134 +107,247 @@ leaves at least \(\delta\log a-O_S(1)\) after the
 
 ## Counting only the vertices that transfer odd factors
 
-Let (m) be the number of simple vertices with (A_v>1), in the
-notation of the successor expansion. Partition these vertices into
-ancestry chains of lengths (m_1,ldots,m_k), each ordered from
-ancestor to descendant. Set
-[
-  H=prod_{j=1}^k(1+m_j).
-]
-The empty partition has (H=1). In (1), (2^N) can be replaced
-by (H), as can the exponents in the varying-support and odd-origin
-bounds below. The singleton partition gives (H=2^m).
+Let \(m\) count the simple vertices with \(A_v>1\), in the notation
+of the successor expansion. Partition them into ancestry chains of
+lengths \(m_1,\ldots,m_k\), ordered from ancestor to descendant, and
+set \(H=\prod_{j=1}^k(1+m_j)\). The empty partition has \(H=1\).
+The estimate (1) holds with exponent \(H\), as do the varying-support
+and odd-origin estimates below. Singleton chains give \(H=2^m\).
 
-Each term of the expansion chooses the multiplier (2^{b_v}A_v)
-at an included vertex (v), or chooses (-1) and ends that branch.
-An included vertex therefore has all its ancestors included. Its odd
-monomial is the origin multiplier (A_0) times the product of (A_v)
-over the included vertices with (A_v>1). In any chain the included
-vertices form a prefix, which allows at most (H) distinct odd
-monomials. The subtracted constant contributes at most one more,
-hence (t-1le H). The coefficient estimate
-(Cle(2^N+1)2^B) still uses the total number of raw terms.
-Since (Nle B), it still gives (log(tC)=O(B+1)).
+An expansion term either chooses \(2^{b_v}A_v\) at a visited vertex
+\(v\), or chooses \(-1\) and ends the branch. Consequently every
+included vertex has all its ancestors included. Its odd monomial is
+\(A_0\) times the product of \(A_v\) over the included transfer sites.
+The included vertices in each chain form a prefix, which gives at
+most \(H\) odd monomials. Allowing the subtracted constant gives
+\(t-1\le H\). The coefficient bound \(C\le(2^N+1)2^B\) uses the raw
+term count, so \(\log(tC)=O(B+1)\) since \(N\le B\).
 
-If (ell>0) vertices with (A_v>1) have no proper descendant
-with (A_u>1), assign each of the (m) vertices to one such
-descendant, allowing assignment to itself. Each assignment class
-forms a chain, so the arithmetic-geometric mean inequality gives
-[
- Hle (1+m/ell)^ell.
-]
-At fixed (S) and bounded (mle m_0), this proves
-(B+1gg_{S,m_0}a/(1+log a)^{2^{m_0}}), regardless of the
-number of simple vertices with (A_v=1). For fixed (S) and
-(0<delta<1), a family with (Ble a^{1-delta}) must have
-(Hgg_{S,delta}log a/loglog a). Thus
-[
- mgelog_2log a-log_2loglog a-O_{S,delta}(1).
-]
-If also (ellle L) for a fixed positive integer (L), the bound
-(Hle(1+m)^L) gives
-(mgg_{S,delta,L}(log a/loglog a)^{1/L}).
+Let \(\ell>0\) count the transfer sites with no proper descendant
+that is a transfer site. Assign each of the \(m\) sites to one such
+descendant, allowing assignment to itself. These classes are chains,
+so arithmetic-geometric mean gives \(H\le(1+m/\ell)^\ell\).
+At fixed \(S\) and bounded \(m\le m_0\) the estimate becomes
+\(B+1\gg_{S,m_0}a/(1+\log a)^{2^{m_0}}\).
+If \(B\le a^{1-\delta}\) for fixed \(0<\delta<1\), then
+\(H\gg_{S,\delta}\log a/\log\log a\). Thus
+\[
+ m\ge\log_2\log a-\log_2\log\log a-O_{S,\delta}(1).
+\]
+If also \(\ell\le L\) for a fixed positive integer \(L\), the bound
+\(H\le(1+m)^L\) gives
+\(m\gg_{S,\delta,L}(\log a/\log\log a)^{1/L}\).
 
 ## One transfer site on a path
 
-Suppose there is exactly one simple vertex with (A_v>1).
-Let (D_1=A_v), so (D=D_0D_1) with (D_0=A_0).
-Let (P) be the total dyadic cost of the simple vertices
-off the path from this vertex to its root. Those vertices
-form subtrees with no repeated transfer, whose root product
-(J) satisfies (Jle 2^P) by successor cancellation.
+Suppose there is exactly one simple vertex with \(A_v>1\).
+Let \(D_1=A_v\), so \(D=D_0D_1\) with \(D_0=A_0\).
+Let \(P\) be the total dyadic cost of the simple vertices off the
+path from this vertex to its root. Those vertices form subtrees
+with no repeated transfer, whose root product \(J\) satisfies
+\(J\le 2^P\) by successor cancellation.
 
-Fold the off-path subtrees into the multipliers along the path
-and at the origin. Nested substitution of the path successors
-gives
-[
- 2^a+1=D_0(U D_1-V),qquad U=2^{B-P}J,qquad 0<V<U.
-]
+Folding these subtrees into the multipliers along the path and at the
+origin gives
+\[
+ 2^a+1=D_0(U D_1-V),\qquad U=2^{B-P}J,\qquad 0<V<U.
+\]
 To see the last inequality, expand the subtractions by one at
-the simple vertices on the path. After dividing by (U) their
-sum is bounded by the initial segment of the geometric series
-(sum_{jge1}2^{-j}=1), since each simple multiplier is at
-least two. Thus
-[
- 0<1-rac{2^a}{UD}
-    =rac{D_0V+1}{UD}lerac{2}{D_1}.
-]
-Apply Matveev to the logarithm of (UD/2^a), using the
-fixed primes in (S), the base 2 and the integer (J) of
-logarithmic height at most (Plog2). The coefficients are
-(O_S(a+1)), and comparison with the displayed upper bound
-for (D_1>4) gives
-[
- log D_1ll_S(1+P)(1+log a).
-]
-The bounded case (D_1le4) satisfies the same estimate.
-Also (D_0ll_S a): for each (qmid D_0) the least
-positive (h) with (2^hequiv-1mod q) divides (a),
-with (a/h) odd and (q
-mid h). Lifting the exponent
-gives (v_q(2^a+1)=v_q(2^h+1)+v_q(a)). The product
-of the terms (q^{v_q(a)}) divides (a).
-Using (B=a-lfloorlog_2 D
-floor) now gives
-[
- Bge a-O_S((1+P)(1+log a)).
-]
-In particular a single path ending at its only simple
-transfer site uses (Bge a-O_S(log a)), even when
-the path has unbounded length.
+the simple vertices on the path. After dividing by \(U\) their sum
+is bounded by the initial segment of the geometric series
+\(\sum_{j\ge1}2^{-j}=1\), since each simple multiplier is at least two.
+Thus
+\[
+ 0<1-\frac{2^a}{UD}
+    =\frac{D_0V+1}{UD}\le\frac{2}{D_1}.
+\]
+In the logarithm of \(UD/2^a=JD/2^{a-B+P}\), combine the
+coefficients of \(\log 2\) before applying Matveev. Since
+\(a-B=\lfloor\log_2 D\rfloor\), all coefficients are
+\(O_S(1+P+\log D)\), and \(J\) has log height at most \(P\log 2\).
+Comparison with the error bound when \(D_1>4\) gives
+\[
+ \log D_1\ll_S(1+P)\log(2+P+\log D).
+\]
+The bounded case \(D_1\le4\) satisfies the same estimate.
+For bounded \(P\), this implies
+\(\log D_1=O_{S,P}(\log(2+\log D_0))\) by absorbing
+the contribution of \(\log D_1\) inside the outer logarithm.
+
+Also \(D_0\ll_S a\). For each \(q\mid D_0\), the least positive
+\(h\) with \(2^h\equiv-1\bmod q\) divides \(a\), with \(a/h\)
+odd and \(q\nmid h\). Lifting the exponent gives
+\(v_q(2^a+1)=v_q(2^h+1)+v_q(a)\), and
+\(\prod_{q\mid D_0}q^{v_q(a)}\) divides \(a\).
+For bounded \(P\) it follows that
+\(B\ge a-O_{S,P}(1+\log a)\), even when the path has
+unbounded length. If \(D_0\) is bounded as well, then \(D\) is bounded.
+
+## Removing the path above a transfer subtree
+
+Suppose all simple vertices with \(A_v>1\) lie in one
+subtree headed by a simple prime \(p\). Let \(L\) be the
+dyadic cost strictly above \(p\) on the path from \(p\)
+to its binary root. Write \(b=B-L\) for the remaining cost,
+put \(A=a-L\), and write \(D=D_0D_*\), where \(D_0=A_0\)
+is the direct transfer and \(D_*\) is the transfer from the
+subtree. Assume \(D_*>1\). With \(H\) the chain product of
+the simple transfer sites as above,
+\[
+ \log D_*\ll_S (b+1)\bigl(K_S(1+\log A)\bigr)^{H-1}.
+ \tag{2}
+\]
+Here \(A\ge1\) since \(a=B+\lfloor\log_2 D\rfloor\).
+
+Let \(Q\) be the product of the binary forest's other
+roots. Folding in the pure subtrees beside the path writes
+its root as \(2^LJp-V\), where \(J\) is the product of their
+roots and \(0\le V<2^LJ\), by the same geometric bound as
+for one transfer site. Both \(Q\) and \(J\) are odd, with
+\(QJ\le 2^b\) by pure-subtree cancellation. The seed identity
+gives
+\[
+ 2^A = D_0 QJp - T,\qquad
+ T=(D_0 Q V+1)/2^L,\qquad 1\le T\le D_0QJ.
+\]
+In particular \(T\) is an integer.
+
+Expand \(QJp=\sum_{i=1}^{t} c_i M_i\) using only the
+subtree. Order the distinct odd monomials \(M_i\mid D_*\)
+in decreasing order, omitting zero coefficients.
+There are at most \(H\), and \(\log(\sum_i|c_i|)=O(b+1)\)
+from the raw term count and the dyadic cost within the
+subtree. The monomial \(1\) survives because the term
+\(-QJ\) is odd and all other terms in the expansion
+of \(QJp\) are even.
+
+If \(D_0>1\), keep the correction \(-T\) separate. For every
+partial sum \(P_i=\sum_{j\le i}c_j M_j\) with \(i<t\),
+we have \(D_0P_i\ne2^A\) by divisibility. The signed tail,
+including \(-T\), has absolute value at most
+\(D_0(\sum_j|c_j|+QJ)M_{i+1}\).
+If \(D_0=1\), include \(-T\) at monomial 1. Before grouping,
+choose a minimal vanishing subcollection containing
+\(-2^A\) as in the original recurrence. The number of
+distinct monomials is still at most \(H\), the same height
+bound holds, and all partial errors prior to the final term
+are nonzero by minimality. In this case the gcd of the
+selected monomials is 1 since they sum with integer
+coefficients to \(2^A\). In the case \(D_0>1\) the gcd is
+1 because the expansion retains the monomial 1.
+
+Put \(R_i=\log(D_*/M_i)\) and \(G_i=\gcd(M_1,\ldots,M_i)\).
+The binary abundance gives
+\(D_0D_*<2^{A-b+1}\le2^{A+1}\).
+The representation of \(2^A\) therefore gives
+\(R_1=O(b+1)\), and a partial error relative to \(2^A\)
+is at most \(\exp(O(b+1)-R_{i+1})\) in both cases.
+As before \(\log(D_*/G_i)\le |S|R_i\).
+When the error is less than \(1/2\), write \(P_i=G_iU_i>0\),
+with \(\log U_i=O_S(b+1+R_i)\).
+Apply Matveev to \(\log(D_0G_iU_i/2^A)\). The coefficients
+at primes in \(S\) are \(O_S(A+1)\) since \(D_0G_i\mid D\).
+Thus \(R_{i+1}\le K_S(1+\log A)(b+1+R_i)\), with the
+same inequality covering errors above the threshold.
+Iterate at most \(H-1\) times and use \(G_t=1\) to prove (2).
+
+In particular, at fixed \(S\) and bounded \(b\), the number
+of transfer sites and \(H\) are bounded. The direct bound
+\(D_0\ll_S a\) from the previous section and the exact identity
+\(A=b+\lfloor\log_2(D_0D_*)\rfloor\) give
+\[
+ A\ll_{S,b}(1+\log a)+(1+\log A)^{H-1}.
+\]
+Absorbing the last term for large \(A\) gives \(A=O_{S,b}(1+\log a)\).
+Consequently the repeated origins together have cost
+\(a+1-B=O_{S,b}(1+\log a)\), and the transfer from the
+subtree satisfies
+\(\log D_*\ll_{S,b}(1+\log(1+\log a))^{H-1}\).
+The estimate permits arbitrarily long paths above a subtree
+with several transfer sites.
+
+### Finiteness with bounded direct transfer and bounded cost off the path
+
+If \(S\), \(b\) and \(D_0\) are bounded in the sense that \(S\)
+is fixed and \(b,D_0\) have fixed upper bounds, then there
+are only finitely many solutions of this form. In fact (2)
+and \(A=b+\lfloor\log_2(D_0D_*)\rfloor\) bound \(A\)
+absolutely in this class, since \(A\ll_{S,b,D_0}
+1+(1+\log A)^{H-1}\). Hence \(D\) is bounded.
+
+Otherwise take a sequence with unbounded \(a\) at a
+fixed \(D\). The binary simple forest has one distinguished
+path, with at most \(b\) vertices outside it. Diagonalise
+membership in the path and its complement at each simple
+prime. Along the path adjacent primes grow by a factor
+of at least two after subtracting one. The log abundance
+above \(X\) is \(O((b+1)/X)\), by the geometric bound
+for the path and the count off the path. Hence the limiting
+simple forest has abundance \(D/2^{\lfloor\log_2D\rfloor}\),
+by the binary group identity. A finite set of odd primes
+has abundance of nonnegative 2-adic valuation, whereas
+this ratio has negative 2-adic valuation.
+
+The limiting path is therefore infinite, since its
+complement has at most \(b\) vertices. Its consecutive
+primes are eventually consecutive along the paths of the
+sequence: there are only finitely many primes between any
+two fixed primes. Each limiting path prime is uncharged
+and has at most its predecessor below it on the path.
+Any further simple child, being smaller than its parent,
+must stabilise in the finite complement after diagonalisation.
+Each such child belongs to at most one supplier; hence
+only finitely many vertices of the limiting path have
+these additional children. The infinite tail therefore
+satisfies \(q_{i+1}=2^{u_i}q_i-1\).
+Its abundance is
+[irrational](erdos1052-one-terminal-chain.md#infinite-unary-prime-chains-have-irrational-abundance),
+while dividing the limiting forest abundance by the finitely
+many remaining factors gives a rational number. This bounds
+\(a\). Each bounded \(a\) has finitely many possible binary
+forests because successors decrease strictly, and each
+fixed \(D\) has finitely many
+[residual configurations](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite).
 
 ## The budget for the terminal transfer sites
 
-Let (ell>0) again count the simple vertices with (A_v>1)
-and no proper descendant with that property, and put (s=|S|).
+Let \(\ell>0\) again count the simple vertices with \(A_v>1\)
+and no proper descendant with that property, and put \(s=|S|\).
 Their subtrees are disjoint. At each of these vertices write
-(p_i+1=c_i d_i), with (d_i=A_i) and
-(c_i=2^{b_i}prod_{u	ext{ child of }i}p_u).
+\(p_i+1=c_i d_i\), with \(d_i=A_i\) and
+\(c_i=2^{b_i}\prod_{u\text{ child of }i}p_u\).
 Each child subtree has no repeated transfer, so a child
-root (p_u) is less than two to the power of that subtree's
+root \(p_u\) is less than two to the power of that subtree's
 dyadic cost. This follows by multiplying its successors
-and cancelling all simple primes except (p_u). Consequently
-[
-  sum_ilog c_ile Blog 2,qquad
-  sum_ilog d_ilelog D.
-]
-The pairs ((c_i,d_i)) are distinct because so are the primes
-(p_i). For (0<	aule1), summing over all positive
-integers in the first coordinate and (S)-smooth integers
+and cancelling all simple primes except \(p_u\). Consequently
+\[
+  \sum_i\log c_i\le B\log 2,\qquad
+  \sum_i\log d_i\le\log D.
+\]
+The pairs \((c_i,d_i)\) are distinct because so are the primes
+\(p_i\). For \(0<\tau\le1\), summing over all positive
+integers in the first coordinate and \(S\)-smooth integers
 in the second gives
-[
- sum_i c_i^{-2}d_i^{-	au}
- le zeta(2)prod_{qin S}(1-q^{-	au})^{-1}
- ll_s 	au^{-s}.
-]
-The last comparison uses (qge3) and is uniform in (S) of
+\[
+ \sum_i c_i^{-2}d_i^{-\tau}
+ \le \zeta(2)\prod_{q\in S}(1-q^{-\tau})^{-1}
+ \ll_s \tau^{-s}.
+\]
+The last comparison uses \(q\ge3\) and is uniform in \(S\) of
 the given cardinality. The arithmetic-geometric mean inequality
 bounds the left side below by
-(ellexp(-(2Blog2+	aulog D)/ell)). Taking
-(	au=min(1,ell/max(1,log D))) shows that
-[
- 2Blog 2 ge ellleft(logell-slog(1+log D/ell)-O_s(1)
-ight).
-]
-For the binary origin (log D=O(a)), and (ellle Ble a+1).
-For any fixed (arepsilon>0), either
-(ell<a^{s/(s+1)+arepsilon}) or the bracket is
-(gg_{s,arepsilon}log a) for large (a).
+\(\ell\exp(-(2B\log2+\tau\log D)/\ell)\). Taking
+\(\tau=\min(1,\ell/\max(1,\log D))\) shows that
+\[
+ 2B\log 2\ \ge\
+ \ell\left(\log\ell-s\log(1+\log D/\ell)-O_s(1)\right).
+\]
+For the binary origin \(\log D=O(a)\), and \(\ell\le B\le a+1\).
+For any fixed \(\varepsilon>0\), either
+\(\ell<a^{s/(s+1)+\varepsilon}\) or the bracket is
+\(\gg_{s,\varepsilon}\log a\) for large \(a\).
 It follows that
-(ellll_{s,arepsilon}a^{s/(s+1)+arepsilon}+B/log a).
+\(\ell\ll_{s,\varepsilon}a^{s/(s+1)+\varepsilon}+B/\log a\).
 
 ## Varying support of bounded cardinality
 
