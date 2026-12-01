@@ -8,6 +8,10 @@ There are finitely many endpoint triples satisfying
 by enumerating exact reverse prefixes with odd step product
 dividing 5.
 
+This gives a [fixed-transfer finiteness theorem](erdos1052-terminal-heavy-fixed-transfer.md)
+with one possible interior multiplier 5 and arbitrary terminal
+outputs at each fixed power of 5.
+
 The [charged layer count](erdos1052-charged-layer-count.md)
 forces \(a=2m\) for growing odd primes \(m\), and the three
 endpoints grow and have order \(4m\) for the base 2. Thus each
