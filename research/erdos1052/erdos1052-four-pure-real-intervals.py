@@ -1,5 +1,6 @@
 """Exact real interval covers for four pure paths with bounded terminal anchors."""
 
+from argparse import ArgumentParser
 from bisect import bisect_left, bisect_right
 from fractions import Fraction
 from functools import cache
@@ -130,7 +131,12 @@ def verify_large_five_gaps():
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Run without Python optimization.')
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--max-power', type=int, default=36)
+    args = parser.parse_args()
+    if args.max_power < 1:
+        parser.error('--max-power must be positive')
     verify_same_anchor()
     verify_large_five_gaps()
     for prime in (3, 5):
-        verify_powers(prime, 34, 36)
+        verify_powers(prime, 34, args.max_power)

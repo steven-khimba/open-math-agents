@@ -5,13 +5,14 @@ finiteness results:
 
 - At fixed seed 5, four pure paths all starting at 3 have only
   finitely many solutions, even if the paths overlap.
-- At total transfer \(T=3^u\) or \(T=5^u\), for \(1\le u\le36\),
+- At total transfer \(T=3^u\) or \(T=5^u\), for \(1\le u\le100\),
   there are only finitely many unitary perfect numbers with at
   most four unary binary arms and repeated output confined to their
   terminals, apart from direct transfer at the binary seed.
 
 No bound on any arm length is used. Run
-`python3 erdos1052-four-pure-real-intervals.py` in this directory.
+`python3 erdos1052-four-pure-real-intervals.py --max-power 100`
+in this directory. The default check reaches power 36 for a shorter replay.
 
 ## The prefix intervals
 
