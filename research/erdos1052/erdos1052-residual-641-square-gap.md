@@ -325,3 +325,10 @@ The fixed rows now saturate 3. Since \(641\equiv-1\pmod3\),
 its exponent must be even. The simple row 37 forces base 19, and
 the abundance of \(19^2\) alone exceeds the abundance left for
 all unassigned rows. Its exponent is therefore at least four.
+The successor of \(11^2\) forces base 61. The exact ordered
+replay with \(61^2\) excludes that square in 711 states, so 61 has
+exponent at least three. Further replays exclude \(17^4\) and
+\(31^2\) in 929 and 8,661 states respectively. If base 17 occurs,
+it must have even exponent at least six, since \(17^2\) already
+exceeds the abundance available to the unassigned rows. If base 31
+occurs, it must have even exponent at least four.
