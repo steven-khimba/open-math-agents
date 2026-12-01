@@ -184,6 +184,9 @@ def verify_direct_odd_layer_supply():
     for divisor, floor in ((3, 10**3), (5, 10**7), (7, 3 * 10**10), (11, 3 * 10**17)):
         assert 2 * divisor * (floor - 1)**recipient_slots < CENTER**(4 * (divisor - 1))
     assert 3609 < 4 * 11 * (8 * 11 + 1)
+    for prime, power, digits in ((3, 2, 11), (5, 2, 38), (7, 2, 81), (11, 2, 212)):
+        minimum_power = 4 * (prime**power - prime**(power - 1))
+        assert 2 * prime * (10**digits - 1)**(recipient_slots - power + 1) < CENTER**minimum_power
 
 
 def verify_analytic_odd_divisor_cap():

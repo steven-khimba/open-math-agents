@@ -201,6 +201,27 @@ tested by modular exponentiation at the least power of
 \(q\) at least \(L\). It constrains the contribution from
 \(Q\) even when other rows also supply \(q\).
 
+Every prime power \(r^j\mid m\) gives a separate layer.
+Apply the same argument to the ratio
+\((X^{r^j}+1)/(X^{r^{j-1}}+1)\). After stripping at most
+one copy of \(r\), all prime divisors have order
+\(2^{t+1}r^j\) for \(Q\). Their orders show that the
+retained blocks for distinct prime powers use disjoint
+recipient bases. Each retained block exceeds one, since
+the ratio divided by \(r\) exceeds
+\(Q^{2^t(r^j-r^{j-1})}/(2r)\). With \(k\) prime factors
+of \(m\) counted with multiplicity, any one layer can
+therefore use at most \(13-k\) recipients. Its direct
+supply floor \(L\) follows from
+\[
+2r(L-1)^{13-k}<Q^{2^t(r^j-r^{j-1})}.
+\]
+For example, the layers at \(r^2\) have respective floors
+\(10^{11},10^{38},10^{81},10^{212}\) when
+\(r=3,5,7,11\). As above, the direct valuation at a
+recipient is fixed by the layer exponent whenever
+\(r^j\ge11\).
+
 ## An unconditional upper bound on odd prime divisors
 
 The retained-layer argument also gives an absolute upper
