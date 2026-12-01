@@ -363,6 +363,103 @@ eventually pure, which is impossible by the
 binary-periodicity argument. The finite prefix
 tree then gives a gap on both sides of \(V\).
 
+### A uniform bound from the divisor layers
+
+Write \(a=km\) with \(k\) a power of two and \(m\) odd.
+Let \(t=\tau(m)\), and let \(\epsilon=1\) if \(k=1\)
+and \(3\mid m\), and \(0\) otherwise. Except for the
+order-six case counted by \(\epsilon\), each divisor
+\(d\mid m\) has a primitive prime \(p_d\) of order \(2kd\)
+by the [Bang–Zsigmondy theorem](https://doi.org/10.1007/BF01692444).
+These primes are distinct, and \(p_d\ge1+2kd\).
+If \(p_d\) is simple, the tree rooted there supplies
+one binary terminal. With at most \(L\) binary terminals,
+at most \(L\) of these representatives are simple.
+The remaining primes divide \(D\) directly and occur at
+least squared in the repeated component \(C\). In
+particular \(\omega(D)\ge t-\epsilon-L\).
+
+If \(t>\epsilon+L\), there is at least one repeated
+representative and their product is strictly above
+\[
+ (2k)^{t-\epsilon-L}\frac{m^{t/2-L}}{3^\epsilon}.
+\]
+Indeed, the product of all divisors of \(m\) is
+\(m^{t/2}\), the exceptional index is 3, and each
+of the at most \(L\) discarded indices is at most
+\(m\). The same lower bound holds for both \(D\)
+and \(\sqrt C\). For two terminals and \(t\ge5\)
+this gives the explicit bounds
+\[
+ m<(3^{2\epsilon}C)^{1/(t-4)},\qquad
+ k<\tfrac12(3^\epsilon\sqrt C)^{1/(t-\epsilon-2)}.
+\]
+These hold without fixing the transfer. The argument
+leaves odd indices with at most four divisors, namely
+\(1,\ell,\ell^2,\ell^3,\ell_1\ell_2\) for distinct
+odd primes in the final case.
+
+### An exact gap for forests with forks
+
+The [bounded-terminal verifier](erdos1052-bounded-terminal-transfer.py)
+works directly on the binary forest for any fixed
+odd \(D>1\) and terminal cap \(L\). It allows every
+fork whose children are roots of the current prefix.
+If the prefix has \(j\) roots and has already started
+\(\ell\) terminals, each omitted vertex is on a path
+above one of those roots or above one of at most
+\(L-\ell\) not yet started terminals. To see this,
+follow children downwards until first entering the
+prefix or reaching a terminal. The parent of any
+node in the full forest is unique, so all omitted
+ancestors assigned to the same endpoint lie on one
+chain. The chains may overlap. Counting the overlap
+in each chain gives an upper bound.
+
+Write \(B(x)=(x+1)/(x-1)\). Each such chain with
+first omitted prime at least \(x\) has abundance at
+most \(B(x)\), by the telescoping bound below. A
+prefix of abundance \(A<T\) therefore has upper
+bound \(A B(x)^p\) if the first omitted vertex is
+at least \(x\), where \(p=j+L-\ell\). Put
+\(g=T/A-1\in(0,1)\) and take
+\(H=2+\lfloor4p/g\rfloor\). Then
+\(2p/(H-1)<g/2\), so \(B(H)^p<\exp(g/2)<1+g\).
+The verifier checks this inequality in exact rational
+arithmetic and only enumerates next primes through
+\(H\). Each candidate has the form
+\(2^b c\prod_{q\in U}q-1\) with \(b\ge1\),
+where \(U\) is the selected set of current roots and
+\(c\) divides the remaining transfer. The choice
+\(U=\varnothing\) starts a terminal. Direct seed
+factors can only reduce the transfer available to the
+simple vertices, so spending up to the full \(D\)
+is a valid relaxation. Primality tests only reject
+certified composites. Any candidate giving abundance
+at or above \(T\) can be discarded because the true
+binary forest has abundance \(T/(1+2^{-a})<T\).
+
+When the search exhausts its states, each pruned
+region has an upper bound strictly below \(T\), and
+there are only finitely many of those bounds. Thus
+there is a uniform gap from below, bounding \(a\).
+The residual enumeration at fixed \(D\) and fixed-core
+uniqueness then give finiteness. The default replay
+exhausts all 5,000 odd transfers from 3 to 10,001 with
+at most two binary terminals. The extended replays are
+
+```sh
+python3 erdos1052-bounded-terminal-transfer.py 10001 --terminals 3
+python3 erdos1052-bounded-terminal-transfer.py 511 --terminals 4
+```
+
+They exhaust the same 5,000 transfers with three
+terminals and the 255 odd transfers from 3 to 511
+with four terminals, allowing all merge positions.
+Individual three-terminal replays for \(D=3^9,3^{10},
+3^{11},3^{12}\) also exhaust, giving finiteness for all
+powers of 3 through \(3^{12}\) at that terminal cap.
+
 ### Prime indices and powers of two
 
 Write \(a=km\) with \(k\) a power of two and \(m\) odd.
@@ -410,6 +507,75 @@ since the cyclotomic logarithmic error is
 \(O(2^{-k})\) uniformly in \(d\). Its abundance again
 requires both terminals for large \(k\). There is no
 other layer, so \(m=1\).
+
+### The exponent shapes with three binary terminals
+
+Fix \(D\) and allow at most three binary terminals.
+In an unbounded family, again either \(k\) stays
+fixed and \(a=k\ell\) for a growing odd prime \(\ell\),
+or \(k\) grows and \(a=k\). The proof uses the same
+unary gap and the following extra observations.
+
+For fixed \(k\), two growing primes dividing \(m\)
+would each force two terminals in their own layers.
+There is just one growing prime \(\ell\), so after
+passing to a subsequence \(m=d\ell^v\) with fixed
+\(d,v\) and \(\ell\nmid d\). If \(d>1\), put
+\(F_d=\Phi_d(-2^k)\). The identity
+\[
+ \Phi_{d\ell}(-2^k)=\Phi_d(-2^{k\ell})/F_d
+\]
+shows that the abundance of the \(d\ell\) layer tends
+along a subsequence to \(2^f D_{d\ell}F_d/2^{k\varphi(d)}\),
+with the bounded integer \(f\) and layer transfer
+constant on that subsequence. This is a dyadic number
+greater than 1, since its odd numerator contains
+\(F_d>1\) and its value is at least 1. It needs two
+terminals in addition to the two in the \(\ell\) layer.
+Hence \(d=1\). Three or more powers of \(\ell\) also
+supply at least four terminals in total.
+
+If \(m=\ell^2\), the \(\ell^2\) layer has just one
+terminal. Put \(B=k\ell\), \(x=2^B\), and
+\(F=(x^\ell+1)/(x+1)\). The normalized layer size
+\(F/x^{\ell-1}\) tends to 1. Any positive return
+would make the limiting abundance a dyadic number
+greater than 1 and require a second terminal. The
+pure layer consists of one unary path, so \(F\) is
+its sole root. Its limiting abundance must be 1,
+and its total dyadic cost is consequently
+\(S=B(\ell-1)\) for all sufficiently large \(\ell\).
+Expanding the unary recurrences downwards from
+\(F\), the set bits of \(2^S-F\) record the successive
+dyadic partial sums, starting at zero and stopping
+just before the terminal cost. But
+\[
+ 2^S-F=(x-1)(1+x^2+\cdots+x^{\ell-3}).
+\]
+Inside each block of bits the consecutive costs
+are 1. Between adjacent blocks the cost is \(B+1\),
+and the terminal is \(2^{B+1}-1\). Every node
+exceeds 11 for large \(B\). The map \(p\mapsto2p-1\)
+acts on \(p-1\) by multiplication by 2 modulo 11,
+which runs through all nonzero residues within ten
+steps. A block of at least ten such steps therefore
+forces residue 1 modulo 11 at each node, since no
+node can be divisible by 11. The edge between two
+blocks forces \(2^{B+1}-1\equiv1\pmod{11}\), or
+\(10\mid B\). This is impossible for \(B=k\ell\)
+with \(\ell\) large and \(k\) a power of two.
+
+Finally let \(k\) grow. Every layer has a primitive
+simple root. The initial layer cannot be pure, since
+its abundance would be at least \(2^{k+1}/(2^k+1)\),
+which tends to 2, above the limiting total \(T<2\).
+Its positive return forces two terminals by the
+unary gap. Any remaining layer must be the sole
+additional layer, at a prime index \(m\), and must
+be pure, since a charged layer would need two more
+terminals. The [pure negative layer test](erdos1052-compressed-suppliers.md#consecutive-pure-layers-of-prime-power-index)
+excludes a pure layer at prime index for \(k\ge8\).
+Thus \(m=1\).
 
 ### Unary paths from a Fermat seed
 
@@ -465,10 +631,17 @@ would be divisible by the repeated base \(r\).
 Hence a pure segment cannot contain \(rL\) edges.
 There are at most \(\Omega(D)\) charged edges.
 At sufficiently large \(a\) the initial precision
-therefore bounds the length of the entire charged
-root's unary path independently of \(a\).
-The bounded off-path count rules out two disjoint
-paths in this case.
+therefore bounds the length and total dyadic cost
+of any entirely unary component starting at that
+root. At its terminal the remaining precision also
+bounds \(v_2(p+1)\) by the same reference rule. Since
+all odd factors of the terminal successor divide
+\(D\), the terminal prime is bounded. Reversing the
+bounded sequence of unary edges bounds the seed
+root, contradicting its order \(2a\). Thus the
+component containing this charged root must have a
+fork, independently of how many other components
+there are.
 
 ### Removing a simple seed root
 

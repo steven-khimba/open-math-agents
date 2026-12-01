@@ -1,0 +1,86 @@
+"""Certify binary forest abundance gaps for fixed transfers and terminal caps."""
+
+import argparse
+from fractions import Fraction
+from itertools import combinations
+from math import gcd, isqrt, prod
+
+
+SMALL_PRIMES = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43)
+
+
+def divisors(n):
+    low = [d for d in range(1, isqrt(n) + 1, 2) if n % d == 0]
+    return sorted(set(low) | {n // d for d in low})
+
+
+def child_sets(roots, can_start_tree):
+    if can_start_tree:
+        yield (), roots
+    for count in range(1, len(roots) + 1):
+        for children in combinations(roots, count):
+            yield children, tuple(root for root in roots if root not in children)
+
+
+def verify(transfer, terminal_cap, state_limit):
+    target = Fraction(transfer, 1 << (transfer.bit_length() - 1))
+    stack = [((), 0, transfer, Fraction(1), 2)]
+    transfer_divisors = divisors(transfer)
+    visited = 0
+    greatest_horizon = 0
+
+    while stack:
+        roots, leaves, budget, weight, last = stack.pop()
+        visited += 1
+        if visited > state_limit:
+            raise RuntimeError(f"Transfer {transfer}: exceeded {state_limit:,} states")
+        paths = len(roots) + terminal_cap - leaves
+        ratio = target / weight
+        gap = ratio - 1
+        horizon = 2 + int(4 * paths / gap)
+        greatest_horizon = max(greatest_horizon, horizon)
+        assert weight * Fraction(horizon + 1, horizon - 1)**paths < target
+
+        for children, retained in child_sets(roots, leaves < terminal_cap):
+            child_product = prod(children)
+            for charge in transfer_divisors:
+                odd_part = child_product * charge
+                if 2 * odd_part > horizon + 1:
+                    break
+                if budget % charge:
+                    continue
+                twos = max(1, ((last + 1) // odd_part).bit_length())
+                successor = odd_part << twos
+                while successor <= horizon + 1:
+                    p = successor - 1
+                    if ratio.denominator * (p + 1)**paths < ratio.numerator * (p - 1)**paths:
+                        break
+                    if (gcd(p, transfer) == 1
+                            and all(p == q or p % q for q in SMALL_PRIMES)
+                            and pow(2, p - 1, p) == 1):
+                        abundance = weight * Fraction(p + 1, p)
+                        if abundance < target:
+                            next_roots = (*retained, p)
+                            next_leaves = leaves + (not children)
+                            stack.append((next_roots, next_leaves, budget // charge, abundance, p))
+                    successor *= 2
+
+    return visited, greatest_horizon
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("last", type=int, nargs="?", default=10_001)
+    parser.add_argument("--first", type=int, default=3)
+    parser.add_argument("--terminals", type=int, default=2)
+    parser.add_argument("--state-limit", type=int, default=1_000_000)
+    args = parser.parse_args()
+    if not 3 <= args.first <= args.last or args.first % 2 == 0 or args.terminals < 1:
+        parser.error("Require 3 <= first <= last, odd first, and a positive terminal cap")
+    for transfer in range(args.first, args.last + 1, 2):
+        states, horizon = verify(transfer, args.terminals, args.state_limit)
+        print(f"{transfer}: excluded in {states:,} states, horizon {horizon:,}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
