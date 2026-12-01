@@ -163,7 +163,11 @@ even powers if there are six further components. Phase
 and abundance checks rule out this case, including an
 exact scan of 13,857 relaxed first values. Every continuation
 therefore has exactly eight further components, each
-of dyadic cost one and congruent to 1 modulo 12.
+of dyadic cost one and congruent to 1 modulo 12. The
+[exponent-floor replay](erdos1052-residual-65537-109-157-eight-11.py)
+then excludes exponents 6, 8 and 10 at 11 throughout this
+eight-component continuation, giving an exponent of at
+least 12.
 At the start
 \((3,5,7,13,109,157,138577)\), the frontier replay
 rules out a five-component tail and leaves seven
