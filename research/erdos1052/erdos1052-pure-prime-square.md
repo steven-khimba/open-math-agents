@@ -5,7 +5,7 @@ two and \(m\) odd. For a layer at an odd index \(d>1\), put
 \(b=d/\operatorname{rad}(d)\) and \(B=kb\). If its cyclotomic
 error is negative and it has no odd return, then \(315\mid b\)
 whenever \(4\mid k\). No such layer is pure for any power
-of two \(k\) from 4 through 1024. In particular every prime-power layer spends an
+of two \(k\) from 4 through 2048. In particular every prime-power layer spends an
 odd return when \(k\ge4\). These results allow any number
 of terminals.
 
@@ -231,6 +231,7 @@ The following rows exhaust with no surviving profile.
 | 256 | 528 | 1,244 |
 | 512 | 1040 | 2,488 |
 | 1024 | 2064 | 4,996 |
+| 2048 | 4112 | 10,145 |
 
 ## A second terminal close to the first
 
@@ -481,8 +482,8 @@ can be divisible by 11, 5, 13, 37, 29, 113, 127 or
 these eight conditions across all odd residues of \(K\)
 and leaves only \(K\equiv1\pmod{1260}\). As \(K\ge11\),
 this forces \(K\ge1261\). Together with \(K\le2k-1\)
-and the existing replay through \(k=1024\), this rules
-out the two-terminal pure layer for every \(k<2048\).
+and the existing replay through \(k=2048\), this rules
+out the two-terminal pure layer for every \(k<4096\).
 
 ## Consequences for transfer and the \(k=2\) branch
 

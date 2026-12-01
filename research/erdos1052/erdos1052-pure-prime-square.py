@@ -237,7 +237,10 @@ def verify():
     print('No pure negative layer at k=4 or k=8.')
 
     small_primes = tuple(p for p in range(3, 2000, 2) if is_prime(p))
-    larger_horizons = {16: 40, 32: 76, 64: 144, 128: 272, 256: 528, 512: 1040, 1024: 2064}
+    larger_horizons = {
+        16: 40, 32: 76, 64: 144, 128: 272, 256: 528,
+        512: 1040, 1024: 2064, 2048: 4112,
+    }
     for k, horizon in larger_horizons.items():
         states = verify_larger_dyadic_part(k, horizon, small_primes)
         print(f'No pure negative layer at k={k}: cutoff {horizon}, {states:,} states.')
