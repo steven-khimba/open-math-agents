@@ -1,0 +1,133 @@
+# Three pure paths at large fixed Fermat seeds
+
+Fix three odd prime anchors. A pure path has prime vertices and steps
+\(p\mapsto2^u p-1\), with integral \(u\ge1\). For every fixed
+power of two \(b\ge128\), there are only finitely many solutions of
+\[
+ (1+2^b)P_1P_2P_3=2^a+1
+\]
+with endpoints of three such paths. The paths can share vertices.
+The proof combines numerical congruences at fixed precision with a
+finite-state periodicity check. Run
+`python3 erdos1052-three-root-uniform.py` in this directory to check it.
+
+The [three-root reduction](erdos1052-three-moving-pure-roots.md) and
+the [uniform two-root theorem](erdos1052-fixed-seed-uniform.md) show
+that any infinite family at this seed can be taken to have all three
+roots growing, \(a=bm\) for growing odd primes \(m\), and each endpoint
+of order \(2bm\) for base 2. Write each root as \(2^{S_i}x_i-V_i\)
+from its anchor \(x_i\). The reverse shift \(V_i\) has one-bits, called
+markers, at the reverse cumulative costs of the prime vertices above
+the anchor. The order gives \(P_i\equiv1\pmod{2b}\). Since the prime
+is \(1\pmod8\), the order also divides \((P_i-1)/2\), giving
+\(P_i\equiv1\pmod{4b}\). Thus each shift begins with at least
+\(\log_2(4b)\) consecutive low ones. The equation gives
+\[
+ (1+2^b)V_1V_2V_3\equiv-1
+\]
+at every fixed dyadic precision for sufficiently large members, as
+\(a\) and all three total costs tend to infinity.
+
+## The first possible zero is at position at least b minus two
+
+Let \(L\) be the earliest zero position across the three shifts and
+put \(X=2^L\), \(r=b-L\). It suffices to exclude \(r\ge3\). After
+the first \(L-1\) unit steps in reverse, the vertex at bit \(L-1\) is
+\(1\pmod{15}\). In fact 2 generates the nonzero residues modulo 3 and
+5. On a run of at least four unit steps any other initial residue
+hits zero at one of the vertices, which are all large at any fixed
+reverse distance from a growing root.
+
+From residue one at a marker, a reverse step of gap \(g\) gives
+residue \(2^{1-g}\) modulo 3 and 5. A gap \(1\bmod4\) therefore keeps
+residue one in both primes. Any even gap gives residue \(-1\) modulo
+3, and a gap \(3\bmod4\) gives residue \(-1\) modulo 5. The vertex
+before it in the forward path is then the prime 3 or 5 respectively.
+Rerooting at that prime makes the new marker the final one in the
+shift. This is called a freeze in the verifier. Cost before the new
+anchor is bounded because the original path grows strictly and the
+new anchor is at most 5. Thus rerooting preserves any fixed precision
+eventually. In particular three frozen shifts cannot occur in an
+infinite family: the exact positive integer \((1+2^b)V_1V_2V_3+1\)
+would have to vanish modulo arbitrary powers of two.
+
+Write \(V_i=-1+X(1+t_i)\), where \(t_i\) records the indicators of
+markers from position \(L\) upwards. Reducing the product modulo
+\(2^{L+6}\) gives \(\sum_i t_i\equiv 2^r-3\pmod{64}\) since \(L\ge6\).
+The six-bit enumeration rejects a marker after a freeze, requires
+the parity of at least one initial bit to be zero, and imposes this
+sum. For \(r\ge6\) the only triples, up to order, are
+\((2,11,48),(4,9,48),(5,8,48)\). In each case the first two freeze;
+their full shifts are \(uX-1,vX-1\) with
+\((u,v)=(3,12),(5,10),(6,9)\). For \(r=4,5\), every listed triple
+also has at least two freezes. For \(r=3\), one frozen shift always
+has coefficient \(f\in\{3,5,6\}\).
+
+When two shifts freeze, set \(s=u+v\), \(c=uv\) and \(R=2^r\).
+The remaining shift is the negative inverse of
+\((1+RX)(uX-1)(vX-1)\). Modulo \(X^3\), it is
+\[
+ -1+(R-s)X+(c-s^2+sR-R^2)X^2.
+\]
+For \(r<L\), the low relative word is \(R-s-1\) and its next ten
+bits are \(c-s^2+sR-R^2\) modulo 1024. The table gives \(R>s\).
+With fixed \(r\) from 4 through 9, the transition to the high word
+depends only on \(L\bmod4\), fixed by \(L+r=b\). If \(r\ge10\), then
+\(s=15\), the low word has markers at positions 4 through \(r-1\),
+and the high word modulo 1024 is independent of \(r\). The crossing
+gap depends on \(L-r\equiv -2r\pmod4\), so \(r=10,11\) test these
+two classes. For \(r\ge L\), the low word is \(2^L-16\) and the
+next word is \(c-225-1+2^{r-L}\) modulo 1024. The crossing gap is
+independent of \(L\), so it suffices to test even \(r-L=0,2,4,6,8\)
+and the common word for \(r-L\ge10\). These uses of the quadratic
+expansion assume \(L\ge10\). The finite possibilities with \(L<10\)
+are tested separately by exact inversion at a larger precision.
+In every test the third word freezes as well, a contradiction.
+
+For \(r=3\), one rerooted shift is \(fX-1\), with \(f=3,5,6\).
+The other two satisfy the congruence with target
+\((1+8X)(1-fX)V_2V_3=1\). This is the two-root period-180 test
+with the modified coefficient. In detail let \(A-1,B-1\) be the
+first 40 bits after position \(L-1\), and put \(\eta=8-f\). Their
+sum must be \(6-f\pmod{2^{40}}\). With outgoing carry \(j\), the
+remaining target consists of \(L-40\) copies of the bit \(j\), then
+the low 40 bits of \(AB-\eta(A+B)-8f-j\). The exact tagged state
+sets repeat after 180 steps, starting at steps 141, 141 and 142
+respectively. The small lengths and all twelve eventual power-of-two
+classes are rejected. Thus \(r\ge3\) is impossible.
+
+## The three-path periodic check
+
+Put \(H=b-2\), \(X=2^H\) and \(K=100\). The three shifts all have
+\(H\) low ones. Write them as \(-1+X A_i\), and define \(s_1=\sum A_i\)
+and \(s_2=\sum_{i<j}A_i A_j\). Through precision \(2H+K\) the
+product condition is
+\[
+ X(s_1-4)+X^2(4s_1-s_2)\equiv0\pmod{2^{2H+K}}.
+\]
+Here \(H\ge K\), so terms divisible by \(X^3\) vanish. First take
+the \(K\)-bit prefixes \(A_i=1+t_i\). They have \(\sum t_i\equiv1
+\pmod{2^K}\), giving \(s_1=4+j2^K\) for carry \(j=0,1,2\).
+If the remaining bits after these prefixes form words \(U_i\), their
+sum must satisfy
+\[
+ \sum U_i\equiv -j+2^{H-K}(s_2-4s_1)\pmod{2^H}.
+\]
+The first low bit is \(j\bmod2\). It is followed by \(H-K-1\)
+identical bits, equal to one exactly when \(j>0\). The high word
+is \(s_2-4s_1-\mathbf{1}_{j>0}\pmod {2^K}\). This consumes the low
+bit separately, including when \(j=2\).
+
+The verifier tests the prefix and subsequent addition using the
+[two-root residue masks](erdos1052-fixed-seed-uniform.md#a-finite-state-certificate-for-all-powers-of-two).
+The masks stabilise at all eight auxiliary primes within 40 unit
+updates, and their gap period is 180. A state retains all three mask
+and gap states, the current carry, the constant middle bit and the
+fixed high word. The tagged sets coincide after respectively 96 and
+276 middle bits. The cases \(b=128,256\) are rejected directly. For
+\(b\ge512\), the required middle length is \(b-103\), and powers of
+two modulo 180 repeat with period 12. All twelve classes end with
+no possible high word. This contradicts the assumed infinite family.
+
+The small Fermat exponents \(b=2,4,8,16,32,64\) require separate
+checks. The case \(b=1\) is already covered by the three-root reduction.
