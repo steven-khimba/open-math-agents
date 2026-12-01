@@ -1,0 +1,154 @@
+# Exact exclusion of prime transfers below 5,000
+
+There is no unitary perfect number with prime binary transfer
+\(5<q<5000\). The proof gives an exponent bound \(a\le38\)
+for this whole range and checks all resulting binary closures.
+It allows any number of binary terminals and any repeated
+odd prime powers.
+
+The [pointwise shape theorem](erdos1052-one-return-layer-gaps.md#exponent-shapes-for-all-prime-transfers)
+restricts \(a\) to \(2^s,\ell,2\ell,2\ell^2\), with \(\ell\)
+an odd prime. Write \(T_q=q/2^{\lfloor\log_2 q\rfloor}\).
+
+## Prime-index layers
+
+For \(a=k\ell\) or \(k\ell^2\), \(k=1,2\), the noninitial
+prime-index layer spends the sole return at \(q\). Its exact
+abundance is the dyadic mantissa of
+\[
+  T_q(1+2^{-k})/(1+2^{-k\ell}).
+\]
+Call the mantissa of \(T_q(1+2^{-k})\) the target \(W_k\).
+
+The initial layer supplies simple 3 for both \(k=1,2\), and
+also simple 5 for \(k=2\). Every simple vertex of the
+prime-index layer is therefore 1 modulo 3, since a vertex
+2 modulo 3 would supply a second factor of 3. For \(k=2\)
+it must also avoid 4 modulo 5. The replay applies these
+restrictions to eligible vertices in the existing one-return
+forest search and checks half-open gaps
+\([W_k-2^{-b},W_k)\), counting at most one return at \(q\).
+The upper endpoint is excluded from the search because the
+actual normalized abundance approaches it from below.
+
+Whenever \(k\ell\ge b+2\), the normalized value
+\(W_k/(1+2^{-k\ell})\) is strictly inside the gap. It is
+greater than the lower endpoint, which is above 1, so the
+dyadic normalization stays in the same interval. For all
+666 primes in the range, the replay finds \(b\le34\) at
+\(k=1\) and \(b\le38\) at \(k=2\). Thus the first two
+shapes give \(\ell\le31\) and \(2\ell\le38\), respectively.
+The prime-square shape requires
+[\(\ell>10^6\)](erdos1052-pure-prime-square.md#consequences-for-transfer-and-the-k2-branch)
+from its pure top layer, incompatible with \(2\ell\le38\)
+from the prime-index layer.
+
+## The power-of-two exponents
+
+Let \(a=2^s\), \(s\ge6\). The replay checks that \(q\) does
+not divide the seed \(2^a+1\) for the finitely many small
+indices where its size permits this. A prime divisor
+\(p\) of this seed has order \(2a\) for 2, and
+\(p\equiv1\bmod4a\): the order gives \(p\equiv1\bmod2a\)
+and quadratic reciprocity gives that 2 is a quadratic
+residue, so its order divides \((p-1)/2\).
+Consequently no \(q<5000\) can be direct once \(s\ge11\).
+
+All seed roots are simple. The seed is 2 modulo 3, so
+exactly one root \(p_3\) supplies simple 3. Since
+\(p_3\equiv1\bmod4a\), its successor has dyadic cost one.
+It cannot be 17 modulo 18, since that would supply
+\(3^2\). If it is 11 modulo 18, the odd remaining part
+\((p_3+1)/6\) is 2 modulo 3, so it must contain the
+only prime allowed to have that residue, namely \(q\).
+All its other factors are simple vertices different
+from the removed root and hence 1 modulo 3.
+
+Removing \(p_3\) and 3 leaves a forest of abundance
+\[
+  \frac{W}{(1+2^{-a})(1+1/p_3)},\qquad W=3T_q/4 .
+\]
+This forest has at most one return at \(q\) and all its
+simple vertices are 1 modulo 3. If \(W\le1\) it cannot
+exist. Otherwise the replay finds a gap
+\([W-2^{-b},W)\) with \(b\le34\). It rules out
+\(p_3>3\cdot2^b\) for \(a\ge b+2\), since the deviation
+from \(W\) is at most \(W(2^{-a}+1/p_3)<2^{-b}\).
+The bound \(p_3\ge4a+1\) already suffices at \(s\ge34\).
+
+At \(s=6,7,8,9\), one known prime seed factor in each
+case is 2 modulo 3, so it must be \(p_3\). The certificate
+checks its seed divisibility by modular exponentiation
+and its primality by recursively verifying the full
+factorisation of its predecessor and Lucas witnesses.
+The factors at \(s=6,9\) supply \(3^2\). Those at \(s=7,8\)
+exceed \(3\cdot2^{34}\). The factor data are available
+in the [Fermat Search factor tables](https://www.fermatsearch.org/factors/composite.php),
+and the replay verifies every factor used.
+
+For \(10\le s\le33\), the replay enumerates every possible
+small \(p_3\le3\cdot2^{34}\) in the progression \(1\bmod4a\)
+with residue 2 modulo 3. It tests seed divisibility by
+modular exponentiation, so it never constructs the large
+Fermat number. The sieve permits composite moduli as
+candidates after ruling out small prime divisors. This can
+only retain extra cases. For each candidate still
+compatible with \(q\), it certifies a gap below
+\(C=Wp_3/(p_3+1)\), or uses the fact that \(C\le1\).
+The actual abundance is \(C/(1+2^{-a})\), strictly below
+\(C\) and inside the certified gap. This excludes every
+power-of-two exponent \(a\ge64\).
+
+## Exact residual checks
+
+The replay follows the complete small binary seeds at the
+remaining powers of two and prime-index exponents. It
+spends exactly one unit at \(q\), rejects duplicate
+supplies, and checks the exact dyadic cost. This leaves 12
+binary closures over eight primes. It then uses exact
+[residual-component enumeration and abundance bounds](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite).
+
+In particular, when simple 3 already has its supplier
+in the binary forest, a residual simple vertex must be
+1 modulo 3. The residual components have a known
+combined dyadic cost and must include a power at least
+\(q^2\). The abundance bound lets each available prime
+use either its most abundant repeated component or its
+allowed simple component, and overestimates the
+contribution of large primes. Where this bound does
+not suffice, each exact residual tuple shares a prime
+base with the binary closure. None of the 12 closures
+extends to a unitary perfect number.
+
+The separate [small-transfer classification](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite)
+includes \(q=3,5\) and finds only \(90\) at transfer 3.
+
+## A pointwise restriction for larger prime transfers
+
+At an odd prime exponent \(a=\ell>3\) and \(q>5\), the
+initial simple 3 is isolated and the other seed factor
+is \((2^\ell+1)/3\equiv3\bmod8\). Every prime divisor
+has order \(2\ell\) for 2 and is 1 or 3 modulo 8, by
+the quadratic character of 2. A simple root 3 modulo 8
+has dyadic cost two. It must spend the return at \(q\)
+and \(q\equiv2\bmod3\), since the root and all its
+simple children are 1 modulo 3. If \(q\) is not direct,
+the root product forces at least one such root, hence
+exactly one. If \(q\equiv1\bmod3\), it must instead be a
+direct divisor, giving \(\ell\le(q-1)/2\).
+
+If \(a=2^s\ge8\) and the Fermat seed is itself a single
+simple prime, removing that prime and halving the
+binary component leaves another unitary perfect number
+with the same transfer and dyadic exponent \(a-1\).
+Indeed the removed prime's successor is
+\(2(2^{a-1}+1)\). The pointwise theorem forces this
+odd exponent to be prime. Thus for \(q\equiv1\bmod3\),
+the direct-divisor bound after this removal gives
+\(a\le(q+1)/2\) in the single-root case.
+
+Run the certificate with:
+
+~~~sh
+python3 erdos1052-prime-transfer-exact.py
+~~~
