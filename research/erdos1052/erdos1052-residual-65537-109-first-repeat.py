@@ -75,7 +75,7 @@ def verify_first_optional_simple():
     return floors, huge
 
 
-def check_repeated_first(target, floors, huge, available_returns):
+def check_repeated_first(target, floors, huge, available_returns, *, spent=(3, 5, 7)):
     directory = Path(__file__).resolve().parent
     factor = run_path(str(directory / 'erdos1052-small-binary-transfer.py'))['factor_counts']
     smooth_choices = run_path(str(directory / 'erdos1052-residual-4033-prefix.py'))['smooth_choices']
@@ -87,10 +87,11 @@ def check_repeated_first(target, floors, huge, available_returns):
     maximum = abundance(huge) * prod(abundance(p**e) for p, e in floors.items())
     low = ceil(1 / (target - 1))
     high = floor(2 * target / (target - maximum))
-    known = floors.keys() | available_returns | {3, 5, 7}
+    known = floors.keys() | available_returns | set(spent)
+    modulus = prod(p for p in spent if p != 3)
 
     def allowed(value):
-        return value % 12 == 1 and gcd(value * (value + 1), 35) == 1
+        return value % 12 == 1 and gcd(value * (value + 1), modulus) == 1
 
     def compatible_middle(value, first_base, outgoing):
         if not allowed(value):

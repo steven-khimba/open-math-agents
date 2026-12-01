@@ -178,7 +178,15 @@ also closes. Its repeated exponents are divisible by 128 at
 65537 and by 16 at 11, 79 and 6311. Two replays check 194
 repeated prime powers and 597,624 eligible first primes.
 The sole first prime with a smooth successor would force
-the middle component to be divisible by 5.
+the middle component to be divisible by 5. The
+[139021 replay](erdos1052-residual-65537-109-139021-simple.py)
+uses the [odd abundance ratio](erdos1052-two-adic-cut.md#the-prefix-ending-at-139021)
+to limit the odd successor of 65537 to two optional slots.
+The phase replay forces the exponent at 65537 to be divisible
+by 128. It then checks 129 repeated prime powers and 339,401
+first primes. The remaining middle candidates fail the
+prime-power and successor support checks, closing the
+whole 139021 branch.
 
 A [separate exponent check](erdos1052-residual-65537.py)
 excludes all odd exponents at 65537. In the 73 branch

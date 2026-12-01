@@ -316,6 +316,8 @@ def verify():
     later_109['verify']()
     next_109 = run_path(str(directory / 'erdos1052-residual-65537-109-138841-simple.py'))
     next_109['verify']()
+    cut_109 = run_path(str(directory / 'erdos1052-residual-65537-109-139021-simple.py'))
+    cut_109['verify']()
 
 
 if __name__ == '__main__':
