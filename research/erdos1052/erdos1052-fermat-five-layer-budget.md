@@ -1,0 +1,33 @@
+# Odd factors in the exponent on 5 for the pair (13, 29)
+
+Write the exponent on 5 as \(e=2^s m\), with \(m\) odd. The surviving pair has \(e\ge7\), requires \(11^2\), and has a unique source containing 5, 61 and the central prime. The central prime is 641, or 205441 after removing a possible \(641^2\) singleton. The [pair verifier](erdos1052-residual-641-square-thirteen-twentynine.py) establishes these prerequisites.
+
+## An odd prime divisor requires a large recipient
+
+Let \(r\ge257\) be an odd prime dividing \(m\), and set \(X=5^{2^s}\). The odd integer \((X^r+1)/(X+1)\) divides \((5^e+1)/2\). Every prime divisor \(q\) of this block other than \(r\) has \(X\) of order \(2r\) modulo \(q\). In fact if \(X\equiv-1\pmod q\), the block is \(r\bmod q\). Otherwise the order divides \(2r\), but divides neither \(r\) nor 2. Thus \(q\ge2r+1\). The possible factor \(r\) occurs at most once. If \(-X\equiv1\pmod r\), expanding \(\sum_{j=0}^{r-1}(-X)^j\) gives \(r\bmod r^2\). If \(-X\not\equiv1\pmod r\), Fermat's congruence gives a block congruent to 1 modulo \(r\).
+
+After removing that possible factor, the block is greater than \(5^{r-1}/(2r)\). This grows with \(r\), and at 257 it is greater than \((10^{16})^{11}\). No fixed base can receive a factor \(q\ge515\). Neither 61, 641 nor 205441 can be such a factor, since none of 60, 640 or 205440 has a prime divisor at least 257. At most eleven rows can therefore receive factors of the block. At least one recipient has row value at least \(10^{16}\). Below the possible singleton there are at most ten recipients, so the same bound holds.
+
+If \(r^2\mid m\), apply the same argument to \(X^r\). Its block belongs to primes where \(X\) has order \(2r^2\), after again removing at most one factor of \(r\). These primes are disjoint from the order-\(2r\) primes. This forces two distinct recipient rows each of value at least \(10^{16}\).
+
+If the source is proper, its size is five through seven before the singleton, or five through six after it. Its outgoing product is less than \(5\cdot10^8\): for source size \(k\ge5\), the bound before the singleton is \(2^{14-k}\cdot3\cdot7\cdot11^2\cdot13\cdot29\), and it is smaller after the singleton. Dividing the block by the source outgoing product leaves a product handled by at most four internal recipients, or at most three after the singleton. Some internal recipient therefore has row value at least \(10^{41}\), or at least \(10^{55}\) after the singleton. Independently, 5 also needs at least 253 additional incoming factors of 5. The central prime and 61 are both 1 modulo 5 and cannot supply any. In a proper source at least one internal donor therefore supplies at least 64 powers of 5, or at least 85 after the singleton. These two large rows may coincide.
+
+For \(r\ge250,000,000\), no prime of order divisible by \(r\) can occur in the outgoing product of a proper source. Write \(m=r^u v\) with \(r\nmid v\). Each of the \(u\tau(v)\) divisors of \(m\) that are multiples of \(r\) has a distinct primitive recipient, by the [layer argument](erdos1052-fermat-exponent-layer-budget.md). These recipients must all be internal. They cannot fill all four ordinary internal slots, or all three after the singleton. Otherwise every ordinary row is at least \((500000001)^2\). Apart from the abundance of the row on 61, the source abundance then differs from 1 by at most the product of the caps for those rows, the central row and \(5^{32}\). With that product, the exact dyadic output interval has no integer for exponent two through eight on 61. The cap for exponent at least nine also has no output above 1. Thus \(u\tau(v)\le3\) for a proper source before a singleton, or \(u\tau(v)\le2\) after one.
+
+## Odd divisor counts for every phase
+
+Each divisor \(d\mid m\) needs a distinct recipient with order \(2^{s+1}d\). The baseline successor at \(d=1\) may use several recipients, all distinct from those for \(d>1\). The same [layer argument](erdos1052-fermat-exponent-layer-budget.md) gives the count as in the other Fermat branches.
+
+An odd exponent divisible by three would overfill 3, since \(5^3+1\) is divisible by 9. Thus 7 and 61 cannot receive from 5 in an odd phase. The possible fixed recipients are 3 and 29 for odd exponents, only 13 at valuation one, and none thereafter. The central prime can receive at valuation five for 641, or at valuation two for 205441. The remaining ordinary recipient slots number eleven or ten, respectively. If 641 was already removed as a singleton, valuation five on 5 is impossible because the successor at \(5^{32}\) necessarily sends to the saturated base 641.
+
+| \(s\) | Before removing a singleton | After removing a singleton |
+| ---: | ---: | ---: |
+| 0 | 13 | 12 |
+| 1 | 12 | 11 |
+| 2 | 11 | 11 |
+| 3 | 10 | 9 |
+| 4 | 10 | 9 |
+| 5 | 10 | impossible |
+| at least 6 | 11 | 10 |
+
+The table bounds \(\tau(m)\). In particular \(m\) cannot have four distinct odd prime factors. The [finite verifier](erdos1052-fermat-five-layer-budget.py) checks the orders, baseline factors and numeric bounds. The exploratory anonymous-recipient searches have not excluded exponents with a large odd prime factor.

@@ -582,3 +582,8 @@ same replay therefore applies. At this stage the source must
 either be the entire component under consideration or have size
 five through seven before a singleton, or five through six after
 one.
+
+The [exponent-layer bounds for the row on 5](erdos1052-fermat-five-layer-budget.md)
+limit the number of divisors of its odd exponent part and give
+large internal recipient and donor bounds when that part has a
+large odd prime factor.
