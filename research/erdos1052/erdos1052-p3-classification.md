@@ -41,8 +41,8 @@ Quadratic reciprocity and `r=2^z-1` give
 \]
 
 Suppose `t>3`. Reduction modulo 16 first forces `e=3 mod 4`.
-Modulo 5, (3) gives `r=1`, while `2^t r=3^e`; hence
-`t=1 mod 4`. Modulo 7, enumerating `e,z` in `{1,5} mod 6` and `t`
+Modulo 5, (3) gives `r=1`, while `2^t r=3^e+5=3^e mod 5`;
+hence `t=1 mod 4`. Modulo 7, enumerating `e,z` in `{1,5} mod 6` and `t`
 modulo 3 leaves only
 \[
  t\equiv0\pmod3,
@@ -58,9 +58,13 @@ Equation (1) is now
                          3^e+13=2^{z+3}.
 \]
 The known complete solution of this Pillai equation is
-`(e,z+3)=(1,4),(5,8)`. One primary reference records this as
-`N(3,13,2)=2`, with solutions `(1,1,4)` and `(5,1,8)`, in Lemma 2.7
-of Le and Styer,
+`(e,z+3)=(1,4),(5,8)`. Le and Styer record this as
+`N(3,13,2)=2`, with solutions `(1,1,4)` and `(5,1,8)`, and their
+Lemma 2.7 attributes the classification to Theorem 6 of R. Scott,
+*On the equations `p^x-b^y=c` and `a^x+b^y=c^z`*, J. Number Theory
+44 (1993), 153--165, DOI
+[`10.1006/jnth.1993.1041`](https://doi.org/10.1006/jnth.1993.1041). See also
+Le and Styer,
 [*On a conjecture concerning the number of solutions to
 `a^x+b^y=c^z`*](https://www.cambridge.org/core/journals/bulletin-of-the-australian-mathematical-society/article/on-a-conjecture-concerning-the-number-of-solutions-to-axbycz/620AF60D6BD0EB0DDFEF42AE83E4DB72).
 Since `e>=3`, this proves (2).
