@@ -222,6 +222,15 @@ The final checks cover 144 first repeated powers and two
 first simple candidates for 233641, and 127 and four,
 respectively, for 233881.
 
+After fourth component 233917, the
+[one-slot certificate](erdos1052-residual-4033-233917-40711861.py)
+excludes fifth component 40711861. The six required repeated
+bases and parity leave one optional unit-cost component.
+Successor support and exponent restrictions sharpen its
+abundance interval to the integers from 39,875,333,142,015
+through 39,875,345,378,893. No permitted successor occurs
+in that interval.
+
 The replay can start directly at a prefix beyond the small
 catalogue. A ten-trillion factorisation cap excludes
 \((73,841,1453,54517,35381377)\) in seven states. The replay
@@ -786,6 +795,7 @@ python3 erdos1052-residual-4033-232681.py --fourth 232741
 python3 erdos1052-residual-4033-232681.py --fourth 233161
 python3 erdos1052-residual-4033-232681.py --fourth 233437
 python3 erdos1052-residual-4033-233641.py
+python3 erdos1052-residual-4033-233917-40711861.py
 python3 erdos1052-residual-4033-sixth-73-1093.py --replay-frontier
 python3 erdos1052-residual-4033-fifth-73-967.py
 python3 erdos1052-residual-4033-fifth-73-691.py

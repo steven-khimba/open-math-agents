@@ -273,6 +273,9 @@ def main():
             for fourth in six_supports['ADDITIONAL_FLOORS']:
                 six_supports['verify'](fourth)
                 certified = certified | {(73, 757, 1753, fourth)}
+            fifth = run_path(str(directory / 'erdos1052-residual-4033-233917-40711861.py'))
+            fifth['verify']()
+            certified = certified | {(73, 757, 1753, 233917, 40711861)}
         if second == 997:
             local = run_path(str(directory / 'erdos1052-residual-4033-73-997-39601.py'))
             local['verify']()
