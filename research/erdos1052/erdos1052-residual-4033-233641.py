@@ -13,12 +13,25 @@ ADDITIONAL_FLOORS = {
     233941: {53: 9, 2207: 5},
     234193: {19: 9, 6163: 5},
 }
+FIRST_BLOCK_FOURTH = 234194
+LAST_BLOCK_FOURTH = 238000
+KNOWN_BASES = {37, 73, 109, 379, 757, 877, 1753}
+SUPPORT_FACTOR_LIMIT = 10**14
+
+
+def has_two_new_bases(fourth, factor_counts, allowed):
+    if not allowed(fourth):
+        return False
+    odd_part = factor_counts((fourth + 1) // 2)
+    return len(odd_part) == 2 and max(odd_part.values()) == 1 and KNOWN_BASES.isdisjoint(odd_part)
 
 
 def verify(fourth):
     if not __debug__:
         raise RuntimeError('Run without Python -O so the certificate assertions are checked.')
-    assert fourth in ADDITIONAL_FLOORS
+    assert fourth > 1753
+    has_recorded_floors = fourth in ADDITIONAL_FLOORS
+    factor_limit = 10**15 if has_recorded_floors else SUPPORT_FACTOR_LIMIT
     directory = Path(__file__).resolve().parent
     residual = run_path(str(directory / 'erdos1052-residual-4033.py'))
     binary = run_path(str(directory / 'erdos1052-small-binary-transfer.py'))
@@ -45,7 +58,10 @@ def verify(fourth):
     for base, exponent in used.items():
         assert incoming.pop(base, 0) <= exponent
     used_bases = set(used)
-    assert incoming == {37: 2, 109: 1, 379: 1, 877: 1} | dict.fromkeys(ADDITIONAL_FLOORS[fourth], 1)
+    assert all(used.get(p) == 1 for p in prefix)
+    assert has_two_new_bases(fourth, factor_counts, allowed)
+    assert len(incoming) == 6 and all(incoming[p] == exponent
+                                      for p, exponent in ((37, 2), (109, 1), (379, 1), (877, 1)))
     assert max(incoming) < prefix[-1] and binary['binary_group'](18, residual['TRANSFER'], set()) == residual['RESERVED']
     residual['verify_mandatory_exponents']()
     residual['verify_extra_successors'](factor_counts)
@@ -71,7 +87,7 @@ def verify(fourth):
             # With no optional atom, every successor must be supported
             # on known bases. Above this cutoff use the abundance cap
             # without a successor check.
-            while value < 10**15 and factor_counts(value + 1).keys() - known - {2}:
+            while value < factor_limit and factor_counts(value + 1).keys() - known - {2}:
                 value = least_power(p, valuation(value, p) + 1, low, unit_cost=False)
             minima.append(value)
         full_support_cap = prod(map(abundance, minima))
@@ -79,9 +95,13 @@ def verify(fourth):
 
     # Each new successor base requires a distinct slot. Test the lowest
     # admissible powers against the one or two slots their successors fill.
+    # A larger minimum can keep its full abundance bound without testing
+    # its successor. Skipping that test cannot exclude a possibility.
     smallest = {base: least_power(base, exponent, low) for base, exponent in required.items()}
+    if not has_recorded_floors:
+        smallest = {base: value for base, value in smallest.items() if value <= factor_limit}
     new_bases = {base: factor_counts(value + 1).keys() - known - {2} for base, value in smallest.items()}
-    for base in sorted(required, key=lambda base: -len(new_bases[base])):
+    for base in sorted(smallest, key=lambda base: -len(new_bases[base])):
         value = smallest[base]
         extras = new_bases[base]
         support = required | {p: 2 if p < low else 1 for p in extras}
@@ -108,22 +128,23 @@ def verify(fourth):
                 if p == base:
                     continue
                 power = least_power(p, e, low)
-                while power < 10**15 and factor_counts(power + 1).keys() - visible - {2}:
+                while power < factor_limit and factor_counts(power + 1).keys() - visible - {2}:
                     power = least_power(p, valuation(power, p) + 1, low)
                 minima.append(power)
             if abundance(value) * prod(map(abundance, minima)) < target:
                 required[base] = valuation(value, base) + 1
-    assert required == {37: 6, 109: 5, 379: 5, 877: 4} | ADDITIONAL_FLOORS[fourth]
+    if has_recorded_floors:
+        assert required == {37: 6, 109: 5, 379: 5, 877: 4} | ADDITIONAL_FLOORS[fourth]
     print(f'{prefix} after minimum-power tests: {required}', flush=True)
 
     def refined_cap(visible, free):
         minima = []
         for p, exponent in required.items():
             power = least_power(p, exponent, low)
-            while power < 10**14 and len(factor_counts(power + 1).keys() - visible - {2}) > free:
+            while power < SUPPORT_FACTOR_LIMIT and len(factor_counts(power + 1).keys() - visible - {2}) > free:
                 power = least_power(p, valuation(power, p) + 1, low)
             minima.append(power)
-        return prod(map(abundance,minima))
+        return prod(map(abundance, minima))
 
     repeat_cap = prod(abundance(least_power(p, e, low)) for p, e in required.items())
     relative = target / repeat_cap
@@ -194,8 +215,8 @@ def verify(fourth):
 
     # First free component simple, last repeated. If its successor does
     # not name the added base, its remaining power cap bounds that base.
-    base_cap = max((first_cap + 1)//2, max(isqrt(optional_interval(target, repeat_cap, p)[1])
-                                          for p in first_simple))
+    smooth_base_cap = max((isqrt(optional_interval(target, repeat_cap, p)[1]) for p in first_simple), default=0)
+    base_cap = max((first_cap + 1) // 2, smooth_base_cap)
     simple_limit = 0
     while 2 * 109**(simple_limit + 1) <= first_cap + 1:
         simple_limit += 1
@@ -220,9 +241,29 @@ def verify(fourth):
     print(f'{prefix}: excluded, {tested} repeated first options and {len(first_simple)} smooth first options.')
 
 
+def verify_block(lower=FIRST_BLOCK_FOURTH, upper=LAST_BLOCK_FOURTH):
+    """Exclude all fourths with two new bases in the inclusive interval."""
+    assert 1753 < lower <= upper
+    directory = Path(__file__).resolve().parent
+    binary = run_path(str(directory / 'erdos1052-small-binary-transfer.py'))
+    gaps = run_path(str(directory / 'erdos1052-one-return-layer-gaps.py'))
+    shared = run_path(str(directory / 'erdos1052-residual-4033-757-prefixes.py'))
+    fourths = tuple(p for p in gaps['primes_below'](upper + 1)
+                    if p >= lower and has_two_new_bases(p, binary['factor_counts'], shared['allowed']))
+    for fourth in fourths:
+        verify(fourth)
+    print(f'[{lower}, {upper}]: all {len(fourths)} fourths with two new bases are excluded.', flush=True)
+    return fourths
+
+
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--fourth', type=int, choices=ADDITIONAL_FLOORS, help='check only this fourth component')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--fourth', type=int, help='check only this fourth component')
+    selection.add_argument('--block', action='store_true', help='check the two-new-base interval')
     args = parser.parse_args()
-    for fourth in ADDITIONAL_FLOORS if args.fourth is None else (args.fourth,):
-        verify(fourth)
+    if args.block:
+        verify_block()
+    else:
+        for fourth in ADDITIONAL_FLOORS if args.fourth is None else (args.fourth,):
+            verify(fourth)

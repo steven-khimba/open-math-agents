@@ -200,17 +200,17 @@ excludes fifth components 109528213 and 136522993 after
 alone have too little abundance, leaving two unit-cost slots.
 
 The [three-slot certificate](erdos1052-residual-4033-232681.py)
-closes the fourth components 232681, 232741, 233161, 233437 and 233917 after
+closes the fourth components 232681, 232741, 233161, 233437, 233917 and 234217 after
 \((73,757,1753)\). In each case five bases are compulsory
 and eight unit-cost components remain. The return budget at 109
 excludes zero or one repeated base among the three unforced
 components. Segmented replays exclude three in 790, 574, 409,
-347 and 332 states, respectively. Separate exact searches exclude
+347, 332 and 351 states, respectively. Separate exact searches exclude
 the case of two additional repeated bases and one simple prime.
 For 233437, the last check uses 158 first powers when the
 additional bases are bounded and 142 possible first simple
 primes when one base is large. The corresponding counts for
-233917 are 124 and 87.
+233917 are 124 and 87, and for 234217 they are 114 and 87.
 
 The [six-support certificate](erdos1052-residual-4033-233641.py)
 also closes fourth components 233641, 233881, 233941 and 234193 after
@@ -222,6 +222,14 @@ against their successor support sharpens the abundance bound.
 The final checks cover 144 first repeated powers and two
 first simple candidates for 233641, 127 and four for
 233881, 123 and three for 233941, and 116 and nine for 234193.
+
+The same certificate closes all 17 eligible prime fourth
+components in the inclusive interval from 234194 to 238000
+whose successor is twice a product of two distinct new
+odd primes. A single support test determines which minima
+can be raised at each fourth component. The replay checks
+1,339 first repeated powers and 56 first simple candidates
+across the interval.
 
 The replay can start directly at a prefix beyond the small
 catalogue. A ten-trillion factorisation cap excludes
@@ -796,6 +804,8 @@ python3 erdos1052-residual-4033-232681.py --fourth 233161
 python3 erdos1052-residual-4033-232681.py --fourth 233437
 python3 erdos1052-residual-4033-233641.py
 python3 erdos1052-residual-4033-232681.py --fourth 233917
+python3 erdos1052-residual-4033-232681.py --fourth 234217
+python3 erdos1052-residual-4033-233641.py --block
 python3 erdos1052-residual-4033-sixth-73-1093.py --replay-frontier
 python3 erdos1052-residual-4033-fifth-73-967.py
 python3 erdos1052-residual-4033-fifth-73-691.py

@@ -272,13 +272,15 @@ def main():
         certified = exclusions.get(second, frozenset())
         if second == 757:
             three_slot = run_path(str(directory / 'erdos1052-residual-4033-232681.py'))
-            for fourth in (232681, 232741, 233161, 233437, 233917):
+            for fourth in (232681, 232741, 233161, 233437, 233917, 234217):
                 three_slot['verify'](fourth)
                 certified = certified | {(73, 757, 1753, fourth)}
             six_supports = run_path(str(directory / 'erdos1052-residual-4033-233641.py'))
             for fourth in six_supports['ADDITIONAL_FLOORS']:
                 six_supports['verify'](fourth)
                 certified = certified | {(73, 757, 1753, fourth)}
+            certified = certified | {(73, 757, 1753, fourth)
+                                     for fourth in six_supports['verify_block']()}
         if second == 997:
             local = run_path(str(directory / 'erdos1052-residual-4033-73-997-39601.py'))
             local['verify']()

@@ -37,7 +37,10 @@ def certify_successor_factors(trial_factor):
 
 def verify_shape(fourth):
     prefix = (73, 757, 1753, fourth)
-    new_base = {232681: 116341, 232741: 116371, 233161: 1597, 233437: 116719, 233917: 116959}[fourth]
+    new_base = {
+        232681: 116341, 232741: 116371, 233161: 1597,
+        233437: 116719, 233917: 116959, 234217: 117109,
+    }[fourth]
     base_floors = {37: 3, 109: 4, 379: 2, 877: 2, new_base: 2}
     directory = Path(__file__).parent
     residual = run_path(str(directory / 'erdos1052-residual-4033.py'))
@@ -48,6 +51,13 @@ def verify_shape(fourth):
     support = run_path(str(directory / 'erdos1052-residual-4033-757-prefixes.py'))
     trial_factor, primes_below = binary['factor_counts'], gaps['primes_below']
     certified = certify_successor_factors(trial_factor) if fourth == 233437 else {}
+    if fourth == 234217:
+        # A trial factorization from scratch would take far longer here.
+        # Verify the full successor and each of its small factors.
+        decomposition = {2: 1, 3089: 1, 99817: 1, 337369: 1, 904073: 1}
+        assert prod(p**e for p, e in decomposition.items()) == new_base**4 + 1
+        assert all(trial_factor(p) == {p: 1} for p in decomposition)
+        certified[new_base**4 + 1] = decomposition
 
     def factors(value):
         return Counter(certified[value]) if value in certified else trial_factor(value)
@@ -112,13 +122,16 @@ def verify_shape(fourth):
     for base in (877, 109, new_base, 379, 37):
         value = least_power(base, floors[base], low)
         extra = factors(value + 1).keys() - known - {2}
+        if len(extra) > 3:
+            floors[base] = valuation(value, base) + 1
+            continue
         assert len(extra) in (2, 3)
         free = 3 - len(extra)
         extended = floors.copy()
         for p in extra:
             can_be_simple = p >= low and allowed(p) and len(factors(p + 1).keys() - known - extra - {2}) <= free
             extended[p] = 1 if can_be_simple else 2
-        if fourth in (233437, 233917):
+        if fourth in (233437, 233917, 234217):
             for p, exponent in extended.items():
                 if p == base:
                     continue
@@ -150,7 +163,7 @@ def verify_shape(fourth):
                 roots = factors(w)
                 if len(roots) != 1 or not roots.keys().isdisjoint(bases):
                     continue
-                assert fourth in (233437, 233917)
+                assert fourth in (233437, 233917, 234217)
                 active_bases = bases | roots.keys()
                 low_phases = {4: {41, 1721441}, 8: {17, 97}, 16: {1601}}
                 # The exponent is divisible by four. Below each successive
@@ -280,7 +293,7 @@ def verify_shape(fourth):
     relative = target / (cap * simple_loss * abundance(power_cutoff))
     assert relative > 1
     upper = maximum_for(relative)
-    if fourth == 233917:
+    if fourth in (233917, 234217):
         # Neither forced successor at exponent four of 877 can be simple.
         # They fall outside the small and the large simple intervals.
         assert 7057 < low <= upper < 41912953 < horizon
@@ -346,11 +359,14 @@ def verify(fourth=232681):
         run_path(str(remaining))['verify'](floors)
     else:
         remaining = Path(__file__).with_name('erdos1052-residual-4033-232681-two.py')
-        run_path(str(remaining))['verify'](fourth, verified_floors=floors if fourth == 233917 else None)
+        run_path(str(remaining))['verify'](
+            fourth, verified_floors=floors if fourth in (233917, 234217) else None,
+        )
 
 
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--fourth', type=int, choices=(232681, 232741, 233161, 233437, 233917), default=232681)
+    parser.add_argument('--fourth', type=int, choices=(232681, 232741, 233161, 233437, 233917, 234217),
+                        default=232681)
     args = parser.parse_args()
     verify(args.fourth)

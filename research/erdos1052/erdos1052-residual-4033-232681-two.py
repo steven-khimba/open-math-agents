@@ -23,7 +23,7 @@ def integer_root(value, exponent):
 def verify(fourth=232681, *, verified_floors=None):
     if not __debug__:
         raise RuntimeError('Run without Python -O so the certificate assertions are checked.')
-    assert fourth in (232681, 232741, 233161, 233917)
+    assert fourth in (232681, 232741, 233161, 233917, 234217)
     supplies_73 = fourth == 233161
     directory = Path(__file__).parent
     residual = run_path(str(directory / 'erdos1052-residual-4033.py'))
@@ -71,10 +71,11 @@ def verify(fourth=232681, *, verified_floors=None):
     def bound(exponents):
         return prod(abundance(least_power(p, e, cutoff)) for p, e in exponents.items())
 
-    if fourth == 233917:
+    if fourth in (233917, 234217):
         # The shape replay already excluded the low powers, including
         # their last free components by a support-specific return bound.
-        assert verified_floors == {37: 6, 109: 5, 379: 5, 877: 4, 116959: 3}
+        extra_floor = 3 if fourth == 233917 else 5
+        assert verified_floors == {37: 6, 109: 5, 379: 5, 877: 4, fourth_base: extra_floor}
         floors = verified_floors
     else:
         assert verified_floors is None
@@ -140,7 +141,7 @@ def verify(fourth=232681, *, verified_floors=None):
 
     base_cutoff = 10_000_000_000
     assert cutoff < base_cutoff < 103308219233
-    if fourth == 233917:
+    if fourth in (233917, 234217):
         # If 41912953 were simple, it would force two further repeated
         # bases alongside 7057, exceeding the two optional bases.
         assert factor_counts(41912954) == {2: 1, 229: 1, 91513: 1}
@@ -168,7 +169,7 @@ def verify(fourth=232681, *, verified_floors=None):
         assert max(17, 47, 1601, 1721441) < cutoff
         assert 8 - 1 == 7 and 12 - 1 >= 7 and 32 - 1 - 3 * (5 + 3) == 7
         horizon = 2 * 109**7 - 1
-    elif fourth == 233917:
+    elif fourth in (233917, 234217):
         # Exponent eight at 109 requires two non-returning bases and
         # leaves at least seven returns to the later simple.
         assert 8 - 1 == 7 and 12 - 1 >= 7
@@ -185,7 +186,7 @@ def verify(fourth=232681, *, verified_floors=None):
     # At exponent eight, 37 forces an optional base above base_cutoff.
     # At exponent four, 877 fixes both optional bases as 7057 and 41912953.
     assert bound(floors | {7057: 2, 41912953: 2}) * abundance(horizon) < target
-    generic = {**floors, 37: 7 if fourth == 233917 else 9, 877: 5}
+    generic = {**floors, 37: 7 if fourth in (233917, 234217) else 9, 877: 5}
     generic_cap = bound(generic)
     relative = target / (generic_cap * abundance(horizon))
     assert relative > 1
