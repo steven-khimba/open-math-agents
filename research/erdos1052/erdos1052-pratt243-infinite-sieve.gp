@@ -35,6 +35,8 @@ ck(W(3, 2^21 + 1) == 6);
 ck((2^30 + 1) % 61 == 0);
 ck(W(61, 2^30 + 1) >= 1);
 
+ck(factor(2^27 + 1) == [3,4; 19,1; 87211,1]);
+ck(W(3, 2^27 + 1) == 8);
 ck(Mod(2,729)^81 == 242);
 ck(valuation(2^243 + 1,3) == 6);
 print("D=243 Pratt-weight progression checks passed.");

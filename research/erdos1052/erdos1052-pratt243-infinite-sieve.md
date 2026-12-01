@@ -81,27 +81,23 @@ The [PARI/GP replay](erdos1052-pratt243-infinite-sieve.gp) checks these
 weights and uses proven primality checks for its factors. Run
 `python3 erdos1052-pratt243-infinite-sieve-replay.py` to reject any PARI error.
 
-## Two additional odd progressions
+## All odd multiples of 27
 
-For odd `a`, lifting the exponent gives
+The 3-weight also excludes the entire progression
+\(a\equiv27\pmod {54}\). Indeed,
 \[
- \nu_3(2^a+1)=1+\nu_3(a).
+ 2^{27}+1=3^4\cdot19\cdot87211,
+ \qquad W_3(2^{27}+1)=8.
 \]
-Since `W_3(N)=5` and `W_3(3)=1`, every such exponent satisfies
-`v3(a)<=4`. In particular `a = 243 mod 486` is impossible.
+To see the weight without factoring large numbers, `19+1=4*5` and
+`5+1=2*3`, so `W_3(19)=1`. Also `87211+1=4*21803` and
+`21803+1=4*3*23*79`; the primes 23 and 79 have 3-weight one, so
+`W_3(87211)=3`. The replay checks every factor and primality needed.
 
-If `v3(a)=4`, write `a=81u` with `u` odd and `3` not dividing `u`.
-The exact congruence `2^81=242 mod 729` gives
-`(2^81+1)/3^5=1 mod 3`. For odd `u`, the alternating quotient
-`(2^(81u)+1)/(2^81+1)` is `u mod 3`. Therefore
-\[
- (2^a+1)/3^5\equiv u\pmod3.
-\]
-If `u=2 mod 3`, equivalently `a=405 mod 486`, this quotient is
-`2 mod 3` and has a prime factor `q=2 mod 3`. Since `3 | q+1`, the
-Pratt weight `W_3(q)` is positive. Together with the five direct copies
-of 3 this forces `W_3(N)>=6`, a contradiction. Thus
-`a=405 mod 486` is also impossible. The class `a=81 mod 486` remains.
+If `a` is an odd multiple of 27, `2^27+1` divides `2^a+1`, giving
+`W_3(2^a+1)>=8`, contrary to the required value five. This one
+progression includes the previously noted classes `a=81,243,405 mod
+486`.
 
 ## Limitation
 
