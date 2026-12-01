@@ -437,6 +437,8 @@ therefore receive the successor of 641. With
 \(2(M-1)^{10}<641^{64}+1\) implies that at least one recipient row
 has value at least \(M\). Otherwise the part of the successor
 assigned to each prospective recipient would be at most \(M-1\).
+The companion Lean proof verifies the order congruence and this
+exact threshold. [Lean large-recipient theorem](erdos1052-large-fermat-recipient.lean)
 
 Reserve the 641 row and one such recipient row. Leave their
 incoming capacities unbounded and ignore their outgoing supplies.
