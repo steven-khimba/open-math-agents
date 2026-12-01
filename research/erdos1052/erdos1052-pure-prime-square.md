@@ -363,60 +363,48 @@ vertices. For the second terminal \(j\) proved above, write
  <\frac{1+(1+2y)^2}{2}-2^{-2k}+2y
  < 1+5y-2^{-2k}<1,
 \]
-where \(B\ge315k\). Within \((1-2^{-10},1)\) the only
-multiple of \(2^{-11}\) is \(1-2^{-11}\). To exclude it,
-let \(a_0\) be the contribution from the compulsory stem.
-If that stem reaches scale 11, then \(a_0\ge1-2^{-11}\)
-and the same lower bound using \(S_2\ge a_0^2\) places
-\((1-\alpha)/y\) strictly above \(1-2^{-11}\).
-
-If it misses scale 11, it also misses scale 12 by the
-odd edge cost. Thus \(a_0\le1-3\cdot2^{-12}\). Let
-\(\beta=\alpha-a_0\le2^{-10}+2y\). Contributions to
-\(S_2\) from the other stems and the two-terminal chains
-among them are at most \(\beta^2\), by the pair bound
-above. At most one two-terminal chain contains the
-compulsory terminal. Its contribution to \(S_2\) is
-at most \(2^{1-s_0}\beta\le2^{-9}\beta\).
-Consequently
-\[
- S_2\le (1-3\cdot2^{-12})^2+(2^{-10}+2y)^2
-            +2^{-9}(2^{-10}+2y)<1-2^{-10}-4y.
-\]
-The last inequality holds for \(y\le2^{-20}\) by
-substitution at the upper endpoint. The logarithm bound
-then places \((1-\alpha)/y\) strictly below \(1-2^{-11}\).
-
-If every one-terminal excess were at most \(B+11\),
-then \((1-\alpha)/y\) would be a multiple of \(2^{-11}\).
-Both cases exclude the only such multiple in the required
-interval, proving \(h_v\ge B+12\) with no bound on \(f\).
-
-Let \(\lambda\) be the least odd prime that does not divide
-\(B\). Each odd offset \(3\le j<\lambda\) has a prime
-divisor shared with \(B\), so \(B+j\) is composite.
-The second-terminal result forces \(\lambda\le2k-1\).
-With odd cutoff \(H=\lambda-2\), only the compulsory
+where \(B\ge315k\). Let \(\lambda\) be the least odd prime
+not dividing \(B\). Every odd offset \(3\le j<\lambda\)
+shares a prime divisor with \(B\), making \(B+j\)
+composite. The second terminal gives \(\lambda\le2k-1\).
+With odd cutoff \(\lambda-2\), only the compulsory
 terminal is visible. A missing scale would leave at most
-\(2^H-2\) visible units. Its one visible tail and the
-unseen paths add at most \(1+2/3\) units. The same
+\(2^{\lambda-2}-2\) visible units. Its one visible tail
+and the unseen paths add at most \(1+2/3\) units, so the
 abundance bound forces the main stem to occupy all
-scales through \(H\). Using \(a_0\ge1-2^{-H}\) in the
-lower bound on \(S_2\) gives
-\((1-\alpha)/y>1-2^{-H}\). The dyadic step now gives
-\(h_v\ge B+H+1=B+\lambda-1\).
+those scales. It therefore reaches every scale through
+\(H=\max(10,\lambda-2)\). Using
+\(a_0\ge1-2^{-H}\) in the lower bound on \(S_2\) gives
+\((1-\alpha)/y>1-2^{-H}\).
 
-### The first missing scale at the terminal cap
+### The first missing scale and the terminal cap
 
-If the layer attains the terminal cap \(L=f-2\), the first
-missing scale \(K\) of the compulsory stem must be odd.
-We know \(11\le K\le2k-1\), because the all-unit-cost
-path would otherwise reach the composite vertex at
-\(2k-1\). Odd edge costs mean the stem also misses
-\(K+1\). Put \(q=2^{-K}\) and \(s=1-a_0\), so
-\(3q/2\le s\le2q\). We have \(\beta=\alpha-a_0<s\)
-and \(s_0\ge K-1\). The pair bound for the second
-power sum therefore gives
+Let \(K\) be the first missing scale of the compulsory
+stem. Then \(H<K\le2k-1\), because the unit-cost path
+would otherwise reach the composite vertex at \(2k-1\).
+Odd edge costs mean the stem also misses \(K+1\). Put
+\(q=2^{-K}\) and \(s=1-a_0\), so \(3q/2\le s\le2q\).
+The other stems have total weight
+\(\beta=\alpha-a_0\), and \(3q/2-y<\beta<2q\) since
+\(0<(1-\alpha)/y<1\). An additional terminal at offset
+less than \(K\) would alone contribute at least \(2q\).
+If \(K\) were even, the other stems would start at odd
+offsets at least \(K+1\) and could contribute at most
+\(4q/3\) in total. If \(K\) were odd but lacked a
+terminal, their offsets would start at \(K+2\) with
+total at most \(2q/3\). Both bounds follow by summing
+\(2^{1-j}\) over the possible odd offsets \(j\), since
+each stem has strictly increasing excess and each
+terminal occurs only once. Thus \(K\) is odd and is
+exactly the offset of the second terminal.
+
+The second power sum further relates this first missing
+scale to the high excesses. The two-terminal corrections
+among the noncompulsory stems and their squared weights
+sum to at most \(\beta^2\), by the pair bound above.
+The one possible two-terminal chain containing the
+compulsory terminal contributes at most
+\(2^{1-s_0}\beta\). As \(s_0\ge K-1\), this yields
 \[
  0\le S_2-a_0^2\le\beta^2+2^{1-s_0}\beta\le12q^2.
 \]
@@ -424,9 +412,16 @@ Write \(\eta=(1-\alpha)/y\). From the logarithm estimate,
 \(1-\eta\) differs from
 \(s-\bigl(s^2+S_2-a_0^2\bigr)/2\) by less than \(2y\).
 Consequently \(q<1-\eta<2q\), since \(K\ge11\) and
-\(B\ge315k\).
+\(B\ge315k\). So \(1-\eta\) is not a power of two.
+We already have \(0<1-\eta<2^{-H}\). If every
+one-terminal excess were at most \(B+H+1\), then
+\(1-\eta\) would be a multiple of \(2^{-(H+1)}\).
+The only such multiple in the interval is a power
+of two. Thus some excess is at least \(B+H+2\), in
+particular at least \(B+12\) and \(B+\lambda\).
 
-The total excess cost is \(B(f-L)=2B\). Only one
+If the layer attains the terminal cap \(L=f-2\),
+the total excess cost is \(B(f-L)=2B\). Only one
 one-terminal stem can reach beyond \(B\), since distinct
 stems have disjoint costs. Such a stem exists by the
 long-stem bound. The part of \(\alpha\) through excess
@@ -438,8 +433,8 @@ is exactly \(1-y\). Its odd coefficient in units of
 If its next edge has cost \(u\), the tail in units of
 \(y\) lies in \([2^{-u},2^{1-u})\). This tail equals
 \(1-\eta\), which lies strictly in
-\((2^{-K},2^{1-K})\), so \(u=K\). The edge is unary
-and therefore has odd cost, as claimed.
+\((2^{-K},2^{1-K})\), so \(u=K\). Its cost is exactly the offset of the
+second terminal.
 
 ## Consequences for transfer and the \(k=2\) branch
 
