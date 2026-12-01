@@ -18,9 +18,10 @@ child_sets, charges, divisors = lib['child_sets'], lib['charges'], lib['divisors
 small_primes = lib['SMALL_PRIMES']
 
 
-def verify(terminal_cap: int, state_limit: int) -> tuple[int, int, Fraction, int]:
+def verify(terminal_cap: int, state_limit: int, exclude_residual: bool) -> tuple[int, int, Fraction, int]:
     transfer = 243
     target = Fraction(transfer, 128)
+    excluded_factor = transfer * (31 * 61 if exclude_residual else 1)
     transfer_divisors = divisors(transfer)
     stack = [((), 0, transfer, Fraction(1), 2)]
     min_gap = target - 1
@@ -55,7 +56,7 @@ def verify(terminal_cap: int, state_limit: int) -> tuple[int, int, Fraction, int
                         assert break_cap < target
                         min_gap = min(min_gap, target - break_cap)
                         break
-                    if (gcd(p, transfer) == 1
+                    if (gcd(p, excluded_factor) == 1
                             and all(p == q or p % q for q in small_primes)
                             and pow(2, p - 1, p) == 1):
                         abundance = weight * Fraction(p + 1, p)
@@ -74,17 +75,25 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--terminals', type=int, default=5)
     parser.add_argument('--state-limit', type=int, default=200_000)
+    parser.add_argument('--exclude-residual', action='store_true',
+                        help='exclude 31 and 61 from binary rows; valid for this specified residual core')
     args = parser.parse_args()
     if args.terminals < 1:
         parser.error('terminal cap must be positive')
-    states, horizon, gap, bound = verify(args.terminals, args.state_limit)
-    if args.terminals == 5:
+    states, horizon, gap, bound = verify(args.terminals, args.state_limit, args.exclude_residual)
+    if args.terminals == 5 and not args.exclude_residual:
         assert states == 149_105 and horizon == 596_490_394_104_994 and bound == 50
-    if args.terminals == 6:
+    if args.terminals == 6 and not args.exclude_residual:
         assert states == 1_693_734 and horizon == 12_361_767_433_361_896 and bound == 59
         assert gap == Fraction(
             309696343321589995922746601614699466961978840232130145005625811853360633290783799535,
             118473107876543676579242609371414142043960018670783204472490490767796120623902912166192280161656998528,
+        )
+    if args.terminals == 7 and args.exclude_residual:
+        assert states == 333_011 and horizon == 118_991_028_711_475_026 and bound == 56
+        assert gap == Fraction(
+            11036861707965542440756053133442409008531726833857339805836374899799476831294764589654666534969,
+            676122016823721952511893312094039952878907529132445356081218254618783658884504990687737618678033337145278763392,
         )
     print(f'terminal cap={args.terminals}; states={states:,}; horizon={horizon:,}')
     print(f'exact minimum gap={gap}')
