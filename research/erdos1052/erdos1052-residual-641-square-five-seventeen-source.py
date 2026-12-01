@@ -167,10 +167,14 @@ def verify_odd_center_exponent():
 def verify_large_odd_divisor_floor():
     recipient_base_floor = 8 * 11 + 1
     recipient_value_floor = 10**16
+    baseline_value_floor = 3_556_801**2
     assert recipient_base_floor > max(3, 5, 17)
     assert 641**2 < recipient_value_floor
     assert pow(CENTER, 32, 641) == 640
     assert 2 * 11 * (recipient_value_floor - 1)**13 < CENTER**40
+    assert 2 * (baseline_value_floor - 1)**13 < CENTER**64 + 1
+    assert (CENTER**4 + 1) // 2 > 3_556_801
+    assert (CENTER**8 + 1) // 2 > 3_556_801
 
 
 def verify():

@@ -153,3 +153,15 @@ and monotonicity of \(Q^{4(r-1)}/r\) force a recipient
 row of value at least \(10^{16}\) whose base is \(1\bmod8\)
 and at least 89. This is a necessary bound for the remaining
 even-exponent branch.
+
+The baseline layer \((X+1)/2\) requires a different repeated
+recipient. Every prime in that layer has order \(2^{t+1}\)
+for \(Q\), whereas the large recipient just found has order
+\(2^{t+1}r\). For \(t=2,3,4\) the certified factors above
+give a baseline row of value at least \(3{,}556{,}801^2\).
+The case \(t=5\) is forbidden by the return to 641. For
+\(t\ge6\), the baseline product is at least
+\((Q^{64}+1)/2\) and its at most thirteen recipient rows
+cannot all have value below \(3{,}556{,}801^2\).
+This second large row is also \(1\bmod8\), so the parity
+row \(5\bmod8\) is distinct from both.
