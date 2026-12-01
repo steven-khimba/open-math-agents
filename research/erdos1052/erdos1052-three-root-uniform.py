@@ -1,7 +1,8 @@
 """Exclude all-growing triples on pure paths at Fermat seeds b >= 128."""
 
 from functools import cache
-from itertools import combinations_with_replacement
+from itertools import combinations_with_replacement, product
+from math import prod
 from pathlib import Path
 from runpy import run_path
 
@@ -181,6 +182,77 @@ def verify_frozen_pair():
         assert not any(accepted((1 << j)-43) for j in range(9, 21))
 
 
+SMALL_PRIMES = run_path(str(Path(__file__).with_name('erdos1052-fixed-seed-prefix.py')))['SIEVE_PRIMES']
+
+
+@cache
+def small_preceding(masks, gap):
+    out = []
+    for prime, mask in zip(SMALL_PRIMES, masks, strict=True):
+        inverse = pow(2, -gap, prime)
+        predecessors = 0
+        while mask:
+            low = mask & -mask
+            residue = low.bit_length() - 1
+            predecessor = (residue + 1) * inverse % prime
+            if predecessor:
+                predecessors |= 1 << predecessor
+            mask ^= low
+        if not predecessors:
+            return None
+        out.append(predecessors)
+    return tuple(out)
+
+
+@cache
+def small_options(path):
+    frozen = BASE['FROZEN']
+    if path == frozen:
+        return frozen, None
+    age, masks = path
+    earlier = small_preceding(masks, age)
+    if earlier is not None:
+        earlier = frozen if any(mask == 1 << (prime-1)
+                                for prime, mask in zip(SMALL_PRIMES, earlier, strict=True)) else (1, earlier)
+    return (age+1, masks), earlier
+
+
+def direct_search(seed, arms, initial_bits, precision):
+    target = -1 if arms == 3 else 1
+    masks = tuple((1 << prime) - 2 for prime in SMALL_PRIMES)
+    for _ in range(initial_bits-1):
+        masks = small_preceding(masks, 1)
+        assert masks is not None
+    shift = (1 << initial_bits) - 1
+    assert (seed*shift**arms-target) % (1 << initial_bits) == 0
+    states = {(((1, masks), shift),)*arms}
+    for index in range(initial_bits, precision):
+        extended = set()
+        for state in states:
+            paths, shifts = zip(*state, strict=True)
+            choices = tuple(map(small_options, paths))
+            parity = ((seed*prod(shifts)-target) >> index) & 1
+            for left_bits in product((0, 1), repeat=arms-1):
+                bits = (*left_bits, (parity-sum(left_bits)) & 1)
+                after = tuple(choice[bit] for choice, bit in zip(choices, bits, strict=True))
+                if None not in after:
+                    next_shifts = tuple(value + (bit << index)
+                                        for value, bit in zip(shifts, bits, strict=True))
+                    extended.add(tuple(sorted(zip(after, next_shifts, strict=True))))
+        states = extended
+    return len(states)
+
+
+def verify_smaller():
+    for b, lengths in ((16, (33, 34, 40)), (32, (65, 66, 74))):
+        for fixed, precision in zip((3, 5, 6), lengths, strict=True):
+            seed = ((1 << b) + 1) * (1 - (fixed << (b-3)))
+            assert direct_search(seed, 2, b-3, precision) == 0
+    for b, precision in ((16, 107), (32, 131), (64, 161)):
+        assert direct_search((1 << b) + 1, 3, b-2, precision) == 0
+        print(f'b={b} rejected at precision {precision}.')
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Run without Python optimization.')
@@ -207,6 +279,7 @@ def verify():
     print('The early-zero checks leave at least b - 2 initial ones on all three arms.')
     print('Every power-of-two b >= 128 is rejected.')
     print(f'Exact reachable tagged sets repeat at {cycle_start} and {cycle_end}.')
+    verify_smaller()
 
 
 if __name__ == '__main__':

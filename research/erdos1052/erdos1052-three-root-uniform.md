@@ -2,7 +2,7 @@
 
 Fix three odd prime anchors. A pure path has prime vertices and steps
 \(p\mapsto2^u p-1\), with integral \(u\ge1\). For every fixed
-power of two \(b\ge128\), there are only finitely many solutions of
+power of two \(b\ge16\), there are only finitely many solutions of
 \[
  (1+2^b)P_1P_2P_3=2^a+1
 \]
@@ -129,5 +129,22 @@ fixed high word. The tagged sets coincide after respectively 96 and
 two modulo 180 repeat with period 12. All twelve classes end with
 no possible high word. This contradicts the assumed infinite family.
 
-The small Fermat exponents \(b=2,4,8,16,32,64\) require separate
-checks. The case \(b=1\) is already covered by the three-root reduction.
+## The finite checks for b equal to 16, 32 and 64
+
+These three values still have \(L\ge6\), so the early-zero proof
+applies. At \(r=3\) for \(b=16,32\), there are too few initial unit
+edges for the 40-bit periodic calculation. Instead, the verifier uses
+the exact congruence with negative odd coefficient
+\((1+2^b)(1-f2^{b-3})\), building both shifts bit by bit. It rejects
+the three \(f\) values at precisions \((33,34,40)\) and \((65,66,74)\)
+respectively. The period check already handles \(b=64\) at \(r=3\).
+
+With at least \(b-2\) low ones now established, the direct bit search
+rejects the triples at precisions 107, 131 and 161 respectively.
+These finite checks use the primes through 97. At each bit the
+product congruence fixes the parity of the new markers because the
+coefficient and each shift are odd. The search tries each choice of
+the other markers and applies the same nonzero predecessor masks.
+
+The small Fermat exponents \(b=2,4,8\) require separate checks. The case
+\(b=1\) is already covered by the three-root reduction.
