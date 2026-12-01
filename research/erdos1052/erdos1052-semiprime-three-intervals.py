@@ -16,6 +16,7 @@ GAPS = (
     (1164, 1165), (1394, 1395), (1682, 1683), (1719, 1720), (1721, 1728),
     (1735, 2000),
 )
+TWO_THREE_GAPS = ((1006, 1007), (1018, 1021), (1922, 1929), (1937, 2000))
 MINIMUM_Q = 10_000
 SMALL_RETURN_PRIMES = (3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61)
 
@@ -24,23 +25,23 @@ def next_with_charge(roots, charge, cutoff, horizon, pure_vertices, could_be_pri
     for p, children in pure_vertices(roots, cutoff, horizon):
         if p != base:
             yield p, children, charge
-    if charge:
+    for spent in range(1, charge + 1):
         for count in range(len(roots) + 1):
             for children in combinations(roots, count):
-                odd_part = base * prod(children)
+                odd_part = base**spent * prod(children)
                 twos = max(1, ((cutoff + 1) // odd_part).bit_length())
                 successor = odd_part << twos
                 while successor <= horizon + 1:
                     if could_be_prime(successor - 1):
-                        yield successor - 1, children, False
+                        yield successor - 1, children, charge - spent
                     successor *= 2
 
 
-def verify_gap(lower, upper, pure_vertices, could_be_prime, *, base=3):
+def verify_gap(lower, upper, pure_vertices, could_be_prime, *, base=3, budget=1):
     # The pure generator uses odd Mersenne exponents, so handle simple 3 here.
-    stack = [(3, Fraction(1), (), True)]
+    stack = [(3, Fraction(1), (), budget)]
     if base != 3 and Fraction(4, 3) < upper:
-        stack.append((3, Fraction(4, 3), (3,), True))
+        stack.append((3, Fraction(4, 3), (3,), budget))
     states = greatest_horizon = 0
     while stack:
         last, abundance, roots, charge = stack.pop()

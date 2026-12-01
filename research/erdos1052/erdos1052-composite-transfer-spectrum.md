@@ -340,3 +340,126 @@ bounds on \(a\) to exclusion in the dyadic-block limit.
 ```sh
 python3 erdos1052-rough-transfer-intervals.py
 ```
+
+## Low mantissa forces direct Fermat factors
+
+Assume \(3\nmid D\) and \(T\le4/3\). The binary forest cannot contain
+simple 3 since its abundance is strictly below \(T\). Odd \(a\) is
+impossible because the binary seed would supply simple 3 directly.
+Write \(a=km\) with \(k=2^s\) even and \(m\) odd. The initial factor
+\(F_s=2^k+1\) divides \(2^a+1\). Any prime divisor of \(F_s\) that
+is 2 modulo 3 must be repeated: if it were simple, its successor
+would supply 3. Thus the **full** part of \(F_s\) supported on
+primes 2 modulo 3 divides the direct transfer \(D_0\) and hence \(D\).
+It is nontrivial because \(F_s\equiv2\pmod3\). These parts are
+pairwise coprime for distinct \(s\), so fixed \(D\) allows at most
+\(\omega(D)\) choices of the dyadic factor \(k\) in this branch.
+
+The [deletion bound](erdos1052-prime-transfer-spectrum.md#removing-charged-paths)
+can use \(K(D/D_0)\) instead of \(K(D)\), because every chosen
+charged vertex spends an *indirect* unit of return. In this branch
+the pure remainder omits simple 3. For example, transfer \(D=641\)
+would force \(k=32\) and \(D_0=641\), since 641 divides \(F_5\)
+and is 2 modulo 3. Its mantissa \(641/512\) lies in the pure
+no-3 gap \([1.245,1.252)\). The gap bound gives
+\(2^a< (249/200)/(641/512-249/200)=15936/89<180\), contradicting
+\(32\mid a\). Thus 641 cannot occur as a binary transfer at all.
+
+## Four disjoint transfer classes and refined counting
+
+The four classes below extend the density theorem without a cap
+on the number of transfer factors or terminals. They use the
+same [pure intervals](erdos1052-prime-transfer-spectrum.md#exact-interval-coverage)
+and the [one-return intervals](#transfers-3q), with new intervals
+for two returns at 3. Write \(\mathcal B\) for 3 together with the
+Fermat-divisor primes congruent to 2 modulo 3 as above.
+
+1. **Avoid \(\mathcal B\).** The lower third \(T<4/3\) is still
+   excluded outright by mandatory simple 3. The upper mantle
+   argument can also use this avoidance condition alone, without
+   requiring roughness or excluding every Fermat divisor. For
+   even \(a\), the initial factor has simple-root product 2
+   modulo 3, since its direct repeated primes all have residue
+   1. Its unique seed root supplying 3 can be removed to
+   isolate 3. For \(k=2\) the fixed chain \(5\to3\) remains
+   intact. The cases \(k=4,16\) are impossible since their simple
+   initial roots supply \(3^2\). At \(k=8\) the removed root is
+   257, and at \(k=32\) it is 641. At \(k\ge64\), Fermat-factor
+   order and quadratic reciprocity give \(p\ge4k+1\ge257\) for
+   that root. For odd \(a\), 3 is isolated already. Thus in the
+   \(4/3\)-scaled spectrum case the deletion inflation is at most
+   \(K(D)\cdot258/257\), and in the \(8/5\)-scaled case it is
+   at most \(K(D)\). The uniform interval construction applies
+   to both cases, as well as the unscaled pure gaps.
+2. **Only one permitted prime from \(\mathcal B\).** Let
+   \(D=pM\) where \(p\in\{5,17,257,65537\}\) and \(M\) has no
+   prime from \(\mathcal B\) except possibly \(p\). Restrict to
+   \(T<4/3\). Direct capture then forces the initial Fermat
+   factor to be exactly \(p\): each such \(p\) is a Fermat
+   prime and Fermat numbers are pairwise coprime. The factor
+   \(p\) is spent at the seed, so \(K(M)\) suffices for deletion
+   and the pure remainder omits 3. Use the no-3 gaps in the
+   lower third with inflation \(K(M)\). These four cases are
+   disjoint, since \(p\) is the only prime of \(\mathcal B\)
+   permitted to divide \(D\).
+3. **Exactly one unit at 3.** Write \(D=3M\) with \(3\nmid M\).
+   Delete all paths returning a prime of \(M\), at loss at
+   most \(K(M)\). The remaining forest omits simple 3 and has
+   at most one unit of return at 3. Use the existing 21
+   one-return gaps with inflation \(K(M)\).
+4. **Exactly two units at 3.** Write \(D=9M\) with \(3\nmid M\).
+   The same deletion leaves at most two returns at 3. The
+   [generalisable gap verifier](erdos1052-semiprime-three-intervals.py)
+   allows any power of 3 up to the remaining budget at each
+   successor. With two units it certifies \([1.006,1.007)\),
+   \([1.018,1.021)\), \([1.922,1.929)\) and \([1.937,2)\).
+   The bound on unseen charged terminals is two reciprocal
+   tails instead of one. No terminal cap is used.
+
+### Counting with the distribution of the charge
+
+Fix a prime cutoff \(P\) and round \(10^4\log(p/(p-1))\) upwards
+to an integer weight \(w_p\) for each odd prime \(p<P\). In an
+asymptotically long interval the finite valuations are independent
+by the Chinese remainder theorem, with mass
+\((p-1)/p^{e+1}\) at exponent \(e\). We keep bins of total weight
+up to 2000, discarding the rest. After adding prime \(p\), the
+true bin masses satisfy
+\[
+ p,C_i^{\rm new}=(p-1)C_i^{\rm old}+C_{i-w_p}^{\rm new},
+\]
+with the second term omitted for negative indices or a prime
+required to be absent. Rounded-down scaled integers preserve
+lower bounds in this recurrence. The finite bin classes are
+finite unions of valuation patterns and have the same densities
+in every fixed mantissa subinterval.
+
+For each bin the expected tail charge is bounded by the sum of
+\(1/(p-1)^2\) for \(p\ge P\). This remains true conditional on the
+bin, by the same finite-CRT and summable-tail argument as above.
+Choose a margin \(e/10^4\) for the tail. Markov's inequality and
+any outstanding forbidden-prime union bound give a lower
+conditional proportion with total log charge at most
+\((i+e)/10^4\). Inflate the interval bounds by a rational upper
+bound for \(\exp((i+e)/10^4)\), computed by the exponential series
+and a geometric tail. For the individual prime log weights,
+the odd truncation at term five of \(\log(1+1/(p-1))\) is an
+upper bound. All density arithmetic is directed outwards. For
+each bin one can choose the best of finitely many margins, since
+the bins themselves are disjoint. The fixed scaling \(D=cM\)
+contributes a density factor \(1/c\); for \(c=3,9\) also multiply
+by \(2/3\) and skip prime 3 in the distribution of \(M\).
+
+The [convolution certificate](erdos1052-transfer-density-convolution.py)
+rechecks the gaps and evaluates these four disjoint families
+at \(P=20000\). It counts the upper intervals in the first
+class separately from the mandatory lower strip. Uniform
+exponent bounds on compact subintervals again exclude all but
+finitely many actual transfers there. Taking compact exhaustion
+and adding the disjoint lower bounds gives the displayed
+combined density among odd transfer values in dyadic blocks.
+The exact lower bound exceeds **29.29 percent**.
+
+```sh
+python3 erdos1052-transfer-density-convolution.py
+```

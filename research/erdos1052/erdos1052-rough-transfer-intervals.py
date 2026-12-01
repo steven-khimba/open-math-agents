@@ -53,7 +53,7 @@ def exclusion_intervals(helpers, inflation=INFLATION):
     return union(all_shapes + intersection(simple_three, fixed_chain))
 
 
-def refined_density_lower(helpers, primes):
+def refined_density_lower(helpers, primes, one_three_gaps):
     fermat = fermat_divisors(primes)
     tail = Fraction(31, 10 * isqrt(ROUGHNESS))
     bad_small = [p for p in fermat if p == 3 or p % 3 == 2]
@@ -73,19 +73,37 @@ def refined_density_lower(helpers, primes):
         rough_choices.append((rough_density, fermat_risk, mean_charge))
 
     tolerances = [Fraction(step, 10_000) for step in SHELL_STEPS]
+
+    def shell_bound(lengths, *, avoid_fermat=True):
+        total = Fraction(0)
+        for tolerance, longer, shorter in zip(tolerances, lengths, lengths[1:] + [Fraction(0)]):
+            assert longer >= shorter
+            log_lower = tolerance / (1 + tolerance)
+            best = max(density * max(0, 1 - (risk if avoid_fermat else 0) - mean_charge / log_lower)
+                       for density, risk, mean_charge in rough_choices)
+            total += (longer - shorter) * best
+        return total
+
     lengths = []
     for tolerance in tolerances:
         intervals = exclusion_intervals(helpers, 1 + tolerance)
         lengths.append(sum((b - max(a, Fraction(4, 3)) for a, b in intervals
                             if b > Fraction(4, 3)), Fraction(0)))
-    additional = Fraction(0)
-    for tolerance, longer, shorter in zip(tolerances, lengths, lengths[1:] + [Fraction(0)]):
-        assert longer >= shorter
-        log_lower = tolerance / (1 + tolerance)
-        best = max(density * max(0, 1 - risk - mean_charge / log_lower)
-                   for density, risk, mean_charge in rough_choices)
-        additional += (longer - shorter) * best
-    return mandatory_three, additional, fermat
+    additional = shell_bound(lengths)
+
+    def inflated_lengths(gaps, ceiling):
+        result = []
+        for tolerance in tolerances:
+            intervals = helpers['union']([((1 + tolerance) * Fraction(a, 1000),
+                                           min(Fraction(b, 1000), ceiling)) for a, b in gaps])
+            result.append(sum((b - a for a, b in intervals), Fraction(0)))
+        return result
+
+    three = shell_bound(inflated_lengths(one_three_gaps, Fraction(2)), avoid_fermat=False) / 3
+    fermat_primes = (5, 17, 257, 65_537)
+    fermat_shell = (shell_bound(inflated_lengths(helpers['NO_THREE_GAPS'], Fraction(4, 3)))
+                    * sum(Fraction(1, p) for p in fermat_primes))
+    return mandatory_three, additional, three, fermat_shell, fermat
 
 
 def main():
@@ -110,12 +128,21 @@ def main():
     assert excluded > Fraction(54, 1000)
     print(f'{len(intervals)} intervals with length {length} ({float(length):.2%})')
     print(f'Original single-threshold density bound: {float(excluded):.4%}')
-    mandatory_three, additional, fermat = refined_density_lower(helpers, primes)
+    semiprime = run_path(str(Path(__file__).with_name('erdos1052-semiprime-three-intervals.py')))
+    pure = run_path(str(Path(__file__).with_name('erdos1052-pure-forest-gap.py')))
+    for a, b in semiprime['GAPS']:
+        semiprime['verify_gap'](Fraction(a, 1000), Fraction(b, 1000),
+                                pure['next_vertices'], pure['could_be_prime'])
+    mandatory_three, additional, three, fermat_shell, fermat = refined_density_lower(
+        helpers, primes, semiprime['GAPS'])
     assert len(fermat) == 10
-    assert mandatory_three + additional > Fraction(229, 1000)
+    combined = mandatory_three + additional + three + fermat_shell
+    assert combined > Fraction(262, 1000)
     print(f'Mandatory simple 3: {float(mandatory_three):.4%}')
     print(f'Additional disjoint intervals: {float(additional):.4%}')
-    print(f'Certified combined density: {float(mandatory_three + additional):.4%}')
+    print(f'One 3 factor and rough cofactor: {float(three):.4%}')
+    print(f'One Fermat-prime factor and rough cofactor: {float(fermat_shell):.4%}')
+    print(f'Certified combined density: {float(combined):.4%}')
     if args.list:
         for lower, upper in intervals:
             print(f'({lower}, {upper})')
