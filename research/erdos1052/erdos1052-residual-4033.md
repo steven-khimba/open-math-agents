@@ -349,6 +349,19 @@ simple supplier of at least six copies of 109 and its simple
 ancestors reduces the case to 286 simple-forest states, all
 excluded.
 
+The other surviving triple, \((121,241,397)\), also needs
+seven repeated bases. The [separate replay](erdos1052-residual-4033-seventh-397.py)
+assumes a sixth base and first excludes all such bases at
+least 5000 by deleting their simple suppliers and ancestors.
+Below that bound it checks the prime supports and uses the
+forced-successor restrictions to eliminate repeated suppliers
+of 109. Deleting a large simple supplier leaves just one
+possible visible forest. Abundance in that forest forces
+the exponent at 61 to equal four, but \(61^4+1\) supplies
+the prime 6922921, which cannot occur in that forest or in
+the omitted tail. Thus all eight surviving triples after
+121 require at least seven repeated bases.
+
 ## A fifth repeated base when the least component is 67
 
 The first successor is \(68=4\cdot17\), so 17 is repeated.
@@ -503,4 +516,5 @@ python3 erdos1052-residual-4033-prefix.py --second-components
 python3 erdos1052-residual-4033-prefix.py --third-after-121
 python3 erdos1052-residual-4033-prefix.py --segmented-prefixes
 python3 erdos1052-residual-4033-prefix.py --segmented-after-121
+python3 erdos1052-residual-4033-seventh-397.py
 ~~~

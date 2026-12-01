@@ -261,6 +261,49 @@ make \(I\) a proper prime power dividing \(D\).
 Consequently \(s_i\ge i+1\) for \(i\ge1\), and the gap bound
 improves to \(G\ge 2^{h+1}-3\).
 
+For squarefree gap-five transfers \(D=2^c-5\), a
+nontrivial condensation would therefore have exactly two
+components, with \(s_1=2\) and \(N_1=D+1\). The first
+component has abundance \((D+1)/D\), so its incoming product
+is divisible by \(D\) and contains the whole binary transfer.
+It cannot consist of one vertex because that would have
+value \(D\), a squarefree number supplied by binary closure.
+It must have two vertices of cost one. In particular \(D\)
+has at most two prime factors.
+
+If \(D=p\) is prime, one vertex is \(p^e\) with \(e\ge2\).
+Writing the other as \(w\), the abundance equation becomes
+\((p^{e-1}-1)(w-p)=p+1\). Since \(p\equiv3\pmod4\) and its
+vertex has cost one, \(e\) is even. For \(p>3\) the equation
+forces \(e=2\) and then \(p-1\mid2\), a contradiction.
+The exceptional value \(p=3\) has actual gap one.
+
+If \(D=pq\), label the primes so that \(p\equiv3\pmod4\)
+and \(q\equiv1\pmod4\). The vertices are \(p^e,q^f\)
+with both exponents at least two. The edge from \(q\) to
+\(p\) forces \(q^f\equiv-1\pmod p\), hence \(f\) is odd,
+since \(-1\) is a quadratic nonresidue modulo \(p\).
+The abundance identity is
+\[
+ (p^{e-1}-q)(q^{f-1}-p)=pq+1 .
+\]
+Both factors on the left are positive. If \(q>p\), the
+second factor alone is at least \(q^2-p>pq+1\). Hence
+\(p>q\). The first factor would exceed \(pq+1\) if
+\(e\ge4\), and cost one forces \(e\) to be even, so
+\(e=2\). The resulting equation implies
+\(p-q\mid q^2+1\), hence \(p\le q^2+q+1\). With this
+bound, \(f\ge5\) would give \(q^{f-1}-p>pq+1\).
+Therefore \(f=3\).
+
+The equation now reads \(p(q^2-p)=q^3+1\). Its discriminant
+as a quadratic in \(p\) is \(q^4-4q^3-4\). For \(q\ge7\)
+this lies strictly between the squares of \(q^2-2q-3\)
+and \(q^2-2q-2\). At \(q=5\) the only prime root is
+\(p=7\), giving \(D=35\) with gap 29. A squarefree
+gap-five transfer therefore always has a strongly
+connected residual graph.
+
 ## The outgoing valuations determine the 2-adic cost
 
 By (1), $\log_2(w/D_w)<c_w<1+\log_2(w/D_w)$.
