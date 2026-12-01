@@ -1,14 +1,13 @@
-# A no-three-gap exclusion of the transfer-25 ledger
+# Transfer 25 forces a binary simple row at 3
 
-For the residual rows \(5^3,3^2,7\), the identities
-\[
- 5^3+1=2\cdot3^2\cdot7,\qquad
- 3^2+1=2\cdot5,\qquad
- 7+1=8
-\]
-show that the binary group must have transfer \(T=25\) and must
-supply no additional copy of 3. This alone excludes the ledger,
-without using the split-layer certificate.
+Every unitary-perfect configuration with binary transfer \(T=25\)
+has 3 as a simple row in its binary group. In particular 3 cannot be
+absent or appear as a residual base. Suppose instead that the simple
+binary forest omits 3. Exact transfer support \({5}\) then precludes
+any binary successor from supplying a factor 3: a repeated recipient
+would put 3 into the transfer, while a simple recipient would belong
+to the binary group. We derive a contradiction using an unrestricted
+no-three forest gap.
 
 The binary group has abundance equal to the dyadic mantissa
 \[
@@ -47,9 +46,9 @@ At \(a=2\), the seed is \(2^2+1=5\), so the binary transfer is only
 \[
                          17+1=2\cdot3^2,
 \]
-which supplies the already saturated repeated base 3. Both cases
-are impossible.
+which supplies 3, contrary to the assumption that 3 is absent from
+the simple binary forest and from the transfer. Both cases are impossible.
 
-Thus the exact residual ledger is excluded solely by the unrestricted
-no-three abundance gap and two elementary seed checks. The no-supply
-condition at 7 is not needed.
+Thus every actual transfer-25 configuration contains simple binary 3.
+In particular, the three-row residual ledger with repeated base \(3^2\)
+is excluded. This does not exclude other possible transfer-25 ledgers.
