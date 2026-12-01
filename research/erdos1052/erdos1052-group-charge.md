@@ -59,57 +59,81 @@ in their own groups have uniformly vanishing tail charge. Choose \(c'\) strictly
 The exponent \(c'(1-\log c')<1\), so (1) is summable on the dyadic scales even after its \((s+1)^2\) factor. Thus arbitrarily thin individual supports cannot sustain a nonvanishing tail even if their union is unrestricted.
 
 There is also a separate sufficient condition on the union of supports. If that union \(S\) has \(\sum_{p\in S}1/p\le M\) uniformly, delete unique-simple exceptions with \(z=Z^{1/8}\). At odd \(p\le z\) outside \(S\), sift both zero and minus one. At primes in \(S\), sift only zero. The same denominator proof gives
-(gg(log z)^2exp(-M)). Indeed the Euler-factor ratio
-((p-2)/(p-1)) for dropping the second residue has logarithm
-(-1/p+O(1/p^2)). The resulting tail charge is
-(O(exp(M)/log H)). This condition permits unbounded support
+\(\gg(\log z)^2\exp(-M)\). Indeed the Euler-factor ratio
+\((p-2)/(p-1)\) for dropping the second residue has logarithm
+\(-1/p+O(1/p^2)\). The resulting tail charge is
+\(O(\exp(M)/\log H)\). This condition permits unbounded support
 cardinality.
 
-In particular, suppose the binary transfer (D=D_{2^a}>1)
-has least prime factor (r_D) and its support has reciprocal sum
-at most (M). The binary forest through (r_D-2) is pure.
+In particular, suppose the binary transfer \(D=D_{2^a}>1\)
+has least prime factor \(r_D\) and its support has reciprocal sum
+at most \(M\). The binary forest through \(r_D-2\) is pure.
 The binary group identity and the
 [pure-forest gap](erdos1052-terminal-prime-bounds.md#a-strict-abundance-gap-for-pure-forests)
 then give
-[
- rac{D}{2^{lfloorlog_2 D
-floor}}
- le (2-eta)(1+2^{-a})
-       expleft(Oleft(rac{exp(M)}{log r_D}
-ight)
-ight).
-]
+\[
+ \frac{D}{2^{\lfloor\log_2 D\rfloor}}
+ \le (2-\eta)(1+2^{-a})
+       \exp\!\left(O\!\left(\frac{\exp(M)}{\log r_D}\right)\right).
+\]
 Here the tail estimate uses only the binary group's transfer
-support. When (M) is bounded and (r_D) tends to infinity,
+support. When \(M\) is bounded and \(r_D\) tends to infinity,
 this keeps the mantissa uniformly below two, independently of
 the supports and exponents at the other origins.
 
-## An explicit tail bound at the least repeated base
+## A linear support bound at the least repeated base
 
-Let \(r\) be the least repeated odd prime. If all selected groups have at most \(s\) transfer primes, their simple rows \(x>r-2\) have combined charge
+Let \(r\) be the least repeated odd prime. If each selected group has at most \(s\) distinct primes in its transfer, the combined charge of its simple rows \(x>r-2\), summed over the selected groups, is
 \[
- O\left(\frac{(s+1)^2}{\log r}+r^{-1/2}\right).
+ O\!\left(\frac{s+1}{\log r}+r^{-1/2}\right),
  \tag{2}
 \]
-It suffices to prove (2) for \(r\) large and \(s+1\le\sqrt{\log r}\), as the charge of all rows in a unitary perfect number is at most \(\log2\). This condition on \(s\) ensures \(z\) is uniformly large in every dyadic block \(Z\ge(r-2)/2\).
+with an absolute constant. In particular, if \(s=\max_w\omega(D_w)\) over all origin groups of a unitary perfect number, then
+\[
+ s+1\gg\log r,\qquad r\le\exp(O(s+1)).
+ \tag{3}
+\]
 
-Write \(Z=2^m\) and \(M_0=8(s+1)\log r/\log2\). For \(m<M_0\) there are no eligible odd primes in \([r,z]\), so \(\mu=0\) in (1), with the sum equal to one. The main terms of these blocks sum to \(O((s+1)^2/\log r)\). For \(m\ge M_0\), Mertens' estimate gives
-\[
- \mu\le \log(m/M_0)+C
-\]
-for a fixed absolute \(C>0\). For each \(j\ge0\),
-\[
- \sum_{m\ge M_0}\frac{(\log(m/M_0)+C)^j}{m^2j!}
- \ll \frac1{M_0}\int_0^\infty
-          e^{-u}\frac{(u+C)^j}{j!}\,du
- \le \frac{\exp(C)}{M_0}
-\]
-with absolute implied constants. For the sum-to-integral comparison, on \([m,m+1]\) the numerator is nondecreasing and \(t^{-2}\ge m^{-2}/4\); the substitution \(u=\log(t/M_0)\) then gives the integral. The final bound follows by shifting \(u\) by \(C\) and extending the gamma integral to start at zero. Summing over \(j\le s\) and multiplying by \((s+1)^2\) gives \(O((s+1)^3/M_0)=O((s+1)^2/\log r)\). The geometric sum of the \(Z^{-1/2}\) errors gives \(O(r^{-1/2})\).
+### Sifting a random set of receiving primes
 
-Take all origin groups and set \(s=\max_w\omega(D_w)\). The simple prefix through \(r-2\) is a pure forest, since its odd successor factors are smaller than \(r\) and all their columns, if present, are simple. Its abundance is at most \(2-\eta\) for the fixed positive [pure-forest gap](erdos1052-terminal-prime-bounds.md#a-strict-abundance-gap-for-pure-forests). The repeated components have total log abundance \(O(1/r)\). The binary factor also tends to one as \(r\) grows, because the binary transfer \(D_{2^a}\) exceeds one when repeated groups exist and is supported at primes at least \(r\), while \(D_{2^a}\le2^a+1\). The log abundance of the remaining simple rows is at most twice their charge. Since the full abundance equals two, (2) must contribute a fixed positive amount for all sufficiently large \(r\). Accordingly
+In a dyadic block starting at \(Z\), use sieve support \(z=Z^{1/8}\) and fix \(y=z^\gamma\) for a sufficiently small absolute \(0<\gamma<1\). Delete the simple rows with an odd factor \(p\le y\) of \(x+1\) outside their own group's transfer support, as in the proof of (1). The deletion costs at most \(y/Z\). The remaining rows have no odd factor of \(x+1\) below \(r\) through the sieve cutoff \(y\), and have at most \(s\) distinct such factors in \([r,y]\).
+
+Forbid the residue zero at every odd sieve prime. Also forbid the residue minus one at every odd prime \(p\le y\) with \(p<r\), and independently select each odd prime in \([r,y]\) to forbid minus one with probability \(\lambda=1/(s+2)\). Each remaining simple row passes this random sieve with probability at least \((1-\lambda)^s\ge\exp(-1)\). Consequently its total charge, summed over the remaining rows, is at most \(\mathrm e\) times the expected charge of all sifted integers in the block.
+
+For any outcome of the random choices, let \(T\) be the odd primes at which minus one is forbidden. The quadratic sieve in the proof of (1) gives a charge bound
 \[
- s+1\gg\sqrt{\log r},
- \qquad\text{or equivalently}\qquad
- r\le\exp(O((s+1)^2)).
+ \ll \frac{1}{\log Z}\exp\!\left(-\sum_{p\in T}\frac1p\right)+Z^{-1/2}.
+ \tag{4}
 \]
-In particular a fixed bound on the number of receiving primes in each origin's transfer bounds the least repeated prime, regardless of the total receiving support across different groups. The argument does not bound the full set of repeated primes or the dyadic exponent.
+Indeed, put \(\nu(p)=1+\mathbf1_{p\in T}\) for odd primes. For the sieve denominator, use the product over odd primes up to \(y\) with local inclusion probability \(\nu(p)/p\). Its expected logarithmic size is \(\sum_{p\le y}\nu(p)\log p/p=O(\gamma\log z)\), so at least half the product weight lies on moduli at most \(z\) if \(\gamma\) is small enough. The resulting denominator is
+\[
+ \gg \prod_{3\le p\le y}(1-\nu(p)/p)^{-1}
+ \gg \log Z\exp\!\left(\sum_{p\in T}\frac1p\right).
+\]
+For the second inequality, apply Mertens' estimate for the factors with one forbidden residue. The extra multiplier at a prime in \(T\) is \((p-1)/(p-2)\ge\exp(1/p)\). The residue errors with the quadratic weights sum to \(O(z^4)\), by the same calculation with \(\nu\) as in (1). Dividing by \(Z\) gives (4).
+
+If \(y<r\), all odd primes up to \(y\) are in \(T\), so the expected main term is \(O((\log Z)^{-2})\). For \(y\ge r\), independence gives
+\[
+ \begin{aligned}
+ \mathbb E\exp\!\left(-\sum_{p\in T}\frac1p\right)
+ &=\exp\!\left(-\sum_{3\le p<r}\frac1p\right)
+      \prod_{r\le p\le y}(1-\lambda+\lambda e^{-1/p})\\
+ &\ll\frac1{\log r}\left(\frac{\log r}{\log y}\right)^\lambda.
+ \end{aligned}
+\]
+In the product, \(1-\lambda+\lambda e^{-1/p}\le\exp(-\lambda/p+O(\lambda/p^2))\). The convergent errors and Mertens' estimate are uniform in \(r,y,\lambda\).
+
+For dyadic \(Z=2^m\) with \(y\ge r\), the main terms of (4) are therefore bounded by
+\[
+ \ll \frac{1}{\log r}\sum_{m\ge M_0}\frac1m
+                   \left(\frac{M_0}{m}\right)^\lambda
+ \ll\frac{1}{\lambda\log r},
+ \qquad M_0=\frac{8\log r}{\gamma\log 2}.
+\]
+The sum uses integer \(m\) and is bounded by an integral from \(M_0\) plus the initial term. The blocks with \(y<r\) and \(Z\ge(r-2)/2\) contribute \(O(1/\log r)\) by summing \((\log Z)^{-2}\). The dyadic sums of the sieve error and deletion charge are \(O(r^{-1/2})\). This proves (2) for sufficiently large \(r\), and the trivial bound \(\log 2\) for the total charge absorbs the finitely many smaller \(r\).
+
+### Consequences for all origin groups
+
+The simple prefix through \(r-2\) is a pure forest, since its odd successor factors are all below \(r\) and have simple columns. Its abundance is at most \(2-\eta\), by the [pure-forest gap](erdos1052-terminal-prime-bounds.md#a-strict-abundance-gap-for-pure-forests). The repeated components have total log abundance \(O(1/r)\). The binary factor tends to one as \(r\) grows, since \(D_{2^a}>1\) when repeated groups exist and \(r\le D_{2^a}\le 2^a+1\). The omitted simple rows must therefore contribute a fixed positive log abundance for large \(r\). Their log abundance is at most twice their charge. Applying (2) to all groups proves (3).
+
+Taking an origin with \(\omega(D_w)=s\) gives \(D_w\ge r^s\). In particular \(D_w\ge\exp(c(\log r)^2)\) for some absolute \(c>0\) and all sufficiently large \(r\). If this is the binary origin, then \(a\gg(\log r)^2\). If it is a repeated odd origin \(p^e\), the group inequality \(D_w<p^e\) gives \(e\log p\gg(\log r)^2\). These bounds leave open the case of growing transfer support.
