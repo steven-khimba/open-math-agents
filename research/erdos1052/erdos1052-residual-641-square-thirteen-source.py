@@ -57,10 +57,15 @@ def exclude_multivertex_source(width, output, fixed, seed, input_exponent, seed_
 
 
 def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
-                 successor_coprime=105, least_exponent=first_exponent):
+                 successor_coprime=105, least_exponent=first_exponent, return_floors=None):
     target = Fraction(2**width * prod(p**e for p, e in outgoing.items()),
                       prod(p**e for p, e in inputs.items()))
     visits = largest_limit = 0
+    if return_floors is not None:
+        one, two, three, *_ = return_floors
+        assert return_seed is not None and return_seed[1] == one
+        return_patterns = ((), ((one,),), ((two,), (one, one)),
+                           ((three,), (two, one), (one, one, one)))
 
     def visit(remaining, rows, last, occupied, incoming, exterior, numerator, denominator):
         nonlocal visits, largest_limit
@@ -80,9 +85,19 @@ def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
         limit = NEXT_LIMIT(remaining, rows, last, tuple(p**e for p, e in starts.items()))
         if return_seed is not None:
             seed, first_return = return_seed
-            if incoming[seed] < occupied.get(seed, floors[seed]):
+            missing = occupied.get(seed, floors[seed]) - incoming[seed]
+            if missing > 0 and return_floors is None:
                 # Some future row must return at least one factor of the seed.
                 limit = min(limit, NEXT_LIMIT(remaining, rows, last, (first_return,)))
+            elif missing > 0:
+                # The remaining suppliers must be able to allocate this many
+                # copies. Keep the largest bound among their possible partitions.
+                patterns = return_patterns[min(3, missing)]
+                limit = min(limit, max(NEXT_LIMIT(remaining, rows, last, pattern)
+                                       for pattern in patterns if len(pattern) <= rows))
+                copies = min(len(return_floors), (missing + rows - 1) // rows)
+                if copies > 1:
+                    limit = min(limit, NEXT_LIMIT(remaining, rows, last, (return_floors[copies - 1],)))
         if limit <= last:
             return
         largest_limit = max(largest_limit, limit)
