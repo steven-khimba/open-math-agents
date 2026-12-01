@@ -195,9 +195,12 @@ For \(D=2^c-1\) the residual graph must be strongly connected.
 For \(D=2^c-3>1\), a split into two components forces
 \(s_1=1\) and \(N_1=D+1\). Its first component consists of
 one prime power with abundance \((D+1)/D\), so that power
-is exactly \(D\). Thus the graph is strongly connected in
-this case too whenever \(D\) has at least two distinct prime
-factors.
+is exactly \(D\). This vertex receives its entire incoming
+supply from the binary transfer. Since binary closure has
+already absorbed the simple vertices it supplies, \(D\)
+must be a proper prime power. Thus in the gap-three case the
+residual graph is strongly connected whenever \(D\) is
+prime or has at least two distinct prime factors.
 
 The incoming product \(I\) of any source component divides
 \(D\), and its abundance is at least \(1+1/I\). The full
