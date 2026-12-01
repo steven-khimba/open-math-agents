@@ -4,10 +4,8 @@ Fix three positive odd anchors and paths whose later vertices are
 prime. Suppose all steps are \(x\mapsto2^u x-1\) except a single
 possible step of the form \(x\mapsto5\cdot2^u x-1\). In any
 unbounded family satisfying \(5P_1P_2P_3=2^a+1\), exactly one
-endpoint is \(13\bmod16\). The other two are either both
-\(1\bmod16\) or both \(9\bmod16\). In the latter case the three
-residues modulo 32 are \(29,25,25\), respectively. The charge
-cannot occur before reverse position 11.
+endpoint is \(13\bmod16\), and the other two are \(1\bmod16\).
+The charge cannot occur before reverse position 11.
 
 The [charged layer count](erdos1052-charged-layer-count.md)
 forces \(a=2m\) for growing odd primes \(m\), and the three
@@ -164,6 +162,37 @@ remaining shifts. Other cases use the coupled triple test.
 | 9 | 14 | 48 bits | 5 | 135 bits |
 | 10 | 16 | 53 bits | 3 | 100 bits |
 
+## Excluding the two high endpoints \(9\bmod16\)
+
+The only branch with two endpoints \(9\bmod16\) has reverse
+prefixes \(3,7,7\) modulo 32. The markers at bit 5 are pure
+and odd in number. If the low arm has a marker, its gap of
+four forces the current vertex to be \(2\bmod3\), freezing
+the arm with shift 35. If only that arm has a marker, the
+pair with initial shifts \(7,7\) is rejected at 29 bits.
+
+A high arm with a marker at bit 5 is \(4\bmod5\) there. Its
+preceding vertex must be divisible by 5 unless its next
+reverse step carries the charge. If all three arms have
+markers, at least one high arm freezes alongside the low
+arm, because only one charge is available. If just a high
+arm has a marker and it freezes, its shift is 39 and the
+pair starting \(3,7\) is rejected at 62 bits.
+
+The remaining case requires the next reverse marker on
+the marked high arm to carry the charge. While that arm is
+held at shift 39, the other two arms grow by pure markers
+and satisfy \(195V_2V_3\equiv-1\) at each bit before the
+charge. The verifier follows that pure pair, starting at
+\(3,7\) modulo 64. Its last state disappears at 34 bits, so
+the charge has to occur at one of positions 11 through 33.
+At each such position it tests the charge on the held arm,
+allowing any parity-compatible ordinary markers on the
+other two. After dropping states with two frozen arms, this
+gives 34 frozen-arm cases and five fully growing prefixes.
+The pair branches close by 63 bits. The five triple branches
+occur at positions 11, 13, 15, 19 and 23 and close by 162 bits.
+
 Run `python3 erdos1052-seed-five-rotation.py` in this directory.
-The remaining unique-low-phase strata are open for one weighted
-step.
+The residue pattern \((13,1,1)\bmod16\) remains open for one
+weighted step.

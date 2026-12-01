@@ -153,23 +153,75 @@ def triple_with_fixed_charge(charged, first_pure, second_pure, start, precision)
     raise AssertionError('The triple with a fixed charge survived.')
 
 
+def reject_prefix(arms, start, pair_precision, triple_precision):
+    frozen = [arm for arm in arms if is_frozen(arm)]
+    if frozen:
+        first, second = [arm for arm in arms if arm != frozen[0]]
+        return 'pair', pair_with_frozen_shift(frozen[0].shift, first, second, start, pair_precision)
+    return 'triple', triple_with_fixed_charge(*arms, start, triple_precision)
+
+
 def verify_charge_position(position, pair_summary, triple_summary):
-    pair_results = []
-    triple_results = []
+    results_by_kind = {'pair': [], 'triple': []}
     for arms in sorted(first_charge_prefixes(position)):
-        frozen = [arm for arm in arms if is_frozen(arm)]
-        if frozen:
-            first, second = [arm for arm in arms if arm != frozen[0]]
-            pair_results.append(pair_with_frozen_shift(
-                frozen[0].shift, first, second, position + 1, pair_summary[1]))
-        else:
-            triple_results.append(triple_with_fixed_charge(
-                *arms, position + 1, triple_summary[1]))
+        kind, result = reject_prefix(arms, position + 1, pair_summary[1], triple_summary[1])
+        results_by_kind[kind].append(result)
+    pair_results, triple_results = results_by_kind['pair'], results_by_kind['triple']
     for results, expected in ((pair_results, pair_summary), (triple_results, triple_summary)):
         assert (len(results), max(depth for depth, _ in results),
                 max(peak for _, peak in results)) == expected
     print(f'First charge at {position}: rejected all {len(pair_results) + len(triple_results)} '
           f'prefixes by {max(pair_summary[1], triple_summary[1])} bits.', flush=True)
+
+
+def verify_high_phase_25():
+    low_marked = extend(UNIT_ENDING, 5, 1)
+    high_marked = extend(TWO_UNITS, 5, 1)
+    assert pair_with_frozen_shift(low_marked.shift, TWO_UNITS, TWO_UNITS, 6, 29) == (29, 22)
+    assert pair_with_frozen_shift(high_marked.shift, UNIT_ENDING, TWO_UNITS, 6, 62) == (62, 151)
+
+    states = {(UNIT_ENDING, TWO_UNITS)}
+    pair_results = []
+    triple_results = []
+    for position in range(6, 34):
+        next_states = set()
+        charged_prefixes = set()
+        charge = None
+        if position >= 11 and (position > 22 or (position - high_marked.last_marker) % 2 == 0):
+            charge = extend(high_marked, position, 5)
+        for left, right in states:
+            parity = ((5 * high_marked.shift * left.shift * right.shift + 1) >> position) & 1
+            for left_marked in (0, 1):
+                first = extend(left, position, 1) if left_marked else left
+                if first is None:
+                    continue
+                right_marked = parity ^ left_marked
+                second = extend(right, position, 1) if right_marked else right
+                if second is not None:
+                    next_states.add(tuple(sorted((first, second))))
+                if charge is not None:
+                    second = right if right_marked else extend(right, position, 1)
+                    if second is not None and sum(map(is_frozen, (charge, first, second))) < 2:
+                        charged_prefixes.add((charge, *sorted((first, second))))
+        for arms in sorted(charged_prefixes):
+            kind, result = reject_prefix(arms, position + 1, 63, 162)
+            if kind == 'pair':
+                pair_results.append(result)
+            else:
+                triple_results.append((position, *result))
+        states = next_states
+
+    assert not states
+    assert (len(pair_results), max(depth for depth, _ in pair_results),
+            max(peak for _, peak in pair_results)) == (34, 63, 30)
+    assert triple_results == [
+        (11, 157, 35640),
+        (13, 130, 2308),
+        (15, 129, 925),
+        (19, 132, 1356),
+        (23, 162, 3334),
+    ]
+    print('Residues (29,25,25) mod 32: rejected all branches.', flush=True)
 
 
 def verify():
@@ -201,6 +253,7 @@ def verify():
             (9, (14, 48, 33), (5, 135, 2805)),
             (10, (16, 53, 42), (3, 100, 1223))):
         verify_charge_position(position, pair_summary, triple_summary)
+    verify_high_phase_25()
 
 
 if __name__ == '__main__':
