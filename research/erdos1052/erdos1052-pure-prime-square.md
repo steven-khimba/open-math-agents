@@ -879,6 +879,41 @@ also divides \(T-K\). The 73 full-order primes
 in this range give a 244-bit divisor of \(T-K\)
 in the vacancy case.
 
+### Forcing an early fourth terminal
+
+Let \(T_4\) be the fourth terminal offset when there are
+at least four terminals. Unless both
+\(k\ge2^{15775}\) and \(\Omega(D)\ge3^{1268}\), it satisfies
+\[
+ T_4 < T + \max\left(83,21+\left\lfloor\frac{4(T+1)}{315}\right\rfloor\right).
+\]
+
+Let \(D_3=\min(B-1,T_4-3)\). Through this cutoff, all
+stems beyond the first three together have weight at
+most \(\sum_{j\ge T_4,\,j\text{ odd}}2^{1-j}
+=(8/3)2^{-T_4}\), because terminal offsets are distinct.
+At every scale \(e\le D_3\), their contribution to the
+scaled deficit is therefore at most \(1/3\). The first
+three stems have scaled tail strictly below three, and
+the error in replacing \(\alpha\) by 1 is at most \(1/2\)
+in scale units. The integer deficit is consequently
+still in \(\{1,2,3\}\). The same three-stem traces and
+the pair invariant are valid through \(D_3\).
+
+If \(T_4\) meets or exceeds the displayed cutoff,
+then \(D_3\ge T+80\). The finite tests on the third
+arrival all apply. In the two-scale branch the
+continuing pair now has a cutoff of \(D_3-16\) instead
+of \(B-16\). The doubling still reaches the first
+post-switch block at \(R=U+2\): its required buffer is
+strictly below \(4P/315\le4(U+1)/315\), with \(U\le T\),
+and \(D_3\ge T+18+\lfloor4(T+1)/315\rfloor\).
+The other checks use the unchanged two-colour prefix
+through \(T-2\) and the finite traces through \(T+80\).
+They give the same bounds on \(k\) and \(\Omega(D)\).
+Here \(B-1\) meets both cutoffs because \(B\ge315k\)
+and \(T\le5k\).
+
 ## Positive layers must spend transfer at even reduced exponent
 
 A positive layer has no pure completion when \(B=kb\)
