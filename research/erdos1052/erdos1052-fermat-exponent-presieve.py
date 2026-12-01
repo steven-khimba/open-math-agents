@@ -99,6 +99,10 @@ def presieve(pair, fixed, floors, base, height):
         dyadic_part = exponent & -exponent
         if not known_phase(pair, base, exponent, dyadic_part):
             continue
+        if pair == (13, 29) and base == 641 and dyadic_part >= 4:
+            if any(p >= 109 or p**power >= 163 for p, power in FACTOR(exponent).items() if p != 2):
+                rejected['large_odd_factor'] += 1
+                continue
         use = {p: valuation(base, exponent, p) for p in external}
         if any(use[p] > cap for p, cap in external.items()):
             rejected['exterior'] += 1
@@ -151,7 +155,7 @@ def verify():
          ((641, 15165, 13679, {'slots': 860, 'exterior': 56, 'abundance': 94}),
           (205441, 3609, 839, {'slots': 6, 'abundance': 1}))),
         ((13, 29), {13: 1, 29: 1, 3: 2, 7: 2, 11: 2}, {5: 7, 17: 3, 19: 4},
-         ((641, 4151, 2899, {'slots': 81, 'exterior': 697, 'abundance': 18}),
+         ((641, 4151, 2673, {'slots': 81, 'exterior': 697, 'abundance': 18, 'large_odd_factor': 226}),
           (205441, 986, 876, {'slots': 45, 'exterior': 45, 'abundance': 19}))),
     )
     for pair, fixed, floors, stages in cases:
