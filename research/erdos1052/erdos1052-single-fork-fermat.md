@@ -206,7 +206,7 @@ the limiting pure tail is still rational and eventually periodic.
 Thus both contradictions are unchanged.
 
 Return to the single-tree fork identity \(dY=2^{a-S}+k\), and
-suppose \(k=u^t\) for some odd \(t>1\) dividing \(n=a-S\). If the
+suppose \(k=u^t>1\) for some odd \(t>1\) dividing \(n=a-S\). If the
 fork has **two children**, this case is finite even with arbitrary
 internal repeated outputs on the child arms. The same holds for
 **three children when \(t\) is composite**. To see it, fix \(k,d,u,t\)
