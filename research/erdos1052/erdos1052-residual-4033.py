@@ -145,6 +145,7 @@ def check_least_component(primes_below, factor_counts):
         67, 73, 121, 127, 151, 157, 163, 193, 211, 241, 271, 277, 283, 313, 331, 361, 373, 397
     ]
     print(f"The least residual component is among {len(survivors)} values from 67 to 397.")
+    return tuple(survivors)
 
 
 def check_first_additional_base(could_be_prime, factor_counts):

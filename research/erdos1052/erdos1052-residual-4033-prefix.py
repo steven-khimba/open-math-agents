@@ -1,0 +1,266 @@
+"""Replay exact bounded-prefix exclusions for the D=4033 residual."""
+
+from bisect import bisect_left, bisect_right
+from fractions import Fraction
+from functools import cache
+from math import gcd, prod
+from pathlib import Path
+from runpy import run_path
+from typing import NamedTuple
+
+
+PREFIX_LIMIT = 100_000
+FACTOR_LIMIT = 150_000_000
+MINIMUM_EXPONENTS = {37: 3, 109: 4}
+
+
+class Component(NamedTuple):
+    value: int
+    base: int
+    exponent: int
+    cost: int
+
+
+def abundance(value):
+    return Fraction(value + 1, value)
+
+
+def exact_small_count(target, count, required, last):
+    numerator, denominator = target.numerator, target.denominator
+    difference = numerator - denominator
+    if count == 1:
+        single, remainder = divmod(denominator, difference)
+        if not remainder:
+            yield single
+        return
+
+    prime, exponent = next(iter(required.items()))
+    # (difference*w - denominator)(difference*other - denominator)
+    # equals numerator*denominator. Both factors are positive integers.
+    cap = (numerator * denominator + denominator) // difference
+    power = prime**exponent
+    while power <= cap:
+        if power > last and difference * power > denominator:
+            other, remainder = divmod(denominator * (power + 1), difference * power - denominator)
+            if not remainder and other > last and power != other:
+                yield min(power, other)
+        power *= prime
+
+
+def forced_choices(required, low, high):
+    for prime, exponent in sorted(required.items()):
+        power = prime**exponent
+        while power < low:
+            power *= prime
+        while power <= high:
+            yield power
+            power *= prime
+
+
+def smooth_choices(bases, low, high, width):
+    """Enumerate possible successors for the sole optional base."""
+    def walk(index, odd_part):
+        if index == len(bases):
+            for cost in range(1, width + 1):
+                value = (odd_part << cost) - 1
+                if value > high:
+                    break
+                if value >= low:
+                    yield value
+            return
+        prime, cap = bases[index]
+        exponent = 0
+        while odd_part <= (high + 1) // 2 and (cap is None or exponent <= cap):
+            yield from walk(index + 1, odd_part)
+            odd_part *= prime
+            exponent += 1
+
+    yield from walk(0, 1)
+
+
+def verify_prefixes(firsts, residual, primes_below, factor_counts, limit):
+    avoids_reserved, twos = residual["avoids_reserved"], residual["twos"]
+    target, cost = residual["TARGET"], residual["COST"]
+    reserved_product = prod(residual["RESERVED"])
+
+    def component(value, base, exponent):
+        return Component(value, base, exponent, twos(value + 1))
+
+    @cache
+    def successors(atom):
+        return factor_counts((atom.value + 1) >> atom.cost)
+
+    initial_atoms = []
+    for prime in primes_below(limit + 1):
+        if prime in residual["RESERVED"]:
+            continue
+        exponent = MINIMUM_EXPONENTS.get(prime, 1)
+        value = prime**exponent
+        while value <= limit:
+            if value > residual["SMALL_SIMPLE_LIMIT"] and avoids_reserved(value):
+                initial_atoms.append(component(value, prime, exponent))
+            value *= prime
+            exponent += 1
+    atoms = sorted(initial_atoms, key=lambda atom: atom.value)
+    values = [atom.value for atom in atoms]
+    by_value = {atom.value: atom for atom in atoms}
+
+    @cache
+    def admissible_large_atom(value):
+        assert value <= FACTOR_LIMIT
+        if not avoids_reserved(value):
+            return None
+        factorisation = factor_counts(value)
+        if len(factorisation) != 1:
+            return None
+        base, exponent = next(iter(factorisation.items()))
+        if base in residual["RESERVED"] or exponent < MINIMUM_EXPONENTS.get(base, 1):
+            return None
+        return component(value, base, exponent)
+
+    @cache
+    def least_power(prime, exponent, low):
+        value = prime**exponent
+        while value < low or not avoids_reserved(value):
+            value *= prime
+        return value
+
+    def upper_abundance(required, occupied, count, low, repeats):
+        upper = prod(abundance(least_power(p, exponent, low))
+                     for p, exponent in required.items())
+        remaining = count - len(required)
+        # Allow every non-mandatory-seed base in required to be repeated.
+        # This can weaken the upper bound when it is actually simple.
+        extra_repeated = max(0, repeats - len(required.keys() - MINIMUM_EXPONENTS.keys()))
+        if extra_repeated > remaining:
+            return Fraction(0)
+        positions = [remaining - extra_repeated, extra_repeated]
+        for j in range(bisect_left(values, low), len(atoms)):
+            atom = atoms[j]
+            if atom.base in required or atom.base in occupied:
+                continue
+            if positions[0]:
+                upper *= abundance(atom.value)
+                positions[0] -= 1
+            if positions[1] and atom.exponent > 1:
+                upper *= abundance(atom.value)
+                positions[1] -= 1
+            if not any(positions):
+                break
+        # A value can be used in both relaxations above. An unlisted value
+        # cannot have more abundance than a component at the cutoff.
+        return upper * abundance(max(low, limit + 1))**sum(positions)
+
+    def has_open_branch(first):
+        visited = 0
+
+        def visit(remaining, width, last, used, supplied, repeats):
+            nonlocal visited
+            visited += 1
+            if remaining < 1:
+                return False
+            if remaining == 1:
+                return width == 0 and repeats == 0 and len(used) % 2 == 0 and supplied == used
+
+            # Modulo 3 the total residual component count is even.
+            count = width - (len(used) + width) % 2
+            required = {p: e for p, e in supplied.items() if p not in used}
+            if len(required) > count or not count:
+                return False
+            for p, exponent in MINIMUM_EXPONENTS.items():
+                if p not in used:
+                    required[p] = max(required.get(p, 0), exponent)
+            if len(required) > count:
+                return False
+
+            gap = remaining - 1
+            low = max(last + 2, (gap.denominator + gap.numerator - 1) // gap.numerator)
+            if upper_abundance(required, used, count, low, repeats) < remaining:
+                return False
+            high = int(count * remaining / gap)
+            if high > 2 * low and len(required) >= count - 2:
+                # The upper abundance decreases as the least future value rises.
+                lower_bound = low
+                while lower_bound < high:
+                    middle = (lower_bound + high + 1) // 2
+                    if upper_abundance(required, used, count, middle, repeats) >= remaining:
+                        lower_bound = middle
+                    else:
+                        high = middle - 1
+
+            if count == 1 or (count == 2 and required):
+                candidates = set(exact_small_count(remaining, count, required, last))
+            elif len(required) >= count - 1:
+                candidates = set(forced_choices(required, low, high))
+                if len(required) == count - 1:
+                    bases = [(p, None) for p in required]
+                    bases += [(p, e - supplied.get(p, 0)) for p, e in used.items()
+                              if e > supplied.get(p, 0)]
+                    candidates.update(smooth_choices(sorted(bases), low, high, width - len(required)))
+            else:
+                if upper_abundance(required, used, count, max(low, limit + 1), repeats) >= remaining:
+                    return True
+                start = bisect_left(values, low)
+                end = bisect_right(values, min(high, limit))
+                candidates = values[start:end]
+
+            for value in sorted(candidates):
+                if not low <= value <= high:
+                    continue
+                if value > FACTOR_LIMIT:
+                    if gcd(value * (value + 1), reserved_product) == 1:
+                        return True
+                    continue
+                atom = by_value.get(value) if value <= limit else admissible_large_atom(value)
+                if atom is None or atom.cost > width or atom.base in used:
+                    continue
+                if atom.exponent < required.get(atom.base, 1):
+                    continue
+                incoming = supplied.copy()
+                for p, exponent in successors(atom).items():
+                    incoming[p] = supplied.get(p, 0) + exponent
+                enlarged = used | {atom.base: atom.exponent}
+                if any(incoming.get(p, 0) > exponent for p, exponent in enlarged.items()):
+                    continue
+                new_repeat = atom.base not in MINIMUM_EXPONENTS and atom.exponent > 1
+                if visit(remaining / abundance(value), width - atom.cost, value, enlarged, incoming,
+                         max(0, repeats - new_repeat)):
+                    return True
+            return False
+
+        first_atom = by_value[first]
+        supplied = {p: 1 for p in MINIMUM_EXPONENTS}
+        for p, exponent in successors(first_atom).items():
+            supplied[p] = supplied.get(p, 0) + exponent
+        possible = visit(target / abundance(first), cost - first_atom.cost, first,
+                         {first_atom.base: first_atom.exponent}, supplied, 2 - (first_atom.exponent > 1))
+        return possible, visited
+
+    survivors = []
+    for first in firsts:
+        possible, visits = has_open_branch(first)
+        print(f"{first}: {'open' if possible else 'excluded'} ({visits:,} prefix states).")
+        if possible:
+            survivors.append(first)
+    return survivors
+
+
+def main():
+    directory = Path(__file__).parent
+    residual = run_path(str(directory / "erdos1052-residual-4033.py"))
+    binary = run_path(str(directory / "erdos1052-small-binary-transfer.py"))
+    prime_gaps = run_path(str(directory / "erdos1052-one-return-layer-gaps.py"))
+    factor_counts, primes_below = binary["factor_counts"], prime_gaps["primes_below"]
+    # Recheck the assumptions needed by the prefix search without running
+    # the independent three-repeated-base interval search.
+    assert binary["binary_group"](18, residual["TRANSFER"], set()) == residual["RESERVED"]
+    residual["verify_mandatory_exponents"]()
+    firsts = residual["check_least_component"](primes_below, factor_counts)
+    survivors = verify_prefixes(firsts, residual, primes_below, factor_counts, PREFIX_LIMIT)
+    assert survivors == [67, 73, 121, 157]
+    assert not verify_prefixes([157], residual, primes_below, factor_counts, 1_500_000)
+    print("Least residual component lies in [67, 73, 121].")
+
+
+if __name__ == "__main__":
+    main()

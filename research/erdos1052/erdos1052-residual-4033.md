@@ -6,8 +6,8 @@ completion must have at least four repeated odd primes.
 Besides 37 and 109, one repeated base is below 15,000
 and another is below \(10^{10}\). It must also have
 at least one simple prime outside the binary closure.
-The [exact replay](erdos1052-residual-4033.py) verifies
-these restrictions.
+Its least residual component must be \(67,73\) or \(121\).
+The two replays below verify these restrictions.
 
 ## Necessary residual data
 
@@ -112,6 +112,48 @@ The bound considers both a separate 109 supplier
 and the case where a reserved component supplies
 109. The same knapsack then excludes all starts
 except the listed 18.
+
+## Exact exclusions among the 18 starts
+
+The [prefix replay](erdos1052-residual-4033-prefix.py) follows
+components in increasing order and keeps the remaining abundance
+and dyadic cost exact. After choosing a component, its successor
+adds to the supplied exponent at each odd prime. A supply above
+the exponent of a chosen component excludes the branch. A supply
+at an unchosen base forces a future component with at least that
+exponent. At an exact abundance match every supplied exponent
+must equal its chosen exponent.
+
+For a fixed prefix, the replay bounds the remaining abundance
+by taking the least admissible power of each forced base. It
+fills the other slots with the smallest available components,
+reserving enough slots for the required repeated bases. This
+upper bound allows overlap between the relaxed choices for
+ordinary and repeated slots. Above the enumerated range each
+unlisted component is bounded by the abundance of an integer
+at the lower edge of the range. Parity and dyadic cost bound
+the number of remaining slots. A branch whose next component
+might lie above the enumeration bound stays open unless the
+forced choices can be enumerated separately.
+
+With at most one optional base, the optional component's odd
+successor factors must come from the forced future bases and
+the already chosen bases that still need supply. Its own base
+cannot divide its successor. This gives a finite smooth-number
+enumeration for that component once its value is bounded. With
+two slots and a forced base, the exact remaining abundance
+\(N/M\) gives
+\[
+ ((N-M)w-M)((N-M)x-M)=NM .
+\]
+The replay enumerates powers of the forced base in the resulting
+finite interval and solves for the other component directly.
+
+The prefix bound \(100000\) leaves \(67,73,121,157\). A separate
+replay with bound \(1500000\) excludes \(157\) after 187,106
+prefix states. Any candidate above the factorisation limit of
+\(150000000\) leaves its branch open. The surviving starts are
+necessary conditions for a completion of this binary closure.
 
 ## A third repeated base below 15,000
 
@@ -228,4 +270,5 @@ Run the certificate with:
 
 ~~~sh
 python3 erdos1052-residual-4033.py
+python3 erdos1052-residual-4033-prefix.py
 ~~~
