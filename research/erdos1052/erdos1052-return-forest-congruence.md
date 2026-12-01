@@ -92,3 +92,31 @@ remaining selections and their ancestors. Each removal adds at most
 one new terminal, so the terminal count cannot increase. If the
 removed returns in order are \(h_1,\dots,h_M\), each step gives
 \(h_i\le d+\sum_{j<i}h_j\). Consequently \(e\le2^M d\).
+
+## Ranked returns with arbitrarily many terminals
+
+Select the \(j\) largest returns and put \(s_j=e-H_j\). There are
+at most \(j\) retained terminals, each with return at least
+\(h_{[j]}\). Equation (1) gives
+\[
+ (1-r^{-h_{[j]}})^j\le R_j,
+ \qquad R_j=\frac{1+r^{-e}}{1+r^{-s_j}}<1.
+\]
+Concavity gives \(R_j^{1/j}\le1-(1-R_j)/j\), hence
+\[
+ h_{[j]}\le s_j+\lambda_j,
+ \qquad \lambda_j=\log_r\frac{j(r+1)}{r-1}.
+\]
+Here \(1-R_j=r^{-s_j}(1-r^{-H_j})/(1+r^{-s_j})\), and both
+\(s_j,H_j\) are at least one. Since
+\(s_{j-1}=s_j+h_{[j]}\le2s_j+\lambda_j\), iteration gives
+\(s_j\ge2^{-j}e-\lambda_j\). Thus for all \(M\) self-return sites
+with external valuation \(d=e-H_M\),
+\[
+ e\le2^M\left(d+\log_r\frac{M(r+1)}{r-1}\right).
+\]
+In particular, \(d\le e^{1-\delta}\) forces
+\(M\ge\delta\log_2 e-O_{r,\delta}(1)\). When \(d\) is bounded it gives
+\(M\ge\log_2 e-\log_2\log e-O_r(1)\), with the constant also depending
+on the bound on \(d\). Each of the \(M\) sites consumes a dyadic unit,
+so these are logarithmic cost bounds without a branching cap.
