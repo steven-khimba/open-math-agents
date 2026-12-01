@@ -516,3 +516,27 @@ than \(5^{20}\), using \(2(5^{20})^{12}<5^{256}+1\).
 The anonymous-recipient replay excludes this class in 487 states.
 Hence \((13,29)\) requires \(11^2\) and exponent at least seven on
 base 5. It excludes both \(17^2\) and \(19^2\).
+
+With \(11^2\) frozen, the fourteen unassigned rows receive
+\(5^4\cdot61\cdot641^2\) and have abundance
+\(15695167488/15664838125\). A source without 641 cannot receive
+1 or 61 alone. Its window for \(5^4\) alone only admits the
+singleton at \(5^4\), already excluded. A source containing both
+5 and 61 has input \(5^4\cdot61\) and needs at least two rows.
+The ordered replay excludes all sixteen outgoing products for
+this input in 652 states, using no saturated-prime restriction.
+Thus the unassigned graph has a unique source containing 641,
+and this source reaches both 5 and 61.
+
+If the source receives only \(641^2\), it must be the singleton
+with outgoing prime 205441. The two-row abundance argument from
+\((13,37)\) still applies: an internal return would require
+exponent at least four on 641, since \(641^3\) overfills 3.
+The ordered replay for larger sources excludes all 85 output
+products in 332 states. After removing the singleton, the new
+unique source must contain 205441, since the windows without it
+are no larger than before. The same two-row bound and the ordered
+replay of 42 larger targets in 143 states exclude a source with
+lone input 205441. Thus the relevant source contains at least one
+of 5 and 61, either in the component of 641 or, if \(641^2\) is
+the singleton, in the component of 205441.

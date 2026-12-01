@@ -73,6 +73,7 @@ def verify_remaining_shapes(primes):
     assert ABUNDANCE(11**2) * ABUNDANCE(19**2) > target
     incoming_with_17 = ORDERED['TWO_SIMPLE']['incoming_for'](fixed | {17: 2}, FACTOR)
     assert incoming_with_17[29] == fixed[29] and (5**7 + 1) % 29 == 0
+    eleven_shape = fixed | {11: 2}
     fixed = fixed | {17: 2}
     first = THIRTEEN['first_exponent']
     search = ORDERED['branch']
@@ -102,6 +103,60 @@ def verify_remaining_shapes(primes):
                     relaxed_row=(5, 256), anonymous_row=(minimum_value, 512))
     assert result == (487, 8_201_668), result
     print('The 17² shape fails for every exponent on 5. The remaining pair requires 11², but excludes 17² and 19².')
+    verify_source(eleven_shape)
+
+
+def verify_source(fixed):
+    incoming = ORDERED['TWO_SIMPLE']['incoming_for'](fixed, FACTOR)
+    target = ORDERED['TARGET'] / prod(ABUNDANCE(p**e) for p, e in fixed.items())
+    width = 19 - len(fixed)
+    caps = {p: e - incoming[p] for p, e in fixed.items()}
+    assert {p: e for p, e in incoming.items() if p not in fixed} == {5: 4, 61: 1, SEED: 2}
+    assert (target, width) == (Fraction(15_695_167_488, 15_664_838_125), 14)
+    windows = SOURCE['output_windows']
+    for product in (1, 61):
+        assert all(not tuple(windows(product, k, target, caps)) for k in range(1, width + 1))
+    assert tuple(windows(5**4, 1, target, caps)) == (313,)
+    assert all(not tuple(windows(5**4, k, target, caps)) for k in range(2, width + 1))
+
+    def least_exponent(prime, exponent):
+        return THIRTEEN['first_exponent'](prime, exponent, 1)
+
+    seeds = Counter({5: 4, 61: 1})
+    results = {}
+    for k in range(2, width):
+        outputs = tuple(windows(5**4 * 61, k, target, caps))
+        if not outputs:
+            continue
+        replays = [SOURCE['exclude_rows'](k, seeds, FACTOR(output), fixed.keys() | {SEED},
+                                          {5: 7, 17: 3, 19: 4}, successor_coprime=1,
+                                          least_exponent=least_exponent) for output in outputs]
+        results[k] = (len(outputs), sum(visits for visits, _ in replays), max(bound for _, bound in replays))
+    assert results == {2: (8, 8, 5854), 3: (4, 5, 7254), 4: (2, 13, 8_025_104),
+                       5: (1, 6, 37_642), 8: (1, 620, 215_910_716)}, results
+    print('The remaining pair has a unique source containing 641 and reaching 5 and 61.')
+    verify_lone_sources(fixed, target, caps, width, least_exponent)
+
+
+def verify_lone_sources(fixed, target, caps, width, least_exponent):
+    successor = (SEED**2 + 1) // 2
+    assert successor == 205_441 and FACTOR(successor) == {successor: 1}
+    assert ABUNDANCE(SEED**4) * ABUNDANCE(2 * SEED**2 - 1) < Fraction(SEED**2 + 3, SEED**2)
+    assert ABUNDANCE(successor**2) * ABUNDANCE(2 * successor - 1) < Fraction(successor + 3, successor)
+    stages = ((SEED, 2, 4, SOURCE['FIRST_RETURN'], fixed, target, caps, width, (85, 332, 3_555_595)),
+              (successor, 1, 2, 2 * successor - 1, fixed | {SEED: 2}, target / ABUNDANCE(SEED**2),
+               caps | {SEED: 0}, width - 1, (42, 143, 352_163)))
+    for seed, power, floor, first_return, occupied, abundance, capacity, rows, expected in stages:
+        searches = []
+        for size in range(3, rows - 1):
+            for output in SOURCE['output_windows'](seed**power, size, abundance, capacity):
+                searches.append(SOURCE['exclude_rows'](size, Counter({seed: power}), FACTOR(output),
+                                                      occupied.keys() | {5, 61}, {seed: floor},
+                                                      (seed, first_return), successor_coprime=1,
+                                                      least_exponent=least_exponent))
+        result = len(searches), sum(visits for visits, _ in searches), max(bound for _, bound in searches)
+        assert result == expected, (seed, result)
+    print('The lone input 641² forces its singleton; the follow-on source of 205441 requires another seed.')
 
 
 if __name__ == '__main__':
