@@ -538,10 +538,13 @@ by 1260.
 ### Exclusion by doubling the switch period
 
 No pure negative layer at \(k\ge4\) has exactly two
-terminals. Set \(D_0=B-1\). Suppose every completed
-block whose next switch starts by scale \(D_0-w\)
-has length divisible by \(P\), and \(P\mid B\) and
-\(P\mid K-1\). We start with \(P=1260\), \(w=7\),
+terminals. Work through a cutoff \(D_0\) of consecutive
+single occupancy, with only the first two terminals
+present. For exactly two terminals we may take
+\(D_0=B-1\). Suppose every completed block whose next
+switch starts by scale \(D_0-w\) has length divisible
+by \(P\), with \(P\mid B\) and \(P\mid K-1\). We start
+with \(P=1260\), \(w=7\), provided \(K+7\le D_0\),
 using the residue test and \(1260\mid B\).
 
 Write \(E=2^{v_2(P)}\), so \(P=315E\), and set
@@ -555,8 +558,8 @@ has at least \(P\) consecutive vertices of the form
 whether \(F\) is prime. Hence \(x\equiv1\pmod F\)
 and \(2P\mid B\).
 
-Now consider switches at scales \(t\le D_0-(w+P-1)\).
-Each new block supplies at least \(P\) consecutive
+Now consider switches at scales \(t\le D_0-(w+2E-2)\).
+Each new block supplies at least \(2E-1\) consecutive
 scales. An earlier switch would itself meet the old
 buffer, forcing the intervening length to be divisible
 by \(P\). Induct through the switches modulo \(F\).
@@ -564,8 +567,8 @@ The first stem has residue 1 throughout its initial
 block. A resuming stem last had residue 1 before
 its idle block, of length \(S\). At the first
 switch the unused stem has virtual value \(x\equiv1\)
-at scale zero. The first \(P\) consecutive vertices
-in the new block therefore have residues
+at scale zero. The first \(2E-1\) consecutive
+vertices in the new block therefore have residues
 \(1+2^j(2^S-1)\), starting at \(j=1\).
 By the old switch condition, \(P\mid S\), so
 \(2^S\equiv\pm1\pmod F\). The negative sign would
@@ -573,15 +576,58 @@ give a composite vertex at \(j=2E-1\). Thus
 \(2^S\equiv1\), which forces \(2P\mid S\) and
 restores residue 1 throughout the block.
 
-The new period is \(2P\), with buffer \(w'=w+P-1\).
-The invariant \(w\le P\) gives \(w'<2P\), and the
-first switch meets the new buffer. Indeed
-\(K+w'\le K+2P\le3K-2\), whereas \(K\le2k-1\)
-and \(B\ge315k\). So \(2P\mid K-1\) as well.
-Iteration forces the positive integer \(K-1\) to
-be divisible by every \(1260\cdot2^j\), a contradiction.
+The new period is \(2P\), with buffer \(w'=w+2E-2\).
+After \(j\) doublings the buffer is \(2E-1-2j\), where
+\(E\) is the dyadic part of the current period. At a
+doubling we therefore have \(w'<4P/315\). If
+\[
+ D_0\ge K+\max\left(7,\left\lfloor\frac{4(K-1)}{315}\right\rfloor\right),
+\]
+the first switch meets every new buffer, since the current
+period divides \(K-1\) and so is at most \(K-1\). The
+induction would make \(K-1\) divisible by every
+\(1260\cdot2^j\), a contradiction. In the two-terminal
+case the displayed condition follows from \(K\le2k-1\)
+and \(B\ge315k\).
 
 ### Before the third terminal
+
+For any pure negative layer at \(k\ge4\), let \(T\) be
+the third terminal's offset. The two-terminal exclusion
+and the second-terminal bound ensure that \(T\) exists.
+It satisfies
+\[
+ T\le K+\max\left(8,1+\left\lfloor\frac{4(K-1)}{315}\right\rfloor\right).
+\]
+
+In fact the first two stems give single occupancy through
+\(D_0=\min(T-2,B-3)\). Suppose \(i\le D_0\) is the first
+exceptional scale. It is empty because a double would
+already give weight 1. As \(K\) itself is occupied once,
+both stems have begun before \(i\). Compare the first
+two stems' weights with the upper bound obtained by
+occupying each earlier scale once and every scale after
+\(i\) twice. This upper bound is exactly 1.
+
+If \(i\) is even, the first two stems lose at least
+\(2^{-i-1}\), since the stem at \(i-1\) cannot take
+\(i+1\) by a cost-two step. The remaining terminal
+offsets are distinct odd integers at least \(i+3\),
+and each stem starting at \(j\) contributes at most
+\(2^{1-j}\). They restore at most \(2^{-i}/3\) in total.
+If \(i\) is odd, both prior stems last end at even
+scales by the pair rule, so neither can take the even
+scale \(i+1\). They lose at least \(2^{-i}\), and the
+later stems start at odd offsets at least \(i+2\),
+restoring at most \(2^{1-i}/3\). In either case the
+deficit exceeds \(y=2^{-B}\) for \(i\le B-3\), contrary
+to \(\alpha>1-y\).
+
+If \(T\) exceeded the displayed bound, this cutoff would
+meet the doubling condition. The bound \(B\ge315k\)
+ensures that \(B-3\) also meets it. As the doubling
+only inspects the covered scales, its contradiction
+applies again and proves the bound on \(T\).
 
 With exactly three terminals, consider the first scale
 \(i\le B-3\) for which the occupancy of the one-terminal
