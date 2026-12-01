@@ -170,5 +170,26 @@ square can supply 5. The cap then forces at least one of \(13^2\) or
 5-supplying squares makes the cap too small, so the required square
 is \(13^2\). The cap with this restriction also forces \(19^2\).
 Consequently 17 and 181 are mandatory repeated bases by the
-successors of \(13^2\) and \(19^2\), respectively. This is a
-restriction on the sixteen-repeat case, rather than a full exclusion.
+successors of \(13^2\) and \(19^2\), respectively.
+
+The exponent of 17 is at least four. Its square supplies 5, which
+is already saturated by \(3^2\) and \(13^2\), and its cube supplies
+three copies of 3 to the fixed \(3^2\). With the compulsory floors
+\(17^4\) and \(181^2\), the abundance cap also forces both \(29^2\)
+and \(31^2\). These give additional required bases 421 and 37.
+
+After fixing the simple 11 and the six repeated squares, there are
+eleven remaining repeated rows, all of dyadic cost one. The
+[exact sixteen-repeat replay](erdos1052-residual-641-square-sixteen.py)
+enumerates them in increasing order and tracks the odd factors of
+each successor together with the original input \(641^2\). If the
+remaining abundance is \(A>1\) and there are \(h\) rows left, the
+next value \(x\) is bounded by \(hA/(A-1)\). The replay decreases
+this upper bound by reserving the mandatory powers, whose floors
+are determined by valuations already supplied and by the saturated
+bases 3, 5 and 13. When every remaining place is needed by a
+mandatory base, it examines only powers of those bases. Otherwise
+it generates all prime powers below the resulting bound. The
+replay visits 34 states, with largest next-value bound 251,897,
+and exhausts the case. Thus sixteen additional repeated bases
+require at least two simple rows.
