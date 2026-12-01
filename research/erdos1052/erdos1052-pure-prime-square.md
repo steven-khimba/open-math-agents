@@ -536,6 +536,79 @@ every completed run whose successor starts at least
 eight covered scales before the end has length divisible
 by 1260.
 
+### Two separate root trees
+
+If the two terminals belong to separate root trees, both
+stems reach excess at least \(B-1\). If either finishes
+with a unit-cost edge, both have at least \(B-1\)
+consecutive final scales.
+
+Write the two root polynomials as \(2^{h_i}X-v_i\).
+The 1 bits of \(v_i\) have odd gaps, because they encode
+the reversed excess scales of the stem. In particular
+the constant term of \(Q\) is \(v_1v_2\equiv1\pmod{2^B}\).
+If one stem finishes with a unit-cost edge, its \(v_i\)
+is 3 modulo 4 and its inverse must have the same residue.
+Suppose one has its first zero bit at position
+\(2\le\ell\le B-2\), counting positions from zero.
+Modulo \(2^{\ell+1}\) its residue is \(2^\ell-1\),
+which is its own inverse. Thus the other constant
+also has its first zero bit at \(\ell\). Odd gaps
+force both to omit bit \(\ell+1\), since otherwise
+a gap of two follows the last 1 bit at \(\ell-1\).
+Their product is then congruent to
+\[
+ (2^\ell-1)^2\equiv1-2^{\ell+1}\pmod{2^{\ell+2}},
+\]
+contradicting the inverse relation. Therefore both
+constants have all of their lowest \(B-1\) bits set,
+as claimed. In this case the second stem in particular
+reaches excess \(B+K-2\) or more.
+
+A stem that ends at excess at most \(B-2\) must
+finish at an even scale with the preceding odd
+scale also occupied, by pair occupancy through
+\(B-1\). Its final edge costs one. But its lowest
+\(B-1\) bits cannot all be set, since its terminal
+starts at excess at least one, so even its highest
+bit has position at most \(B-3\). This proves the
+bound on both stems.
+
+### Before the third terminal
+
+With exactly three terminals, consider the first scale
+\(i\le B-3\) for which the occupancy of the one-terminal
+stems is not one. If the third terminal starts strictly
+later than \(i\), then \(i\) is even and unoccupied.
+Scale \(i+1\) is occupied twice, by the new terminal
+and the stem that did not supply scale \(i-1\).
+
+Before \(i\) the weight is \(1-2^{1-i}\).
+A double at \(i\) would already give weight at
+least 1, so that scale is unoccupied. The first
+two stems could recover the missing weight only by
+occupying every later scale twice. But the stem at
+\(i-1\) cannot take \(i+1\) by a cost-two edge. This
+loses at least \(2^{-i-1}\) from the two-stem maximum.
+A third stem that starts after \(i+2\) could restore
+at most \(2^{-i-2}\), leaving the total below
+\(1-y\).
+
+If \(i\) is odd, the completed pairs before \(i\)
+put the last occupied scales of both earlier stems
+at even positions. Neither can take the even scale
+\(i+1\), and the third terminal, which starts at an
+odd position, can restore at most \(2^{-i-1}\) from
+\(i+2\) onward. This again leaves too much missing.
+Thus \(i\) is even and the third terminal starts at
+\(i+1\). If it were alone there, all three stems
+would have to occupy every scale from \(i+2\)
+through \(B\) to get within \(y\) of 1. Yet the
+previously idle stem ended at an even position
+among the completed pairs and cannot extend to
+the even position \(i+2\). Hence it must occupy
+\(i+1\) alongside the third terminal.
+
 ## Consequences for transfer and the \(k=2\) branch
 
 If \(k\ge4\) and the whole binary abundance is below \(4/3\),
