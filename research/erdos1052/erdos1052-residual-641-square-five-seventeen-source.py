@@ -43,6 +43,32 @@ def verify_first_return():
     assert FIRST_RETURN % 4 == 1 and (FIRST_RETURN + 1) % (2 * CENTER) == 0
 
 
+def verify_return_floors():
+    generator = 13
+    assert pow(generator, CENTER - 1, CENTER**2) != 1
+    for copies, floor in ((2, 10**21), (3, 10**31)):
+        modulus = CENTER**copies
+        period = (CENTER - 1) * CENTER**(copies - 1)
+        for exponent in range(2, floor.bit_length()):
+            common = gcd(exponent, period)
+            if (period // 2) % common:
+                continue
+            stride = period // common
+            log = ((period // 2 // common) * pow(exponent // common, -1, stride)) % stride
+            residue = pow(generator, log, modulus)
+            multiplier = pow(generator, stride, modulus)
+            for _ in range(common):
+                # The least odd representative at least three, with the
+                # additional requirement x=1 mod 4 for odd exponents.
+                base = residue if residue >= 3 else residue + modulus
+                if base % 2 == 0:
+                    base += modulus
+                if exponent % 2 and base % 4 == 3:
+                    base += 2 * modulus
+                assert base**exponent % 4 == 1 and base**exponent >= floor
+                residue = residue * multiplier % modulus
+
+
 def least_exponent(prime, exponent):
     return exponent + int(prime % 4 == 3 and exponent % 2)
 
@@ -122,6 +148,9 @@ def verify():
         assert all(not tuple(SOURCE['output_windows'](input_product, width, TARGET, caps))
                    for width in range(1, WIDTH + 1))
     verify_first_return()
+    verify_return_floors()
+    assert ((CENTER**2 + 1) // 2) % 17**2 == 0
+    assert pow(CENTER, 32, 641) == 640
     bound = ABUNDANCE(CENTER**2) * ABUNDANCE(FIRST_RETURN)
     assert not tuple(SOURCE['output_windows'](CENTER, 2, bound, caps | {CENTER: 0}))
     center_only = replay_sources(Counter({CENTER: 1}), set(FIXED) | {3},

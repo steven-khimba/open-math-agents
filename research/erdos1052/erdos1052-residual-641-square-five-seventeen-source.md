@@ -67,3 +67,20 @@ prime bases in the source that are known to be unavailable
 are 3 and 205441; excluding any other source bases would
 only strengthen the search. These complement replays rule
 out the remaining proper sources.
+
+## Return requirements inside the full component
+
+The exponent on 205441 differs from two modulo four, because
+its square supplies \(17^2\) and would oversupply the simple
+row at 17. Thus this exponent is at least three, and at least
+two copies of 205441 must come from the component itself.
+The exponent also differs from 32 modulo 64, which would
+return a factor of 641 to the saturated row at \(641^2\).
+
+A single donor returning two copies of 205441 has row value
+at least \(10^{21}\). For three copies the value is at least
+\(10^{31}\). The verifier proves both floors by enumerating the
+roots of \(-1\) modulo the corresponding powers of 205441.
+The primitive root 13 lifts because its \((205441-1)\)th
+power is not one modulo \(205441^2\). The checks allow all
+odd integer bases, preserving the lower bounds for primes.
