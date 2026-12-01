@@ -26,9 +26,11 @@ For every row, \(T>65\) excludes \(L+0.011\le W\le U\).
 Indeed \(1+2^{-a}\) converts simple abundance to \(W\), and the
 [transfer bound](erdos1052-unbounded-five-unary-gaps.md#from-an-abundance-gap-to-nonexistence)
 gives \(T\le2^a+1\). The gap then forces \(2^a<L/(W-L)<128\).
-For \(T=7^e\), the window excludes a set of exponents of natural density
-\(\log_2(1331/1197)\), about 15.3%, by irrational rotation of
-\(e\log_2 7\) modulo one.
+For \(T=7^e\), this window lies inside the obstruction \(W\le4/3\)
+already forced by the binary seed. The
+[seed-normalized gaps](erdos1052-seed-normalized-gaps.md) use the
+terminal tail after removing forced seed components to obtain a
+new upper window \(19/10\le W<2\).
 
 ## The unseen terminal tail
 

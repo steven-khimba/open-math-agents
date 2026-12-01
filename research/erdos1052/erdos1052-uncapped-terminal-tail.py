@@ -61,9 +61,9 @@ def make_terminal_deficit(support, next_rows):
     return terminal_deficit
 
 
-def verify_gap(lower, upper, support, next_rows, terminal_deficit):
+def verify_gap(lower, upper, support, next_rows, terminal_deficit, *, omit_three=False):
     stack = [(3, Fraction(1), ())]
-    if 3 not in support and Fraction(4, 3) < upper:
+    if not omit_three and 3 not in support and Fraction(4, 3) < upper:
         stack.append((3, Fraction(4, 3), (3,)))
     visited = 0
     while stack:
