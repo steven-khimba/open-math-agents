@@ -261,3 +261,41 @@ shifted value \(p-1\) is \(2^{B+1}\). Unit steps double this
 residue, and an even order of 2 makes one of those residues
 \(-1\), producing a multiple of \(q\) beyond \(q\). This
 contradiction eliminates the remaining singleton factor.
+
+There is a second test on \(u\) that does not require \(q\mid u\).
+If 2 has full order modulo a fixed auxiliary prime \(q\), then a
+unit run that long forces its first prime \(p_0\) to be \(1\bmod q\).
+Otherwise the doubling orbit of \(p_0-1\) would hit \(-1\).
+Thus \(2^B\equiv u\pmod q\). This holds simultaneously for every
+fixed auxiliary prime of full order. Taking
+\[
+ q\in\{3,5,11,13,19,29,37,53,59,61\}
+\]
+makes the least compatible positive odd \(u>1\) equal to
+34,150,549. The exact residue check is:
+
+```python
+from math import lcm, prod
+
+primes = (3, 5, 11, 13, 19, 29, 37, 53, 59, 61)
+for q in primes:
+    assert len({pow(2, j, q) for j in range(q - 1)}) == q - 1
+modulus = prod(primes)
+period = lcm(*(q - 1 for q in primes))
+assert period == 475020
+residue = 1
+minimum = modulus
+for _ in range(period):
+    if residue > 1 and residue % 2:
+        minimum = min(minimum, residue)
+    residue = (2 * residue) % modulus
+assert residue == 1 and minimum == 34150549
+```
+
+Here an even residue has no positive odd representative below
+\(\prod q\), and the next odd representative of residue one is
+also above that product. Thus for any fixed transfer
+\(D<34{,}150{,}549^3\), the prime-degree perfect-power criterion
+for three children needs no hypothesis on the prime factors of
+\(u\): since \(k=u^t\le d\le D\) and \(t\ge3\), the requisite
+base is less than this minimum.
