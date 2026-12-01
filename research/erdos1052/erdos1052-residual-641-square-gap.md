@@ -231,8 +231,17 @@ at the required 13 and at least four if base 7 occurs (\(7^2\)
 would oversupply 5). It enumerates the rest by the rational
 abundance target and exact odd successor supplies. If every prime
 base slot is accounted for, candidate successors can use only
-known, nonsaturated primes. This is checked by repeatedly dividing
-by their gcd with the product of those primes. When only two rows
+known, nonsaturated primes. The verifier divides out those primes
+and rejects any remaining factor once the unassigned places run out. When only two rows
 are left, the factored quadratic identity for the remaining target
-gives all possible next rows. Thus the remaining pair also forces
-\(13^2\).
+gives all possible next rows. The replay with \(13^2\) fixed excludes
+the other branch in 353,532 states, with largest next-value bound
+37,712,643,526,508. These are bounds from the abundance equations,
+with no external height cutoff. Thus \((17,37)\) is excluded as well.
+
+Only first simple values 5 and 13 remain possible when sixteen
+additional repeats coexist with exactly two simple rows. The same
+exact initial caps bound their respective second simple values by
+804 and 352. In the first case \(5+1\) supplies repeated 3, with
+even exponent at least four. In the other, \(13+1\) supplies
+repeated 7. These two smaller-simple branches remain to be checked.

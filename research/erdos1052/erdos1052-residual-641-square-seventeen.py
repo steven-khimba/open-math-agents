@@ -58,6 +58,34 @@ def tail_candidates(target, width, last, required, prime_support):
             yield left
 
 
+def bounded_successor_factors(value, known, new_places):
+    result = Counter()
+    for prime in known:
+        while value % prime == 0:
+            value //= prime
+            result[prime] += 1
+    if value == 1:
+        return result
+    if new_places == 0:
+        return None
+
+    for prime in prime_sieve(isqrt(value).bit_length()):
+        if prime**2 > value:
+            break
+        if value % prime:
+            continue
+        new_places -= 1
+        while value % prime == 0:
+            value //= prime
+            result[prime] += 1
+        if value == 1:
+            return result
+        if new_places == 0:
+            return None
+    result[value] += 1
+    return result
+
+
 def branch(fixed, exponent_floors, factor):
     supplied = TWO_SIMPLE['incoming_for'](fixed, factor)
     target = TARGET / prod(ABUNDANCE(p**e) for p, e in fixed.items())
@@ -91,7 +119,6 @@ def branch(fixed, exponent_floors, factor):
         if limit <= last:
             return
         possible_recipients = (mandatory.keys() | occupied.keys()) - saturated
-        possible_product = prod(possible_recipients)
 
         def try_value(value, prime, exponent):
             if not last < value <= limit or value % 4 != 1 or prime in occupied:
@@ -104,16 +131,13 @@ def branch(fixed, exponent_floors, factor):
             rest = remaining / ABUNDANCE(value)
             if rest < 1 or ((rest == 1) != (width == 1)):
                 return
-            if optional_count == (prime not in mandatory):
-                # With no unassigned base slot, the successor has to
-                # factor entirely over nonsaturated known recipients.
-                residual = successor
-                while residual > 1:
-                    common = gcd(residual, possible_product)
-                    if common == 1:
-                        return
-                    residual //= common
-            successors = factor(successor)
+            # With no unassigned base slot, the successor has to factor
+            # entirely over nonsaturated known recipients. More generally
+            # stop factoring as soon as the remaining places are all used.
+            successors = bounded_successor_factors(successor, possible_recipients,
+                                                   optional_count - (prime not in mandatory))
+            if successors is None:
+                return
             extra = incoming + successors
             occupied_next = occupied | {prime: exponent}
             if any(extra[p] > e for p, e in occupied_next.items()):
@@ -161,6 +185,10 @@ def verify():
     visits, limit = branch(FIXED | {19: 2}, {7: 4, 13: 3}, binary['factor_counts'])
     assert visits == 369 and limit == 183_595_588
     print(f'No residual when 13 is not squared: {visits} states, largest bound {limit:,}.')
+    print('Checking the branch with 13 squared.', flush=True)
+    visits, limit = branch(FIXED | {13: 2}, {7: 4}, binary['factor_counts'])
+    assert visits == 353_532 and limit == 37_712_643_526_508
+    print(f'No residual when 13 is squared: {visits:,} states, largest bound {limit:,}.')
 
 
 if __name__ == '__main__':

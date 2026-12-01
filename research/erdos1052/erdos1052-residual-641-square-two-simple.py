@@ -47,8 +47,13 @@ def verify_pair_limits(primes):
     assert tuple(p for p in primes if p < 41 and p % 4 == 1) == (5, 13, 17, 29, 37)
 
     limits = {}
-    for first in (17, 29, 37):
-        if first == 17:
+    for first in (5, 13, 17, 29, 37):
+        if first == 5:
+            # The simple 5 supplies 3. The 3² would overshoot and all
+            # costs are one, so the repeated exponent must be even >= 4.
+            assert abundance(5) * abundance(3**2) > TARGET
+            bound = repeated_upper(primes, (first,), {3: 4})
+        elif first in (13, 17):
             # Above the largest limit below, all of 3², 5², 7²
             # would be forced, and then 5² would be oversupplied.
             bound = max(repeated_upper(primes, (first,), higher={p: 3})
@@ -57,9 +62,9 @@ def verify_pair_limits(primes):
             bound = repeated_upper(primes, (first,))
         partial = abundance(first) * bound
         limits[first] = int(partial / (TARGET - partial))
-    assert limits == {17: 57, 29: 53, 37: 39}
+    assert limits == {5: 804, 13: 352, 17: 57, 29: 53, 37: 39}
     pairs = tuple((first, second) for first, limit in limits.items() for second in primes
-                  if first < second <= limit and second % 4 == 1)
+                  if 17 <= first < second <= limit and second % 4 == 1)
     assert pairs == ((17, 29), (17, 37), (17, 41), (17, 53), (29, 37), (29, 41), (29, 53))
     return pairs
 
