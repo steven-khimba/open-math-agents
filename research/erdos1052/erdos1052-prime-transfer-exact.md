@@ -231,7 +231,11 @@ distinct primes. A
 [fifth local replay](erdos1052-residual-65537-73-293221.py)
 excludes \((3,5,7,13,73,541,30181,293221)\). In the decisive
 interval \([100564803,100564827]\) the first value congruent to
-1 modulo 12 oversupplies 7 and the other is composite.
+1 modulo 12 oversupplies 7 and the other is composite. A
+[sixth local replay](erdos1052-residual-65537-73-187489.py)
+excludes \((3,5,7,13,73,541,32041,187489)\). In
+\([99431182,99431206]\) the two values 1 modulo 12 are
+divisible by the saturated 7 or fail to be a prime power.
 
 The overall transfer 65537 remains open.
 

@@ -308,6 +308,8 @@ def verify():
     fourth_73['verify_stalled_prefix']()
     fifth_73 = run_path(str(directory / 'erdos1052-residual-65537-73-293221.py'))
     fifth_73['verify_stalled_prefix']()
+    sixth_73 = run_path(str(directory / 'erdos1052-residual-65537-73-187489.py'))
+    sixth_73['verify_stalled_prefix']()
     caps_109 = run_path(str(directory / 'erdos1052-residual-65537-109-caps.py'))
     caps_109['verify']()
     narrow_109 = run_path(str(directory / 'erdos1052-residual-65537-109-simple-certificate.py'))
