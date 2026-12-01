@@ -159,9 +159,9 @@ At the larger catalogue bound, a replay over all second
 components initially leaves 20 possibilities after 67, 30
 after 73, and four after 121. The segmented replay below
 excludes eleven after 67 and five after 73. The
-five-repeated-base bound below excludes another three
-after 67. The remaining six and 25 possibilities have
-maxima 1681 and 1321.
+five-repeated-base bound below excludes another four
+after 67. The remaining five and 25 possibilities have
+maxima 1657 and 1321.
 
 The third-component replay initially leaves 25 triples
 after 121. A strengthened segmented replay uses the
@@ -173,7 +173,7 @@ and \((121,157,1753)\) with larger numerical caps. This leaves
 eight triples after 121. The possible third components after
 157 are 1093, 1153, 1201, 1213, 1237 and 1321. After 241 the
 third component is 361 or 397. Across all three
-first components there are 33 surviving two-component prefixes.
+first components there are 32 surviving two-component prefixes.
 
 The segmented replay extends generic candidate enumeration
 beyond the catalogue using an exact segmented prime sieve
