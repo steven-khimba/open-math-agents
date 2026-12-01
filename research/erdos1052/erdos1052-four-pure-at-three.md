@@ -105,6 +105,37 @@ unit step gives residue one modulo 3, and an even gap from state
 one would give minus one. This narrows the surviving branch but
 does not yet exclude it.
 
+## Two further arms cannot both freeze
+
+For a pure path from a fixed odd anchor, the normalised endpoint
+\(P/2^S\) cannot converge to a rational number strictly from above
+along a growing sequence. One proof is the forward-prefix argument
+in the [charged single-root theorem](erdos1052-charged-root-factorization.md#a-single-root-at-fixed-multiplier).
+A first unbounded cost after a fixed prefix forces convergence to
+that fixed head after normalisation, strictly from below because
+all subsequent subtractions are positive. If every fixed prefix
+stabilises instead, a rational limit gives an eventually periodic
+binary word and hence eventually periodic pure costs. Iterating
+one affine period modulo a prime on its path then gives a larger
+multiple of that prime. This proof depends on the rational
+one-sided limit, independently of any exact endpoint equation.
+
+Now suppose a family at any fixed odd seed \(D\) has \(k\) growing
+pure endpoints, and that \(k-1\) of the reverse shifts are fixed
+after rerooting at fixed anchors. Each normalised endpoint lies in
+a bounded interval away from zero, so we may fix
+\(c=a-\sum_i S_i\) on a subsequence. The product \(B\) of the
+\(k-1\) normalised endpoints with fixed shifts tends to the integer
+product \(B_0\) of their anchors strictly from below. The remaining
+normalised endpoint equals
+\[
+ \frac{2^c(1+2^{-a})}{DB},
+\]
+so tends to the rational number \(2^c/(DB_0)\) strictly from above.
+This is impossible. In the four-root seed-three branch the cost-two
+arm is already frozen; at most one of the three unit-ending arms may
+therefore freeze at any bounded reverse position.
+
 ## The coupled five-bit and modulo-five constraint
 
 With prime anchors, write the cost-two root as \(3\cdot2^S-5\).
