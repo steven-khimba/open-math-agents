@@ -168,3 +168,33 @@ predecessor constraint \(S\not\equiv3\pmod4\) gives:
 | --- | --- | --- |
 | \((3,7,19)\) | 2 | 1 or 2 |
 | \((7,7,31),(15,15,15),(15,31,31)\) | 1 | 0 |
+
+## The cost-two root consumes only a sublinear part of the exponent
+
+More generally, let a growing prime \(P=A2^S-C\) divide \(2^a+1\),
+where \(A,C\) are fixed distinct positive odd integers. Then
+\(\log P=O_{A,C}(\sqrt a)\) and \(S=O_{A,C}(\sqrt a)\).
+Put \(H=\lceil\sqrt a\rceil\). Among the \(H+1\) residues
+\(jS\bmod a\) for \(0\le j\le H\), two fall in the same one of
+\(H\) intervals of length at most \(H\). Taking their difference
+gives \(1\le j\le H\) and \(r=jS-la\), with \(|r|\le H\).
+Modulo \(P\) we have
+\[
+ (C/A)^j=2^{jS}=(-1)^l2^r.
+\]
+After clearing denominators this gives a nonzero integer multiple
+of \(P\) of size at most \(2(2\max(A,C))^H\). It is nonzero by
+parity if \(r\ne0\), and by \(A\ne C\) if \(r=0\). This proves
+the bound. The same proof permits \(A=C\) when \(a\) is prime and
+\(0<S<a\), since \(r=0\) is then impossible for \(j\le H<a\).
+
+For seed three the mandatory cost-two root has \(C=5\) and
+\(A\) either 3 or an original fixed anchor divisible by 3. Thus
+it uses only \(O(\sqrt a)\) dyadic cost. For each fixed pair \(A,S\)
+this root determines \(a\) in the growing branch, since its order
+for 2 is \(2a\). There are therefore only \(O(\sqrt X)\) candidate
+exponents \(a\le X\) for fixed anchors, a density-zero subset of
+the prime exponents. The other three paths must carry a combined
+cost of \(a-O(\sqrt a)\): their total together with the cost-two
+arm differs from \(a\) by a bounded integer, since each normalised
+endpoint is bounded above and away from zero.
