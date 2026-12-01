@@ -144,7 +144,7 @@ leaves 157, 193 and 241. The
 [narrow 109 replays](erdos1052-residual-65537-109-caps.py)
 exclude \((3,5,7,13,109,193,841,9340957)\) and
 \((3,5,7,13,109,241,457,33493)\), checking 26,269 and
-2,298 prime powers. The [full 241 replay](erdos1052-residual-65537-109-241.py)
+2,298 prime powers. The [full sixth-component replay](erdos1052-residual-65537-109-sixth.py)
 uses the latter exclusion and closes the entire sixth
 branch in 2,838,488 prefix states, leaving 157 and 193.
 At the start
@@ -154,7 +154,10 @@ unit-cost components. In that tail the repeated
 exponent at 65537 cannot have 2-adic valuation
 0, 1, 2, 3, 4 or 6. A [further phase replay](erdos1052-residual-65537-109-phases.py)
 excludes 5, 9, 12, 15 and 17. The ten vertices outside
-\((3,5,7,13)\) must be strongly connected.
+\((3,5,7,13)\) must be strongly connected. A
+[separate successor check](erdos1052-residual-65537-109-simple.py)
+forces at least one of the three optional components
+to be a repeated prime power.
 
 A [separate exponent check](erdos1052-residual-65537.py)
 excludes all odd exponents at 65537. In the 73 branch
