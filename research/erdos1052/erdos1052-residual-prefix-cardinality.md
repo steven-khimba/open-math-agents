@@ -37,14 +37,18 @@ for \(i<k\) the nonzero linear form
            =\sum_{j>i}\log(1+1/w_j)
 \]
 satisfies \(0<\Lambda_i\le(k-i)/w_{i+1}\). Apply
-[Matveev, Corollary 2.3](https://www.mathnet.ru/eng/im314)
-over \(\mathbb Q\) and use its constant bound \(2^{6n+20}\),
-where \(n\le s+2\) is the number of logarithms. The
-coefficient bound \(B^*\) is at most \(b\). The respective
-height bounds are 1 for 2, \(\log p\) for the fixed primes
-in the expression, and \(S_i\) for \(A_i\). If \(A_i=1\),
-omit its logarithm. The corollary allows dependencies between
-the remaining logarithms. It gives
+[Matveev, Corollary 2.3, p. 1219](https://www.mathnet.ru/eng/im314)
+over \(\mathbb Q\), so the field degree is one. Use the
+constant bound \(C_1(n)\le2^{6n+20}\) and the permitted
+coefficient parameter \(B^*=\max_j|b_j|\) from (1.4).
+Here \(B^*=b\), since \(v_p(T)\le\log T/\log3<b\).
+The respective height bounds are 1 for 2, \(\log p\) for
+the primes in the expression, and \(S_i\) for \(A_i\).
+Each also bounds the magnitude of the corresponding logarithm
+and exceeds 0.16. At \(i=0\), omit \(\log A_0=0\). In all
+cases \(2\le n\le s+2\), since \(T>1\) supplies at least one
+odd-prime logarithm. The corollary allows dependencies between
+the logarithms. It gives
 \[
  -\log\Lambda_i\le
  2^{6s+32}(1+\log b)\left(\prod_{p\mid T}\log p\right)S_i
@@ -55,16 +59,24 @@ Since \(k\le b\), we have
 \[
  S_{i+1}\le S_i+\log(2b)+(M_T/2)S_i\le M_TS_i.
 \]
-Induct from \(S_0=1\). Each mandatory base \(p\mid T\)
+For the last inequality, \(S_i\ge1\) and \(M_T/2\ge1+\log(2b)\),
+using \(b\ge2\) and \(\log p>1\) for odd primes. Induct from
+\(S_0=1\). Each mandatory base \(p\mid T\)
 appears to exponent at least \(v_p(T)\), so \(T\) divides
 the product of all residual row values. Consequently
 \(1+\log T\le S_k\le M_T^k\), proving (1).
 
 For fixed support, \(\log M_T=\log\log b+O_S(1)\) and
-\(\log(1+\log T)=\log b+O(1)\). Under the displayed smoothness
-condition, use \(s\le k\) and
-\(\sum_{p\mid T}\log\log p\le A s\log\log b\) to get
-\(\log M_T\ll_A k\log\log b\). More generally, (1) implies
+\(\log(1+\log T)=\log b+O(1)\). For the smoothness
+condition, take \(b>e\). Then \(\log\log p\le A\log\log b\)
+for every \(p\mid T\). Using \(s\le k\) in (1) gives
+\[
+ \log(1+\log T)\le
+ k^2(6\log 2+A\log\log b)
+ +k(33\log 2+\log(1+\log b)).
+\]
+The right side is \(O_A(k^2\log\log b)\) as \(b\) grows,
+uniformly in the allowed support. More generally, (1) implies
 that with \(k\) bounded and \(T\) growing, the largest prime
 factor of \(T\) must satisfy
 \[
@@ -72,6 +84,24 @@ factor of \(T\) must satisfy
 \]
 Indeed \(M_T\ll_k (1+\log b)(\log P^+(T))^k\), and (1)
 requires \(M_T\ge(1+\log T)^{1/k}\).
+
+## Relation to the earlier fixed-support saving
+
+The [fixed-support transfer saving](erdos1052-fixed-support-transfer-saving.md#early-rows-controlled-by-a-logarithmic-form)
+already uses a single variable logarithm for ordered rows in a
+strongly connected component of repeated origins. It assumes
+a fixed ambient set of repeated bases and switches to an integer
+denominator bound after the initial segment to control the
+largest row in terms of the component's external transfer.
+
+Here the whole residual group has target \(2^b/T\), so only
+the primes in the binary transfer enter as fixed logarithms.
+Apply the logarithmic-form bound through the last row, then use
+\(T\mid\prod_j w_j\) to force a lower bound on the cumulative
+height. This yields a lower bound on the number of residual
+components, including when their bases extend beyond the
+transfer support. Keeping the dependence on the transfer primes
+explicit also gives the varying-support conclusion above.
 
 ## Unpaid odd mass when one or two repeated rows carry the cost
 
@@ -100,7 +130,9 @@ from \(P\), and its transfer valuation is still in \(D\), so
 it cancels when \(w\) moves to the numerator.
 
 A repeated row of dyadic cost \(c\ge2\) has an odd exponent
-\(e\ge3\) and \(q\ge2^c-1\). If just one such row is left,
+\(e\ge3\), since an even power is 1 modulo 8. For odd \(e\),
+the quotient \((q^e+1)/(q+1)\) is odd, so \(c=v_2(q+1)\)
+and \(q\ge2^c-1\). If just one such row is left,
 with cost \(h\), its normalized numerator is its odd successor,
 so
 \[
@@ -139,10 +171,9 @@ bound
 \]
 In particular, when none of the bases in \(J\) divides \(T\),
 the other residual rows have total logarithmic height greater
-than \((C_J-1)\log 2\). The same argument applies when the
-other rows have small total dyadic cost. If \(C_J\ge b-d\) with \(d\ge1\)
-and \(T_J=1\), at least one other row exceeds
-\(2^{(C_J-1)/d}\).
+than \((C_J-1)\log 2\). If \(C_J\ge b-d\) with \(d\ge1\)
+and \(T_J=1\), there are at most \(d\) other rows, so at least
+one of them exceeds \(2^{(C_J-1)/d}\).
 
 For example, consider an unbounded family with at most \(K\)
 residual rows and \(P^+(T)=T^{o(1)}\). On a subsequence take
@@ -151,7 +182,9 @@ positive limits carry \((1-o(1))b\) cost. Their bases are at
 least \(2^c-1\), so they are absent from the transfer support.
 The cut then forces a different row with dyadic cost \(o(b)\)
 and logarithmic height \(\gg_K b\). If the transfer mantissas
-stay below \(2-\delta\) for some \(\delta>0\), there must also
-be a bounded row to supply the fixed abundance excess.
+stay below \(2-\delta\) for some \(\delta>0\), the smallest
+row is at most \(K/\log(2/(2-\delta))\), by the abundance
+bound \(\log(2/W)\le k/w_1\). This row is distinct from the
+high-cost rows and the low-cost row of growing height.
 Thus concentration of dyadic cost at high rows still requires
 substantial height among the low-cost rows.
