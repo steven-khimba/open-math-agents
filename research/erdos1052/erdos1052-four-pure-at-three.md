@@ -104,3 +104,36 @@ between markers in the 22-bit window is odd: the first reverse
 unit step gives residue one modulo 3, and an even gap from state
 one would give minus one. This narrows the surviving branch but
 does not yet exclude it.
+
+## The coupled five-bit and modulo-five constraint
+
+With prime anchors, write the cost-two root as \(3\cdot2^S-5\).
+Using the first five bits of the freeze test, each unit-ending root
+is \(1\) or \(3\pmod5\), since reversing its last unit edge from
+any other nonzero residue would give zero or minus one. A root
+of residue one remains in residue one at each further visible
+marker, whose gap must be \(1\pmod4\). A root of residue three
+reverses first to residue two; its next marker must be at a gap
+\(3\pmod4\), where it reaches residue one. Thus the low five
+bits of a unit-ending shift are among \(3,7,15,19,31\), with
+root residue one for words 7, 15, 31 and residue three for word
+19. The word 3 allows either class because its next marker is
+not visible.
+
+The condition \(15V_1V_2V_3\equiv1\pmod{32}\) leaves only
+\((3,7,19),(7,7,31),(15,15,15),(15,31,31)\) up to permutation.
+Let \(j\) count the unit-ending roots of residue three modulo
+5. The odd seed quotient condition is
+\[
+ 3^{j+1}2^S\equiv (2^a+1)/3\equiv
+ \begin{cases}1,&a\equiv1\pmod4,\\3,&a\equiv3\pmod4.\end{cases}
+ \pmod5
+\]
+It gives \(S\equiv j+1\pmod4\) in the first case and
+\(S\equiv j\pmod4\) in the second. Combining this with the
+predecessor constraint \(S\not\equiv3\pmod4\) gives:
+
+| Low shift words | \(S\bmod4\) if \(a\equiv1\pmod4\) | \(S\bmod4\) if \(a\equiv3\pmod4\) |
+| --- | --- | --- |
+| \((3,7,19)\) | 2 | 1 or 2 |
+| \((7,7,31),(15,15,15),(15,31,31)\) | 1 | 0 |
