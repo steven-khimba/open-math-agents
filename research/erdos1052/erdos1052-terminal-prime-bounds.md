@@ -617,6 +617,35 @@ $\tau(m)\le1$.
 
 [Bang's theorem in Motose, Theorem 2](https://citeseerx.ist.psu.edu/document?doi=05248db1a8347c809a611b56d4827000f630856d&repid=rep1&type=pdf).
 
+### Combining the layer count with the dyadic budget
+
+Let \(K\) be the number of disjoint nonempty simple
+forests identified by primitive or other factors. Set
+\(A=a+1\). Each forest has a distinct terminal, so
+\(K\le A\). Let \(U\) be the total number of units of
+odd repeated valuation supplied by simple terminals.
+If \(M\) of all simple terminals are Mersenne primes
+with successor a power of two, their dyadic costs are
+distinct prime exponents. The other terminals each
+spend at least one dyadic unit and each supply at
+least one unit of repeated valuation.
+
+Write \(S(t)\) for the sum of the first \(t\) primes,
+with \(S(0)=0\), and let \(\mu(x)\) be the largest
+integer \(t\ge0\) with \(S(t)-t\le x\).
+Then \(A\ge S(M)+K-M\), so \(M\le\mu(A-K)\).
+In particular
+\[
+ U\ge K-\mu(A-K)
+ \ge K-\left\lfloor
+        \frac{\sqrt{1+8(A-K)}-1}{2}
+        \right\rfloor.
+\]
+For the second inequality use that the \(i\)-th
+prime is at least \(i+1\). The same proof applies
+inside a single origin's forest with its own
+dyadic cost in place of \(A\).
+
 ### Primitive factors of repeated components
 
 Suppose the repeated odd support is nonempty and let

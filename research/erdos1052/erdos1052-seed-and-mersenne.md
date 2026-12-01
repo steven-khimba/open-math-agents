@@ -183,3 +183,83 @@ $a\equiv10\pmod{12}$.
 This comparison excludes odd-multiple extensions in the
 stated classes for any fixed repeated core. It leaves
 incomparable binary exponents and changing cores open.
+
+## The multiplier in a comparable pair is prime
+
+Suppose two solutions have the same repeated odd prime
+powers and binary exponents \(a=km\) and \(a'=km'\),
+with \(k\) a power of two, \(m,m'\) odd,
+\(m\mid m'\), and \(a' > a\ge8\). Then
+\[
+   m=\ell^v,\qquad m'=\ell^{v+1},
+   \qquad v\ge1
+\]
+for an odd prime \(\ell\). In particular there are at
+most two comparable solutions with \(a\ge8\) in any
+one divisibility chain at a fixed repeated core.
+
+In the quotient identity (1), the new seed factors are
+\(\Phi_d(-2^k)\) with \(d\mid m'\) and \(d\nmid m\).
+Their forests are disjoint and pure. Write
+\(\Phi_d(-2^k)=2^{k\varphi(d)}\exp(g_d)\).
+A layer with \(g_d>0\) has abundance at least \(4/3\)
+by the [layer abundance formula](erdos1052-compressed-suppliers.md#the-budget-of-a-layer).
+This exceeds the total added abundance, which is less
+than \(1+2^{-a}\).
+
+For a negative layer put \(b=d/\operatorname{rad}(d)\)
+and \(x=2^{kb}\). The leading term and geometric tail
+give
+\[
+ \log A_d\ge\log(1+1/x)-2/x^3>1/(4x).
+\]
+The last inequality follows from
+\(\log(1+t)>t-t^2/2\) for \(t>0\) and \(x\ge2\).
+If \(b<m\), both are odd, so \(a-kb\ge2\) and
+\(1/(4x)\ge2^{-a}\), larger than the log abundance
+of the entire added forest. Thus every new layer has
+\(b\ge m\).
+
+If \(m>1\), choose a prime \(\ell\) whose exponent
+increases from \(v=v_\ell(m)\). The new layer
+\(d=\ell^{v+1}\) has \(b=\ell^v\le m\), forcing
+\(m=\ell^v\) and \(v\ge1\). Any other prime whose
+exponent increased would give \(b=1<m\).
+If \(m=1\), a new prime gives a negative layer with
+\(b=1\), which is impossible for \(k=a\ge8\) by the
+[pure-layer congruences](erdos1052-compressed-suppliers.md#consecutive-pure-layers-of-prime-power-index).
+Finally, the next layer \(d=\ell^{v+2}\) would have
+to be pure alongside \(d=\ell^{v+1}\) with
+\(k\ell^v=a\ge8\). The same congruences rule out two
+consecutive pure prime-power layers.
+
+### Keeping only the layers that supply repeated primes
+
+For a solution with a nonempty repeated odd core, let
+\(L\) be the least common multiple of its charged
+binary-layer indices, where a direct repeated factor
+of a layer also counts as a charge. Replacing \(a=km\)
+by \(kL\) gives another solution with the same repeated
+core and binary transfer, allowing equality with the
+original solution.
+
+Indeed, retain precisely the binary layers with
+\(d\mid L\), together with all residual groups.
+Their seed factors multiply to \(2^{kL}+1\).
+Every simple successor remains inside its group
+until it reaches a repeated base, and the retained
+layers supply all the original repeated valuations.
+Thus each odd valuation balances exactly. The new
+abundance is a power of two. It is greater than 1
+and less than 3 because the retained odd abundance
+is less than 2 and the binary abundance is at most
+\(3/2\). Hence it equals 2. If \(kL\ge8\) and
+\(L<m\), the comparison theorem gives \(m=\ell L\)
+with both indices powers of the same odd prime.
+
+If \(kL<8\), the
+[small-exponent check](erdos1052-compressed-suppliers.md#exact-searches-on-the-binary-forest)
+forces the reduced solution to be 90, with transfer 3.
+The same certificate shows that 90 is the only
+solution with repeated odd part at transfer 3, so
+the original solution is also 90 in this case.

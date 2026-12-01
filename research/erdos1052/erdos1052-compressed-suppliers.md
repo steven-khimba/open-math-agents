@@ -199,6 +199,57 @@ its simple descendants is exactly
 $\lceil u\log_2 r\rceil$. This includes transfer along
 simple paths, so $u$ can exceed $v_r(2^a+1)$.
 
+### Replacing groups by simple Mersenne primes
+
+Take a nonempty union of repeated supplier components
+with no edge to another repeated component outside the
+union. Include the simple descendants assigned to its
+origins and let \(I\) be the odd product entering the
+union. Its abundance is \(2^c/I\in(1,2)\) by the
+cut identity above. Suppose \(I\) is squarefree and
+its prime factors are Mersenne primes.
+
+The prime factors of \(I\) are repeated bases in the
+removed union. Replace all the removed components
+by these primes to exponent one. Their abundance is
+\(2^{c'}/I\), since their successors are powers of
+two. It is also in \((1,2)\). Indeed, even summing
+over all exponents \(j\ge2\) gives log abundance at
+most \(\sum_{j\ge2}(2^j-1)^{-1}\le2/3<\log2\).
+The unique power of two in \((I,2I)\) forces \(c'=c\).
+The replacement gives a smaller unitary perfect
+number with the same exponent of two.
+
+In particular, when \(D_{2^a}\) is squarefree and
+supported on Mersenne primes, take the union of
+all repeated components. The replacement produces
+a unitary perfect number with squarefree odd part
+at the same exponent of two. The
+[Lean form of Graham's classification](https://github.com/lefttosolve2/open-math-agents/blob/baf842af626ca6414d80320bf4f0c9ae0b113175/proofs/Erdos1052.erdos_1052.R1.H1.lean#L1123)
+then gives \(a\in\{1,2,6\}\). This puts the original
+binary transfer at most 65. The
+[small-transfer certificate](erdos1052-small-binary-transfer.py)
+leaves only 90 among the solutions with a repeated
+odd component.
+
+The binary replacement also works if a squarefree
+\(D_{2^a}\) admits a pure closure of its prime
+factors, with abundance strictly below 2. Require
+the roots of the closure to be exactly the prime
+divisors of \(D_{2^a}\), and every repeated base in
+the closure to have odd exponent in the original
+number. The closure stays outside the binary forest.
+It starts at repeated bases, and at a repeated base
+\(q\) its successor \(q+1\) divides the original
+successor \(q^{e_q}+1\). At a simple base the
+original residual supplier rule keeps its children
+in the residual groups or at a repeated base.
+Cancelling the odd successors in the closure gives
+an abundance \(2^{c'}/D_{2^a}\in(1,2)\), so the
+same classification applies. Thus a solution
+other than 90 with such a pure closure must have
+a repeated base of even exponent in the closure.
+
 ## A bound for a single immediate supplier
 
 If an odd prime $q$ divides $x^m+1$, write $d$ for half
@@ -356,14 +407,7 @@ odd subsets gives \(O_R(\log\log(3H))\) large
 primes of \(m\). The prime-counting bound for the
 smaller primes proves the asserted bound on \(\omega(m)\).
 
-### Multiplicities and pure binary layers
-
-For a repeated source, every prime-power layer
-\(d=\ell^j\) is counted once \(k\ell^{j-1}\)
-exceeds the threshold. Only
-\(O_R(1+\log\log(3H))\) indices per prime can lie
-below it. This proves the claimed bound on
-\(\Omega(m)\) for repeated sources.
+### Consecutive pure layers of prime-power index
 
 For a binary source, a layer with all \(h_{r,d}=0\)
 and \(g_d<0\) has \(C_d=k\varphi(d)\).
@@ -393,35 +437,53 @@ must also be prime.
 
 In particular, for each fixed \(b\) there can be at
 most one such pure layer, because both would use the
-same terminal. For a prime-power layer \(d=\ell^j\)
-with \(b=\ell^{j-1}\), a progression of indices
-of period at most 22 rules out purity when \(kb\ge8\).
-For \(k=1\) this is the odd \(kb\) case above.
-Write \(k=2^t\) for \(t\ge1\).
+same terminal. Put \(B=kb\ge8\). Purity in a
+negative layer requires \(B\) even,
+\(B\not\equiv2\pmod3\) and
+\(B\not\equiv1,4\pmod5\). In those forbidden
+classes the Mersenne exponent \(B+1\) is divisible
+by 3 or 5, or the parent \(2^{B+2}-3\) is
+divisible by 11. The parent test uses
+\(2^8\equiv3\pmod{11}\) and
+\(B+2\equiv8\pmod{10}\) when \(B\equiv1\pmod5\).
 
-- For odd \(t\) and \(\ell\notin\{3,5\}\), even
-  \(j-1\) makes \(kb+1\) divisible by 3.
-- For even \(t\) and \(\ell\ne5\), take
-  \(j-1\equiv0\pmod4\). Then \(kb\equiv k\pmod5\).
-  If this is 4, the Mersenne exponent is divisible
-  by 5. If it is 1, the parent is divisible by 11
-  since \(2^8\equiv3\pmod{11}\) and \(kb+2\equiv8\pmod{10}\).
-- For \(\ell=3\), choose \(j-1\) modulo 4 to
-  make \(kb\equiv1\pmod5\), using that 3 generates
-  the units modulo 5.
-- For \(\ell=5\), choose \(j-1\) modulo 22 to
-  make \(kb\equiv17\pmod{23}\), since 5 generates
-  the units modulo 23. The parent is then divisible
-  by 47 because 2 has order 23 and \(2^{19}\equiv3\pmod{47}\).
+Now let \(B=k\ell^v\) for an odd prime \(\ell\).
+The prime-power layers with reduced exponents
+\(B\) and \(\ell B\) cannot both be pure.
+If \(k=1\), both exponents are odd. Otherwise
+write \(k=2^t\) with \(t\ge1\).
 
-The terminal exponent and parent in these cases
-exceed the primes used to exclude them. Thus at
-least a \(1/22\) fraction of the prime-power indices,
-up to an additive constant per prime, must be
-charged above the threshold. The high charged
-layers already counted, together with the
-\(O_R(1+\log\log(3H))\) exceptions per prime below
-the threshold, prove the bound on binary \(\Omega(m)\).
+- For odd \(t\) and \(\ell\ne3\), \(k\equiv2\pmod3\).
+  Purity at \(B\) forces \(\ell\equiv2\pmod3\) and
+  \(v\) odd. Then \(\ell B\equiv2\pmod3\).
+- For odd \(t\) and \(\ell=3\), purity at \(B\)
+  requires \(B\equiv2\) or \(3\pmod5\).
+  Multiplication by 3 gives \(1\) or \(4\).
+- For even \(t\) and \(\ell\ne5\), \(k\equiv1\)
+  or \(4\pmod5\). Purity at \(B\) requires
+  \(B\equiv2\) or \(3\pmod5\), so \(\ell\equiv2\)
+  or \(3\pmod5\). Then \(\ell B\equiv1\) or \(4\).
+- For even \(t\) and \(\ell=5\), \(k\equiv1\pmod3\).
+  Purity at \(B\) requires \(v\) even, so
+  \(\ell B\equiv2\pmod3\).
+
+In addition, a negative layer with \(b=1\) and
+\(k\ge8\) cannot be pure. For odd \(t\) it
+fails modulo 3, and for even \(t\) it fails
+modulo 5.
+
+### Multiplicities and the number of divisors
+
+For a repeated source, every prime-power layer
+\(d=\ell^j\) is counted once \(k\ell^{j-1}\)
+exceeds the threshold in the Matveev estimate.
+For a binary source at least half the indices above
+the threshold, up to rounding for each prime, are
+charged by the consecutive-layer obstruction.
+Only \(O_R(1+\log\log(3H))\) indices per prime can
+lie below the threshold. The high-layer count and
+the bound on \(\omega(m)\) prove the claimed bound
+on \(\Omega(m)\) for both sources.
 
 For either source there are \(O_R(\log(2H))\)
 possible integers \(b\) below the threshold and at
@@ -437,6 +499,48 @@ For any \(\ell\mid m\),
 The bounds on \(\omega(m)\) and \(\Omega(m)\)
 now give the asserted bound on \(\tau(m)\) for both
 sources.
+
+### Elementary bounds in terms of binary transfer multiplicity
+
+For the binary exponent \(a=km\) put
+\(J=\Omega(D_{2^a})\), counting prime factors with
+multiplicity. There are at most \(J\) layers with
+positive return, including direct factors. The
+following bounds are uniform over repeated supports:
+\[
+ 2^{\omega(m)-1}\le J+3\quad(m>1),\qquad
+ \Omega(m)\le 2J+3\omega(m),\qquad
+ \tau(m)\le4(J+2)^2.
+\]
+
+A positive layer with zero return has
+\(C_d\ge k\varphi(d)+1\) and abundance at least
+\(2/(1+2^{-k})\ge4/3\). There are at most two such
+layers, since the total binary abundance is less
+than 2. Among the squarefree divisors there are
+\(2^{\omega(m)-1}-1\) nonempty even subsets of the
+prime factors, giving that many positive layers.
+This proves the first inequality.
+
+For every \(\ell\mid m\), at most two prime-power
+indices \(d=\ell^j\) have \(k\ell^{j-1}<8\).
+Pairing consecutive indices above that threshold
+forces at least one charge in each pair. The
+number of indices for \(\ell\) is therefore at
+most three plus twice the number of its charged
+prime-power layers. Summing proves the second
+inequality, and also gives \(v_\ell(m)\le2J+3\).
+
+For a fixed reduced index \(b=d/\operatorname{rad}(d)\),
+if some prime of \(m\) does not divide \(b\), exactly
+half the divisor layers in the class are positive.
+Toggle the exponent of that prime between zero and one.
+At most \(2(J+2)\) layers lie in classes of this kind,
+by the positive layer count. If \(m>1\), fix
+\(\ell\mid m\). The \(\tau(m)/(v_\ell(m)+1)\)
+divisors omitting \(\ell\) all lie in those classes.
+Multiplication by \(v_\ell(m)+1\le2J+4\) gives the
+third inequality. It is immediate for \(m=1\).
 
 ### Size of a repeated component at fixed external valuation
 
@@ -547,9 +651,9 @@ factor with its complementary divisor in \(n\).
 
 When \(D\) is bounded, the residual enumeration
 gives only finitely many sets \(R\). The
-[binary factorisation bound](#bounds-on-the-odd-parts-of-the-source-exponents)
-therefore bounds the number of odd divisors of
-\(a\). There are also boundedly many residual rows,
+[elementary binary divisor bound](#elementary-bounds-in-terms-of-binary-transfer-multiplicity)
+already bounds the number of odd divisors of
+\(a\) at bounded \(\Omega(D)\). There are also boundedly many residual rows,
 and boundedly many binary-group simple rows with a
 repeated odd factor in their successor, since each
 such row spends at least one unit of the valuations
