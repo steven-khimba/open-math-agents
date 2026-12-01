@@ -424,6 +424,16 @@ positions by more than this fixed constant. This leaves
 the rational-product question open for nonperiodic chains
 with smaller gaps.
 
+For two pure paths the
+[merged positions](erdos1052-two-path-overlap.md) grow strictly
+slower than the Fibonacci upper bound if the product is
+rational. The [paired error](erdos1052-two-path-errors.md)
+also rules out sustained simultaneous gaps at the equality
+scale. These bounds alone allow a rational product: two
+[disjoint odd integer paths](erdos1052-two-path-countermodel.md)
+with individually irrational abundances have product exactly
+2. Passing from integer paths to prime paths is essential.
+
 ### A covering bound for the pure tails
 
 After the transitions modulo 3 and 5 settle, each
