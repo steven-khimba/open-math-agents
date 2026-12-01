@@ -326,6 +326,52 @@ positions by more than this fixed constant. This leaves
 the rational-product question open for nonperiodic chains
 with smaller gaps.
 
+### A covering bound for the pure tails
+
+After the transitions modulo 3 and 5 settle, each
+infinite pure path uses dyadic costs in one of the classes
+\(b\equiv1,3\pmod4\). Discard enough initial nodes that
+all nodes and their children exceed 13. For each of
+\(7,11,13\), a node avoids residues 0 and \(-1\): the
+first is composite and the second would put that prime
+in the successor, whose only odd factor is its child.
+The allowed forward map for cost \(b\) is
+\(q\mapsto2^b q-1\) modulo \(1001=7\cdot11\cdot13\).
+For a cost word of total cost \(S\), give the word
+weight \((81/100)^S\). Weights multiply on concatenation.
+Because \(2^{60}=1\pmod{1001}\), an admissible cost
+class with representative \(b\) from 1 to 59 has total
+weight \((81/100)^b/(1-(81/100)^{60})\). This reduces each
+one-step sum to a finite weighted transition matrix.
+
+The [exact matrix check](erdos1052-pure-path-cover.py)
+shows that the maximum row sum for 74 steps in class 1
+is strictly below 1. In class 3 one step already suffices.
+The row sum counts all words of that length, with weights;
+it ignores primality conditions beyond the three moduli.
+Thus the weighted sum over *all* finite admissible words
+from a fixed starting prime converges, by grouping words
+into blocks and a bounded remainder. In particular at
+most \(O((100/81)^n)\) words have total cost at most \(n\).
+
+Stop each infinite word just before its costs would
+first exceed \(n\). Each remaining normalized tail
+\(q_0-\sum_i2^{-S_i}\) lies in an interval of length
+\(2^{-n}\) determined by the retained word. Three paths
+therefore give at most \(O((100/81)^{3n})\) boxes of side
+\(2^{-n}\). A path abundance is the reciprocal of its
+normalized tail times a fixed factor. For fixed start
+primes the product of these reciprocals is Lipschitz,
+since the denominators are at least \(q_0-1\). Hence
+the product set has Hausdorff dimension at most
+\(3\log_2(100/81)<1\). Finite initial forests, including
+all charged and branching nodes in a bounded-transfer
+limit with at most three terminals, only give a
+countable union of such sets and finite products.
+This bounds the size of the possible limiting abundance
+set. Deciding membership of a particular required
+dyadic rational remains open.
+
 ## Large exponents at fixed transfer with two binary terminals
 
 Fix a binary transfer \(D>1\) and count only the
@@ -507,6 +553,50 @@ since the cyclotomic logarithmic error is
 \(O(2^{-k})\) uniformly in \(d\). Its abundance again
 requires both terminals for large \(k\). There is no
 other layer, so \(m=1\).
+
+### A periodic obstruction in a pure prime-index layer
+
+For odd prime \(\ell\), a pure \(\ell\) layer with one
+terminal consists of a unary path with sole root
+\(F=(x^\ell+1)/(x+1)\), where \(x=2^k\). Its total
+dyadic cost is \(k(\ell-1)\), since dividing the
+corresponding power of two by \(F\) gives a number in
+\((1,2)\). The bits of \((x^{\ell-1}-1)/(x+1)\),
+the difference of that power of two and \(F\), consist
+of \((\ell-1)/2\) blocks of \(k\) ones at positions
+\(2ik,\ldots,(2i+1)k-1\). The bottom terminal is
+\(M=2x-1\). Read upwards, each complete word of
+\(k-1\) cost-one edges followed by one cost-\(k+1\)
+edge acts by \(q\mapsto x^2q-(x-1)^2\). The word
+occurs \((\ell-3)/2\) times.
+
+For \(k\ge2\), the prime \(M\) is greater than 3 and
+\(x\equiv1/2\pmod M\), so \(x^2-1\) is invertible
+modulo \(M\). After translating by its fixed point,
+the affine map has period dividing the order of
+\(x^2\), which divides \(k+1\) because
+\(2^{k+1}\equiv1\pmod M\). If the word occurs
+\(k+1\) times, an ancestor of \(M\) is divisible by
+\(M\) and is larger than \(M\). Thus \(\ell\le2k+3\).
+For \(k=1\) the map modulo 3 is a nonzero translation
+and the same argument gives \(\ell\le7\).
+
+For at most three terminals there is also a gap for pure
+layers at the remaining small values \(k=1,2,4\). Their
+abundance tends from below to \(1+2^{-k}\). Reuse the
+[forest verifier](erdos1052-bounded-terminal-transfer.py)
+with this target and with the only allowed charge equal
+to 1. This exhausts 17, 9 and 6 states respectively,
+giving a positive gap from below in all three cases.
+The [pure negative layer test](erdos1052-compressed-suppliers.md#consecutive-pure-layers-of-prime-power-index)
+already excludes the large prime-index pure layers at
+\(k\ge8\). Thus at fixed transfer, a growing prime-index
+layer in an unbounded family with at most three binary
+terminals must receive positive return, for every \(k\).
+
+```sh
+python3 erdos1052-bounded-terminal-transfer.py --pure-prime-layer
+```
 
 ### The exponent shapes with three binary terminals
 
@@ -720,6 +810,88 @@ excludes all four classes of odd prime exponents
 modulo 12 when this budget is at most eight. A
 separate real abundance argument covers larger
 transfers.
+
+### Fermat exponents with a divisible index
+
+Fix \(D=3^u\) and allow at most three binary terminals.
+For all sufficiently large \(a=2^s\), there is no such
+solution if \(s\) is divisible by one of \(4,6,10,11,29\).
+With one seed root, peeling would replace \(a\) by
+\(2^s-1\). For sufficiently large \(s\) in these
+progressions, \(s\) is composite, so \(2^s-1\) is
+composite as well. This contradicts
+the three-terminal exponent classification at fixed
+\(k=1\). With three roots all components would be
+unary, contradicting the charged Fermat root argument.
+
+With two roots \(P,Q\), their product \(2^a+1\) is 2
+modulo 3. Take \(P\equiv2\pmod3\) and \(Q\equiv1\pmod3\).
+The component of \(P\) must fork and use two terminals,
+leaving the component of \(Q\) unary. Both roots are 1
+modulo \(2a\). For any fixed depth, the initial path
+from \(Q\) has only cost-one uncharged edges when \(s\)
+is large. In fact the current node stays 1 modulo 3
+and is 1 modulo a power of two losing one bit per edge.
+It cannot terminate at that depth, since a cost-one
+uncharged terminal would have to be 1. Modulo each
+prime \(q\) below these runs force \(Q\equiv1\), since 2 runs
+through every nonzero residue and all the nodes at
+fixed depth tend to infinity.
+
+For each listed prime, 2 has order \(q-1\) and
+\(v_q(2^{q-1}-1)=1\). Write \(m=(q-1)/2\). The
+listed period is the order of 2 modulo \(m\).
+
+| \(q\) | 11 | 19 | 67 | 179 | 467 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Period modulo \(m\) | 4 | 6 | 10 | 11 | 29 |
+
+If the period divides \(s\), then \(a=2^s\equiv1\pmod m\).
+Since \(a\) is even and \(m\) odd, \(a\equiv m+1\pmod{2m}\),
+and \(2^a\equiv-2\pmod q\). As \(PQ=2^a+1\) and \(Q\equiv1\),
+the prime \(q\) divides \(P+1\) and is an immediate simple
+child of \(P\). The union of the five index progressions
+has natural density \(8500/19140\), about 44.4%.
+The prime \(q\) consumes at least one of the two
+terminals below \(P\). If it is the only child,
+\(P+1=2cq\) with \(c\mid D\), bounding \(P\). Otherwise
+there is a single other child, with an entirely unary
+subtree. Follow that path from \(P\), treating \(q\)
+as part of the odd multiplier in the first edge.
+The [charged-root transport](#unary-paths-from-a-fermat-seed)
+applies with denominator support \(\{3,q\}\), since
+all five auxiliary primes satisfy the required order valuation
+and no node on that path equals either of these bases.
+The denominator after the first edge is divisible by
+\(3q\), so the argument bounds \(P\), again impossible.
+
+### A uniform abundance cap for powers of 3
+
+With up to three binary terminals and transfer \(3^u\)
+for \(u\ge1\), the binary forest abundance is below
+\(3673/2000\), uniformly in the return budget. The
+[bounded-terminal verifier](erdos1052-bounded-terminal-transfer.py)
+reuses the fork search with target \(3673/2000\) and allows
+every power of 3 as the charge, with 3 excluded as a
+simple vertex. For each horizon only
+finitely many charges can yield a successor in range.
+In this mode a prefix at or above the target would
+make the check fail. The search exhausts all states.
+
+```sh
+python3 erdos1052-bounded-terminal-transfer.py --uniform-three-power
+```
+
+In particular, for \(D=3^u\) and
+\(T=D/2^{\lfloor\log_2D\rfloor}>3673/2000\), every
+solution in this class satisfies
+\[
+ 2^a<\frac{3673/2000}{T-3673/2000}.
+\]
+By equidistribution of the fractional parts of
+\(u\log_2 3\), these mantissas occur for a proportion
+\(1-\log_2(3673/2000)\), about 12.3%, of transfer exponents
+in the natural-density limit.
 
 ### Real abundance bounds for the two disjoint paths
 

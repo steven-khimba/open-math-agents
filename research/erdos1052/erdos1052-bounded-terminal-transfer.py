@@ -6,6 +6,7 @@ from itertools import combinations
 from math import gcd, isqrt, prod
 
 
+THREE_POWER_CAP = Fraction(3673, 2000)
 SMALL_PRIMES = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43)
 
 
@@ -22,10 +23,23 @@ def child_sets(roots, can_start_tree):
             yield children, tuple(root for root in roots if root not in children)
 
 
-def verify(transfer, terminal_cap, state_limit):
-    target = Fraction(transfer, 1 << (transfer.bit_length() - 1))
-    stack = [((), 0, transfer, Fraction(1), 2)]
-    transfer_divisors = divisors(transfer)
+def charges(transfer_divisors, maximum):
+    if transfer_divisors is None:
+        charge = 1
+        while charge <= maximum:
+            yield charge
+            charge *= 3
+    else:
+        yield from transfer_divisors
+
+
+def verify(transfer, terminal_cap, state_limit, target=None):
+    uniform = transfer is None
+    if target is None:
+        target = THREE_POWER_CAP if uniform else Fraction(transfer, 1 << (transfer.bit_length() - 1))
+    stack = [((), 0, transfer, Fraction(1), 4 if uniform else 2)]
+    transfer_divisors = None if uniform else divisors(transfer)
+    excluded_factor = 3 if uniform else transfer
     visited = 0
     greatest_horizon = 0
 
@@ -43,11 +57,11 @@ def verify(transfer, terminal_cap, state_limit):
 
         for children, retained in child_sets(roots, leaves < terminal_cap):
             child_product = prod(children)
-            for charge in transfer_divisors:
+            for charge in charges(transfer_divisors, (horizon + 1) // (2 * child_product)):
                 odd_part = child_product * charge
                 if 2 * odd_part > horizon + 1:
                     break
-                if budget % charge:
+                if not uniform and budget % charge:
                     continue
                 twos = max(1, ((last + 1) // odd_part).bit_length())
                 successor = odd_part << twos
@@ -55,14 +69,17 @@ def verify(transfer, terminal_cap, state_limit):
                     p = successor - 1
                     if ratio.denominator * (p + 1)**paths < ratio.numerator * (p - 1)**paths:
                         break
-                    if (gcd(p, transfer) == 1
+                    if (gcd(p, excluded_factor) == 1
                             and all(p == q or p % q for q in SMALL_PRIMES)
                             and pow(2, p - 1, p) == 1):
                         abundance = weight * Fraction(p + 1, p)
+                        if uniform and abundance >= target:
+                            raise AssertionError(f"Abundance cap reached at {p}: {abundance}")
                         if abundance < target:
                             next_roots = (*retained, p)
                             next_leaves = leaves + (not children)
-                            stack.append((next_roots, next_leaves, budget // charge, abundance, p))
+                            next_budget = None if uniform else budget // charge
+                            stack.append((next_roots, next_leaves, next_budget, abundance, p))
                     successor *= 2
 
     return visited, greatest_horizon
@@ -74,7 +91,21 @@ def main():
     parser.add_argument("--first", type=int, default=3)
     parser.add_argument("--terminals", type=int, default=2)
     parser.add_argument("--state-limit", type=int, default=1_000_000)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--uniform-three-power", action="store_true",
+                        help="Prove a uniform abundance cap for three terminals and any 3-adic return")
+    mode.add_argument("--pure-prime-layer", action="store_true",
+                        help="Check the pure prime-index layer gaps for k = 1, 2, 4")
     args = parser.parse_args()
+    if args.pure_prime_layer:
+        for k in (1, 2, 4):
+            states, horizon = verify(1, 3, args.state_limit, Fraction(2**k + 1, 2**k))
+            print(f"Pure prime-index layer, k={k}: {states:,} states, horizon {horizon:,}")
+        return
+    if args.uniform_three_power:
+        states, horizon = verify(None, 3, args.state_limit)
+        print(f"Abundance below {THREE_POWER_CAP} in {states:,} states, horizon {horizon:,}")
+        return
     if not 3 <= args.first <= args.last or args.first % 2 == 0 or args.terminals < 1:
         parser.error("Require 3 <= first <= last, odd first, and a positive terminal cap")
     for transfer in range(args.first, args.last + 1, 2):
