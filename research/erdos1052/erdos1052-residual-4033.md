@@ -211,6 +211,17 @@ For 233437, the last check uses 158 first powers when the
 additional bases are bounded and 142 possible first simple
 primes when one base is large.
 
+The [six-support certificate](erdos1052-residual-4033-233641.py)
+also closes fourth components 233641 and 233881 after
+\((73,757,1753)\). Each fourth component forces six repeated
+bases. The compulsory powers alone give too little abundance,
+even after relaxing the dyadic costs. Parity leaves two more
+slots, both with unit cost. Testing the least compulsory powers
+against their successor support sharpens the abundance bound.
+The final checks cover 144 first repeated powers and two
+first simple candidates for 233641, and 127 and four,
+respectively, for 233881.
+
 The replay can start directly at a prefix beyond the small
 catalogue. A ten-trillion factorisation cap excludes
 \((73,841,1453,54517,35381377)\) in seven states. The replay
@@ -774,6 +785,7 @@ python3 erdos1052-residual-4033-232681.py
 python3 erdos1052-residual-4033-232681.py --fourth 232741
 python3 erdos1052-residual-4033-232681.py --fourth 233161
 python3 erdos1052-residual-4033-232681.py --fourth 233437
+python3 erdos1052-residual-4033-233641.py
 python3 erdos1052-residual-4033-sixth-73-1093.py --replay-frontier
 python3 erdos1052-residual-4033-fifth-73-967.py
 python3 erdos1052-residual-4033-fifth-73-691.py

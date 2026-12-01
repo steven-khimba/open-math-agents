@@ -269,6 +269,10 @@ def main():
             for fourth in (232681, 232741, 233161, 233437):
                 three_slot['verify'](fourth)
                 certified = certified | {(73, 757, 1753, fourth)}
+            six_supports = run_path(str(directory / 'erdos1052-residual-4033-233641.py'))
+            for fourth in six_supports['ADDITIONAL_FLOORS']:
+                six_supports['verify'](fourth)
+                certified = certified | {(73, 757, 1753, fourth)}
         if second == 997:
             local = run_path(str(directory / 'erdos1052-residual-4033-73-997-39601.py'))
             local['verify']()
