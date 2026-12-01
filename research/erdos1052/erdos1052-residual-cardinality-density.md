@@ -4,7 +4,7 @@ Let \(T>1\) be odd binary transfer and let
 \(b=1+\lfloor\log_2T\rfloor\) be its residual dyadic cost.
 Among the \(2^{b-2}\) odd integers of bit length \(b\), at most
 \[
- 20\,2^K,2^{\,b-b/(K2^{K-1})}
+ 20\,2^K 2^{\,b-b/(K2^{K-1})}
  \tag{1}
 \]
 can be transfers of solutions with at most \(K\) residual rows,
