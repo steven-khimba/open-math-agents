@@ -9,6 +9,7 @@ from runpy import run_path
 
 DIRECTORY = Path(__file__).parent
 SOURCE = run_path(str(DIRECTORY / 'erdos1052-residual-641-square-thirteen-source.py'))
+THIRTEEN = run_path(str(DIRECTORY / 'erdos1052-residual-641-square-thirteen.py'))
 FACTOR = SOURCE['FACTOR']
 ABUNDANCE = SOURCE['ABUNDANCE']
 CENTER = 205_441
@@ -151,6 +152,27 @@ def replay_complements():
     return stats
 
 
+def verify_odd_center_exponent():
+    supplied = FACTOR((CENTER + 1) // 2)
+    assert supplied == {139: 1, 739: 1}
+    result = SOURCE['ORDERED']['branch'](
+        FIXED, {3: 6}, FACTOR, THIRTEEN['first_exponent'],
+        relaxed_row=(CENTER, 3), known_successor=supplied,
+        relaxed_return_floors=(3, FIRST_RETURN, 10**21),
+    )
+    assert result == (254_004, 4_566_843_324_671_224), result
+    print('Odd exponents on 205441 are excluded in 254,004 states.', flush=True)
+
+
+def verify_large_odd_divisor_floor():
+    recipient_base_floor = 8 * 11 + 1
+    recipient_value_floor = 10**16
+    assert recipient_base_floor > max(3, 5, 17)
+    assert 641**2 < recipient_value_floor
+    assert pow(CENTER, 32, 641) == 640
+    assert 2 * 11 * (recipient_value_floor - 1)**13 < CENTER**40
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Run the verifier without Python optimization.')
@@ -205,6 +227,8 @@ def verify():
     }, complements
     print('All remaining proper sources fail their complement checks. The 16 rows form one component.',
           flush=True)
+    verify_odd_center_exponent()
+    verify_large_odd_divisor_floor()
 
 
 if __name__ == '__main__':

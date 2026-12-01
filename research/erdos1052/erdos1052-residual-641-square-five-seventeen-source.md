@@ -105,3 +105,51 @@ simple row. The replay verifies the two primes by Pocklington
 certificates. When the exponent is an odd multiple of 16,
 it instead forces the repeated base 3,556,801 by the same
 odd-multiple divisibility.
+
+## Odd exponents on 205441 are excluded
+
+Write \(Q=205441\). If its exponent is odd, it is at least
+three, and the known odd successor \((Q+1)/2=139\cdot739\)
+divides its actual odd successor. The replay reserves the
+row at \(Q\), admits any abundance between 1 and \(A(Q^3)\),
+and retains both known recipient factors. There is one
+external copy of \(Q\) from \(641^2\), so the remaining
+visible rows must send at least two more copies to \(Q\).
+When two copies are still needed, either one remaining row
+has value at least \(10^{21}\), or two remaining rows have
+value at least \(4{,}217{,}967{,}105{,}361\).
+When just one copy remains, the latter bound applies to
+one row. Rejecting this relaxed search in 254,004 states
+excludes all odd exponents on \(Q\).
+
+## A required large row from an odd exponent divisor
+
+The remaining exponent on \(Q\) is divisible by four. Write
+it as \(e=2^t m\) with \(t\ge2\) and odd \(m\), and take an
+odd prime \(r\mid m\). Put \(X=Q^{2^t}\). The integer
+\[
+B=\frac{X^r+1}{X+1}
+\]
+divides the actual odd outgoing product. If \(r\mid B\),
+then \(r\mid X+1\) and \(v_r(B)=1\) by lifting the exponent.
+Remove that one copy if present. Any remaining prime
+divisor \(q\) has order \(2r\) for \(X\): the alternatives
+are order two or \(2r\), and order two would make \(q\)
+divide \(X+1\) and hence \(r\). Thus its order for \(Q\)
+is \(2^{t+1}r\) and \(q\equiv1\pmod{8r}\).
+
+There are at most thirteen recipient rows for this retained
+block. Neither \(Q\) nor 3 qualifies. At least one of the
+16 component rows is \(5\pmod8\), whereas all
+these recipient rows are \(1\pmod8\). The simple rows 5
+and 17 cannot receive such a factor, and 641 has order 64
+for \(Q\), so it cannot receive a factor of order with odd
+part \(r\). Therefore the product of those recipient rows
+is at least \(B/r>Q^{4(r-1)}/(2r)\). For \(r\ge11\),
+\[
+2\cdot11\,(10^{16}-1)^{13}<Q^{40}
+\]
+and monotonicity of \(Q^{4(r-1)}/r\) force a recipient
+row of value at least \(10^{16}\) whose base is \(1\bmod8\)
+and at least 89. This is a necessary bound for the remaining
+even-exponent branch.
