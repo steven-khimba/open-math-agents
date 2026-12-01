@@ -14,6 +14,15 @@ CASES = (
 )
 
 
+# The first prime divides 2**(2*d)+1. Every next prime divides its predecessor plus one.
+ODD_PART_WITNESSES = (
+    (7, (29, 5)), (9, (37, 19, 5)), (11, (397, 199, 5)),
+    (13, (53, 3)), (17, (137, 3)), (19, (229, 5)), (23, (1013, 3)),
+    (29, (107367629, 5)), (31, (8681, 3)), (37, (149, 5)),
+    (41, (10169, 5)), (43, (173, 3)), (47, (3761, 3)),
+)
+
+
 def small_prime(n):
     return n >= 2 and all(n % d for d in range(2, isqrt(n) + 1))
 
@@ -27,6 +36,16 @@ def verify_seed():
     assert 2**8 + 1 == 257 and 258 == 2 * 3 * 43 and 44 == 4 * 11 and 12 == 4 * 3
     assert 2**16 + 1 == 65537 and 65538 % 9 == 0
     assert (2**32 + 1) % 641 == 0 and 642 == 2 * 3 * 107 and 108 == 4 * 3**3
+
+    assert pow(2, 10, 25) == 24
+    restricted = {7, 47, 97}
+    for divisor, path in ODD_PART_WITNESSES:
+        assert path[-1] in (3, 5)
+        assert all(small_prime(p) and p not in restricted for p in path)
+        assert pow(2, 2 * divisor, path[0]) == path[0] - 1
+        assert all((p + 1) % q == 0 for p, q in zip(path, path[1:]))
+    assert (2**6 + 1) % 13 == 0 and 13 + 1 == 2 * 7
+    assert Fraction(8, 5) * Fraction(14, 13) == Fraction(112, 65)
 
 
 def verify():

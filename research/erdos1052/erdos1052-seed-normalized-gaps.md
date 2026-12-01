@@ -69,3 +69,21 @@ the bound is below 128 in the odd phase, giving \(a\le5\) and
 bound on \(C\) in the inequality and the lower bound on \(C\) for
 the upper endpoint of the window. The resulting limit on \(2^a\)
 is below \(2^{64}\), contradicting that phase.
+
+## The middle mantissas at dyadic part two
+
+For any transfer supported on \(\{7,47,97\}\), write \(a=2m\) with
+\(m\) odd. The odd part \(m\) cannot be divisible by any prime in
+\(\{5,7,11,13,17,19,23,29,31,37,41,43,47\}\) or by 9.
+The seed already supplies simple 5, which supplies simple 3. If
+\(5\mid m\), the seed itself supplies \(5^2\). For each other
+forbidden divisor \(d\), the replay gives a prime dividing \(2^{2d}+1\)
+and a forced simple path bringing a further copy of 3 or 5.
+For example, \(9\mid m\) forces \(37\to19\to5\) and \(11\mid m\)
+forces \(397\to199\to5\). If any intermediate row had already
+received a copy of its base, that would itself contradict simplicity.
+
+If \(3\mid m\), simple 13 is a seed root. It supplies 7, so this
+phase requires 7 in the transfer support and has
+\(W>(8/5)(14/13)=112/65\). In particular all surviving powers of 7
+with \(a\equiv2\pmod4\) and \(W\le112/65\) require \(3\nmid m\).
