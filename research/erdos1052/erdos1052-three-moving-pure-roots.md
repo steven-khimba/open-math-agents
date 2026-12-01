@@ -32,7 +32,9 @@ order \(2bm\) for the base \(2\). For the first such case
 requires at least nine edges in each path. The all-growing
 Fermat cases with \(D\ge5\) are the remaining cases of this reduction.
 The [three-root periodic certificate](erdos1052-three-root-uniform.md)
-excludes all fixed power-of-two \(b\ge128\).
+excludes all fixed power-of-two \(b\ge128\). The
+[coupled residue certificate](erdos1052-three-root-coupled.md) excludes
+\(b=4,8,16,32,64\), leaving only the all-growing \(D=5\) case.
 
 ## A pure endpoint cannot approach an odd-scaled power of two
 
