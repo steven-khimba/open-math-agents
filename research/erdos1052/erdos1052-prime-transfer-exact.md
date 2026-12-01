@@ -1,7 +1,7 @@
-# Exact exclusion of prime transfers below 262,145
+# Exact exclusion of prime transfers below 524,289
 
 There is no unitary perfect number with prime binary transfer
-\(5<q<262145\). In the initial range \(q<112919\), the screen
+\(5<q<524289\). In the initial range \(q<112919\), the screen
 gives an exponent bound \(a\le43\) and checks all resulting
 binary closures. The sole remaining case \(q=65537,\ a=16\)
 is excluded by the [complete residual certificate](erdos1052-residual-65537-complete.py).
@@ -9,6 +9,8 @@ The [extension certificate](erdos1052-prime-transfer-131073.py)
 excludes all 1,558 prime transfers in \([112919,131073)\).
 The [next extension](erdos1052-prime-transfer-262145.py) excludes
 the 10,749 primes in \([131073,262145)\).
+The [third extension](erdos1052-prime-transfer-524289.py) excludes
+the 20,390 primes in \([262145,524289)\).
 The result allows any number of binary terminals and any
 repeated odd prime powers.
 
@@ -344,3 +346,15 @@ and checks its surviving root by a shifted gap.
 
 Run `python3 erdos1052-prime-transfer-262145.py` with a C++20 compiler
 available as `c++`.
+
+## The extension to 524,289
+
+The [third extension](erdos1052-prime-transfer-524289.py) checks
+226,606 finite binary closures and finds none. For the 32 wider
+Fermat gaps it reuses the exhaustive root catalogue for the
+transfer-independent class \(p\equiv5\pmod{18}\). The other residue
+class, \(p\equiv11\pmod{18}\), requires \(q\mid p+1\) and leaves only
+332 moduli to test. Two direct Fermat cases have conflicts at the
+simple prime 3.
+
+Run `python3 erdos1052-prime-transfer-524289.py` with a C++20 compiler.
