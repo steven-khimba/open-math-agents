@@ -312,6 +312,8 @@ def verify():
     caps_109['verify']()
     narrow_109 = run_path(str(directory / 'erdos1052-residual-65537-109-simple-certificate.py'))
     narrow_109['verify']()
+    anchors_109 = run_path(str(directory / 'erdos1052-residual-65537-109-157-scc.py'))
+    anchors_109['verify']()
     later_109 = run_path(str(directory / 'erdos1052-residual-65537-109-138637.py'))
     later_109['verify']()
     next_109 = run_path(str(directory / 'erdos1052-residual-65537-109-138841-simple.py'))

@@ -148,9 +148,14 @@ exclude \((3,5,7,13,109,193,841,9340957)\) and
 use these exclusions and close the entire 193 and 241
 branches in 1,468,605 and 2,838,488 prefix states.
 The only remaining sixth component after 109 is 157.
-Three [local replays](erdos1052-residual-65537-109-138637.py)
-exclude its seventh components 138637, 138793 and 138937
-after checking 12,237, 8,149 and 2,953 prime powers, respectively.
+Four [local replays](erdos1052-residual-65537-109-138637.py)
+exclude its seventh components 138637, 138793, 138937 and
+139177 after checking 12,237, 8,149, 2,953 and 1,272 prime powers,
+respectively. An [exact graph check](erdos1052-residual-65537-109-157-scc.py)
+applies throughout the continuation after 109 and 157.
+After removing the four terminal vertices 3, 5, 7 and 13,
+every remaining vertex belongs to the single strongly connected
+component containing 65537.
 At the start
 \((3,5,7,13,109,157,138577)\), the frontier replay
 rules out a five-component tail and leaves seven

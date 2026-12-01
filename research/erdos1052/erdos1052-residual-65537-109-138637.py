@@ -15,6 +15,8 @@ CASES = (
      85_667_582, 85_966_242, 8_149),
     ((*START, 138937), ((11, 8, 10), (79, 6, 8), (127, 4, 6), (547, 4, 6)),
      52_245_229, 52_351_332, 2_953),
+    ((*START, 139177), ((11, 8, 10), (79, 4, 6), (53, 8, 8), (101, 4, 6)),
+     31_693_752, 31_737_634, 1_272),
 )
 
 
@@ -29,7 +31,10 @@ def verify_case(prefix, exponent_floors, low, high, count, binary, primes_below,
         for p, exponent in factor(value + 1).items():
             if p != 2:
                 supplied[p] = supplied.get(p, 0) + exponent
-    assert supplied == dict.fromkeys((q, 3, 5, 7, *(p for p, _, _ in exponent_floors)), 1)
+    assert supplied.keys() - set(prefix) == {q, *(p for p, _, _ in exponent_floors)}
+    assert all(exponent == 1 for exponent in supplied.values())
+    saturated = supplied.keys() & set(prefix)
+    assert {3, 5, 7} <= saturated
     assert 17 - sum(twos(value + 1) for value in prefix) == 7
     target = Fraction(1 << 17, q) / prod(map(abundance, prefix))
     assert target.numerator % 3 == -(target.denominator % 3) % 3 != 0
@@ -64,7 +69,7 @@ def verify_case(prefix, exponent_floors, low, high, count, binary, primes_below,
     floors = {}
     for p, initial, raised in exponent_floors:
         e = 2
-        while p**e < low or p**e % 4 != 1 or any((p**e + 1) % r == 0 for r in (3, 5, 7)):
+        while p**e < low or p**e % 4 != 1 or any((p**e + 1) % r == 0 for r in saturated):
             e += 1
         assert e >= initial
         if initial < raised:
@@ -72,7 +77,7 @@ def verify_case(prefix, exponent_floors, low, high, count, binary, primes_below,
             assert any(r != 17 and phase_two % r for r in outside)
             assert sum(not shared['high_phase_prime'](r) for r in outside) >= 2
             for e in range(initial + 1, raised):
-                assert p**e % 4 != 1 or any((p**e + 1) % r == 0 for r in (3, 5, 7))
+                assert p**e % 4 != 1 or any((p**e + 1) % r == 0 for r in saturated)
         floors[p] = p**raised
     assert prod(map(abundance, (*floors.values(), q**4, 17**8, phase_two))) < target
 
@@ -86,7 +91,7 @@ def verify_case(prefix, exponent_floors, low, high, count, binary, primes_below,
     candidates = tuple(shared['candidate_powers'](low, high, primes_below))
     assert len(candidates) == count
     for value, p in candidates:
-        if p in known or any((value + 1) % r == 0 for r in (3, 5, 7)):
+        if p in known or any((value + 1) % r == 0 for r in saturated):
             continue
         outside = factor(value + 1).keys() - known - {2}
         assert len(outside) > 1 or (outside and not shared['high_phase_prime'](next(iter(outside))))
