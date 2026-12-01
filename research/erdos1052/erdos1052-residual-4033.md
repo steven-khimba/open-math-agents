@@ -180,7 +180,10 @@ The strengthened fourth replay closes every continuation
 of \((121,241)\) and every third component after \((121,157)\)
 except 1093. The final replay below closes this last branch
 after 121. The six-base replay also excludes \((73,1093)\),
-leaving 15 two-component prefixes after 73.
+leaving the following 15 second components after 73.
+\[
+541,547,577,613,631,661,673,691,733,757,823,841,877,997,1033 .
+\]
 
 Within \((73,757)\), the
 [fourth-prefix certificate](erdos1052-residual-4033-757-prefixes.py)
@@ -220,6 +223,20 @@ With exactly four bases, deleting simple suppliers bounds the
 unknown base below 10000. Successor restrictions leave the
 required 109 return to simple primes. The five-base segmented
 replay excludes the branch in 70,286 prefix states.
+
+The [877 certificate](erdos1052-residual-4033-fifth-73-877.py)
+also forces a fifth repeated base. With four repeated bases,
+the low phases at 439 require too many new bases. Deleting the
+unknown repeat and its simple suppliers bounds its base below
+20000. Exact successor chains and the required return to 109
+exclude the remaining supports. The two-slot certificate also
+excludes \((73,877,1381,32041,28100833)\), where \(32041=179^2\).
+
+The [1033 certificate](erdos1052-residual-4033-sixth-73-1033.py)
+forces six repeated bases. In the exactly-five case the fifth base
+must be below 200000. There are 17,973 supports to check. Exact
+abundance and successor restrictions exclude all 107 supports
+that pass the first check.
 
 The [1153 six-base certificate](erdos1052-residual-4033-sixth-73-1153.py)
 also raises the minimum for \((73,1153)\) to six. It first
@@ -713,5 +730,8 @@ python3 erdos1052-residual-4033-232681.py --fourth 232741
 python3 erdos1052-residual-4033-232681.py --fourth 233161
 python3 erdos1052-residual-4033-sixth-73-1093.py --replay-frontier
 python3 erdos1052-residual-4033-fifth-73-967.py
+python3 erdos1052-residual-4033-fifth-73-877.py
+python3 erdos1052-residual-4033-757-prefixes.py --replay-877
+python3 erdos1052-residual-4033-sixth-73-1033.py
 python3 erdos1052-residual-4033-sixth-73-1153.py
 ~~~

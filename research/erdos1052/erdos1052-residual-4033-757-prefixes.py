@@ -61,15 +61,22 @@ def upper_baseline(base_cap):
 
 def verify_two_slot_prefix(prefix, residual, factor_counts, primes_below, could_be_prime):
     incoming = Counter({37: 1, 109: 1})
+    used = {}
     for component in prefix:
+        [(base, exponent)] = factor_counts(component).items()
+        assert base not in used
+        used[base] = exponent
         factors = factor_counts(component + 1).copy()
         assert factors.pop(2) == 1
         incoming.update(factors)
-    assert incoming.keys().isdisjoint(prefix) and max(incoming) < prefix[-1]
+    for base, exponent in used.items():
+        assert incoming.pop(base, 0) <= exponent
+    used_bases = set(used)
+    assert {37, 109} <= incoming.keys() and max(incoming) < prefix[-1]
     assert residual['COST'] - len(prefix) == len(incoming) + 2
     target = residual['TARGET'] / prod(map(abundance, prefix))
     low = (1 / (target - 1)).__ceil__()
-    known = incoming.keys() | set(prefix)
+    known = incoming.keys() | used_bases
     required = {p: max(exponent, {37: 3, 109: 4}.get(p, 2)) for p, exponent in incoming.items()}
     smooth_parts = residual['smooth_parts']
 
@@ -111,7 +118,7 @@ def verify_two_slot_prefix(prefix, residual, factor_counts, primes_below, could_
             if stop is not None:
                 # The free atom may precede the fixed compulsory power.
                 start = max(low, (1 / (target / fixed - 1)).__ceil__())
-                if not any(smooth_successors(smooth_parts, start, stop, support.keys() | set(prefix))):
+                if not any(smooth_successors(smooth_parts, start, stop, support.keys() | used_bases)):
                     required[base] = valuation(value, base) + 1
         elif len(extras) > 2 or (len(extras) == 2 and abundance(value) * prod(map(abundance, powers)) < target):
             required[base] = valuation(value, base) + 1
@@ -123,7 +130,7 @@ def verify_two_slot_prefix(prefix, residual, factor_counts, primes_below, could_
     first_cap = (2 * relative / (relative - 1)).__floor__()
     first_simple = [p for p in smooth_successors(smooth_parts, low, first_cap, known) if could_be_prime(p)]
     constants = {2: {41, 1721441}, 3: {17, 97}, 4: {1601}}
-    assert not set(prefix).intersection(set().union(*constants.values()))
+    assert used_bases.isdisjoint(set().union(*constants.values()))
     period = lcm(*(p - 1 for p in (*residual['RESERVED'], 109)))
     returners = [p for p in required.keys() - {109} if any(
         pow(p, e, 109) == 108 and allowed(pow(p, e, 4 * 1365)) for e in range(period)
@@ -213,6 +220,8 @@ def main():
                         help='search after (73, 757) using the certified exclusions')
     parser.add_argument('--replay-733', action='store_true',
                         help='search after (73, 733) using the certified exclusion')
+    parser.add_argument('--replay-877', action='store_true',
+                        help='search after (73, 877) using the certified exclusion')
     args = parser.parse_args()
     directory = Path(__file__).parent
     residual = run_path(str(directory / 'erdos1052-residual-4033.py'))
@@ -225,20 +234,26 @@ def main():
     exclusions = {
         757: frozenset((73, 757, 1753, fourth) for fourth in (232597, 232633, 232753, 232801, 233173)),
         733: frozenset(((73, 733, 1933, 70501, 109528213),)),
+        877: frozenset(((73, 877, 1381, 32041, 28100833),)),
     }
     for certified in exclusions.values():
         for prefix in sorted(certified):
             verify_two_slot_prefix(prefix, residual, factor_counts, primes_below, could_be_prime)
-    for second, enabled, factor_limit in (
-        (757, args.replay, 1_000_000_000_000),
-        (733, args.replay_733, 50_000_000_000_000),
+    for second, enabled, segment_limit, factor_limit in (
+        (757, args.replay, 300_000_000, 1_000_000_000_000),
+        (733, args.replay_733, 300_000_000, 50_000_000_000_000),
+        (877, args.replay_877, 100_000_000, 1_000_000_000_000),
     ):
         if not enabled:
             continue
         verifier = run_path(str(directory / 'erdos1052-residual-4033-prefix.py'))
         verifier['verify_strong_connectivity'](residual)
-        fifth = run_path(str(directory / 'erdos1052-residual-4033-fifth-73.py'))
-        fifth['verify']((second,))
+        if second == 877:
+            fifth = run_path(str(directory / 'erdos1052-residual-4033-fifth-73-877.py'))
+            fifth['verify']()
+        else:
+            fifth = run_path(str(directory / 'erdos1052-residual-4033-fifth-73.py'))
+            fifth['verify']((second,))
         certified = exclusions[second]
         if second == 757:
             three_slot = run_path(str(directory / 'erdos1052-residual-4033-232681.py'))
@@ -247,7 +262,7 @@ def main():
                 certified = certified | {(73, 757, 1753, fourth)}
         open_prefixes = verifier['verify_prefixes'](
             [(73, second)], residual, primes_below, factor_counts, 1_500_000,
-            segment_limit=300_000_000, factor_limit=factor_limit,
+            segment_limit=segment_limit, factor_limit=factor_limit,
             require_strong=True, minimum_repeated=5, certified_exclusions=certified,
         )
         print(f'Remaining open starts: {tuple(open_prefixes)}')
