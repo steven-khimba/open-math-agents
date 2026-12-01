@@ -192,3 +192,45 @@ and does not require the transfer primes to be non-Wieferich.
 The remaining fixed-dyadic-part prime-index branch can still have a
 kernel numerator greater than one or internal charges on moving
 child arms.
+
+## A perfect-power kernel with moving charged child arms
+
+The [charged single-root theorem](erdos1052-charged-root-factorization.md#a-single-root-at-fixed-multiplier)
+also gives finiteness for \(EP=2^n+u\) for any fixed positive odd
+\(E,u\), with fixed odd anchor and bounded odd multiplier product.
+In its proof the normalised endpoint converges to a rational target
+strictly from above, now with additive correction \(u/(E2^S)\) in
+place of \(1/(E2^S)\). A first unbounded step still approaches its
+limit strictly from below. If every fixed prefix stabilises instead,
+the limiting pure tail is still rational and eventually periodic.
+Thus both contradictions are unchanged.
+
+Return to the single-tree fork identity \(dY=2^{a-S}+k\), and
+suppose \(k=u^t\) for some odd \(t>1\) dividing \(n=a-S\). If the
+fork has **two children**, this case is finite even with arbitrary
+internal repeated outputs on the child arms. The same holds for
+**three children when \(t\) is composite**. To see it, fix \(k,d,u,t\)
+along a subsequence and suppose \(n\) grows. Then \(X=2^{n/t}\) grows.
+For two children the two factors
+\[
+ X+u,\qquad \frac{X^t+u^t}{X+u}
+\]
+both grow. For three children write \(t=rs\) with odd \(r,s>1\),
+and split into the three growing factors
+\[
+ X+u,\qquad \frac{X^r+u^r}{X+u},\qquad
+ \frac{X^t+u^t}{X^r+u^r}.
+\]
+The factor count equals the number of child prime copies, so
+each factor contains exactly one child copy after allocating the
+fixed factor \(d\). In particular \(X+u=EP\) for one child endpoint
+\(P\) and some \(E\mid d\). That endpoint comes from a unary arm
+with bounded odd multiplier product, and the positive-intercept
+single-root theorem makes this impossible as \(n/t\) grows.
+
+If \(n\) stays bounded, then so do \(Y\) and all the children.
+The upper path to the seed root is again a charged unary path
+starting from the fixed odd anchor \(Y\), so the charged single-root
+theorem bounds \(a\). This perfect-power argument allows any
+fixed transfer and does not require the transfer primes to be
+non-Wieferich.
