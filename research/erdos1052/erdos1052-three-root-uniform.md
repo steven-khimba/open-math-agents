@@ -149,22 +149,56 @@ product congruence fixes the parity of the new markers because the
 coefficient and each shift are odd. The search tries each choice of
 the other markers and applies the same nonzero predecessor masks.
 
-The small Fermat exponents \(b=2,4,8\) require separate checks. The case
-\(b=1\) is already covered by the three-root reduction.
+## Every fixed odd seed and arbitrary odd anchors
+
+For \(b=2,4,8\), the [coupled residue certificate](erdos1052-three-root-coupled.md)
+checks the three shift congruences using the odd seed quotient residues
+as well. The reverse inspection uses a fixed window whose actual
+prime vertices exceed the sieve primes as the endpoints grow.
+Consequently that check also permits arbitrary fixed positive odd
+anchors.
+
+For \(b=1\), the [modulo-256 pair test](erdos1052-three-moving-pure-roots.md#the-case-d3)
+only needs the following adjustment. A growing endpoint with final
+cost two has a prime predecessor of residue two modulo 3, since a
+predecessor of residue one would give a multiple of 3, and a
+predecessor equal to 3 would give a bounded endpoint. Its own
+predecessor is then divisible by 3. If this predecessor is prime,
+reroot at 3. If it is the fixed composite initial anchor, the shift
+already ends there. In either case the shift is 5, so the existing
+pair calculation applies unchanged.
+
+For arbitrary fixed odd \(D\), an infinite family with all three roots
+growing and with an unbounded odd prime factor of \(a\) reduces by the
+[arbitrary-anchor layer count](erdos1052-charged-layer-count.md)
+to one of these Fermat cases. A bounded root reduces to the
+[two-root theorem](erdos1052-fixed-seed-odd-anchors.md). If instead
+\(a\) is a growing power of two, then \(D=1\), as the order of 2 at
+any prime factor of \(D\) would fix \(a\). Some endpoint is
+\(2\pmod3\) and all endpoints are \(1\pmod4\), so that endpoint's
+last cost is one. Its predecessor must then be 3 or the fixed
+initial anchor. This bounds the endpoint, a contradiction to its
+order \(2a\). Thus every fixed odd seed has only finitely many triples
+from arbitrary fixed positive odd anchors.
 
 ## Bounded odd multipliers must occur near a growing root
 
 Allow each path to have steps \(p\mapsto2^u m p-1\) with positive
-odd \(m\), and bound the product of those odd multipliers. Keep the
-same fixed seed factor \(1+2^b\), with power-of-two \(b\ge16\).
-Then an infinite family with all three roots growing cannot have the
-dyadic costs of the final pure segments tending to infinity on all
-three arms. Here a final pure segment is the consecutive run of
-steps with \(m=1\) ending at a root.
+odd \(m\), and bound the product of those odd multipliers. For any
+fixed seed factor \(D\), an infinite family cannot have the dyadic
+costs of the final pure segments tending to infinity on all its
+growing arms. Here a final pure segment is the consecutive run
+of steps with \(m=1\) ending at a root.
 
-By the charged layer count, the required exponent and primitive
-orders are unchanged. In a reverse window of any fixed cost, every
-marker is in the pure segment eventually. The weighted reverse sum
+If there is a bounded endpoint, the other two growing arms are
+covered by the [charged two-root result](erdos1052-charged-root-factorization.md#at-least-one-charge-stays-close-to-a-root).
+If all three grow, the charged layer count forces a Fermat seed as
+above, except for unit seed and a growing power-of-two exponent.
+In that exception the modulo-3 argument still works when every
+growing endpoint has a pure last step. In a Fermat case, the
+required exponent and primitive orders are unchanged. In a reverse
+window of any fixed cost, every marker is in the pure segment
+eventually. The weighted reverse sum
 therefore has ordinary marker weights one within the window, and
 the same congruences and residue masks apply. If the freeze test
 requires one more edge to reach a prime divisible by 3 or 5, that
@@ -175,14 +209,14 @@ dyadic cost, since before such a small vertex every step at least
 doubles the preceding vertex minus one. The argument for three
 frozen full shifts thus still applies, as do the finite-state checks.
 
-Consequently, in any infinite family of three growing roots at a
-fixed Fermat seed in this range, some nonunit odd multiplier lies
-within bounded reverse dyadic cost of a root along a subsequence.
+Consequently, in any infinite family, some nonunit odd multiplier
+lies within bounded reverse dyadic cost of a growing root along a
+subsequence.
 This leaves internally charged paths with a charge near an endpoint.
 
 ## Four roots are necessary for each first growing prime layer
 
-Fix \(b\ge16\) a power of two, an odd \(D\), and \(k\) fixed positive
+Fix a power of two \(b\), an odd \(D\), and \(k\) fixed positive
 odd anchors. Consider an unbounded family
 \(D\prod_{i=1}^k P_i=2^{bm}+1\) with pure endpoints and odd \(m\).
 On a subsequence write \(\ell_1,\ldots,\ell_r\) for the distinct
@@ -212,5 +246,5 @@ and numerator \(2^{b\ell_i^j}+1\), asymptotic to
 \(2^{b(\ell_i^j-\ell_i^{j-1})}\). The single-root layer obstruction
 for arbitrary odd anchors gives at least two endpoint copies. Summing
 these costs proves the bound. In particular with at most five arms
-and fixed \(b\ge16\), at most one odd index prime can grow, and its
+and fixed \(b\), at most one odd index prime can grow, and its
 multiplicity is one.
