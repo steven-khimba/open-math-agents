@@ -1,6 +1,7 @@
 """Verify split-layer return prices for powers of three and five at k=2."""
 
 from fractions import Fraction
+from math import isqrt, prod
 from pathlib import Path
 from runpy import run_path
 
@@ -106,8 +107,87 @@ def verify_allocations():
     assert allowed == [1, 3]
 
 
+def small_prime(value):
+    return value == 2 or (value > 2 and value % 2 == 1 and
+                          all(value % divisor for divisor in range(3, isqrt(value) + 1, 2)))
+
+
+def seed_prime(index, prime):
+    assert prime != 5 and small_prime(prime)
+    assert (pow(4, index, prime) + 1) % prime == 0
+
+
+def forced_children(parent, *children):
+    for child in children:
+        assert child != 5 and small_prime(child)
+    assert (parent + 1) % prod(children) == 0
+
+
+def transfer_exponent(index, direct, roots, rows):
+    assert 4**index + 1 == 5**direct * prod(roots)
+    children = []
+    total = direct
+    for prime, (cost, copies, successors) in rows.items():
+        assert prime != 5 and small_prime(prime)
+        assert prime + 1 == (1 << cost) * 5**copies * prod(successors)
+        children.extend(successors)
+        total += copies
+    assert sorted((*roots, *children)) == sorted(rows)
+    return total
+
+
+def verify_small_five_indices():
+    eligible = tuple(q for q in range(3, 73, 2) if small_prime(q) and (q == 5 or q % 8 in (1, 3)))
+    assert eligible == (3, 5, 11, 17, 19, 41, 43, 59, 67)
+    for index, prime in ((17, 137), (41, 10169), (43, 173), (59, 1181), (67, 15152453)):
+        seed_prime(index, prime)
+        assert prime % 3 == 2
+
+    seed_prime(19, 525313)
+    forced_children(525313, 262657)
+    forced_children(262657, 11, 11939)
+    forced_children(11, 3)
+    forced_children(11939, 3)
+
+    seed_prime(9, 109)
+    seed_prime(3, 13)
+    forced_children(13, 7)
+    forced_children(109, 11)
+    forced_children(11, 3)
+    maximum = max(mantissa(5**u) for u in (*BLOCKED[5], 5))
+    assert prod(Fraction(prime + 1, prime) for prime in (13, 7, 109, 11, 3)) > maximum
+
+    remainder, residue = divmod(4**25 + 1, 5**3)
+    assert residue == 0 and remainder % 5 != 0 and remainder % 3 == 1
+    seed_prime(5, 41)
+    assert remainder % 41 == 0 and 41 % 3 == 2
+
+    seed_prime(121, 3389)
+    forced_children(3389, 3, 113)
+    forced_children(113, 3)
+
+    terminal_seven = {7: (3, 0, ())}
+    rows = {
+        1: (1, (), {}),
+        3: (1, (13,), {13: (1, 0, (7,)), **terminal_seven}),
+        5: (2, (41,), {41: (1, 0, (3, 7)), 3: (2, 0, ()), **terminal_seven}),
+        11: (1, (397, 2113), {
+            397: (1, 0, (199,)), 199: (3, 2, ()), 2113: (1, 0, (7, 151)),
+            151: (3, 0, (19,)), 19: (2, 1, ()), **terminal_seven,
+        }),
+    }
+    for index, parent in ((3, 13), (5, 41), (11, 2113)):
+        assert 7 in rows[index][2][parent][2]
+    retained = {index: transfer_exponent(index, *data) for index, data in rows.items()}
+    assert retained == {1: 1, 3: 1, 5: 2, 11: 4}
+    excluded = set((*BLOCKED[5], 5)) - set(retained.values())
+    assert excluded == {5, 7, 10, 13, 16, 19, 22, 25, 28}
+    print(f'Power-of-five exponents excluding the entire a=2m phase: {sorted(excluded)}.')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Run without Python optimization.')
     verify_prices()
     verify_allocations()
+    verify_small_five_indices()

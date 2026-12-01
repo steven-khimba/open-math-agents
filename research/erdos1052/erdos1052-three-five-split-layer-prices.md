@@ -159,3 +159,37 @@ residues neither half contains a seed prime congruent to 2 modulo
 in one of these halves, it lies at least two edges below a seed
 root. In particular this holds in the forced split at \(T=5^3\),
 where the half with abundance near \(25/16\) must contain it.
+
+## The small prime indices at powers of five
+
+For all twelve displayed powers of 5, the \(a=2m\) phase
+reduces to four exact seed indices. The only
+candidates below 73 from the residue restriction are
+\(3,5,11,17,19,41,43,59,67\). The indices \(17,41,43,59,67\)
+are excluded by the respective seed prime divisors \(137,10169,
+173,1181,15152453\), all \(2\bmod3\). The seed divisor 525313
+at index 19 forces the child 262657, which supplies both 11 and
+11939. Those two rows would each supply simple 3.
+
+The remaining indices 3, 5 and 11 force seed primes 13, 41 and
+2113, respectively. All three of those seed primes supply simple
+7, so no two of the indices can divide \(m\). Their squares are
+excluded as follows:
+
+- At 9, the forced simple rows \(13,7,109,11,3\) already give
+  abundance above \(25/16\), the largest mantissa in the displayed
+  list. Here 13 and 109 are seed primes, and \(109\to11\to3\).
+- The seed at 25 has exactly three factors of 5. Removing them
+  leaves a product congruent to \(1\bmod3\) and divisible by 41.
+  As \(41\equiv2\bmod3\), a second distinct simple prime must be
+  \(2\bmod3\), duplicating the supply of 3.
+- At 121, the simple seed prime 3389 supplies 3 and 113. The
+  successor of 113 would supply 3 again.
+
+Thus \(m\in\{1,3,5,11\}\). The replay verifies their complete
+simple forests by exact factorizations of every successor, giving
+transfer exponents \(1,1,2,4\), respectively. In particular,
+**the whole phase \(a=2m\) is impossible at
+\(u=5,7,10,13,16,19,22,25,28\)**. Within this phase the displayed
+powers \(u=1,2,4\) leave only \(a\in\{2,6\},a=10,a=22\),
+respectively, as far as the binary transfer is concerned.
