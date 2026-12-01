@@ -56,7 +56,8 @@ def exclude_multivertex_source(width, output, fixed, seed, input_exponent, seed_
     return exclude_rows(width, inputs, FACTOR(output), outside, floors, (seed, first_return))
 
 
-def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None):
+def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
+                 successor_coprime=105, least_exponent=first_exponent):
     target = Fraction(2**width * prod(p**e for p, e in outgoing.items()),
                       prod(p**e for p, e in inputs.items()))
     visits = largest_limit = 0
@@ -73,7 +74,7 @@ def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None):
         optional = rows - len(mandatory)
         if optional < 0:
             return
-        starts = {p: first_exponent(p, e) for p, e in mandatory.items()}
+        starts = {p: least_exponent(p, e) for p, e in mandatory.items()}
         if None in starts.values():
             return
         limit = NEXT_LIMIT(remaining, rows, last, tuple(p**e for p, e in starts.items()))
@@ -98,7 +99,7 @@ def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None):
             if left < 1 or ((left == 1) != (rows == 1)):
                 return
             successor = (value + 1) // 2
-            if gcd(successor, 105) > 1 or any(successor % p == 0 for p in saturated):
+            if gcd(successor, successor_coprime) > 1 or any(successor % p == 0 for p in saturated):
                 return
             factors = ORDERED['bounded_successor_factors'](successor, recipients, optional - (prime not in mandatory))
             if factors is None or factors.keys() & (outside - outgoing.keys()):
@@ -126,12 +127,12 @@ def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None):
             primes = starts.items()
         else:
             root = isqrt(limit)
-            primes = ((p, first_exponent(p, mandatory.get(p, 2)))
+            primes = ((p, least_exponent(p, mandatory.get(p, 2)))
                       for p in ORDERED['prime_sieve'](root.bit_length()) if p <= root and p not in forbidden)
         for prime, exponent in primes:
             if exponent is None:
                 continue
-            step = 2 if prime % 4 == 3 or prime % 3 == 2 else 1
+            step = 2 if prime % 4 == 3 or (successor_coprime % 3 == 0 and prime % 3 == 2) else 1
             value = prime**exponent
             while value <= limit:
                 try_value(value, prime, exponent)
