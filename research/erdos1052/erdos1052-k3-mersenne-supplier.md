@@ -366,9 +366,7 @@ In the residue-1 branch of (25), one even has \(s\ge6\) and
 \(d\ge64z+1\); the residue-33 branch instead carries the restrictions
 in (26).
 
-Thus this branch remains open only in the terminal-\(q\), very-large
-two-row Mersenne family, with the additional reverse equation (12)
-and restrictions (13)--(14), (22)--(28).
+The terminal-\(q\) family was subsequently excluded using a two-adic logarithm bound; see the [complete exclusion](erdos1052-repeated-mersenne-exclusion.md).
 
 ## Conclusion
 
@@ -381,5 +379,4 @@ configuration, either:
    it must satisfy (12)--(14), while \(q\) is terminal Mersenne and
    the large restrictions (19)--(20) hold.
 
-Only the prime-cofactor alternative remains; its repeated-third-row
-part is reduced to the terminal-\(q\) family above.
+The repeated-third-row part of the prime-cofactor alternative is also [globally excluded](erdos1052-repeated-mersenne-exclusion.md). Only its simple-third-row alternative remains in this Mersenne-supplier case.

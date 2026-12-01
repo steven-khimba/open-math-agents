@@ -117,3 +117,5 @@ and cancellation through `ord_ell(2)` yields
 \]
 This is exact but does not by itself contradict the surviving
 hypotheses.
+
+Subsequent work combines the elementary bound with a published two-logarithm theorem to [exclude this branch](erdos1052-repeated-mersenne-exclusion.md).

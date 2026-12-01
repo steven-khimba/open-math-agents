@@ -116,3 +116,5 @@ Since the odd part of `d-1` is at least `z`, (1) gives
 These are only necessary conditions in the narrow repeated-third-row Mersenne branch. The replay has not searched indices of this size and supplies no existence or nonexistence conclusion. The checked chain currently stops after the `F64` factor; continuing it requires another known Fermat factor with a manageable residue gap whose complete lift table again has a unique residue-one solution.
 
 Run `python3 erdos1052-fermat-jump-replay.py` for a wrapper that also fails if PARI reports an error or does not reach both final checks.
+
+Subsequent work combines the elementary bound with a published two-logarithm theorem to [exclude this branch](erdos1052-repeated-mersenne-exclusion.md).

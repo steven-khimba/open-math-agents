@@ -119,6 +119,4 @@ simple forests.  A separate fixed-transfer/fixed-core theorem covering
 arbitrary binary branching would be needed for that conclusion; the
 current repository does not claim such a theorem in this generality.
 
-If \(r\) is repeated, there are two repeated bases.  The sole-base
-bound no longer applies, and the remaining prime-exponent
-Nagell--Ljunggren-type equation is a separate open branch.
+If \(r\) is repeated, the sole-base bound does not apply. This branch is nevertheless [excluded](erdos1052-repeated-mersenne-exclusion.md) using the Nagell--Ljunggren restriction and the Bugeaud--Laurent two-logarithm bound.

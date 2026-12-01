@@ -96,3 +96,5 @@ Combining this with (4) and using integrality gives the stronger bound
 Concrete checks at `(z,d)=(5,17),(7,25),(11,41),(13,49)` verify that
 the displayed `L_4` satisfies `(1-2^z)^L4 = 1+2^z mod 2^(d+z)`.
 This remains a necessary lower bound, not a contradiction.
+
+Subsequent work combines the elementary bound with a published two-logarithm theorem to [exclude this branch](erdos1052-repeated-mersenne-exclusion.md).
