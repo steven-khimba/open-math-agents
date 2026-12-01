@@ -277,7 +277,7 @@ splitting off the first frozen arm as above.
 | \((1,1,77)\) | 54 bits | 118 | 394 by 96 bits | 110 by 72 bits |
 | \((1,13,65)\) | 71 bits | 876 | 3,397 by 102 bits | 830 by 91 bits |
 | \((13,97,97)\) | 88 bits | 2,201 | 7,884 by 122 bits | 1,870 by 104 bits |
-| \((61,97,113)\) | 171 bits | two-freeze test applied | by 213 bits | by 190 bits |
+| \((61,97,113)\) | 171 bits | two-freeze test applied | by 213 bits | 14,166 by 190 bits |
 
 After applying the common-exponent test, the direct charges
 and held-arm charges supply the remaining cases.
