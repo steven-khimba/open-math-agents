@@ -538,10 +538,18 @@ by 1260.
 
 ### Two separate root trees
 
-If the two terminals belong to separate root trees, both
-stems reach excess at least \(B-1\). If either finishes
-with a unit-cost edge, both have at least \(B-1\)
-consecutive final scales.
+If the two terminals belong to separate root trees, each
+stem finishes with at least \(B-1\) consecutive scales.
+Both reach excess at least \(B+K-2\), and at least one
+reaches \(2B-2\).
+
+Every seed root \(p\) divides \(2^a+1\), where \(a=km\)
+with \(m\) odd. The order of 2 modulo \(p\) divides
+\(2a\) and does not divide \(a\), so its exact power-of-two
+part is \(2k\). Therefore \(p\equiv1\pmod{2k}\) and
+its dyadic cost is one. A terminal costs at least
+\(B+1\), so each separate root is reached by a unary
+edge of cost one.
 
 Write the two root polynomials as \(2^{h_i}X-v_i\).
 The 1 bits of \(v_i\) have odd gaps, because they encode
@@ -565,14 +573,15 @@ constants have all of their lowest \(B-1\) bits set,
 as claimed. In this case the second stem in particular
 reaches excess \(B+K-2\) or more.
 
-A stem that ends at excess at most \(B-2\) must
-finish at an even scale with the preceding odd
-scale also occupied, by pair occupancy through
-\(B-1\). Its final edge costs one. But its lowest
-\(B-1\) bits cannot all be set, since its terminal
-starts at excess at least one, so even its highest
-bit has position at most \(B-3\). This proves the
-bound on both stems.
+A consecutive suffix of length \(B-1\) reaching
+scale \(K\) cannot include both \(K-1\) and \(K\), since
+these scales belong to different stems. The suffix
+must reach at least \(K\) because its last scale is
+at least \(B-1>K\). Thus it starts at or after \(K\)
+and ends at or after \(B+K-2\). Also at most one suffix
+can include \(B-1\), which has single occupancy.
+The other starts at or after \(B\) and reaches
+\(2B-2\) or more.
 
 ### Two terminals in one root tree
 
