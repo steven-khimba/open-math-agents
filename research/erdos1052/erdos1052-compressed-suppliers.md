@@ -279,6 +279,77 @@ make \(I\) a proper prime power dividing \(D\).
 Consequently \(s_i\ge i+1\) for \(i\ge1\), and the gap bound
 improves to \(G\ge 2^{h+1}-3\).
 
+### Cost-two sources at arbitrary gap
+
+Write \(N_1=D+t\) for a proper first component and
+\(J=D/I\) for its bypass. Then \(0<t<G\) is odd,
+\(J\mid\gcd(D,t)\), its cost is \(v_2(G-t)\), and its
+abundance is \(1+m/I\), where \(m=t/J\). This gives a
+finite list of first transitions at a fixed gap.
+
+Suppose \(I\) is squarefree and the first component has
+cost two. Its incoming product has at most two prime
+factors. A single vertex of value \(I/m\) cannot contain
+the whole squarefree incoming support as a repeated power.
+Hence there are two vertices of cost one. If \(I=p\)
+is prime their values are \(p^e,w\) with \(e\ge2\).
+The abundance identity is
+\[
+   (mp^{e-1}-1)(mw-p)=p+m .
+\]
+For \(m\ge2\), the first factor is already at least
+\(p+m\), with equality only at \(m=2,p=3,e=2\).
+That equality would give \(w=2\), so prime incoming
+product is impossible at \(m\ge2\).
+
+If \(I=pq\) and \(m\ge2\), order the two prime bases by \(p<q\).
+Their powers are \(p^e,q^f\) with both exponents at
+least two, and
+\[
+ (mp^{e-1}-q)(mq^{f-1}-p)=pq+m .
+\]
+If \(f\ge3\), the second factor alone exceeds the right
+side, since \(mq^2-p-(pq+m)=(q+1)(m(q-1)-p)>0\).
+Thus \(f=2\). The equation as a quadratic in \(q\) has
+discriminant \(\Delta=A^2-4p^e-4\), where
+\(A=mp^{e-1}\). If \(e\ge3\) and \(2p=mh+r\),
+\(0\le r<m\), then
+\[
+  (A-h-1)^2<\Delta<(A-h)^2 .
+\]
+The lower inequality follows from
+\(2(m-r)p^{e-1}>(h+1)^2+4\): use \(h\le p\) for
+\(p\ge5\); at \(p=3\) use \(h\le2\) unless \(m=2\),
+when \(m-r=2\). The upper inequality follows from
+\(2rp^{e-1}+h^2+4>0\). Hence \(e=f=2\).
+
+The resulting equation \(p^2+q^2+1=mpq\) forces
+\(m=3\). For positive integer solutions ordered
+\(p\le q\), replace \(q\) by the other root
+\(q'=mp-q=(p^2+1)/q\). If \(p\ge2\), this positive
+integer is less than \(p\): equality would give
+\(p\mid1\), and \(q'<p+1\). Reorder and repeat to
+reach \(p=1\), where \(q\) divides 2 and either
+value gives \(m=3\). In particular
+\((p-q)^2=I-1\). Thus a cost-two squarefree first
+component permits only normalised jump one or three,
+and in the latter case its incoming product is one
+more than a square.
+
+At \(m=1\) the incoming product is 3 or 35.
+For prime \(I=p\), the identity above gives \(e=2\)
+and \(p-1\mid p+1\), so \(p=3\) and the two values
+are 9 and 5. For \(I=pq\), \(p<q\) still forces \(f=2\).
+The discriminant argument with \(h=2p\), \(r=0\)
+works for \(e\ge4\), since
+\(2p^3>(2p+1)^2+4\) for \(p\ge3\). The case \(e=2\)
+would require \(p^2+q^2+1=pq\). For \(e=3\), the
+discriminant is \(p^4-4p^3-4\). It is negative at 3
+and lies strictly between
+\((p^2-2p-3)^2\) and \((p^2-2p-2)^2\) for \(p\ge7\).
+At 5 the only prime root is \(q=7\), giving the two
+values 125 and 49.
+
 For squarefree gap-five transfers \(D=2^c-5\), a
 nontrivial condensation would therefore have exactly two
 components, with \(s_1=2\) and \(N_1=D+1\). The first

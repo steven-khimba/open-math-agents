@@ -161,9 +161,11 @@ after 73, and four after 121. The segmented replay below
 excludes eleven after 67 and six after 73. The
 five-repeated-base bounds below exclude all nine remaining
 possibilities after 67 and also \((73,1297)\),
-\((73,1237)\) and \((73,1213)\). Thus the least residual
-component is 73 or 121. There are 21 possibilities after
-73, with maximum 1201.
+\((73,1237)\) and \((73,1213)\). The five-base replay with
+a segmented cap of 250 million also excludes \((73,1201)\)
+in 6,959,529 prefix states. Thus the least residual
+component is 73 or 121. There are 20 possibilities after
+73, with maximum 1153.
 
 The third-component replay initially leaves 25 triples
 after 121. A strengthened segmented replay uses the
@@ -176,7 +178,7 @@ eight triples after 121 before the fourth-component replay.
 The strengthened fourth replay closes every continuation
 of \((121,241)\) and every third component after \((121,157)\)
 except 1093. Across the two surviving first components
-there are 22 two-component prefixes.
+there are 21 two-component prefixes.
 
 The segmented replay extends generic candidate enumeration
 beyond the catalogue using an exact segmented prime sieve
@@ -429,6 +431,27 @@ where every allowed candidate has a successor factor
 outside the support. The strengthened segmented replay
 therefore closes all three remaining fourth prefixes.
 
+The [1093 eight-base verifier](erdos1052-residual-4033-eighth-1093.py)
+forces at least eight repeated bases throughout \((121,157,1093)\)
+using 893 deletion intervals and 4,957 forest states. With a
+simple fourth component, the dyadic budget permits either eight
+repeated bases and four simple vertices or nine repeated bases
+and three simple vertices. Each vertex has dyadic cost one.
+
+The [support verifier](erdos1052-residual-4033-1093-support.py)
+excludes all 12 simple fourths from the original replay that
+force two new repeated bases, as well as all six repeated
+fourths. The repeated fourth 167281 needs nine repeated bases:
+with eight, its fixed support forces a simple supplier of 109
+whose deletion excludes the case in 11 forest states. The
+nine-base replay excludes it in 110,322 prefix states.
+
+A segmented replay with the eight-base bound excludes all
+simple fourths from 260000 upwards that force one new repeated
+base. The two simple fourths forcing no new repeated base
+are 167017 and 171757. Of the original 862 fourth values,
+567 remain after these checks.
+
 ## A fifth repeated base when the least component is 67
 
 The first successor is \(68=4\cdot17\), so 17 is repeated.
@@ -610,4 +633,6 @@ python3 erdos1052-residual-4033-seventh-397.py
 python3 erdos1052-residual-4033-eighth-361.py
 python3 erdos1052-residual-4033-eighth-397.py
 python3 erdos1052-residual-4033-eighth-1201.py
+python3 erdos1052-residual-4033-eighth-1093.py
+python3 erdos1052-residual-4033-1093-support.py --upper-band 260000
 ~~~
