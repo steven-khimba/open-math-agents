@@ -1,4 +1,4 @@
-"""Check uncapped binary abundance gaps for two three-row residual ledgers."""
+"""Check uncapped binary abundance gaps at the certified prime-power transfers."""
 
 from fractions import Fraction
 from pathlib import Path
@@ -27,8 +27,7 @@ def next_rows(roots, budget, repeated, excluded, cutoff, horizon):
             charge *= repeated
 
 
-def verify(repeated, residual, precision, state_limit):
-    transfer = repeated**2
+def verify(transfer, repeated, residual, precision, state_limit):
     target = Fraction(transfer, 1 << (transfer.bit_length() - 1))
     lower = target - Fraction(1, precision)
     excluded = {repeated, *residual}
@@ -66,14 +65,14 @@ def main():
     if not __debug__:
         raise RuntimeError('Run without Python optimisation')
     cases = (
-        (5, (7, 13), 10**18, 60, (64_971, (1 << 48) - 2, 9)),
-        (11, (31, 61), 10**12, 40, (2_010, (1 << 40) - 2, 8)),
+        (25, 5, (7, 13), 10**18, 60, (64_971, (1 << 48) - 2, 9)),
+        (121, 11, (31, 61), 10**12, 40, (2_010, (1 << 40) - 2, 8)),
+        (343, 7, (), 10**18, 60, (1_518, (1 << 39) - 2, 7)),
     )
-    for repeated, residual, precision, a_bound, expected in cases:
-        transfer = repeated**2
+    for transfer, repeated, residual, precision, a_bound, expected in cases:
         target = Fraction(transfer, 1 << (transfer.bit_length() - 1))
         assert target * precision < (1 << (a_bound + 1)) + 1
-        result = verify(repeated, residual, precision, expected[0])
+        result = verify(transfer, repeated, residual, precision, expected[0])
         assert result == expected, (transfer, result, expected)
         print(f'D={transfer}: gap verified in {result[0]:,} states, a<={a_bound}')
 
