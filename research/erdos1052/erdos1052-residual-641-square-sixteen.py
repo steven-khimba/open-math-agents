@@ -1,5 +1,6 @@
 """Exclude sixteen additional repeats and a single simple 11 at input 641²."""
 
+from bisect import bisect_right
 from collections import Counter
 from fractions import Fraction
 from functools import cache
@@ -52,12 +53,21 @@ def first_exponent(prime, starting_at, modulus):
 
 
 def next_limit(target, width, last, floors):
-    def permits(value):
-        return abundance(value)**(width - len(floors)) * prod(
-            abundance(max(floor, value)) for floor in floors
-        ) >= target
+    numerator, denominator = target.as_integer_ratio()
+    floors = sorted(floors)
+    suffix_numerators = [denominator]
+    suffix_denominators = [numerator]
+    for floor in reversed(floors):
+        suffix_numerators.append(suffix_numerators[-1] * (floor + 1))
+        suffix_denominators.append(suffix_denominators[-1] * floor)
 
-    low, high = last + 1, int(width * target / (target - 1)) + 1
+    def permits(value):
+        larger_floors = len(floors) - bisect_right(floors, value)
+        free = width - larger_floors
+        return ((value + 1)**free * suffix_numerators[larger_floors]
+                >= value**free * suffix_denominators[larger_floors])
+
+    low, high = last + 1, width * numerator // (numerator - denominator) + 1
     if low >= high or not permits(low):
         return last
     while high - low > 1:

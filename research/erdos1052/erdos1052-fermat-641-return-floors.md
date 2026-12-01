@@ -15,3 +15,9 @@ For even \(e\), enumerate the square roots of \(-1\) modulo \(641^k\) and square
 In the [17-row residual component for \((5,17)\)](erdos1052-residual-641-square-five-source.md), the outside input already contributes two copies of 641. With sixteen other rows, exponent at least 19 on 641 forces a donor of at least two copies, exponent at least 35 forces a donor of at least three, and exponent at least 51 forces a donor of at least four. These implications hold over all exponent classes and require no factorisation of the successor of 641.
 
 The ordered component replay optionally uses the bounds after every row selection. For example, a two-copy deficit can be met by one donor meeting the two-copy bound or by two donors meeting the one-copy bound. Both allocations must be allowed when bounding the remaining abundance. The full component still requires an exclusion.
+
+## Combining the return bound with the residue of the abundance
+
+Each remaining row has value \(w\equiv1\pmod4\). Removing one factor of 2 from its abundance leaves the ratio \(((w+1)/2)/w\), which is \(1\bmod4\) for \(w\equiv1\pmod8\) and \(3\bmod4\) for \(w\equiv5\pmod8\). Consequently, if the required remaining ratio after removing its dyadic factor is \(3\bmod4\), some row must be \(5\bmod8\). Its prime base is \(5\bmod8\) and its exponent is odd.
+
+A row that is both \(5\bmod8\) and a donor to 641 has value at least \(56{,}844{,}576{,}125\) for one copy, or \(14{,}983{,}090{,}398{,}057{,}024{,}125\) for two. The same residue replay derives the bounds through five copies. The square case is unavailable. In the fifth-power case the odd fifth root is still \(5\bmod8\), and in the invertible-exponent case the base satisfies both \(q\equiv-1\pmod{641^k}\) and \(q\equiv5\pmod8\). The ordered replay allows either a separate residue row or a shared donor meeting the stronger bound.

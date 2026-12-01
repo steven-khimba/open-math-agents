@@ -57,15 +57,32 @@ def exclude_multivertex_source(width, output, fixed, seed, input_exponent, seed_
 
 
 def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
-                 successor_coprime=105, least_exponent=first_exponent, return_floors=None):
+                 successor_coprime=105, least_exponent=first_exponent, return_floors=None,
+                 residue_bound=False, residue_return_floors=None):
     target = Fraction(2**width * prod(p**e for p, e in outgoing.items()),
                       prod(p**e for p, e in inputs.items()))
     visits = largest_limit = 0
     if return_floors is not None:
-        one, two, three, *_ = return_floors
-        assert return_seed is not None and return_seed[1] == one
-        return_patterns = ((), ((one,),), ((two,), (one, one)),
-                           ((three,), (two, one), (one, one, one)))
+        assert return_seed is not None and len(return_floors) >= 3 and return_seed[1] == return_floors[0]
+        return_patterns = ((), ((1,),), ((2,), (1, 1)), ((3,), (2, 1), (1, 1, 1)))
+    if residue_return_floors is not None:
+        assert residue_bound and return_floors is not None and len(residue_return_floors) >= len(return_floors)
+
+    def return_limit(remaining, rows, last, patterns, residue_floor):
+        bound = last
+        for pattern in patterns:
+            donor_floors = tuple(return_floors[copies - 1] for copies in pattern)
+            if residue_floor is None or residue_return_floors is None:
+                scenarios = (donor_floors,)
+            else:
+                scenarios = (donor_floors + (residue_floor,),)
+                scenarios += tuple(donor_floors[:index]
+                                   + (max(residue_floor, residue_return_floors[copies - 1]),)
+                                   + donor_floors[index + 1:] for index, copies in enumerate(pattern))
+            for scenario in scenarios:
+                if len(scenario) <= rows:
+                    bound = max(bound, NEXT_LIMIT(remaining, rows, last, scenario))
+        return bound
 
     def visit(remaining, rows, last, occupied, incoming, exterior, numerator, denominator):
         nonlocal visits, largest_limit
@@ -82,7 +99,29 @@ def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
         starts = {p: least_exponent(p, e) for p, e in mandatory.items()}
         if None in starts.values():
             return
-        limit = NEXT_LIMIT(remaining, rows, last, tuple(p**e for p, e in starts.items()))
+        forbidden = outside | outgoing.keys() | occupied.keys()
+        row_floors = sorted(p**e for p, e in starts.items())
+        residue_floor = None
+        if residue_bound and ((remaining.numerator >> rows) * remaining.denominator) % 4 == 3:
+            # The odd successor product is 3 mod 4. Some row must be 5 mod 8,
+            # so its base is 5 mod 8 and its repeated exponent is odd.
+            residue_floor = max(last + 1, 61**3)
+            for prime in (5, 13, 29, 37, 53):
+                if prime in forbidden:
+                    continue
+                exponent = max(3, floors.get(prime, 2), incoming[prime])
+                exponent += 1 - exponent % 2
+                value = prime**exponent
+                while value <= last:
+                    value *= prime**2
+                residue_floor = min(residue_floor, value)
+            if any(p % 8 == 5 for p in starts):
+                row_floors[-1] = max(residue_floor, row_floors[-1])
+            elif optional:
+                row_floors.append(residue_floor)
+            else:
+                return
+        limit = NEXT_LIMIT(remaining, rows, last, row_floors)
         if return_seed is not None:
             seed, first_return = return_seed
             missing = occupied.get(seed, floors[seed]) - incoming[seed]
@@ -93,16 +132,14 @@ def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
                 # The remaining suppliers must be able to allocate this many
                 # copies. Keep the largest bound among their possible partitions.
                 patterns = return_patterns[min(3, missing)]
-                limit = min(limit, max(NEXT_LIMIT(remaining, rows, last, pattern)
-                                       for pattern in patterns if len(pattern) <= rows))
+                limit = min(limit, return_limit(remaining, rows, last, patterns, residue_floor))
                 copies = min(len(return_floors), (missing + rows - 1) // rows)
                 if copies > 1:
-                    limit = min(limit, NEXT_LIMIT(remaining, rows, last, (return_floors[copies - 1],)))
+                    limit = min(limit, return_limit(remaining, rows, last, ((copies,),), residue_floor))
         if limit <= last:
             return
         largest_limit = max(largest_limit, limit)
         saturated = {p for p, e in occupied.items() if incoming[p] == e}
-        forbidden = outside | outgoing.keys() | occupied.keys()
         recipients = (mandatory.keys() | occupied.keys() | outgoing.keys()) - saturated
 
         def try_value(value, prime, exponent):
