@@ -67,6 +67,79 @@ except possibly index 3 at \(k=2\), giving
 \(\tau(m)\le\Omega(D)+2\). In particular the quadratic
 bound holds for every \(m\) when \(\Omega(D)\ge2\).
 
+## A subquadratic divisor count for arbitrary transfer
+
+Let \(J=\Omega(D)\), \(T=\tau(m)\), and \(M=3^3 5^2 7^2\).
+For \(k\ge4\), put \(\tau(m/M)=0\) if \(M\nmid m\).
+Then
+\[
+  T-\tau(m/M)\le J+1.
+  \tag{1}
+\]
+In particular \(T\le J+1\) unless \(M\mid m\).
+
+The [negative-layer sieve](erdos1052-pure-prime-square.md)
+requires \(315\mid d/\operatorname{rad}(d)\) for a pure
+negative layer. This means \(M\mid d\). There is at most
+one pure positive layer, since each has abundance at least
+\(2/(1+2^{-k})\ge32/17\), and their product must be below 2.
+Consequently all divisors of \(m\) outside the multiples
+of \(M\), with at most one exception, spend positive transfer.
+Each such layer spends a prime factor of \(D\) counted with
+multiplicity. This gives (1).
+
+Suppose \(M\mid m\). Write \(m=3^u 5^v 7^w m_0\) with
+\(\gcd(m_0,105)=1\), and put \(t=\tau(m_0)\). In the
+divisor set, the counts with the exponent at 3 below 3,
+at 5 below 2, and at 7 below 2 are, respectively,
+\[
+  \frac{3T}{u+1},\qquad \frac{2T}{v+1},\qquad
+  \frac{2T}{w+1}.
+\]
+Each count is at most \(J+1\) by (1). Multiplying gives
+\[
+  12tT^2\le (J+1)^3 .
+  \tag{2}
+\]
+Thus any fixed upper bound on one of \(u,v,w\) gives a
+linear bound on \(T\) in terms of \(J+1\). Without that
+restriction, \(T\le (J+1)^{3/2}/\sqrt{12t}\) in this case.
+
+One can retain all three restrictions together. Set
+\(z=(12t/T)^{1/3}\). For
+\(x_1=3/(u+1)\), \(x_2=2/(v+1)\) and \(x_3=2/(w+1)\),
+we have \(0<x_i<1\) and \(x_1x_2x_3=z^3\).
+Concavity of \(s\mapsto\log(1-e^s)\) for \(s<0\) gives
+\(\prod_i(1-x_i)\le(1-z)^3\). By (1),
+\[
+  J+1\ge T\bigl(1-(1-z)^3\bigr).
+  \tag{3}
+\]
+This uses the union of the three divisor restrictions, including
+their intersections.
+
+The negative-layer proof also forces the terminal
+\(2^{k b+1}-1\) at every pure negative layer of reduced index
+\(b=d/\operatorname{rad}(d)\). Distinct layers cannot share
+a terminal. The reduced indices divisible by \(315\) number
+\((u-2)(v-1)(w-1)\prod_{p\mid m_0}v_p(m_0)\): for
+\(p\mid m_0\) of multiplicity \(e\), the exponent in \(b\)
+can be any of \(0,\ldots,e-1\). This yields the sharper count
+\[
+  T-(u-2)(v-1)(w-1)\prod_{p\mid m_0}v_p(m_0)\le J+1.
+  \tag{4}
+\]
+
+At \(k=1\) the noninitial layers all spend transfer, so
+\(T\le J+1\). At \(k=2\) there is at most one pure positive
+layer by the same abundance argument, and only index 3
+can be pure negative, so \(T\le J+2\). The
+[existing replay](erdos1052-pure-prime-square.md#extending-the-cutoff-for-larger-dyadic-parts)
+gives \(T\le J+1\) throughout \(4\le k\le1024\), even
+when \(M\mid m\). The subquadratic bound for larger \(k\)
+allows arbitrarily many binary terminals and arbitrary odd
+transfer support.
+
 ## Pointwise shapes when \(\Omega(D)=2\)
 
 Here \(\ell\) denotes an odd prime. The possible odd
