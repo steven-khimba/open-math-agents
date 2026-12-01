@@ -156,7 +156,47 @@ def verify_lone_sources(fixed, target, caps, width, least_exponent):
                                                       least_exponent=least_exponent))
         result = len(searches), sum(visits for visits, _ in searches), max(bound for _, bound in searches)
         assert result == expected, (seed, result)
+        verify_sixtyone_sources(seed, power, floor, first_return, occupied, abundance, capacity, rows, least_exponent)
     print('The lone input 641² forces its singleton; the follow-on source of 205441 requires another seed.')
+    print('In either stage the source contains 5.')
+
+
+def verify_sixtyone_sources(seed, power, floor, first_return, fixed, target, caps, width, least_exponent):
+    exclude = SOURCE['exclude_rows']
+    windows = SOURCE['output_windows']
+    source_inputs = Counter({seed: power, 61: 1})
+    source_product = seed**power * 61
+    floors = {5: 7, 17: 3, 19: 4, seed: floor}
+    source_results = []
+    complement_results = []
+    complement_count = 0
+    for size in range(2, width):
+        cap = min(target, ABUNDANCE(seed**floor) * ABUNDANCE(61**2)) if size == 2 else target
+        remaining = width - size
+        for output in windows(source_product, size, cap, caps):
+            emission = FACTOR(output)
+            if remaining > 5:
+                result = exclude(size, source_inputs, emission, fixed.keys() | {5}, floors,
+                                 (seed, first_return), successor_coprime=1, least_exponent=least_exponent)
+                source_results.append(result)
+                continue
+            complement_count += 1
+            complement_inputs = Counter({5: 4}) + Counter({p: e for p, e in emission.items() if p not in fixed})
+            outside = fixed.keys() | {seed, 61}
+            if len(complement_inputs) > remaining or complement_inputs.keys() & outside:
+                continue
+            complement_outputs = Counter({p: e - emission[p] for p, e in caps.items() if e > emission[p]})
+            result = exclude(remaining, complement_inputs, complement_outputs, outside, floors,
+                             successor_coprime=1, least_exponent=least_exponent)
+            complement_results.append(result)
+    expected_source = {641: (5_886, 34_486, 335_529_058_851),
+                       205_441: (2_893, 11_573, 30_986_973_031)}
+    count = len(source_results)
+    visits = sum(n for n, _ in source_results)
+    maximum = max(bound for _, bound in source_results)
+    assert (count, visits, maximum) == expected_source[seed], (seed, count, visits, maximum)
+    assert (complement_count, len(complement_results), sum(visits for visits, _ in complement_results),
+            max(bound for _, bound in complement_results)) == (81, 76, 406, 31_922_907)
 
 
 if __name__ == '__main__':

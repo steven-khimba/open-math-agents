@@ -540,3 +540,12 @@ replay of 42 larger targets in 143 states exclude a source with
 lone input 205441. Thus the relevant source contains at least one
 of 5 and 61, either in the component of 641 or, if \(641^2\) is
 the singleton, in the component of 205441.
+
+In both cases that source must contain 5. A source containing
+only the central seed and 61 would leave 5 in its complement.
+When at most five rows lie in the complement, direct replay of
+that complement excludes all 81 possible output products for
+each central seed. For the other source sizes the ordered replay
+excludes 5,886 targets in 34,486 states for central seed 641, and
+2,893 targets in 11,573 states for central seed 205441. Therefore
+5 belongs to the source component in either stage.
