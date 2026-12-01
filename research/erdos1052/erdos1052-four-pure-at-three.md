@@ -35,7 +35,11 @@ predecessor must be reached from a vertex divisible by 3. If this
 earlier vertex is prime, reroot at 3; if it is the fixed initial
 anchor, the path already ends there in reverse. The shift is then
 exactly \(1+2^2=5\). In particular with prime anchors such an endpoint
-has the form \(3\cdot2^S-5\).
+has the form \(3\cdot2^S-5\). This already gives finiteness when all
+anchors are primes greater than 3, or more generally when the odd
+anchors are greater than 1 and coprime to 3: a prime 3 cannot be
+reached from any such anchor, and the original anchor cannot be the
+required multiple of 3 either.
 
 If three costs were two, the remaining shift would be congruent
 to \(375^{-1}\) at each fixed precision. Modulo \(2^{12}\) the
@@ -58,3 +62,11 @@ If the three remaining shifts all had five low ones, their
 product times 15 would be \(-15\equiv17\pmod{32}\), a
 contradiction. The case with one cost-two ending remains to be
 excluded.
+
+With prime anchors, the charged-shift root and its predecessor are
+\(3\cdot2^S-5\) and \(3\cdot2^{S-2}-1\). The predecessor modulo 5
+excludes \(S\equiv3\pmod4\), and the root modulo 7 excludes
+\(S\equiv2\pmod3\). Modulo 11, the predecessor and the root exclude
+respectively \(S\equiv4\) and \(6\pmod{10}\). These exclusions apply
+to the unbounded branch since both values are larger than the fixed
+sieve primes.
