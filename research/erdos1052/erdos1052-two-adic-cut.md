@@ -340,3 +340,48 @@ If \(B>0\), this uses at least \(\operatorname{ord}_M(2)\)
 units of the global dyadic budget. The odd-modulus condition
 is automatic in a closed group consisting only of cost-one
 rows.
+
+## Exponential phase demand inside a closed region
+
+Let \(W\) be an outflow-closed set of odd bases. Write
+\(t_p=v_2(e_p)\), \(s_p=v_2(p-1)\), \(m_p=e_p/2^{t_p}\),
+and \(H_p=e_p\log p\). For \(t_p\ge1\), put
+\(\delta_p=\log(2p^{e_p}/(p^{e_p}+1))\).
+For \(j\ge1\) define \(P_j=\{p\in W:t_p\ge j\}\)
+and \(Q_j=\{p\in W:s_p>j\}\). Let \(F_j\) be the total
+incoming log weight into \(Q_j\) from outside \(W\),
+including the binary origin. The exact column balance
+gives
+\[
+  \sum_{p\in P_j\setminus Q_j}H_p+F_j
+   \le \sum_{q\in Q_j\setminus P_j}H_q
+                       +\sum_{p\in P_j}\delta_p .      \tag{7}
+\]
+Indeed every row of \(P_j\) sends its entire odd output
+to \(Q_j\) by the order condition. Its output has
+logarithmic weight \(H_p-\delta_p\). The slack in (7)
+is precisely the flow into \(Q_j\) from \(W\setminus P_j\).
+This accounts for each closed region separately, so a
+recipient in another region cannot absorb the phase demand.
+
+Multiply (7) by \(2^{-j}\) and sum over \(j\).
+A row with \(t_p\ge s_p\) appears on the left at every
+level \(s_p\le j\le t_p\), and a row with \(t_q<s_q-1\)
+appears on the right at \(t_q<j<s_q\). The geometric
+sums give
+\[
+\begin{aligned}
+ &\sum_{p:\,t_p\ge s_p} m_p(2^{t_p-s_p+1}-1)\log p
+             +\sum_{j\ge1}2^{-j}F_j\\
+ &\quad\le
+   \sum_{q:\,t_q<s_q-1}m_q(1-2^{t_q-s_q+1})\log q
+             +\sum_{p:\,t_p\ge1}\delta_p(1-2^{-t_p}).    \tag{8}
+\end{aligned}
+\]
+The last sum is less than \(|W|\log2\). Thus a high
+phase at a base with relatively small \(s_p\) requires
+an exponentially large contribution from the odd parts
+of exponents and the log bases on the other side of the
+cut, unless such a closed region also has large width.
+The estimate still permits unmarked bases of increasing
+size or increasing odd exponent part.
