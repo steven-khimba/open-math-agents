@@ -73,43 +73,65 @@ between them. They are therefore linked by an edge. This gives one
 infinite ascending chain without assuming any parent stabilises in
 advance.
 
-At most $\sum_{r\mid C}e_r$ vertices in the chain contribute repeated odd
-prime valuations. Otherwise a finite collection exceeding that bound
-would occur together in a late solution. After discarding finitely many
-vertices, the chain consequently has the form
-
-$$
-q_{j+1}=2^{u_j}q_j-1,\qquad u_j\ge1.
-$$
-
-Its abundance product is rational, since the whole limiting abundance
-is $2$ and the removed factors are rational.
+Each edge of the limiting chain gives $q_{j+1}+1=m_jq_j$ for an
+integer $m_j\ge2$. The chain's abundance product is rational, since
+the whole limiting abundance is $2$ and the repeated core has rational
+abundance.
 
 ## Infinite unary prime chains have irrational abundance
 
-Let $S_0=0$ and $S_j=u_0+\cdots+u_{j-1}$ for $j\ge1$. For the chain
-above, the finite product telescopes and the recurrence expands to
+Let \(q_0,q_1,\ldots\) be primes with
+\(q_{j+1}=m_jq_j-1\) for integers \(m_j\ge2\).
+The multipliers can have arbitrary prime factors. Set \(M_0=1\)
+and \(M_{j+1}=m_jM_j\). The finite product telescopes and
+the recurrence expands to
+\[
+  \prod_{i=0}^j(1+1/q_i)=\frac{(q_0+1)M_j}{q_j},
+  \qquad
+  \frac{q_j}{M_j}=q_0-\sum_{i=1}^j\frac1{M_i}.
+\]
+The right-hand sequence converges to a positive limit since
+\(M_i\ge2^i\) and \(q_0\ge2\). Thus rational limiting abundance
+would give a rational limit \(A/D\) for \(q_j/M_j\), with
+\(D>0\). The integer errors
+\[
+  E_j=Dq_j-AM_j
+      =D\sum_{i>j}\frac{M_j}{M_i}
+\]
+satisfy \(0<E_j\le D\) and \(E_{j+1}=m_jE_j-D\). In
+particular \(m_j=(E_{j+1}+D)/E_j\le2D\).
 
-$$
-\prod_{i=0}^j(1+1/q_i)=\frac{(q_0+1)2^{S_j}}{q_j},
-\qquad
-\frac{q_j}{2^{S_j}}=q_0-\sum_{i=1}^j2^{-S_i}.
-$$
+Let \(S\) be the finite set of primes that divide infinitely
+many multipliers. Beyond some index, every multiplier is
+supported on \(S\). Let \(g\) be the part of \(D\) supported
+on \(S\), and put \(D'=D/g\). Eventually \(g\mid M_j\),
+so \(E'_j=E_j/g\) is an integer in \([1,D']\). For each
+\(r\in S\), the exponent of \(r\) in \(M_j\) tends to
+infinity and \(q_j>r\) eventually. Hence
+\[
+  E'_j=D'q_j-A(M_j/g)\not\equiv0\bmod r
+\]
+for all sufficiently large \(j\).
 
-The product converges and is positive, since the terms grow at least
-geometrically. If its limit were rational, the binary number
-$\sum_{i\ge1}2^{-S_i}$ would be rational. Its binary digits have ones
-exactly at the distinct positions $S_i$, hence are eventually periodic.
-This also covers a dyadic rational's expansion ending in all ones.
-Since there are infinitely many ones, their successive gaps $u_j$ are
-eventually periodic.
+On this suffix the states \(E'_j\) are coprime to every prime
+in \(S\) and \(E'_{j+1}+D'=m_j E'_j\). Given a next state
+\(z\), the multiplier is uniquely determined as the part
+of \(z+D'\) supported on \(S\). The preceding state is
+the complementary factor. In the finite graph of states,
+each vertex therefore has at most one incoming edge. Restrict
+to the states visited infinitely often. Each has an outgoing
+edge to another such state, so counting edges forces each to
+have exactly one outgoing edge there. The path eventually
+stays in this restricted graph and is periodic there. Its
+multipliers are therefore eventually periodic as well.
 
-One full period of the resulting recurrence is an affine map
-$x\mapsto2^D x-H$ for fixed integers $D\ge1$ and $H$. Fix a prime chain
-term beyond the start of the period. This map is a permutation modulo
-that odd prime. The term starts at zero modulo itself and returns to
-zero after finitely many periods. The later chain term is strictly
-larger, so it is composite. This contradiction proves the claim.
+One full period acts on the primes by an affine map with
+leading coefficient a product of the multipliers. Start at
+a prime \(q_j\) in the periodic suffix larger than every
+prime in \(S\). This map is a permutation modulo \(q_j\).
+It returns the residue zero to itself after finitely many
+periods, so a later and larger chain term is divisible by
+\(q_j\). This contradicts primality.
 
 ## A finite bound can be computed
 
@@ -153,31 +175,60 @@ unbounded repeated cores.
 
 ## A constraint on infinite families with a bounded number of terminals
 
-The compactness argument also applies with a fixed bound $L$ on the
-number of terminal simple primes. Assigning vertices to terminal
-descendants gives the uniform logarithmic tail bound $2L/X$. Thus,
-if infinitely many distinct solutions have the same repeated component,
-one can choose $a\to\infty$ and a diagonal limit of their simple-prime
-supports. Its total odd abundance is exactly 2, and its support is
-infinite.
+Suppose an infinite family has at most \(K\) repeated odd bases
+and at most \(L\) terminal simple primes. The repeated bases
+and their exponents may vary. By
+[bounded-dyadic-exponent finiteness](https://github.com/lefttosolve2/open-math-agents/pull/41143),
+pass to a sequence with \(a\to\infty\). On a diagonal
+subsequence, each odd prime's exponent either stabilises,
+possibly at zero, or tends to infinity.
 
-There are at most $L$ terminal vertices in the limit, since a vertex's
-terminal status depends on its fixed successor $q+1$ and the fixed repeated
-component. Every vertex is above some terminal, so the limiting graph is
-the union of at most $L$ ancestor chains. Two chains that meet have the
-same subsequent ancestors because every vertex has at most one parent.
-Consequently there are finitely many merging vertices. There are also
-only finitely many vertices whose successors have any repeated odd
-factor, by the fixed valuation budget.
+Assigning each simple vertex to one of its terminal
+descendants gives a uniform log-abundance tail bound
+\(2L/X\) for simple primes above \(X\). The repeated
+components of size greater than \(X\) contribute at most
+\(K/X\). Thus the total odd abundance passes to the limit,
+where it is 2. At most \(K\) repeated prime powers survive
+with finite exponent. Divergent exponents contribute a
+factor of 1. There must be infinitely many retained simple
+primes, since a finite product of the surviving odd factors
+could equal 2 only if it had one factor of 2-adic valuation
+one, and every individual odd factor is strictly smaller
+than 2.
 
-Beyond a finite prefix, the limit therefore consists of disjoint
-infinite unary chains with no repeated-prime factors in their successors.
-If only one such chain were infinite, its abundance would be rational,
-by dividing 2 by the finite initial factors. The binary-periodicity
-argument above excludes that. Any such infinite family therefore
-requires at least two distinct infinite chains in its limiting support.
-The remaining problem is to rule out a rational product of their
-individually irrational abundances under the prime and seed constraints.
+There are at most \(L\) terminal simple primes in the
+limit. For any retained simple prime \(q\), the finitely
+many odd divisors of \(q+1\) determine its terminal status
+once their simple or repeated status stabilises. Every
+vertex of the limiting simple forest has a terminal
+descendant by strict decrease towards the children.
+Every terminal gives one upward chain, and two chains that
+meet have the same subsequent ancestors by unique supply.
+There are therefore finitely many merging vertices. Beyond
+a finite prefix the infinite part consists of disjoint
+unary prime chains, whose multipliers may carry odd
+transfer.
+
+If there were just one infinite tail, its abundance would
+be 2 divided by the product of the finite retained factors.
+That would contradict
+[arbitrary-multiplier unary irrationality](#infinite-unary-prime-chains-have-irrational-abundance).
+Thus at least two distinct infinite unary tails survive.
+The remaining problem is to rule out a rational product of
+their individually irrational abundances.
+
+In particular, for fixed \(K,J\), there are only finitely
+many solutions with at most \(K\) repeated odd bases and
+with all but at most \(J\) simple primes on one ancestry
+path. Such a solution has at most \(J+1\) terminal simple
+primes. If two disjoint infinite tails survived, select
+\(J+1\) primes from each after the last merging vertex.
+Comparability between two fixed retained primes stabilises:
+any path between them uses only simple primes between their
+values, whose membership stabilises. No path in a
+sufficiently late finite solution could therefore contain
+primes from both selected sets. It would miss at least
+\(J+1\) of the simple primes, contrary to the hypothesis.
 
 ## Finiteness after removing forced trees
 
@@ -225,7 +276,7 @@ repeated valuations remain in use, since their total
 budget is finite. The resulting infinite unary prime
 chain would therefore have rational abundance, namely
 2 divided by the finite rational factors. The
-[binary-periodicity argument](#infinite-unary-prime-chains-have-irrational-abundance)
+[unary-chain irrationality argument](#infinite-unary-prime-chains-have-irrational-abundance)
 excludes this. The maximum of the finitely many bounds
 $A(H+2)/H$ is strictly less than 2, and bounds $a$
 effectively. For every remaining $a$, close under the
@@ -489,7 +540,7 @@ first prefix above \(V\) and the gap of every pruned
 continuation below \(V\). An infinite retained path
 would have rational abundance \(V\) and would be
 eventually pure, which is impossible by the
-binary-periodicity argument. The finite prefix
+unary-chain irrationality argument. The finite prefix
 tree then gives a gap on both sides of \(V\).
 
 ### An explicit one-terminal bound uniform in the transfer
