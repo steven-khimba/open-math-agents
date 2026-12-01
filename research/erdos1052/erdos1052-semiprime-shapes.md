@@ -140,6 +140,79 @@ when \(M\mid m\). The subquadratic bound for larger \(k\)
 allows arbitrarily many binary terminals and arbitrary odd
 transfer support.
 
+## Near-linear divisor counts from auxiliary primes
+
+For \(k\ge4\), the elementary bound
+\[
+ \tau(m)\le31\,\Omega(D)^{12/11}
+\]
+holds with no restriction on the terminal count. A quantitative
+primitive-root theorem gives the stronger asymptotic estimate
+\[
+ \tau(m)\ll J\,(1+\omega(m))\bigl(\log(2+\omega(m))\bigr)^2
+ \ll J\,\log(2J)\bigl(\log\log(4J)\bigr)^2 ,
+ \qquad J=\Omega(D).
+\]
+
+Let \(T=\tau(m)\). Fix a prime \(p>7\) for which at least
+one of \(3,5,7\) is a primitive root, and call that base \(g\).
+We claim
+\[
+ J\ge \frac{T}{4(p-1)(v_p(m)+1)} .
+ \tag{5}
+\]
+Put \(u=v_g(m)\). If \(u<2p\), the slice \(v_g(d)=0\)
+of the divisors of \(m\) already gives \(J\ge T/(u+1)\)
+by (1). This implies (5). Otherwise take the slice
+\(v_p(d)=0\). Fix all other coordinates of \(d\) except
+\(e=v_g(d)\), and vary \(e\) from \(p\) to \(u\).
+Then \(b=d/\operatorname{rad}(d)=b_0g^{e-1}\), where
+\(p\nmid kb_0\). Exactly one \(e\) in each full block of
+\(p-1\) consecutive exponents gives \(kb\equiv-1\pmod p\).
+In those cases \(kb+1>p\) is composite, so
+\(2^{kb+1}-1\) is composite. This rules out a pure
+negative layer, which requires that number as a terminal,
+and a pure positive layer is already impossible.
+There are at least
+\(\lfloor (u-p+1)/(p-1)\rfloor\ge(u+1)/(4(p-1))\)
+such exponents. Counting the fixed coordinates proves (5).
+
+For distinct auxiliary primes \(p_1,\ldots,p_s\), multiply
+(5) and the three inequalities from the divisor slices at
+3, 5 and 7. When \(M\mid m\) their corresponding numerator
+factors are 3, 2 and 2, as in (2). The product of all selected
+\(v_p(m)+1\) is at most \(T\), so
+\[
+ T^{s+2}\le \frac{\prod_{i=1}^{s}4(p_i-1)}{12}\,J^{s+3}.
+\]
+If \(M\nmid m\), the stronger bound \(T\le J\) holds
+already. The pairs \((p,g)\)
+\((11,7),(13,7),(17,3),(19,3),(23,5),(29,3),(31,3),(37,5),(41,7)\)
+give the stated exponent \(12/11\). For each pair the powers
+\(g^e\) with \(0\le e<p-1\) are distinct modulo \(p\).
+The resulting product \(\prod_i4(p_i-1)/12\) is
+20,090,783,268,864,000, below \(31^{11}\).
+
+The quantitative estimate follows by finding one small
+auxiliary prime absent from \(m\). The criterion in the
+[proof of Theorem 3.2 by Reznikov and Moree](https://intlpress.com/site/pub/files/_fulltext/journals/ajm/1997/0001/0004/AJM-1997-0001-0004-a006.pdf#page=3),
+which they derive from
+[Heath-Brown's primitive-root theorem](https://doi.org/10.1093/qmath/37.1.27),
+gives \(\gg X/(\log X)^2\) primes through \(X\)
+for which one of \(3,5,7\) is a primitive root.
+For these three multiplicatively independent bases,
+\(3,5,7,-45,-63,105\) are nonsquares. The prime
+\(p_0=173\) has the required four Legendre symbols
+\((-3/p_0)=(3/p_0)=(5/p_0)=(7/p_0)=-1\) and
+\(\gcd(172,16\cdot3\cdot5\cdot7)=4\).
+Taking \(X\) a sufficiently large constant times
+\((1+\omega(m))(\log(2+\omega(m)))^2\) gives more
+auxiliary primes than the number of prime divisors of
+\(m\). Choose one absent prime and use (5) with
+\(v_p(m)=0\). Finally, each squarefree divisor of \(m\)
+spends transfer by (1), so \(2^{\omega(m)}\le J\).
+This proves the second asymptotic estimate.
+
 ## Pointwise shapes when \(\Omega(D)=2\)
 
 Here \(\ell\) denotes an odd prime. The possible odd
