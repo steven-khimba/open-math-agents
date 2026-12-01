@@ -1,0 +1,129 @@
+"""Reduce the simple-13 pair at input 641² by exact abundance propagation."""
+
+from fractions import Fraction
+from functools import cache
+from math import gcd, prod
+from pathlib import Path
+from runpy import run_path
+
+
+DIRECTORY = Path(__file__).parent
+TWO_SIMPLE = run_path(str(DIRECTORY / 'erdos1052-residual-641-square-two-simple.py'))
+SEED = 641
+TARGET = Fraction(2**19, SEED**2)
+ABUNDANCE = TWO_SIMPLE['abundance']
+TABLE_LIMIT = 370
+EXPECTED = (17, 29, 37, 41, 61, 73, 89, 97, 101, 113, 137, 241)
+EXHAUSTED = {
+    89: (33, 45_950),
+    97: (2669, 54_670_782_241),
+    101: (1005, 399_314_020),
+    113: (263, 2_549_468),
+    137: (18, 3276),
+    241: (18, 1393),
+}
+
+
+@cache
+def first_exponent(prime, floor, modulus):
+    step = 2 if prime % 4 == 3 else 1
+    exponent = max(floor, 2)
+    exponent += exponent % step
+    # Modulus divides 3·5·13. For positive exponents each residue
+    # cycle has period dividing 12, including a constant zero term.
+    for _ in range(12):
+        if gcd(pow(prime, exponent, modulus) + 1, modulus) == 1:
+            return exponent
+        exponent += step
+    return None
+
+
+def remaining_upper(width, primes, incoming, occupied, floors, modulus):
+    mandatory = incoming.keys() - occupied.keys()
+    free = width - len(mandatory)
+    if free < 0:
+        return Fraction(0)
+    required = {p: first_exponent(p, max(incoming[p], floors.get(p, 2)), modulus)
+                for p in mandatory}
+    if None in required.values():
+        return Fraction(0)
+    best = prod(ABUNDANCE(p**e) for p, e in required.items())
+    if free == 0:
+        return best
+
+    optional = []
+    for prime in primes:
+        if prime in occupied or prime in mandatory:
+            continue
+        exponent = first_exponent(prime, floors.get(prime, 2), modulus)
+        if exponent is not None:
+            optional.append(prime**exponent)
+    optional = sorted(optional)[:free]
+    assert len(optional) == free and optional[-1] < TABLE_LIMIT**2
+    return best * prod(map(ABUNDANCE, optional))
+
+
+def propagate(second, primes, factor):
+    occupied = {13: 1, second: 1}
+    floors = {}
+    while True:
+        incoming = TWO_SIMPLE['incoming_for'](occupied, factor)
+        if any(incoming[p] > e for p, e in occupied.items()):
+            return None
+        target = TARGET / prod(ABUNDANCE(p**e) for p, e in occupied.items())
+        width = 19 - len(occupied)
+        if target <= 1:
+            assert width != 0 or target != 1 or incoming != occupied
+            return None
+        modulus = prod(p for p in (3, 5, 13) if p in occupied and incoming[p] == occupied[p])
+        candidates = sorted((set(primes) | incoming.keys()) - occupied.keys())
+
+        for prime in candidates:
+            exponent = max(incoming[prime], floors.get(prime, 2))
+            while ABUNDANCE(prime**exponent) > target:
+                exponent += 1
+            if exponent > 2:
+                floors[prime] = exponent
+
+        if remaining_upper(width, primes, incoming, occupied, floors, modulus) < target:
+            return None
+        for prime in candidates:
+            exponent = first_exponent(prime, max(incoming[prime], floors.get(prime, 2)), modulus)
+            if exponent is None:
+                continue
+            if remaining_upper(width, primes, incoming, occupied, floors | {prime: exponent + 1}, modulus) < target:
+                occupied[prime] = exponent
+                break
+        else:
+            return occupied, floors
+
+
+def verify():
+    if not __debug__:
+        raise RuntimeError('Run the verifier without Python optimization.')
+    binary = run_path(str(DIRECTORY / 'erdos1052-small-binary-transfer.py'))
+    factor = binary['factor_counts']
+    primes = tuple(p for p in range(3, TABLE_LIMIT, 2) if factor(p) == {p: 1})
+    TWO_SIMPLE['verify_pair_limits'](primes)
+    candidates = tuple(p for p in primes if 13 < p <= 352 and p % 4 == 1)
+    assert len(candidates) == 31
+    survivors = {}
+    for second in candidates:
+        result = propagate(second, primes, factor)
+        if result is not None:
+            survivors[second] = result
+    assert tuple(survivors) == EXPECTED
+    print(f'At simple 13, {len(candidates) - len(survivors)} of {len(candidates)} pairs excluded by abundance propagation.')
+    search = run_path(str(DIRECTORY / 'erdos1052-residual-641-square-seventeen.py'))['branch']
+    for second, expected in EXHAUSTED.items():
+        occupied, floors = survivors.pop(second)
+        result = search(occupied, floors, factor, first_exponent)
+        assert result == expected, (second, result)
+        print(f'Excluded pair (13, {second}) in {result[0]:,} states (largest bound {result[1]:,}).')
+    assert tuple(survivors) == (17, 29, 37, 41, 61, 73)
+    print('Remaining second simple rows:', ', '.join(map(str, survivors)))
+    return survivors
+
+
+if __name__ == '__main__':
+    verify()

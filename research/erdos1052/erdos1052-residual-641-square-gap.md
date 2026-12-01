@@ -245,3 +245,38 @@ exact initial caps bound their respective second simple values by
 804 and 352. In the first case \(5+1\) supplies repeated 3, with
 even exponent at least four. In the other, \(13+1\) supplies
 repeated 7. These two smaller-simple branches remain to be checked.
+
+## The first simple row is 13
+
+With first simple row 13, the second is a prime \(1\pmod4\) between
+17 and 352. The [simple-13 certificate](erdos1052-residual-641-square-thirteen.py)
+first prunes by upper abundance after any forced rows. At each
+stage, each received factor of a new base requires a corresponding
+prime power in a remaining place. Every already saturated base
+among 3, 5 and 13 also forbids the residue \(-1\) at the successor
+argument. The first feasible exponent of each base is therefore
+obtained from its parity and a period dividing 12. For a required
+base, cap its contribution by the abundance of this least possible
+power. For the other places, use the smallest allowed powers at
+distinct optional bases. If increasing one of these exponent
+floors lowers the cap below the target, its old least prime power
+is compulsory, and its successor supplies are then incorporated.
+The cap also certifies that primes outside the table cannot improve
+any of the optional entries used in the test.
+
+This procedure excludes 19 of the 31 pairs with initial simple
+13. The exact ordered search then excludes six further pairs:
+
+| Second simple row | States in ordered search | Largest next-value bound |
+| ---: | ---: | ---: |
+| 89 | 33 | 45,950 |
+| 97 | 2,669 | 54,670,782,241 |
+| 101 | 1,005 | 399,314,020 |
+| 113 | 263 | 2,549,468 |
+| 137 | 18 | 3,276 |
+| 241 | 18 | 1,393 |
+
+The remaining second simple rows are 17, 29, 37, 41, 61 and 73.
+Each of these cases requires \(3^2\), and the cases 29 and 37 also
+require \(7^2\). The row 73 requires \(5^2\), in which case the
+repeated base 7 has even exponent at least four.

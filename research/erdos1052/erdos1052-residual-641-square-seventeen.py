@@ -86,7 +86,7 @@ def bounded_successor_factors(value, known, new_places):
     return result
 
 
-def branch(fixed, exponent_floors, factor):
+def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_exponent']):
     supplied = TWO_SIMPLE['incoming_for'](fixed, factor)
     target = TARGET / prod(ABUNDANCE(p**e) for p, e in fixed.items())
     visits = largest_limit = 0
@@ -109,7 +109,7 @@ def branch(fixed, exponent_floors, factor):
 
         def least_exponent(prime):
             floor = max(exponent_floors.get(prime, 2), mandatory.get(prime, 2))
-            return ONE_SIMPLE['first_exponent'](prime, floor, modulus)
+            return first_exponent(prime, floor, modulus)
 
         starts = {p: least_exponent(p) for p in mandatory}
         if None in starts.values():
