@@ -347,11 +347,13 @@ Assume \(3\nmid D\) and \(T\le4/3\). The binary forest cannot contain
 simple 3 since its abundance is strictly below \(T\). Odd \(a\) is
 impossible because the binary seed would supply simple 3 directly.
 Write \(a=km\) with \(k=2^s\) even and \(m\) odd. The initial factor
-\(F_s=2^k+1\) divides \(2^a+1\). Any prime divisor of \(F_s\) that
-is 2 modulo 3 must be repeated: if it were simple, its successor
-would supply 3. Thus the **full** part of \(F_s\) supported on
-primes 2 modulo 3 divides the direct transfer \(D_0\) and hence \(D\).
-It is nontrivial because \(F_s\equiv2\pmod3\). These parts are
+\(F_s=2^k+1\) divides \(2^a+1\). Any prime divisor of the full seed \(2^a+1\) that is 2 modulo 3 must
+be repeated, since its successor would otherwise supply 3. The full
+part of that seed supported on such primes divides the direct transfer
+\(D_0\) and hence \(D\). In particular the same holds for the
+corresponding part of \(F_s\), which is nontrivial since
+\(F_s\equiv2\pmod3\). For every such prime \(p\mid F_s\), lifting
+the exponent gives \(v_p(D_0)\ge v_p(F_s)+v_p(m)\). These parts are
 pairwise coprime for distinct \(s\), so fixed \(D\) allows at most
 \(\omega(D)\) choices of the dyadic factor \(k\) in this branch.
 
@@ -392,15 +394,16 @@ Fermat-divisor primes congruent to 2 modulo 3 as above.
    at most \(K(D)\). The uniform interval construction applies
    to both cases, as well as the unscaled pure gaps.
 2. **Only one permitted prime from \(\mathcal B\).** Let
-   \(D=pM\) where \(p\in\{5,17,257,65537\}\) and \(M\) has no
+   \(D=pM\) where \(p\in\{5,17,257,641,65537\}\) and \(M\) has no
    prime from \(\mathcal B\) except possibly \(p\). Restrict to
-   \(T<4/3\). Direct capture then forces the initial Fermat
-   factor to be exactly \(p\): each such \(p\) is a Fermat
-   prime and Fermat numbers are pairwise coprime. The factor
+   \(T<4/3\). Direct capture forces the initial Fermat factor
+   to be the one divisible by \(p\). For the four Fermat primes the
+   factor is \(p\) itself. For 641 it is \(F_5=641\cdot6700417\),
+   where only 641 is 2 modulo 3. In each case at least one factor
    \(p\) is spent at the seed, so \(K(M)\) suffices for deletion
    and the pure remainder omits 3. Use the no-3 gaps in the
-   lower third with inflation \(K(M)\). These four cases are
-   disjoint, since \(p\) is the only prime of \(\mathcal B\)
+   lower third with inflation \(K(M)\). These five cases are
+   disjoint since \(p\) is the only prime of \(\mathcal B\)
    permitted to divide \(D\).
 3. **Exactly one unit at 3.** Write \(D=3M\) with \(3\nmid M\).
    Delete all paths returning a prime of \(M\), at loss at
@@ -458,7 +461,7 @@ exponent bounds on compact subintervals again exclude all but
 finitely many actual transfers there. Taking compact exhaustion
 and adding the disjoint lower bounds gives the displayed
 combined density among odd transfer values in dyadic blocks.
-The exact lower bound exceeds **29.29 percent**.
+The exact lower bound exceeds **29.30 percent**.
 
 ```sh
 python3 erdos1052-transfer-density-convolution.py

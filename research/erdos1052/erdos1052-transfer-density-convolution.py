@@ -97,7 +97,7 @@ def main():
     captured_lengths = [int(LENGTH_SCALE * interval_measure(intervals['NO_THREE_GAPS'], factor,
                                                             Fraction(4, 3))) for factor in factors]
     captured = sum(density(distribution(primes, forbidden - {p}), captured_lengths, mean, extra_risk) / p
-                   for p in (5, 17, 257, 65_537))
+                   for p in (5, 17, 257, 641, 65_537))
     conditional_three_free = distribution(primes, frozenset(), conditional_three_free=True)
     ternary_values = []
     for budget, gaps in ((1, ternary['GAPS']), (2, ternary['TWO_THREE_GAPS'])):
@@ -109,11 +109,11 @@ def main():
     combined = mandatory_three + upper_three + captured + sum(ternary_values)
     print(f'Mandatory simple 3 below 4/3: {float(mandatory_three):.4%}')
     print(f'Remaining intervals with simple 3: {float(upper_three):.4%}')
-    print(f'Direct Fermat-prime factors: {float(captured):.4%}')
+    print(f'Direct Fermat divisors: {float(captured):.4%}')
     for budget, value in enumerate(ternary_values, start=1):
         print(f'Exactly {budget} factors of 3: {float(value):.4%}')
     print(f'Certified combined density: {float(combined):.4%}')
-    assert combined > Fraction(2929, 10_000)
+    assert combined > Fraction(293, 1_000)
 
 
 if __name__ == '__main__':
