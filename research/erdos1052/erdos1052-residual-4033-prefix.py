@@ -27,7 +27,11 @@ SEGMENTED_EXCLUSIONS = (
 LARGE_SEGMENT_EXCLUSIONS = ((67, 1873), (67, 1933), (67, 2017), (73, 1321), (73, 1381), (73, 1453))
 FIVE_REPEAT_EXCLUSIONS = ((67, 1531), (67, 1597), (67, 1621), (67, 1627), (67, 1657), (67, 1681), (67, 1723),
                           (67, 1753), (67, 1801), (73, 787), (73, 1051), (73, 1213), (73, 1237), (73, 1297))
-LARGE_FIVE_REPEAT_EXCLUSIONS = ((73, 1201),)
+FIVE_REPEAT_BATCHES = (
+    (FIVE_REPEAT_EXCLUSIONS, 100_000_000),
+    (((73, 1201),), 250_000_000),
+    (((73, 1153),), 700_000_000),
+)
 SEGMENTED_EXCLUSIONS_AFTER_121 = (
     (121, 157, 1297), (121, 157, 1381), (121, 157, 1453), (121, 157, 1657), (121, 157, 1681),
     (121, 157, 1873), (121, 193, 541), (121, 193, 673), (121, 241, 421), (121, 241, 457),
@@ -593,7 +597,8 @@ def main():
     firsts = residual["check_least_component"](primes_below, factor_counts)
     if argv[1:2] == ["--segmented-prefixes"]:
         verify_strong_connectivity(residual)
-        exclusions = SEGMENTED_EXCLUSIONS + LARGE_SEGMENT_EXCLUSIONS + FIVE_REPEAT_EXCLUSIONS + LARGE_FIVE_REPEAT_EXCLUSIONS
+        five_repeat_starts = tuple(start for batch, _ in FIVE_REPEAT_BATCHES for start in batch)
+        exclusions = SEGMENTED_EXCLUSIONS + LARGE_SEGMENT_EXCLUSIONS + five_repeat_starts
         starts = tuple(tuple(map(int, prefix.split(","))) for prefix in argv[2:]) or exclusions
         assert all(start in exclusions for start in starts), starts
         for batch, segment_cap, factor_cap in (
@@ -605,7 +610,7 @@ def main():
                 assert not verify_prefixes(selected, residual, primes_below, factor_counts, 1_500_000,
                                            segment_limit=segment_cap, factor_limit=factor_cap,
                                            require_strong=True)
-        strengthened = [start for start in starts if start in FIVE_REPEAT_EXCLUSIONS + LARGE_FIVE_REPEAT_EXCLUSIONS]
+        strengthened = [start for start in starts if start in five_repeat_starts]
         if strengthened:
             pure = run_path(str(directory / "erdos1052-pure-forest-gap.py"))
             if any(start[0] == 67 for start in strengthened):
@@ -616,8 +621,7 @@ def main():
             if other_73:
                 fifth_after_73 = run_path(str(directory / "erdos1052-residual-4033-fifth-73.py"))
                 fifth_after_73["verify"](tuple(other_73))
-            for batch, segment_cap in ((FIVE_REPEAT_EXCLUSIONS, 100_000_000),
-                                       (LARGE_FIVE_REPEAT_EXCLUSIONS, 250_000_000)):
+            for batch, segment_cap in FIVE_REPEAT_BATCHES:
                 selected = [start for start in strengthened if start in batch]
                 if selected:
                     assert not verify_prefixes(selected, residual, primes_below, factor_counts, 1_500_000,

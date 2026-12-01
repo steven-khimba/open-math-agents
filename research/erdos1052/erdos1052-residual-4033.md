@@ -164,9 +164,9 @@ possibilities after 67 and also \((73,1297)\),
 \((73,1237)\), \((73,1213)\), \((73,1051)\) and
 \((73,787)\). The five-base replay with
 a segmented cap of 250 million also excludes \((73,1201)\)
-in 6,959,529 prefix states. At this stage the least residual
-component is 73 or 121. There are 18 possibilities after
-73, with maximum 1153.
+in 6,959,529 prefix states. With a cap of 700 million it
+excludes \((73,1153)\) in 23,231,755 prefix states.
+At this stage the least residual component is 73 or 121.
 
 The third-component replay initially leaves 25 triples
 after 121. A strengthened segmented replay uses the
@@ -179,7 +179,7 @@ eight triples after 121 before the fourth-component replay.
 The strengthened fourth replay closes every continuation
 of \((121,241)\) and every third component after \((121,157)\)
 except 1093. The final replay below closes this last branch
-after 121. The 18 two-component prefixes after 73 remain.
+after 121. The 17 two-component prefixes after 73 remain.
 
 Within \((73,757)\), the
 [fourth-prefix certificate](erdos1052-residual-4033-757-prefixes.py)
@@ -192,6 +192,14 @@ the next numerical cap occurs at fourth component 232681. The same
 certificate excludes the cap prefix
 \((73,733,1933,70501,109528213)\). There the five compulsory
 bases alone have too little abundance, leaving two unit-cost slots.
+
+The [232681 certificate](erdos1052-residual-4033-232681.py)
+forces eight unit-cost components after
+\((73,757,1753,232681)\). Five bases are already compulsory.
+The return budget at 109 excludes zero or one repeated base among
+the three unforced components. The all-repeated replay excludes
+three in 790 states. Any completion of this prefix must therefore
+use exactly two additional repeated bases and one simple prime.
 
 For \((73,1093)\), the
 [six-base certificate](erdos1052-residual-4033-sixth-73-1093.py)
@@ -684,6 +692,7 @@ python3 erdos1052-residual-4033-eighth-1093.py
 python3 erdos1052-residual-4033-1093-support.py
 python3 erdos1052-residual-4033-ninth-1093.py --replay
 python3 erdos1052-residual-4033-757-prefixes.py --replay
+python3 erdos1052-residual-4033-232681.py
 python3 erdos1052-residual-4033-sixth-73-1093.py --replay-frontier
 python3 erdos1052-residual-4033-sixth-73-1153.py
 ~~~
