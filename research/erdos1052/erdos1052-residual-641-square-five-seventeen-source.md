@@ -34,7 +34,7 @@ the linear exponent congruence in each case.
 The product of the abundance bounds for \(205441^2\) and
 this first-return power excludes a two-row source. The
 exact ordered search excludes all remaining 104 outgoing
-products in 1,543 states. The maximum next-row bound is
+products in 1,920 states. The maximum next-row bound is
 198,244,723. This leaves a unique source containing both
 3 and 205441.
 

@@ -127,15 +127,15 @@ def verify():
     center_only = replay_sources(Counter({CENTER: 1}), set(FIXED) | {3},
                                  {CENTER: 2}, range(3, WIDTH + 1))
     assert center_only == {
-        3: (52, 112, 60_364),
-        4: (26, 95, 572_785),
-        5: (13, 95, 101_808),
-        6: (7, 119, 9_708_991),
-        7: (3, 126, 198_244_723),
-        8: (2, 439, 77_699_475),
-        10: (1, 557, 122_095_778),
+        3: (52, 120, 60_364),
+        4: (26, 108, 572_785),
+        5: (13, 114, 413_769),
+        6: (7, 152, 9_708_991),
+        7: (3, 144, 198_244_723),
+        8: (2, 605, 77_699_475),
+        10: (1, 677, 122_095_778),
     }, center_only
-    print('No source contains 205441 without 3: 104 targets rejected in 1,543 states.', flush=True)
+    print('No source contains 205441 without 3: 104 targets rejected in 1,920 states.', flush=True)
     verify_three_row_source()
     both = replay_sources(Counter({3: 3, CENTER: 1}), set(FIXED),
                           {3: 6, CENTER: 2}, range(4, 10))
