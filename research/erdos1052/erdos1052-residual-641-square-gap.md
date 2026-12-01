@@ -221,5 +221,18 @@ one-unit demands can be met by each prime power. Powers above 10,000
 are still allowed and are granted unrestricted supply masks at their
 maximum possible abundance. This relaxation forces \(11^2\); its
 successor then requires repeated 61. The same replay shows that if
-\(13^2\) is absent in this pair, \(19^2\) is necessary. It does not
-exclude the remaining pair.
+\(13^2\) is absent in this pair, \(19^2\) is necessary.
+
+The [next ordered replay](erdos1052-residual-641-square-seventeen.py)
+excludes this latter branch in 369 states, with largest next-value
+bound 183,595,588. Along with the already fixed simple rows and
+the squares at 3, 5, 11 and 19, it enforces exponent at least three
+at the required 13 and at least four if base 7 occurs (\(7^2\)
+would oversupply 5). It enumerates the rest by the rational
+abundance target and exact odd successor supplies. If every prime
+base slot is accounted for, candidate successors can use only
+known, nonsaturated primes. This is checked by repeatedly dividing
+by their gcd with the product of those primes. When only two rows
+are left, the factored quadratic identity for the remaining target
+gives all possible next rows. Thus the remaining pair also forces
+\(13^2\).

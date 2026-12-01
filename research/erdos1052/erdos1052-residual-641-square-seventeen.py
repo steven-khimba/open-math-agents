@@ -1,0 +1,167 @@
+"""Ordered residual replay for the simple pair (17, 37) at input 641²."""
+
+from collections import Counter
+from fractions import Fraction
+from functools import cache
+from math import gcd, isqrt, prod
+from pathlib import Path
+from runpy import run_path
+
+
+DIRECTORY = Path(__file__).parent
+TWO_SIMPLE = run_path(str(DIRECTORY / 'erdos1052-residual-641-square-two-simple.py'))
+ONE_SIMPLE = run_path(str(DIRECTORY / 'erdos1052-residual-641-square-sixteen.py'))
+SEED = 641
+FIXED = {17: 1, 37: 1, 3: 2, 5: 2, 11: 2}
+TARGET = Fraction(2**19, SEED**2)
+ABUNDANCE = TWO_SIMPLE['abundance']
+
+
+@cache
+def prime_sieve(binary_size):
+    limit = 1 << binary_size
+    sieve = bytearray(b'\x01') * limit
+    sieve[0:2] = b'\x00\x00'
+    for prime in range(2, isqrt(limit - 1) + 1):
+        if sieve[prime]:
+            start = prime**2
+            sieve[start::prime] = b'\x00' * (((limit - 1 - start) // prime) + 1)
+    return tuple(p for p in range(3, limit, 2) if sieve[p])
+
+
+def tail_candidates(target, width, last, required, prime_support):
+    if width == 1:
+        value = 1 / (target - 1)
+        if value.denominator == 1:
+            yield value.numerator
+        return
+
+    # For two rows x<y and target N/M, (x(N-M)-M)(y(N-M)-M)=NM.
+    numerator, denominator = target.as_integer_ratio()
+    delta = numerator - denominator
+    product = numerator * denominator
+    limit = isqrt(product)
+    divisors = [1]
+    for prime in sorted(prime_support):
+        new_divisors = []
+        power = prime
+        while product % power == 0 and power <= limit:
+            new_divisors.extend(d * power for d in divisors if d * power <= limit)
+            power *= prime
+        divisors.extend(new_divisors)
+    for divisor in divisors:
+        left, r = divmod(divisor + denominator, delta)
+        right, s = divmod(product // divisor + denominator, delta)
+        if r or s or not last < left < right or left % 4 != 1 or right % 4 != 1:
+            continue
+        if gcd(left, right) == 1 and all(left % p == 0 or right % p == 0 for p in required):
+            yield left
+
+
+def branch(fixed, exponent_floors, factor):
+    supplied = TWO_SIMPLE['incoming_for'](fixed, factor)
+    target = TARGET / prod(ABUNDANCE(p**e) for p, e in fixed.items())
+    visits = largest_limit = 0
+
+    def visit(remaining, width, last, occupied, incoming, chosen, numerator_primes, denominator_primes):
+        nonlocal visits, largest_limit
+        visits += 1
+        if remaining == 1:
+            assert width != 0 or incoming != occupied, chosen
+            return
+        if remaining < 1 or width <= 0:
+            return
+
+        mandatory = {p: e for p, e in incoming.items() if p not in occupied}
+        optional_count = width - len(mandatory)
+        if optional_count < 0:
+            return
+        saturated = {p for p, e in occupied.items() if incoming[p] == e}
+        modulus = prod(p for p in saturated if p in (3, 5, 13))
+
+        def least_exponent(prime):
+            floor = max(exponent_floors.get(prime, 2), mandatory.get(prime, 2))
+            return ONE_SIMPLE['first_exponent'](prime, floor, modulus)
+
+        starts = {p: least_exponent(p) for p in mandatory}
+        if None in starts.values():
+            return
+        limit = ONE_SIMPLE['next_limit'](remaining, width, last, tuple(p**e for p, e in starts.items()))
+        largest_limit = max(largest_limit, limit)
+        if limit <= last:
+            return
+        possible_recipients = (mandatory.keys() | occupied.keys()) - saturated
+        possible_product = prod(possible_recipients)
+
+        def try_value(value, prime, exponent):
+            if not last < value <= limit or value % 4 != 1 or prime in occupied:
+                return
+            if exponent < max(2, incoming[prime], exponent_floors.get(prime, 2)):
+                return
+            successor = (value + 1) // 2
+            if any(successor % p == 0 for p in saturated):
+                return
+            rest = remaining / ABUNDANCE(value)
+            if rest < 1 or ((rest == 1) != (width == 1)):
+                return
+            if optional_count == (prime not in mandatory):
+                # With no unassigned base slot, the successor has to
+                # factor entirely over nonsaturated known recipients.
+                residual = successor
+                while residual > 1:
+                    common = gcd(residual, possible_product)
+                    if common == 1:
+                        return
+                    residual //= common
+            successors = factor(successor)
+            extra = incoming + successors
+            occupied_next = occupied | {prime: exponent}
+            if any(extra[p] > e for p, e in occupied_next.items()):
+                return
+            if len(extra.keys() - occupied_next.keys()) > width - 1:
+                return
+            visit(rest, width - 1, value, occupied_next, extra, (*chosen, value),
+                  {p for p in numerator_primes | {prime} if rest.numerator % p == 0},
+                  {p for p in denominator_primes | successors.keys() if rest.denominator % p == 0})
+
+        if width <= 2:
+            for value in tail_candidates(remaining, width, last, mandatory, numerator_primes | denominator_primes):
+                powers = factor(value)
+                if len(powers) == 1:
+                    ((prime, exponent),) = powers.items()
+                    try_value(value, prime, exponent)
+            return
+
+        if optional_count:
+            primes = (p for p in prime_sieve(isqrt(limit).bit_length()) if p <= isqrt(limit) and p not in occupied)
+            candidates = ((p, least_exponent(p)) for p in primes)
+        else:
+            candidates = starts.items()
+        for prime, exponent in candidates:
+            if exponent is None:
+                continue
+            step = 2 if prime % 4 == 3 else 1
+            value = prime**exponent
+            while value <= limit:
+                try_value(value, prime, exponent)
+                exponent += step
+                value *= prime**step
+
+    visit(target, 19 - len(fixed), 1, fixed, supplied, (),
+          set(factor(target.numerator)), set(factor(target.denominator)))
+    return visits, largest_limit
+
+
+def verify():
+    if not __debug__:
+        raise RuntimeError('Run the verifier without Python optimization.')
+    binary = run_path(str(DIRECTORY / 'erdos1052-small-binary-transfer.py'))
+    TWO_SIMPLE['verify']()
+    print('Checking the branch without 13 squared.', flush=True)
+    visits, limit = branch(FIXED | {19: 2}, {7: 4, 13: 3}, binary['factor_counts'])
+    assert visits == 369 and limit == 183_595_588
+    print(f'No residual when 13 is not squared: {visits} states, largest bound {limit:,}.')
+
+
+if __name__ == '__main__':
+    verify()
