@@ -21,6 +21,7 @@ def verify():
     assert states == 428
     assert Fraction(99, 50) * (1 - Fraction(1, 3**7)) > lower
     assert Fraction(93, 50) * (1 - Fraction(1, 3**18)) * (1 - Fraction(1, 3**4)) > Fraction(3673, 2000)
+    assert Fraction(199, 100) * (1 - Fraction(1, 3**27)) * (1 - Fraction(1, 3**5)) > lower
     print(f'Four-terminal power-of-three gap [{lower}, 2): {states} states.')
 
     five_power_gaps = (

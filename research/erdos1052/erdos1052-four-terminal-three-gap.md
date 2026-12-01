@@ -47,8 +47,8 @@ For every fixed \(k\), the exponents meeting this inequality have
 natural density \(1-\log_2(3673/2000)\).
 
 For either Fermat prime \(p=3,5\), direct return from the seed
-contributes at most \(p^5\) when transfer is supported on \(p\) and
-the seed has at most four simple roots. Indeed, write \(p=2^b+1\),
+contributes at most \(p^{r+1}\) when transfer is supported on \(p\)
+and the seed has at most \(r\) simple roots. Indeed, write \(p=2^b+1\),
 with \(b=1\) or 2. If \(p\mid 2^a+1\), its order forces \(a=bm\)
 with \(m\) odd. For each \(1\le j\le v_p(m)\), write
 \(Y=2^{bp^{j-1}}\). The factor \((Y^p+1)/(Y+1)\) divides
@@ -58,7 +58,7 @@ it has a prime divisor \(q\ne p\) that divides \(Y^p+1\) and does
 not divide \(Y+1\). Its order for 2 is \(2bp^j\), since the order
 divides \(2bp^j\) but does not divide \(bp^j\) or \(2bp^{j-1}\).
 The resulting \(q\) are distinct simple seed roots. Hence
-\(v_p(m)\le4\) and \(v_p(2^a+1)\le5\) by lifting again.
+\(v_p(m)\le r\) and \(v_p(2^a+1)\le r+1\) by lifting again.
 
 Consequently, one terminal's odd successor part \(x\) is at least
 \(3^{\lceil(u-k-5)/4\rceil}\), since all terminal anchors multiply
@@ -88,6 +88,18 @@ strictly below \(W\) and at least \(W(1-5^{-u})(1-1/x)\), with
 \(x\ge5^{\lceil(u-k-5)/4\rceil}\). The lower-bound comparisons are
 the same as in the unary proof, since increasing \(k\) and \(u\)
 together preserves the bound on \(x\) and improves \(1-5^{-u}\).
+
+At \(T=3^u\) with at most five terminals and interior return
+at most \(3^k\), the same argument gives the exclusion
+\[
+ W(1-3^{-u})(1-3^{-\lceil(u-k-6)/5\rceil})\ge1979/1000,
+ \qquad u>k+6.
+\]
+The deleted terminal has odd successor part at least
+\(3^{\lceil(u-k-6)/5\rceil}\), and the retained forest satisfies
+the four-terminal gap. For instance, \(u\ge k+27\) and
+\(W\ge199/100\) suffice, since the deleted terminal's odd part
+is at least \(3^5\).
 
 ## Powers of five and the position of 3
 
