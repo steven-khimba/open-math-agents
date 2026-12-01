@@ -611,6 +611,53 @@ bases at least \(2^{s+1}p^j+1\) for \(j=1,\ldots,k\).
 This bounds the remaining number of suppliers and their
 abundance even when a putative exponent is unbounded.
 
+### Amplification into the largest incoming prime
+
+Let a source component of the residual graph have dyadic
+cost \(C\), incoming product \(I>1\), and outgoing product
+\(O\). Let \(p\) be the largest prime divisor of \(I\) and
+put \(u=\omega(I)\), \(b=\Omega(I)\). Suppose that one of
+its vertices \(r^e\) supplies \(p\). Write \(s=v_2(e)\)
+and \(k=v_p(e)\).
+
+The \(u\) distinct prime divisors of \(I\) already occupy
+vertices of this component. None is one of the forced
+primes \(q_j>p\) above. The supplier \(r\) also cannot
+equal \(q_j\), since \(q_j\) divides \(r^e+1\). Thus at
+most \(C-\lvert\operatorname{supp}(I)\cup\{r\}\rvert\)
+forced primes can be internal. Write \(t\) for the
+positive excess of \(k\) over that bound, or zero when
+there is no excess. For \(t>0\), the external primes
+imply
+\[
+  2^{t(s+1)}p^{t(t+1)/2}<O<I/2^{C-1}\le p^b/2^{C-1}.
+\]
+The first inequality uses the smallest \(t\) possible
+indices in the primitive-factor bound. The second uses
+the component abundance \(2^C O/I<2\).
+In particular \(t(t+1)/2<b\). For squarefree \(I\) this
+gives
+\[
+  k\le C-u+\max\{j\in\mathbb Z_{\ge0}:j(j+1)/2<u\}.
+\]
+For a proper first component at a fixed transfer gap
+\(G\), the bound \(C\le\lfloor\log_2(G-1)\rfloor\) and
+\(u\le C\) make this uniform in \(G\). For instance, if
+\(C=u=3\), each supplier into the largest incoming
+prime has \(v_p(e)\le1\).
+
+The outgoing budget is shared by all suppliers. For each
+supplier \(r_i^{e_i}\), write \(s_i=v_2(e_i)\) and let
+\(t_i\) be its excess as above. If some \(t_i>0\), then
+\[
+  2^{\sum_i t_i(s_i+1)}p^{\sum_i t_i(t_i+1)/2}<O.
+\]
+A forced prime shared by two suppliers contributes at
+least twice to its valuation in \(O\), so the factors
+may be multiplied across suppliers. In particular with
+squarefree \(I\) and \(C=u\), all forced primes are
+external and \(\sum_i v_p(e_i)\le u-1\).
+
 ## The outgoing valuations determine the 2-adic cost
 
 By (1), $\log_2(w/D_w)<c_w<1+\log_2(w/D_w)$.
