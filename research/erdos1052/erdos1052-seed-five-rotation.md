@@ -7,7 +7,7 @@ unbounded family satisfying \(5P_1P_2P_3=2^a+1\), exactly one
 endpoint is \(13\bmod16\). The other two are either both
 \(1\bmod16\) or both \(9\bmod16\). In the latter case the three
 residues modulo 32 are \(29,25,25\), respectively. The charge
-cannot occur before reverse position 7.
+cannot occur before reverse position 11.
 
 The [charged layer count](erdos1052-charged-layer-count.md)
 forces \(a=2m\) for growing odd primes \(m\), and the three
@@ -141,21 +141,28 @@ giving fixed shift 47. The remaining pair of prefixes 163 and
 triple of prefixes 163, 15, 63 fails at 86 bits. These cases
 exhaust a first charge at bit 5.
 
-## A charge at the sixth bit
+## Charges at bits 6 through 10
 
 The verifier starts from the only remaining prefixes modulo 16,
-\((3,7,7)\) and \((3,15,15)\). It enumerates pure markers at
-bits 4 and 5, followed by one charge at bit 6. The parity of
+\((3,7,7)\) and \((3,15,15)\). For each candidate charge
+position it enumerates pure markers at bits 4 up to that position,
+where exactly one marked gap carries the charge. The parity of
 the markers is fixed by the low congruence, and the charge
 must carry an even gap by the small odd-charge certificate.
 Each step retains every allowable predecessor residue at
 each sieve prime. Once the charge is spent, two frozen arms
 are impossible as before.
 
-Six prefixes reach this stage. Five have one frozen arm, so
-the verifier applies the pair test to the remaining shifts.
-Those cases all fail by 62 bits. The only other prefix,
-\((339,31,63)\), fails the coupled triple test at 42 bits.
+With a frozen arm, the verifier applies the pair test to the
+remaining shifts. Other cases use the coupled triple test.
+
+| Charge position | Pair cases | Pair rejection by | Triple cases | Triple rejection by |
+| ---: | ---: | ---: | ---: | ---: |
+| 6 | 5 | 62 bits | 1 | 42 bits |
+| 7 | 7 | 47 bits | 1 | 142 bits |
+| 8 | 12 | 45 bits | 1 | 115 bits |
+| 9 | 14 | 48 bits | 5 | 135 bits |
+| 10 | 16 | 53 bits | 3 | 100 bits |
 
 Run `python3 erdos1052-seed-five-rotation.py` in this directory.
 The remaining unique-low-phase strata are open for one weighted

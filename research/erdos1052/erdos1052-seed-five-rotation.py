@@ -153,22 +153,23 @@ def triple_with_fixed_charge(charged, first_pure, second_pure, start, precision)
     raise AssertionError('The triple with a fixed charge survived.')
 
 
-def verify_charge_position(position, expected):
-    results = {}
+def verify_charge_position(position, pair_summary, triple_summary):
+    pair_results = []
+    triple_results = []
     for arms in sorted(first_charge_prefixes(position)):
-        shifts = tuple(arm.shift for arm in arms)
-        precision, peak = expected[shifts]
         frozen = [arm for arm in arms if is_frozen(arm)]
         if frozen:
             first, second = [arm for arm in arms if arm != frozen[0]]
-            result = pair_with_frozen_shift(frozen[0].shift, first, second, position + 1, precision)
+            pair_results.append(pair_with_frozen_shift(
+                frozen[0].shift, first, second, position + 1, pair_summary[1]))
         else:
-            result = triple_with_fixed_charge(*arms, position + 1, precision)
-        assert result == (precision, peak)
-        results[shifts] = result
-    assert results == expected
-    print(f'First charge at {position}: rejected all {len(results)} prefixes '
-          f'by {max(precision for precision, _ in results.values())} bits.', flush=True)
+            triple_results.append(triple_with_fixed_charge(
+                *arms, position + 1, triple_summary[1]))
+    for results, expected in ((pair_results, pair_summary), (triple_results, triple_summary)):
+        assert (len(results), max(depth for depth, _ in results),
+                max(peak for _, peak in results)) == expected
+    print(f'First charge at {position}: rejected all {len(pair_results) + len(triple_results)} '
+          f'prefixes by {max(pair_summary[1], triple_summary[1])} bits.', flush=True)
 
 
 def verify():
@@ -192,14 +193,14 @@ def verify():
         assert triple_with_fixed_charge(charged, x, y, start, precision) == (precision, peak)
         print(f'Charged prefix {charged.shift}, other prefixes {x.shift}/{y.shift}: '
               f'rejected at {precision} bits (peak {peak:,} states).', flush=True)
-    verify_charge_position(6, {
-        (327, 19, 23): (16, 3),
-        (327, 39, 67): (62, 32),
-        (339, 7, 23): (47, 45),
-        (339, 15, 79): (26, 5),
-        (339, 31, 63): (42, 10),
-        (339, 95, 127): (28, 11),
-    })
+    # Each tuple records the number of cases, deepest rejection and peak states.
+    for position, pair_summary, triple_summary in (
+            (6, (5, 62, 45), (1, 42, 10)),
+            (7, (7, 47, 29), (1, 142, 15238)),
+            (8, (12, 45, 23), (1, 115, 2545)),
+            (9, (14, 48, 33), (5, 135, 2805)),
+            (10, (16, 53, 42), (3, 100, 1223))):
+        verify_charge_position(position, pair_summary, triple_summary)
 
 
 if __name__ == '__main__':
