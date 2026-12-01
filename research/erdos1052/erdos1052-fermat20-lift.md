@@ -36,4 +36,4 @@ From (1), a prime \(z>1\) has the form \(1+j2^{20}\). The first six such integer
                  d\ge 2^{20}z+1
                   \ge 7{,}696{,}582{,}443{,}009.       \tag{2}
 \]
-These are necessary conditions only. They neither prove that a suitable \(z\) or \(d\) exists nor resolve Erdős 1052. The next analogous factor-based step would require an appropriate prime factor of \(F_{20}\); the cited table lists none, so the verified ladder stops here.
+These are necessary conditions only. They neither prove that a suitable \(z\) or \(d\) exists nor resolve Erdős 1052. The next single-stage step would require an appropriate factor of \(F_{20}\), which the cited table does not list. A later [jump-chain certificate](erdos1052-fermat-jump-chain.md) bypasses that stage and extends the necessary congruences further.
