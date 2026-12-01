@@ -140,6 +140,132 @@ carried at least the displayed weight.
 
 ### The integer budget between components
 
+For any directed cycle \(w_i=p_i^{e_i}\) of repeated
+origins, choose at least one immediate supplier from each
+group for its successor base \(p_{i+1}\). The suppliers
+can include the origin itself. Let \(h_i\) be the total
+valuation selected on edge \(i\), \(E_i=h_i\log p_{i+1}\)
+its weight, and
+\[
+ P=\prod_i p_i^{e_i-h_{i-1}} .
+\]
+This integer is the product of all incoming prime powers
+to the cycle that the chosen suppliers leave out. If
+\(\mathcal S\) is the set of chosen suppliers, then
+\[
+ \sum_{x\in\mathcal S}\frac{2}{x+1}\ge \frac1{P+1}.
+ \tag{*}
+\]
+In particular, if \(k=|\mathcal S|\) and each chosen
+supplier transfers a prime power of size at least \(T>1\),
+then \(T\le k(P+1)\).
+
+For the proof, retain the origin and exactly the simple
+ancestors of the selected suppliers, including the selected
+simple vertices. Write \(\mathcal J_i\) for the retained
+prime powers in group \(i\). Multiplying their successors
+and cancelling each retained simple prime through its
+unique supplier gives
+\[
+ K_i p_{i+1}^{h_i}=w_i\prod_{x\in\mathcal J_i}(1+1/x)
+\]
+for a positive integer \(K_i\); unselected factors are
+absorbed into \(K_i\). Over the cycle this gives
+\(\prod_i K_i=P\prod_{x\in\bigcup_i\mathcal J_i}(1+1/x)\),
+so the product of abundance factors is at least \(1+1/P\).
+In each group, assign every retained vertex to one chosen
+descendant, allowing assignment to itself. These classes
+are chains. A path from a prime power \(x\) toward its
+ancestors grows by at least the recurrence \(y\mapsto2y-1\).
+Here the steps follow odd factors of even successors.
+By telescoping, a class assigned to a supplier \(x\)
+has abundance at most \((x+1)/(x-1)\). Taking
+reciprocals and expanding the product bound
+\(\prod_x(1-2/(x+1))\ge1-\sum_x2/(x+1)\) proves (*).
+Each selected supplier transmitting a prime power at
+least \(T\) has \(x+1\ge2T\), proving the claim.
+
+If one supplier is chosen per edge of a cycle of length
+\(m\), this gives \(\min_i E_i\le\log P+\log(2m)\).
+Since \(E_i<\log w_i\), the identity
+\(\log w_{i+1}=E_i+(e_{i+1}-h_i)\log p_{i+1}\)
+propagates the bound around the cycle. Starting at the
+edge of least weight and adding each missed incoming
+contribution once gives
+\[
+ \max_i\log w_i\le 2\log P+\log(2m).
+\]
+In particular this bounds the cycle by the binary input
+when each edge's entire weight comes from one supplier,
+there are no additional edges between its vertices, and
+the cycle is a whole strongly connected component.
+In that case \(\log P\le\log D_{2^a}\) by the contracted
+graph bound.
+
+The same integer-product argument can use all internal
+targets of an entire strongly connected component at
+once. Suppose every origin in the component is at least
+\(T>1\), and choose all internal valuations supplied
+by physical rows \(x\ge T\). Let \(W_{<T}\) be the total
+logarithmic weight of internal transfers from rows
+below \(T\). The analogue of \(P\) is the external input
+product times \(\exp(W_{<T})\), since all selected internal
+factors cancel in the product. All retained rows are at
+least \(T\), including origins without a selected
+descendant. There are at most \(c_C=\sum_{w\in C}c_w\)
+retained rows, since every odd row has dyadic cost at
+least one. Thus \(1+1/P\le(1+1/T)^{c_C}\), which gives
+\(T+1\le c_C(P+1)\) by the reciprocal product inequality.
+As the external input product is at most \(D_{2^a}\),
+this yields the cut bound
+\[
+ W_{<T}\ge \log(T+1)-\log(2c_C)-\log D_{2^a}.
+\]
+This applies even when the component has several
+competing internal edges and several suppliers per target.
+
+### A cycle with concentrated transfers
+
+On a cycle of length \(m\), let \(F_0\) be the total
+logarithmic incoming weight other than the full transfers
+along the displayed cycle. Summing conservation over its
+origins shows \(F_0\) equals the sum of their log losses
+\(\log(w_i/D_{w_i})\) and the weights of their outgoing
+transfers outside the displayed edges. For any two origins
+on the cycle, the difference between their log sizes
+has absolute value at most \(F_0\). This follows by
+propagating \(L_{i+1}\le L_i+d_{i+1}\) in both directions
+around the cycle, with \(L_i=\log w_i\) and non-cycle
+incoming weights \(d_i\) summing to \(F_0\).
+
+Suppose all but \(M\) of the log weight along the displayed
+edges comes from \(k\) supplier rows. List their contributions
+as \(h_1\le\cdots\le h_k\), in logarithmic units. Retain the
+cycle origins and the simple ancestry of the selected rows
+with indices at least \(j\). The cancelled-product identity
+gives an abundance of at least \(1+1/P\), where
+\(\log P\le F_0+M+\sum_{i<j}h_i\). A selected row has
+successor at least \(2\exp(h_j)\), and its origin has
+log size at least \(h_j\). Hence every cycle origin has
+log size at least \(h_j-F_0\). The simple ancestry
+contributes at most \(2k\exp(-h_j)\) to the log abundance,
+by the same chain estimate as in (*). Including the
+origins bounds the total by \((2k+m)\exp(F_0-h_j)\).
+Since \(\log(1+1/P)\ge1/(P+1)\), we obtain
+\[
+ h_j\le 2F_0+M+\log(2(2k+m))+\sum_{i<j}h_i.
+\]
+Iterate this inequality and use the incoming balance
+at each origin. This gives
+\[
+ \max_i\log w_i\ll 2^k\bigl(1+F_0+M+\log(k+m)\bigr).
+\]
+The bound allows the prime bases to vary. It gives a
+polynomial bound in the remaining dyadic budget for
+bounded \(k\) and polynomially bounded \(F_0\) and \(M\).
+
+### The budget identity for a component
+
 In the contracted graph, multiply the odd prime powers
 on the edges from processed to unprocessed vertices.
 Initially this integer is $D_{2^a}$, and at the end it
