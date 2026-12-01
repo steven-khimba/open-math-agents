@@ -157,8 +157,11 @@ def verify_lone_sources(fixed, target, caps, width, least_exponent):
         result = len(searches), sum(visits for visits, _ in searches), max(bound for _, bound in searches)
         assert result == expected, (seed, result)
         verify_sixtyone_sources(seed, power, floor, first_return, occupied, abundance, capacity, rows, least_exponent)
+        verify_source_requires_sixtyone(seed, power, floor, first_return, occupied, abundance, capacity,
+                                       rows, least_exponent)
     print('The lone input 641² forces its singleton; the follow-on source of 205441 requires another seed.')
-    print('In either stage the source contains 5.')
+    print('In either stage the source contains both 5 and 61.')
+    verify_large_proper_sources(fixed, target, caps, width, successor, least_exponent)
 
 
 def verify_sixtyone_sources(seed, power, floor, first_return, fixed, target, caps, width, least_exponent):
@@ -197,6 +200,122 @@ def verify_sixtyone_sources(seed, power, floor, first_return, fixed, target, cap
     assert (count, visits, maximum) == expected_source[seed], (seed, count, visits, maximum)
     assert (complement_count, len(complement_results), sum(visits for visits, _ in complement_results),
             max(bound for _, bound in complement_results)) == (81, 76, 406, 31_922_907)
+
+
+def verify_source_requires_sixtyone(seed, power, floor, first_return, fixed, target, caps, width, least_exponent):
+    # In a two-row source the central seed cannot supply 5, so the
+    # source needs another row to raise the exponent on 5 above four.
+    assert seed % 5 == 1
+    inputs = Counter({seed: power, 5: 4})
+    input_product = seed**power * 5**4
+    caps = caps | {seed: 0, 5: 0}
+    floors = {5: 7, 17: 3, 19: 4, seed: floor}
+    common = dict(successor_coprime=1, least_exponent=least_exponent, residue_bound=True)
+    return_options = {}
+    if seed == SEED:
+        return_certificate = run_path(str(DIRECTORY / 'erdos1052-fermat-641-return-floors.py'))
+        return_options = dict(return_floors=return_certificate['verify'](),
+                              residue_return_floors=return_certificate['RESIDUE_FLOORS'])
+
+    sources = []
+    complements = []
+    complement_windows = 0
+    for size in range(3, width):
+        remaining = width - size
+        for output in SOURCE['output_windows'](input_product, size, target, caps):
+            emission = FACTOR(output)
+            if size <= 6:
+                result = SOURCE['exclude_rows'](size, inputs, emission, fixed.keys() | {61}, floors,
+                                                 (seed, first_return), **common, **return_options)
+                sources.append(result)
+                continue
+            complement_windows += 1
+            complement_inputs = Counter({61: 1}) + Counter({p: e for p, e in emission.items() if p not in fixed})
+            outside = fixed.keys() | {seed, 5}
+            if len(complement_inputs) > remaining or complement_inputs.keys() & outside:
+                continue
+            complement_outputs = Counter({p: e - emission[p] for p, e in caps.items() if e > emission[p]})
+            result = SOURCE['exclude_rows'](remaining, complement_inputs, complement_outputs, outside, floors,
+                                             **common)
+            complements.append(result)
+
+    stats = (len(sources), sum(visits for visits, _ in sources), max(bound for _, bound in sources),
+             complement_windows, len(complements), sum(visits for visits, _ in complements),
+             max(bound for _, bound in complements))
+    expected = {641: (40_207, 193_639, 575_192_512_577, 2_657, 2_611, 76_768, 12_875_846_368_345),
+                205_441: (20_078, 94_663, 254_274_759_655, 1_316, 1_270, 9_451, 173_939_865_740)}
+    assert stats == expected[seed], (seed, stats)
+    print(f'No source contains {seed} and 5 while omitting 61.', flush=True)
+    verify_small_all_seed_sources(seed, power, floor, first_return, fixed, caps, common, return_options)
+
+
+def verify_small_all_seed_sources(seed, power, floor, first_return, fixed, caps, common, return_options):
+    # Neither the central seed nor 61 can supply 5. This excludes
+    # three rows, and makes the additional row at width four a donor
+    # of at least three powers of 5.
+    assert seed % 5 == 61 % 5 == 1
+    donor_floor = 193**2
+    for candidate in range(2 * 5**3 - 1, donor_floor, 2 * 5**3):
+        if candidate % 4 == 1:
+            powers = FACTOR(candidate)
+            assert len(powers) != 1 or next(iter(powers.values())) == 1
+
+    introduced_by_square = (61**2 + 1) // 2
+    assert FACTOR(introduced_by_square) == {introduced_by_square: 1}
+    assert introduced_by_square % 5 == 1
+    # The sole added row cannot be this prime, so the successor of
+    # 61 squared, when present, leaves the component entirely.
+    inputs = Counter({seed: power, 5: 4, 61: 1})
+    input_product = seed**power * 5**4 * 61
+    caps = caps | {seed: 0, 5: 0, 61: 0}
+    expected = {(641, 2): (55, 63, 4_986_494), (641, 3): (14_635, 15_082, 16_164_807_112),
+                (205_441, 2): (27, 31, 545_229), (205_441, 3): (7_321, 7_512, 8_348_890_454)}
+    for minimum_61 in (2, 3):
+        limit = (ABUNDANCE(seed**floor) * ABUNDANCE(5**7)
+                 * ABUNDANCE(61**minimum_61) * ABUNDANCE(donor_floor))
+        floors = {5: 7, 17: 3, 19: 4, seed: floor, 61: minimum_61}
+        searches = []
+        for output in SOURCE['output_windows'](input_product, 4, limit, caps):
+            if minimum_61 == 2 and output % introduced_by_square:
+                continue
+            searches.append(SOURCE['exclude_rows'](4, inputs, FACTOR(output), fixed.keys(), floors,
+                                                   (seed, first_return), **common, **return_options))
+        stats = len(searches), sum(visits for visits, _ in searches), max(bound for _, bound in searches)
+        assert stats == expected[seed, minimum_61], (seed, minimum_61, stats)
+    print(f'A source with {seed}, 5 and 61 has at least five rows.', flush=True)
+
+
+def verify_large_proper_sources(fixed, target, caps, width, successor, least_exponent):
+    caps = caps | {SEED: 0, 5: 0, 61: 0}
+    input_product = SEED**2 * 5**4 * 61
+    outside = fixed.keys() | {SEED, 5, 61}
+    floors = {17: 3, 19: 4}
+    windows = SOURCE['output_windows']
+    expected = {1: (1_259, 526, 526, 0), 2: (2_514, 2_245, 2_245, 3_831_828),
+                3: (5_025, 5_001, 6_384, 8_475_071), 4: (10_046, 10_046, 22_485, 2_845_451_280),
+                5: (20_103, 20_103, 99_699, 124_549_198_555),
+                6: (40_213, 40_213, 654_133, 8_255_934_042_430)}
+    for remaining, stats in expected.items():
+        outputs = tuple(windows(input_product, width - remaining, target, caps))
+        after = windows(successor * 5**4 * 61, width - 1 - remaining, target / ABUNDANCE(SEED**2),
+                        caps | {successor: 0})
+        # Removing the singleton leaves the same complement ratio and
+        # only tightens its possible outgoing products and forbidden bases.
+        assert set(after) <= set(outputs)
+        searches = []
+        for output in outputs:
+            emission = FACTOR(output)
+            inputs = Counter({p: e for p, e in emission.items() if p not in fixed})
+            if len(inputs) > remaining or inputs.keys() & outside:
+                continue
+            outgoing = Counter({p: e - emission[p] for p, e in caps.items() if e > emission[p]})
+            searches.append(SOURCE['exclude_rows'](remaining, inputs, outgoing, outside, floors,
+                                                   successor_coprime=1, least_exponent=least_exponent,
+                                                   residue_bound=True))
+        replay = (len(outputs), len(searches), sum(visits for visits, _ in searches),
+                  max(bound for _, bound in searches))
+        assert replay == stats, (remaining, replay)
+    print('No proper all-seed source leaves six or fewer rows outside.', flush=True)
 
 
 if __name__ == '__main__':

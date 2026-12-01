@@ -549,3 +549,36 @@ each central seed. For the other source sizes the ordered replay
 excludes 5,886 targets in 34,486 states for central seed 641, and
 2,893 targets in 11,573 states for central seed 205441. Therefore
 5 belongs to the source component in either stage.
+
+The source must also contain 61. If it contained only the central
+seed and 5, the central seed could not supply any factor of 5, so
+the source would have too few incoming factors for the required
+exponent on 5. For source sizes three through six, the residue and
+return bounds allow the exact ordered replay to exclude 40,207
+targets when the central seed is 641 and 20,078 when it is 205441.
+For larger proper sources of that input type, the complement
+replay rejects all 2,657 and 1,316 windows respectively. Hence all
+three seeded bases are in the same source component, after removing
+the possible 641 singleton.
+
+Such a component has at least five rows. Neither the central seed
+nor 61 can supply 5, so with only four rows the fourth must supply
+at least three factors of 5. It has value at least \(193^2\), as the
+verifier checks by enumerating the smaller repeated powers with the
+necessary residue. If 61 has exponent two, its successor is the
+prime 1861. That prime also cannot supply 5, so in the four-row
+case it must occur in the outgoing product. With larger exponent
+on 61, its contribution is bounded by the abundance of \(61^3\).
+The resulting windows for size four are all excluded by the
+ordered replay.
+
+At the other end, the source cannot be proper and leave at most
+six rows outside. The ordered complement replay rules out all
+79,160 possible outgoing products in this range. After the
+possible 641 singleton, the new output windows are subsets of the
+same windows for a fixed complement size, and the complement has
+the same abundance target and an additional forbidden base. The
+same replay therefore applies. At this stage the source must
+either be the entire component under consideration or have size
+five through seven before a singleton, or five through six after
+one.
