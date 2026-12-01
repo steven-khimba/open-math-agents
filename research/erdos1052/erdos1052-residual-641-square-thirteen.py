@@ -138,7 +138,10 @@ def verify_open_pair_cuts(survivors, primes, factor, search):
                            floors | {5: 4}, modulus) < target
     result = search(occupied | {5: 3}, floors, factor, first_exponent)
     assert result == (15, 1134), result
-    survivors[61] = occupied | {5: 2}, floors
+    occupied = occupied | {5: 2}
+    assert TWO_SIMPLE['incoming_for'](occupied, factor)[7] >= 1
+    assert TWO_SIMPLE['incoming_for'](occupied | {7: 2}, factor)[5] > occupied[5]
+    survivors[61] = occupied, floors | {7: 4}
     print('Pair (13, 61) requires 5 squared. The exponent-three replay took 15 states.')
 
     # For every odd multiple of three the odd successor of 641 cubed divides
@@ -164,7 +167,36 @@ def verify_open_pair_cuts(survivors, primes, factor, search):
     occupied = occupied | {5: 2}
     assert TWO_SIMPLE['incoming_for'](occupied | {7: 2}, factor)[5] > occupied[5]
     survivors[41] = occupied, floors | {7: 4}
-    print('Pair (13, 41) requires 5 squared and 7 to an even exponent at least four.')
+    print('Pairs (13, 41) and (13, 61) require 5 squared and a multiple of four on 7.')
+
+    five_power_replays = {
+        29: {5: (5001, 41_291_680_620), 6: (122, 42_667)},
+        37: {4: (483, 87_809_904), 5: (191, 41_131_450), 6: (97, 1_312_619),
+             7: (775, 8_069_447_099), 8: (545, 3_277_708_597),
+             10: (120, 2_789_602), 11: (212, 262_660_902), 12: (178, 149_461_044),
+             13: (164, 141_533_501)},
+    }
+    for second, cases in five_power_replays.items():
+        occupied, floors = survivors[second]
+        for exponent, expected in cases.items():
+            result = search(occupied | {5: exponent}, floors, factor, first_exponent)
+            assert result == expected, (second, exponent, result)
+        print(f'Pair (13, {second}) excludes these exponents of 5: {tuple(cases)}.')
+
+    occupied, floors = survivors[37]
+    assert 5 not in occupied and TWO_SIMPLE['incoming_for'](occupied, factor)[5] == 3
+    assert TWO_SIMPLE['incoming_for'](occupied | {5: 9}, factor)[3] > occupied[3]
+    result = search(occupied, floors, factor, first_exponent, relaxed_row=(5, 14))
+    assert result == (3727, 29_006_418_872), result
+    occupied = occupied | {5: 3}
+    incoming = TWO_SIMPLE['incoming_for'](occupied, factor)
+    target = TARGET / prod(ABUNDANCE(p**e) for p, e in occupied.items())
+    modulus = prod(p for p in (3, 5, 13) if p in occupied and incoming[p] == occupied[p])
+    assert 11 not in occupied and first_exponent(11, max(floors.get(11, 2), incoming[11]), modulus) == 2
+    assert remaining_upper(19 - len(occupied), primes, incoming, occupied,
+                           floors | {11: 3}, modulus) < target
+    survivors[37] = occupied | {11: 2}, floors
+    print('Pair (13, 37) requires 5 cubed and 11 squared.')
 
 
 if __name__ == '__main__':

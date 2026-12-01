@@ -307,4 +307,17 @@ interval with these two divisors. The ordered replay excludes
 this relaxation in 74 states, with largest next-value bound
 63,004. The remaining case therefore uses \(5^2\). The odd successor
 of \(7^2\) would supply \(5^2\) in addition to the 5 from the simple
-row 13, so the mandatory base 7 has even exponent at least four.
+row 13. In both pairs with \(5^2\) fixed, 7 is mandatory and its
+exponent is divisible by four. Any exponent congruent to two modulo
+four has an odd successor divisible by the odd successor of \(7^2\).
+
+For second simple row 29 the exact replays exclude exponents 5
+and 6 on base 5. For second simple row 37, the input ledger already
+requires exponent at least three. The exact replays exclude exponents
+4 through 8 and 10 through 13. Exponent nine overfills 3. Reserving
+base 5, omitting its outgoing factors, and using the interval between
+1 and \(A(5^{14})\) excludes all exponents at least 14 in 3,727
+states, with largest bound 29,006,418,872. Thus \(5^3\) is mandatory
+for this second simple row. With this power frozen, excluding
+\(11^2\) from the optimistic abundance cap puts the cap below the
+target, forcing \(11^2\) as well.
