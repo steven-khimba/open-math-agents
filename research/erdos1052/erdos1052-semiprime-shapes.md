@@ -150,7 +150,7 @@ holds with no restriction on the terminal count. A quantitative
 primitive-root theorem gives the stronger asymptotic estimate
 \[
  \tau(m)\ll J\,(1+\omega(m))\bigl(\log(2+\omega(m))\bigr)^2
- \ll J\,\log(2J)\bigl(\log\log(4J)\bigr)^2 ,
+ \ll J\,\log(2J)\,\log\log(4J),
  \qquad J=\Omega(D).
 \]
 
@@ -209,9 +209,37 @@ Taking \(X\) a sufficiently large constant times
 \((1+\omega(m))(\log(2+\omega(m)))^2\) gives more
 auxiliary primes than the number of prime divisors of
 \(m\). Choose one absent prime and use (5) with
-\(v_p(m)=0\). Finally, each squarefree divisor of \(m\)
-spends transfer by (1), so \(2^{\omega(m)}\le J\).
-This proves the second asymptotic estimate.
+\(v_p(m)=0\).
+
+To bound the rank \(r=\omega(m)\), put \(e_p=v_p(m)\)
+for \(p\mid m\). The difference between the counts
+of positive and negative divisor layers is
+\(\prod_{p\mid m}(1-e_p)\). Indeed, each exponent
+coordinate contributes one positive choice at zero
+and \(e_p\) negative choices at positive exponent.
+Every positive layer spends transfer. If \(T>4J\),
+the positive count
+\(\bigl(T+\prod_{p\mid m}(1-e_p)\bigr)/2\) can be at
+most \(J\) only if \(r\) is odd, every \(e_p\ge2\), and
+\[
+ \prod_{p\mid m}\left(1-\frac2{e_p+1}\right)
+ \ge 1-\frac{2J}{T} >\frac12 .
+\]
+Taking logarithms also gives
+\(\sum_{p\mid m}1/(e_p+1)\le -\tfrac12\log(1-2J/T)\).
+In particular the sum is at most \((\log 2)/2\),
+so the arithmetic–geometric mean inequality gives
+\(T\ge(2r/\log 2)^r\). The earlier bound
+\(T\ll J^{3/2}\) now gives
+\(r\ll\log(2J)/\log\log(4J)\). Substituting in
+the first estimate yields the second. If \(T\le4J\),
+the second estimate holds directly.
+
+Equation (5) also forces \(v_p(m)\) to tend to infinity
+at every fixed auxiliary prime in any family where
+\(T/J\) tends to infinity. In particular any family
+in which the valuation at one such prime is bounded
+has a linear divisor-count bound.
 
 ## Pointwise shapes when \(\Omega(D)=2\)
 
