@@ -158,8 +158,10 @@ necessary conditions for a completion of this binary closure.
 At the larger catalogue bound, a replay over all second
 components initially leaves 20 possibilities after 67, 30
 after 73, and four after 121. The segmented replay below
-excludes eight more after 67 and three more after 73. The
-remaining 12 and 27 possibilities have maxima 2017 and 1453.
+excludes eleven after 67 and five after 73. The
+five-repeated-base bound below excludes another three
+after 67. The remaining six and 25 possibilities have
+maxima 1681 and 1321.
 
 The third-component replay initially leaves 25 triples
 after 121. A strengthened segmented replay uses the
@@ -171,7 +173,7 @@ and \((121,157,1753)\) with larger numerical caps. This leaves
 eight triples after 121. The possible third components after
 157 are 1093, 1153, 1201, 1213, 1237 and 1321. After 241 the
 third component is 361 or 397. Across all three
-first components there are 41 surviving two-component prefixes.
+first components there are 33 surviving two-component prefixes.
 
 The segmented replay extends generic candidate enumeration
 beyond the catalogue using an exact segmented prime sieve
@@ -184,8 +186,9 @@ to be reachable from one. The replay checks those conditions
 through the known edges and remaining incoming valuations.
 It keeps viable branches open at the generic cap of
 20,000,000 or the separate factorisation cap of 50,000,000,000.
-The larger replay uses caps of 200,000,000 and
-500,000,000,000 respectively. When the remaining slots all
+The larger replay after 67 and 73 uses caps of 100,000,000
+and 1,000,000,000,000. After 121 it uses 200,000,000 and
+500,000,000,000. When the remaining slots all
 have forced bases, even larger candidates can be checked
 exactly by dividing their successors by the known bases.
 
@@ -334,6 +337,33 @@ simple ancestors gives the same interval check as above,
 with both fixed terminals kept. All eight intervals exhaust
 after a total of 725 states over the possible deletion counts.
 Therefore \((121,157)\) requires at least seven repeated bases.
+
+The triple \((121,241,361)\) also needs seven repeated bases.
+Exactly six would fix the support at \(11,19,37,61,109,181\).
+The replay excludes exponent valuations zero through three
+at 181. In particular valuation one forces the simple chain
+from 16381 to 8191, whose last vertex alone has dyadic cost
+13. The other excluded valuations force 7, 1777, or 17.
+The admissible repeated powers cannot supply 109. Deleting a
+simple supplier of at least six copies of 109 and its simple
+ancestors reduces the case to 286 simple-forest states, all
+excluded.
+
+## A fifth repeated base when the least component is 67
+
+The first successor is \(68=4\cdot17\), so 17 is repeated.
+The second component 1681 forces two more repeated bases,
+41 and 29. Each other second component left by the original
+segmented replay is simple and forces one further repeated
+base below itself. If there are exactly four repeated bases,
+this fixes the support together with 17, 37 and 109. The
+forced successors give minimum exponents 8, 8 and 32 at
+those three bases. For example, an exponent of dyadic
+valuation two at 17 forces 41761, whose simple successor
+would supply 7. The replay bounds the fourth power by its
+least admissible value and checks the resulting abundance
+interval with the first two simple components fixed. Across
+the eleven simple second components it exhausts 313 states.
 
 Write the 61 component as \(61^b\). The four components at
 \(11,37,61,109\) each have dyadic cost one. The 37 and 109

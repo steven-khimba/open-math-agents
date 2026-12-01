@@ -24,6 +24,8 @@ SEGMENTED_EXCLUSIONS = (
     (67, 2083), (67, 2137), (67, 2251), (67, 2293), (67, 2593), (67, 2707),
     (67, 2797), (67, 2803), (73, 1621), (73, 1657), (73, 1681),
 )
+LARGE_SEGMENT_EXCLUSIONS = ((67, 1873), (67, 1933), (67, 2017), (73, 1381), (73, 1453))
+FIVE_REPEAT_EXCLUSIONS = ((67, 1723), (67, 1753), (67, 1801))
 SEGMENTED_EXCLUSIONS_AFTER_121 = (
     (121, 157, 1297), (121, 157, 1381), (121, 157, 1453), (121, 157, 1657), (121, 157, 1681),
     (121, 157, 1873), (121, 193, 541), (121, 193, 673), (121, 241, 421), (121, 241, 457),
@@ -138,6 +140,25 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
     assert residual["SMALL_SIMPLE_LIMIT"] < limit <= factor_limit
     assert len(MINIMUM_EXPONENTS) <= minimum_repeated <= cost
 
+    if segment_limit is not None:
+        trial_primes = (2, *primes_below(isqrt(factor_limit) + 1))
+
+        @cache
+        def exact_factors(value):
+            assert 0 < value <= factor_limit
+            factors = {}
+            for prime in trial_primes:
+                if prime * prime > value:
+                    break
+                while value % prime == 0:
+                    factors[prime] = factors.get(prime, 0) + 1
+                    value //= prime
+            if value > 1:
+                factors[value] = factors.get(value, 0) + 1
+            return factors
+    else:
+        exact_factors = factor_counts
+
     def allows_atom(value):
         # A strongly connected graph has no vertex with a purely dyadic successor.
         return value % 2 == 1 and avoids_reserved(value) and (not require_strong or bool(value & (value + 1)))
@@ -151,7 +172,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
     def successors(atom):
         if atom in restricted_successors:
             return restricted_successors[atom]
-        return factor_counts((atom.value + 1) >> atom.cost)
+        return exact_factors((atom.value + 1) >> atom.cost)
 
     def supported_atom(value, required, used):
         """Test a large atom when every remaining base is already known."""
@@ -301,7 +322,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
         assert value <= factor_limit
         if not allows_atom(value):
             return None
-        factorisation = factor_counts(value)
+        factorisation = exact_factors(value)
         if len(factorisation) != 1:
             return None
         base, exponent = next(iter(factorisation.items()))
@@ -518,11 +539,25 @@ def main():
     firsts = residual["check_least_component"](primes_below, factor_counts)
     if argv[1:2] == ["--segmented-prefixes"]:
         verify_strong_connectivity(residual)
-        starts = tuple(tuple(map(int, prefix.split(","))) for prefix in argv[2:]) or SEGMENTED_EXCLUSIONS
-        assert all(start in SEGMENTED_EXCLUSIONS for start in starts), starts
-        assert not verify_prefixes(starts, residual, primes_below, factor_counts, 1_500_000,
-                                   segment_limit=SEGMENT_LIMIT, factor_limit=SEGMENT_FACTOR_LIMIT,
-                                   require_strong=True)
+        exclusions = SEGMENTED_EXCLUSIONS + LARGE_SEGMENT_EXCLUSIONS + FIVE_REPEAT_EXCLUSIONS
+        starts = tuple(tuple(map(int, prefix.split(","))) for prefix in argv[2:]) or exclusions
+        assert all(start in exclusions for start in starts), starts
+        for batch, segment_cap, factor_cap in (
+            (SEGMENTED_EXCLUSIONS, SEGMENT_LIMIT, SEGMENT_FACTOR_LIMIT),
+            (LARGE_SEGMENT_EXCLUSIONS, 100_000_000, 1_000_000_000_000),
+        ):
+            selected = [start for start in starts if start in batch]
+            if selected:
+                assert not verify_prefixes(selected, residual, primes_below, factor_counts, 1_500_000,
+                                           segment_limit=segment_cap, factor_limit=factor_cap,
+                                           require_strong=True)
+        strengthened = [start for start in starts if start in FIVE_REPEAT_EXCLUSIONS]
+        if strengthened:
+            pure = run_path(str(directory / "erdos1052-pure-forest-gap.py"))
+            residual["check_fifth_base_after_67"](pure["could_be_prime"], factor_counts)
+            assert not verify_prefixes(strengthened, residual, primes_below, factor_counts, 1_500_000,
+                                       segment_limit=100_000_000, factor_limit=1_000_000_000_000,
+                                       require_strong=True, minimum_repeated=5)
         return
     survivors = verify_prefixes(firsts, residual, primes_below, factor_counts, PREFIX_LIMIT)
     assert tuple(survivors) == (67, 73, 121, 157)

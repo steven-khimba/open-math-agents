@@ -4,7 +4,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import cache
 from itertools import combinations, product
-from math import lcm, prod
+from math import gcd, lcm, prod
 from pathlib import Path
 from runpy import run_path
 
@@ -473,6 +473,87 @@ def check_seventh_base_after_121_157(could_be_prime, factor_counts):
           f"({checked} simple-forest states and the segmented replay).")
 
 
+def check_seventh_base_after_121_241_361(could_be_prime, factor_counts):
+    """Exclude exactly six repeated bases for the third component 361."""
+    assert 121 == 11**2 and 122 == 2 * 61
+    assert factor_counts(241) == {241: 1} and factor_counts(242) == {2: 1, 11: 2}
+    assert 361 == 19**2 and factor_counts(362) == {2: 1, 181: 1} and 121 < 181 < 241
+    # The six bases would be 11, 19, 37, 61, 109, 181. These forced
+    # successors supplement the low-valuation checks already run above.
+    assert 37**3 + 1 == 2 * 19 * 31 * 43
+    assert (181 + 1) % 7 == 0
+    assert factor_counts(181**2 + 1) == {2: 1, 16381: 1}
+    assert factor_counts(16382) == {2: 1, 8191: 1} and twos(8192) > COST
+    for valuation, prime in ((2, 1777), (3, 17)):
+        assert factor_counts(prime) == {prime: 1}
+        assert pow(181, 1 << valuation, prime) == prime - 1
+        assert not avoids_reserved(prime)
+
+    # At least 31 copies of 109 are needed internally. None of the
+    # repeated components can provide any in its admissible phase.
+    reserved_product = prod(RESERVED)
+    for base, step in ((37, 1), (61, 1), (181, 16)):
+        period = lcm(step, 108, 12)
+        assert not any(pow(base, exponent, 109) == 108
+                       and avoids_reserved(pow(base, exponent, reserved_product))
+                       for exponent in range(0, period, step))
+    assert 122 % 109 and 362 % 109
+
+    target = TARGET / (Fraction(122, 121) * Fraction(362, 361))
+    repeated_powers = (37**5, 61**4, 109**32, 181**16)
+    repeated_upper = prod(Fraction(w + 1, w) for w in repeated_powers)
+    horizon = 2 * 109**6 - 1
+
+    def allowed(p):
+        return p > 361 and p % 3 == 1 and (p + 1) % 11 != 0 and avoids_reserved(p) and could_be_prime(p)
+
+    # Remove a simple supplier of at least six copies of 109 and its
+    # simple ancestors. The fixed terminal 241 remains in the forest.
+    checked = 0
+    for removed in range(1, 6):
+        loss = Fraction(horizon + 1, horizon)**removed
+        scans, possible = forest_interval((19, 37, 61, 109, 181), target / (repeated_upper * loss),
+                                           target, 6 - removed, set(), allowed, simple_prefix=(241,))
+        checked += scans
+        assert not possible, removed
+    print(f"The prefix (121, 241, 361) requires at least seven repeated bases ({checked} simple-forest states).")
+
+
+def check_fifth_base_after_67(could_be_prime, factor_counts):
+    """Use the surviving second components to exclude exactly four repeated bases."""
+    verify_extra_successors(factor_counts)
+    assert factor_counts(68) == {2: 2, 17: 1}
+    assert 17 % 3 == 2 and pow(17, 2, 5) == 4
+    assert factor_counts(17**4 + 1) == {2: 1, 41761: 1} and (41761 + 1) % 7 == 0
+    assert factor_counts(1681) == {41: 2} and factor_counts(1682) == {2: 1, 29: 2}
+    assert 17 < 67 and 29 < 67
+    assert 11 % 3 == 2 and factor_counts(11**2 + 1) == {2: 1, 61: 1} and 61 < 67
+    assert factor_counts(11**4 + 1) == {2: 1, 7321: 1} and (7321 + 1) % 7 == 0
+    reserved_product = prod(RESERVED)
+
+    def allowed(p):
+        return p % 3 == 1 and gcd(p * (p + 1), reserved_product) == 1 and could_be_prime(p)
+
+    checked = 0
+    for second in (1531, 1597, 1621, 1627, 1657, 1723, 1753, 1801, 1873, 1933, 2017):
+        assert factor_counts(second) == {second: 1}
+        extra = set(factor_counts(second + 1)) - {2, 17, 37, 109}
+        base, = extra
+        assert base < second and base not in {19, 67, 89, 10529, 41, 97, 1601, 41761}
+        power = base**(8 if base == 11 else 2)
+        while power <= second or not avoids_reserved(power):
+            power *= base
+        # If there were exactly four repeated bases, the support would be
+        # 17, 37, 109 and base. The forbidden phases and forced successors
+        # give the following bounds on the first three exponents.
+        repeated_upper = prod(Fraction(w + 1, w) for w in (17**8, 37**8, 109**32, power))
+        states, possible = forest_interval((17, 37, 109, base), TARGET / repeated_upper, TARGET, 8,
+                                           set(), allowed, simple_prefix=(67, second))
+        checked += states
+        assert not possible, second
+    print(f"A least component of 67 requires at least five repeated bases ({checked} simple-forest states).")
+
+
 def main():
     directory = Path(__file__).parent
     binary = run_path(str(directory / "erdos1052-small-binary-transfer.py"))
@@ -489,6 +570,8 @@ def main():
     check_extra_bases_after_121(pure["could_be_prime"], binary["factor_counts"])
     verify_supply_after_121()
     check_seventh_base_after_121_157(pure["could_be_prime"], binary["factor_counts"])
+    check_seventh_base_after_121_241_361(pure["could_be_prime"], binary["factor_counts"])
+    check_fifth_base_after_67(pure["could_be_prime"], binary["factor_counts"])
     print("Any completion at D=4033 needs at least four repeated odd primes.")
     print("Beyond 37 and 109, one repeated base is below 15,000 and another is below 10^10.")
 

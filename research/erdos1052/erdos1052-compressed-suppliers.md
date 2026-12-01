@@ -252,6 +252,15 @@ remainder, its incoming product \(I\) satisfies \(I>N/H\),
 so the product of frontier blocks bypassing it is
 \(F/I<H/2^s\).
 
+For squarefree \(D\), the first component in any
+topological ordering has dyadic cost at least two. Cost
+one would give a single vertex of value \(w=I\), with
+its full incoming product supplied by the binary transfer.
+Such a vertex is repeated after binary closure, which would
+make \(I\) a proper prime power dividing \(D\).
+Consequently \(s_i\ge i+1\) for \(i\ge1\), and the gap bound
+improves to \(G\ge 2^{h+1}-3\).
+
 ## The outgoing valuations determine the 2-adic cost
 
 By (1), $\log_2(w/D_w)<c_w<1+\log_2(w/D_w)$.
