@@ -159,9 +159,10 @@ At the larger catalogue bound, a replay over all second
 components initially leaves 20 possibilities after 67, 30
 after 73, and four after 121. The segmented replay below
 excludes eleven after 67 and six after 73. The
-five-repeated-base bounds below exclude another six after
-67 and also \((73,1297)\). The remaining three and 23
-possibilities have maxima 1621 and 1237.
+five-repeated-base bounds below exclude another eight
+after 67 and also \((73,1297)\). After 67 only 1531
+remains. There are 23 possibilities after 73, with
+maximum 1237.
 
 The third-component replay initially leaves 25 triples
 after 121. A strengthened segmented replay uses the
@@ -173,7 +174,7 @@ and \((121,157,1753)\) with larger numerical caps. This leaves
 eight triples after 121. The possible third components after
 157 are 1093, 1153, 1201, 1213, 1237 and 1321. After 241 the
 third component is 361 or 397. Across all three
-first components there are 28 surviving two-component prefixes.
+first components there are 26 surviving two-component prefixes.
 
 The segmented replay extends generic candidate enumeration
 beyond the catalogue using an exact segmented prime sieve
@@ -368,6 +369,23 @@ are 2797, 2857, 2917, 3061, 3481, 3517, 3721, 3733, 4057,
 4177, 4513 and 4933. After 397 they are 1657, 1681, 1753,
 2293, 2557 and 2917.
 
+The [eight-base replay](erdos1052-residual-4033-eighth-361.py)
+excludes exactly seven repeated bases after
+\((121,241,361)\). It first bounds the seventh base below
+100000, then uses the fourth-component list and the
+[primitive-factor bound](erdos1052-compressed-suppliers.md#large-returns-force-non-supplying-vertices).
+The latter forces a large simple supplier of 109 even if
+the seventh repeated base also supplies 109. Deleting the
+large supplier and its simple ancestors leaves a finite
+forest enumeration. Only two support cases survive the
+successor checks, both with fourth component 4513. An
+exact split at exponent two for base 181 rules out both.
+
+After \((121,157)\), the fourth-component replay also
+bounds the branches with third component 1153, 1201, 1213,
+1237 and 1321. It leaves 13, six, six, three and three
+fourth components respectively.
+
 ## A fifth repeated base when the least component is 67
 
 The first successor is \(68=4\cdot17\), so 17 is repeated.
@@ -533,5 +551,7 @@ python3 erdos1052-residual-4033-prefix.py --third-after-121
 python3 erdos1052-residual-4033-prefix.py --segmented-prefixes
 python3 erdos1052-residual-4033-prefix.py --segmented-after-121
 python3 erdos1052-residual-4033-prefix.py --fourth-after-121-241
+python3 erdos1052-residual-4033-prefix.py --fourth-after-121-157
 python3 erdos1052-residual-4033-seventh-397.py
+python3 erdos1052-residual-4033-eighth-361.py
 ~~~

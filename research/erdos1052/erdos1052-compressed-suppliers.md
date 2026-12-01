@@ -394,9 +394,73 @@ exponent. The vertex at \(q\equiv1\pmod4\) must supply
 \(p\), forcing an odd exponent as well. With both
 exponents at least three, one factor in
 \((p^{e-1}-q)(q^{f-1}-p)=pq+1\) already exceeds the
-right side. Only the three-vertex case remains. In
-particular a squarefree gap-nine transfer with at least
-four prime factors has a strongly connected residual graph.
+right side. Only the three-vertex case remains.
+
+For prime \(D=p\), suppose the source has only one
+repeated base. Its vertices are \(p^e\) and two simple
+primes. Both simple primes exceed \(p\) since each
+vertex has abundance below the source abundance
+\(1+1/p\).
+
+The exponent \(e\) is even since the first vertex costs one.
+If \(e\ge4\), the two simple primes must return at least
+three copies of \(p\). Either both supply \(p\), in which
+case their values are bounded below by \(2p-1\) and
+\(2p^2-1\), or just one does, giving lower bounds
+\(2p^3-1\) and \(p+2\). In either case these two upper
+abundance factors times \(1+p^{-4}\) fall below \(1+1/p\)
+for \(p\ge23\).
+
+For \(e=2\), the odd part of \(p^2+1\) is too small to
+contain both greater primes. Strong connectivity therefore
+forces a path from \(p^2\) through one simple prime \(q\)
+to the other \(r\), then back to \(p\). In particular
+\(q\ge4p-3\) and \(r\ge2p-1\). Their abundance times
+\(1+p^{-2}\) again falls below \(1+1/p\) for \(p\ge23\).
+This excludes a prime-transfer split with just one repeated
+base in the source. Squarefree gap-nine transfers with
+at least four prime factors also have no split.
+
+In the remaining three-vertex case every value exceeds
+\(D\), the second exceeds \(2D\), and the third exceeds
+\(3D\). More generally, if a component of abundance
+\(1+1/I\) has at least two vertices ordered by value, its
+\(j\)-th value exceeds \(jI\). For \(j\ge2\), otherwise
+the first \(j\) factors alone have abundance at least
+\((1+1/(jI))^j>1+1/I\). The first bound follows because
+the other factors each exceed one. The gap-nine source
+contains a transfer prime congruent
+to \(3\bmod4\), because \(D\equiv3\pmod4\). It must
+receive an internal supply. A supplier has odd exponent
+because \(-1\) is a quadratic nonresidue at that target,
+and must have base \(1\bmod4\) because its cost is one.
+If \(D\) has three prime factors, these observations
+force exactly one base congruent to \(3\bmod4\).
+
+## Large returns force non-supplying vertices
+
+Suppose distinct odd primes \(p,r\) satisfy
+\(p\mid r^e+1\). Put \(s=v_2(e)\), \(k=v_p(e)\),
+and \(d=\operatorname{ord}_p(r)/2\). Since \(e/d\) is
+odd and \(p\nmid d\), lifting the exponent gives
+\[
+ v_p(r^e+1)=v_p(r^d+1)+k .
+\]
+For each \(1\le j\le k\), [Zsigmondy's theorem](https://doi.org/10.1007/BF01692444)
+gives a prime \(q_j\) with
+\(\operatorname{ord}_{q_j}(r)=2^{s+1}p^j\).
+It divides \(r^{2^s p^j}+1\), hence also \(r^e+1\).
+The primes \(q_j\) are distinct, and each is
+\(1\bmod 2^{s+1}p^j\). In particular none of the
+corresponding prime powers can supply \(p\), since
+\(q_j^a+1\equiv2\pmod p\) for every positive \(a\).
+
+Thus a supplier returning \(k\) units beyond its baseline
+\(v_p(r^d+1)\) forces at least \(k\) other vertices
+that cannot supply \(p\). Those vertices have distinct
+bases at least \(2^{s+1}p^j+1\) for \(j=1,\ldots,k\).
+This bounds the remaining number of suppliers and their
+abundance even when a putative exponent is unbounded.
 
 ## The outgoing valuations determine the 2-adic cost
 
