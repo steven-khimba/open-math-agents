@@ -43,3 +43,9 @@ This form keeps the grid term 1 explicitly because delta_r*2^b can be less than 
 For L = log₂ b, taking K = floor(L − 2 log₂ L + 1) gives 2^K <= 2b/L² and 2b/(K 2^(K−1)) >= 2L²/(L+1). The corresponding proportion tends to zero, and its reciprocal sum over all dyadic blocks converges. This remains an exceptional-set result, and a uniform bound requires further information about the exceptional transfers.
 
 The residual supplier step and the grid bounds were independently checked. The proof assumes the binary-group decomposition and its valuation balance as stated in the existing transfer analysis.
+
+## When the supplier has even exponent
+
+Suppose the high-cost simple row is the prime q, with v₂(q+1) at least two, and its residual supplier is w=p^e. If e is even, w is an odd square, so (w+1)/2 is 1 modulo 4. The simple base q is 3 modulo 4 and its incoming valuation is exactly one. Hence (w+1)/2 has another prime factor r congruent to 3 modulo 4, occurring to an odd exponent. The prime r differs from q and p. It is also a residual base: if repeated this is part of the transfer decomposition, and if simple its supplier w lies in the residual group. Thus an even-exponent supplier forces a third residual row. Its size is not controlled by this congruence, so the two-row density cover remains the applicable general bound.
+
+A third row cannot be required from residual balance alone in the odd-exponent supplier case. For T=27, the residual rows 7 and 27 have exact valuation balance: 3³ enters from T, 27 supplies 7, and 7 sends no odd factor. Their total cost is five and their abundance is (8/7)(28/27)=32/27. The transfer 27 is excluded by a separate global search, so this is a residual-ledger model rather than a unitary perfect number.
