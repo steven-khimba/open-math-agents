@@ -142,17 +142,14 @@ transfer support.
 
 ## Near-linear divisor counts from auxiliary primes
 
-For \(k\ge4\), the elementary bound
+For \(k\ge4\), two elementary bounds hold without a
+terminal cap. Writing \(J=\Omega(D)\), they are
 \[
- \tau(m)\le31\,\Omega(D)^{12/11}
+ \tau(m)\le31\,J^{12/11},
+ \qquad \tau(m)\ll J\log(2J).
 \]
-holds with no restriction on the terminal count. A quantitative
-primitive-root theorem gives the stronger asymptotic estimate
-\[
- \tau(m)\ll J\,(1+\omega(m))\bigl(\log(2+\omega(m))\bigr)^2
- \ll J\,\log(2J)\,\log\log(4J),
- \qquad J=\Omega(D).
-\]
+The first has the explicit constant 31. The second uses
+the least omitted odd prime and the positive layer count.
 
 Let \(T=\tau(m)\). Fix a prime \(p>7\) for which at least
 one of \(3,5,7\) is a primitive root, and call that base \(g\).
@@ -193,53 +190,78 @@ give the stated exponent \(12/11\). For each pair the powers
 The resulting product \(\prod_i4(p_i-1)/12\) is
 20,090,783,268,864,000, below \(31^{11}\).
 
-The quantitative estimate follows by finding one small
-auxiliary prime absent from \(m\). The criterion in the
-[proof of Theorem 3.2 by Reznikov and Moree](https://intlpress.com/site/pub/files/_fulltext/journals/ajm/1997/0001/0004/AJM-1997-0001-0004-a006.pdf#page=3),
-which they derive from
-[Heath-Brown's primitive-root theorem](https://doi.org/10.1093/qmath/37.1.27),
-gives \(\gg X/(\log X)^2\) primes through \(X\)
-for which one of \(3,5,7\) is a primitive root.
-For these three multiplicatively independent bases,
-\(3,5,7,-45,-63,105\) are nonsquares. The prime
-\(p_0=173\) has the required four Legendre symbols
-\((-3/p_0)=(3/p_0)=(5/p_0)=(7/p_0)=-1\) and
-\(\gcd(172,16\cdot3\cdot5\cdot7)=4\).
-Taking \(X\) a sufficiently large constant times
-\((1+\omega(m))(\log(2+\omega(m)))^2\) gives more
-auxiliary primes than the number of prime divisors of
-\(m\). Choose one absent prime and use (5) with
-\(v_p(m)=0\).
+### The least omitted prime
 
-To bound the rank \(r=\omega(m)\), put \(e_p=v_p(m)\)
-for \(p\mid m\). The difference between the counts
-of positive and negative divisor layers is
-\(\prod_{p\mid m}(1-e_p)\). Indeed, each exponent
-coordinate contributes one positive choice at zero
-and \(e_p\) negative choices at positive exponent.
-Every positive layer spends transfer. If \(T>4J\),
-the positive count
-\(\bigl(T+\prod_{p\mid m}(1-e_p)\bigr)/2\) can be at
-most \(J\) only if \(r\) is odd, every \(e_p\ge2\), and
+Write \(R=T/J\), and suppose \(R>4\) since otherwise the
+desired bound is immediate. Put \(e_q=v_q(m)\) and
+\(r=\omega(m)\). The difference between the counts of
+positive and negative divisor layers is
+\(\prod_{q\mid m}(1-e_q)\). Each coordinate contributes
+one positive choice at zero and \(e_q\) negative choices
+at positive exponent. Every positive layer spends
+transfer. Its count
+\(\bigl(T+\prod_{q\mid m}(1-e_q)\bigr)/2\) can be at most
+\(J\) only if \(r\) is odd, every \(e_q\ge2\), and
 \[
- \prod_{p\mid m}\left(1-\frac2{e_p+1}\right)
- \ge 1-\frac{2J}{T} >\frac12 .
+ \prod_{q\mid m}\left(1-\frac2{e_q+1}\right)
+ \ge1-\frac2R>\frac12 .
 \]
-Taking logarithms also gives
-\(\sum_{p\mid m}1/(e_p+1)\le -\tfrac12\log(1-2J/T)\).
-In particular the sum is at most \((\log 2)/2\),
-so the arithmetic–geometric mean inequality gives
-\(T\ge(2r/\log 2)^r\). The earlier bound
-\(T\ll J^{3/2}\) now gives
-\(r\ll\log(2J)/\log\log(4J)\). Substituting in
-the first estimate yields the second. If \(T\le4J\),
-the second estimate holds directly.
+Taking logarithms gives
+\[
+ \sum_{q\mid m}\frac1{e_q+1}
+ \le -\tfrac12\log(1-2/R)\le 2/R ,
+\]
+with the sharper upper bound \((\log 2)/2\) also valid.
 
-Equation (5) also forces \(v_p(m)\) to tend to infinity
-at every fixed auxiliary prime in any family where
-\(T/J\) tends to infinity. In particular any family
-in which the valuation at one such prime is bounded
-has a linear divisor-count bound.
+Let \(p\) be the least odd prime absent from \(m\).
+Since \(R>4\), (1) gives \(M\mid m\), so \(p\ge11\).
+The odd primes below \(p\) generate the whole multiplicative
+group modulo \(p\). They generate every positive odd
+residue below \(p\) by factorisation. A proper subgroup
+containing them would have to be exactly those
+\((p-1)/2\) residues. But for an odd \(t\) strictly
+between \(p/3\) and \(2p/3\), the product \(3t\) has an
+even, nonzero residue. Such an odd \(t\) exists for
+\(p\ge11\), proving the claim.
+
+Vary the divisor exponents \(v_q(d)\) at all odd
+primes \(q<p\) in full blocks of length \(p-1\), fixing
+all other exponents. Keep only positive exponents, and
+at 3 require \(v_3(d)\ge p\). Drop the final incomplete
+block from each coordinate. These restrictions remove
+at most \(2p\) choices in each coordinate, so at most
+the following fraction of all divisors is discarded:
+\[
+ 2p\sum_{q<p,\ q\mid m}\frac1{e_q+1}\le\frac{4p}{R}.
+\]
+If \(R\ge8p\), at least half the divisors survive.
+On each Cartesian block, the product
+\(b=d/\operatorname{rad}(d)\) is uniform modulo \(p\)
+over its nonzero residues. This follows from the
+surjective product map from the exponent residues
+modulo \(p-1\), since the primes below \(p\) generate
+the group. Thus at least \(T/(2(p-1))\) divisors have
+\(kb+1\equiv0\pmod p\). The lower exponent at 3 ensures
+\(kb+1>p\). The compulsory terminal of a pure negative
+layer would be composite in every such case. With pure
+positive layers already excluded, all these divisors
+spend transfer, contradicting \(R\ge8p\). Hence
+\(R<8p\).
+
+The arithmetic–geometric mean inequality applied to
+the reciprocal sum gives \(T\ge(2r/\log 2)^r\).
+Using \(T\ll J^{3/2}\) from (2) yields
+\(r\ll\log(2J)/\log\log(4J)\). Since every odd prime below
+\(p\) divides \(m\), the elementary Chebyshev lower
+bound for the prime count gives
+\(p\ll(r+2)\log(r+3)\ll\log(2J)\). This proves the
+near-linear bound.
+
+In particular, if \(T/J\) tends to infinity, every
+fixed odd prime eventually divides \(m\). Its exponent
+also tends to infinity by the reciprocal-sum bound.
+The earlier auxiliary-prime inequality remains an
+explicit bound for any fixed chosen prime.
 
 ## Pointwise shapes when \(\Omega(D)=2\)
 
