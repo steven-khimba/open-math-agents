@@ -135,7 +135,7 @@ At \(k=1\) the noninitial layers all spend transfer, so
 layer by the same abundance argument, and only index 3
 can be pure negative, so \(T\le J+2\). The
 [existing replay](erdos1052-pure-prime-square.md#extending-the-cutoff-for-larger-dyadic-parts)
-gives \(T\le J\) throughout \(4\le k\le2048\), even
+gives \(T\le J\) throughout \(4\le k\le4096\), even
 when \(M\mid m\). The subquadratic bound for larger \(k\)
 allows arbitrarily many binary terminals and arbitrary odd
 transfer support.

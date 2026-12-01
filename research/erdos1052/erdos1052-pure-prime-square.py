@@ -156,19 +156,44 @@ def verify_larger_dyadic_part(k, horizon, small_primes):
     for e in range(horizon, 2, -1):
         unborn_upper[e] = unborn_upper[e + 1]
         if e in terminals:
-            unborn_upper[e] += (unit >> e) + path_upper(e + 1, (e, 1))
+            # A full unary path through the cutoff and its geometric
+            # tail give two units of terminal weight.
+            unborn_upper[e] += 2 * (unit >> e)
 
     pending = [(3, 3 * (unit // 4), ((2, 3),))]
     visited = 0
     while pending:
         e, weight, endpoints = pending.pop()
         visited += 1
+        if len(endpoints) == 1 and e > 2 * k - 1:
+            continue
+        if len(endpoints) == 2:
+            last, offset = endpoints[1]
+            second = last - offset.bit_length() + 1
+            if e > second + max(8, 1 + 4 * (second - 1) // 315):
+                continue
+            # In the absence of the third terminal the first two
+            # stems occupy each scale from one through e - 2 once.
+            # The offset bits give the scales each unary stem has used.
+            left, right = (offset << (e - 1 - last) for last, offset in endpoints)
+            if ((left ^ right) >> 1) != (1 << (e - 2)) - 1:
+                continue
         future = sum(path_upper(e, endpoint) for endpoint in endpoints) + unborn_upper[e]
         # The unseen terminal tail is at most 4/3 units before normalization.
         if weight + future + 1 < unit:
             continue
         assert e <= horizon, (k, horizon, weight, endpoints)
         increment = unit >> e
+        if len(endpoints) == 1:
+            # The second terminal starts precisely at the first
+            # missing scale of the compulsory stem.
+            successor = advance(e, endpoints[0])
+            if weight + increment < unit:
+                if successor is not None and e < 2 * k - 1:
+                    pending.append((e + 1, weight + increment, (successor,)))
+                if e in terminals:
+                    pending.append((e + 1, weight + increment, (*endpoints, (e, 1))))
+            continue
         choices = [(weight, ())]
         for endpoint in endpoints:
             successor = advance(e, endpoint)
@@ -274,7 +299,7 @@ def verify():
     small_primes = tuple(p for p in range(3, 2000, 2) if is_prime(p))
     larger_horizons = {
         16: 40, 32: 76, 64: 144, 128: 272, 256: 528,
-        512: 1040, 1024: 2064, 2048: 4112,
+        512: 1040, 1024: 2064, 2048: 4112, 4096: 8208,
     }
     for k, horizon in larger_horizons.items():
         states = verify_larger_dyadic_part(k, horizon, small_primes)

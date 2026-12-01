@@ -5,7 +5,7 @@ two and \(m\) odd. For a layer at an odd index \(d>1\), put
 \(b=d/\operatorname{rad}(d)\) and \(B=kb\). If its cyclotomic
 error is negative and it has no odd return, then \(315\mid b\)
 whenever \(4\mid k\). No such layer is pure for any power
-of two \(k\) from 4 through 2048. In particular every prime-power layer spends an
+of two \(k\) from 4 through 4096. In particular every prime-power layer spends an
 odd return when \(k\ge4\). These results allow any number
 of terminals.
 
@@ -207,9 +207,19 @@ Even awarding one vertex at each exponent from \(t+2\) through
 \(H\) and a full unit for the path beyond the cutoff gives at
 most \(2^{H-t-1}\) units. Thus greedily taking the earliest
 eligible step bounds the continuation from above, with one
-unit when no advance remains. Treat every potential unborn
-terminal through \(H\) as present for this upper bound and
-apply the same path estimate to it.
+unit when no advance remains. For each potential unborn
+terminal at scale \(e\le H\), allow a vertex at every scale
+from \(e\) to \(H\) and a full tail unit. This bounds its
+contribution by \(2\cdot2^{H-e}\) units.
+
+The replay also uses the terminal spacing proved below.
+The second terminal must start at the first missing scale
+on the compulsory path and at most \(2k-1\). While the
+third terminal is absent, its upper spacing bound limits
+the current scale. The first two stems must occupy each
+scale through two before the current one exactly once.
+Their unary offsets encode their occupied scales as bits,
+so the replay checks this occupancy directly.
 
 Let \(S\) be the current visible sum plus all of these integer
 upper bounds. For the even horizons used here, completely
@@ -224,14 +234,15 @@ The following rows exhaust with no surviving profile.
 
 | \(k\) | \(H\) | Visited states |
 | ---: | ---: | ---: |
-| 16 | 40 | 66 |
-| 32 | 76 | 138 |
-| 64 | 144 | 289 |
-| 128 | 272 | 622 |
-| 256 | 528 | 1,244 |
-| 512 | 1040 | 2,488 |
-| 1024 | 2064 | 4,996 |
-| 2048 | 4112 | 10,145 |
+| 16 | 40 | 45 |
+| 32 | 76 | 87 |
+| 64 | 144 | 188 |
+| 128 | 272 | 395 |
+| 256 | 528 | 821 |
+| 512 | 1040 | 1,629 |
+| 1024 | 2064 | 3,263 |
+| 2048 | 4112 | 6,674 |
+| 4096 | 8208 | 13,770 |
 
 ## A second terminal close to the first
 
