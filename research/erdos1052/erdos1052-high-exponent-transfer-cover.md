@@ -37,7 +37,7 @@ value is that the low-dyadic-cost supplier regime cannot remain hard at
 arbitrarily large repeated exponent.
 
 There is a stronger form outside the exceptional Mersenne pair. The
-local supplier dichotomy says that either a third residual base
+local supplier dichotomy says that either an odd third residual base
 \(r\notin\{p,q\}\) divides \((p^e+1)(q+1)\), or
 \[
 p=2^h-1,\quad q=2^c-1,\quad (p^e+1)/(p+1)=q
@@ -117,7 +117,7 @@ which is (2).
 ## Enumerating the forced third base
 
 Assume the first branch of the local supplier dichotomy. For each pair
-\((q,w)\), choose deterministically the least prime
+\((q,w)\), choose deterministically the least odd prime
 \(r\notin\{p,q\}\) dividing \((w+1)(q+1)\), and let \(a\ge1\) be the
 valuation supplied to \(r\) by these two rows. The residual group has a
 unique row on base \(r\), say \(r^f\), and necessarily \(f\ge a\).
