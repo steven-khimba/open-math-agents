@@ -1,0 +1,163 @@
+"""Verify source cuts for (5, 17) after removing singleton 641 squared."""
+
+from collections import Counter
+from fractions import Fraction
+from math import gcd, prod
+from pathlib import Path
+from runpy import run_path
+
+
+DIRECTORY = Path(__file__).parent
+SOURCE = run_path(str(DIRECTORY / 'erdos1052-residual-641-square-thirteen-source.py'))
+FACTOR = SOURCE['FACTOR']
+ABUNDANCE = SOURCE['ABUNDANCE']
+CENTER = 205_441
+FIRST_RETURN = 2_053_769**2
+FIXED = {5: 1, 17: 1, 641: 2}
+TARGET = Fraction(5_570_560, 5_546_907)
+WIDTH = 16
+
+
+def verify_first_return():
+    assert FACTOR(CENTER) == {CENTER: 1}
+    period = CENTER - 1
+    generator = 13
+    assert pow(generator, period, CENTER) == 1
+    assert all(pow(generator, period // p, CENTER) != 1 for p in FACTOR(period))
+    for exponent in range(2, FIRST_RETURN.bit_length()):
+        common = gcd(exponent, period)
+        if (period // 2) % common:
+            continue
+        stride = period // common
+        log = ((period // 2 // common) * pow(exponent // common, -1, stride)) % stride
+        residue = pow(generator, log, CENTER)
+        multiplier = pow(generator, stride, CENTER)
+        for _ in range(common):
+            prime = residue
+            while prime**exponent < FIRST_RETURN:
+                if prime not in FIXED and prime**exponent % 4 == 1:
+                    assert FACTOR(prime) != {prime: 1}, (prime, exponent)
+                prime += CENTER
+            residue = residue * multiplier % CENTER
+    assert FACTOR(2_053_769) == {2_053_769: 1}
+    assert FIRST_RETURN % 4 == 1 and (FIRST_RETURN + 1) % (2 * CENTER) == 0
+
+
+def least_exponent(prime, exponent):
+    return exponent + int(prime % 4 == 3 and exponent % 2)
+
+
+def replay_sources(inputs, outside, floors, widths):
+    input_product = prod(prime**exponent for prime, exponent in inputs.items())
+    caps = {5: 1, 17: 1, 641: 0} | dict.fromkeys(inputs, 0)
+    stats = {}
+    for width in widths:
+        visits = bound = 0
+        outputs = tuple(SOURCE['output_windows'](input_product, width, TARGET, caps))
+        for output in outputs:
+            result = SOURCE['exclude_rows'](
+                width, inputs, FACTOR(output), outside, floors, (CENTER, FIRST_RETURN),
+                successor_coprime=1, least_exponent=least_exponent,
+            )
+            visits += result[0]
+            bound = max(bound, result[1])
+        if outputs:
+            stats[width] = (len(outputs), visits, bound)
+    return stats
+
+
+def verify_three_row_source():
+    input_product = 27 * CENTER
+    first_output = next(SOURCE['output_windows'](input_product, 3, TARGET,
+                                                 {3: 0, 5: 1, 17: 1, 641: 0, CENTER: 0}))
+    assert first_output == 693_365
+    minimum = Fraction(8 * first_output, input_product)
+
+    # If 3 returns to the centre, it has exponent at least 20. The third
+    # row supplies at least the missing 17 copies of 3; the centre supplies none.
+    assert all(pow(3, e, CENTER) != CENTER - 1 for e in range(6, 20, 2))
+    assert CENTER % 3 == 1
+    assert ABUNDANCE(3**20) * ABUNDANCE(CENTER**2) * ABUNDANCE(2 * 3**17 - 1) < minimum
+
+    # Otherwise the third row returns to the centre and has the large floor.
+    cap = ABUNDANCE(CENTER**2) * ABUNDANCE(FIRST_RETURN)
+    assert ABUNDANCE(3**12) * cap < minimum
+    for exponent in (6, 8, 10):
+        lower = Fraction(input_product, 8) * ABUNDANCE(3**exponent)
+        assert lower // 1 == (lower * cap) // 1
+
+
+def replay_complements():
+    stats = {}
+    outside = set(FIXED) | {3, CENTER}
+    caps = {3: 0, 5: 1, 17: 1, 641: 0, CENTER: 0}
+    for width in range(10, WIDTH):
+        visits = bound = 0
+        outputs = tuple(SOURCE['output_windows'](27 * CENTER, width, TARGET, caps))
+        for output in outputs:
+            supplies = FACTOR(output)
+            incoming = Counter({p: e for p, e in supplies.items() if p not in (5, 17)})
+            outgoing = Counter({p: 1 for p in (5, 17) if p not in supplies})
+            result = SOURCE['exclude_rows'](
+                WIDTH - width, incoming, outgoing, outside, {},
+                successor_coprime=1, least_exponent=least_exponent,
+            )
+            visits += result[0]
+            bound = max(bound, result[1])
+        if outputs:
+            stats[width] = (len(outputs), visits, bound)
+    return stats
+
+
+def verify():
+    if not __debug__:
+        raise RuntimeError('Run the verifier without Python optimization.')
+    target = SOURCE['ORDERED']['TARGET'] / prod(ABUNDANCE(p**e) for p, e in FIXED.items())
+    assert target == TARGET
+    assert SOURCE['ORDERED']['TWO_SIMPLE']['incoming_for'](FIXED, FACTOR) == {
+        3: 3, 641: 2, CENTER: 1,
+    }
+    caps = {5: 1, 17: 1, 641: 0}
+    for input_product in (1, 27):
+        assert all(not tuple(SOURCE['output_windows'](input_product, width, TARGET, caps))
+                   for width in range(1, WIDTH + 1))
+    verify_first_return()
+    bound = ABUNDANCE(CENTER**2) * ABUNDANCE(FIRST_RETURN)
+    assert not tuple(SOURCE['output_windows'](CENTER, 2, bound, caps | {CENTER: 0}))
+    center_only = replay_sources(Counter({CENTER: 1}), set(FIXED) | {3},
+                                 {CENTER: 2}, range(3, WIDTH + 1))
+    assert center_only == {
+        3: (52, 112, 60_364),
+        4: (26, 95, 572_785),
+        5: (13, 95, 101_808),
+        6: (7, 119, 9_708_991),
+        7: (3, 126, 198_244_723),
+        8: (2, 439, 77_699_475),
+        10: (1, 557, 122_095_778),
+    }, center_only
+    print('No source contains 205441 without 3: 104 targets rejected in 1,543 states.', flush=True)
+    verify_three_row_source()
+    both = replay_sources(Counter({3: 3, CENTER: 1}), set(FIXED),
+                          {3: 6, CENTER: 2}, range(4, 10))
+    assert both == {
+        4: (471, 1599, 6_430_458),
+        5: (235, 1415, 76_037_371),
+        6: (116, 1954, 123_394_320),
+        7: (60, 2370, 1_915_823_421),
+        8: (29, 2465, 207_766_172),
+        9: (16, 9803, 13_022_071_326),
+    }, both
+    print('Sources containing both seeded rows and of widths 4–9 fail in 19,606 states.', flush=True)
+    complements = replay_complements()
+    assert complements == {
+        10: (7, 243, 2_140_062),
+        11: (4, 77, 291_220),
+        12: (2, 7, 31_072),
+        13: (1, 1, 1464),
+    }, complements
+    print('All remaining proper sources fail their complement checks. The 16 rows form one component.',
+          flush=True)
+
+
+if __name__ == '__main__':
+    verify()

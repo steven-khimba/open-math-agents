@@ -1,0 +1,69 @@
+# After a singleton source at \(641^2\), the pair \((5,17)\) has one remaining component
+
+Suppose the downstream group with input \(641^2\) has simple rows
+5 and 17 and sixteen additional repeated bases. Assume \(641^2\)
+is a singleton source after removing the two simple rows. The
+[simple-5 reduction](erdos1052-residual-641-square-five.py) and
+the unit dyadic cost force an even exponent at least six at 3.
+Then the 16 remaining rows form one strongly connected
+component. They receive \(3^3\cdot205441\) and send \(5\cdot17\)
+to the already removed simple rows.
+
+The [source replay](erdos1052-residual-641-square-five-seventeen-source.py)
+checks these statements about possible components. Each source
+with \(k\) rows, external input \(I\) and odd outgoing product
+\(O\) has abundance \(2^kO/I\), between one and the remaining
+group's abundance \(5570560/5546907\). The odd output cannot
+supply a repeated factor to 641 or more than one copy of either
+simple row. The possible source inputs are divisors formed from
+the unsplit packets \(3^3\) and 205441, since every packet lands
+on its unique prime base.
+
+## Both external inputs must enter the same source
+
+The input windows for \(I=1\) and \(I=3^3\) are empty. A source
+receiving only 205441 cannot be a singleton, because one input
+copy cannot support a repeated row and that row cannot supply
+itself. The least eligible repeated row outside the fixed
+bases that can return a factor to 205441 is
+\(2053769^2=4217967105361\). The verifier proves this lower
+bound by checking prime-power exponents and the roots of
+\(-1\) modulo 205441. It uses primitive root 13 and solves
+the linear exponent congruence in each case.
+
+The product of the abundance bounds for \(205441^2\) and
+this first-return power excludes a two-row source. The
+exact ordered search excludes all remaining 104 outgoing
+products in 1,543 states. The maximum next-row bound is
+198,244,723. This leaves a unique source containing both
+3 and 205441.
+
+## The source cannot be proper
+
+A two-row source with both bases cannot supply the needed
+internal copies of 3, since 205441 is \(1\bmod3\) and the
+row at 3 cannot supply itself. In a three-row source, if
+the row at 3 returns to 205441, its exponent is at least
+20 by direct modular checks. Its available external input
+is \(3^3\), so the third row must send at least 17 copies
+of 3. Its value is at least \(2\cdot3^{17}-1\), and the
+three abundance caps fall below the first odd output
+window. Otherwise the third row has at least the
+first-return power. The corresponding cap excludes
+exponents at least 12 on 3, and for exponents 6, 8 and
+10 the abundance interval contains no integer output.
+
+| Source widths | Replay | Outgoing targets | States |
+| --- | --- | ---: | ---: |
+| 4–9 | Exact source rows | 927 | 19,606 |
+| 10–13 | Exact complement rows | 14 | 328 |
+| 14–15 | Empty odd-output windows | 0 | 0 |
+
+For the complement replays, remove the factors of 5 and 17
+from the source output. What remains is the complete input
+to the complement. The complement must deliver whichever
+copies of 5 and 17 the source did not already supply. The
+prime bases in the source that are known to be unavailable
+are 3 and 205441; excluding any other source bases would
+only strengthen the search. These complement replays rule
+out the remaining proper sources.
