@@ -1,4 +1,4 @@
-"""Exclude every prime binary transfer strictly between 5 and 8,000."""
+"""Exclude every prime binary transfer strictly between 5 and 13,879."""
 
 from collections import defaultdict
 from fractions import Fraction
@@ -8,7 +8,7 @@ from pathlib import Path
 from runpy import run_path
 
 
-LIMIT = 8000
+LIMIT = 13_879
 GAP_BITS = (6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46)
 SHIFTED_GAP_BITS = (10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58)
 
@@ -154,7 +154,7 @@ def main():
     binary = run_path(str(directory / "erdos1052-small-binary-transfer.py"))
     verify_gap = run_path(str(directory / "erdos1052-semiprime-three-intervals.py"))["verify_gap"]
     primes = tuple(p for p in original["primes_below"](LIMIT) if p > 5)
-    assert len(primes) == 1004
+    assert len(primes) == 1636
 
     fermat_widths = {}
     filters = forest_filters(pure, k=0)
@@ -162,7 +162,7 @@ def main():
         center = Fraction(3 * q, 4 << (q.bit_length() - 1))
         if center > 1:
             fermat_widths[q] = find_one_sided_gap(center, verify_gap, q, *filters, GAP_BITS)
-    assert len(fermat_widths) == 655
+    assert len(fermat_widths) == 988
     verify_fermat_exclusions(primes, fermat_widths, verify_gap, filters)
 
     prime_index = {}

@@ -1,7 +1,7 @@
-# Exact exclusion of prime transfers below 8,000
+# Exact exclusion of prime transfers below 13,879
 
 There is no unitary perfect number with prime binary transfer
-\(5<q<8000\). The proof gives an exponent bound \(a\le38\)
+\(5<q<13879\). The proof gives an exponent bound \(a\le38\)
 for this whole range and checks all resulting binary closures.
 It allows any number of binary terminals and any repeated
 odd prime powers.
@@ -35,7 +35,7 @@ Whenever \(k\ell\ge b+2\), the normalized value
 \(W_k/(1+2^{-k\ell})\) is strictly inside the gap. It is
 greater than the lower endpoint, which is above 1, so the
 dyadic normalization stays in the same interval. For all
-1,004 primes in the range, the replay finds \(b\le34\) at
+1,636 primes in the range, the replay finds \(b\le34\) at
 \(k=1\) and \(b\le38\) at \(k=2\). Thus the first two
 shapes give \(\ell\le31\) and \(2\ell\le38\), respectively.
 ## The power-of-two exponents
@@ -47,7 +47,9 @@ indices where its size permits this. A prime divisor
 \(p\equiv1\bmod4a\): the order gives \(p\equiv1\bmod2a\)
 and quadratic reciprocity gives that 2 is a quadratic
 residue, so its order divides \((p-1)/2\).
-Consequently no \(q<8000\) can be direct once \(s\ge11\).
+At \(s=11\), the only possible direct transfer below 13879
+would be \(8193=3\cdot2731\), which is composite. At
+\(s\ge12\), the lower bound \(4a+1\) exceeds 13879.
 
 All seed roots are simple. The seed is 2 modulo 3, so
 exactly one root \(p_3\) supplies simple 3. Since
