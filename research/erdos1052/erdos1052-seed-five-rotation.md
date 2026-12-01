@@ -248,7 +248,17 @@ two arms and tests the resulting charged prefixes.
 | \((1,33,45)\) | 23 | 61 bits | 5 | 115 bits |
 | \((45,49,49)\) | 2 | 34 bits | 0 | |
 
-The other three residue classes remain open for a charge at
-position 15 or later.
+## Remaining residues modulo 128
+
+The three remaining classes modulo 64 have ten candidate
+extensions modulo 128. Six encounter an early freeze by bit
+7. Their frozen pair branches close by 53 bits. Only one
+selected arm freezes solely modulo 5. Its wait congruence
+closes at 16 bits without admitting any legal charge prefix.
+The four remaining sorted endpoint triples modulo 128 are
+\[
+(1,1,77),\qquad (1,13,65),\qquad (13,97,97),\qquad (61,97,113).
+\]
+They remain open for a charge at position 15 or later.
 
 Run `python3 erdos1052-seed-five-rotation.py` in this directory.

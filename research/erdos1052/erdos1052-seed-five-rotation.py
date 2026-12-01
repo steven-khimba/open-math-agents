@@ -23,6 +23,7 @@ CHARGED_AT_FIVE = extend(UNIT_ENDING, 5, 5)
 FOUR_UNITS = extend(THREE_UNITS, 4, 1)
 FIVE_UNITS = extend(FOUR_UNITS, 5, 1)
 REMAINING_MOD64 = {(1, 1, 13), (1, 33, 45), (13, 33, 33), (33, 49, 61), (45, 49, 49)}
+AFTER_EARLY_FREEZES_MOD64 = {(1, 1, 13), (13, 33, 33), (33, 49, 61)}
 
 
 def is_frozen(arm):
@@ -283,12 +284,16 @@ def frozen_only_at_five(arm):
 
 
 def rejection_summary(results):
-    return len(results), max(depth for depth, _ in results), max(peak for _, peak in results)
+    return (len(results), max((depth for depth, _ in results), default=0),
+            max((peak for _, peak in results), default=0))
 
 
-def verify_early_freezes(residues):
-    states = {arms for arms in remaining_phase_shifts()
-              if tuple(sorted(-arm.shift % 64 for arm in arms)) == residues}
+def verify_early_freezes(residues, prefix_position=5):
+    states = remaining_phase_shifts()
+    for position in range(6, prefix_position + 1):
+        states = pure_triple_extensions(states, position)
+    modulus = 1 << (prefix_position + 1)
+    states = {arms for arms in states if tuple(sorted(-arm.shift % modulus for arm in arms)) == residues}
     assert len(states) == 1
     permanent_pairs = []
     doubles = 0
@@ -296,9 +301,11 @@ def verify_early_freezes(residues):
     rescue_pairs = []
     rescue_triples = []
     last_pure_position = None
-    for position in range(6, 9):
+    for position in range(prefix_position, 9):
         next_states = set()
-        for arms in sorted(pure_triple_extensions(states, position)):
+        if position > prefix_position:
+            states = pure_triple_extensions(states, position)
+        for arms in sorted(states):
             frozen = sorted((arm for arm in arms if is_frozen(arm)),
                             key=lambda arm: (frozen_only_at_five(arm), arm))
             if not frozen:
@@ -327,6 +334,27 @@ def verify_early_freezes(residues):
     assert last_pure_position is not None
     return (last_pure_position, rejection_summary(permanent_pairs), doubles, sorted(rescue_depths),
             rejection_summary(rescue_pairs), sorted(rescue_triples))
+
+
+def verify_remaining_mod128():
+    states = {arms for arms in remaining_phase_shifts()
+              if tuple(sorted(-arm.shift % 64 for arm in arms)) in AFTER_EARLY_FREEZES_MOD64}
+    classes = {tuple(sorted(-arm.shift % 128 for arm in arms))
+               for arms in pure_triple_extensions(states, 6)}
+    rejected = {
+        (65, 65, 77): (7, (2, 53, 33), 1, []),
+        (33, 77, 97): (6, (1, 48, 24), 0, []),
+        (13, 33, 33): (6, (0, 0, 0), 1, []),
+        (33, 113, 125): (6, (1, 36, 16), 0, []),
+        (49, 97, 125): (6, (1, 31, 22), 0, [16]),
+        (33, 49, 61): (6, (1, 36, 14), 0, []),
+    }
+    assert rejected.keys() <= classes
+    for residues, expected in rejected.items():
+        assert verify_early_freezes(residues, 6) == (*expected, (0, 0, 0), [])
+    remaining = classes - rejected.keys()
+    assert remaining == {(1, 1, 77), (1, 13, 65), (13, 97, 97), (61, 97, 113)}
+    print('Remaining sorted endpoint residues modulo 128:', sorted(remaining), flush=True)
 
 
 def verify():
@@ -372,6 +400,7 @@ def verify():
     )
     assert verify_early_freezes((45, 49, 49)) == (7, (4, 63, 63), 1, [14, 19], (2, 34, 5), [])
     print('Residues (1,33,45) and (45,49,49) mod 64: rejected all branches.', flush=True)
+    verify_remaining_mod128()
 
 
 if __name__ == '__main__':
