@@ -202,9 +202,13 @@ which is impossible in a pure layer.
 
 ### A modular sieve for the pure top layer
 
-For fixed prime transfer the
-[negative-layer test](erdos1052-fork-and-layer-bounds.md#further-restrictions-at-prime-transfer)
-also requires \(4^{\ell+1}-3\) to be prime. A triple
+For a pure top layer at \(a=2\ell^2\), the
+[negative-layer test](erdos1052-compressed-suppliers.md#consecutive-pure-layers-of-prime-power-index)
+also requires \(4^{\ell+1}-3\) to be prime. The
+[one-return theorem](erdos1052-one-return-layer-gaps.md#exponent-shapes-for-all-prime-transfers)
+already excludes this exponent shape for prime transfer.
+The sieve can therefore be used in composite-transfer cases
+that still admit a pure top layer. A triple
 \((d,h,r)\) with prime \(d\), \(\operatorname{ord}_d(4)=h\),
 and \(4^{r+1}\equiv3\pmod d\) excludes \(\ell\equiv r\pmod h\).
 Indeed \(d\) divides \(4^{\ell+1}-3\) throughout that

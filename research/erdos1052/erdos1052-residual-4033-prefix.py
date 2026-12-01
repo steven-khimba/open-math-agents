@@ -26,12 +26,14 @@ SEGMENTED_EXCLUSIONS = (
 )
 LARGE_SEGMENT_EXCLUSIONS = ((67, 1873), (67, 1933), (67, 2017), (73, 1321), (73, 1381), (73, 1453))
 FIVE_REPEAT_EXCLUSIONS = ((67, 1531), (67, 1597), (67, 1621), (67, 1627), (67, 1657), (67, 1681), (67, 1723),
-                          (67, 1753), (67, 1801), (73, 787), (73, 1051), (73, 1213), (73, 1237), (73, 1297))
+                          (67, 1753), (67, 1801), (73, 787), (73, 967), (73, 1051),
+                          (73, 1213), (73, 1237), (73, 1297))
 FIVE_REPEAT_BATCHES = (
     (FIVE_REPEAT_EXCLUSIONS, 100_000_000),
     (((73, 1201),), 250_000_000),
     (((73, 1153),), 700_000_000),
 )
+SIX_REPEAT_EXCLUSION = (73, 1093)
 SEGMENTED_EXCLUSIONS_AFTER_121 = (
     (121, 157, 1297), (121, 157, 1381), (121, 157, 1453), (121, 157, 1657), (121, 157, 1681),
     (121, 157, 1873), (121, 193, 541), (121, 193, 673), (121, 241, 421), (121, 241, 457),
@@ -170,6 +172,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
 
     if segment_limit is not None:
         trial_primes = (2, *primes_below(isqrt(factor_limit) + 1))
+        small_divisors = trial_primes[:168]
 
         @cache
         def exact_factors(value):
@@ -203,32 +206,102 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
             return restricted_successors[atom]
         return exact_factors((atom.value + 1) >> atom.cost)
 
-    def supported_atom(value, required, used):
-        """Test a large atom when every remaining base is already known."""
+    def is_perfect_power(value):
+        root = isqrt(value)
+        if root * root == value:
+            return True
+        bits = value.bit_length()
+        for exponent in primes_below(bits + 1):
+            low, high = 2, 1 << ((bits + exponent - 1) // exponent)
+            while low <= high:
+                root = (low + high) // 2
+                power = root**exponent
+                if power == value:
+                    return True
+                if power < value:
+                    low = root + 1
+                else:
+                    high = root - 1
+        return False
+
+    def certified_prime(value):
+        remainder = value - 1
+        divisors = set()
+        for prime in small_divisors:
+            while remainder % prime == 0:
+                divisors.add(prime)
+                remainder //= prime
+        if remainder <= factor_limit:
+            divisors.update(exact_factors(remainder))
+            remainder = 1
+        known_part = (value - 1) // remainder
+        if known_part * known_part <= value:
+            return False
+        # A Pocklington witness forces every prime divisor of value to
+        # be 1 modulo known_part. The latter exceeds sqrt(value).
+        return any(pow(base, value - 1, value) == 1 and
+                   all(gcd(pow(base, (value - 1) // prime, value) - 1, value) == 1 for prime in divisors)
+                   for base in range(2, 20))
+
+    def capped_atoms(value, required, used, count, repeated_only):
+        """Check exact candidates beyond the factorisation cap using their support."""
+        assert count - len(required) in (0, 1)
         if not allows_atom(value):
-            return None
-        for base in required:
-            if value % base == 0:
-                break
-        else:
-            return None
-        quotient, exponent = value, 0
-        while quotient % base == 0:
-            quotient //= base
-            exponent += 1
-        if quotient != 1 or exponent < required[base]:
-            return None
-        atom = component(value, base, exponent)
-        quotient = (value + 1) >> atom.cost
+            return
+        known = required.keys() | used.keys()
+        base = next((p for p in known if value % p == 0), None)
+        if base is None and len(required) < count:
+            base = next((p for p in small_divisors if value % p == 0), None)
+        slots = count - len(required) - (base not in required)
+        if slots < 0 or base in used:
+            return
+        if base is not None:
+            quotient, exponent = value, 0
+            while quotient % base == 0:
+                quotient //= base
+                exponent += 1
+            if quotient != 1 or exponent < required.get(base, 2 if repeated_only else 1):
+                return
+            atom = component(value, base, exponent)
+        elif (repeated_only or pow(2, value - 1, value) != 1) and not is_perfect_power(value):
+            return
+
+        quotient = (value + 1) >> twos(value + 1)
         factors = {}
-        for destination in required.keys() | used.keys():
+        for destination in known:
             while quotient % destination == 0:
                 factors[destination] = factors.get(destination, 0) + 1
                 quotient //= destination
-        if quotient != 1:
-            return None
+        if quotient != 1 and not slots:
+            return
+        if base is None and not repeated_only and certified_prime(value):
+            atom = component(value, value, 1)
+            base = value
+        if base is None:
+            yield None
+            return
+        if quotient > factor_limit:
+            divisor = next((p for p in small_divisors if quotient % p == 0), None)
+            if divisor is None:
+                if not certified_prime(quotient):
+                    yield None
+                    return
+                factors[quotient] = 1
+            else:
+                exponent = 0
+                while quotient % divisor == 0:
+                    quotient //= divisor
+                    exponent += 1
+                if quotient != 1:
+                    return
+                factors[divisor] = exponent
+        elif quotient != 1:
+            extra = exact_factors(quotient)
+            if len(extra) != 1:
+                return
+            factors.update(extra)
         restricted_successors[atom] = factors
-        return atom
+        yield atom
 
     initial_atoms = []
     for prime in primes_below(limit + 1):
@@ -492,10 +565,8 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
                     if segment_limit is not None and (value % 2 == 0 or twos(value + 1) > maximum_cost):
                         continue
                     if value > factor_limit:
-                        if segment_limit is not None and len(required) == count:
-                            atom = supported_atom(value, required, used)
-                            if atom is not None:
-                                yield atom
+                        if segment_limit is not None:
+                            yield from capped_atoms(value, required, used, count, repeated_only)
                         elif gcd(value * (value + 1), reserved_product) == 1:
                             yield None
                         continue
@@ -598,7 +669,7 @@ def main():
     if argv[1:2] == ["--segmented-prefixes"]:
         verify_strong_connectivity(residual)
         five_repeat_starts = tuple(start for batch, _ in FIVE_REPEAT_BATCHES for start in batch)
-        exclusions = SEGMENTED_EXCLUSIONS + LARGE_SEGMENT_EXCLUSIONS + five_repeat_starts
+        exclusions = SEGMENTED_EXCLUSIONS + LARGE_SEGMENT_EXCLUSIONS + five_repeat_starts + (SIX_REPEAT_EXCLUSION,)
         starts = tuple(tuple(map(int, prefix.split(","))) for prefix in argv[2:]) or exclusions
         assert all(start in exclusions for start in starts), starts
         for batch, segment_cap, factor_cap in (
@@ -617,7 +688,10 @@ def main():
                 residual["check_fifth_base_after_67"](pure["could_be_prime"], factor_counts)
             if (73, 1297) in strengthened:
                 residual["check_fifth_base_after_73_1297"](pure["could_be_prime"], factor_counts)
-            other_73 = [second for first, second in strengthened if first == 73 and second != 1297]
+            if (73, 967) in strengthened:
+                fifth_after_967 = run_path(str(directory / "erdos1052-residual-4033-fifth-73-967.py"))
+                fifth_after_967["verify"]()
+            other_73 = [second for first, second in strengthened if first == 73 and second not in (967, 1297)]
             if other_73:
                 fifth_after_73 = run_path(str(directory / "erdos1052-residual-4033-fifth-73.py"))
                 fifth_after_73["verify"](tuple(other_73))
@@ -627,6 +701,14 @@ def main():
                     assert not verify_prefixes(selected, residual, primes_below, factor_counts, 1_500_000,
                                                segment_limit=segment_cap, factor_limit=1_000_000_000_000,
                                                require_strong=True, minimum_repeated=5)
+        if SIX_REPEAT_EXCLUSION in starts:
+            sixth = run_path(str(directory / "erdos1052-residual-4033-sixth-73-1093.py"))
+            sixth["replay_frontier"]()
+            sixth["check_fixed_supports"]()
+            sixth["check_variable_supports"]()
+            assert not verify_prefixes([SIX_REPEAT_EXCLUSION], residual, primes_below, factor_counts, 1_500_000,
+                                       segment_limit=300_000_000, factor_limit=1_000_000_000_000,
+                                       require_strong=True, minimum_repeated=6)
         return
     if argv[1:] == ["--eighth-after-121-241-361"]:
         verify_strong_connectivity(residual)

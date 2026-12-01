@@ -161,8 +161,8 @@ after 73, and four after 121. The segmented replay below
 excludes eleven after 67 and six after 73. The
 five-repeated-base bounds below exclude all nine remaining
 possibilities after 67 and also \((73,1297)\),
-\((73,1237)\), \((73,1213)\), \((73,1051)\) and
-\((73,787)\). The five-base replay with
+\((73,1237)\), \((73,1213)\), \((73,1051)\),
+\((73,967)\) and \((73,787)\). The five-base replay with
 a segmented cap of 250 million also excludes \((73,1201)\)
 in 6,959,529 prefix states. With a cap of 700 million it
 excludes \((73,1153)\) in 23,231,755 prefix states.
@@ -179,7 +179,8 @@ eight triples after 121 before the fourth-component replay.
 The strengthened fourth replay closes every continuation
 of \((121,241)\) and every third component after \((121,157)\)
 except 1093. The final replay below closes this last branch
-after 121. The 17 two-component prefixes after 73 remain.
+after 121. The six-base replay also excludes \((73,1093)\),
+leaving 15 two-component prefixes after 73.
 
 Within \((73,757)\), the
 [fourth-prefix certificate](erdos1052-residual-4033-757-prefixes.py)
@@ -209,7 +210,16 @@ The third components 1297 and 1681 fix the two additional bases
 in the exactly-five case. The other third components fix one base
 and bound the remaining unknown base by deleting large simple
 suppliers. The numerical replay with six repeated bases excludes
-the two fixed-support thirds.
+the two fixed-support thirds. The complete replay with this
+bound excludes \((73,1093)\) in 11,724,670 prefix states.
+
+The [967 certificate](erdos1052-residual-4033-fifth-73-967.py)
+forces five repeated bases after \((73,967)\). The second
+component costs three dyadic units and forces repeat base 11.
+With exactly four bases, deleting simple suppliers bounds the
+unknown base below 10000. Successor restrictions leave the
+required 109 return to simple primes. The five-base segmented
+replay excludes the branch in 70,286 prefix states.
 
 The [1153 six-base certificate](erdos1052-residual-4033-sixth-73-1153.py)
 also raises the minimum for \((73,1153)\) to six. It first
@@ -234,6 +244,11 @@ and 1,000,000,000,000. After 121 it uses 200,000,000 and
 500,000,000,000. When the remaining slots all
 have forced bases, even larger candidates can be checked
 exactly by dividing their successors by the known bases.
+When one slot is unforced, the same division leaves at
+most one unknown prime base. The replay verifies this
+cofactor where possible and can certify large prime
+components with a Pocklington witness. An inconclusive
+factorisation or primality check leaves the branch open.
 
 ## The residual successor graph is strongly connected
 
@@ -697,5 +712,6 @@ python3 erdos1052-residual-4033-232681.py
 python3 erdos1052-residual-4033-232681.py --fourth 232741
 python3 erdos1052-residual-4033-232681.py --fourth 233161
 python3 erdos1052-residual-4033-sixth-73-1093.py --replay-frontier
+python3 erdos1052-residual-4033-fifth-73-967.py
 python3 erdos1052-residual-4033-sixth-73-1153.py
 ~~~
