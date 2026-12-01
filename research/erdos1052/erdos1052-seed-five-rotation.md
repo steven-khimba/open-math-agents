@@ -5,7 +5,9 @@ prime. Suppose all steps are \(x\mapsto2^u x-1\) except a single
 possible step of the form \(x\mapsto5\cdot2^u x-1\). In any
 unbounded family satisfying \(5P_1P_2P_3=2^a+1\), exactly one
 endpoint is \(13\bmod16\), and the other two are \(1\bmod16\).
-The charge cannot occur before reverse position 15.
+The only remaining sorted endpoint triples modulo 64 are
+\((1,1,13)\), \((13,33,33)\) and \((33,49,61)\). The charge
+cannot occur before reverse position 15.
 
 The [charged layer count](erdos1052-charged-layer-count.md)
 forces \(a=2m\) for growing odd primes \(m\), and the three
@@ -215,7 +217,38 @@ rejects four more positions.
 | 13 | 27 | 57 bits | 11 | 132 bits |
 | 14 | 68 | 55 bits | 14 | 123 bits |
 
-These residue classes remain open for a charge at position 15
-or later.
+## Two more exclusions by early freezes
+
+In the class \((1,33,45)\bmod64\), all paths through pure
+markers encounter a frozen arm by bit 8. In the class
+\((45,49,49)\bmod64\), all do so by bit 7. These markers
+are pure because the charge is at position 15 or later.
+The verifier stops each path at its first freeze.
+
+If two arms freeze at primes other than 5, the two bounded
+predecessors are unavoidable. Otherwise the verifier selects
+an arm frozen at a prime other than 5 whenever one exists.
+The frozen shift becomes another factor in the congruence, and
+the other two arms can carry the still available charge. This
+rejects eight pairs for the first class and four for the second
+by 61 and 63 bits, respectively. These counts also cover the
+case when the selected arm freezes only modulo 5 and its next
+reverse step is pure.
+
+In the remaining case the selected arm freezes only modulo 5.
+Its next reverse marker has to carry the charge to avoid a fixed
+predecessor. As above, hold this arm's shift constant until that
+marker. This reduces the wait to a pure pair test whose five
+instances all close by 39 bits. At each possible charge position
+the verifier allows any parity-compatible markers on the other
+two arms and tests the resulting charged prefixes.
+
+| Excluded endpoint residues modulo 64 | Pair cases after the charge | Pair rejection by | Triple cases after the charge | Triple rejection by |
+| --- | ---: | ---: | ---: | ---: |
+| \((1,33,45)\) | 23 | 61 bits | 5 | 115 bits |
+| \((45,49,49)\) | 2 | 34 bits | 0 | |
+
+The other three residue classes remain open for a charge at
+position 15 or later.
 
 Run `python3 erdos1052-seed-five-rotation.py` in this directory.
