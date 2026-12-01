@@ -84,3 +84,12 @@ roots of \(-1\) modulo the corresponding powers of 205441.
 The primitive root 13 lifts because its \((205441-1)\)th
 power is not one modulo \(205441^2\). The checks allow all
 odd integer bases, preserving the lower bounds for primes.
+
+An odd number of rows are \(5\pmod8\). In fact every row
+value \(x\) is \(1\pmod4\), so the product of \((x+1)/2\)
+modulo 4 is \((5\cdot17)/(3^3\cdot205441)\equiv3\).
+Among the two possible residues of \(x\) modulo 8, only
+\(5\) gives \((x+1)/2\equiv3\pmod4\). Such a repeated
+row uses a prime \(5\pmod8\) raised to an odd exponent
+of at least three. As 5 itself is simple, the component
+contains \(13^3\) or has a row of this form at least \(29^3\).

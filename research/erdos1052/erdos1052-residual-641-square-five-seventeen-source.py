@@ -151,6 +151,8 @@ def verify():
     verify_return_floors()
     assert ((CENTER**2 + 1) // 2) % 17**2 == 0
     assert pow(CENTER, 32, 641) == 640
+    assert 5 * 17 * pow(27 * CENTER, -1, 4) % 4 == 3
+    assert FACTOR(21) != {21: 1} and 13**5 > 29**3
     bound = ABUNDANCE(CENTER**2) * ABUNDANCE(FIRST_RETURN)
     assert not tuple(SOURCE['output_windows'](CENTER, 2, bound, caps | {CENTER: 0}))
     center_only = replay_sources(Counter({CENTER: 1}), set(FIXED) | {3},
