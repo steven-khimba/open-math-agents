@@ -81,6 +81,28 @@ The [PARI/GP replay](erdos1052-pratt243-infinite-sieve.gp) checks these
 weights and uses proven primality checks for its factors. Run
 `python3 erdos1052-pratt243-infinite-sieve-replay.py` to reject any PARI error.
 
+## Two additional odd progressions
+
+For odd `a`, lifting the exponent gives
+\[
+ \nu_3(2^a+1)=1+\nu_3(a).
+\]
+Since `W_3(N)=5` and `W_3(3)=1`, every such exponent satisfies
+`v3(a)<=4`. In particular `a = 243 mod 486` is impossible.
+
+If `v3(a)=4`, write `a=81u` with `u` odd and `3` not dividing `u`.
+The exact congruence `2^81=242 mod 729` gives
+`(2^81+1)/3^5=1 mod 3`. For odd `u`, the alternating quotient
+`(2^(81u)+1)/(2^81+1)` is `u mod 3`. Therefore
+\[
+ (2^a+1)/3^5\equiv u\pmod3.
+\]
+If `u=2 mod 3`, equivalently `a=405 mod 486`, this quotient is
+`2 mod 3` and has a prime factor `q=2 mod 3`. Since `3 | q+1`, the
+Pratt weight `W_3(q)` is positive. Together with the five direct copies
+of 3 this forces `W_3(N)>=6`, a contradiction. Thus
+`a=405 mod 486` is also impossible. The class `a=81 mod 486` remains.
+
 ## Limitation
 
 This is a genuine infinite sieve, not a bound for `a`.  The identities
