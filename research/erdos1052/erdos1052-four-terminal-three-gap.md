@@ -103,7 +103,7 @@ is at least \(3^5\).
 
 ## Powers of five and the position of 3
 
-For \(T=5^u\), the replay also verifies two gaps when 3 is
+For \(T=5^u\), the replay also verifies gaps when 3 is
 absent from the simple forest. These allow arbitrary forks and
 returns to 5:
 
@@ -111,6 +111,10 @@ returns to 5:
 | ---: | --- | ---: |
 | 4 | \([1469/1000,2)\) | 80 |
 | 3 | \([1436/1000,3/2)\) | 33 |
+| 5 | \([149/100,3/2)\) | 127 |
+| 6 | \([299/200,3/2)\) | 268 |
+| 7 | \([1499/1000,3/2)\) | 526 |
+| 8 | \([3/2-2^{-14},3/2)\) | 1,798 |
 
 If the exponent \(a\) is odd, 3 divides \(2^a+1\) and is a simple
 seed root because transfer is supported on 5. It is an isolated
@@ -121,6 +125,23 @@ below \(718/375\). Thus \(W(1-5^{-u})\ge718/375\) excludes odd
 \(a\) with at most four terminals. For arbitrary \(a\), the
 four-terminal gap forces the presence of 3 as soon as
 \(W(1-5^{-u})\ge1469/1000\).
+
+Deleting the isolated seed root 3 costs one terminal. The larger
+three-halves gaps therefore exclude odd \(a\) at the following
+mantissas for every \(u\ge6\):
+
+| Original terminal cap | Minimum \(W\) |
+| ---: | ---: |
+| 6 | 1.990 |
+| 7 | 1.995 |
+| 8 | 1.999 |
+
+For nine terminals, \(u\ge7\) and \(W\ge1.99995\) suffice.
+
+Without any terminal cap, the [sparse terminal tail](erdos1052-uncapped-terminal-tail.md#the-unseen-terminal-tail)
+certifies \([151/100,2)\) when simple 3 is absent, in 1,495 states.
+Thus \(W(1-5^{-u})\ge151/100\) forces simple 3 in the binary
+forest with arbitrary terminal count, forks and return positions.
 
 In particular, with \(u\ge5\) and \(W\ge99/50\), the exponent
 \(a\) must be even. In this range the parent of 3 is one of
@@ -151,3 +172,33 @@ For \(u\ge5\), the actual abundance is at least \(1979/1000\)
 when \(W\ge99/50\), and at least \(1989/1000\) when
 \(W\ge199/100\). The former window therefore limits the parent
 to \(11,23,29\), and the latter to \(11,23\).
+
+## The small terminals forced at powers of three
+
+Let \(T=3^u\) and let \(A=W/(1+2^{-a})\) be the simple forest
+abundance. If \(A\ge1.979\) and there are at most five terminals,
+there are exactly five and they include 5, 7 and 11. The terminals
+5 and 11 each return one factor of 3; 7 has no odd return. The
+parent of 7 is 13, and the parent of 5 is 19 or 29. If
+\(A\ge1.990\), the parent of 5 is 19. At that threshold the two
+parents cannot both be seed roots: 19 divides \(2^a+1\) only
+for odd \(a\), while 13 divides it only for even \(a\), by their
+orders 18 and 12 for 2.
+
+For at most six terminals and \(A\ge1.979\), the terminals 5 and
+7 are still forced. With no terminal cap, the sparse-tail replay
+forces terminal 5 in 4,787 states. Any simple row at 5 is a terminal
+in a power-of-three forest because its successor is 6 and 3 is
+repeated. The bounded replay removes one candidate terminal at
+a time by skipping its row when it has no simple children. To
+force an early parent, it skips each row at or below the indicated
+cutoff that would consume the child. In each stated case the
+restricted enumeration excludes the upper abundance interval.
+The lower bounds on \(A\) hold in particular for \(u\ge7\) and
+\(W\ge1.980\) or \(W\ge1.991\), respectively.
+
+The longer sparse-tail replay, enabled by `--deep`, forces terminal
+5 already at \(A\ge1.900\) and terminal 7 at \(A\ge1.990\), with
+no terminal cap. These two exclusions exhaust 273,242 and 1,000,141
+states respectively. Since \(7+1=8\), any simple row at 7 is a
+terminal, so the second search may omit 7 entirely.
