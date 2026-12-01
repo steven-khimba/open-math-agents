@@ -11,7 +11,8 @@ finitely many solutions of
 with endpoints of these paths. In particular there are only finitely
 many unitary perfect numbers at binary transfers 289 and 4,913 with
 at most three unary seed arms, allowing repeated outputs on interior
-rows.
+rows. The same conclusion holds at transfer 83,521 by combining the
+prefix result with an abundance gap.
 
 ## The weighted residue sieve
 
@@ -96,3 +97,39 @@ and the [two-arm certificate](erdos1052-charged-two-root-prefix.md).
 At fixed transfer, bounded binary exponent gives only finitely
 many full solutions by the
 [residual enumeration](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite).
+
+## Visible returns and abundance gaps at larger powers of 17
+
+Consider total transfer \(T=17^e\) with \(e\ge4\), and an infinite
+three-arm family whose direct part \(D_0\) is nontrivial. The same
+charged layer reduction gives \(D_0=17\) and all three roots growing.
+If the product of multipliers visible before reverse bit 150 divided
+289, their state would survive the exact budget-289 certificate,
+regardless of multipliers farther down the paths. This contradiction
+forces at least three units of 17 to be spent at visible rows.
+
+Delete each of those rows and its simple ancestors. Each deleted
+prime tends to infinity, since it is at bounded reverse dyadic cost
+from a growing root and the total odd step product is bounded. The
+number of deleted rows is bounded by the fixed precision, so their
+abundance tends to 1. The retained forest is closed under simple
+children and supplies at most \(e-4\) more units at 17: one was direct
+and at least three were deleted. Its abundance tends strictly from
+below to \(W=17^e/2^{\lfloor\log_2(17^e)\rfloor}\).
+
+The replay checks that \([W-2^{-j},W)\) contains no forest with that
+remaining charge budget, using the
+[charged forest gap search](erdos1052-semiprime-three-intervals.py).
+
+| \(e\) | Total transfer | Remaining budget | \(j\) | States |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 83,521 | 0 | 12 | 21 |
+| 5 | 1,419,857 | 1 | 24 | 321 |
+| 6 | 24,137,569 | 2 | 52 | 29,933 |
+| 7 | 410,338,673 | 3 | 52 | 12,846 |
+
+This gives finiteness in all four cases with nontrivial direct part.
+For 83,521 it covers every solution with at most three unary seed
+arms: its mantissa is below \(4/3\), so the no-simple-3 argument
+above forces the direct part to be nontrivial. For the other three
+transfers the case with direct part one is not covered by this argument.

@@ -1,5 +1,6 @@
 """Certify fixed Fermat seeds for three paths with bounded odd multipliers."""
 
+from fractions import Fraction
 from functools import lru_cache
 from itertools import product
 from math import gcd, lcm
@@ -14,6 +15,8 @@ CHARGED = run_path(str(HERE / 'erdos1052-charged-two-root-prefix.py'))
 PRIMES = COUPLED['PRIMES']
 NONZERO = tuple((1 << prime) - 2 for prime in PRIMES)
 CERTIFICATES = ((17, 136, 12420), (289, 150, 91347))
+VISIBLE_GAPS = ((4, 12, 21, 13204), (5, 24, 321, 192217017),
+                (6, 52, 29933, 351329300450235), (7, 52, 12846, 17648940458130702))
 members = COUPLED['members']
 multiply_masks = COUPLED['multiply_masks']
 divisors = CHARGED['divisors']
@@ -154,6 +157,21 @@ def verify():
         assert verify_case(4, budget, precision) == (precision, peak)
         print(f'Seed 17, odd multiplier budget {budget}: '
               f'rejected at {precision} bits (peak {peak:,} states).', flush=True)
+    verify_visible_gaps()
+
+
+def verify_visible_gaps():
+    helpers = run_path(str(HERE / 'erdos1052-pure-forest-gap.py'))
+    verify_gap = run_path(str(HERE / 'erdos1052-semiprime-three-intervals.py'))['verify_gap']
+    for exponent, bits, states, horizon in VISIBLE_GAPS:
+        transfer = 17**exponent
+        target = Fraction(transfer, 1 << (transfer.bit_length() - 1))
+        radius = Fraction(1, 1 << bits)
+        result = verify_gap(target - radius, target, helpers['next_vertices'],
+                            helpers['could_be_prime'], base=17, budget=exponent - 4)
+        assert result == (states, horizon)
+        print(f'Transfer {transfer}: rejected the remaining {exponent - 4} returns '
+              f'in a gap of width 2^-{bits} ({states:,} states).', flush=True)
 
 
 if __name__ == '__main__':
