@@ -286,3 +286,23 @@ leaves visible supply requirements of at least
 counts include the one copy already supplied by
 \(641^2\). The bounds apply before any factorisation of
 the odd-layer recipient is attempted.
+
+## Twenty-nine additional exponent exclusions
+
+The [singleton layer replay](erdos1052-residual-641-square-five-seventeen-layers.py)
+adds certified prime divisors to the
+[exponent presieve](erdos1052-fermat-exponent-presieve.md).
+For example, the three primes
+\(61057\), \(5850913\), and \(8882554088935072214934259329121\)
+have order 24 for \(Q\), so all three are required bases
+whenever \(e\equiv12\pmod{24}\). The last prime has a
+Pocklington certificate verified by modular exponentiation.
+The other additions are verified by trial factorisation and
+exact order checks.
+
+Known primes each consume a row. Each unrepresented order
+layer needs a further row, and one separate row is reserved
+for the \(5\bmod8\) parity requirement. The replay rejects
+14 exponents by counting these rows and 15 by bounding the
+abundance from above with exact rational arithmetic. The
+additional checks leave 810 of the presieve's 839 exponents.
