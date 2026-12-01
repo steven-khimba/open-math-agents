@@ -392,6 +392,55 @@ then \((1-\alpha)/y\) would be a multiple of \(2^{-11}\).
 Both cases exclude the only such multiple in the required
 interval, proving \(h_v\ge B+12\) with no bound on \(f\).
 
+Let \(\lambda\) be the least odd prime that does not divide
+\(B\). Each odd offset \(3\le j<\lambda\) has a prime
+divisor shared with \(B\), so \(B+j\) is composite.
+The second-terminal result forces \(\lambda\le2k-1\).
+With odd cutoff \(H=\lambda-2\), only the compulsory
+terminal is visible. A missing scale would leave at most
+\(2^H-2\) visible units. Its one visible tail and the
+unseen paths add at most \(1+2/3\) units. The same
+abundance bound forces the main stem to occupy all
+scales through \(H\). Using \(a_0\ge1-2^{-H}\) in the
+lower bound on \(S_2\) gives
+\((1-\alpha)/y>1-2^{-H}\). The dyadic step now gives
+\(h_v\ge B+H+1=B+\lambda-1\).
+
+### The first missing scale at the terminal cap
+
+If the layer attains the terminal cap \(L=f-2\), the first
+missing scale \(K\) of the compulsory stem must be odd.
+We know \(11\le K\le2k-1\), because the all-unit-cost
+path would otherwise reach the composite vertex at
+\(2k-1\). Odd edge costs mean the stem also misses
+\(K+1\). Put \(q=2^{-K}\) and \(s=1-a_0\), so
+\(3q/2\le s\le2q\). We have \(\beta=\alpha-a_0<s\)
+and \(s_0\ge K-1\). The pair bound for the second
+power sum therefore gives
+\[
+ 0\le S_2-a_0^2\le\beta^2+2^{1-s_0}\beta\le12q^2.
+\]
+Write \(\eta=(1-\alpha)/y\). From the logarithm estimate,
+\(1-\eta\) differs from
+\(s-\bigl(s^2+S_2-a_0^2\bigr)/2\) by less than \(2y\).
+Consequently \(q<1-\eta<2q\), since \(K\ge11\) and
+\(B\ge315k\).
+
+The total excess cost is \(B(f-L)=2B\). Only one
+one-terminal stem can reach beyond \(B\), since distinct
+stems have disjoint costs. Such a stem exists by the
+long-stem bound. The part of \(\alpha\) through excess
+\(B\) is a multiple of \(y\), and its finite tail on the
+single long stem is less than \(y\). Since
+\(\alpha=1-\eta y\) with \(0<\eta<1\), the truncated sum
+is exactly \(1-y\). Its odd coefficient in units of
+\(y\) requires a vertex at excess \(B\) on that stem.
+If its next edge has cost \(u\), the tail in units of
+\(y\) lies in \([2^{-u},2^{1-u})\). This tail equals
+\(1-\eta\), which lies strictly in
+\((2^{-K},2^{1-K})\), so \(u=K\). The edge is unary
+and therefore has odd cost, as claimed.
+
 ## Consequences for transfer and the \(k=2\) branch
 
 If \(k\ge4\) and the whole binary abundance is below \(4/3\),
