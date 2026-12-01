@@ -237,16 +237,16 @@ internal odd valuations gives an abundance
 and \(O\) is a product of repeated external factors.
 The numerical numerator lies between \(P\) and \(2P\).
 In particular \(c\) and the valuations in \(O/P\) are
-\(O_R(\log(2P))\). By [Matveev](https://www.mathnet.ru/eng/im314)
-with one variable base \(J\) and the fixed bases \(2,R\),
-\[
- \log A \ge \exp\bigl(-K_R(1+\log J)\log(2+\log P)\bigr).
-\]
-If \(k_T\) is the number of retained rows, then
-\(\log A\le k_T/T\). Thus
+\(O_R(\log(2P))\). Put \(H_J=1+\log J\). Using \(J\)
+as the last base with coefficient one gives weighted
+coefficient parameter \(O_R(1+\log(2P)/H_J)\) by
+equation (1.3) and Corollary 2.3 of
+[Matveev](https://www.mathnet.ru/eng/im314). If \(J=1\)
+use the fixed-base bound. The \(k_T\) retained rows have
+\(\log A\le k_T/T\), so the height inequality is
 \[
  \log(T/k_T)
- \le K_R(1+\log J)\log(2+\log P).
+ \le K_R H_J\left(1+\log^+\frac{\log(2P)}{H_J}\right).
 \]
 When the omitted subtrees have dyadic cost \(c_-\) and
 transfer product \(D_-\), their exact product relation
@@ -321,6 +321,20 @@ residual cost. The exact relation also gives
 \(\log J\le\log P-(c-1)\log 2-\log O\), so bounding the
 remaining gap on its right suffices for the frontier
 condition.
+
+Using the weighted form gives a more explicit bound
+for this same cut:
+\[
+ h\ll_R F_0+\log(2k_T)
+       +H_J\left(1+\log\!\left(1+k+\frac{1+F_0+M}{H_J}\right)\right).
+\]
+Indeed, compare \(\log A\le k_T\exp(F_0-h)\) with the
+weighted lower bound and divide by \(H_J\). In the
+resulting logarithm use
+\(1+v+kz\le(1+v+k)(1+z)\) for
+\(v=(1+F_0+M)/H_J\) and \(z=h/H_J\), then absorb the
+multiple of \(\log(1+z)\). This holds for the single
+cut around the largest supplier.
 
 ### Deleting suppliers from a strongly connected component
 

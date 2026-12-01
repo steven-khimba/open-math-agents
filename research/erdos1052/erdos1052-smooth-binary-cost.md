@@ -489,3 +489,46 @@ It takes at most \(H\) steps to reach the monomial 1.
 The explicit bound in \(b\) follows by inverting
 \(e/(1+\log e)^{2^k}\ll_{p,S,k}b\), an eventually
 increasing function of \(e\).
+
+### Keeping the height in the coefficient bound
+
+The weighted coefficient parameter of
+[Matveev's Corollary 2.3](https://www.mathnet.ru/links/11696330cc866d273c92c771a63da235/im314_eng.pdf#page=3)
+improves the fixed-support bounds. Use the fixed bases
+first and the variable base \(U_i\) last, with coefficient
+one. Its height can be taken of order \(b+R_i\).
+All fixed-base coefficients are \(O(E)\), with \(E=e\)
+for the repeated origin or \(E=a\) for the binary origin.
+Here \(b=B+1+\log M\) in the preceding result, and
+\(b=B+1\) if the support of the entire transfer is fixed.
+The parameter \(B\) of (1.3) in Matveev's paper is therefore
+\(O(1+E/(b+R_i))\). Comparing with the same tail bound gives
+\[
+ R_{i+1}\ll_{p,S}(b+R_i)\left(1+\log^+\frac{E}{b+R_i}\right).
+\]
+If \(U_i=1\), apply the fixed-base bound directly.
+It is \(O_{p,S}(1+\log E)\), which fits the displayed
+estimate since \(x(1+\log^+(E/x))\) is nondecreasing
+for \(x\ge1\). If the tail error exceeds the threshold
+needed for the logarithmic comparison, the original
+bound \(R_{i+1}=O(b)\) suffices.
+
+Start with \(R_1=O(b)\) and take a nondecreasing upper
+envelope for \(b+R_i\). Each step multiplies it by at
+most \(C_{p,S}(1+\log^+(E/b))\). As before either
+\(E=O_{p,S}(b)\) or the last gap is \(\gg_{p,S}E\).
+With at most \(H\) steps this yields
+\(E/b\ll_{p,S}[C_{p,S}(1+\log^+(E/b))]^H\).
+For \(y=\log^+(E/b)\), divide the logarithmic inequality
+by \(H+1\) and use
+\(\log(1+y)\le\log(H+1)+\log(1+y/(H+1))\).
+Absorbing the last logarithm gives
+\[
+ E\le b\exp\!\bigl(O_{p,S}((H+1)\log(H+2))\bigr).
+\]
+In particular \(E=O_{p,S,H}(b)\) at bounded \(H\).
+For a repeated group with at most \(k\) marked sites
+and arbitrary unmarked transfer product \(M\), this is
+the linear bound \(e=O_{p,S,k}(B+1+\log M)\).
+For the binary group with fixed support and bounded
+number of transfer sites, it gives \(a=O_{S,H}(B+1)\).
