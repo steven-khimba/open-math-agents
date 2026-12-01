@@ -164,10 +164,12 @@ remaining 12 and 27 possibilities have maxima 2017 and 1453.
 The third-component replay initially leaves 25 triples
 after 121. A strengthened segmented replay uses the
 six-repeated-base bound below to exclude every continuation
-of \((121,193)\) and \((121,277)\), as well as
-\((121,157,1297)\). This leaves 20 triples after 121, with
-second component 157 or 241. Across all three first
-components there are 41 surviving two-component prefixes.
+of \((121,193)\) and \((121,277)\), six triples after
+\((121,157)\), and five after \((121,241)\). This leaves ten
+triples after 121. The possible third components after 157 are
+1093, 1153, 1201, 1213, 1237, 1321, 1621 and 1753. After
+241 the third component is 361 or 397. Across all three
+first components there are 41 surviving two-component prefixes.
 
 The segmented replay extends generic candidate enumeration
 beyond the catalogue using an exact segmented prime sieve
@@ -294,6 +296,37 @@ starts the simple forest at the two terminals, and checks
 the remaining interval. All six enumerations exhaust in
 129 states altogether. Thus a least component of 121 always
 requires at least six repeated bases.
+
+### A seventh repeated base after 121 and 157
+
+For each of the eight surviving triples after \((121,157)\),
+the third component is a simple prime and supplies a base
+between 157 and that prime. This base must be repeated, as
+must 79 from 157. If there are exactly six repeated bases,
+the support is fixed by the triple.
+
+The forced-successor checks in the replay give minimum
+exponents 16 at 37, 16 at 61, 32 at 79, and 32 at 109.
+For example, an exponent of dyadic valuation two at 61
+forces the simple chain from 6922921 to 93553, which supplies
+29 below the least component. At 79, valuations zero
+through four force, respectively, 5, 3121, 41, 17 or 1021793.
+Each is reserved, would supply a reserved prime if simple,
+or lies below the range for a simple component. The checks
+also bound the exponent at the sixth base.
+
+The six repeated components and the two fixed simple
+terminals leave at most four simple vertices to supply
+the 31 copies of 109. The available repeated bases cannot
+supply 109. The only additional residue class to check
+is exponent 54 modulo 108 at 601, which forces 313 below
+the third component and outside the repeated support.
+One of the four simple suppliers must therefore be at
+least \(2\cdot109^8-1\). Deleting that supplier and its
+simple ancestors gives the same interval check as above,
+with both fixed terminals kept. All eight intervals exhaust
+after a total of 725 states over the possible deletion counts.
+Therefore \((121,157)\) requires at least seven repeated bases.
 
 Write the 61 component as \(61^b\). The four components at
 \(11,37,61,109\) each have dyadic cost one. The 37 and 109

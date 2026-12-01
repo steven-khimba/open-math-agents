@@ -417,6 +417,62 @@ def verify_supply_after_121():
     assert [b for b in range(6) if pow(61, b, 7) == 6] == [3]
 
 
+def check_seventh_base_after_121_157(could_be_prime, factor_counts):
+    """Use the surviving segmented triples to rule out exactly six bases."""
+    # Each entry gives a prime dividing base^(2^valuation)+1. These
+    # factors cannot be supplied in the indicated exponent phases.
+    forced = {
+        61: (31, 1861, 6922921, 17),
+        79: (5, 3121, 41, 17, 1021793),
+        547: (137, 5, 41),
+        601: (7, 313, 41),
+        661: (331, 218461, 17),
+    }
+    for base, factors in forced.items():
+        for valuation, prime in enumerate(factors):
+            assert factor_counts(prime) == {prime: 1}
+            assert pow(base, 1 << valuation, prime) == prime - 1
+    for prime, successor_factor in ((1861, 7), (3121, 7), (1021793, 3), (6922921, 93553),
+                                    (93553, 29), (218461, 19)):
+        assert factor_counts(successor_factor) == {successor_factor: 1}
+        assert (prime + 1) % successor_factor == 0
+
+    target = TARGET / Fraction(122, 121)
+    reserved_product = prod(RESERVED)
+    horizon = 2 * 109**8 - 1
+    checked = 0
+    for third, base in ((1093, 547), (1153, 577), (1201, 601), (1213, 607), (1237, 619),
+                        (1321, 661), (1621, 811), (1753, 877)):
+        assert factor_counts(third) == {third: 1} and factor_counts(third + 1) == {2: 1, base: 1}
+        assert 157 < base < third
+        # With exactly six repeated bases, the support is fixed. The
+        # listed phases either introduce a forbidden prime or force a
+        # seventh repeated base, sometimes through a simple successor.
+        power = base**(8 if base in (547, 601, 661) else 2)
+        while power <= third or not avoids_reserved(power):
+            power *= base
+        repeated_upper = prod(Fraction(w + 1, w) for w in (37**16, 61**16, 79**32, 109**32, power))
+        assert not any(pow(base, exponent, 109) == 108
+                       and avoids_reserved(pow(base, exponent, reserved_product))
+                       and (base != 601 or exponent % 4 != 2)
+                       for exponent in range(108))
+
+        def allowed(p):
+            return p > third and p % 3 == 1 and avoids_reserved(p) and could_be_prime(p)
+
+        # At most four simple vertices beyond the two fixed terminals must
+        # supply at least 31 copies of 109. Delete a large supplier and its
+        # ancestors as in the five-base exclusion.
+        for removed in range(1, 5):
+            loss = Fraction(horizon + 1, horizon)**removed
+            scans, possible = forest_interval((11, 37, 61, 79, 109, base), target / (repeated_upper * loss),
+                                               target, 6 - removed, set(), allowed, simple_prefix=(157, third))
+            checked += scans
+            assert not possible, (third, removed)
+    print(f"The prefix (121, 157) requires at least seven repeated bases "
+          f"({checked} simple-forest states and the segmented replay).")
+
+
 def main():
     directory = Path(__file__).parent
     binary = run_path(str(directory / "erdos1052-small-binary-transfer.py"))
@@ -432,6 +488,7 @@ def main():
     check_second_additional_base(gaps["primes_below"], pure["could_be_prime"], binary["factor_counts"])
     check_extra_bases_after_121(pure["could_be_prime"], binary["factor_counts"])
     verify_supply_after_121()
+    check_seventh_base_after_121_157(pure["could_be_prime"], binary["factor_counts"])
     print("Any completion at D=4033 needs at least four repeated odd primes.")
     print("Beyond 37 and 109, one repeated base is below 15,000 and another is below 10^10.")
 

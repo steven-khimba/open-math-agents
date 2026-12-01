@@ -25,7 +25,9 @@ SEGMENTED_EXCLUSIONS = (
     (67, 2797), (67, 2803), (73, 1621), (73, 1657), (73, 1681),
 )
 SEGMENTED_EXCLUSIONS_AFTER_121 = (
-    (121, 157, 1297), (121, 193, 541), (121, 193, 673), (121, 277, 313), (121, 277, 361),
+    (121, 157, 1297), (121, 157, 1381), (121, 157, 1453), (121, 157, 1657), (121, 157, 1681),
+    (121, 157, 1873), (121, 193, 541), (121, 193, 673), (121, 241, 421), (121, 241, 457),
+    (121, 241, 577), (121, 241, 613), (121, 241, 661), (121, 277, 313), (121, 277, 361),
 )
 
 
@@ -522,6 +524,9 @@ def main():
             assert not verify_prefixes(SEGMENTED_EXCLUSIONS_AFTER_121, residual, primes_below, factor_counts, 1_500_000,
                                        segment_limit=SEGMENT_LIMIT, factor_limit=SEGMENT_FACTOR_LIMIT,
                                        require_strong=True, minimum_repeated=6)
+            excluded = {prefix[1:] for prefix in SEGMENTED_EXCLUSIONS_AFTER_121}
+            print(f"121: {len(pairs) - len(excluded)} second and third component pairs remain "
+                  f"in {[pair for pair in pairs if pair not in excluded]}.")
 
 
 if __name__ == "__main__":
