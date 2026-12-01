@@ -12,7 +12,9 @@ trees descending from distinct simple roots are disjoint.
 Use complete trees, including simple branches with no repeated
 output. Let \(C\) be their total dyadic cost, \(H\) the total
 valuation they return to \(p\), and \(D\) the product of all
-their transfers to other repeated bases. Let \(R\) be the odd
+their transfers to other repeated bases. Let \(K\) be the maximum
+cumulative dyadic cost along a path from a simple root through a
+row returning to \(p\), or zero if there is no such row. Let \(R\) be the odd
 product supplied directly to repeated bases by the source row
 itself. The simple roots \(z_i\) satisfy
 \(R\prod_i z_i=L\). There is no direct return to \(p\)
@@ -23,7 +25,7 @@ There is a dichotomy.
 
 - An even number of the explicit lowest-order terms below have
   the same valuation \(\mu<s\).
-- With \(u=2^{\max(0,t-C-1)}\), the amount returned obeys
+- With \(u=2^{\max(0,t-K-1)}\), the amount returned obeys
   \[
     H\log p
       \le \left(1-\frac{u}{E}\right)\log(L/R)+C\log3.
@@ -86,11 +88,11 @@ there must be an odd number. In particular, if \(B>1\) and
 ## From no low collision to a bound on the return
 
 If \(\mu=s\), every self-return marker at a vertex satisfies
-\(v_2(p^{h_j}-1)\ge s-P_j\ge s-C\).
+\(v_2(p^{h_j}-1)\ge s-P_j\ge s-K\).
 For all \(h\ge1\), LTE gives \(v_2(p^h-1)\le\nu+v_2(h)\),
 with equality when \(h\) is even. Thus \(u\mid h_j\) for every
 self return. The choice of \(u\) is precisely
-\(2^{\max(0,s-C-\nu)}\) and divides \(E\).
+\(2^{\max(0,s-K-\nu)}\) and divides \(E\).
 
 For each simple tree, replace \(p^{h_j}\) in its row equations
 by \(X^{h_j/u}\). Evaluate recursively so the root is an integer
@@ -126,11 +128,22 @@ Therefore \(\log D\le\log(L/R)-H\log p\).
 Substitution gives (1), with the empty forest included.
 Since \(L/R<p^E\), (1) implies \(E-H\ge u-C\log_p3\).
 
-For fixed \(C\) and \(E\) growing, the no-low-collision case
-therefore loses at least the fraction \(2^{-C-1}\) of the
-source's valuation, up to \(O(C/E)\). With large \(C\)
-or when lowest terms cancel, the bound may give little
-information. The general [external deficit bound](erdos1052-compressed-suppliers.md#size-of-a-repeated-component-at-fixed-external-valuation)
+One may also prune subtrees with no return to \(p\) after finding
+\(u\). Retain only the paths to self-return sites, absorb each
+discarded child value into the other output factor at its retained
+parent, and let \(U\) be the product of wholly discarded roots.
+The same norm calculation and lower bound on root values give
+(1) with \(C\) replaced by retained cost and \(L/R\) replaced
+by \(L/(RU)\). The cutoff at the discarded children changes
+neither the evaluated root polynomials nor the return exponents.
+
+
+For bounded \(K\) and total cost \(C=o(E)\), the no-low-collision
+case therefore loses at least the fraction \(2^{-K-1}-o(1)\)
+of the source's valuation. The number of return sites can grow.
+It is their path costs, rather than their number, that enter the
+exponential in \(u\). With large \(K\) or when lowest terms cancel,
+the bound may give little information. The general [external deficit bound](erdos1052-compressed-suppliers.md#size-of-a-repeated-component-at-fixed-external-valuation)
 still applies, but allows a logarithmic deficit even for
 a growing power-of-two exponent.
 

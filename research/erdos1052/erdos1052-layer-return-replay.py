@@ -52,6 +52,7 @@ def check_layer(source, exponent, roots, rows, expected, direct=()):
     assert layer == direct_product * prod(roots)
     markers = [valuation(transfer - 1, 2) for transfer in direct]
     visited = set()
+    return_costs = []
 
     def baseline(base, upstream_cost):
         assert base not in visited
@@ -61,6 +62,8 @@ def check_layer(source, exponent, roots, rows, expected, direct=()):
         assert valuation(base + 1, 2) == cost
         path_cost = upstream_cost + cost
         markers.extend(path_cost + valuation(transfer - 1, 2) for transfer in transfers)
+        if any(transfer % source == 0 for transfer in transfers):
+            return_costs.append(path_cost)
         return 2**cost * prod(baseline(child, path_cost) for child in children) - 1
 
     structural = prod(baseline(root, 0) for root in roots)
@@ -77,7 +80,8 @@ def check_layer(source, exponent, roots, rows, expected, direct=()):
     cost = sum(row[0] for row in rows.values())
     returned = sum(valuation(transfer, source) for row in rows.values() for transfer in row[1])
     if not collision:
-        unit = 2**max(0, valuation(exponent, 2) - cost - 1)
+        max_path = max(return_costs, default=0)
+        unit = 2**max(0, valuation(exponent, 2) - max_path - 1)
         degree = exponent // unit
         assert source**(degree * returned) <= prod(roots)**(degree - 1) * 3**(degree * cost)
 
