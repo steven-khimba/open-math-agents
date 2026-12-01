@@ -10,7 +10,15 @@ from runpy import run_path
 
 DIRECT_SEED_LIMIT = 32
 DEFAULT_LIMIT = 250_000
-REPLAY_TOTALS = {DEFAULT_LIMIT: (29_126, 23_870), 1_000_000: (116_508, 95_150)}
+REPLAY_TOTALS = {DEFAULT_LIMIT: (29_126, 24_279), 1_000_000: (116_508, 96_972)}
+ONE_RETURN_GAPS = {
+    2: (7, 13, 17, 29, 31, 53, 59, 61),
+    4: (17, 31, 61),
+    8: (17, 37, 41),
+    16: (5, 17, 19, 37),
+    32: (17, 37),
+}
+ONE_RETURN_CUTOFF = 24
 
 
 @cache
@@ -83,6 +91,28 @@ def close_seed(seed, budget, mantissa):
     return remaining, cost
 
 
+def deletion_loss(budget, target):
+    """Bound deletion loss using distinct eligible suppliers at each repeated base."""
+    minimum_vertex = int(1 / (target - 1)) + 1
+    loss = Fraction(1)
+    for p, exponent in budget.items():
+        first = 2 if p % 3 == 1 else 4
+        minimum_multiplier = (minimum_vertex + p) // p
+        multiplier = first + 6 * max(0, (minimum_multiplier - first + 5) // 6)
+        for _ in range(exponent):
+            # Skip a bounded number of verified composites. Retaining other
+            # composites in this ascending list only weakens the lower bound.
+            for _ in range(3):
+                vertex = p * multiplier - 1
+                if vertex > 10**8 or factor_counts(vertex).get(vertex) == 1:
+                    break
+                multiplier += 6
+            successor = p * multiplier
+            loss *= Fraction(successor, successor - 2)
+            multiplier += 6
+    return loss
+
+
 def exponent_ceiling(mantissa, inflation, gaps):
     reduced = mantissa / inflation
     bounds = []
@@ -92,6 +122,25 @@ def exponent_ceiling(mantissa, inflation, gaps):
             # If 2^a < power, this remains a conservative upper bound on a.
             bounds.append(int(power).bit_length() - 1)
     return min(bounds, default=None)
+
+
+def verify_single_return_gaps(directory):
+    pure = run_path(str(directory / "erdos1052-pure-forest-gap.py"))
+    verifier = run_path(str(directory / "erdos1052-semiprime-three-intervals.py"))["verify_gap"]
+
+    def vertices(*args):
+        return ((p, children) for p, children in pure["next_vertices"](*args) if p % 3 == 1)
+
+    def possible_prime(p):
+        return p % 3 == 1 and pure["could_be_prime"](p)
+
+    for k, primes in ONE_RETURN_GAPS.items():
+        for q in primes:
+            value = q * ((1 << k) + 1)
+            target = Fraction(value, 1 << (value.bit_length() - 1))
+            assert 1 < target < Fraction(4, 3)
+            lower = target * (1 - Fraction(1, 1 << ONE_RETURN_CUTOFF))
+            verifier(lower, target, vertices, possible_prime, base=q)
 
 
 def survives(transfer, mantissa, gaps):
@@ -104,20 +153,34 @@ def survives(transfer, mantissa, gaps):
             continue
         minimum_a = width
         layer_remaining = direct_remaining
+        layer_ceiling = None
         if k <= DIRECT_SEED_LIMIT:
             initial = close_seed((1 << k) + 1, budget, mantissa)
             if initial is None:
                 continue
             layer_remaining, cost = initial
             minimum_a += cost
+            initial_transfer = prod(p ** (budget[p] - e) for p, e in layer_remaining.items())
+            initial_abundance = Fraction(initial_transfer << cost, (1 << k) + 1)
+            outside_target = mantissa / initial_abundance
+            layer_ceiling = exponent_ceiling(
+                outside_target, deletion_loss(layer_remaining, outside_target), gaps
+            )
+            remaining_primes = [p for p, e in layer_remaining.items() if e]
+            if len(remaining_primes) == 1:
+                q = remaining_primes[0]
+                if layer_remaining[q] == 1 and q in ONE_RETURN_GAPS.get(k, ()):
+                    upper = ONE_RETURN_CUTOFF - 1
+                    layer_ceiling = upper if layer_ceiling is None else min(upper, layer_ceiling)
 
         multiplier = max(1, (minimum_a + k - 1) // k)
         minimum_a = k * (multiplier | 1)
         # Direct charges do not require deletion. Indirect charges discovered in
         # the initial closure still require deletion and must remain in this bound.
-        inflation = prod(Fraction(p, p - 1)**e for p, e in direct_remaining.items())
-        maximum_a = exponent_ceiling(mantissa, inflation, gaps)
-        if k >= 8 and not any(layer_remaining.values()):
+        maximum_a = exponent_ceiling(mantissa, deletion_loss(direct_remaining, mantissa), gaps)
+        if layer_ceiling is not None:
+            maximum_a = layer_ceiling if maximum_a is None else min(maximum_a, layer_ceiling)
+        if k >= 4 and not any(layer_remaining.values()):
             # Every prime-index layer must spend a unit beyond the initial layer.
             maximum_a = k if maximum_a is None else min(k, maximum_a)
         if maximum_a is None:
@@ -150,6 +213,8 @@ def main():
     ]
     for lower, upper in gaps:
         verify_gap(lower, upper, omit_three=True)
+
+    verify_single_return_gaps(directory)
 
     checked = 0
     unresolved = 0

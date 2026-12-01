@@ -37,10 +37,10 @@ def next_with_charge(roots, charge, cutoff, horizon, pure_vertices, could_be_pri
                     successor *= 2
 
 
-def verify_gap(lower, upper, pure_vertices, could_be_prime, *, base=3, budget=1):
+def verify_gap(lower, upper, pure_vertices, could_be_prime, *, base=3, budget=1, omit_three=False):
     # The pure generator uses odd Mersenne exponents, so handle simple 3 here.
     stack = [(3, Fraction(1), (), budget)]
-    if base != 3 and Fraction(4, 3) < upper:
+    if not omit_three and base != 3 and Fraction(4, 3) < upper:
         stack.append((3, Fraction(4, 3), (3,), budget))
     states = greatest_horizon = 0
     while stack:

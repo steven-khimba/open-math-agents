@@ -453,18 +453,19 @@ the terms in the tail have base powers bounded by the
 geometric progression with ratio \(2^{-s}\).
 The coefficient at the second nonzero term, obtained by
 multiplying the first index by the least prime dividing \(d\),
-has the opposite sign. Applying the same tail estimate from
-the second term yields
-
+has the opposite sign. Its geometric tail is smaller than
+that term in absolute value, so \(|g_d|<\lambda\).
+The correction to \(\mu(d)\lambda\) uses only indices at
+least 3. Its absolute value is bounded by the geometric sum
+\(2^{-3s}/((1-2^{-s})\ln 2)\). In the sole-257 branch \(3\nmid m\),
+since an index divisible by 3 supplies the seed prime 97 and
+hence \(7^2\). Here every index in the correction is at least 5.
+Summing from 5 gives the sharper estimate used below:
 \[
  |g_d|<\lambda,\qquad
  |g_d-\mu(d)\lambda|<\log_2(1+2^{-3s}).
  \tag{2}
 \]
-
-For the second inequality, when \(d\) is squarefree the
-second term starts at an odd index at least 3. Otherwise
-the first term starts there and \(\mu(d)=0\).
 
 The layer forest abundance is \(2^{C_d}r^{h_d}/Q_d\),
 where \(C_d\) is its 2-adic cost. This abundance lies
@@ -689,6 +690,13 @@ therefore gives
  \tau(m)-B(m)+175P_0\le u-176\lfloor u\lambda\rfloor.
  \tag{6}
 \]
+
+The [negative-layer certificate](erdos1052-pure-prime-square.md)
+gives the stronger bound with \(B(m)=0\) for every \(m\) in
+the sole-257 branch. It requires \(315\mid b\) for any
+pure negative layer, whereas \(3\nmid m\). In particular
+\(\tau(m)+175P_0\le u-176\lfloor u\lambda\rfloor\) holds
+without any squarefreeness or size condition on \(m\).
 
 At most half the divisors of \(m/\operatorname{rad}(m)\)
 are \(2\bmod3\). The signed sum of their residues modulo
