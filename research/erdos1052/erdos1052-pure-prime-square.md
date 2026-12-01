@@ -793,20 +793,46 @@ vertices, so the seven-scale buffer increases
 to at most \(p+5\le1258\). It still covers the
 first switch. Therefore \(p-1\mid K-1\) as well.
 
-The exact replay identifies 78 such primes.
-The least common multiple of 1260 and their
-predecessors has 268 bits and 41 distinct odd
-prime factors, including 3. Since this period
-divides \(K-1\) and \(K\le2k-1\), the dyadic
-part satisfies \(k\ge2^{267}\). Every odd prime
-in the period divides \(b=B/k\), hence its
-square divides the odd part \(m\) of the
+The exact replay identifies 78 such primes. Write
+\(P_1\) for the least common multiple of 1260 and their
+predecessors. It has 268 bits. This whole enlargement
+also applies at each earlier switch. Indeed, all
+switches before \(T\) have phase 1 modulo 1260,
+so the last is at most \(T-1260\), within the enlarged
+buffer for the cutoff \(T-2\). The occupied vertices
+on both stems have residue 1 at each additional
+test prime whose predecessor divides \(P_1\).
+The dormant stem's last occupied scale is zero
+modulo \(P_1\).
+
+We can therefore repeat the modular replay from
+\(T-9\) through \(T+80\) at three larger moduli for the
+scale. Each is the least common multiple of 1260 and
+the predecessors of the primes in one of these sets.
+\[
+ \{67,661,4621\},\qquad
+ \{53,131,547,1171\},\qquad
+ \{59,349,523,1741,2437\}.
+\]
+In each case the replay leaves phase 1 for \(T\).
+Their combined period is 5,225,220 and divides
+\(P_1\), so \(K\) has the same phase. This gives
+\(T-K\ge5{,}225{,}220\), enough to apply the
+primitive-order argument a second time with
+primes through 100,001. These 3,603 witnesses give
+a 15,776-bit common period dividing both \(B\)
+and \(K-1\). Since \(K\le2k-1\) and \(k\) is a power
+of two, we obtain \(k\ge2^{15775}\).
+
+The last period contains 1,269 distinct odd prime
+factors, including 3. Every one divides \(b=B/k\),
+hence its square divides the odd part \(m\) of the
 exponent. The divisors of the product of those
 squares that omit 3 all spend binary transfer
 with at most one exception by the
 [divisor-count bound](erdos1052-semiprime-shapes.md#a-subquadratic-divisor-count-for-arbitrary-transfer).
 Consequently this case requires
-\(\Omega(D)\ge3^{40}-1\).
+\(\Omega(D)\ge3^{1268}-1\).
 
 ## Consequences for transfer and the \(k=2\) branch
 

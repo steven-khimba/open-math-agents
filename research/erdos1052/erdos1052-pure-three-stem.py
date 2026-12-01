@@ -11,28 +11,29 @@ ONES = (1,) * len(MODULI)
 MINUS_TWOS = tuple((-2) % p for p in MODULI)
 
 
-def admissible(residues):
-    return all(r not in (0, p - 1) for r, p in zip(residues, MODULI))
+def admissible(residues, moduli):
+    return all(r not in (0, p - 1) for r, p in zip(residues, moduli))
 
 
 @cache
-def terminal(scale):
+def terminal(scale, moduli):
     # The terminal is 2**scale * x - 1 and x is 1 modulo each modulus.
-    values = tuple((pow(2, scale, p) - 1) % p for p in MODULI)
-    return values if admissible(values) else None
+    values = tuple((pow(2, scale, p) - 1) % p for p in moduli)
+    return values if admissible(values, moduli) else None
 
 
 @cache
-def advance(residues, cost):
+def advance(residues, cost, moduli):
     if cost % 2 == 0:
         return None
     values = tuple(
-        (pow(2, cost, p) * r - 1) % p for r, p in zip(residues, MODULI)
+        (pow(2, cost, p) * r - 1) % p for r, p in zip(residues, moduli)
     )
-    return values if admissible(values) else None
+    return values if admissible(values, moduli) else None
 
 
-def reachable(initial, first, last, scale_origin, third, trace_through=None):
+def reachable(initial, first, last, scale_origin, third, trace_through=None,
+              *, moduli=MODULI, period=PERIOD):
     """Return all surviving states, optionally retaining their first steps."""
     states = {(1, initial, ())}
     for scale in range(first, last + 1):
@@ -41,10 +42,10 @@ def reachable(initial, first, last, scale_origin, third, trace_through=None):
             candidates = {}
             for stem, data in enumerate(stems):
                 if data is None:
-                    values = terminal((scale_origin + scale) % PERIOD) if scale == third else None
+                    values = terminal((scale_origin + scale) % period, moduli) if scale == third else None
                 else:
                     previous, residues = data
-                    values = advance(residues, (scale - previous) % PERIOD)
+                    values = advance(residues, (scale - previous) % period, moduli)
                 if values is not None:
                     candidates[stem] = values
             # debt = 2**scale * (1 - occupied weight through scale).
@@ -67,15 +68,36 @@ def reachable(initial, first, last, scale_origin, third, trace_through=None):
     return states
 
 
+def is_prime(number):
+    return number >= 2 and all(number % d for d in range(2, isqrt(number) + 1))
+
+
+def full_order_primes(primes, limit):
+    def has_full_order(prime):
+        remaining = prime - 1
+        for q in primes:
+            if q * q > remaining:
+                break
+            if remaining % q == 0:
+                if pow(2, (prime - 1) // q, prime) == 1:
+                    return False
+                while remaining % q == 0:
+                    remaining //= q
+        return remaining == 1 or pow(2, (prime - 1) // remaining, prime) != 1
+
+    return tuple(p for p in primes if 2 < p <= limit and has_full_order(p))
+
+
+
 def verify():
     for prime in MODULI:
-        assert all(prime % d for d in range(2, isqrt(prime) + 1))
+        assert is_prime(prime)
         assert pow(2, PERIOD, prime) == 1
 
     close = {}
     for gap in (2, 4, 6, 8):
         for second in range(1, PERIOD, 2):
-            values = terminal(second)
+            values = terminal(second, MODULI)
             if values is None:
                 continue
             # At the first missing scale K, only the second
@@ -127,19 +149,44 @@ def verify():
     # In the surviving phase T=1, K=1 as well, so T-K >= 1260.
     # Up through scale T-2, the first switch has a buffer of at least
     # 1258. The base buffer 7 and all these primitive orders fit.
-    primes = tuple(p for p in range(2, 1254)
-                   if all(p % d for d in range(2, isqrt(p) + 1)))
-    witnesses = tuple(p for p in primes if p > 2 and
-                      all(pow(2, (p - 1) // q, p) != 1 for q in primes if (p - 1) % q == 0))
+    primes = tuple(p for p in range(2, 100_002) if is_prime(p))
+    witnesses = full_order_primes(primes, 1253)
     assert 7 + max(witnesses) - 2 <= 1258
     period = lcm(PERIOD, *(p - 1 for p in witnesses))
     assert period % 3 == 0
     assert len(witnesses) == 78
     assert period.bit_length() == 268
     assert sum(period % p == 0 for p in primes if p > 2) == 41
-    print('The remaining three-terminal phase has a 268-bit switch period '
-          'with 41 distinct odd prime factors.')
 
+    # Every earlier switch is at least 1260 scales before T. The
+    # primitive-order lift therefore certifies both initial stems'
+    # residues at the state T-9, including the idle scale's phase.
+    phase = PERIOD
+    for extra in ((67, 661, 4621), (53, 131, 547, 1171), (59, 349, 523, 1741, 2437)):
+        assert all(is_prime(p) and period % (p - 1) == 0 for p in extra)
+        local_period = lcm(PERIOD, *(p - 1 for p in extra))
+        moduli = MODULI + extra
+        ones = (1,) * len(moduli)
+        possible = []
+        for third in range(1, local_period, PERIOD):
+            idle = -third
+            if idle >= -9:
+                idle -= local_period
+            initial = ((-9, ones), (idle, ones), None)
+            if reachable(initial, -8, 80, third, 0, moduli=moduli, period=local_period):
+                possible.append(third)
+        assert possible == [1]
+        phase = lcm(phase, local_period)
+
+    assert phase == 5_225_220 and period % phase == 0
+    larger_witnesses = full_order_primes(primes, 100_001)
+    assert 7 + max(larger_witnesses) - 2 <= phase - 2
+    larger_period = lcm(PERIOD, *(p - 1 for p in larger_witnesses))
+    assert len(larger_witnesses) == 3_603
+    assert larger_period.bit_length() == 15_776
+    assert sum(larger_period % p == 0 for p in primes if p > 2) == 1_269
+    print('The remaining three-terminal phase has a 15,776-bit switch period '
+          'with 1,269 distinct odd prime factors.')
 
 
 if __name__ == '__main__':
