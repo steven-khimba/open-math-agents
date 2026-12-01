@@ -183,6 +183,35 @@ def verify_larger_dyadic_part(k, horizon, small_primes):
     return visited
 
 
+def verify_two_terminal_offset():
+    # Up through the first eight vertices, the secondary stem is unary
+    # with cost one. In residue classes of B=0 modulo 1260 its vertex
+    # at offset K+j is 2^(K+j) - 2^(j+1) + 1.
+    survivors = list(range(1, MODULUS, 2))
+    for modulus, count in zip(
+        (11, 5, 13, 37, 29, 113, 127, 421),
+        (126, 63, 21, 7, 4, 3, 2, 1),
+    ):
+        assert pow(2, MODULUS, modulus) == 1
+        survivors = [
+            offset for offset in survivors
+            if all(
+                (pow(2, offset + j, modulus) - pow(2, j + 1, modulus) + 1)
+                % modulus not in (0, modulus - 1)
+                for j in range(8)
+            )
+        ]
+        assert len(survivors) == count
+    assert survivors == [1]
+
+    # The first return to the compulsory stem cannot follow one, two,
+    # three or four pairs on the second stem.
+    for pairs, modulus, index in ((1, 13, 1), (2, 31, 0), (3, 127, 0), (4, 7, 0)):
+        assert pow(2, MODULUS, modulus) == 1
+        assert ((1 << (2*pairs + 1 + index)) - (1 if index == 0 else 3)) % modulus == 0
+    print('A pure negative layer with two terminals requires K = 1 modulo 1260.')
+
+
 def verify():
     assert all(pow(2, MODULUS, p) == 1 for p in VERTEX_MODULI)
     surviving = [b for b in range(0, MODULUS, 4) if viable_profiles(b)]
@@ -214,6 +243,7 @@ def verify():
         print(f'No pure negative layer at k={k}: cutoff {horizon}, {states:,} states.')
 
     verify_small_dyadic_parts(pure_gap['verify_gap'])
+    verify_two_terminal_offset()
 
 
 if __name__ == '__main__':

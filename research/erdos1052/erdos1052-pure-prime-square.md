@@ -436,6 +436,54 @@ If its next edge has cost \(u\), the tail in units of
 \((2^{-K},2^{1-K})\), so \(u=K\). Its cost is exactly the offset of the
 second terminal.
 
+### Exactly two terminal stems
+
+Suppose a pure negative layer has exactly two terminals.
+The two stems together occupy each excess scale from 1
+through \(B-1\) exactly once. Otherwise let \(i\) be the
+first scale in that range that is not occupied once.
+It cannot be occupied twice, since then the weight
+through \(i\) alone is 1 and \(\alpha<1\). If neither
+stem occupies \(i\), the maximum possible weight through
+\(i-1\) and after \(i\) is also 1. Since
+\(\alpha>1-y\), both stems must occupy every scale from
+\(i+1\) through \(B\): a single missed contribution
+in that range costs at least \(y\). But the stem at
+\(i-1\) cannot extend to \(i+1\) by a cost-two unary
+edge. This proves the claimed occupancy.
+
+Every completed pair of consecutive scales \((2t-1,2t)\)
+in this range belongs to one stem. The first run of the
+compulsory stem has even length \(K-1\). Every later
+completed run before a return to the other stem must
+also have even length, since that return has odd cost.
+These facts fix the parity of all switches after both
+stems are present.
+
+The compulsory stem cannot resume after just one,
+two, three or four pairs on the second stem. Its last
+vertex before the switch has polynomial
+\(2^{K-1}(X-1)+1\), which evaluates to 1 modulo
+any prime whose base-2 order divides 1260, since
+\(1260\mid B\). On returning after \(r\) pairs, the
+two new vertices would be \(2^{2r+1}-1\) and
+\(2^{2r+2}-3\) modulo every such prime. The first
+or second of these is divisible by 13, 31, 127
+and 7 at \(r=1,2,3,4\), respectively. Thus the
+second stem has at least its first eight vertices,
+all at consecutive scales \(K,\ldots,K+7\).
+
+Those vertices are \(2^{K+j}x-2^{j+1}+1\) for
+\(0\le j\le7\). Neither a vertex nor its successor
+can be divisible by 11, 5, 13, 37, 29, 113, 127 or
+421, whose base-2 orders divide 1260. The
+[residue replay](erdos1052-pure-prime-square.py) checks
+these eight conditions across all odd residues of \(K\)
+and leaves only \(K\equiv1\pmod{1260}\). As \(K\ge11\),
+this forces \(K\ge1261\). Together with \(K\le2k-1\)
+and the existing replay through \(k=1024\), this rules
+out the two-terminal pure layer for every \(k<2048\).
+
 ## Consequences for transfer and the \(k=2\) branch
 
 If \(k\ge4\) and the whole binary abundance is below \(4/3\),
