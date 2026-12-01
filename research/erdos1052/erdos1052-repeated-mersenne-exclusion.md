@@ -11,7 +11,7 @@ two-adic argument proves
 \[
  d\ge D_z:=(z-1)(2^{2z-1}+2),                    \tag{1}
 \]
-and the corrected reverse sieve already gives `z >= 449`.  This note
+and the reverse Fermat-prime sieve gives `z=1 mod 32` with `z>1`, hence `z>=33`. The factor checks giving the stronger bound `z>=449` are not needed here. This note
 combines (1) with an explicit two-logarithm bound to derive a
 contradiction.
 

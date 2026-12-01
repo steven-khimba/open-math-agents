@@ -6,7 +6,7 @@ r=2^z-1,\qquad p=2^d-1,\qquad
 H_f(r):=\frac{r^f+1}{r+1}=p^v,
 \]
 where `d,z,f` are odd primes, `v` is odd, and the previous reduction
-has established `d >= 3z-2` (in fact `d >= 2^20 z`), as well as
+has established `d >= 3z-2` (in fact `d >= 32z+1` without the later factor checks), as well as
 `f = -1 mod 2^z`.
 
 ## The Nagell--Ljunggren exponent divides `r-1`

@@ -2,7 +2,7 @@
 
 ## Bottom line
 
-The strongest newly merged Lean result is a genuine one-path finiteness theorem for a **fixed rational reciprocal product**, not a complete fixed-transfer theorem and not a solution of Erdős 1052. A second merged proof constructs an unconditional completely additive Pratt-tree weight. Together they isolate useful structural work—bound the number of roots and rule out two arbitrarily long disjoint binary chains—but an additional abundance bridge is still required because the binary abundance occurring in the transfer problem varies with the exponent.
+The strongest newly merged Lean result is a genuine one-path finiteness theorem for a **fixed rational reciprocal product**, not a complete fixed-transfer theorem and not a solution of Erdős 1052. A second merged proof constructs an unconditional completely additive Pratt-tree weight. Subsequent independently audited work adjoins the dyadic component to bridge the varying binary abundance; the remaining structural task is to bound pure-path starts and rule out two arbitrarily long disjoint binary chains.
 
 No cross-problem commit whose theorem diff was reviewed supplied a new primitive-divisor, multiplicative-order, Zsigmondy, Matveev, Mateev, Bugeaud–Laurent, or comparable theorem that closes that gap. The bulk-sync and moving-snapshot limitations are detailed below.
 
@@ -41,7 +41,7 @@ theorem finiteOnePathSupports (m N D : ℕ) (n0 : 0<N) (d0 : 0<D) :
         (X\(range r).image (fun i => p (i+1))).card ≤ m}.Finite
 ```
 
-Meaning: for fixed positive rational abundance `N/D`, there are only finitely many supports that differ by at most `m` vertices from one simple binary chain. This is not yet the transfer conclusion: the relevant binary abundance has the form `W / (1 + 2^-a)` and therefore varies with `a` unless a further argument fixes or controls it.
+Meaning: for fixed positive rational abundance `N/D`, there are only finitely many supports that differ by at most `m` vertices from one simple binary chain. The binary abundance varies as `W / (1 + 2^-a)`, but the [subsequent augmentation bridge](erdos1052-fixed-transfer-one-path-bridge.md) adjoins `2^a` to obtain the fixed product `W`. The bridge itself is not yet Lean formalised.
 
 The same added file proves the structural bridge:
 
@@ -65,13 +65,12 @@ These are machine-checked Lean theorem bodies in the added file. The file and it
 
 ### Fit to the remaining 1052 gap
 
-This does not prove arbitrary fixed-transfer finiteness. It proves the one-path-plus-bounded-exceptions case only **after the reciprocal product is fixed to one rational `N/D`**. The remaining obligations are:
+This does not prove arbitrary fixed-transfer finiteness. The [augmentation bridge](erdos1052-fixed-transfer-one-path-bridge.md) now handles the varying abundance, conditional on a uniform one-path cover. Two structural obligations remain:
 
-1. uniformly bound the number of roots/starting vertices; and
-2. uniformly bound the shorter of any two disjoint binary chains.
-3. bridge the varying abundance `W / (1 + 2^-a)` to a fixed-rational-product theorem—by proving only finitely many relevant abundance values, stratifying into finitely many fixed values, or adapting the one-path proof uniformly in `a`.
+1. uniformly bound the pure-path starting vertices required by `coverFromStarts`; and
+2. uniformly bound the shorter of any two disjoint pure binary chains.
 
-The first two items let `coverFromStarts` give bounded distance from one chain. `finiteOnePathSupports` then gives finiteness only once item 3 has supplied the fixed-`N/D` bridge.
+Together these give bounded distance from one chain, after which the augmentation bridge and `finiteOnePathSupports` give finitely many binary exponent/support pairs. Finiteness of complete numbers also requires the existing fixed-transfer residual/core finiteness, or an all-component bound as in the bridge note.
 
 ## 2. Completely additive Pratt-tree weight
 
@@ -160,4 +159,4 @@ The `formal-conjectures` Erdős commits in-window concerned problems 44, 148, 16
 
 ## Recommended focus
 
-Use `coverFromStarts` as the organising structural theorem. Concentrate new mathematical and Lean work on a uniform root bound and on excluding two long disjoint binary chains for the transfer support. In parallel, prove the missing abundance bridge from the varying value `W / (1 + 2^-a)` to finitely many fixed rational products, or generalise the one-path argument uniformly in `a`. Only then does the already-merged one-path theorem supply the desired finiteness conclusion. The Pratt weight is a plausible invariant for the structural bounds; its exact cancellation identity has been independently derived but still needs Lean formalisation.
+Use `coverFromStarts` as the organising structural theorem. Concentrate new mathematical and Lean work on a uniform bound for pure-path starts and on excluding two long disjoint binary chains. The independently audited [augmentation bridge](erdos1052-fixed-transfer-one-path-bridge.md) now resolves the varying-abundance step, but is not yet Lean formalised. The Pratt weight is a plausible invariant for the structural bounds; its exact cancellation identity likewise still needs Lean formalisation.
