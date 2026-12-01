@@ -155,7 +155,15 @@ respectively. An [exact graph check](erdos1052-residual-65537-109-157-scc.py)
 applies throughout the continuation after 109 and 157.
 After removing the four terminal vertices 3, 5, 7 and 13,
 every remaining vertex belongs to the single strongly connected
-component containing 65537.
+component containing 65537. The
+[six-component exclusion](erdos1052-residual-65537-109-157-six.py)
+also applies to the whole prefix after 109 and 157. Only
+two optional bases can receive factors from the compulsory
+even powers if there are six further components. Phase
+and abundance checks rule out this case, including an
+exact scan of 13,857 relaxed first values. Every continuation
+therefore has exactly eight further components, each
+of dyadic cost one and congruent to 1 modulo 12.
 At the start
 \((3,5,7,13,109,157,138577)\), the frontier replay
 rules out a five-component tail and leaves seven
@@ -203,7 +211,12 @@ in 1,489,084 prefix states. A
 excludes the later prefix ending in \((139753,16349197)\).
 The five compulsory bases there leave only one optional slot
 for the odd successor of 65537, and the resulting abundance
-cap is below the exact target.
+cap is below the exact target. The
+[same whole-prefix runner with argument 139753](erdos1052-residual-65537-109-139393.py)
+uses that exclusion to close the entire branch in 1,413,275
+prefix states. The [two-slot replay](erdos1052-residual-65537-109-caps.py)
+also excludes the later prefix ending in \((139981,15258037)\)
+after checking 19,488 prime powers.
 
 A [separate exponent check](erdos1052-residual-65537.py)
 excludes all odd exponents at 65537. In the 73 branch
