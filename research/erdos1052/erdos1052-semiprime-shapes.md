@@ -132,8 +132,8 @@ is impossible. For \(m=9\) the only possible transfers
 are \(109\cdot37\) and \(109\cdot19\). The latter has
 mantissa below the initial abundance \(8/5\).
 The former gives the binary closure at \(a=18\) with
-simple vertices \(3,5,7,13\). Its residual group is a
-separate question.
+simple vertices \(3,5,7,13\). Any completion needs [at least four repeated odd primes](erdos1052-residual-4033.md),
+including two additional bases below the explicit residual cutoffs.
 
 ## Excluding \(\ell^2\) and \(3\ell\) at \(k=2\)
 

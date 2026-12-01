@@ -1,0 +1,332 @@
+"""Certify small additional repeated bases in the D=4033 residual group."""
+
+from collections import Counter
+from fractions import Fraction
+from functools import cache
+from itertools import combinations, product
+from math import prod
+from pathlib import Path
+from runpy import run_path
+
+
+TRANSFER = 4033
+RESERVED = frozenset((3, 5, 7, 13))
+BASES = (37, 109)
+SMALL_BASE_LIMIT = 15_000
+SECOND_BASE_LIMIT = 10**10
+FIXED_POWER_LIMIT = 150_000_000
+COST = TRANSFER.bit_length()
+TARGET = Fraction(1 << COST, TRANSFER)
+SMALL_SIMPLE_LIMIT = int(1 / (TARGET - 1))
+
+
+def twos(value):
+    return (value & -value).bit_length() - 1
+
+
+def avoids_reserved(value):
+    return all((value + 1) % p for p in RESERVED)
+
+
+def verify_mandatory_exponents():
+    assert 37**2 % 5 == 4
+    assert 109 % 5 == 4 and 109**2 % 13 == 12 and 109**4 % 13 == 1
+    # The least exponents carrying -1 in these two groups are 54 and 18.
+    assert pow(37, 54, 109) == 108 and pow(37, 36, 109) != 1
+    assert pow(109, 18, 37) == 36 and pow(109, 12, 37) != 1
+    assert 108 % 4 == 0 and 54 % 4 == 2
+    assert 36 % 4 == 0 and 18 % 4 == 2
+
+
+def verify_extra_successors(factor_counts):
+    # For q^e with v2(e)=s, q^(2^s)+1 divides that component's successor.
+    cases = {
+        (37, 0): (19,),
+        (37, 2): (89, 10529),
+        (37, 3): (17,),
+        (109, 2): (41,),
+        (109, 3): (17, 97),
+        (109, 4): (1601,),
+    }
+    for (q, s), primes in cases.items():
+        for p in primes:
+            assert factor_counts(p) == {p: 1}
+            assert pow(q, 1 << s, p) == p - 1
+            assert not avoids_reserved(p)
+
+
+def check_simple_exists(primes_below):
+    # Spend two of the twelve cost units on the mandatory repeated bases.
+    # Among the other powers allow even multiple choices from the same
+    # base, but every chosen numerical component must be distinct.
+    limit = 101**2
+    candidates = []
+    for p in primes_below(102):
+        if p in RESERVED or p in BASES:
+            continue
+        w = p*p
+        while w <= limit:
+            if w > SMALL_SIMPLE_LIMIT and avoids_reserved(w):
+                candidates.append(w)
+            w *= p
+    smallest = sorted(candidates)[:COST - len(BASES)]
+    assert len(smallest) == 10
+    upper = Fraction(37**3 + 1, 37**3) * Fraction(109**4 + 1, 109**4)
+    assert upper * prod(Fraction(w + 1, w) for w in smallest) < TARGET
+
+
+def check_least_component(primes_below, factor_counts):
+    """Bound the first component after reserving a mandatory 109 supplier."""
+    for minimum, cost_one in ((7411, False), (13297, True)):
+        for w in range(SMALL_SIMPLE_LIMIT + 1, minimum, 2):
+            if (w + 1) % 109 or not avoids_reserved(w) or (cost_one and twos(w + 1) != 1):
+                continue
+            bases = factor_counts(w)
+            assert len(bases) != 1 or next(iter(bases)) in RESERVED
+
+    cutoff = 2000
+    atoms = []
+    for p in primes_below(cutoff + 1):
+        if p in RESERVED or p in BASES:
+            continue
+        w = p
+        while w <= cutoff:
+            if w > SMALL_SIMPLE_LIMIT and avoids_reserved(w):
+                atoms.append(w)
+            w *= p
+
+    @cache
+    def tail(first, width):
+        if width < 0:
+            return Fraction(0)
+        allowed = [w for w in atoms if w >= first]
+        # Replace any larger component by a distinct, cheaper allowed atom.
+        assert sum(twos(w + 1) == 1 for w in allowed) >= width
+        best = [Fraction(1)] * (width + 1)
+        for w in allowed:
+            cost = twos(w + 1)
+            for spent in range(width, cost - 1, -1):
+                best[spent] = max(best[spent], best[spent - cost] * Fraction(w + 1, w))
+        return best[width]
+
+    seed_upper = Fraction(37**3 + 1, 37**3) * Fraction(109**4 + 1, 109**4)
+    head_limit = 421
+    supplier_one = Fraction(13298, 13297)
+    supplier_other = Fraction(7412, 7411)
+    assert seed_upper * max(
+        supplier_one * tail(head_limit + 1, 9), supplier_other * tail(head_limit + 1, 8)
+    ) < TARGET
+
+    survivors = []
+    for first in sorted(w for w in atoms if w <= head_limit):
+        forced = {}
+        for p, exponent in factor_counts(first + 1).items():
+            if p == 2 or p in BASES:
+                continue
+            w = p**exponent
+            while w <= first or not avoids_reserved(w):
+                w *= p
+            forced[p] = w
+        forced_upper = prod(Fraction(w + 1, w) for w in forced.values())
+        width = 10 - twos(first + 1) - len(forced)
+        cases = [
+            forced_upper * supplier_one * tail(first + 1, width - 1),
+            forced_upper * supplier_other * tail(first + 1, width - 2),
+        ]
+        for w in forced.values():
+            # A forced component may itself be the supplier.
+            supplier = max(w, 7411)
+            cases.append(forced_upper / Fraction(w + 1, w)
+                         * Fraction(supplier + 1, supplier) * tail(first + 1, width))
+        if seed_upper * Fraction(first + 1, first) * max(cases) >= TARGET:
+            survivors.append(first)
+
+    assert survivors == [
+        67, 73, 121, 127, 151, 157, 163, 193, 211, 241, 271, 277, 283, 313, 331, 361, 373, 397
+    ]
+    print(f"The least residual component is among {len(survivors)} values from 67 to 397.")
+
+
+def check_first_additional_base(could_be_prime, factor_counts):
+    # Terminal types using only 37 and 109 have odd dyadic cost. Two
+    # compulsory repeated components leave at most ten simple cost units.
+    costs = range(1, COST - 1, 2)
+    special = (73, 127)
+    known_terminal_tails = sum(
+        Fraction(2, p - 1)
+        for t, u, v in product(costs, range(5), range(5))
+        if (p := (1 << t) * 37**u * 109**v - 1) > SMALL_SIMPLE_LIMIT
+        and p not in special and p not in BASES and could_be_prime(p)
+    )
+    known_terminal_tails += (
+        3 * sum(Fraction(1, 1 << t) for t in costs)
+        * (Fraction(1, 37**5) + Fraction(1, 109**5))
+        * Fraction(37, 36) * Fraction(109, 108)
+    )
+    common = Fraction(1, 37**3) + Fraction(1, 109**4) + known_terminal_tails
+
+    assert Fraction(74, 73) * Fraction(128, 127) > TARGET
+    for p, shifts in ((73, (1, 3, 5)), (127, (1,))):
+        for shift in shifts:
+            assert len(factor_counts((p << shift) - 1)) > 1
+
+    def additional_bound(count):
+        limit = SMALL_BASE_LIMIT
+        geometric = Fraction(limit, limit - 1)**count - 1
+        terminal_tail = Fraction(2 * limit, limit - 1) * Fraction(37, 36) * Fraction(109, 108)
+        return terminal_tail * geometric + Fraction(count, limit**2)
+
+    deficit = TARGET - 1
+    lower_log = deficit - deficit**2 / 2
+    assert common + additional_bound(10) < lower_log
+    assert common + Fraction(1, 73) + Fraction(2, 2 * 73 * 37 - 2) + additional_bound(9) < lower_log
+    assert common + Fraction(1, 127) + Fraction(2, 8 * 127 - 2) + additional_bound(9) < lower_log
+
+
+@cache
+def smooth_parts(limit, bases):
+    values = [1] if limit >= 1 else []
+    for p in bases:
+        extra = []
+        power = p
+        while power <= limit:
+            extra.extend(value * power for value in values if value * power <= limit)
+            power *= p
+        values += extra
+    return tuple(values)
+
+
+def forest_interval(bases, lower, upper, cost, required, is_possible_simple):
+    """Test a closed abundance interval in an overestimate of the simple forest."""
+    if upper < 1:
+        return 0, False
+    stack = [(SMALL_SIMPLE_LIMIT, Fraction(1), (), cost, frozenset(required))]
+    checked = 0
+    while stack:
+        last, abundance, roots, left, pending = stack.pop()
+        checked += 1
+        if abundance >= lower and not pending:
+            return checked, True
+        if not left or abundance >= upper or sum(twos(p + 1) for p in pending) > left:
+            continue
+
+        threshold = abundance / (upper - abundance)
+        cutoff = max(last, (threshold.numerator - 1) // threshold.denominator)
+        if abundance < lower:
+            horizon = int(Fraction(2 * (len(roots) + left)) / (1 - abundance / lower)) + 1
+            if pending:
+                horizon = min(horizon, min(pending))
+        else:
+            horizon = min(pending)
+        if horizon <= cutoff:
+            continue
+
+        available = tuple(p for p in roots if p not in required)
+        for size in range(len(available) + 1):
+            for children in combinations(available, size):
+                odd_children = prod(children)
+                for t in range(1, left + 1):
+                    step = odd_children << t
+                    limit = (horizon + 1) // step
+                    if limit * step <= cutoff + 1:
+                        continue
+                    for part in smooth_parts(limit, bases):
+                        p = step * part - 1
+                        if p <= cutoff or p in bases or not is_possible_simple(p):
+                            continue
+                        larger = abundance * Fraction(p + 1, p)
+                        if larger <= upper:
+                            new_roots = tuple(q for q in roots if q not in children) + (p,)
+                            stack.append((p, larger, new_roots, left - t, pending - {p}))
+    return checked, False
+
+
+def exponent_ranges(base):
+    power = base * base
+    while True:
+        if avoids_reserved(power):
+            fixed = power <= FIXED_POWER_LIMIT
+            yield power, fixed
+            if not fixed:
+                return
+        power *= base
+
+
+def bounds_for_band(bases, powers, loss, factor_counts):
+    lower, upper = TARGET / loss, TARGET
+    cost = COST
+    required = Counter()
+    for power, fixed in powers:
+        factor = Fraction(power + 1, power)
+        lower /= factor
+        cost -= twos(power + 1) if fixed else 1
+        if fixed:
+            upper /= factor
+            required.update({
+                p: exponent for p, exponent in factor_counts(power + 1).items()
+                if p != 2 and p not in bases
+            })
+    if any(exponent != 1 for exponent in required.values()):
+        return None
+    return lower, upper, cost, required.keys()
+
+
+def check_second_additional_base(primes_below, could_be_prime, factor_counts):
+    # Removing a simple supplier of a large repeated base, and its simple
+    # ancestors, removes only primes at least 2*limit-1.
+    limit = SECOND_BASE_LIMIT
+    loss = Fraction(2 * limit, 2 * limit - 1)**9 * (1 + Fraction(1, limit**2))**9
+    assert (FIXED_POWER_LIMIT + 1) // 2 < limit
+
+    @cache
+    def allowed(p):
+        return p > SMALL_SIMPLE_LIMIT and p % 3 == 1 and avoids_reserved(p) and could_be_prime(p)
+
+    candidates = []
+    coarse_states = band_states = 0
+    for r in primes_below(SMALL_BASE_LIMIT):
+        if r in RESERVED or r in BASES:
+            continue
+        bases = (*BASES, r)
+        ranges = [tuple(exponent_ranges(p)) for p in bases]
+        largest_repeated = prod(Fraction(w + 1, w) for w, _ in (entries[0] for entries in ranges))
+        checked, possible = forest_interval(bases, TARGET / (loss * largest_repeated), TARGET, 9, set(), allowed)
+        coarse_states += checked
+        if not possible:
+            continue
+
+        candidates.append(r)
+        for powers in product(*ranges):
+            bounds = bounds_for_band(bases, powers, loss, factor_counts)
+            if bounds is None:
+                continue
+            lower, upper, cost, required = bounds
+            if any(not allowed(p) for p in required):
+                continue
+            checked, possible = forest_interval(bases, lower, upper, cost, required, allowed)
+            band_states += checked
+            assert not possible, (r, powers)
+
+    assert candidates == [11, 17, 19, 137, 173, 271, 307, 331]
+    print(f"Checked {coarse_states:,} coarse states and {band_states:,} exponent-band states.")
+
+
+def main():
+    directory = Path(__file__).parent
+    binary = run_path(str(directory / "erdos1052-small-binary-transfer.py"))
+    pure = run_path(str(directory / "erdos1052-pure-forest-gap.py"))
+    gaps = run_path(str(directory / "erdos1052-one-return-layer-gaps.py"))
+    assert COST == 12 and SMALL_SIMPLE_LIMIT == 64
+    assert binary["binary_group"](18, TRANSFER, set()) == RESERVED
+    verify_mandatory_exponents()
+    verify_extra_successors(binary['factor_counts'])
+    check_simple_exists(gaps['primes_below'])
+    check_least_component(gaps['primes_below'], binary['factor_counts'])
+    check_first_additional_base(pure["could_be_prime"], binary["factor_counts"])
+    check_second_additional_base(gaps["primes_below"], pure["could_be_prime"], binary["factor_counts"])
+    print("Any completion at D=4033 needs at least four repeated odd primes.")
+    print("Beyond 37 and 109, one repeated base is below 15,000 and another is below 10^10.")
+
+
+if __name__ == "__main__":
+    main()
