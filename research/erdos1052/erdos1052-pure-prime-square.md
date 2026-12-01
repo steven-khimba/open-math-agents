@@ -152,6 +152,57 @@ equals \(\Phi_{2r}(x)\equiv1\pmod{x}\), and \(-x<Q(0)<0\).
 It follows that \(Q(0)=1-x\), giving difference one with
 \(f-1\ge3\) terminals, a contradiction.
 
+### A long stem before the first fork
+
+For fixed \(f\) and sufficiently large \(B\), some subtree with
+exactly one terminal has \(h_v\ge B\). This is an excess of at
+least \(B\) dyadic units on a stem with no fork, including its
+root if the whole tree is unary.
+
+Every zero \(z\) of a tree polynomial lies in the disk
+\(\lvert z-1/2\rvert<1/2\). Outside that disk all the terminal
+polynomials have absolute value at least one, since the disk
+\(\lvert 2^e z-1\rvert<1\) is contained in it for \(e\ge1\).
+Then the parent recurrence \(2^u\prod_j P_j(z)-1\) preserves the
+lower bound one. In particular every zero satisfies
+\(\operatorname{Re}z>|z|^2\).
+
+Write \(L\) for the total number of terminals. In the monic
+polynomial obtained from the full product \(Q\), let \(-A\) and
+\(E\) be the coefficients of degree \(L-1\) and \(L-2\), using
+\(E=0\) if \(L=1\). When combining normalized child polynomials,
+the first coefficient just below the leading one adds across the
+children. The subtraction in the parent recurrence contributes
+another \(-2^{-h_v}\) to that coefficient exactly when the degree
+is one. Thus
+\[
+ A=\sum_{v:\,L_v=1}2^{-h_v}.
+\]
+The zeros \(z_i\), counted with multiplicity, have sum \(A\),
+and \(2E=A^2-\sum_i z_i^2\). Conjugation makes the sum of
+squares real. Since \(0<\operatorname{Re} z_i\) and
+\(\operatorname{Re}(z_i^2)\le(\operatorname{Re}z_i)^2\), we
+have \(E\ge0\). In the other direction the disk bound gives
+\(\operatorname{Re}(z_i^2)\ge 2(\operatorname{Re}z_i)^2-
+\operatorname{Re}z_i\), so Cauchy's inequality gives
+\[
+ 0\le E\le \frac{A^2+A}{2}-\frac{A^2}{L}.
+\]
+
+The normalized cyclotomic factor is
+\(\prod_{c\mid r}(1+x^{-c})^{\mu(r/c)}\). In a negative layer
+\(\mu(r)=-1\), and the other factors start at \(c\ge3\).
+Its expansion is therefore \(1-1/x+1/x^2+O_f(x^{-3})\).
+On the other side, dividing \(Q(x)\) by \(x^f\) gives
+\(1-A/x+E/x^2+O_f(x^{-3})\), since \(L<f\) and all the
+zeros lie inside the unit disk. Equality gives
+\(A=1+O_f(x^{-1})\) and \((1-A)x=1-E+O_f(x^{-1})\).
+The coefficient bounds then imply \(0<1-A<2/x\) for
+sufficiently large \(B\), uniformly for the given \(f\).
+If all rank-one excesses were at most \(B-1\), their dyadic
+sum \(A\) would be a multiple of \(2/x\), contrary to that
+strict interval below one.
+
 ## Replay and consequences
 
 The [certificate](erdos1052-pure-prime-square.py) checks these
@@ -231,6 +282,37 @@ The following rows exhaust with no surviving profile.
 | 256 | 528 | 1,244 |
 | 512 | 1040 | 2,488 |
 | 1024 | 2064 | 4,996 |
+
+## A second terminal close to the first
+
+For every \(k\ge4\), a pure negative layer must contain a second
+terminal \(2^j x-1\) with odd \(3\le j\le2k-1\).
+The modulus-1260 screen implies \(315\mid b\), so \(B\ge315k\).
+Set \(H=2k-1\) and \(U=2^H\). In particular \(x\ge8U\).
+
+Suppose the compulsory terminal \(2x-1\) is the only one visible
+through \(H\). A path that occupies every scale from 1 to \(H\)
+must use unary edges of cost one, because merges are beyond the
+cutoff and consecutive scales differ by one. Its vertex at scale
+\(e\) would be \(2^e(x-1)+1\). Since \(b\) is odd, the odd
+modulus \(2^k+1\) gives \(x\equiv-1\), so it divides
+\(2^H(x-1)+1\equiv1-2^{2k}\). The putative vertex is larger
+than the modulus and therefore composite.
+
+The total visible weight on that path is at most \((U-2)/U\):
+the sum with all scales present is \((U-1)/U\), and at
+least one unit is missing. Its far tail contributes at most
+one unit before the factor \(x/(x-1)\). Since \(H\) is odd,
+each unseen terminal starts at an odd offset at least \(H+2\),
+and their path bounds contribute at most \(2/3\) units in
+total. Hence
+\[
+ x\log A\le \frac{x}{x-1}\left(1-\frac{1}{3U}\right)
+ <1-\frac1x.
+\]
+The strict inequality follows from \(x\ge8U\). This contradicts
+the lower bound on the normalized abundance, proving the claim
+without a final cutoff on \(k\).
 
 ## Consequences for transfer and the \(k=2\) branch
 
