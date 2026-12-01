@@ -57,3 +57,11 @@ The obligatory fixed destination narrows the finite ranges further. If \(e=r\), 
 | seven rows, before singleton | \(2r\) | 844 |
 
 In the seven-row odd class, \(5^r\) is last for \(r\ge438\). In the even class \(5^{2r}\) is always last. An odd exponent on 5 also saturates 3, so any surviving 641 exponent is even in that class.
+
+## Exact exclusions in the proper source
+
+In a six-row source, the exponent is exactly \(r\), and the row \(5^r\) is last. The odd successor supplies the fixed base 3, so the source outgoing product is divisible by 3. At least one of the three rows other than the original input bases has value at least \(10^{55}\), by the cyclotomic block bound above. The [ordered verifier](erdos1052-fermat-five-large-odd-source.py) reserves this row until a row attaining the bound has been found, and restricts the last exponent on 5 to the appropriate prime range. It excludes 40,211 outgoing products before the singleton and 20,081 after it, in 284,415 and 141,686 states respectively.
+
+In the seven-row source with exponent \(2r\), the row on 5 is again last. It supplies the fixed base 13, so the outgoing product is divisible by 13. Applying the block argument with \(X=25\) gives an internal recipient with value greater than \(10^{86}\): the upper bound on the external output multiplied by \((10^{86})^4\) is less than \(5^{512}/514\). Reserving that recipient rules out all 5,743 outgoing products in 399,828 states.
+
+Thus a large odd prime divisor after the singleton requires the full thirteen-row source. Before the singleton it requires either the full source or a seven-row source with exponent \(r\) itself, where \(257\le r\le874\).
