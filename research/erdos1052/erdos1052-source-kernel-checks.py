@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Replay two abundance exclusions with exact rational arithmetic."""
+"""Replay the source-kernel abundance exclusions and width bounds."""
 
 from fractions import Fraction
-from math import lcm
+from math import lcm, prod
 
 
 def odd_primes(limit):
@@ -125,20 +125,22 @@ def complete_with_tail(states, budget, parity, tail):
     return upper
 
 
+KERNEL_41_BRANCHES = [
+    ({7: (2, 1), 19: (1, 1)}, (41,)),
+    ({7: (1, 0), 19: (2, 1)}, (41, 7)),
+    ({7: (1, 0), 19: (1, 0), 5: (4, 4)}, (41, 7, 19)),
+    ({7: (1, 0), 19: (1, 0), 5: (2, 4), 13: (4, 4)}, (41, 7, 19)),
+    ({7: (1, 0), 19: (1, 0), 5: (2, 4), 13: (2, 4), 17: (2, 2)}, (41, 7, 19)),
+]
+
+
 def check_kernel_41():
-    branches = [
-        ({7: (2, 1), 19: (1, 1)}, (41,)),
-        ({7: (1, 0), 19: (2, 1)}, (41, 7)),
-        ({7: (1, 0), 19: (1, 0), 5: (4, 4)}, (41, 7, 19)),
-        ({7: (1, 0), 19: (1, 0), 5: (2, 4), 13: (4, 4)}, (41, 7, 19)),
-        ({7: (1, 0), 19: (1, 0), 5: (2, 4), 13: (2, 4), 17: (2, 2)}, (41, 7, 19)),
-    ]
     cutoff = 4000
     max_a = 441
     tail = abundance(cutoff + 1)
     results = [
         (saturated, kernel_41_states(restrictions, saturated, max_a - 1, cutoff, tail))
-        for restrictions, saturated in branches
+        for restrictions, saturated in KERNEL_41_BRANCHES
     ]
     tested = []
     for m in range(1, max_a // 9 + 1, 2):
@@ -158,6 +160,36 @@ def check_kernel_41():
     assert len(tested) == 17 and tested[-1] == max_a
 
 
+def check_kernel_41_width():
+    cutoff = 10000
+    tail = abundance(cutoff + 1)
+    widths = (491, 1091, 1388, 1069, 1011)
+    for branch, (restrictions, saturated) in enumerate(KERNEL_41_BRANCHES):
+        required = []
+        optional = []
+        for base in odd_primes(cutoff):
+            if base in (3, 41):
+                continue
+            options = [factor for _, factor in row_options(
+                base, restrictions, saturated, cutoff, Fraction(1)
+            )]
+            if base in restrictions:
+                required.append(max(options))
+            elif options:
+                optional.append(max(options))
+
+        optional.sort(reverse=True)
+        # 475 outside rows give a >= 476 by cost, then a >= 477 by the seed class.
+        for min_a, min_width in ((9, 475), (477, widths[branch])):
+            target = Fraction(27, 14) * Fraction(2**min_a, 2**min_a + 1)
+            slots = min_width - len(required) - 1
+            upper = prod(required) * prod(optional[:slots])
+            upper *= tail**max(0, slots - len(optional))
+            assert upper < target, (branch, min_a)
+        print(f"3^4,41 source, branch {branch + 1}: at least {widths[branch]} outside rows")
+
+
 if __name__ == "__main__":
     check_a18_squares()
     check_kernel_41()
+    check_kernel_41_width()

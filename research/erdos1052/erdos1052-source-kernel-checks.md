@@ -50,7 +50,7 @@ as the remaining budget permits. The result uses only the exact
 exponents at 5 and 13 and \(a=18\), so it applies even without a
 source-component hypothesis.
 
-## The exact source component \(3^4,41\) requires \(a\ge477\)
+## The exact source component \(3^4,41\) requires \(a\ge495\)
 
 Use the graph on the odd bases with an edge \(p\to q\) whenever
 \(q\mid p^{e_p}+1\). Suppose the rows \(3^4,41\) form a strongly
@@ -106,6 +106,26 @@ with the required parity. Every actual completion fits a relaxed state.
 The exact maximum in each eligible case through \(a=441\) falls below
 the required product. There are 17 eligible values up to 441, and the
 next is 477.
+
+### A width bound without a cutoff on \(a\)
+
+The necessary outside abundance \((27/14)\,2^a/(2^a+1)\)
+increases in \(a\). In each of the five cases take the maximum
+relaxed abundance at each compulsory base. Rank the relaxed
+factors for all other bases with feasible row value at most
+10000. Every remaining row contributes at most \(A(10001)\), so fill
+any excess slots at that value. This comparison drops dyadic cost and
+parity and permits unrestricted actual primes and exponents.
+
+Using \(a=9\) in the target, exact rational products first give a
+minimum of 475 outside rows in every case. Each such row costs at
+least one, so \(a-1\ge475\), and the seed congruence gives
+\(a\ge477\) independently of the finite exclusions. Use this
+new lower bound in the target. The minimum numbers of outside
+rows in cases 1 through 5 rise to 491, 1091, 1388, 1069 and 1011.
+Now \(a-1\ge491\) and the first eligible \(a\ge492\) is 495.
+Furthermore, a completion with \(a<1012\) must have repeated 7,
+since the other cases require at least 1011 outside rows.
 
 ## Other exact source congruences
 
