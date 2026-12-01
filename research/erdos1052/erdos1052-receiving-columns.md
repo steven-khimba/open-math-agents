@@ -222,3 +222,86 @@ Summing shows
 \]
 This quantifies the valuation mass demanded by a charge-bearing band.
 It leaves open how to exclude such bands across all solutions.
+
+## Repeated primes below a power of the logarithm
+
+There are absolute constants \(C,\rho>0\) such that, for all
+sufficiently large \(a=v_2(n)\) of unitary perfect numbers,
+\[
+ \sum_{\substack{p\le(\log(3+a))^C\\p\ {\rm odd},\ e_p\ge2}}\frac1p
+ \ge \rho .
+\]
+In particular the least repeated odd prime is
+\(O((\log(3+a))^C)\), with no restriction on the other
+exponents or the number of repeated primes.
+
+For the proof, fix \(\delta=1/2\) in the full-ledger sieve
+and write \(D_\delta=\sum_{p\ \mathrm{odd\ prime}}1/[p(1+\log p)^\delta]\).
+For fixed \(t>0\), delete simple rows of charge at most
+\(tD_\delta\) as above. Write \(U=(\log(3+a))^C\).
+Suppose the reciprocal mass of repeated bases through \(U\)
+is at most \(M\). For all sufficiently large dyadic \(Z\)
+depending on \(t\), one has
+\[
+ tZ/[p(1+\log p)^\delta]\ge1
+ \qquad(p\le Y(2Z+1)).
+\]
+Indeed \(Y(2Z+1)=Z^{o(1)}\). Thus every nonrepeated or
+absent odd prime through \(U_Z=\min(U,Y(2Z+1))\)
+belongs to \(L_Z\), and Mertens' estimate gives
+\(\ell_Z\ge\log\log U_Z-O(1)-M\). The block bound (1)
+becomes
+\[
+ O\!\left(\frac{\exp(M)}{\log Z\log U_Z}+Z^{-1/2}\right).
+\]
+Since \(1/\log U_Z\le1/\log U+1/\log Y(2Z+1)\),
+summing from a sufficiently large dyadic \(H\) through
+\(a^2\) bounds the retained simple charge by
+\[
+ O\!\left(\exp(M)
+      \left(\frac1C+\frac{(1+\log\log H)^2}{\log H}\right)
+      +H^{-1/2}\right).
+ \tag{3}
+\]
+Here \(\sum_{Z\le a^2}1/\log Z=O(\log\log(3+a))\)
+over dyadic blocks starting at \(Z\ge4\). The other sum is
+bounded by the integral tail of \((1+\log u)^2/u^2\) for
+\(u\ge\log H\). There are at most \(a+1\) simple rows by
+the dyadic balance, so the charge beyond \(a^2\) is \(O(1/a)\).
+
+Take the [pure-forest gap](erdos1052-terminal-prime-bounds.md#a-strict-abundance-gap-for-pure-forests)
+and write \(g=\log(2/(2-\eta))>0\) for its log version.
+Choose \(t\) small, then \(H\) large, then \(C\) large so
+that the deletion, (3) with \(M\le1\), and the trivial
+repeated-base tail \(\sum_{p>H}p^{-2}\) together give a log
+abundance contribution below \(g/2\). The factor of two
+between simple charge and its log abundance is harmless
+because \(\log(1+1/x)\le 2/(x+1)\). Choose
+\(\rho<1/(H+1)\). For sufficiently large \(a\), \(U>H+1\),
+so reciprocal mass at most \(\rho\) implies that all the
+odd components through base \(H\) belong to a pure forest.
+Their product is at most \(2-\eta\). The binary contribution
+and the tail above \(a^2\) tend to zero in log abundance.
+This contradicts the full abundance being 2.
+
+### A consequence for diagonal limits
+
+Fix \(B\ge1\). The proof of (3) also holds when \(M\)
+bounds the reciprocal mass through \(U\) of bases with
+\(e_p>p^B\). For the other bases the threshold
+\(tZ/[p(1+\log p)^\delta]\) exceeds \(p^B\) uniformly
+through \(Y(2Z+1)\) once \(Z\) is large enough.
+
+Suppose along a diagonal sequence \(a\to\infty\) the
+limit of the odd abundance computed from limiting
+exponents is strictly below 2. For every fixed \(B\)
+and \(M\), there is then a constant \(C\) such that,
+eventually along the sequence,
+\[
+ \sum_{\substack{p\le(\log(3+a))^C\\p\ {\rm odd},\ e_p>p^B}}\frac1p>M .
+\]
+In fact choose \(t,H,C\) as above with the diagonal
+log abundance gap and the specified \(M\). The odd
+product restricted to bases at most \(H\) converges to
+a product below 2 with at least that gap, and the same
+uniform tail argument rules out mass at most \(M\).

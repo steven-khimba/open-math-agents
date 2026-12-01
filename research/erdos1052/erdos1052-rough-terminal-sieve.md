@@ -1,5 +1,9 @@
 # A subpower bound on the least repeated odd prime
 
+A [later full-ledger argument](erdos1052-receiving-columns.md#repeated-primes-below-a-power-of-the-logarithm)
+strengthens the cutoff below to \((\log(3+a))^C\) for an
+absolute \(C\).
+
 Let $a=v_2(n)$ for a unitary perfect number $n$, and put
 $x=\lfloor\exp(10^9\sqrt{\log a})\rfloor$. For all sufficiently
 large $a$, its repeated odd primes satisfy
