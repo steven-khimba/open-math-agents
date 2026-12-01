@@ -10,12 +10,10 @@ next_vertices = run_path(str(Path(__file__).with_name('erdos1052-pure-forest-gap
 ]
 
 
-def verify(target):
-    width = Fraction(1, 1 << 80)
-    lower, upper = target - width, target + width
+def verify_gap(lower, upper, *, omit_three=False):
     # The other Mersenne primes have odd exponent. Enumerate terminal 3 here.
     stack = [(3, Fraction(1), ())]
-    if Fraction(4, 3) < upper:
+    if not omit_three and Fraction(4, 3) < upper:
         stack.append((3, Fraction(4, 3), (3,)))
 
     count = 0
@@ -42,5 +40,6 @@ def verify(target):
 if __name__ == '__main__':
     for k in (1, 2, 4):
         target = 1 + Fraction(1, 1 << k)
-        count, horizon = verify(target)
+        width = Fraction(1, 1 << 80)
+        count, horizon = verify_gap(target - width, target + width)
         print(f'k={k}: excluded in {count} states, horizon {horizon:,}')

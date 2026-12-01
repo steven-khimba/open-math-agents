@@ -220,6 +220,100 @@ many charged steps and bounded total cost occur. The terminal
 would then be bounded, and reversing the edges bounds the child,
 a contradiction. Thus such kernels cannot persist with \(t\mid n\).
 
+## One simple seed root at power-of-three transfer
+
+Suppose \(D=3^u\) and the binary forest is a single tree with two
+terminals. For large \(a\) its one seed root \(P\) is either
+\((2^a+1)/3\) with \(a\) an odd prime, or \(2^a+1\) with \(a\) a
+power of two. In fact if \((2^t+1)/3^v\) is a prime outside 3
+for large odd \(t\), then \(t\) is prime and \(v=1\). Each layer
+at a divisor of \(t\) greater than 1 other than 3 contributes a
+primitive prime outside 3. A composite \(t\) has at least two
+such divisors except \(t=9\). An even seed has no factor 3;
+its one primitive root forces the odd part of the exponent to be 1.
+
+If \(a\) is an odd prime, \(P+1=4(2^{a-2}+1)/3\). A unary
+successor would force \(a-2\) prime by the same argument, so
+\(a\equiv1\pmod6\), and this edge has cost 2 with no 3 return.
+A second unary successor would require \(a-4\) prime even
+though \(3\mid a-4\). Thus the fork is at depth zero or one.
+In the Fermat case the first cost is 1, and a unary successor
+must be \((2^{a-1}+1)/3\) with \(a-1\) prime. A second unary
+successor requires \(a-3\) prime and costs 2. A third would
+require \(a-5\) prime, impossible since the first unary step
+forces \(a\equiv2\pmod6\). The fork is at depth at most two.
+The backward error numerator stays 1 in every case: the first
+Fermat step starts at denominator 1 and cost 1, and the other
+steps up to and including the fork start at denominator 3
+and cost 2. The charge at the fork can change the denominator
+but leaves this numerator unchanged. Thus every sufficiently
+large such tree has the numerator-one peel, with \(S\le5\).
+This conclusion holds as \(D\) varies over powers of 3.
+
+Write \(n=a-S\) and \(d=3^h\). The peel gives \(3^hxy=2^n+1\).
+As \(x,y\ne3\), we have \(h=1+v_3(n)\). For \(h\ge2\), the
+primitive divisor count gives \(\tau(n)\le4\), allowing only
+\(n=9,27\) for \(h\ge3\), or \(n=3\ell\) with \(\ell\) prime
+for a growing \(n\) at \(h=2\). In that last case the two
+children must be \((2^\ell+1)/3\) and
+\((2^{2\ell}-2^\ell+1)/3\), by the primitive divisors at
+orders \(2\ell,6\ell\). The first child is 2-adically near
+\(1/3\) to \(\ell\) bits. Its whole descent is unary and
+preserves an active reference denominator at 3. The reference
+denominators increase by the charged factors and are at most
+\(3D\); pure runs cost at most twice their periods and the
+successive denominators sum to at most \(9D/2\). Charged dyadic
+costs are \(O((\log D)^2)\), so the entire predicted path costs
+\(O(D)\). If this exceeds available precision it already gives
+\(\ell=O(D)\). Otherwise the terminal and reversing the
+bounded multipliers give \(x\le D2^{O(D)}\), again bounding
+\(\ell\) by \(O(D)\). This proves \(a=O(D)\) in the \(h\ge2\)
+branch uniformly as the transfer varies.
+
+For \(h=1\), primitive divisors give \(n\) prime or a prime
+square. In the odd seed case the fork must be at the root:
+a first pure unary step from \(P\equiv1\pmod3\) would give a
+child 2 modulo 3, forcing an extra return at the fork. Then
+\(a\equiv1\pmod6\) and \(n=a-2\equiv5\pmod6\) is not a square.
+In the Fermat case depth zero or one gives \(n=2^s-1\) or
+\(2^s-3\), respectively 7 or 5 modulo 8, again excluding a
+square. Depth two would give \(n=2^s-5\) divisible by 3,
+contrary to \(h=1\). Thus outside the uniform bound \(a=O(D)\),
+the only surviving kernels have \(d=3\) and odd prime \(n\).
+The odd seed case requires twin primes \(a,a-2\). The Fermat
+case requires a Mersenne prime index \(2^s-1\), and at depth
+one also prime \(2^s-3\). The two disjoint arms after peeling
+remain the same prime-index branch treated by the mantissa
+and paired-prefix searches.
+
+## One simple seed root at another prime-power transfer
+
+Fix \(D=q^u\) with \(q\ne3\) and a single binary tree with two
+terminals. Odd \(a\) puts simple 3 in the seed, which would have
+to be its sole simple root. In that case \(2^a+1=3D_0\) bounds
+\(a\) at fixed transfer. For even exponents, the
+[two-terminal exponent shape theorem](erdos1052-one-terminal-chain.md#prime-indices-and-powers-of-two)
+leaves \(a=k\ell\) with fixed \(k\) and growing odd prime \(\ell\),
+or \(a\) a growing power of two. In the first case the initial
+layer must be wholly direct, as the growing prime layer already
+provides a simple root. Thus \(2^k+1=q^r\). An odd \(r>1\) would
+put an odd factor greater than 1 in \((q^r-1)/(q-1)\). An even
+\(r\) forces \(q^{r/2}-1,q^{r/2}+1\) to be powers of two
+differing by 2, giving \(q=3\). Hence \(q=2^k+1\) is a Fermat
+prime.
+
+For a growing power-of-two exponent, all seed primes are simple
+since their order exceeds \(q-1\), so the entire seed is a
+prime. It supplies simple terminal 3 directly. For large \(a\)
+this forces the fork at the root and leaves just one other unary
+arm. That arm's abundance tends to \(3T/4\) since the seed root's
+abundance tends to 1. This is a fixed dyadic rational. It cannot
+be 1, since its odd numerator is \(3q^u\), and it cannot be below
+1 as an abundance limit. The unary gap excludes this branch.
+Thus this single-fork family is finite at fixed \(q^u\) for any
+\(q\ne3\) that is not a Fermat prime. For Fermat-prime support,
+only the \(a=k\ell\) branch remains.
+
 ## Pure binary layers without a terminal cap
 
 The [pure-forest certificate](erdos1052-pure-forest-gap.py) gives
