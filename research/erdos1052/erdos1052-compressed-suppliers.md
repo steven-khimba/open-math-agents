@@ -472,6 +472,22 @@ Since \(kl=O\equiv3\pmod4\), the second then gives
 exponent is odd as well. This leaves only the mutually
 supplying, odd-exponent internal pair in the prime case.
 
+The abundance identity and \(R,S\ge p+2\) give
+\[
+   R,S\le B=\frac{(p^2+1)(p+3)}{p-3}.
+\]
+For example, substituting \(S=p+2\) into the product
+gives the largest possible \(R\). Both exponents are
+at least three, so \(r,s\le B^{1/3}<p\). Also
+\(R+1\ge2ps\) gives \(s\le(p+7)/2\) for \(p\ge23\).
+If \(M=r^a s^b\), then \(a+b\) is even since
+\(M\equiv1\pmod8\) and both bases are \(5\bmod8\).
+If \(a,b\) are even, \(M\) is a square. If both are
+odd, at least one is at least three, since
+\(rs\le B^{2/3}<M\). The corresponding mutual return
+has even positive valuation, so that component has
+exponent at least five and its base is at most \(B^{1/5}\).
+
 Squarefree gap-nine transfers with at least four prime
 factors cannot split.
 

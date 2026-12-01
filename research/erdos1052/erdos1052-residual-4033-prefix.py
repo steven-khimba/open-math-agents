@@ -45,7 +45,8 @@ FOURTH_EXCLUSIONS_AFTER_121_157 = (
     (121, 157, 1237, 9013), (121, 157, 1237, 11617),
     (121, 157, 1321, 6121), (121, 157, 1321, 6133),
 )
-EIGHT_REPEAT_EXCLUSIONS = ((121, 157, 1237, 8893), (121, 157, 1321, 6241))
+EIGHT_REPEAT_EXCLUSIONS = ((121, 157, 1201, 11617), (121, 157, 1237, 8893), (121, 157, 1321, 6241))
+NINE_REPEAT_EXCLUSIONS = ((121, 157, 1153, 18637), (121, 157, 1213, 10357))
 EIGHT_REPEAT_EXCLUSIONS_AFTER_121_241 = (
     (121, 241, 361, 2797), (121, 241, 361, 2857), (121, 241, 361, 2917), (121, 241, 361, 3061),
     (121, 241, 361, 3481), (121, 241, 361, 3517), (121, 241, 361, 3721), (121, 241, 361, 3733),
@@ -238,6 +239,10 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
     by_value = {atom.value: atom for atom in atoms}
     repeated_atoms = [atom for atom in atoms if atom.exponent > 1]
     repeated_values = [atom.value for atom in repeated_atoms]
+    cost_one_atoms = [atom for atom in atoms if atom.cost == 1]
+    cost_one_values = [atom.value for atom in cost_one_atoms]
+    cost_one_repeated = [atom for atom in cost_one_atoms if atom.exponent > 1]
+    cost_one_repeated_values = [atom.value for atom in cost_one_repeated]
 
     if segment_limit is not None:
         assert limit < segment_limit <= factor_limit
@@ -352,14 +357,18 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
         return component(value, base, exponent)
 
     @cache
-    def least_power(prime, exponent, low):
+    def least_power(prime, exponent, low, cost_one=False):
+        even_only = cost_one and twos(prime + 1) != 1
+        if even_only and exponent % 2:
+            exponent += 1
+        step = prime**2 if even_only else prime
         value = prime**exponent
         while value < low or not avoids_reserved(value):
-            value *= prime
+            value *= step
         return value
 
-    def upper_abundance(required, occupied, count, low, repeats):
-        upper = prod(abundance(least_power(p, exponent, low))
+    def upper_abundance(required, occupied, count, low, repeats, cost_one):
+        upper = prod(abundance(least_power(p, exponent, low, cost_one))
                      for p, exponent in required.items())
         remaining = count - len(required)
         # Allow every non-mandatory-seed base in required to be repeated.
@@ -369,8 +378,10 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
             return Fraction(0)
         # A value can be used in both relaxations above. An unlisted value
         # cannot have more abundance than a component at the cutoff.
-        for catalogue, keys, slots in ((atoms, values, remaining - extra_repeated),
-                                       (repeated_atoms, repeated_values, extra_repeated)):
+        ordinary = (cost_one_atoms, cost_one_values) if cost_one else (atoms, values)
+        repeated = ((cost_one_repeated, cost_one_repeated_values) if cost_one
+                    else (repeated_atoms, repeated_values))
+        for (catalogue, keys), slots in ((ordinary, remaining - extra_repeated), (repeated, extra_repeated)):
             for j in range(bisect_left(keys, low), len(catalogue)):
                 if not slots:
                     break
@@ -434,6 +445,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
 
             gap = remaining - 1
             low = max(last + 2, (gap.denominator + gap.numerator - 1) // gap.numerator)
+            cost_one = segment_limit is not None and maximum_cost == 1
 
             def enough_abundance(first):
                 # If A is the remaining product, then 1 - 1/A <= sum 1/(w+1).
@@ -441,7 +453,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
                 if segment_limit is not None and mass_upper(required, first, width, count) * remaining.numerator < (
                         (remaining.numerator - remaining.denominator) * MASS_SCALE):
                     return False
-                return upper_abundance(required, used, count, first, repeats) >= remaining
+                return upper_abundance(required, used, count, first, repeats, cost_one) >= remaining
 
             if not enough_abundance(low):
                 return False
@@ -450,7 +462,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
                 # The upper abundance decreases as the least future value rises.
                 while lower < upper:
                     middle = (lower + upper + 1) // 2
-                    if upper_abundance(required, used, count, middle, repeats) >= remaining:
+                    if upper_abundance(required, used, count, middle, repeats, cost_one) >= remaining:
                         lower = middle
                     else:
                         upper = middle - 1
@@ -645,16 +657,21 @@ def main():
             print(f"{start}: fourth component lies in {list(candidates)}.")
         if argv[1] == "--segmented-fourth-after-121-157":
             proven_prefixes = {prefix for frontier in survivors.values() for prefix in frontier}
-            assert set(FOURTH_EXCLUSIONS_AFTER_121_157 + EIGHT_REPEAT_EXCLUSIONS) <= proven_prefixes
+            exclusions = FOURTH_EXCLUSIONS_AFTER_121_157 + EIGHT_REPEAT_EXCLUSIONS + NINE_REPEAT_EXCLUSIONS
+            assert set(exclusions) == proven_prefixes
             assert not verify_prefixes(FOURTH_EXCLUSIONS_AFTER_121_157, residual, primes_below, factor_counts,
                                        1_500_000, segment_limit=200_000_000, factor_limit=500_000_000_000,
                                        require_strong=True, minimum_repeated=7)
             residual["check_eighth_base_after_121_157"](pure["could_be_prime"], factor_counts)
+            run_path(str(directory / "erdos1052-residual-4033-eighth-1201.py"), run_name="__main__")
             assert not verify_prefixes(EIGHT_REPEAT_EXCLUSIONS, residual, primes_below, factor_counts,
                                        1_500_000, segment_limit=200_000_000, factor_limit=500_000_000_000,
                                        require_strong=True, minimum_repeated=8)
-            remaining = proven_prefixes - set(FOURTH_EXCLUSIONS_AFTER_121_157 + EIGHT_REPEAT_EXCLUSIONS)
-            print(f"Fourth-component prefixes still open in this replay: {sorted(remaining)}.")
+            residual["check_ninth_base_after_121_157"](pure["could_be_prime"], factor_counts, primes_below)
+            assert not verify_prefixes(NINE_REPEAT_EXCLUSIONS, residual, primes_below, factor_counts, 1_500_000,
+                                       segment_limit=200_000_000, factor_limit=500_000_000_000,
+                                       require_strong=True, minimum_repeated=9)
+            print("No continuation of the five tested third components after (121, 157) remains.")
         elif argv[1] == "--segmented-fourth-after-121-241":
             proven_prefixes = {prefix for frontier in survivors.values() for prefix in frontier}
             assert set(EIGHT_REPEAT_EXCLUSIONS_AFTER_121_241) <= proven_prefixes

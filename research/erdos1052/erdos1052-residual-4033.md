@@ -173,11 +173,9 @@ of \((121,193)\) and \((121,277)\), six triples after
 seven-repeated-base bound then excludes \((121,157,1621)\)
 and \((121,157,1753)\) with larger numerical caps. This leaves
 eight triples after 121 before the fourth-component replay.
-The strengthened fourth replay eliminates every continuation
-of \((121,157,1237)\) and \((121,157,1321)\). The possible
-third components after 157 are 1093, 1153, 1201 and 1213.
-The eight-base replay closes every continuation after
-\((121,241)\). Across the two surviving first components
+The strengthened fourth replay closes every continuation
+of \((121,241)\) and every third component after \((121,157)\)
+except 1093. Across the two surviving first components
 there are 22 two-component prefixes.
 
 The segmented replay extends generic candidate enumeration
@@ -415,6 +413,22 @@ The segmented replay also leaves only 18637 after 1153,
 require at least eight repeated bases, as checked by the
 same large-supplier deletion argument.
 
+The [1201 verifier](erdos1052-residual-4033-eighth-1201.py)
+also forces eight repeated bases. The other two cases
+require nine. With exactly eight there would be just one
+new repeated base and one extra simple prime, with all
+vertices of dyadic cost one. Deleting the new base and
+its simple supplier, if any, first bounds the base below
+100 million. Modular lifting bounds the baseline 109
+return of such a base by five. The primitive-factor
+argument permits at most one amplified copy, since no
+known vertex is 1 modulo 109. The simple vertex must
+then supply at least nine copies. Its negligible abundance
+contribution confines the new power to a finite interval,
+where every allowed candidate has a successor factor
+outside the support. The strengthened segmented replay
+therefore closes all three remaining fourth prefixes.
+
 ## A fifth repeated base when the least component is 67
 
 The first successor is \(68=4\cdot17\), so 17 is repeated.
@@ -595,4 +609,5 @@ python3 erdos1052-residual-4033-fifth-73.py
 python3 erdos1052-residual-4033-seventh-397.py
 python3 erdos1052-residual-4033-eighth-361.py
 python3 erdos1052-residual-4033-eighth-397.py
+python3 erdos1052-residual-4033-eighth-1201.py
 ~~~
