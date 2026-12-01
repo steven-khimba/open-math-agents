@@ -224,6 +224,40 @@ this yields the cut bound
 This applies even when the component has several
 competing internal edges and several suppliers per target.
 
+For fixed repeated support \(R\), the height cut also
+admits a logarithmic-form estimate. Retain all the rows in
+the component of size at least \(T\), assuming all its
+origins are at least \(T\). Let \(J\) be the product of the
+unretained simple children of retained rows. They are the
+roots of disjoint omitted subtrees. Let \(P\) be the same
+external input times the omitted internal transfer product.
+Cancelling the retained simple factors and the selected
+internal odd valuations gives an abundance
+\(A=2^c O J/P\), where \(c\) is the retained dyadic cost
+and \(O\) is a product of repeated external factors.
+The numerical numerator lies between \(P\) and \(2P\).
+In particular \(c\) and the valuations in \(O/P\) are
+\(O_R(\log(2P))\). By [Matveev](https://www.mathnet.ru/eng/im314)
+with one variable base \(J\) and the fixed bases \(2,R\),
+\[
+ \log A \ge \exp\bigl(-K_R(1+\log J)\log(2+\log P)\bigr).
+\]
+If \(k_T\) is the number of retained rows, then
+\(\log A\le k_T/T\). Thus
+\[
+ \log(T/k_T)
+ \le K_R(1+\log J)\log(2+\log P).
+\]
+When the omitted subtrees have dyadic cost \(c_-\) and
+transfer product \(D_-\), their exact product relation
+gives \(J\le 2^{c_-}D_-\). In particular a bounded pure
+omitted forest gives a power lower bound on \(\log P\)
+in \(T/k_T\), in place of the integer-gap logarithm.
+For a whole component take \(J=1\) and \(P=I\), its
+external input product. Using \(T\) equal to its smallest
+row shows that the component contains a row of size
+at most \(k_C(2+\log I)^{K_R}\).
+
 ### A cycle with concentrated transfers
 
 On a cycle of length \(m\), let \(F_0\) be the total
@@ -263,6 +297,82 @@ at each origin. This gives
 The bound allows the prime bases to vary. It gives a
 polynomial bound in the remaining dyadic budget for
 bounded \(k\) and polynomially bounded \(F_0\) and \(M\).
+
+With fixed repeated support, a small simple frontier can
+replace the bound on \(k\). Keep the ancestry of one
+heaviest marked supplier of weight \(h=h_k\), together
+with all cycle origins. Let \(J\) be the simple frontier
+product for this retained set and \(k_T\) its row count.
+The same factorisation \(A=2^c OJ/P\) holds, where now
+\(O\) includes all unselected repeated factors at retained
+rows and \(\log P\le F_0+M+kh\). Every retained row has
+log size at least \(h-F_0\). Applying the logarithmic-form
+bound gives
+\[
+ h\le F_0+\log k_T
+    +K_R(1+\log J)\log(2+F_0+M+kh).
+\]
+If \(F_0\), \(M\), and \(\log J\) are polynomially bounded
+in the residual dyadic cost, so is \(h\), by absorbing
+the logarithm of \(h\) in this inequality. The same holds
+for the origin sizes in logarithmic units, since each
+\(\log w_i\le F_0+M+kh\) and \(k,k_T\) are at most the
+residual cost. The exact relation also gives
+\(\log J\le\log P-(c-1)\log 2-\log O\), so bounding the
+remaining gap on its right suffices for the frontier
+condition.
+
+### Deleting suppliers from a strongly connected component
+
+Let \(C\) be a strongly connected component of the original
+graph on repeated origins. Write \(F\) for its external
+incoming log weight and \(k\) for the number of physical
+rows supplying its internal edges. If \(k\ge1\), then
+\[
+ \max_{q\in C}e_q\log q\ \le\ 2^k\bigl(F+\log(6k)\bigr).
+\]
+This counts distinct supplier rows across all internal edges.
+
+Fix \(q\in C\). Remove internal transfers one physical
+supplier at a time and let \(W\) be the total weight removed
+so far. Replace each removed flow with an input at its target
+and an output at its source, retaining the original external
+flows and losses. This gives a conserving graph on the same
+vertices, with total external input \(F+W\). After contracting
+its current strongly connected components, each one's
+intake is at most \(F+W\). Thus if \(e_q\log q>F+W\),
+the current component of \(q\) has internal transfers.
+Every vertex there then supplies an internal edge.
+
+Retain the origins and the simple ancestry of all current
+internal suppliers there. The cancelled-product identity gives
+abundance at least \(1+1/P\), where \(P\) is the external
+input product and \(\log P\le F+W\). If its smallest remaining
+internal supplier row is \(x\), all the retained rows are
+covered by at most \(k\) chains starting at physical suppliers
+no smaller than \(x\). Their combined log abundance is at most
+\(2k/(x-1)\) by telescoping. Consequently \(x-1\le 2k(P+1)\)
+and \(\log x\le F+W+\log(6k)\).
+
+Delete the remaining internal contributions from that row
+to the original \(C\). Their total weight is less than
+\(\log x\), since the odd part of \(x+1\) is smaller than \(x\).
+Hence \(W_{\rm next}\le2W+F+\log(6k)\). The procedure stops
+when \(e_q\log q\le F+W\), which must happen within \(k\)
+deletions. Iterating from \(W=0\) proves the bound.
+
+For fixed repeated support \(R\), one can count only simple
+supplier rows. Let \(L=\max_{q\in C}e_q\log q\) and delete
+all direct internal transfers from the repeated roots
+initially. Their total weight is \(O_R(1+\log L)\), by
+lifting the exponent at each fixed receiving prime distinct
+from the source. There are no direct self-transfers.
+Starting the same recurrence with this initial weight and
+\(k\) simple supplier rows gives
+\(L\ll_R 2^k(F+1+\log(k+1)+\log L)\).
+Substituting \(L/2^k\) and absorbing its logarithm gives
+\(L\ll_R 2^k(F+k+1)\), including \(k=0\) when the direct
+transfers alone supplied all internal edges.
 
 ### The budget identity for a component
 
