@@ -216,6 +216,23 @@ def verify_proper_sources(fixed, seed, input_exponent, seed_floor, first_return,
     print(f'Seed {seed}: excluded complements for {count:,} proper-source targets ({checked:,} replays).', flush=True)
 
 
+def known_successor(divisor):
+    value = (SEED**divisor + 1) // 2
+    witnesses = {
+        8: {17: 3, 919_743_313: 5, 911_420_263_841: 3},
+        16: {1153: 5, 23_315_203_713_889: 7, 50_947_140_610_241: 3, 296_558_338_967_393: 3},
+    }.get(divisor)
+    if witnesses is None:
+        return FACTOR(value)
+    assert prod(witnesses) == value
+    for prime, witness in witnesses.items():
+        # Every prime divisor of prime must give this witness order prime-1.
+        # This certifies primality without trial division of the large factor.
+        assert pow(witness, prime - 1, prime) == 1
+        assert all(gcd(pow(witness, (prime - 1) // p, prime) - 1, prime) == 1 for p in FACTOR(prime - 1))
+    return Counter(dict.fromkeys(witnesses, 1))
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Run the verifier without Python optimization.')
@@ -276,7 +293,17 @@ def verify():
     for exponent, expected in ((4, (5_827, 19_650_539_783)), (6, (5_824, 17_331_086_323))):
         result = ORDERED['branch'](FIXED | {SEED: exponent}, floors, FACTOR, first)
         assert result == expected, (exponent, result)
-    print('The exponents four and six on 641 also fail; the remaining exponent is even and at least eight.')
+    for divisor, minimum, expected in ((2, 10, (26_020, 2_009_529_079_238)),
+                                       (4, 12, (5_826, 19_276_583_208)),
+                                       (8, 8, (1_634, 2_600_056_970)),
+                                       (16, 16, (254, 50_448_045))):
+        # If the exponent is an odd multiple of divisor, every factor
+        # of this odd successor is mandatory, even in the relaxed replay.
+        supplied = known_successor(divisor)
+        result = ORDERED['branch'](FIXED, floors, FACTOR, first,
+                                   relaxed_row=(SEED, minimum), known_successor=supplied)
+        assert result == expected, (divisor, result)
+    print('The exponent on 641 must be divisible by 32.')
 
 
 if __name__ == '__main__':

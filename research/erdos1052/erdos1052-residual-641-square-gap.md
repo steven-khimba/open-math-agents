@@ -411,7 +411,17 @@ excludes it in 66,627 states, with largest next-value bound
 1,231,518,426,605.
 
 The ordered replays with \(641^4\) and \(641^6\) also fail, in
-5,827 and 5,824 states respectively. Thus \((13,37)\) can only
-occur if all thirteen unassigned rows make up one strongly connected
-component, with even exponent at least eight on 641 and odd
-outgoing product 58201.
+5,827 and 5,824 states respectively. To cover the remaining
+exponents congruent to two modulo four, reserve the 641 row, cap
+its abundance by \(A(641^{10})\), leave its capacity unbounded, and
+retain the factor 205441 in its outgoing successor. It is mandatory
+because \((641^2+1)/2\) divides the odd successor for every exponent
+in this class. This relaxed replay excludes the class in 26,020
+states. For exponents congruent to four modulo eight, the same
+method uses cap \(A(641^{12})\) and both successor factors at
+\(641^4\), excluding the class in 5,826 states. The replays with
+certified successor factors at \(641^8\) and \(641^{16}\) exclude
+the corresponding odd-multiple exponent classes in 1,634 and 254
+states. Thus \((13,37)\) requires all thirteen unassigned rows to
+form one strongly connected component, with exponent divisible by
+32 on 641 and odd outgoing product 58201.

@@ -87,13 +87,13 @@ def bounded_successor_factors(value, known, new_places):
 
 
 def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_exponent'],
-           relaxed_row=None):
-    supplied = TWO_SIMPLE['incoming_for'](fixed, factor)
+           relaxed_row=None, known_successor=None):
+    supplied = TWO_SIMPLE['incoming_for'](fixed, factor) + (known_successor or Counter())
     target = TARGET / prod(ABUNDANCE(p**e) for p, e in fixed.items())
     ratio = Fraction(1)
     if relaxed_row is not None:
-        # Consume this base's place, but drop its outgoing supplies and let
-        # its contribution vary anywhere between 1 and its abundance cap.
+        # Consume this base's place, retaining only certified outgoing
+        # supplies, and vary its contribution between 1 and its abundance cap.
         prime, minimum_exponent = relaxed_row
         assert prime not in fixed
         ratio = ABUNDANCE(prime**minimum_exponent)
