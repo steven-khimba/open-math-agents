@@ -28,6 +28,18 @@ def verify_saturated_internal_slots():
             assert (lower * input_product) // 2**rows == (upper * input_product) // 2**rows
 
 
+def verify_exponent_horizons():
+    target = Fraction(15_695_167_488, 15_664_838_125)
+    stages = ((15_664_838_125, target, {5: 246, 6: 497, 7: 1003, 14: 132_512}),
+              (7_832_438_125, target / PAIR['ABUNDANCE'](641**2), {5: 239, 6: 484, 13: 64_284}))
+    for input_product, bound, expected in stages:
+        for width, exponent in expected.items():
+            denominator = input_product
+            for rows in range(width, 1, -1):
+                denominator *= (rows * bound.numerator * denominator) // bound.denominator
+            assert 5**exponent <= denominator < 5**(exponent + 1)
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Run the verifier without Python optimization.')
@@ -64,8 +76,10 @@ def verify():
     assert block_floor > source_output_bound * (10**55)**3
     assert (253 + 3) // 4 == 64 and (253 + 2) // 3 == 85
     verify_saturated_internal_slots()
+    verify_exponent_horizons()
     print('The odd part of the exponent on 5 has at most 13 divisors.')
     print('An odd prime divisor at least 257 forces a recipient of value at least 10^16.')
+    print('The exponent on 5 is at most 1,003 in a proper source and at most 132,512 overall.')
 
 
 if __name__ == '__main__':

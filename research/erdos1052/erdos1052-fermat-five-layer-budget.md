@@ -31,3 +31,16 @@ An odd exponent divisible by three would overfill 3, since \(5^3+1\) is divisibl
 | at least 6 | 11 | 10 |
 
 The table bounds \(\tau(m)\). In particular \(m\) cannot have four distinct odd prime factors. The [finite verifier](erdos1052-fermat-five-layer-budget.py) checks the orders, baseline factors and numeric bounds. The exploratory anonymous-recipient searches have not excluded exponents with a large odd prime factor.
+
+## Finite exponent bounds
+
+Use the [ordered next-value bound](erdos1052-residual-641-square-sixteen.py) on an exact source abundance target. If its current reduced fraction is \(N/D>1\), there are \(k\) rows left, and the least row value is \(x\), then \(x+1\le kN/(N-D)\). Indeed, the product of the reciprocals of the remaining abundances is at least \((1-1/(x+1))^k\), which by Bernoulli is at least \(1-k/(x+1)\). Since the ratio stays at most the initial total abundance \(R\), this bounds \(x+1\) by \(\lfloor kRD\rfloor\). The next reduced denominator divides \(D(x+1)\). Starting with the source input product as the denominator bound, iterate \(D\mapsto D\lfloor kRD\rfloor\). For the last row, its value is at most the current bound on the denominator. This bounds every row value in the ordered source, including \(5^e\).
+
+| Source size | Upper bound on \(e\) before the singleton | Upper bound after the singleton |
+| ---: | ---: | ---: |
+| 5 | 246 | 239 |
+| 6 | 497 | 484 |
+| 7 | 1,003 | source size excluded |
+| full component | 132,512 | 64,284 |
+
+Consequently a proper five-row source cannot have an odd prime divisor \(r\ge257\) on the exponent of 5. At size six, the exponent can only be \(r\) in this class, since \(2r\) already exceeds the bound. At size seven before the singleton, only \(r\) or \(2r\) are possible: \(3r\) is an odd multiple of three, and \(4r>1,003\).
