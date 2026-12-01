@@ -30,7 +30,7 @@ For \(T=7^e\), this window lies inside the obstruction \(W\le4/3\)
 already forced by the binary seed. The
 [seed-normalized gaps](erdos1052-seed-normalized-gaps.md) use the
 terminal tail after removing forced seed components to obtain a
-new upper window \(19/10\le W<2\).
+new upper window \(947/500\le W<2\).
 
 ## The unseen terminal tail
 

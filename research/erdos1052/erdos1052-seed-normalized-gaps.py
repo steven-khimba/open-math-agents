@@ -7,7 +7,7 @@ from runpy import run_path
 
 
 CASES = (
-    ((7,), (1186, 1500, 253), (1186, 1500, 253), 1900),
+    ((7,), (1182, 1500, 8685), (1182, 1500, 8685), 1894),
     ((47,), (1321, 1500, 40), (1221, 1226, 30), 1956),
     ((97,), (1331, 1500, 35), (1166, 1176, 12), 1868),
     ((47, 97), (1331, 1500, 59), (1171, 1176, 14), 1876),
@@ -48,6 +48,39 @@ def verify_seed():
     assert Fraction(8, 5) * Fraction(14, 13) == Fraction(112, 65)
 
 
+def verify_seven(by_support):
+    # Excluding thirteen and the path above it leaves an abundance below 1.086.
+    cap = Fraction(543, 500)
+    check_without_thirteen = by_support((7,), (13,))
+    assert check_without_thirteen(cap, Fraction(3, 2), omit_three=True) == 1194
+    assert check_without_thirteen(Fraction(1087, 1000), Fraction(1111, 1000), omit_three=True) == 222
+    component = Fraction(112, 65)
+    assert component * Fraction(1087, 1000) / (
+        Fraction(1873, 1000) - component * Fraction(1087, 1000)
+    ) == 121744
+    assert 121744 < 2**18 and Fraction(947, 500) < component * Fraction(1111, 1000)
+
+    # A fork at the parent of thirteen requires another child at least 31.
+    assert 2 * 13 * 31 - 1 >= 727
+    small_children = [p for p in range(7, 31) if small_prime(p) and p % 3 == 1]
+    assert small_children == [7, 13, 19] and (19 + 1) % 5 == 0
+    unary_candidates = [2**cost * 13 * 7**charge - 1
+                        for cost in (1, 3, 5) for charge in (0, 1)
+                        if 2**cost * 13 * 7**charge - 1 < 727]
+    assert 2**7 * 13 - 1 >= 727 and 2 * 13 * 7**2 - 1 >= 727
+    assert sorted(p for p in unary_candidates if small_prime(p)) == [103, 181]
+    assert pow(2, 51, 103) == 1
+    assert pow(2, 180, 181) == 1 and all(pow(2, 180 // q, 181) != 1 for q in (2, 3, 5))
+    assert Fraction(8, 5) * Fraction(1025, 1024) * cap * Fraction(14, 13) * Fraction(728, 726) < Fraction(47, 25)
+
+    # The terminal-tail verifier proves the loss bound for additional light primes.
+    inflated = Fraction(591, 500) * Fraction(175, 174)
+    assert Fraction(8, 5) * Fraction(1025, 1024) * inflated < Fraction(381, 200)
+    assert Fraction(4, 3) * Fraction(129, 128) * inflated < Fraction(381, 200)
+    assert Fraction(4, 3) * Fraction(130, 129) * Fraction(2**64 + 1, 2**64) * inflated < Fraction(381, 200)
+    print('Additional powers-of-seven seed and parent bounds verified.', flush=True)
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Run the verifier without Python optimization.')
@@ -82,12 +115,7 @@ def verify():
     assert three * lower0 / (separate_lower - three * lower0) < 128
     assert upper_seed_factor * lower0 / (separate_lower - upper_seed_factor * lower0) < 2**64
 
-    lower, upper = Fraction(1087, 1000), Fraction(1111, 1000)
-    assert by_support((7,), (13,))(lower, upper, omit_three=True) == 222
-    component = Fraction(112, 65)
-    assert component * lower / (Fraction(1873, 1000) - component * lower) == 121744
-    assert 121744 < 2**18 and Fraction(19, 10) < component * upper
-    print('With a congruent to 6 modulo 12, powers of 7 also exclude [1.873, 1.9).', flush=True)
+    verify_seven(by_support)
 
 
 if __name__ == '__main__':

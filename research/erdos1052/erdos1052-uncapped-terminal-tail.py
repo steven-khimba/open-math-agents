@@ -123,6 +123,7 @@ def verify():
     small_terminals = 1 + sum(1 for _ in next_rows((), 3, 4094))
     deficit = Fraction(small_terminals, 4096) + terminal_deficit(12) + Fraction(7, 3000)
     assert small_terminals == 8
+    assert deficit < Fraction(1, 175)
     assert Fraction(1186, 1000) < Fraction(6, 5) * (1 - deficit)
     print('Extended support at 7 verified without a terminal cap.', flush=True)
 

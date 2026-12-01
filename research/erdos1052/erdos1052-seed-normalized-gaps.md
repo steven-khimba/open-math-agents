@@ -9,15 +9,15 @@ restrictions, abundance gaps and interval arithmetic.
 
 | Prime support of \(T\) | Forbidden mantissas |
 | --- | ---: |
-| 7 | \([19/10,2)\) |
+| 7 | \([947/500,2)\) |
 | 47 | \([489/250,1226/625]\) |
 | 97 | \([467/250,1176/625]\) |
 | 47 and 97 | \([469/250,1176/625]\) |
 
 For \(T=7^e\), the new interval excludes a set of exponents of natural
-density \(\log_2(20/19)\), about 7.4%. This is disjoint from the
+density \(\log_2(1000/947)\), about 7.9%. This is disjoint from the
 elementary exclusion \(W\le4/3\). Together these two intervals exclude
-about 48.9% of exponents. For powers of 7 with odd \(a=v_2(n)\) or
+about 49.4% of exponents. For powers of 7 with odd \(a=v_2(n)\) or
 \(64\mid a\), the stronger exclusion \(8/5\le W<2\) holds when \(T>33\).
 
 ## The simple-3 component
@@ -56,7 +56,7 @@ The retained rows only supply repeated primes from the original support.
 
 | Support | Odd \(a\) or \(64\mid a\) | \(a\equiv2\pmod4\) |
 | --- | ---: | ---: |
-| 7 | \([1.186,1.5)\) | \([1.186,1.5)\) |
+| 7 | \([1.182,1.5)\) | \([1.182,1.5)\) |
 | 47 | \([1.321,1.5)\) | \([1.221,1.226)\) |
 | 97 | \([1.331,1.5)\) | \([1.166,1.176)\) |
 | 47 and 97 | \([1.331,1.5)\) | \([1.171,1.176)\) |
@@ -91,6 +91,53 @@ with \(a\equiv2\pmod4\) and \(W\le112/65\) require \(3\nmid m\).
 For \(T=7^e>65\) and \(3\mid m\), removing the separate root 13
 together with \(5\to3\) leaves a forest omitting 3 and 13, with
 abundance reduced by the factor \(112/65\). The exact replay finds
-the gap \([1.087,1.111)\) in 222 states. For \(1.873\le W<1.9\),
+the gap \([1.087,1.111)\) in 222 states. For \(1.873\le W<1.894\),
 it gives \(2^a<121744<2^{18}\). Since \(a\equiv6\pmod{12}\), this
 leaves only \(a=6\), incompatible with \(T>65\).
+
+## The parent of 13 near the upper cutoff
+
+Suppose \(T=7^e>65\), \(a\equiv2\pmod4\) and \(W\ge47/25\).
+Then \(3\nmid m\), and simple 13 occurs with parent 103 or 181.
+That parent must itself have a simple parent.
+
+After removing \(5\to3\), all remaining simple primes are 1 modulo
+3. Otherwise they would supply 3 again. Likewise no remaining vertex
+can supply 5. Their dyadic costs are odd because every odd factor
+in a successor is 1 modulo 3. If 13 is absent, the replay bounds
+the normalized abundance by 1.086. If 13 is present, it cannot
+be a seed root since 2 has order 12 at 13 and \(3\nmid m\).
+A fork at its parent needs another simple child at least 31, so
+the parent would be at least \(2\cdot13\cdot31-1\). With no other
+child, the only prime values below 727 of the form
+\(2^u13\cdot7^j-1\), with \(u\) positive and odd, are 103 and 181.
+
+If the parent were at least 727, deleting 13 and the parent's
+upward path would reduce the normalized abundance by a factor at
+most \((14/13)(728/726)\). Since \(a\ge10\), the resulting bound
+\((8/5)(1+2^{-10})(1.086)(14/13)(728/726)<47/25\) gives a
+contradiction. Finally, 2 has odd order at 103 and order 180 at
+181. The latter could be a seed root only if \(3\mid a\).
+
+## Extra large receivers above four thirds
+
+Allow additional transfer primes in a set \(R\) above 4,096, with
+\(\prod_{q\in R}q/(q-1)\le1001/1000\). For each \(q\in R\), require
+\(q\equiv1\pmod3\) or odd order for base 2. Keep 7 in the support.
+Then \(T>65\) excludes \(W\ge381/200\).
+
+The seed restrictions remain valid since the simple seed parent
+of 3 has residue 2 modulo 3 and even order. Apply the
+[large-receiver deletion estimate](erdos1052-uncapped-terminal-tail.md#extra-large-receiving-primes-with-small-reciprocal-mass)
+in the normalized forest. Its deficit is below \(1/175\), and the
+retained forest omits 3 and has abundance below 1.182. Thus normalized
+abundance is below \(1.182\cdot175/174\). Restore the seed factors
+and multiply by \(1+2^{-a}\), using \(a\ge7,10,64\) for odd,
+dyadic part two and high even phases respectively. The replay verifies
+each resulting upper bound is below \(381/200\).
+
+For exactly \(T=7^e>65\), the refined exclusion is
+\(W(1-7^{-e})\ge1182/625\). Indeed \(T\le2^a+1\) gives
+\(A\ge W(1-1/T)\); when \(a\equiv2\pmod4\), the gap bounds
+\(A<(8/5)\cdot1.182=1182/625\), while the other phases
+already exclude \(W\ge8/5\).

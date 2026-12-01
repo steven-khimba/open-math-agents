@@ -1,0 +1,38 @@
+"""Verify the uncapped power-of-three gap with four binary terminals."""
+
+from fractions import Fraction
+from pathlib import Path
+from runpy import run_path
+
+
+def verify():
+    if not __debug__:
+        raise RuntimeError('Run without Python optimization.')
+    directory = Path(__file__).parent
+    helpers = run_path(str(directory / 'erdos1052-pure-forest-gap.py'))
+    charged = run_path(str(directory / 'erdos1052-semiprime-three-intervals.py'))
+    forest_gap = run_path(str(directory / 'erdos1052-five-power-unary-gaps.py'))['forest_gap']
+
+    lower = Fraction(1979, 1000)
+    states = forest_gap(lower, Fraction(2), None, charged['next_with_charge'],
+                        helpers['next_vertices'], helpers['could_be_prime'],
+                        base=3, terminal_cap=4, allow_forks=True)
+    assert states == 428
+    assert Fraction(99, 50) * (1 - Fraction(1, 3**7)) > lower
+    assert Fraction(93, 50) * (1 - Fraction(1, 3**18)) * (1 - Fraction(1, 3**4)) > Fraction(3673, 2000)
+    print(f'Four-terminal power-of-three gap [{lower}, 2): {states} states.')
+
+    five_power_gaps = (
+        (Fraction(997, 500), Fraction(1999, 1000), 84),
+        (2 - Fraction(1, 2**52), Fraction(2), 846),
+    )
+    for lower, upper, expected in five_power_gaps:
+        states = forest_gap(lower, upper, None, charged['next_with_charge'],
+                            helpers['next_vertices'], helpers['could_be_prime'],
+                            base=5, terminal_cap=3, allow_forks=True)
+        assert states == expected
+        print(f'Three-terminal power-of-five gap with forks [{lower}, {upper}): {states} states.')
+
+
+if __name__ == '__main__':
+    verify()
