@@ -167,7 +167,12 @@ forces the exponents at 65537, 11, 79 and 6299 to be at least
 128, 18, 14 and 16, respectively. One optional component
 must exceed \(65537^{40}\). The smallest is confined to
 \([2258799706,4517599413]\). The replay excludes all 901
-repeated prime powers eligible to be the smallest.
+repeated prime powers eligible to be the smallest. A
+[segmented replay](erdos1052-residual-65537-109-simple-certificate.py)
+then checks 16,100,243 eligible first primes. The sole first
+prime with no new successor base leaves a four-integer
+interval without a value 1 modulo 12. All other candidates
+fail the joint support and abundance checks, closing 138577.
 
 A [separate exponent check](erdos1052-residual-65537.py)
 excludes all odd exponents at 65537. In the 73 branch
@@ -187,7 +192,11 @@ A [third local replay](erdos1052-residual-65537-73-1463941.py)
 excludes \((3,5,7,13,73,541,27889,1463941)\). Its exact
 interval \([69740141,69740152]\) contains one value
 1 modulo 12. That value's successor would supply
-the already saturated prime 5.
+the already saturated prime 5. The
+[fourth local replay](erdos1052-residual-65537-73-383161.py)
+excludes \((3,5,7,13,73,541,29473,383161)\). The sole value
+1 modulo 12 in \([68656166,68656177]\) is a product of three
+distinct primes.
 
 The overall transfer 65537 remains open.
 
