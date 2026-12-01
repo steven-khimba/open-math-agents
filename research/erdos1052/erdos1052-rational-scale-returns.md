@@ -128,6 +128,80 @@ In particular no single return site can exceed \(E/2\) by
 more than \(C\log_p3/2\), regardless of the positions of
 the other sites or the bases to which they send.
 
+## Gaps in the polynomial's exponents
+
+Multiply the simple-root polynomials before substituting the
+source prime, so \(F(T)=\sum_n c_nT^n\) and \(F(p)=Z\).
+Here the original marker is \(T^{h_j}\) at each self-return
+site. For every nonzero coefficient let
+\(b_n=v_p(c_n)\), \(f_n=n+b_n\), and set
+\(B=\sum_n |c_n|p^{-b_n}\). Thus the powers of \(p\) in
+the coefficients are absorbed into the exponents \(f_n\).
+The constant coefficient is a \(p\)-unit, since \(p\nmid Z\).
+It is odd, and every other coefficient is even.
+
+For any \(A\ge1\) let \(G_A\) be the largest circular gap
+between residues of the \(f_n\) modulo \(E/A\). The gap for a
+single residue is the full circumference. Then
+\[
+ G_A \le \frac{E-\log_p Z}{A}+\log_p B
+ \le d+C\log_p3-\left(1-\frac1A\right)(E-\log_p Z).
+ \tag{3}
+\]
+To prove the first inequality, assign an integer \(k_n\ge0\)
+independently to each monomial and use the polynomial
+\[
+ P(X)=\sum_n (c_n/p^{b_n})\,p^{f_n}X^{k_n},\qquad k_0=0 .
+\]
+Then \(P(1)=Z\), and it reduces to 1 modulo 2. Because all
+simple roots are distinct primes dividing \(p^E+1\), the
+resultant against \(p^E X^A+1\) is a nonzero odd multiple
+of \(Z\). Apply the same complex and \(p\)-adic bounds as
+above, now with the span of \(f_n-Ek_n/A\) and coefficient
+norm \(B\). The \(p\)-free bound yields
+\(\log_p Z\le A(\log_p B+\operatorname{span})\).
+Cut the circle at a largest empty gap. Since residue zero
+is present, lift the complementary arc to an interval
+containing zero. Each lift uses its floor or ceiling
+multiple of \(E/A\), with nonnegative \(k_n\); the lift
+at \(n=0\) is zero. This gives
+\(\operatorname{span}=E/A-G_A\) and proves the first bound.
+For the second, use \(B\le3^C D\) and
+\(\log_p D\le\log_p Z-H\).
+
+For \(A=1\), the average gap is at least \(E/2^M\),
+where \(M\) is the number of positive return sites.
+Indeed the polynomial before collecting exponents has
+at most \(2^M\) distinct subsets of the return markers.
+Collecting powers, absorbing coefficient valuations and
+reducing modulo \(E\) cannot increase that count.
+Consequently
+\[
+ E \le 2^M(d+C\log_p3).                               \tag{4}
+\]
+This form keeps the actual exponent support and coefficient
+heights in (3). The different scales are additional
+necessary gap tests, though projecting to a smaller
+circle cannot increase the maximum gap.
+
+Combine (4) with the [prefix carry bound](erdos1052-self-transfer-polynomial.md#cost-above-the-first-return-on-each-branch)
+when \(H>0\). Put \(\beta=\log_3 2\).
+That bound and \(2^C\le p^d-1\) give
+\[
+ 2^M \le 2^\beta (2^C)^{1-\beta}
+       \left(\frac{p^d-1}{p-1}\right)^\beta
+     \le 2^\beta\frac{p^d-1}{(p-1)^\beta}.
+\]
+Using \(C<d\log_2 p\) in (4) yields
+\[
+ E <
+ 2^\beta(1+\log_2 3)\,d\,\frac{p^d-1}{(p-1)^\beta}.     \tag{5}
+\]
+For \(d=1\), this is \(E<4.003(p-1)^{0.369071}\).
+The exact constant and exponent are \(2^\beta(1+\log_2 3)\)
+and \(1-\beta\), respectively. The estimate uses no
+assumption about the profile of exponents or forest shape.
+
 ## A profile that passes the scale tests
 
 The residue term alone cannot force a positive fraction of \(E\)

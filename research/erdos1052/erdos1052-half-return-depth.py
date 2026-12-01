@@ -46,8 +46,18 @@ def check_path(prime, exponent, path, returned):
     epsilon = theta - r
     assert epsilon == Fraction(unit + theta * b, x + b) > 0
     assert epsilon < Fraction(15, y)
+    ancestor_return = 0
+    stripped_product = m
+    while stripped_product % prime == 0:
+        ancestor_return += 1
+        stripped_product //= prime
+    gap = s - ancestor_return
     denominator = theta.denominator
-    assert prime**s % denominator == 0
+    assert gap >= 0 and denominator == prime**gap
+    if gap == 0:
+        assert b == prime**s and unit == 2 and (prime**s + 1) % q == 0
+        if exponent & (exponent - 1) == 0:
+            assert q == 2 and (y + 1) % 4 == 0
     assert m >= 1 / (denominator * epsilon)
 
     partial = 1
@@ -62,7 +72,9 @@ def check_path(prime, exponent, path, returned):
     assert partial == m and truncated == r
     assert Fraction(prime**returned, prime**s) < 30 * (4 * prime**s)**len(upward_multipliers)
 
-    print(f"{prime}^{exponent}, path {path}: return {returned}, depth {len(path) - 1}")
+    assert Fraction(prime**returned, prime**gap) < 30 * (4 * prime**gap)**len(upward_multipliers)
+
+    print(f"{prime}^{exponent}, path {path}: return {returned}, ancestor return {ancestor_return}")
 
 
 if __name__ == "__main__":
@@ -71,3 +83,4 @@ if __name__ == "__main__":
     check_path(5, 4, (313, 157, 79), 1)
     check_path(7, 4, (1201, 601), 1)
     check_path(7, 8, (169553,), 1)
+    check_path(7, 32, (7699649, 7333, 193, 97), 2)

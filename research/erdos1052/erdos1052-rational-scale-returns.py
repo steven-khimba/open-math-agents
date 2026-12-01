@@ -68,6 +68,51 @@ def expand(source, rows, base):
     return terms, cost, other_output, returns
 
 
+def check_circular_gap(source, exponent, scale, trees, product_of_roots):
+    terms = {frozenset(): 1}
+    grades = {}
+    returns = {}
+    coefficients = {}
+    for _, tree_terms, _, _, tree_returns in trees:
+        terms = multiply_subsets(terms, tree_terms)
+        returns.update(tree_returns)
+    for subset, coefficient in terms.items():
+        degree = sum(returns[site] for site in subset)
+        coefficients[degree] = coefficients.get(degree, 0) + coefficient
+    for degree, coefficient in coefficients.items():
+        if not coefficient:
+            continue
+        removed = 0
+        while coefficient % source == 0:
+            coefficient //= source
+            removed += 1
+        grades[degree] = (degree + removed, coefficient)
+
+    residues = sorted({scale * grade % exponent for grade, _ in grades.values()})
+    assert residues[0] == 0 and grades[0][0] == 0
+    gaps = [(right - left, right) for left, right in zip(residues, residues[1:] + [exponent])]
+    gap, after = max(gaps)
+    polynomial = {}
+    lifted = []
+    for grade, coefficient in grades.values():
+        shift, residue = divmod(scale * grade, exponent)
+        if residue >= after:
+            shift += 1
+            residue -= exponent
+        lifted.append(residue)
+        polynomial[shift] = polynomial.get(shift, 0) + coefficient * source**grade
+
+    assert max(lifted) - min(lifted) == exponent - gap
+    assert sum(polynomial.values()) == product_of_roots
+    result = abs(scaled_resultant(source**exponent, scale, polynomial))
+    assert result % 2 == 1
+    while result % source == 0:
+        result //= source
+    assert result % product_of_roots == 0
+    norm = sum(abs(coefficient) for _, coefficient in grades.values())
+    assert result <= norm**scale * source**(exponent - gap)
+
+
 def check_layer(source, exponent, roots, rows, direct=1):
     source_power = source**exponent
     product_of_roots = prod(roots)
@@ -97,6 +142,8 @@ def check_layer(source, exponent, roots, rows, direct=1):
             assert p_free % root == 0
             assert p_free <= (3**cost * other_output)**scale * source**span
             total_range += span
+
+        check_circular_gap(source, exponent, scale, trees, product_of_roots)
 
         # Exact form of (1) with the monomial range, raised to the scale.
         assert source**(scale * returned) <= (
