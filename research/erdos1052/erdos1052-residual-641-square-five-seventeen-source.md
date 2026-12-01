@@ -93,3 +93,15 @@ Among the two possible residues of \(x\) modulo 8, only
 row uses a prime \(5\pmod8\) raised to an odd exponent
 of at least three. As 5 itself is simple, the component
 contains \(13^3\) or has a row of this form at least \(29^3\).
+
+If the exponent on 205441 is an odd multiple of 4 or 8, its
+successor is divisible by the respective prime
+\[
+\frac{205441^4+1}{2}=890673407125096039681,\qquad
+\frac{205441^8+1}{2}=1586598236319654161489050544141490461084161.
+\]
+Each must occur as a repeated base, since neither is a fixed
+simple row. The replay verifies the two primes by Pocklington
+certificates. When the exponent is an odd multiple of 16,
+it instead forces the repeated base 3,556,801 by the same
+odd-multiple divisibility.

@@ -2,7 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
-from math import gcd, prod
+from math import gcd, isqrt, prod
 from pathlib import Path
 from runpy import run_path
 
@@ -67,6 +67,22 @@ def verify_return_floors():
                     base += 2 * modulus
                 assert base**exponent % 4 == 1 and base**exponent >= floor
                 residue = residue * multiplier % modulus
+
+
+def verify_large_recipients():
+    fourth = (CENTER**4 + 1) // 2
+    eighth = (CENTER**8 + 1) // 2
+    proven = {3, 739, 73_020_769}
+    for prime in proven:
+        assert FACTOR(prime) == {prime: 1}
+    for prime, factors in ((fourth, (739, 73_020_769)), (eighth, (3, fourth))):
+        divisor = prod(factors)
+        assert set(factors) <= proven and divisor > isqrt(prime)
+        assert (prime - 1) % divisor == 0 and pow(2, prime - 1, prime) == 1
+        assert all(gcd(pow(2, (prime - 1) // p, prime) - 1, prime) == 1 for p in factors)
+        proven.add(prime)
+    assert FACTOR(3_556_801) == {3_556_801: 1}
+    assert ((CENTER**16 + 1) // 2) % 3_556_801 == 0
 
 
 def least_exponent(prime, exponent):
@@ -149,6 +165,7 @@ def verify():
                    for width in range(1, WIDTH + 1))
     verify_first_return()
     verify_return_floors()
+    verify_large_recipients()
     assert ((CENTER**2 + 1) // 2) % 17**2 == 0
     assert pow(CENTER, 32, 641) == 640
     assert 5 * 17 * pow(27 * CENTER, -1, 4) % 4 == 3
