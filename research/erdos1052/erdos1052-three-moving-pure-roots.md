@@ -18,10 +18,13 @@ odd prime. There are two possibilities.
   \(DR=2^b+1\). The problem reduces to a two-root seed with fixed
   multiplier \(DR\).
 
-In particular, for \(D=1\) only the second case can occur: the fixed root
-must be the Fermat prime \(2^b+1\). The fixed-seed two-root certificates
-exclude that case for their tested values of \(b\). For \(D=3\) there are
-only finitely many solutions, proved below.
+In particular, for \(D=1\) only the second case can occur. The fixed root
+must be the Fermat prime \(2^b+1\) and must be either one of the anchors
+or \(5\), by the [unit seed residue argument](erdos1052-moving-root-unit-seed.md).
+The fixed-seed two-root certificates exclude every power of two \(b\)
+through \(4096\). Thus the three-root unit seed has only finitely many
+solutions unless an anchor is a Fermat prime \(2^b+1\) with \(b>4096\).
+For \(D=3\), finiteness holds for all anchors, as proved below.
 
 ## A pure endpoint cannot approach an odd-scaled power of two
 
