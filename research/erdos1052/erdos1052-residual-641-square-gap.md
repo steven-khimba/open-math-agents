@@ -144,3 +144,31 @@ short. But \(3^2+1=10\) and \(7^2+1=50\) then supply a total of three
 copies of 5 to the required \(5^2\), a contradiction. This excludes
 seventeen additional repeated bases as well. The arithmetic caps
 are checked in the row-count replay.
+
+## Sixteen additional repeated bases with one simple row
+
+With sixteen additional repeated bases and exactly one simple row,
+there are 18 rows, allowing one extra unit of dyadic cost. The simple
+row is at most 19 by the same abundance cap and cannot cost more than
+two. Its only choices are 5, 11, 13, 17 and 19. The replay excludes 19
+by its abundance and excludes 13 and 17 by the same oversupply of 5
+from forced squares \(3^2\) and \(7^2\).
+
+If the simple row is 5, its successor forces repeated 3. The cap
+forces \(3^3\), since \(3^2\) would overshoot and all powers at least
+\(3^4\) leave too little abundance. This row consumes the single extra
+cost and it supplies 7. The exponent of 7 must be even, and \(7^2\)
+would supply a squared 5 to simple 5, so it is at least four. With
+these floors, the cap forces both squares \(13^2\) and \(17^2\),
+another oversupply of simple 5.
+
+The only remaining simple row is 11, of dyadic cost two, so all
+repeats cost one. The cap forces \(3^2\) and \(5^2\). Since \(3^2\)
+already supplies 5 once, \(7^2\) is forbidden, and at most one other
+square can supply 5. The cap then forces at least one of \(13^2\) or
+\(17^2\). If it were \(17^2\), raising the floors of all other
+5-supplying squares makes the cap too small, so the required square
+is \(13^2\). The cap with this restriction also forces \(19^2\).
+Consequently 17 and 181 are mandatory repeated bases by the
+successors of \(13^2\) and \(19^2\), respectively. This is a
+restriction on the sixteen-repeat case, rather than a full exclusion.

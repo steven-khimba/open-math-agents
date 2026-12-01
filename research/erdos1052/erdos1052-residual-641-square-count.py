@@ -41,7 +41,7 @@ def finite_gap(width, lower, next_vertices):
 
 
 def verify_many_repeats(factor):
-    primes = tuple(p for p in range(3, 100, 2) if factor(p) == {p: 1})
+    primes = tuple(p for p in range(3, 150, 2) if factor(p) == {p: 1})
 
     def repeat_upper(number, simple=None, no_square_at=None):
         floors = [p**2 for p in primes if p not in (simple, no_square_at)]
@@ -68,6 +68,47 @@ def verify_many_repeats(factor):
                 assert repeat_upper(17, simple, base) < target
             assert factor(3**2 + 1)[5] + factor(7**2 + 1)[5] > 2
     print('The downstream group cannot have seventeen or eighteen further repeated bases.')
+
+
+def verify_sixteen_and_one(factor):
+    primes = tuple(p for p in range(3, 150, 2) if factor(p) == {p: 1})
+
+    def upper(simple, floors):
+        powers = sorted(p ** floors.get(p, 2) for p in primes if p != simple)[:16]
+        assert len(powers) == 16 and powers[-1] < 150**2
+        return (1 + Fraction(1, SEED**2)) * prod(1 + Fraction(1, x) for x in powers)
+
+    maximum = upper(None, {})
+    assert 18 < maximum / (TARGET - maximum) < 20
+    # With one simple row, sixteen other repeats and the seed repeat,
+    # only one row can have dyadic cost two, and no row has higher cost.
+    assert tuple(p for p in primes if 3 < p <= 19 and (p + 1) % 8) == (5, 11, 13, 17, 19)
+    assert upper(19, {}) < TARGET / (1 + Fraction(1, 19))
+    for simple in (13, 17):
+        target = TARGET / (1 + Fraction(1, simple))
+        assert all(upper(simple, {p: 3}) < target for p in (3, 5, 7))
+        assert factor(3**2 + 1)[5] + factor(7**2 + 1)[5] > 2
+
+    target_five = TARGET / (1 + Fraction(1, 5))
+    assert factor(5 + 1)[3] == 1 and target_five < 1 + Fraction(1, 3**2)
+    assert upper(5, {3: 4}) < target_five
+    assert factor(3**3 + 1)[7] == 1 and factor(7**2 + 1)[5] > 1
+    assert all(upper(5, {3: 3, 7: 4, p: 3}) < target_five for p in (13, 17))
+    assert factor(13**2 + 1)[5] + factor(17**2 + 1)[5] > 1
+
+    target_eleven = TARGET / (1 + Fraction(1, 11))
+    assert all(upper(11, {p: 3}) < target_eleven for p in (3, 5))
+    assert factor(3**2 + 1)[5] == 1 and factor(7**2 + 1)[5] == 2
+    assert upper(11, {7: 4, 13: 3, 17: 3}) < target_eleven
+
+    def restrictions(chosen):
+        return {p: 4 if p % 4 == 3 else 3 for p in primes
+                if p not in (3, chosen) and (p**2 + 1) % 5 == 0}
+
+    assert upper(11, restrictions(17)) < target_eleven
+    assert upper(11, restrictions(13) | {19: 4}) < target_eleven
+    assert factor(13**2 + 1)[17] == 1 and factor(19**2 + 1)[181] == 1
+    print('With sixteen further repeats and one simple row, it is 11 and 3,5,13,19 occur squared.')
 
 
 def verify():
@@ -108,6 +149,7 @@ def verify():
         print(f'{repeated} additional repeats: one lies strictly below {cutoff:,}.')
     assert cases == 1140
     verify_many_repeats(factor)
+    verify_sixteen_and_one(factor)
 
 
 if __name__ == '__main__':
