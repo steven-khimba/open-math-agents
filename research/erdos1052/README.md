@@ -16,13 +16,14 @@ The [problem remains open](https://lefttosolve.com/p/Erdos1052.erdos_1052).
 - For [sole base 5 with an odd repeated exponent](erdos1052-terminal-prime-bounds.md#the-low-forest-when-the-repeated-exponent-at-base-5-is-odd), the repeated exponent is at least 103 and the binary exponent at least 566. Only one simple forest survives through 300.
 - The [seed reachability and comparison bounds](erdos1052-seed-and-mersenne.md) force specific Mersenne primes between solutions with the same core and binary exponents related by odd divisibility.
 - If two solutions with the same repeated core have binary exponents related by an odd multiple and the smaller exponent is at least eight, [the multiplier is prime](erdos1052-seed-and-mersenne.md#the-multiplier-in-a-comparable-pair-is-prime). Retaining only the divisor layers needed for repeated valuation gives another solution with the same core.
-- In the [sole-257 branch](erdos1052-r257-binary-transfer.md), the merged support restrictions and exact forest searches force binary transfer at least $257^{33001}$, and $v_2(n)\ge264200$.
+- In the [sole-257 branch](erdos1052-r257-binary-transfer.md), the merged support restrictions and exact forest searches force binary transfer at least $257^{40001}$, and $v_2(n)\ge320232$.
 - The [compulsory forest cut](erdos1052-r257-binary-transfer.md#excluding-valuation-ten-by-a-compulsory-forest-cut), adapted from PR 112023, excludes the phase \(v_2(v_{257}(n))=10\) in the sole-257 branch.
-- Applying the cut to every cyclotomic factor of the repeated seed gives a [divisor bound](erdos1052-r257-binary-transfer.md#a-divisor-bound-for-the-repeated-exponent) of \(u\ge33001\,\tau(m)\) for \(m\) the odd part of \(v_{257}(n)\).
+- Applying the cut to every cyclotomic factor of the repeated seed gives a [divisor bound](erdos1052-r257-binary-transfer.md#a-divisor-bound-for-the-repeated-exponent) of \(u\ge40001\,\tau(m)\) for \(m\) the odd part of \(v_{257}(n)\).
 - [Matveev's theorem and the terminal tail](erdos1052-r257-binary-transfer.md#bounding-prime-factors-of-the-binary-index) bound the number of prime factors of \(a/8\) in terms of \(u\), both with and without multiplicity.
 - An independent [joint two-layer certificate](erdos1052-r257-binary-transfer.md#a-joint-check-for-two-repeated-seed-layers) excludes the transfers through 15,002 when the exponent of 257 is not a power of two.
 - At fixed transfer, [a bound on vertices outside a path in each prime-index layer](erdos1052-r257-binary-transfer.md#prime-index-layers-with-bounded-branching-off-a-path) gives an effective bound on the exponent of 2.
 - At bounded layer return, [the two-terminal case](erdos1052-r257-binary-transfer.md#both-terminals-are-bounded-at-fixed-layer-return) has effectively bounded terminal primes. The modular checks force at least eleven return units near two disjoint roots and at least seven near a merge when both arms are long enough.
+- With at most two binary terminals, [prime transfers and powers of 3 through 19,683](erdos1052-one-terminal-chain.md#large-exponents-at-fixed-transfer-with-two-binary-terminals) give finite sets for each fixed transfer. The latter proof reduces to disjoint paths at an odd prime exponent and uses a paired-prefix certificate.
 - For a [sole repeated Fermat prime](erdos1052-r257-binary-transfer.md#ordinary-children-in-the-squarefree-seed-layers), every nontrivial squarefree divisor layer consumes a separate dyadic budget. In the sole-257 branch a [finiteness criterion](erdos1052-r257-binary-transfer.md#a-finiteness-criterion-from-the-primitive-successors) applies when there are boundedly many prime factors of \(a/8\) and its top layer, and the odd factors of all top-layer successors come from a fixed finite set.
 - The [exact layer rounding identity](erdos1052-r257-binary-transfer.md#exact-rounding-across-the-binary-seed-layers) forces at least 177 units of indirect 257-transfer into one cyclotomic layer. An independent [terminal-path bound](erdos1052-r257-binary-transfer.md#exclusion-of-transfer-exponent-889) excludes transfer exponent 889 across all three prefixes.
 - The [shifted-root bounds](erdos1052-shifted-root-suppliers.md) limit every individual return valuation and give quadratic exponent bounds when returns are separated into distinct root trees or distinct child subtrees below one branch point.
@@ -56,6 +57,13 @@ python3 erdos1052-three-v11-seed.py
 python3 erdos1052-three-v11-small-seed-roots.py
 python3 erdos1052-stripped-minimum31.py
 python3 erdos1052-stripped-tail.py
+```
+
+Run the paired-prefix certificate with a C++20 compiler supporting unsigned 128-bit integers.
+
+```sh
+c++ -O3 -std=c++20 erdos1052-prime-two-terminal.cpp -o /tmp/erdos1052-prime-two-terminal
+/tmp/erdos1052-prime-two-terminal
 ```
 
 The Lean files cover supporting arithmetic and uniqueness for a fixed repeated core and dyadic exponent. The complete forest arguments use the proofs in the notes and the exact certificates above.

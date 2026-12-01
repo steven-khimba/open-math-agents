@@ -325,3 +325,272 @@ whose next positions all exceed the sum of the current
 positions by more than this fixed constant. This leaves
 the rational-product question open for nonperiodic chains
 with smaller gaps.
+
+## Large exponents at fixed transfer with two binary terminals
+
+Fix a binary transfer \(D>1\) and count only the
+terminals in the forest supplied by \(2^a+1\).
+The [residual enumeration](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite)
+gives finitely many possible repeated cores. Put
+\(T=D/2^{\lfloor\log_2D\rfloor}\). The simple abundance
+of the binary forest is always \(T/(1+2^{-a})\).
+
+Two consequences of the unary-chain argument will
+be used. A family with a path containing all but a
+bounded number of binary vertices has bounded \(a\).
+The finite-prefix argument for
+[prime-index layers](erdos1052-r257-binary-transfer.md#prime-index-layers-with-bounded-branching-off-a-path)
+applies with target \(T\), since the multipliers
+along the marked path can use an odd factor only
+from the bounded transfer or an off-path simple
+child. In particular, if there are two arms, neither
+can have bounded length in an unbounded family.
+
+Also, finite unary paths with bounded transfer stay
+a positive distance from any fixed dyadic rational
+target \(V>1\). Their finite abundances have an odd
+prime in the reduced denominator, namely the root,
+since the numerator after cancellation is supported
+on 2 and the repeated bases. Thus equality cannot
+occur. From each prefix of abundance \(A<V\) retain
+only next vertices whose remaining path could reach
+\((A+V)/2\). The path ceiling gives a finite range
+at every step. Record the positive gap of each
+first prefix above \(V\) and the gap of every pruned
+continuation below \(V\). An infinite retained path
+would have rational abundance \(V\) and would be
+eventually pure, which is impossible by the
+binary-periodicity argument. The finite prefix
+tree then gives a gap on both sides of \(V\).
+
+### Prime indices and powers of two
+
+Write \(a=km\) with \(k\) a power of two and \(m\) odd.
+With at most two binary terminals, any unbounded
+sequence at fixed \(D\) has one of the following
+forms after passage to a subsequence.
+
+- If \(k\) is fixed, then \(m=\ell\) is a prime
+  tending to infinity and \(2^k+1\mid D\). Both
+  terminals are in the \(\ell\) layer.
+- If \(k\) tends to infinity, then \(m=1\).
+
+For the first assertion the
+[elementary factorisation bound](erdos1052-compressed-suppliers.md#elementary-bounds-in-terms-of-binary-transfer-multiplicity)
+forces a prime \(\ell\mid m\) to tend to infinity.
+For large \(\ell\) the layer \(\ell\) has a primitive
+root of order \(2k\ell\) by the
+[Bang–Zsigmondy theorem](https://doi.org/10.1007/BF01692444).
+The root is simple because its size exceeds every
+repeated base. The layer abundance tends along a
+subsequence to
+\(2^f D_\ell(1+2^{-k})\) by the cyclotomic formula,
+where \(D_\ell\mid D\) and \(f\) is a bounded integer.
+This rational is greater than 1. It is at least 1 as
+an abundance limit and has \(2^k+1>1\) as a factor
+of its odd numerator. The unary-path gap excludes
+a single terminal in this layer. If \(m\ne\ell\),
+the distinct index \(m\) also tends to infinity and
+has its own primitive simple root and terminal.
+Thus \(m=\ell\), and the initial layer can have
+no simple root. Its entire factor \(2^k+1\) is
+therefore supplied directly to the repeated part.
+For large \(\ell\), the \(\ell\) layer has no repeated
+seed factors: all its prime factors are primitive
+apart from a possible \(\ell\) dividing \(2^k+1\).
+It is consequently prime or the product of two
+distinct simple seed primes, according to whether the
+two terminal paths merge or are disjoint.
+
+If \(k\) tends to infinity, every layer has a primitive
+simple root for sufficiently large \(k\). Some layer
+with positive return has abundance tending along
+a subsequence to a dyadic number \(2^fD_d>1\),
+since the cyclotomic logarithmic error is
+\(O(2^{-k})\) uniformly in \(d\). Its abundance again
+requires both terminals for large \(k\). There is no
+other layer, so \(m=1\).
+
+### Unary paths from a Fermat seed
+
+Suppose \(a=k\) is a large power of two.
+Each seed prime has order \(2a\), so all seed roots
+are simple and congruent to 1 modulo \(2a\).
+Since \(2^a+1\equiv2\pmod3\), one root has residue
+2 modulo 3 and supplies 3. If \(3\nmid D\),
+the 3 is a binary simple terminal and is an
+immediate child of that root. Whether the two
+paths merge at this root or are disjoint, this
+gives a bounded off-path count, so \(a\) is bounded.
+
+Suppose instead that \(3\mid D\), and each prime
+\(r\mid D\) satisfies
+\[
+ v_r(2^{\operatorname{ord}_r(2)}-1)=1.
+\]
+Then for large Fermat exponents there cannot be
+two disjoint paths. On the root that supplies 3,
+compare the initial value with the rational
+reference 1 modulo \(2a\). Its first unary cost
+is 1, and its odd multiplier is some \(c>1\)
+divisible by 3. The next reference is \(1/c\).
+Along a unary edge with dyadic cost \(b\) and
+odd multiplier \(c'\mid D\), update the reference
+by \(x\mapsto(x+1)/(2^b c')\).
+The reduced reference is \(n/d\in(0,1)\) with
+odd numerator and denominator, \(d\mid D\).
+The denominator stays nontrivial because negative
+valuation at 3 persists through every update.
+The predicted cost \(v_2(n+d)\) is at most
+\(1+\lfloor\log_2D\rfloor\), and equals the actual
+cost as long as that much dyadic precision remains,
+with at least one further bit.
+
+In a run with no odd multipliers, the reduced
+denominator \(d\) is fixed. The successive numerators
+are the odd representatives in the orbit of
+multiplication by \(2^{-1}\) modulo \(d\).
+One cycle takes \(L=\operatorname{ord}_d(2)\) dyadic
+steps. On actual primes its affine map is
+\((p+C)/2^L\), where \(C=n(2^L-1)/d\).
+Let \(r\) be the largest prime dividing \(d\).
+The orders at smaller prime powers have no factor
+\(r\), while the order at \(r^{v_r(d)}\) has
+\(r\)-valuation \(v_r(d)-1\) by the assumed
+valuation of \(2^{\operatorname{ord}_r(2)}-1\).
+Thus \(v_r(2^L-1)=v_r(d)\) and \(r\nmid C\).
+Modulo \(r\) each cycle translates by a nonzero
+residue, and within \(r\) cycles a simple prime
+would be divisible by the repeated base \(r\).
+Hence a pure segment cannot contain \(rL\) edges.
+There are at most \(\Omega(D)\) charged edges.
+At sufficiently large \(a\) the initial precision
+therefore bounds the length of the entire charged
+root's unary path independently of \(a\).
+The bounded off-path count rules out two disjoint
+paths in this case.
+
+### Removing a simple seed root
+
+Suppose the binary seed is \(dP\) with \(P\) its
+sole simple root and \(d=2^b-1\). If \(a>b\),
+delete \(P\) and replace \(2^a\) by \(2^{a-b}\).
+The resulting number is unitary perfect, since
+\[
+ d(P+1)=2^b(2^{a-b}+1).
+\]
+Equivalently the binary factor and the removed
+simple factor have product of abundances
+\(1+2^{-(a-b)}\). The repeated core stays fixed,
+and with it the residual groups and the binary
+transfer. If \(P\) has a simple child, deletion
+preserves the binary terminal count and makes its
+simple children the new seed roots.
+
+This gives an additional restriction for Fermat
+exponents with one root, since \(d=1\), \(b=1\).
+The new exponent is \(2^s-1\) if \(a=2^s\). The
+fixed-\(k\) result at \(k=1\) forces this to be prime
+for all sufficiently large such solutions.
+Thus both \(2^s-1\) and \(2^{2^s}+1\) must be prime.
+
+### Prime transfers
+
+For any fixed prime \(D\), there are only finitely
+many solutions with at most two binary terminals.
+In the fixed-\(k\) case, \(2^k+1\mid D\) forces
+equality. The \(\ell\) layer has no repeat return
+left and is a negative layer with reduced index 1.
+The [pure-layer congruences](erdos1052-compressed-suppliers.md#consecutive-pure-layers-of-prime-power-index)
+exclude this when \(k\ge8\). For \(k<8\) the
+possible transfers \(3,5,17\) are covered by the
+[small-transfer certificate](erdos1052-small-binary-transfer.py).
+If \(k\) grows, the Fermat seed forces \(3\mid D\)
+by the bounded off-path argument. This leaves
+\(D=3\), covered by the same certificate.
+
+### Transfers that are powers of 3
+
+Assume \(D=3^u\). In the fixed-\(k\) case above,
+\(2^k+1\mid 3^u\) forces \(k=1\), since this
+factor is 2 modulo 3 for even \(k\). Hence all
+sufficiently large odd exponents in this case
+are primes \(t\). For \(t>3\), the direct repeated
+factor in the seed is 3 exactly once, by lifting
+the exponent. The simple root product is
+\((2^t+1)/3\).
+
+If there is just one simple root, it has a simple
+child in a tree with two terminals. Apply the
+deletion with \(b=2\). If the new solution still
+has a single simple root, a second deletion gives
+three large prime exponents \(t,t-2,t-4\), one of
+which is divisible by 3. Thus there are two
+disjoint seed paths after at most one deletion.
+The Fermat case reduces to this odd case by the
+first deletion, since 3 satisfies the order
+valuation above and the Fermat seed must have
+one root. In particular the only Fermat merge
+positions for sufficiently large exponents are
+the root or its first child.
+
+For the disjoint paths at an odd prime exponent
+\(t\), the two roots have product \((2^t+1)/3\).
+The direct seed factor 3 leaves at most \(u-1\)
+units of return in the paths. Both paths must
+be arbitrarily long above any fixed cutoff in an
+unbounded sequence. Otherwise one supplies only
+boundedly many vertices off the other path, since
+vertices below the cutoff are bounded in number.
+The [modular verifier](erdos1052-prime-two-terminal.cpp)
+excludes all four classes of odd prime exponents
+modulo 12 when this budget is at most eight. Thus
+for every fixed \(D=3^u\) with \(u\le9\) there are
+only finitely many solutions with at most two
+binary terminals.
+
+### The paired-prefix certificate
+
+The product of the two arm roots is \(1/3\)
+modulo \(2^N\), for \(N\) up to the exponent of two
+in the numerator's power of two. Each root divides
+\(2^j+1\) for an odd \(j\), so its order for 2 is
+twice an odd number. Euler's criterion shows that
+\((2/P)=(-1)^{(P-1)/2}\) for a root \(P\), and the
+supplementary law for 2 then gives \(P\equiv1,3\pmod8\).
+The other root is determined by inversion once the
+first root is lifted modulo \(2^N\).
+
+On each unary prefix the verifier maintains the
+exact affine relation \(P=2^S3^H x-C\) between the
+root \(P\) and current node \(x\). When an edge
+first becomes visible its dyadic cost is
+\(v_2(x+1)\). A node of residue 2 modulo 3 must
+spend positive return. If the residue is 1, the
+return is zero and the child's residue is determined
+by the dyadic cost. Modulo 5 the next allowed
+residue is determined by the entire multiplier.
+For each of 7, 11 and 13 the verifier keeps all
+possible current residues. An edge transports these
+by \(x=2^b3^h y-1\), retaining the allowable child
+residues. Zero and minus one are excluded modulo
+these primes and modulo 5, since the current node
+and its simple child exceed 13 and the only odd
+return base is 3. At an unseen edge the decoder
+only charges the minimum forced by its residue
+modulo 3.
+
+Project the possible residues back to both roots
+using their affine relations and compare their
+product with the exact seed target. The same index
+class must work at all auxiliary moduli. The
+possible classes are the units modulo 60, split by
+their residue modulo 12 to fix the product modulo
+3 and 5. The verifier stores affine offsets modulo
+\(2^{128}\), which suffices at the tested precisions,
+and separately stores exact offsets modulo each
+odd auxiliary prime. Every actual pair with long
+enough unary arms survives the lifting until the
+tested precision. The sets are empty by 126, 126,
+119 and 118 bits for the four classes
+\(1,5,7,11\pmod{12}\), respectively.
