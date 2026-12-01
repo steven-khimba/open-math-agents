@@ -149,7 +149,8 @@ exclude \((3,5,7,13,109,193,841,9340957)\) and
 rules out a five-component tail and leaves seven
 unit-cost components. In that tail the repeated
 exponent at 65537 cannot have 2-adic valuation
-0, 1, 2, 3, 4 or 6. The ten vertices outside
+0, 1, 2, 3, 4 or 6. A [further phase replay](erdos1052-residual-65537-109-phases.py)
+excludes 5, 9, 12, 15 and 17. The ten vertices outside
 \((3,5,7,13)\) must be strongly connected.
 
 A [separate exponent check](erdos1052-residual-65537.py)

@@ -298,6 +298,8 @@ def verify():
     later_73['verify_second_stalled_prefix']()
     caps_109 = run_path(str(directory / 'erdos1052-residual-65537-109-caps.py'))
     caps_109['verify']()
+    phases_109 = run_path(str(directory / 'erdos1052-residual-65537-109-phases.py'))
+    phases_109['verify']()
 
 
 if __name__ == '__main__':
