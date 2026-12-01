@@ -255,6 +255,23 @@ must be below 200000. There are 17,973 supports to check. Exact
 abundance and successor restrictions exclude all 107 supports
 that pass the first check.
 
+The [631 certificate](erdos1052-residual-4033-fifth-73-631.py)
+forces five repeated bases. The second component forces 79 to
+repeat and uses three dyadic units. With four repeated bases,
+the last base lies below 10000. No surviving support contains
+3121, so 79 cannot supply 109. Deletion of a simple supplier of
+at least eight copies of 109 excludes the remaining supports.
+
+The [997 certificate](erdos1052-residual-4033-fifth-73-997.py)
+forces five repeated bases. In the exactly-four case the fourth
+base is below 10000. Direct repeated supplies of 109 are
+excluded, and deleting a simple supplier of at least six copies
+of 109 closes the remaining supports. The
+[39601 certificate](erdos1052-residual-4033-73-997-39601.py)
+excludes the high prefix \((73,997,1153,39601)\) for each possible
+repeat count from six through nine. The segmented replay uses
+this exclusion when searching the rest of the 997 branch.
+
 The [1153 six-base certificate](erdos1052-residual-4033-sixth-73-1153.py)
 also raises the minimum for \((73,1153)\) to six. It first
 bounds the smaller of the two unknown repeated bases below 2500,
@@ -748,9 +765,13 @@ python3 erdos1052-residual-4033-232681.py --fourth 233161
 python3 erdos1052-residual-4033-sixth-73-1093.py --replay-frontier
 python3 erdos1052-residual-4033-fifth-73-967.py
 python3 erdos1052-residual-4033-fifth-73-691.py
+python3 erdos1052-residual-4033-fifth-73-631.py
 python3 erdos1052-residual-4033-fifth-73-877.py
 python3 erdos1052-residual-4033-757-prefixes.py --replay-877
 python3 erdos1052-residual-4033-757-prefixes.py --replay-841
+python3 erdos1052-residual-4033-fifth-73-997.py
+python3 erdos1052-residual-4033-73-997-39601.py
+python3 erdos1052-residual-4033-757-prefixes.py --replay-997
 python3 erdos1052-residual-4033-sixth-73-1033.py
 python3 erdos1052-residual-4033-sixth-73-1153.py
 ~~~

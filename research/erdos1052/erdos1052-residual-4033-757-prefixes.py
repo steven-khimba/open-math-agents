@@ -224,6 +224,10 @@ def main():
                         help='search after (73, 841) using the large-prefix replay')
     parser.add_argument('--replay-877', action='store_true',
                         help='search after (73, 877) using the certified exclusion')
+    parser.add_argument('--replay-997', action='store_true',
+                        help='search after (73, 997) using the certified exclusion')
+    parser.add_argument('--replay-631', action='store_true',
+                        help='search after (73, 631) using the five-base bound')
     args = parser.parse_args()
     directory = Path(__file__).parent
     residual = run_path(str(directory / 'erdos1052-residual-4033.py'))
@@ -242,17 +246,19 @@ def main():
         for prefix in sorted(certified):
             verify_two_slot_prefix(prefix, residual, factor_counts, primes_below, could_be_prime)
     for second, enabled, segment_limit, factor_limit in (
+        (631, args.replay_631, 100_000_000, 1_000_000_000_000),
         (757, args.replay, 300_000_000, 1_000_000_000_000),
         (733, args.replay_733, 300_000_000, 50_000_000_000_000),
         (841, args.replay_841, 300_000_000, 1_000_000_000_000),
         (877, args.replay_877, 100_000_000, 1_000_000_000_000),
+        (997, args.replay_997, 350_000_000, 5_000_000_000_000),
     ):
         if not enabled:
             continue
         verifier = run_path(str(directory / 'erdos1052-residual-4033-prefix.py'))
         verifier['verify_strong_connectivity'](residual)
-        if second == 877:
-            fifth = run_path(str(directory / 'erdos1052-residual-4033-fifth-73-877.py'))
+        if second in (631, 877, 997):
+            fifth = run_path(str(directory / f'erdos1052-residual-4033-fifth-73-{second}.py'))
             fifth['verify']()
         else:
             fifth = run_path(str(directory / 'erdos1052-residual-4033-fifth-73.py'))
@@ -263,6 +269,10 @@ def main():
             for fourth in (232681, 232741, 233161):
                 three_slot['verify'](fourth)
                 certified = certified | {(73, 757, 1753, fourth)}
+        if second == 997:
+            local = run_path(str(directory / 'erdos1052-residual-4033-73-997-39601.py'))
+            local['verify']()
+            certified = certified | {(73, 997, 1153, 39601)}
         large_prefixes = {
             757: (((73, 757, 1753, 233437, 63401473), (73, 757, 1753, 233437, 63402433)),
                   1_000_000_000_000),
