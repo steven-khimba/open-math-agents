@@ -513,9 +513,8 @@ can be divisible by 11, 5, 13, 37, 29, 113, 127 or
 [residue replay](erdos1052-pure-prime-square.py) checks
 these eight conditions across all odd residues of \(K\)
 and leaves only \(K\equiv1\pmod{1260}\). As \(K\ge11\),
-this forces \(K\ge1261\). Together with \(K\le2k-1\)
-and the existing replay through \(k=2048\), this rules
-out the two-terminal pure layer for every \(k<4096\).
+this forces \(K\ge1261\). We use the congruence as
+the first step of an unbounded doubling argument.
 
 The same residue test propagates to later switches as long
 as eight further scales are covered through \(B-1\).
@@ -536,78 +535,51 @@ every completed run whose successor starts at least
 eight covered scales before the end has length divisible
 by 1260.
 
-### Two separate root trees
+### Exclusion by doubling the switch period
 
-If the two terminals belong to separate root trees, each
-stem finishes with at least \(B-1\) consecutive scales.
-Both reach excess at least \(B+K-2\), and at least one
-reaches \(2B-2\).
+No pure negative layer at \(k\ge4\) has exactly two
+terminals. Set \(D_0=B-1\). Suppose every completed
+block whose next switch starts by scale \(D_0-w\)
+has length divisible by \(P\), and \(P\mid B\) and
+\(P\mid K-1\). We start with \(P=1260\), \(w=7\),
+using the residue test and \(1260\mid B\).
 
-Every seed root \(p\) divides \(2^a+1\), where \(a=km\)
-with \(m\) odd. The order of 2 modulo \(p\) divides
-\(2a\) and does not divide \(a\), so its exact power-of-two
-part is \(2k\). Therefore \(p\equiv1\pmod{2k}\) and
-its dyadic cost is one. A terminal costs at least
-\(B+1\), so each separate root is reached by a unary
-edge of cost one.
+Write \(E=2^{v_2(P)}\), so \(P=315E\), and set
+\(F=2^E+1\). This odd modulus satisfies
+\(2^E\equiv-1\pmod F\). As \(P\mid B\), we have
+\(x\equiv\pm1\pmod F\). The initial compulsory block
+has at least \(P\) consecutive vertices of the form
+\(1+2^e(x-1)\). If \(x\equiv-1\), its vertex at
+\(e=2E-1\le P\) is divisible by \(F\) and exceeds
+\(F\). This contradicts primality regardless of
+whether \(F\) is prime. Hence \(x\equiv1\pmod F\)
+and \(2P\mid B\).
 
-Write the two root polynomials as \(2^{h_i}X-v_i\).
-The 1 bits of \(v_i\) have odd gaps, because they encode
-the reversed excess scales of the stem. In particular
-the constant term of \(Q\) is \(v_1v_2\equiv1\pmod{2^B}\).
-If one stem finishes with a unit-cost edge, its \(v_i\)
-is 3 modulo 4 and its inverse must have the same residue.
-Suppose one has its first zero bit at position
-\(2\le\ell\le B-2\), counting positions from zero.
-Modulo \(2^{\ell+1}\) its residue is \(2^\ell-1\),
-which is its own inverse. Thus the other constant
-also has its first zero bit at \(\ell\). Odd gaps
-force both to omit bit \(\ell+1\), since otherwise
-a gap of two follows the last 1 bit at \(\ell-1\).
-Their product is then congruent to
-\[
- (2^\ell-1)^2\equiv1-2^{\ell+1}\pmod{2^{\ell+2}},
-\]
-contradicting the inverse relation. Therefore both
-constants have all of their lowest \(B-1\) bits set,
-as claimed. In this case the second stem in particular
-reaches excess \(B+K-2\) or more.
+Now consider switches at scales \(t\le D_0-(w+P-1)\).
+Each new block supplies at least \(P\) consecutive
+scales. An earlier switch would itself meet the old
+buffer, forcing the intervening length to be divisible
+by \(P\). Induct through the switches modulo \(F\).
+The first stem has residue 1 throughout its initial
+block. A resuming stem last had residue 1 before
+its idle block, of length \(S\). At the first
+switch the unused stem has virtual value \(x\equiv1\)
+at scale zero. The first \(P\) consecutive vertices
+in the new block therefore have residues
+\(1+2^j(2^S-1)\), starting at \(j=1\).
+By the old switch condition, \(P\mid S\), so
+\(2^S\equiv\pm1\pmod F\). The negative sign would
+give a composite vertex at \(j=2E-1\). Thus
+\(2^S\equiv1\), which forces \(2P\mid S\) and
+restores residue 1 throughout the block.
 
-A consecutive suffix of length \(B-1\) reaching
-scale \(K\) cannot include both \(K-1\) and \(K\), since
-these scales belong to different stems. The suffix
-must reach at least \(K\) because its last scale is
-at least \(B-1>K\). Thus it starts at or after \(K\)
-and ends at or after \(B+K-2\). Also at most one suffix
-can include \(B-1\), which has single occupancy.
-The other starts at or after \(B\) and reaches
-\(2B-2\) or more.
-
-### Two terminals in one root tree
-
-If the two stems join, let \(T\) be the total cost at
-the fork and on the unary path above it. Write \(v_1,v_2\)
-for the absolute constants of the two unary polynomials
-entering the fork. Then
-\[
- Q(0)=2^T v_1v_2-C,
-\]
-where \(C\) has an initial 1 bit and successive 1 bits
-at the cumulative costs counted back along the unary
-path to the fork. The highest bit has position
-\(T-u\), where \(u\ge1\) is the cost of the fork.
-This follows by applying the recurrence first at the
-fork and then at each of its ancestors.
-
-The exact congruence \(Q(0)\equiv1\pmod{2^B}\) gives
-\(C\equiv-1\pmod{2^{\min(T,B)}}\).
-If \(T\ge B\), the final \(B-1\) unary steps above
-the fork all have cost one. If \(T<B\), then
-\(C=2^T-1\) since \(C<2^T\). In that case the
-fork and every step above it have cost one, and
-\(v_1v_2\equiv1\pmod{2^{B-T}}\). The inverse argument
-for separate roots therefore applies to the two
-stems with precision \(B-T\) in this case.
+The new period is \(2P\), with buffer \(w'=w+P-1\).
+The invariant \(w\le P\) gives \(w'<2P\), and the
+first switch meets the new buffer. Indeed
+\(K+w'\le K+2P\le3K-2\), whereas \(K\le2k-1\)
+and \(B\ge315k\). So \(2P\mid K-1\) as well.
+Iteration forces the positive integer \(K-1\) to
+be divisible by every \(1260\cdot2^j\), a contradiction.
 
 ### Before the third terminal
 
