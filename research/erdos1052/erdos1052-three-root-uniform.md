@@ -148,3 +148,38 @@ the other markers and applies the same nonzero predecessor masks.
 
 The small Fermat exponents \(b=2,4,8\) require separate checks. The case
 \(b=1\) is already covered by the three-root reduction.
+
+## Four roots are necessary for each first growing prime layer
+
+Fix \(b\ge16\) a power of two, an odd \(D\), and \(k\) fixed odd
+prime anchors. Consider an unbounded family
+\(D\prod_{i=1}^k P_i=2^{bm}+1\) with pure endpoints and odd \(m\).
+On a subsequence write \(\ell_1,\ldots,\ell_r\) for the distinct
+prime factors of \(m\) that tend to infinity, with multiplicities
+\(e_1,\ldots,e_r\) fixed on that subsequence. The
+[layer count](erdos1052-three-moving-pure-roots.md#factoring-the-exponent)
+already bounds the total multiplicity, so this choice is possible.
+Then
+\[
+ \sum_{i=1}^r(e_i+1)\le\lfloor k/2\rfloor.
+\]
+
+The exact cyclotomic factorisation of \(2^{bm}+1\) has an integer
+factor \(\Phi_{2\ell_i^j}(2^b)\) at each \(1\le j\le e_i\).
+Allocate the prime copies from \(D\) and the endpoints to these
+factors, counting multiplicity. For the first layer, multiplying
+by \(2^b+1\) gives \(2^{b\ell_i}+1\). If this layer takes at most
+three endpoint copies, after fixing its divisor of \(D\) and the
+endpoint indices it contradicts the single-root obstruction, the
+uniform two-root theorem, or the three-root classification and the
+present theorem. In the all-growing three-root case the fixed seed
+must be \(2^b+1\) itself, since \(b\) is the dyadic part of the
+exponent. Thus the first layer takes at least four endpoint copies.
+
+Each higher layer is a quotient with denominator \(2^{b\ell_i^{j-1}}+1\)
+and numerator \(2^{b\ell_i^j}+1\), asymptotic to
+\(2^{b(\ell_i^j-\ell_i^{j-1})}\). The single-root obstruction in
+the three-root reduction gives at least two endpoint copies. Summing
+these costs proves the bound. In particular with at most five arms
+and fixed \(b\ge16\), at most one odd index prime can grow, and its
+multiplicity is one.
