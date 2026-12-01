@@ -26,7 +26,7 @@ SEGMENTED_EXCLUSIONS = (
 )
 LARGE_SEGMENT_EXCLUSIONS = ((67, 1873), (67, 1933), (67, 2017), (73, 1321), (73, 1381), (73, 1453))
 FIVE_REPEAT_EXCLUSIONS = ((67, 1531), (67, 1597), (67, 1621), (67, 1627), (67, 1657), (67, 1681), (67, 1723),
-                          (67, 1753), (67, 1801), (73, 691), (73, 787), (73, 967), (73, 1051),
+                          (67, 1753), (67, 1801), (73, 631), (73, 691), (73, 787), (73, 967), (73, 1051),
                           (73, 1213), (73, 1237), (73, 1297))
 FIVE_REPEAT_BATCHES = (
     (FIVE_REPEAT_EXCLUSIONS, 100_000_000),
@@ -690,7 +690,7 @@ def main():
                 residual["check_fifth_base_after_67"](pure["could_be_prime"], factor_counts)
             if (73, 1297) in strengthened:
                 residual["check_fifth_base_after_73_1297"](pure["could_be_prime"], factor_counts)
-            standalone_seconds = (691, 967)
+            standalone_seconds = (631, 691, 967)
             for second in standalone_seconds:
                 if (73, second) in strengthened:
                     fifth = run_path(str(directory / f"erdos1052-residual-4033-fifth-73-{second}.py"))

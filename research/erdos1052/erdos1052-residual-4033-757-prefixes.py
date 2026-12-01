@@ -239,7 +239,7 @@ def main():
     assert factor_counts(109**4 + 1) == {2: 1, 41: 1, 1721441: 1}
     exclusions = {
         757: frozenset((73, 757, 1753, fourth) for fourth in (232597, 232633, 232753, 232801, 233173)),
-        733: frozenset(((73, 733, 1933, 70501, 109528213),)),
+        733: frozenset((73, 733, 1933, 70501, fifth) for fifth in (109528213, 136522993)),
         877: frozenset(((73, 877, 1381, 32041, 28100833),)),
     }
     for certified in exclusions.values():

@@ -162,7 +162,8 @@ excludes eleven after 67 and six after 73. The
 five-repeated-base bounds below exclude all nine remaining
 possibilities after 67 and also \((73,1297)\),
 \((73,1237)\), \((73,1213)\), \((73,1051)\),
-\((73,967)\), \((73,787)\) and \((73,691)\). The five-base replay with
+\((73,967)\), \((73,787)\), \((73,691)\) and \((73,631)\).
+The five-base replay with
 a segmented cap of 250 million also excludes \((73,1201)\)
 in 6,959,529 prefix states. With a cap of 700 million it
 excludes \((73,1153)\) in 23,231,755 prefix states.
@@ -180,9 +181,9 @@ The strengthened fourth replay closes every continuation
 of \((121,241)\) and every third component after \((121,157)\)
 except 1093. The final replay below closes this last branch
 after 121. The six-base replay also excludes \((73,1093)\),
-leaving the following 14 second components after 73.
+leaving the following 13 second components after 73.
 \[
-541,547,577,613,631,661,673,733,757,823,841,877,997,1033 .
+541,547,577,613,661,673,733,757,823,841,877,997,1033 .
 \]
 
 Within \((73,757)\), the
@@ -193,9 +194,9 @@ repeated bases. The six-component
 tail has too little abundance, so parity forces an eight-component
 tail with all costs one. Exact successor supports and the return
 budget at 109 exclude these prefixes. The same certificate
-excludes the cap prefix
-\((73,733,1933,70501,109528213)\). There the five compulsory
-bases alone have too little abundance, leaving two unit-cost slots.
+excludes fifth components 109528213 and 136522993 after
+\((73,733,1933,70501)\). In both cases the five compulsory bases
+alone have too little abundance, leaving two unit-cost slots.
 
 The [three-slot certificate](erdos1052-residual-4033-232681.py)
 closes the fourth components 232681, 232741 and 233161 after
@@ -261,6 +262,7 @@ repeat and uses three dyadic units. With four repeated bases,
 the last base lies below 10000. No surviving support contains
 3121, so 79 cannot supply 109. Deletion of a simple supplier of
 at least eight copies of 109 excludes the remaining supports.
+The five-base replay excludes \((73,631)\) in 1,060,400 states.
 
 The [997 certificate](erdos1052-residual-4033-fifth-73-997.py)
 forces five repeated bases. In the exactly-four case the fourth
