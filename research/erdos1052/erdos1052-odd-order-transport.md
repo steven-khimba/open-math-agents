@@ -115,13 +115,17 @@ has constant term one and the other children have product one. Terms
 of degree at least two are multiples of \(q^{2h}\), and terms with
 \(h_i>h\) vanish modulo \(q^{h+1}\). This gives (2).
 
-If the positive cofactor sum in (2) is less than \(q\), then
-\(v_q(z-1)=h\) and \(v_q(d_z)\le h\). When \(v_q(e)>h\), the eligible
-layers carry a fraction \(q^{h-v_q(e)}\) of the baseline weight. For
-example, if every marked successor is \(2q^{h_i}\), there are at most
-\(N\) marked rows, and all have depth at most \(K\), it suffices that
-\(q>N2^{K+1}\). For a collection of such subtrees with \(h\) bounded by a
-common \(H<v_q(e)\), their full transfer to \(q\) is at most
+Whenever the cofactor sum in (2) is prime to \(q\), one has
+\(v_q(z-1)=h\) and \(v_q(d_z)\le h\). This holds if the sum is less than
+\(q\), or if exactly one marked row attains the minimum valuation, since
+its cofactor is prime to \(q\). In particular, if every marked successor
+is \(2q^{h_i}\), all the \(h_i\) are distinct: equal valuations would give
+the same simple prime in two positions. Thus in this pure unit-cost case
+the restriction applies at every depth and for every number of marked rows.
+When \(v_q(e)>h\), the eligible layers carry a fraction \(q^{h-v_q(e)}\)
+of the baseline weight. For a collection of subtrees satisfying the
+cofactor condition with \(h\) bounded by a common \(H<v_q(e)\), their
+full transfer to \(q\) is at most
 \(e\log(p+1)q^{H-v_q(e)}+\log e\).
 
 The order restrictions depend on common prime factors of the receiver and
