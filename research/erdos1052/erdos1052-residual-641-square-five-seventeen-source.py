@@ -177,6 +177,15 @@ def verify_large_odd_divisor_floor():
     assert (CENTER**8 + 1) // 2 > 3_556_801
 
 
+def verify_direct_odd_layer_supply():
+    assert all(pow(CENTER, 4, p) == 1 for p in (3, 5, 17))
+    assert 641 - 1 == 10 * 64 and pow(CENTER, 32, 641) == 640
+    recipient_slots = WIDTH - 4
+    for divisor, floor in ((3, 10**3), (5, 10**7), (7, 3 * 10**10), (11, 3 * 10**17)):
+        assert 2 * divisor * (floor - 1)**recipient_slots < CENTER**(4 * (divisor - 1))
+    assert 3609 < 4 * 11 * (8 * 11 + 1)
+
+
 def verify_analytic_odd_divisor_cap():
     numerator = TARGET.numerator
     c = 14 * (2 * numerator + 1)
@@ -260,6 +269,7 @@ def verify():
           flush=True)
     verify_odd_center_exponent()
     verify_large_odd_divisor_floor()
+    verify_direct_odd_layer_supply()
     verify_analytic_odd_divisor_cap()
     verify_baseline_return_bounds()
 

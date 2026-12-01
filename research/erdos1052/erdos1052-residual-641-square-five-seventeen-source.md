@@ -166,6 +166,41 @@ cannot all have value below \(3{,}556{,}801^2\).
 This second large row is also \(1\bmod8\), so the parity
 row \(5\bmod8\) is distinct from both.
 
+## The power supplied directly by 205441
+
+The preceding count can reserve a baseline recipient before
+estimating the retained block. For every allowed \(t\),
+\((X+1)/2>1\) and all its prime factors have order
+\(2^{t+1}\) for \(Q\). The primes 3, 5 and 17 have
+orders dividing four, and 641 has order 64, which would
+require the forbidden phase \(t=5\). Therefore the
+baseline has a recipient inside the component, distinct
+from \(Q\), 3, the parity row, and all retained-block
+recipients. This argument also applies when \(r=3,5,7\).
+
+At most twelve rows remain to receive the retained block.
+Its prime powers divide the individual supplies from
+\(Q\), so at least one recipient at a prime \(q\) has
+direct supply \(q^{v_q(Q^e+1)}\) at least \(L\) whenever
+\[
+2r(L-1)^{12}<Q^{2^t(r-1)}.
+\]
+For all allowed \(t\), floors \(L=10^3,10^7,
+3\cdot10^{10},3\cdot10^{17}\) apply for \(r=3,5,7,r\ge11\),
+respectively. The last floor follows at \(r=11\) and then
+by monotonicity of the right-hand side divided by \(2r\).
+
+For \(r\ge11\), the [exact exponent bound](erdos1052-fermat-exponent-horizons.md)
+gives \(e/(2^tr)\le3609/44<89\le q\). This multiplier
+is odd and coprime to \(q\). Lifting the exponent gives
+\[
+v_q(Q^e+1)=v_q(Q^{2^tr}+1).
+\]
+Once \(t,r,q\) are specified, the floor can therefore be
+tested by modular exponentiation at the least power of
+\(q\) at least \(L\). It constrains the contribution from
+\(Q\) even when other rows also supply \(q\).
+
 ## An unconditional upper bound on odd prime divisors
 
 The retained-layer argument also gives an absolute upper
