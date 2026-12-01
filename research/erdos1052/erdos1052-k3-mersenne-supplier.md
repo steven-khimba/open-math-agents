@@ -279,9 +279,96 @@ change: since (13) rules out \(p=3\), it forces
  d\ge353,qquad d\equiv1\pmod {32},qquad
  e\ge\frac{(p+5)(p+1)}2-1.                         \tag{20}
 \]
+The reverse equation in (12) propagates the same Fermat-modulus
+sieve to the smaller Mersenne index \(z\). Let \(F\) be one of
+\(5,17,257,65537\), and put \(m=\operatorname{ord}_F(2)\), so
+\(m=4,8,16,32\), respectively. At the successive thresholds
+\(z\ge2,4,8,16\), the full group exponent \(F-1\) divides \(2^z\).
+Consequently
+\[
+ p\equiv1\pmod F,\qquad f\equiv-1\pmod {F-1}.
+\]
+The elements \(r\) and \(r+1=2^z\) are invertible modulo \(F\), and
+therefore
+\[
+ p^v=\frac{r^f+1}{r+1}\equiv
+       \frac{r^{-1}+1}{r+1}=r^{-1}\pmod F.          \tag{21}
+\]
+It follows that \(r\equiv1\pmod F\), or equivalently
+\(z\equiv1\pmod m\). Starting with \(F=5\) also excludes \(z=2\)
+and the class \(z\equiv3\pmod4\), hence the prime \(z\ge5\). The
+modulus 17 then gives \(z\equiv1\pmod8\), hence \(z\ge17\), so the
+thresholds for 257 and 65537 are automatic. Iterating gives
+\[
+                         z\equiv1\pmod {32}.         \tag{22}
+\]
+The only prime indices below 353 in this progression are
+\(97,193,257\). Their Mersenne numbers have the proper factors
+\(11447,13821503,535006138814359\), respectively. The endpoint
+\(z=353\) is also excluded directly by
+\[
+                   2^{353}\equiv1\pmod {931921}.
+\]
+Since the intervening indices 385 and 417 are composite, (22) yields
+\[
+                          z\ge449.                  \tag{23}
+\]
+Now \(z<d\), while \(d\equiv1\pmod {32}\). The next three possible
+indices 481, 513 and 545 are composite, so
+\[
+                          d\ge577.                  \tag{24}
+\]
+
+There is a further conservative refinement modulo 641. Here
+\(2^{32}\equiv-1\), so an index congruent to 1 modulo 32 is either
+1 or 33 modulo 64, and the corresponding Mersenne residue is 1 or
+\(-3\). Also \(f\equiv-1\pmod {128}\). Direct enumeration of the five
+possible residues of \(f\) modulo 640 in (12), using
+\(\operatorname{ord}_{641}(-3)=640\), gives
+\[
+                         d\equiv z\pmod {64}.        \tag{25}
+\]
+If the common residue is 33, the only surviving residue pair is
+\[
+                         (f,v)\equiv(-1,-1)\pmod {640}. \tag{26}
+\]
+This last finite sieve is not needed for the lower bounds
+(23)--(24).
+
+Finally, the divisibility \(f\mid2^{d-1}-1\) amplifies the separation
+between the two Mersenne indices. First,
+\[
+                         v_2(f+1)=z.                \tag{27}
+\]
+To see this, put \(r=-1+2^z\) and expand
+\[
+ \frac{r^f+1}{r+1}+1
+ =f+1-\binom f2 2^z+\binom f3 2^{2z}-\cdots.
+\]
+The left side is \(p^v+1\), whose two-adic valuation is \(d>z\).
+If \(2^{z+1}\mid f+1\), the second displayed term would have exact
+valuation \(z\), because \(\binom f2\) is odd, while all later terms
+have larger valuation. This is impossible, and (14) proves (27).
+
+In particular \(f\equiv7\pmod8\), so \((2/f)=1\). Euler's criterion
+shows that \(\operatorname{ord}_f(2)\) divides the odd integer
+\((f-1)/2\). Write
+\[
+                  d-1=2^s m,\qquad m\text{ odd}.
+\]
+The same order divides \(d-1\), because \(f\mid2^{d-1}-1\), and
+hence it divides \(m\). Therefore \(f\mid2^m-1\). Combining this
+with \(f\ge2^z-1\) gives \(m\ge z\). Since \(s\ge5\) by (20),
+\[
+                d\ge32z+1\ge14369.                 \tag{28}
+\]
+In the residue-1 branch of (25), one even has \(s\ge6\) and
+\(d\ge64z+1\); the residue-33 branch instead carries the restrictions
+in (26).
+
 Thus this branch remains open only in the terminal-\(q\), very-large
 two-row Mersenne family, with the additional reverse equation (12)
-and restrictions (13)--(14).
+and restrictions (13)--(14), (22)--(28).
 
 ## Conclusion
 
