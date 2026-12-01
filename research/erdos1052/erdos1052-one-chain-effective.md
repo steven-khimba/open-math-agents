@@ -88,3 +88,46 @@ These are bounds from the relaxed list conditions. The
 enumeration does not assume the full incoming valuation
 balance, so it applies to every unitary perfect number
 in the indicated class.
+
+## Exact classification with at most two exceptions
+
+For each retained \(a\), replay the list search at the
+exact target \(T=2^{a+1}/(2^a+1)\), dividing the target
+by the abundance factor of each chosen row. The range
+starts at \(a=1\) by evenness of unitary perfect numbers.
+For any
+remaining target \(T>1\), every odd prime-power factor
+contributes at least one unit of numerator valuation
+at 2. Thus the number of remaining rows is at most
+\(v_2(\operatorname{num} T)\). This yields the least-row
+bound given above. The path-tail bound also gives
+\(x\le1+(r'+2)T/(T-1)\) when \(r'\) exceptions remain,
+since \(\log T\ge(T-1)/T\). If only one row can remain,
+its value is forced to be \(1/(T-1)\).
+
+A prime occurring in the reduced denominator must be
+the base of a remaining component. If its denominator
+exponent exceeds one, or the prime is at most the last
+row already chosen, that component must be repeated
+and consume an exception. Discard a state if a
+denominator prime is already used, if there are more
+required bases than available rows, or if there are
+more forced repeats than available exceptions. When
+the forced repeats exhaust the exception budget,
+only those repeats can be labelled off the path.
+
+The same verifier gives the complete lists:
+
+| Maximum odd components off the path | Unitary perfect numbers |
+| ---: | --- |
+| 0 | 6, 60 |
+| 1 | 6, 60, 90 |
+| 2 | 6, 60, 90, 87,360 |
+
+An accepted list has distinct bases and the exact
+abundance target, so multiplying its prime powers
+by \(2^a\) gives a unitary perfect number. Consecutive
+marked simple primes really are linked in its forest:
+the larger prime supplies the smaller, whose full
+incoming valuation is one. Thus the marking certifies
+the actual path condition as well as the abundance.
