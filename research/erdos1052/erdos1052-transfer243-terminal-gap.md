@@ -1,11 +1,11 @@
-# No transfer 243 with at most seven binary terminals
+# No transfer 243 with at most eight binary terminals
 
 Consider the three-residual-row core
 \[
   3^5,\qquad 61,\qquad 31,
 \]
 with binary transfer \(D=3^5=243\).  Let \(a\ge1\) be the exponent
-of 2 and suppose that the binary simple forest has at most seven terminal
+of 2 and suppose that the binary simple forest has at most eight terminal
 vertices.  The binary group identity gives its abundance as
 \[
  A=\frac{243/128}{1+2^{-a}}.
@@ -62,14 +62,21 @@ minimum gap is
  \frac{11036861707965542440756053133442409008531726833857339805836374899799476831294764589654666534969}
  {676122016823721952511893312094039952878907529132445356081218254618783658884504990687737618678033337145278763392}.
 \]
+The same residual-filtered search with eight terminals visits 1,083,283
+states, with largest horizon 1,324,722,487,473,013,031, and its exact
+gap gives \(a\le62\). The gap is
+\[
+ \frac{172318260707684540513799528860479835789472834066945508498520529359902859440949037653712167229634341507446955852939491217}
+ {744282853678701125485291650698683821005226974778076223163827791783983472661310035793369419910138694976769391380825404902889743035355313536}.
+\]
 The independently checked [Pratt-weight and supplier-collision
 certificate](erdos1052-pratt-transfer.md) eliminates all \(a\le80\) for
 this core. Hence there is **no unitary perfect number with this
-residual core and at most seven binary terminals**. Any remaining member
-of this branch has at least eight binary terminals.
+residual core and at most eight binary terminals**. Any remaining member
+of this branch has at least nine binary terminals.
 
 The five-terminal run is also checked: 149,105 states, largest horizon
-596,490,394,104,994, and \(a\le50\). It is subsumed by the seven-terminal
+596,490,394,104,994, and \(a\le50\). It is subsumed by the eight-terminal
 conclusion.
 
 ## Reproduction
@@ -78,10 +85,11 @@ conclusion.
 python3 erdos1052-transfer243-terminal-gap.py
 python3 erdos1052-transfer243-terminal-gap.py --terminals 6 --state-limit 2000000
 python3 erdos1052-transfer243-terminal-gap.py --terminals 7 --exclude-residual --state-limit 400000
+python3 erdos1052-transfer243-terminal-gap.py --terminals 8 --exclude-residual --state-limit 1500000
 python3 erdos1052-pratt-transfer-replay.py
 ```
 
 The one-path and residual reductions used to reach this core are not
-Lean-formalised by these scripts.  No conclusion is made for eight or
+Lean-formalised by these scripts.  No conclusion is made for nine or
 more binary terminals, other residual configurations, or Erdős 1052 as
 a whole.
