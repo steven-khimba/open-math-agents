@@ -52,6 +52,15 @@ def verify():
     assert 641**326 > 326**3 * 641**321
     assert 641**128 > 2 * 641**107
     assert max(15 * 7, 11 * 9) <= 107
+    assert 641**432 > 218 * 641**431
+    assert 641**1304 > 1304**3 * 641**1293
+    assert max(14 * 30, 11 * 39) <= 431
+    baseline = 1_034_849
+    assert all(max(factors) >= baseline for factors in bases[2:])
+    prime = 8_200_007_297
+    assert SOURCE['FACTOR'](prime) == {prime: 1}
+    assert pow(641, 64, prime) == prime - 1
+    assert 34 * baseline**30 < 641**128 + 1
 
 
 if __name__ == '__main__':

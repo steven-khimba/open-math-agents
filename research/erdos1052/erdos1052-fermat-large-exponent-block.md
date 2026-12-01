@@ -25,3 +25,11 @@ The exponent is at least 109 in all three cases. With simple pair \((5,17)\), at
 These inequalities let the same replay omit the 641 row and one unknown large recipient in each pair while forgetting both outgoing supplies. It uses the two abundance caps and the condition that the unknown recipient's prime is at least 219. The relaxation applies to all three classes even if a candidate satisfies several. It remains to exclude that relaxation in the two pairs.
 
 The [layer budget replay](erdos1052-fermat-exponent-layer-budget.py) checks the finite inequalities for the three thresholds.
+
+## Separate recipient for an even baseline layer
+
+Suppose \(4\mid e\) and the large block comes from a large odd prime or odd prime power as above. Write \(s=v_2(e)\). The baseline successor \((641^{2^s}+1)/2\) divides the actual odd successor. All primes in this baseline layer have order exactly \(2^{s+1}\) for 641, so they differ from every prime in the retained odd layer. They are all \(1\bmod8\).
+
+The baseline layer forces an internal recipient row of value at least \(1034849^2\). At \(s=2,3,4,5\), this follows from the verified factors of the baseline successors. At \(s=6\), the prime \(8200007297\) divides the baseline successor. At \(s\ge7\), dividing the baseline product by 17 if necessary and spreading it over at most 15 internal rows gives a row exceeding this floor. In the \((5,17)\) pair, a separate row \(5\bmod8\) is also required by the odd successor ratio. It can belong to neither layer.
+
+For the retained odd layer, \(4\mid e\) raises its prime-base threshold to 873. It raises the product floor to \(641^{431}\), since \(e-e/r\ge4(r-1)\) when \(r\ge109\), or \(e\ge4\cdot163\) when \(H\ge163\). With at most 14 eligible internal rows in \((5,17)\) or 11 in \((13,29)\), this gives a recipient exceeding \(641^{30}\) or \(641^{39}\) respectively. The ordered replay can omit this recipient and the central row while reserving a visible row for the baseline layer. This refinement concerns the large odd-factor cases. When the exponent only has high dyadic valuation, the original anonymous bound uses the baseline layer itself.
