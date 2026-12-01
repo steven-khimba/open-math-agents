@@ -53,7 +53,7 @@ Thus a nonempty entirely direct forest at \(D=2^b+1\) requires **even
 \(b\)** for \(b\ge4\), without assuming \(b\) is a power of two.
 The empty forest case has \(D=2^a+1\) and still requires a residual check.
 
-## The direct assumption is automatic for prime transfers
+## Prime transfers with a fixed positive offset are excluded eventually
 
 Let \(D=q=2^b+k>3\) be prime and keep the same bounds on \(b,k\).
 Regardless of where the binary transfer is supplied, the simple
@@ -65,8 +65,19 @@ prime root of the binary seed is \(1\bmod3\). Indeed, a prime root
 of \(2^a+1\) is therefore \(2\bmod3\), hence nontrivial. It divides
 the prime \(q\), so it equals \(q\) and \(q\equiv2\pmod3\).
 
-For \(k>1\), the binary forest cannot be empty: that would give
-\(q=2^a+1\), which by its dyadic range forces \(a=b\) and \(k=1\).
-Thus all prime transfers \(2^b+k\) with \(1<k\le K\) are ruled out
-outside the same density-zero set of **indices** \(b\). The estimate
-counts indices among all positive integers.
+Let \(c=2^{v_2(a)}\), so \(c\ge2\) and \(2^c+1\mid2^a+1\). If
+\(q\nmid2^c+1\), all prime factors of \(2^c+1\) are simple seed roots.
+They cannot all be \(1\bmod3\) since \(2^c+1\equiv2\pmod3\). Thus
+\(q\mid2^c+1\). Since \(c\) is a power of two, the order of 2 modulo
+\(q\) is \(2c\). For \(k>1\) the size of \(q\) forces \(c\ge b+1\),
+so \(q\equiv1\pmod8\). The supplementary law for the Legendre
+symbol of 2 now implies \(2c\mid(q-1)/2\), or \(4c\mid q-1\).
+
+In particular \(4c\le k-1\). Indeed \(q-1=2^b+k-1\), and
+\(0<k-1<2^b\) implies \(v_2(q-1)=v_2(k-1)\). We obtain the
+explicit necessary condition \(k\ge4(b+1)+1\). Thus for bounded
+positive offsets \(1<k\le K\), **every sufficiently large index
+\(b\)** is excluded for prime transfers. This conclusion needs no
+information on whether the numbers \(2^b+k\) are prime. The terminal
+window above still applies to composite transfers with all output
+direct.
