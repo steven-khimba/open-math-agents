@@ -489,7 +489,15 @@ receive an internal supply. A supplier has odd exponent
 because \(-1\) is a quadratic nonresidue at that target,
 and must have base \(1\bmod4\) because its cost is one.
 If \(D\) has three prime factors, these observations
-force exactly one base congruent to \(3\bmod4\).
+force exactly one base congruent to \(3\bmod4\). They
+also bound exponent amplification into the largest
+transfer prime \(p\). If an exponent supplying \(p\)
+were divisible by \(p^2\), the primitive-factor bound below
+would force two distinct primes above \(p\), with
+product above \(p^3\), into the outgoing product.
+All three source bases already divide \(D\) and are
+at most \(p\), so neither forced prime could be internal.
+This contradicts \(O=(D+1)/8<p^3\).
 
 ## Large returns force non-supplying vertices
 

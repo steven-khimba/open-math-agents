@@ -160,9 +160,10 @@ components initially leaves 20 possibilities after 67, 30
 after 73, and four after 121. The segmented replay below
 excludes eleven after 67 and six after 73. The
 five-repeated-base bounds below exclude all nine remaining
-possibilities after 67 and also \((73,1297)\). Thus the least
-residual component is 73 or 121. There are 23 possibilities
-after 73, with maximum 1237.
+possibilities after 67 and also \((73,1297)\),
+\((73,1237)\) and \((73,1213)\). Thus the least residual
+component is 73 or 121. There are 21 possibilities after
+73, with maximum 1201.
 
 The third-component replay initially leaves 25 triples
 after 121. A strengthened segmented replay uses the
@@ -171,10 +172,13 @@ of \((121,193)\) and \((121,277)\), six triples after
 \((121,157)\), and five after \((121,241)\). The
 seven-repeated-base bound then excludes \((121,157,1621)\)
 and \((121,157,1753)\) with larger numerical caps. This leaves
-eight triples after 121. The possible third components after
-157 are 1093, 1153, 1201, 1213, 1237 and 1321. After 241 the
-third component is 361 or 397. Across the two surviving
-first components there are 25 two-component prefixes.
+eight triples after 121 before the fourth-component replay.
+The strengthened fourth replay eliminates every continuation
+of \((121,157,1237)\) and \((121,157,1321)\). The possible
+third components after 157 are 1093, 1153, 1201 and 1213.
+The eight-base replay closes every continuation after
+\((121,241)\). Across the two surviving first components
+there are 22 two-component prefixes.
 
 The segmented replay extends generic candidate enumeration
 beyond the catalogue using an exact segmented prime sieve
@@ -380,11 +384,31 @@ large supplier and its simple ancestors leaves a finite
 forest enumeration. Only two support cases survive the
 successor checks, both with fourth component 4513. An
 exact split at exponent two for base 181 rules out both.
+With at least eight repeated bases, the fourth-component
+replay after \((121,241,361)\) also excludes 4057.
+
+The [eight-base replay after 397](erdos1052-residual-4033-eighth-397.py)
+excludes exactly seven repeated bases for all six fourth
+values after that triple. With at least eight repeated
+bases in both branches after \((121,241)\), the segmented
+replay closes every remaining fourth prefix. Thus 157 is
+the only surviving second component after 121.
 
 After \((121,157)\), the fourth-component replay also
 bounds the branches with third component 1153, 1201, 1213,
 1237 and 1321. It leaves 13, six, six, three and three
 fourth components respectively.
+The larger segmented replay excludes seven of those fourth
+prefixes with the seven-base bound. In the two remaining
+cases with third component 1237 or 1321, fixing the fourth
+component forces a known seventh repeated base. The
+exactly-seven support cannot supply 109 except from simple
+vertices. Deletion of a large supplier and its simple
+ancestors excludes those supports in 18 and 75 forest
+states respectively, and the eight-base replay closes the
+last fourth prefix of each third component.
+For third component 1093, a separate replay leaves 862
+fourth values between 162601 and 325453.
 
 ## A fifth repeated base when the least component is 67
 
@@ -411,6 +435,12 @@ one and two force an extra repeated base. The other minimum
 exponents are 16 at 37 and 32 at 109. The simple-forest
 interval with the two fixed components exhausts in 149
 states.
+
+The [separate replay after 73](erdos1052-residual-4033-fifth-73.py)
+also verifies the five-base requirement after 1237 and
+1213. It first bounds any missing repeated base using a
+large-supplier deletion, then checks the remaining finite
+supports and exponent intervals.
 
 Write the 61 component as \(61^b\). The four components at
 \(11,37,61,109\) each have dyadic cost one. The 37 and 109
@@ -552,6 +582,12 @@ python3 erdos1052-residual-4033-prefix.py --segmented-prefixes
 python3 erdos1052-residual-4033-prefix.py --segmented-after-121
 python3 erdos1052-residual-4033-prefix.py --fourth-after-121-241
 python3 erdos1052-residual-4033-prefix.py --fourth-after-121-157
+python3 erdos1052-residual-4033-prefix.py --segmented-fourth-after-121-157
+python3 erdos1052-residual-4033-prefix.py --segmented-fourth-after-121-241
+python3 erdos1052-residual-4033-prefix.py --fourth-after-121-157-1093
+python3 erdos1052-residual-4033-prefix.py --eighth-after-121-241-361
+python3 erdos1052-residual-4033-fifth-73.py
 python3 erdos1052-residual-4033-seventh-397.py
 python3 erdos1052-residual-4033-eighth-361.py
+python3 erdos1052-residual-4033-eighth-397.py
 ~~~

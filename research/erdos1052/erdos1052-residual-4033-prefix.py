@@ -26,13 +26,26 @@ SEGMENTED_EXCLUSIONS = (
 )
 LARGE_SEGMENT_EXCLUSIONS = ((67, 1873), (67, 1933), (67, 2017), (73, 1321), (73, 1381), (73, 1453))
 FIVE_REPEAT_EXCLUSIONS = ((67, 1531), (67, 1597), (67, 1621), (67, 1627), (67, 1657), (67, 1681), (67, 1723),
-                          (67, 1753), (67, 1801), (73, 1297))
+                          (67, 1753), (67, 1801), (73, 1213), (73, 1237), (73, 1297))
 SEGMENTED_EXCLUSIONS_AFTER_121 = (
     (121, 157, 1297), (121, 157, 1381), (121, 157, 1453), (121, 157, 1657), (121, 157, 1681),
     (121, 157, 1873), (121, 193, 541), (121, 193, 673), (121, 241, 421), (121, 241, 457),
     (121, 241, 577), (121, 241, 613), (121, 241, 661), (121, 277, 313), (121, 277, 361),
 )
 LARGE_SEGMENT_EXCLUSIONS_AFTER_121 = ((121, 157, 1621), (121, 157, 1753))
+FOURTH_EXCLUSIONS_AFTER_121_157 = (
+    (121, 157, 1153, 36241), (121, 157, 1201, 19861), (121, 157, 1213, 15913),
+    (121, 157, 1237, 9013), (121, 157, 1237, 11617),
+    (121, 157, 1321, 6121), (121, 157, 1321, 6133),
+)
+EIGHT_REPEAT_EXCLUSIONS = ((121, 157, 1237, 8893), (121, 157, 1321, 6241))
+EIGHT_REPEAT_EXCLUSIONS_AFTER_121_241 = (
+    (121, 241, 361, 2797), (121, 241, 361, 2857), (121, 241, 361, 2917), (121, 241, 361, 3061),
+    (121, 241, 361, 3481), (121, 241, 361, 3517), (121, 241, 361, 3721), (121, 241, 361, 3733),
+    (121, 241, 361, 4177), (121, 241, 361, 4513), (121, 241, 361, 4933),
+    (121, 241, 397, 1657), (121, 241, 397, 1681), (121, 241, 397, 1753),
+    (121, 241, 397, 2293), (121, 241, 397, 2557), (121, 241, 397, 2917),
+)
 
 
 class Component(NamedTuple):
@@ -559,14 +572,40 @@ def main():
                 residual["check_fifth_base_after_67"](pure["could_be_prime"], factor_counts)
             if (73, 1297) in strengthened:
                 residual["check_fifth_base_after_73_1297"](pure["could_be_prime"], factor_counts)
+            other_73 = [second for first, second in strengthened if first == 73 and second != 1297]
+            if other_73:
+                fifth_after_73 = run_path(str(directory / "erdos1052-residual-4033-fifth-73.py"))
+                fifth_after_73["verify"](tuple(other_73))
             assert not verify_prefixes(strengthened, residual, primes_below, factor_counts, 1_500_000,
                                        segment_limit=100_000_000, factor_limit=1_000_000_000_000,
                                        require_strong=True, minimum_repeated=5)
         return
-    if argv[1:] in (["--fourth-after-121-157"], ["--fourth-after-121-241"]):
+    if argv[1:] == ["--eighth-after-121-241-361"]:
+        verify_strong_connectivity(residual)
+        run_path(str(directory / "erdos1052-residual-4033-eighth-361.py"), run_name="__main__")
+        start = (121, 241, 361)
+        survivors = verify_prefixes([start], residual, primes_below, factor_counts, 1_500_000,
+                                    prefix_length=4, require_strong=True, minimum_repeated=8)
+        fourths = tuple(prefix[-1] for prefix in survivors[start])
+        assert fourths == (2797, 2857, 2917, 3061, 3481, 3517, 3721, 3733, 4177, 4513, 4933)
+        print(f"{start}: fourth component lies in {list(fourths)}.")
+        return
+    if argv[1:] == ["--fourth-after-121-157-1093"]:
         verify_strong_connectivity(residual)
         pure = run_path(str(directory / "erdos1052-pure-forest-gap.py"))
-        if argv[1] == "--fourth-after-121-241":
+        residual["check_seventh_base_after_121_157"](pure["could_be_prime"], factor_counts)
+        start = (121, 157, 1093)
+        survivors = verify_prefixes([start], residual, primes_below, factor_counts, 1_500_000,
+                                    prefix_length=4, require_strong=True, minimum_repeated=7)
+        fourths = tuple(prefix[-1] for prefix in survivors[start])
+        assert (len(fourths), min(fourths), max(fourths)) == (862, 162601, 325453)
+        print(f"{start}: {len(fourths)} fourth components in [{min(fourths)}, {max(fourths)}].")
+        return
+    if argv[1:] in (["--fourth-after-121-157"], ["--fourth-after-121-241"],
+                    ["--segmented-fourth-after-121-157"], ["--segmented-fourth-after-121-241"]):
+        verify_strong_connectivity(residual)
+        pure = run_path(str(directory / "erdos1052-pure-forest-gap.py"))
+        if argv[1].endswith("-241"):
             residual["check_seventh_base_after_121_241_361"](pure["could_be_prime"], factor_counts)
             run_path(str(directory / "erdos1052-residual-4033-seventh-397.py"), run_name="__main__")
             expected = {
@@ -589,6 +628,34 @@ def main():
         assert fourths == expected
         for start, candidates in fourths.items():
             print(f"{start}: fourth component lies in {list(candidates)}.")
+        if argv[1] == "--segmented-fourth-after-121-157":
+            proven_prefixes = {prefix for frontier in survivors.values() for prefix in frontier}
+            assert set(FOURTH_EXCLUSIONS_AFTER_121_157 + EIGHT_REPEAT_EXCLUSIONS) <= proven_prefixes
+            assert not verify_prefixes(FOURTH_EXCLUSIONS_AFTER_121_157, residual, primes_below, factor_counts,
+                                       1_500_000, segment_limit=200_000_000, factor_limit=500_000_000_000,
+                                       require_strong=True, minimum_repeated=7)
+            residual["check_eighth_base_after_121_157"](pure["could_be_prime"], factor_counts)
+            assert not verify_prefixes(EIGHT_REPEAT_EXCLUSIONS, residual, primes_below, factor_counts,
+                                       1_500_000, segment_limit=200_000_000, factor_limit=500_000_000_000,
+                                       require_strong=True, minimum_repeated=8)
+            remaining = proven_prefixes - set(FOURTH_EXCLUSIONS_AFTER_121_157 + EIGHT_REPEAT_EXCLUSIONS)
+            print(f"Fourth-component prefixes still open in this replay: {sorted(remaining)}.")
+        elif argv[1] == "--segmented-fourth-after-121-241":
+            proven_prefixes = {prefix for frontier in survivors.values() for prefix in frontier}
+            assert set(EIGHT_REPEAT_EXCLUSIONS_AFTER_121_241) <= proven_prefixes
+            for third in (361, 397):
+                run_path(str(directory / f"erdos1052-residual-4033-eighth-{third}.py"), run_name="__main__")
+            tightened = verify_prefixes([(121, 241, 361)], residual, primes_below, factor_counts, 1_500_000,
+                                        prefix_length=4, require_strong=True, minimum_repeated=8)
+            assert {prefix for frontier in tightened.values() for prefix in frontier} == {
+                prefix for prefix in EIGHT_REPEAT_EXCLUSIONS_AFTER_121_241 if prefix[:3] == (121, 241, 361)
+            }
+            assert not verify_prefixes(EIGHT_REPEAT_EXCLUSIONS_AFTER_121_241, residual, primes_below,
+                                       factor_counts, 1_500_000, segment_limit=200_000_000,
+                                       factor_limit=500_000_000_000, require_strong=True, minimum_repeated=8)
+            remaining = proven_prefixes - set(EIGHT_REPEAT_EXCLUSIONS_AFTER_121_241) - {(121, 241, 361, 4057)}
+            assert not remaining
+            print("No continuation of (121, 241) remains.")
         return
     survivors = verify_prefixes(firsts, residual, primes_below, factor_counts, PREFIX_LIMIT)
     assert tuple(survivors) == (67, 73, 121, 157)

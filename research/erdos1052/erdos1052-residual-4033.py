@@ -473,6 +473,71 @@ def check_seventh_base_after_121_157(could_be_prime, factor_counts):
           f"({checked} simple-forest states and the segmented replay).")
 
 
+def check_eighth_base_after_121_157(could_be_prime, factor_counts):
+    """Exclude exactly seven repeated bases on four remaining fourths."""
+    assert factor_counts(1321) == {1321: 1} and factor_counts(1322) == {2: 1, 661: 1}
+    assert factor_counts(1237) == {1237: 1} and factor_counts(1238) == {2: 1, 619: 1}
+    assert factor_counts(6241) == {79: 2} and factor_counts(6242) == {2: 1, 3121: 1}
+    # Valuations 0, 1 and 2 at 3061 force new bases through these
+    # successors. At 3121 the odd phase supplies the reserved prime 7.
+    for base, valuation, prime in ((3061, 0, 1531), (3061, 1, 76801), (3061, 2, 41),
+                                   (3121, 1, 101), (3121, 2, 23833), (4447, 0, 139)):
+        assert factor_counts(prime) == {prime: 1}
+        assert pow(base, 1 << valuation, prime) == prime - 1
+    assert (3121 + 1) % 7 == 0
+    assert factor_counts(3491) == {3491: 1} and (76801 + 1) % 3491 == 0
+    assert (23833 + 1) % 17 == 0 and 101 < 121 and 1321 < 1531 < 3491 < 6121
+    assert 121 < 139 < 157 and (4447**2 + 1) % 5 == 0
+    assert (619 + 1) % 5 == 0 and (619**2 + 1) % 13 == 0
+
+    reserved_product = prod(RESERVED)
+    cases = ((1321, 661, 8, 6121, 3061, 8), (1321, 661, 8, 6133, 3067, 2),
+             (1321, 661, 8, 6241, 3121, 8), (1237, 619, 4, 8893, 4447, 4))
+    for third, source, source_minimum, fourth, extra, minimum in cases:
+        assert factor_counts(fourth + 1) == {2: 1, extra: 1} and third < extra < fourth
+        if fourth != 6241:
+            assert factor_counts(fourth) == {fourth: 1}
+        # With exactly seven repeats the support is 11, 37, 61, 79, 109,
+        # the two indicated bases. Forced low-valuation witnesses used
+        # in the six-base test remain unavailable as
+        # repeated bases. This also applies to 79 unless 79² is fixed.
+        upper = TARGET / Fraction(122, 121)
+        powers = [37**16, 61**16, 109**32, source**source_minimum, extra**minimum]
+        if fourth == 6241:
+            upper /= Fraction(6242, 6241)
+            prefix = (157, third)
+        else:
+            powers.append(79**32)
+            prefix = (157, third, fourth)
+        repeated_upper = prod(Fraction(w + 1, w) for w in powers)
+        for base, step in ((37, 1), (61, 1), (source, 1), (extra, minimum if extra in (3121, 4447) else 1)):
+            period = lcm(step, 108)
+            assert not any(pow(base, exponent, 109) == 108
+                           and avoids_reserved(pow(base, exponent, reserved_product))
+                           for exponent in range(0, period, step))
+        assert all(pow(79, exponent, 109) != 108 for exponent in range(0, lcm(32, 108), 32))
+        assert 6242 % 109 and all((p + 1) % 109 for p in prefix)
+
+        def allowed(p):
+            return p > fourth and p % 3 == 1 and avoids_reserved(p) and could_be_prime(p)
+
+        # All 31 required copies of 109 are supplied after the fixed
+        # prefix. There is a large simple supplier among at most three
+        # remaining simple vertices, or at most two for a simple fourth.
+        slots = 3 if fourth == 6241 else 2
+        horizon = 2 * 109**((31 + slots - 1) // slots) - 1
+        checked = 0
+        for removed in range(1, slots + 1):
+            loss = Fraction(horizon + 1, horizon)**removed
+            states, possible = forest_interval((11, 37, 61, 79, 109, source, extra),
+                                               upper / (repeated_upper * loss), upper, 5 - removed,
+                                               set(), allowed, simple_prefix=prefix)
+            assert not possible, (fourth, removed)
+            checked += states
+        print(f"The prefix (121, 157, {third}, {fourth}) requires at least eight repeated bases "
+              f"({checked} simple-forest states).")
+
+
 def check_seventh_base_after_121_241_361(could_be_prime, factor_counts):
     """Exclude exactly six repeated bases for the third component 361."""
     assert 121 == 11**2 and 122 == 2 * 61
@@ -593,6 +658,7 @@ def main():
     check_extra_bases_after_121(pure["could_be_prime"], binary["factor_counts"])
     verify_supply_after_121()
     check_seventh_base_after_121_157(pure["could_be_prime"], binary["factor_counts"])
+    check_eighth_base_after_121_157(pure["could_be_prime"], binary["factor_counts"])
     check_seventh_base_after_121_241_361(pure["could_be_prime"], binary["factor_counts"])
     check_fifth_base_after_67(pure["could_be_prime"], binary["factor_counts"])
     check_fifth_base_after_73_1297(pure["could_be_prime"], binary["factor_counts"])
