@@ -34,14 +34,23 @@ filter, but \(37^4\equiv1\bmod5\) is admissible at that column.
 The [corrected replays](erdos1052-residual-65537-73-sixths.py)
 exclude the entire sixth-component continuations at 613, 673,
 709 and 877, in 1,018,791, 600,493, 200,321 and 3,765,821
-states respectively. The separate [577 replay](erdos1052-residual-65537-73-577.py)
-also uses the corrected bound. Exact local certificates at
-[541](erdos1052-residual-65537-73-118297.py) and
-[961](erdos1052-residual-65537-73-52201.py) exclude individual
-prefixes within those branches.
+states respectively. The [577 replay](erdos1052-residual-65537-73-577.py)
+excludes its branch in 2,746,532 states. The [541 support sieve](erdos1052-residual-65537-73-541-closed.py)
+excludes every possible exponent at 65,537, and the
+[961 replay](erdos1052-residual-65537-73-961.py) excludes its
+branch in 15,808,429 states. The [corrected frontier](erdos1052-residual-65537-73-frontier.py)
+confirms these are all seven sixth components after 73.
 
-After 109 and 157, the eight-future-component case now
+After 109 and 157, the eight-future-component case
 [forces \(128\mid v_{65537}(n)\)](erdos1052-residual-65537-109-157-eight-q5.py).
 For this branch the [bounds at a later prefix](erdos1052-residual-65537-109-144961-3191737.py)
 use the divisibility together with the exponent lower bounds at
 11 and 79.
+
+The [ordered abundance bound](erdos1052-residual-65537-109-157-exact-exponent.py)
+forces that exponent to be exactly 128. The
+[whole 109/157 certificate](erdos1052-residual-65537-109-157-closed.py)
+then bounds the contribution from its required prime factors
+and excludes both remaining abundance bands. The
+[complete residual verifier](erdos1052-residual-65537-complete.py)
+assembles all these cases with the 109/193 and 109/241 replays.

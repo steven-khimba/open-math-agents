@@ -1,11 +1,12 @@
 # Exact screening of prime transfers below 112,919
 
 There is no unitary perfect number with prime binary transfer
-\(5<q<112919\), except possibly \(q=65537\) with binary
-exponent \(a=16\). The proof gives an exponent bound
+\(5<q<112919\). The initial screen gives an exponent bound
 \(a\le43\) for this whole range and checks all resulting
-binary closures. It allows any number of binary terminals
-and any repeated odd prime powers.
+binary closures. The sole remaining case \(q=65537,\ a=16\)
+is excluded by the [complete residual certificate](erdos1052-residual-65537-complete.py).
+The result allows any number of binary terminals and any
+repeated odd prime powers.
 
 The [pointwise shape theorem](erdos1052-one-return-layer-gaps.md#exponent-shapes-for-all-prime-transfers)
 restricts \(a\) to \(2^s,\ell,2\ell\), with \(\ell\)
@@ -255,7 +256,17 @@ excludes \((3,5,7,13,73,541,32041,187489)\). In
 \([99431182,99431206]\) the two values 1 modulo 12 are
 divisible by the saturated 7 or fail to be a prime power.
 
-The overall transfer 65537 remains open.
+The [complete residual certificate](erdos1052-residual-65537-complete.py)
+now closes all continuations. The [corrected frontier replay](erdos1052-residual-65537-73-frontier.py)
+leaves seven sixth components after 73. The [541 certificate](erdos1052-residual-65537-73-541-closed.py)
+excludes all 99 even exponents up to its ordered abundance
+cap. Corrected exact replays exclude the other six sixth
+components. After 109, the only possible sixth components
+are 157, 193 and 241. The [157 certificate](erdos1052-residual-65537-109-157-closed.py)
+forces \(v_{65537}(n)=128\), then excludes two possible
+abundance bands using the factors of \(65537^{128}+1\).
+The [193 and 241 replay](erdos1052-residual-65537-109-sixth.py)
+closes both other branches.
 
 The separate [small-transfer classification](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite)
 includes \(q=3,5\) and finds only \(90\) at transfer 3.

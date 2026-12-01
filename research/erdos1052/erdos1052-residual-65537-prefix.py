@@ -246,7 +246,8 @@ def verify_short_continuation(prefixes, binary, target):
     verify_late_phase_support(factor, target, low, floors, support)
 
 
-def verify():
+def verify_initial_prefixes():
+    """Certify the four-component prefix and its possible next components."""
     directory = Path(__file__).parent
     binary = run_path(str(directory / 'erdos1052-small-binary-transfer.py'))
     gaps = run_path(str(directory / 'erdos1052-one-return-layer-gaps.py'))
@@ -296,6 +297,12 @@ def verify():
     sixths = replay((after_109,), 100_000, prefix_length=6, **small_bounds)
     assert sixths == {after_109: tuple((*after_109, p) for p in (157, 193, 241))}, sixths
     print(f'{after_109}: the sixth component is 157, 193 or 241.')
+    return prefixes, binary, target
+
+
+def verify():
+    prefixes, binary, target = verify_initial_prefixes()
+    directory = Path(__file__).parent
     verify_short_continuation(prefixes, binary, target)
 
     caps_73 = run_path(str(directory / 'erdos1052-residual-65537-73-simple.py'))
