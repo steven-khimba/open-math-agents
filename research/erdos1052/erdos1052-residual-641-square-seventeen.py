@@ -87,9 +87,15 @@ def bounded_successor_factors(value, known, new_places):
 
 
 def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_exponent'],
-           relaxed_row=None, known_successor=None, anonymous_row=None, discrete_relaxation=False):
+           relaxed_row=None, known_successor=None, anonymous_row=None, discrete_relaxation=False,
+           *, anonymous_minimum_prime=1, relaxed_return_floors=None):
     assert relaxed_row is not None or (known_successor is None and anonymous_row is None)
     assert not discrete_relaxation or (relaxed_row is not None and anonymous_row is None)
+    assert anonymous_row is not None or anonymous_minimum_prime == 1
+    if relaxed_return_floors is not None:
+        assert relaxed_row is not None and anonymous_row is None
+        minimum_total, first_return, second_return = relaxed_return_floors
+        assert 0 < minimum_total <= relaxed_row[1] and 0 < first_return <= second_return
     supplied = TWO_SIMPLE['incoming_for'](fixed, factor) + (known_successor or Counter())
     target = TARGET / prod(ABUNDANCE(p**e) for p, e in fixed.items())
     ratio = Fraction(1)
@@ -101,7 +107,10 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
         ratio = ABUNDANCE(prime**minimum_exponent)
         if anonymous_row is not None:
             minimum_value, modulus = anonymous_row
-            assert all(p % modulus != 1 for p in (fixed.keys() | supplied.keys()) - {prime})
+            assert all(p < anonymous_minimum_prime or p % modulus != 1
+                       for p in supplied.keys() - fixed.keys() - {prime})
+            assert all(p < anonymous_minimum_prime or p % modulus != 1 or p**e < minimum_value
+                       for p, e in fixed.items())
             ratio *= ABUNDANCE(minimum_value)
         target /= ratio
         fixed = fixed | {prime: float('inf')}
@@ -111,6 +120,9 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
               anonymous_prime, ratio):
         nonlocal visits, largest_limit
         visits += 1
+        missing_returns = (minimum_total - incoming[relaxed_row[0]] if relaxed_return_floors is not None else 0)
+        if width == 0 and missing_returns > 0:
+            return
         if discrete_relaxation:
             upper = remaining * ratio
             if upper <= 1:
@@ -164,6 +176,11 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
             return
         limit = ONE_SIMPLE['next_limit'](remaining, width, last, tuple(p**e for p, e in starts.items()))
         largest_limit = max(largest_limit, limit)
+        if missing_returns > 0:
+            patterns = ((first_return,),) if missing_returns == 1 else ((second_return,), (first_return, first_return))
+            bound = max(ONE_SIMPLE['next_limit'](remaining, width, last, pattern)
+                        for pattern in patterns if len(pattern) <= width)
+            limit = min(limit, bound)
         if limit <= last:
             return
         possible_recipients = (mandatory.keys() | occupied.keys()) - saturated
@@ -200,7 +217,7 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
                 # at its first appearance among the visible successors.
                 modulus = anonymous_row[1]
                 designations += tuple(p for p in successors if p not in possible_recipients
-                                      and p not in occupied_next and p % modulus == 1)
+                                      and p not in occupied_next and p >= anonymous_minimum_prime and p % modulus == 1)
             for designation in designations:
                 next_rows = occupied_next if designation is None else occupied_next | {designation: float('inf')}
                 if len(extra.keys() - next_rows.keys()) > width - 1:
