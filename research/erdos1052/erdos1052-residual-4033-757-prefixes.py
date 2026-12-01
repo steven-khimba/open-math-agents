@@ -1,4 +1,4 @@
-"""Eliminate two high-component prefixes after (73, 757, 1753)."""
+"""Eliminate high-component prefixes with two unforced slots after 73."""
 
 from argparse import ArgumentParser
 from collections import Counter
@@ -59,28 +59,28 @@ def upper_baseline(base_cap):
     raise AssertionError(f'No baseline bound established up to {base_cap}')
 
 
-def verify_fourth(fourth, residual, factor_counts, primes_below, could_be_prime):
-    prefix = (73, 757, 1753, fourth)
+def verify_two_slot_prefix(prefix, residual, factor_counts, primes_below, could_be_prime):
     incoming = Counter({37: 1, 109: 1})
     for component in prefix:
         factors = factor_counts(component + 1).copy()
         assert factors.pop(2) == 1
         incoming.update(factors)
-    assert incoming.keys().isdisjoint(prefix) and max(incoming) < fourth
-    assert residual['COST'] - len(prefix) == 8 and len(incoming) == 6
+    assert incoming.keys().isdisjoint(prefix) and max(incoming) < prefix[-1]
+    assert residual['COST'] - len(prefix) == len(incoming) + 2
     target = residual['TARGET'] / prod(map(abundance, prefix))
     low = (1 / (target - 1)).__ceil__()
     known = incoming.keys() | set(prefix)
-    required = dict.fromkeys(incoming, 2) | {37: 3, 109: 4}
+    required = {p: max(exponent, {37: 3, 109: 4}.get(p, 2)) for p, exponent in incoming.items()}
     smooth_parts = residual['smooth_parts']
 
-    # Modulo 3 the number of residual components is even. Six remaining
-    # components would all be compulsory, even allowing greater costs.
-    # Once that case is excluded, the eight remaining components cost one.
-    assert target.numerator % 3 == target.denominator % 3 != 0
-    six_component_cap = prod(abundance(least_power(p, e, low, unit_cost=False))
-                             for p, e in required.items())
-    assert six_component_cap < target, (fourth, 'six remaining components')
+    # Modulo 3 the total component count is even. If there are no optional
+    # atoms, the mandatory powers must give enough abundance even when
+    # their cost is unrestricted. Otherwise there must be two optional
+    # atoms, and all remaining atoms then have cost one.
+    assert target.numerator % 3 == ((-1)**len(prefix) * target.denominator) % 3 != 0
+    full_support_cap = prod(abundance(least_power(p, e, low, unit_cost=False))
+                            for p, e in required.items())
+    assert full_support_cap < target, (prefix, 'no optional atoms')
 
     # Each new successor base requires a distinct slot. Test the lowest
     # admissible powers against the one or two slots their successors fill.
@@ -104,7 +104,7 @@ def verify_fourth(fourth, residual, factor_counts, primes_below, could_be_prime)
                     required[base] = valuation(value, base) + 1
         elif len(extras) > 2 or (len(extras) == 2 and abundance(value) * prod(map(abundance, powers)) < target):
             required[base] = valuation(value, base) + 1
-    print(f'{fourth} after minimum-power tests: {required}', flush=True)
+    print(f'{prefix} after minimum-power tests: {required}', flush=True)
 
     repeat_cap = prod(abundance(least_power(p, e, low)) for p, e in required.items())
     relative = target / repeat_cap
@@ -126,14 +126,14 @@ def verify_fourth(fourth, residual, factor_counts, primes_below, could_be_prime)
     # uses only known bases, and the second can also supply the first.
     for first in first_simple:
         start, stop = optional_interval(target, repeat_cap, first)
-        assert stop is not None, (fourth, 'unbounded second simple', first)
+        assert stop is not None, (prefix, 'unbounded second simple', first)
         for second in smooth_successors(smooth_parts, start, stop, known | {first}):
             if not could_be_prime(second):
                 continue
             recipients = fixed_recipients + (first % 109 == 1) + (second % 109 == 1)
             returned = seed + baseline + len(returners) * recipients
             returned += valuation(first + 1, 109) + valuation(second + 1, 109)
-            assert returned < 32, (fourth, first, second, returned)
+            assert returned < 32, (prefix, first, second, returned)
 
     # First free component repeated. Its successor fixes the second base
     # or the second has a successor smooth over the known support.
@@ -150,7 +150,7 @@ def verify_fourth(fourth, residual, factor_counts, primes_below, could_be_prime)
                 extra = outward.keys() - support - {2}
                 if len(extra) <= 1:
                     start, stop = optional_interval(target, repeat_cap, first)
-                    assert stop is not None, (fourth, 'unbounded second after repeat', first)
+                    assert stop is not None, (prefix, 'unbounded second after repeat', first)
                     if extra:
                         [last_base] = extra
                         last = least_power(last_base, outward[last_base], start)
@@ -165,7 +165,7 @@ def verify_fourth(fourth, residual, factor_counts, primes_below, could_be_prime)
                             continue
                         bases = factor_counts(last)
                         if len(bases) == 1 and bases.keys().isdisjoint(support):
-                            assert factor_counts(last + 1).keys() - support - {2}, (fourth, first, last)
+                            assert factor_counts(last + 1).keys() - support - {2}, (prefix, first, last)
             first *= base
 
     # First free component simple, last repeated. If its successor does
@@ -192,7 +192,7 @@ def verify_fourth(fourth, residual, factor_counts, primes_below, could_be_prime)
         phase_floor = 2**phase
         while phase_floor < required[109]:
             phase_floor += 2**(phase+1)
-        assert returned < phase_floor, (fourth, phase, returned, phase_floor)
+        assert returned < phase_floor, (prefix, phase, returned, phase_floor)
     print(f'{prefix}: excluded, {tested} repeated first options and {len(first_simple)} smooth first options.')
 
 
@@ -200,6 +200,8 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--replay', action='store_true',
                         help='search after (73, 757) using the certified exclusions')
+    parser.add_argument('--replay-733', action='store_true',
+                        help='search after (73, 733) using the certified exclusion')
     args = parser.parse_args()
     directory = Path(__file__).parent
     residual = run_path(str(directory / 'erdos1052-residual-4033.py'))
@@ -209,19 +211,27 @@ def main():
     residual['verify_mandatory_exponents']()
     residual['verify_extra_successors'](factor_counts)
     assert factor_counts(109**4 + 1) == {2: 1, 41: 1, 1721441: 1}
-    fourths = (232597, 232633)
-    for fourth in fourths:
-        verify_fourth(fourth, residual, factor_counts, primes_below, could_be_prime)
-    if args.replay:
+    exclusions = {
+        757: frozenset((73, 757, 1753, fourth) for fourth in (232597, 232633)),
+        733: frozenset(((73, 733, 1933, 70501, 109528213),)),
+    }
+    for certified in exclusions.values():
+        for prefix in sorted(certified):
+            verify_two_slot_prefix(prefix, residual, factor_counts, primes_below, could_be_prime)
+    for second, enabled, factor_limit in (
+        (757, args.replay, 1_000_000_000_000),
+        (733, args.replay_733, 50_000_000_000_000),
+    ):
+        if not enabled:
+            continue
         verifier = run_path(str(directory / 'erdos1052-residual-4033-prefix.py'))
         verifier['verify_strong_connectivity'](residual)
         fifth = run_path(str(directory / 'erdos1052-residual-4033-fifth-73.py'))
-        fifth['verify']((757,))
-        excluded = frozenset((73, 757, 1753, fourth) for fourth in fourths)
+        fifth['verify']((second,))
         open_prefixes = verifier['verify_prefixes'](
-            [(73, 757)], residual, primes_below, factor_counts, 1_500_000,
-            segment_limit=300_000_000, factor_limit=1_000_000_000_000,
-            require_strong=True, minimum_repeated=5, certified_exclusions=excluded,
+            [(73, second)], residual, primes_below, factor_counts, 1_500_000,
+            segment_limit=300_000_000, factor_limit=factor_limit,
+            require_strong=True, minimum_repeated=5, certified_exclusions=exclusions[second],
         )
         print(f'Remaining open starts: {tuple(open_prefixes)}')
 

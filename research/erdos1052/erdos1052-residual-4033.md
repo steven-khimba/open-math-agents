@@ -187,9 +187,11 @@ excludes 232597 and 232633 after the third component 1753.
 Both fourths already force six repeated bases. The six-component
 tail has too little abundance, so parity forces an eight-component
 tail with all costs one. Exact successor supports and the return
-budget at 109 exclude the two available slots beyond the six
-mandatory bases. With these prefixes removed, the next numerical
-cap occurs at fourth component 232681.
+budget at 109 exclude both prefixes. With these prefixes removed,
+the next numerical cap occurs at fourth component 232681. The same
+certificate excludes the cap prefix
+\((73,733,1933,70501,109528213)\). There the five compulsory
+bases alone have too little abundance, leaving two unit-cost slots.
 
 For \((73,1093)\), the
 [six-base certificate](erdos1052-residual-4033-sixth-73-1093.py)
