@@ -296,10 +296,14 @@ def verify():
     caps_73['verify_stalled_prefix']()
     later_73 = run_path(str(directory / 'erdos1052-residual-65537-73-19256353.py'))
     later_73['verify_second_stalled_prefix']()
+    third_73 = run_path(str(directory / 'erdos1052-residual-65537-73-1463941.py'))
+    third_73['verify_stalled_prefix']()
     caps_109 = run_path(str(directory / 'erdos1052-residual-65537-109-caps.py'))
     caps_109['verify']()
     phases_109 = run_path(str(directory / 'erdos1052-residual-65537-109-phases.py'))
     phases_109['verify']()
+    later_109 = run_path(str(directory / 'erdos1052-residual-65537-109-138637.py'))
+    later_109['verify']()
 
 
 if __name__ == '__main__':

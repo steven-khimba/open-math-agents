@@ -144,9 +144,13 @@ leaves 157, 193 and 241. The
 [narrow 109 replays](erdos1052-residual-65537-109-caps.py)
 exclude \((3,5,7,13,109,193,841,9340957)\) and
 \((3,5,7,13,109,241,457,33493)\), checking 26,269 and
-2,298 prime powers. The [full sixth-component replay](erdos1052-residual-65537-109-sixth.py)
-uses the latter exclusion and closes the entire sixth
-branch in 2,838,488 prefix states, leaving 157 and 193.
+2,298 prime powers. The [full sixth-component replays](erdos1052-residual-65537-109-sixth.py)
+use these exclusions and close the entire 193 and 241
+branches in 1,468,605 and 2,838,488 prefix states.
+The only remaining sixth component after 109 is 157.
+Two [local replays](erdos1052-residual-65537-109-138637.py)
+exclude its seventh components 138637 and 138793 after
+checking 12,237 and 8,149 prime powers.
 At the start
 \((3,5,7,13,109,157,138577)\), the frontier replay
 rules out a five-component tail and leaves seven
@@ -173,6 +177,11 @@ also excludes \((3,5,7,13,73,541,27409,19256353)\).
 The support and abundance bounds force the smaller
 additional component into the integer interval
 \([56874569,56874576]\), where none is 1 modulo 12.
+A [third local replay](erdos1052-residual-65537-73-1463941.py)
+excludes \((3,5,7,13,73,541,27889,1463941)\). Its exact
+interval \([69740141,69740152]\) contains one value
+1 modulo 12. That value's successor would supply
+the already saturated prime 5.
 
 The overall transfer 65537 remains open.
 
