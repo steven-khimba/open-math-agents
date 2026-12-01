@@ -1,6 +1,7 @@
 """Check the exact interval measure and density constant for rough transfers."""
 
 from argparse import ArgumentParser
+from bisect import bisect_left
 from fractions import Fraction
 from math import isqrt
 from pathlib import Path
@@ -10,23 +11,34 @@ from runpy import run_path
 ROUGHNESS = 1_000_000
 INFLATION = Fraction(10_000, 9_999)
 FERMAT_ROOT_LOSS = Fraction(258, 257)
+ROUGHNESS_CHOICES = (108, 128, 160, 192, 256, 320, 512, 768, 1024, 1500, 2048,
+                     3072, 4096, 6144, 8192, 10_000, 15_000, 20_000)
+SHELL_STEPS = (2, 3, 5, 8, 10, 15, 20, 30, 40, 50, 60, 80, 100, 150, 200,
+               300, 400, 500, 700, 1000, 1500, 2000)
+ROUNDING_SCALE = 10**18
 
 
-def relative_rough_density_lower(cutoff):
+def primes_below(cutoff):
     is_prime = bytearray(b'\x01') * cutoff
     is_prime[:2] = b'\x00\x00'
     for p in range(2, isqrt(cutoff - 1) + 1):
         if is_prime[p]:
             is_prime[p * p:cutoff:p] = bytes((cutoff - 1 - p * p) // p + 1)
-    scale = 10**18
-    lower = scale
-    for p in range(3, cutoff, 2):
-        if is_prime[p]:
-            lower = lower * (p - 1) // p
-    return Fraction(lower, scale)
+    return [p for p in range(3, cutoff, 2) if is_prime[p]]
 
 
-def exclusion_intervals(helpers):
+def avoidance_density_lower(primes):
+    lower = ROUNDING_SCALE
+    for p in primes:
+        lower = lower * (p - 1) // p
+    return Fraction(lower, ROUNDING_SCALE)
+
+
+def fermat_divisors(primes):
+    return [p for p in primes if pow(2, (p - 1) & -(p - 1), p) == 1]
+
+
+def exclusion_intervals(helpers, inflation=INFLATION):
     union, intersection = helpers['union'], helpers['intersection']
 
     def scaled(gaps, scale, inflation):
@@ -35,10 +47,45 @@ def exclusion_intervals(helpers):
                      for a, b in gaps]
         return union(below_base + transfers)
 
-    all_shapes = scaled(helpers['PURE_GAPS'], Fraction(1), INFLATION)
-    simple_three = scaled(helpers['NO_THREE_GAPS'], Fraction(4, 3), INFLATION * FERMAT_ROOT_LOSS)
-    fixed_chain = scaled(helpers['NO_THREE_GAPS'], Fraction(8, 5), INFLATION)
+    all_shapes = scaled(helpers['PURE_GAPS'], Fraction(1), inflation)
+    simple_three = scaled(helpers['NO_THREE_GAPS'], Fraction(4, 3), inflation * FERMAT_ROOT_LOSS)
+    fixed_chain = scaled(helpers['NO_THREE_GAPS'], Fraction(8, 5), inflation)
     return union(all_shapes + intersection(simple_three, fixed_chain))
+
+
+def refined_density_lower(helpers, primes):
+    fermat = fermat_divisors(primes)
+    tail = Fraction(31, 10 * isqrt(ROUGHNESS))
+    bad_small = [p for p in fermat if p == 3 or p % 3 == 2]
+    mandatory_three = avoidance_density_lower(bad_small) * (1 - tail) / 3
+
+    charge_suffix = [0]
+    for p in reversed(primes):
+        square = (p - 1)**2
+        charge_suffix.append(charge_suffix[-1] + (ROUNDING_SCALE + square - 1) // square)
+    rough_choices = []
+    for cutoff in ROUGHNESS_CHOICES:
+        count = bisect_left(primes, cutoff)
+        rough_density = avoidance_density_lower(primes[:count])
+        fermat_risk = tail + sum(Fraction(1, p) for p in fermat if p >= cutoff)
+        scaled = charge_suffix[len(primes) - count]
+        mean_charge = Fraction(scaled, ROUNDING_SCALE) + Fraction(1, ROUGHNESS - 2)
+        rough_choices.append((rough_density, fermat_risk, mean_charge))
+
+    tolerances = [Fraction(step, 10_000) for step in SHELL_STEPS]
+    lengths = []
+    for tolerance in tolerances:
+        intervals = exclusion_intervals(helpers, 1 + tolerance)
+        lengths.append(sum((b - max(a, Fraction(4, 3)) for a, b in intervals
+                            if b > Fraction(4, 3)), Fraction(0)))
+    additional = Fraction(0)
+    for tolerance, longer, shorter in zip(tolerances, lengths, lengths[1:] + [Fraction(0)]):
+        assert longer >= shorter
+        log_lower = tolerance / (1 + tolerance)
+        best = max(density * max(0, 1 - risk - mean_charge / log_lower)
+                   for density, risk, mean_charge in rough_choices)
+        additional += (longer - shorter) * best
+    return mandatory_three, additional, fermat
 
 
 def main():
@@ -55,13 +102,20 @@ def main():
     intervals = exclusion_intervals(helpers)
     length = sum((b - a for a, b in intervals), Fraction(0))
     assert length == Fraction(877_753_939, 1_284_871_500)
-    rough_density = relative_rough_density_lower(ROUGHNESS)
+    primes = primes_below(ROUGHNESS)
+    rough_density = avoidance_density_lower(primes)
     assert rough_density > Fraction(81, 1000)
     conditional_good = 1 - Fraction(6, isqrt(ROUGHNESS)) - Fraction(10_000, ROUGHNESS - 2)
     excluded = length * rough_density * conditional_good
     assert excluded > Fraction(54, 1000)
     print(f'{len(intervals)} intervals with length {length} ({float(length):.2%})')
-    print(f'Certified density lower bound among odd transfer values: {float(excluded):.4%}')
+    print(f'Original single-threshold density bound: {float(excluded):.4%}')
+    mandatory_three, additional, fermat = refined_density_lower(helpers, primes)
+    assert len(fermat) == 10
+    assert mandatory_three + additional > Fraction(229, 1000)
+    print(f'Mandatory simple 3: {float(mandatory_three):.4%}')
+    print(f'Additional disjoint intervals: {float(additional):.4%}')
+    print(f'Certified combined density: {float(mandatory_three + additional):.4%}')
     if args.list:
         for lower, upper in intervals:
             print(f'({lower}, {upper})')

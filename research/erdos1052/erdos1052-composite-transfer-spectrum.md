@@ -153,6 +153,61 @@ finiteness for each fixed \(q>65537\) without that condition.
 python3 erdos1052-semiprime-three-intervals.py --list
 ```
 
+## One small prime factor
+
+The one-return search can keep one unit of return at any given
+odd prime \(p\) in place of 3. Reserve \(p\) as repeated, allow
+simple 3 when \(p\ne3\), and replace the optional charged
+multiplier 3 by \(p\). The same tail bound applies because it
+only counts at most one new charged terminal. The [exact replay](erdos1052-semiprime-three-intervals.py)
+gives two-sided gaps at the mantissas of every odd prime
+\(p\le61\), in 86,829 states. The radius is \(2^{-40}\), except
+for \(53,61\) where it is \(2^{-50}\), and 13 where it is
+\(2^{-80}\).
+
+For \(D=pq\) with \(p\le61\) fixed and \(q\) varying over distinct
+odd primes, this rules out \(k\ge128, m>1\) without any terminal
+cap. The initial layer and any prime-index layer must both
+be charged at this \(k\), by the pure forest bound and pure
+prime-index test respectively. They must then split the two
+units of return. The layer receiving only \(p\) has the mantissa
+of \(p\) with an error at most \(2\cdot2^{-k}\), putting it inside
+its forbidden gap. The same proof rules out \(k=64,m>1\) except
+possibly at \(p=13\).
+
+For \(q\to\infty\) the remaining \(k=64,p=13\) option is
+impossible, since \(274177\mid2^{64}+1\) gives the simple chain
+\(274177\to137089\to13709\), with two distinct suppliers of 5
+at 137089 and 13709. At \(k=4\), 17 must be repeated, since its
+successor has a factor \(3^2\), giving the option \(p=17\).
+At \(k=8\), the contributions of 257 and 11 would supply 3
+twice via \(257\to43\to11\), unless the path ends at repeated
+43 or 11, giving \(p=43,11\). At \(k=16\) simple 65537 supplies
+\(3^2\); at \(k=32\) simple 641 supplies 107 and the latter
+supplies \(3^3\). These two choices are impossible for large
+\(q\). Thus the bounded choices are \(k=1,2\), plus \(k=4\)
+for \(p=17\) and \(k=8\) for \(p=11,43\).
+
+There is a further restriction on unbounded sequences with
+mantissas in a compact subset of \((1,2)\). In the layer grouping,
+each reciprocal pair must carry a positive factor of the
+transfer, since a pure pair would have product tending to at
+least 2. Charged higher-power layers are individual groups.
+Two positive groups would require a group with return \(p\)
+alone. Its abundance converges to the mantissa of \(p\), since
+its normalized cyclotomic factors cancel or tend to 1. Its
+forest has no simple \(p\) and at most one unit of return at
+\(p\), contradicting the certified gap. Therefore only one
+group is possible. It follows that bounded \(k\) has
+\(m=\ell\) or \(\ell^2\) for a growing prime \(\ell\), with pure
+top layer in the latter case. At \(k=1\) that top layer cannot
+be pure, so only \(m=\ell\) remains. Growing \(k\) requires \(m=1\)
+by the large-\(k\) argument above. This holds without a terminal cap.
+
+```sh
+python3 erdos1052-semiprime-three-intervals.py --small-prime-gaps
+```
+
 ## A positive-density exclusion for arbitrary odd transfers
 
 There is a separate class with no restriction on the number of
@@ -221,4 +276,67 @@ no cap on the number of transfer factors or binary terminals.
 
 ```sh
 python3 erdos1052-rough-transfer-intervals.py --list
+```
+
+
+## Raising the odd-transfer exclusion to 22.9 percent
+
+The lower mantissa strip can be counted without roughness. Let
+\(\mathcal B\) consist of 3 and the primes congruent to 2 modulo 3
+that divide any Fermat number. If \(D\) has no factor in \(\mathcal B\),
+simple 3 is mandatory. For odd \(a\) it occurs in the seed since
+\(3\nmid D\). For even \(a=km\), the initial factor \(2^k+1\) is
+2 modulo 3 and every direct repeated factor in it is 1 modulo 3.
+The product of its simple primes is therefore 2 modulo 3, and
+one supplies 3. Since 3 cannot be repeated, it is a simple
+terminal. In either case the binary forest has abundance at
+least \(4/3\), forcing \(T>4/3\). Thus the entire lower third of
+the mantle range is forbidden for \(\mathcal B\)-avoiding values,
+regardless of \(K(D)\), the number of factors, or how small they are.
+
+The counting bound for Fermat divisors sharpens for \(X\ge65536\).
+Among the two adjacent powers of two around \(\sqrt{X/2}\), one
+has \(2^S+X/2^{S+1}\le3\sqrt X/2\). To see this, write the lower
+power as \(y\), so \(X\) ranges from \(2y^2\) to \(8y^2\). The
+smaller of the two ratios to \(\sqrt X\) is maximized at the
+crossing \(X=4y^2\), giving \(3/2\). The remaining \(S+1\) in the
+counting estimate is at most \(\sqrt X/20\) on this range. Thus
+\(\#(\mathcal F\cap[1,X])\le31\sqrt X/20\), giving the reciprocal
+tail bound \(31/(10\sqrt X)\) by partial summation.
+For primes below \(10^6\), the Fermat divisors are detected exactly
+by the order of 2 being a power of two: it suffices to raise 2
+to the full power-of-two factor of \(p-1\). The certified finite
+product of the primes in \(\mathcal B\) below this threshold,
+with the tail excluded by a union bound, gives **16.58 percent**
+as a lower bound from the mandatory-3 strip alone.
+
+For the remaining mantissas above \(4/3\), use the rough-transfer
+intervals with inflation \(1+\delta\) in place of \(10000/9999\).
+The proof only needs roughness above 107 to ensure the fixed
+small initial paths cannot supply a repeated base, since the
+Fermat-divisor exclusion already makes the seed roots simple.
+The power-of-two restriction and the extra \(258/257\) loss are
+unchanged. The interval sets shrink as \(\delta\) increases.
+Use consecutive differences of these nested sets above \(4/3\)
+as disjoint ranges. For each range, choose a roughness cutoff
+from the finite list in the certificate. If the cutoff is \(R\),
+the good conditional proportion in that range is at least
+\[
+ 1-\sum_{p\in\mathcal F,\,p\ge R}\frac1p
+   -\frac{\sum_{p\ge R}(p-1)^{-2}}{\delta/(1+\delta)}.
+\]
+This is the same conditional mean argument as before, using
+\(\log(1+\delta)\ge\delta/(1+\delta)\). Sum the finite prime terms
+below \(10^6\) with directed rounding and use the explicit tails
+above that threshold. Negative conditional lower bounds may be
+replaced by zero. The best of the finitely many certified
+roughness choices for each range can be used, since the ranges
+are disjoint. The replay gives another **6.32 percent** in the
+mantissa range above \(4/3\), for a combined lower bound greater
+than **22.9 percent** of all odd transfer values. The finite
+unions of compact subintervals argument again transfers uniform
+bounds on \(a\) to exclusion in the dyadic-block limit.
+
+```sh
+python3 erdos1052-rough-transfer-intervals.py
 ```

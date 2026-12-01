@@ -17,15 +17,17 @@ GAPS = (
     (1735, 2000),
 )
 MINIMUM_Q = 10_000
+SMALL_RETURN_PRIMES = (3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61)
 
 
-def next_with_charge(roots, charge, cutoff, horizon, pure_vertices, could_be_prime):
+def next_with_charge(roots, charge, cutoff, horizon, pure_vertices, could_be_prime, base):
     for p, children in pure_vertices(roots, cutoff, horizon):
-        yield p, children, charge
+        if p != base:
+            yield p, children, charge
     if charge:
         for count in range(len(roots) + 1):
             for children in combinations(roots, count):
-                odd_part = 3 * prod(children)
+                odd_part = base * prod(children)
                 twos = max(1, ((cutoff + 1) // odd_part).bit_length())
                 successor = odd_part << twos
                 while successor <= horizon + 1:
@@ -34,9 +36,11 @@ def next_with_charge(roots, charge, cutoff, horizon, pure_vertices, could_be_pri
                     successor *= 2
 
 
-def verify_gap(lower, upper, pure_vertices, could_be_prime):
-    # Start above 3, which is repeated and cannot occur as a simple vertex.
+def verify_gap(lower, upper, pure_vertices, could_be_prime, *, base=3):
+    # The pure generator uses odd Mersenne exponents, so handle simple 3 here.
     stack = [(3, Fraction(1), (), True)]
+    if base != 3 and Fraction(4, 3) < upper:
+        stack.append((3, Fraction(4, 3), (3,), True))
     states = greatest_horizon = 0
     while stack:
         last, abundance, roots, charge = stack.pop()
@@ -49,7 +53,7 @@ def verify_gap(lower, upper, pure_vertices, could_be_prime):
         if horizon <= cutoff:
             continue
         greatest_horizon = max(greatest_horizon, horizon)
-        candidates = next_with_charge(roots, charge, cutoff, horizon, pure_vertices, could_be_prime)
+        candidates = next_with_charge(roots, charge, cutoff, horizon, pure_vertices, could_be_prime, base)
         for p, children, remaining_charge in candidates:
             weight = abundance * Fraction(p + 1, p)
             if weight < upper:
@@ -61,8 +65,22 @@ def verify_gap(lower, upper, pure_vertices, could_be_prime):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--list', action='store_true', help='List exact open mantissa intervals')
+    parser.add_argument('--small-prime-gaps', action='store_true',
+                        help='Check one-return gaps for odd primes through 61')
     args = parser.parse_args()
     helpers = run_path(str(Path(__file__).with_name('erdos1052-pure-forest-gap.py')))
+    if args.small_prime_gaps:
+        total = 0
+        for base in SMALL_RETURN_PRIMES:
+            bits = {13: 80, 53: 50, 61: 50}.get(base, 40)
+            center = Fraction(base, 1 << (base.bit_length() - 1))
+            width = Fraction(1, 1 << bits)
+            count, horizon = verify_gap(center - width, center + width,
+                                        helpers['next_vertices'], helpers['could_be_prime'], base=base)
+            total += count
+            print(f'p={base}: gap radius 2^-{bits}, {count:,} states, horizon {horizon:,}')
+        print(f'Certified {len(SMALL_RETURN_PRIMES)} one-return gaps in {total:,} states')
+        return
     total = max_horizon = 0
     intervals = []
     inflation = Fraction(MINIMUM_Q, MINIMUM_Q - 1)
