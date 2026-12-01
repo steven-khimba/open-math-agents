@@ -141,6 +141,7 @@ def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
         largest_limit = max(largest_limit, limit)
         saturated = {p for p, e in occupied.items() if incoming[p] == e}
         recipients = (mandatory.keys() | occupied.keys() | outgoing.keys()) - saturated
+        exterior_limits = tuple(p**(cap - exterior[p] + 1) for p, cap in outgoing.items())
 
         def try_value(value, prime, exponent):
             if not last < value <= limit or value % 4 != 1 or prime in forbidden:
@@ -152,6 +153,8 @@ def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
                 return
             successor = (value + 1) // 2
             if gcd(successor, successor_coprime) > 1 or any(successor % p == 0 for p in saturated):
+                return
+            if any(successor % limit == 0 for limit in exterior_limits):
                 return
             factors = ORDERED['bounded_successor_factors'](successor, recipients, optional - (prime not in mandatory))
             if factors is None or factors.keys() & (outside - outgoing.keys()):
