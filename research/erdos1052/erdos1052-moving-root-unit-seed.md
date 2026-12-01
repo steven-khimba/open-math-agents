@@ -4,7 +4,7 @@ Suppose \(a\ge 1\) and
 \[
 PQ=2^a+1
 \]
-for odd primes \(P,Q\). Fix odd prime anchors \(x,y>3\).
+for odd primes \(P,Q\). Fix odd prime anchors \(x,y\), including the possibility of \(3\).
 Suppose \(P\) and \(Q\) are the endpoints of prime paths from \(x\) and \(y\),
 respectively. Empty paths are allowed. Every edge on each path is pure, meaning
 that it has the form
@@ -20,7 +20,7 @@ multipliers below the anchors are allowed. The argument does not address a
 seed \(D_0PQ=2^a+1\) with \(D_0>1\), or nontrivial odd multipliers between the
 anchors and the roots.
 
-## A bounded root
+## A bounded root when both anchors exceed three
 
 At a vertex \(1\bmod 3\), an even cost gives a multiple of \(3\) exceeding
 \(3\), whereas an odd cost preserves the residue \(1\bmod 3\). At a
@@ -126,3 +126,101 @@ The bound is effective. For each of the finitely many \(Q,c,x\),
 generate the prime path dictated by the binary word up to its first
 nonprime vertex. The periodicity argument guarantees termination.
 Only earlier cumulative edge costs can yield \(S\).
+
+
+## Allowing three as an anchor
+
+The fixed-root argument above is useful in a slightly more general
+form. For any fixed odd \(D>1\) and fixed prime anchor \(x\), there
+are only finitely many pure endpoints \(P\) with \(DP=2^a+1\).
+Indeed the argument beginning with the bound on \(c=a-S\) works
+with \(D\) in place of \(Q\). When \(D=1\), a nonempty path
+gives \(a\ge S\) and
+\[
+ x-1<P/2^S=2^{a-S}+2^{-S}<x.
+\]
+Thus \(2^{a-S}=x-1\), giving shift \(2^S-1\), and the path is
+all unit. Its length is bounded by the order of \(2\) modulo
+its anchor.
+
+If \(a=bm\), with \(b\) a power of two and odd \(m>1\), then
+\(2^b+1\) and its complementary factor in \(2^a+1\) both exceed
+one. Since \(PQ\) has just two prime factors counted with
+multiplicity, \(2^b+1\) is one of the two roots. The preceding
+one-root result for \(D=1\) bounds that root on each fixed path.
+The one-root result with \(D\) equal to the bounded root then
+gives finiteness of the other root. It remains to consider \(a\)
+a power of two. In this case every prime divisor of \(2^a+1\)
+has order \(2a\) for the base two, and hence is \(1\bmod 2a\).
+
+Suppose for contradiction that there is an unbounded family in the
+power-of-two case. The one-root result lets us pass to a sequence
+where both roots tend to infinity. A path from \(3\) has first edge
+of arbitrary cost into residue \(2\bmod3\), then a second edge
+of even cost into residue \(1\bmod3\), and only odd costs
+thereafter. All other paths have the restrictions proved above.
+Both paths end with a unit edge: any final cost at least two
+gives a root \(3\bmod4\), contradicting \(1\bmod 2a\)
+when \(a\ge2\).
+
+Let \(T_i,V_i,T\) be as in the two-path shift calculation. An
+all-unit path or a path whose first nonunit edge from the root
+is a bottom edge of cost two has bounded root. Exclude these
+cases. If neither path has first nonunit edge from the root
+of cost two, the previous valuation argument applies without
+change: choose the smaller first deviation \(L\) and use
+\(L+2\le T\). Therefore one path, say the one ending in \(P\),
+starts at \(3\), takes an initial edge of cost \(u\), then an
+edge of cost two, and has only unit edges after that. If the
+unit suffix has length \(L-1\), then
+\[
+ T_P=L+1+u,\qquad V_P=3\cdot 2^L-1,\qquad
+ v_2(P-1)=L.
+\]
+For each fixed \(u\), the unit suffix has a fixed prime starting
+vertex and bounded length. Thus \(u\to\infty\), and \(L\to\infty\)
+by \(P\equiv1\bmod2a\).
+
+Write \(L_Q\) for the first deviation on the other path. Both
+paths have total cost at least two more than their respective
+first deviations, since a remaining cost-two edge is in the
+second position, with a bottom edge still below it. If
+\(L_Q\ne L\), the first differing deviation gives
+\(v_2(V_PV_Q-1)=\min(L,L_Q)<T\), a contradiction. Thus \(L_Q=L\).
+If the first nonunit edge from \(Q\) also costs two, then
+\(V_Q=3\cdot2^L-1\), so the valuation is \(L+1<T\).
+If it costs at least four, then
+\(V_Q\equiv-1+2^L\bmod 2^{L+3}\) and \(T\ge L+3\), giving
+valuation \(L+2<T\) for \(L\ge3\). The first nonunit edge
+from \(Q\) therefore costs three.
+
+Since it is followed by at least three unit edges for large
+\(L\), the vertex it produces must be \(1\bmod5\).
+To see this, unit transitions on the nonzero residues are
+\(1\mapsto1\), \(2\mapsto3\), \(3\mapsto0\), \(4\mapsto2\);
+a transition to \(0\) would give a multiple of \(5\) above
+\(5\). The vertex after the cost-three edge exceeds \(5\),
+as do the following vertices. A cost-three edge reaching
+\(1\bmod5\) starts at a vertex \(4\bmod5\).
+If that was the anchor, the cost-three edge would reach a
+fixed vertex followed by a bounded unit suffix. Otherwise
+its predecessor must be divisible by \(5\), since a pure
+edge reaching \(4\bmod5\) has \(2^v p\equiv0\bmod5\).
+That predecessor is the prime \(5\).
+
+Reroot this second path at \(5\). The remaining costs are
+an initial cost \(v\), then three, then \(L-1\) units.
+Again \(v\to\infty\) since any fixed \(v\) gives a bounded
+unit suffix. Its new total cost and shift are
+\[
+ T'_Q=L+2+v,\qquad V'_Q=5\cdot2^L-1.
+\]
+The seed congruence applies to the two paths starting at
+\(3\) and \(5\), with these total costs. But
+\[
+ V_PV'_Q-1=-8\cdot2^L+15\cdot2^{2L}
+\]
+has valuation \(L+3\) for \(L\ge4\), less than both total
+costs for large \(u,v\). This contradiction finishes the
+power-of-two case and proves finiteness for all fixed odd
+prime anchors.
