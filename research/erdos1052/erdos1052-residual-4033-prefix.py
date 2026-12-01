@@ -111,7 +111,7 @@ def smooth_choices(bases, low, high, width):
     yield from walk(0, 1)
 
 
-def verify_prefixes(firsts, residual, primes_below, factor_counts, limit, collect_seconds=False):
+def verify_prefixes(firsts, residual, primes_below, factor_counts, limit, prefix_length=None):
     avoids_reserved, twos = residual["avoids_reserved"], residual["twos"]
     target, cost = residual["TARGET"], residual["COST"]
     reserved_product = prod(residual["RESERVED"])
@@ -186,7 +186,7 @@ def verify_prefixes(firsts, residual, primes_below, factor_counts, limit, collec
 
     def has_open_branch(first):
         visited = 0
-        open_seconds = []
+        open_prefixes = []
 
         def visit(remaining, width, last, used, supplied, repeats):
             nonlocal visited
@@ -259,9 +259,10 @@ def verify_prefixes(firsts, residual, primes_below, factor_counts, limit, collec
                 new_repeat = atom.base not in MINIMUM_EXPONENTS and atom.exponent > 1
                 if visit(remaining / abundance(value), width - atom.cost, value, enlarged, incoming,
                          max(0, repeats - new_repeat)):
-                    if not collect_seconds or len(used) > 1:
+                    if prefix_length is None or len(used) >= prefix_length:
                         return True
-                    open_seconds.append(value)
+                    assert len(used) == prefix_length - 1, f"Unenumerated prefix after {first}"
+                    open_prefixes.append(tuple(p**e for p, e in used.items()) + (value,))
             return False
 
         first_atom = by_value[first]
@@ -270,16 +271,16 @@ def verify_prefixes(firsts, residual, primes_below, factor_counts, limit, collec
             supplied[p] = supplied.get(p, 0) + exponent
         possible = visit(target / abundance(first), cost - first_atom.cost, first,
                          {first_atom.base: first_atom.exponent}, supplied, 2 - (first_atom.exponent > 1))
-        if collect_seconds:
-            assert not possible, f"Unenumerated second component after {first}"
-        return possible or bool(open_seconds), visited, tuple(open_seconds)
+        if prefix_length is not None:
+            assert not possible, f"Unenumerated prefix after {first}"
+        return possible or bool(open_prefixes), visited, tuple(open_prefixes)
 
     survivors = {}
     for first in firsts:
-        possible, visits, open_seconds = has_open_branch(first)
+        possible, visits, open_prefixes = has_open_branch(first)
         print(f"{first}: {'open' if possible else 'excluded'} ({visits:,} prefix states).")
         if possible:
-            survivors[first] = open_seconds
+            survivors[first] = open_prefixes
     return survivors
 
 
@@ -301,8 +302,9 @@ def main():
     verify_strong_connectivity(residual)
     print("The residual successor graph must be strongly connected.")
     if argv[1:] == ["--second-components"]:
-        seconds = verify_prefixes([67, 73, 121], residual, primes_below, factor_counts, 1_500_000,
-                                  collect_seconds=True)
+        prefixes = verify_prefixes([67, 73, 121], residual, primes_below, factor_counts, 1_500_000,
+                                   prefix_length=2)
+        seconds = {first: tuple(second for _, second in pairs) for first, pairs in prefixes.items()}
         assert seconds == {
             67: (1531, 1597, 1621, 1627, 1657, 1681, 1723, 1753, 1801, 1873, 1933, 2017, 2083,
                  2137, 2251, 2293, 2593, 2707, 2797, 2803),
@@ -312,6 +314,16 @@ def main():
         }
         for first, values in seconds.items():
             print(f"{first}: {len(values)} second components remain in {list(values)}.")
+    elif argv[1:] == ["--third-after-121"]:
+        triples = verify_prefixes([121], residual, primes_below, factor_counts, 1_500_000, prefix_length=3)
+        pairs = tuple((second, third) for _, second, third in triples[121])
+        assert pairs == (
+            (157, 1093), (157, 1153), (157, 1201), (157, 1213), (157, 1237), (157, 1297),
+            (157, 1321), (157, 1381), (157, 1453), (157, 1621), (157, 1657), (157, 1681),
+            (157, 1753), (157, 1873), (193, 541), (193, 673), (241, 361), (241, 397),
+            (241, 421), (241, 457), (241, 577), (241, 613), (241, 661), (277, 313), (277, 361),
+        )
+        print(f"121: {len(pairs)} second and third component pairs remain in {list(pairs)}.")
 
 
 if __name__ == "__main__":

@@ -159,6 +159,9 @@ At the larger prefix bound, a replay over all second components
 leaves 20 possibilities after 67, 30 after 73, and four after
 121. The respective maxima are 2803, 1681, and 277. After
 121 the four possibilities are 157, 193, 241, and 277.
+Enumerating the third component after 121 leaves 25 triples
+in the same replay. The respective second components have
+14, two, seven, and two possible third components.
 
 ## The residual successor graph is strongly connected
 
@@ -200,6 +203,59 @@ coprime to \(3\cdot5\cdot7\cdot13\). The possibilities are
 
 Every finite directed graph has a source strongly connected
 component, so the exclusions force the whole graph to be one.
+
+## A fifth repeated base when the least component is 121
+
+The successor of \(121=11^2\) supplies 61. The component at
+61 must be repeated because 61 itself is smaller than 121.
+With exactly four repeated bases, they would therefore be
+\(11,37,61,109\). The forced successors in the table above
+then require the exponent at 37 to be at least 16 and the
+exponent at 109 to be at least 32. The exponent at 61 must be
+at least four. Indeed \(61^2+1=2\cdot1861\), and the prime
+1861 would supply the reserved prime 7 if simple. Also
+\(61^3+1\) itself is divisible by 7.
+
+Let \(T'=T/(122/121)\). The remaining repeated powers have
+combined abundance at most
+\[
+ R=(1+37^{-16})(1+61^{-4})(1+109^{-32}).
+\]
+The simple forest must have abundance in \([T'/R,T']\), and
+each simple prime exceeds 137 because \(138/137>T'\).
+The four repeated powers leave at most eight units of dyadic
+cost. The existing simple-forest enumeration allows all roots
+freely and all terminal returns to \(11,37,61,109\). It checks
+90 states and finds no abundance in the required interval.
+
+With second component 277, the successor \(278=2\cdot139\)
+also forces a repeated 139, since 139 cannot occur between
+121 and 277. If there are exactly five repeated bases, the
+same bounds on the exponents at 37, 61 and 109 apply, and
+the bound \(R\) gains the factor \(1+139^{-2}\). There are
+at most seven units of simple dyadic cost. The simple
+forest starts with the terminal 277, which may supply a
+later simple parent. The replay checks 24 states and
+excludes this interval as well, forcing at least six
+repeated bases after \((121,277)\).
+
+Write the 61 component as \(61^b\). The four components at
+\(11,37,61,109\) each have dyadic cost one. The 37 and 109
+successors cannot supply either 11 or 61, as checked by
+periodic residues. For all other components \(w_i\), put
+\(\alpha_i=v_{11}(w_i+1)\), \(\beta_i=v_{61}(w_i+1)\), and
+\(c_i=v_2(w_i+1)\). Then
+\[
+ \sum_i c_i=8,\qquad
+ \sum_i\beta_i=b-1,\qquad
+ \sum_i\alpha_i=2-v_{11}(61^b+1),\qquad
+ w_i\ge 2^{c_i}11^{\alpha_i}61^{\beta_i}-1.
+\]
+Modulus 7 excludes \(b\equiv3\pmod6\). The 11 valuation is
+zero unless \(b=5m\) with \(m\) odd, when LTE gives
+\(1+v_{11}(m)\). In particular, if the second component is
+241, its successor \(242=2\cdot11^2\) exhausts the supply at
+11, and \(b\not\equiv5\pmod{10}\).
 
 ## A third repeated base below 15,000
 
@@ -318,4 +374,5 @@ Run the certificate with:
 python3 erdos1052-residual-4033.py
 python3 erdos1052-residual-4033-prefix.py
 python3 erdos1052-residual-4033-prefix.py --second-components
+python3 erdos1052-residual-4033-prefix.py --third-after-121
 ~~~

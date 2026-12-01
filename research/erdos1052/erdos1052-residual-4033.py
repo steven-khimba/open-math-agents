@@ -4,7 +4,7 @@ from collections import Counter
 from fractions import Fraction
 from functools import cache
 from itertools import combinations, product
-from math import prod
+from math import lcm, prod
 from pathlib import Path
 from runpy import run_path
 
@@ -197,11 +197,17 @@ def smooth_parts(limit, bases):
     return tuple(values)
 
 
-def forest_interval(bases, lower, upper, cost, required, is_possible_simple):
+def forest_interval(bases, lower, upper, cost, required, is_possible_simple, first_simple=None):
     """Test a closed abundance interval in an overestimate of the simple forest."""
     if upper < 1:
         return 0, False
     stack = [(SMALL_SIMPLE_LIMIT, Fraction(1), (), cost, frozenset(required))]
+    if first_simple is not None:
+        abundance = Fraction(first_simple + 1, first_simple)
+        cost -= twos(first_simple + 1)
+        if abundance > upper or cost < 0:
+            return 0, False
+        stack = [(first_simple, abundance, (first_simple,), cost, frozenset(required) - {first_simple})]
     checked = 0
     while stack:
         last, abundance, roots, left, pending = stack.pop()
@@ -312,6 +318,50 @@ def check_second_additional_base(primes_below, could_be_prime, factor_counts):
     print(f"Checked {coarse_states:,} coarse states and {band_states:,} exponent-band states.")
 
 
+def check_fifth_base_after_121(could_be_prime, factor_counts):
+    """Exclude exactly four repeated bases when the least component is 121."""
+    verify_extra_successors(factor_counts)
+    assert 121 == 11**2 and 121 + 1 == 2 * 61 and 61 < 121
+    # With repeated bases 11, 37, 61 and 109 only, the forced successor
+    # factors at low exponent valuations exclude e37 < 16 and e109 < 32.
+    assert factor_counts(61**2 + 1) == {2: 1, 1861: 1}
+    assert (1861 + 1) % 7 == 0 and (61**3 + 1) % 7 == 0
+    target = TARGET / Fraction(122, 121)
+    repeated = (37**16, 61**4, 109**32)
+    lower = target / prod(Fraction(w + 1, w) for w in repeated)
+    assert Fraction(138, 137) > target
+
+    def allowed(p):
+        return p > 137 and p % 3 == 1 and avoids_reserved(p) and could_be_prime(p)
+
+    checked, possible = forest_interval((11, 37, 61, 109), lower, target, 8, set(), allowed)
+    assert not possible
+    print(f"A least component of 121 requires at least five repeated bases ({checked} simple-forest states).")
+
+    # The second component 277 is simple and forces a repeated 139.
+    # If there were exactly five repeated bases, the same exponent bounds
+    # at 37, 61 and 109 would hold, since 139 is none of the forced bases.
+    assert factor_counts(278) == {2: 1, 139: 1} and 139 < 277
+    lower /= Fraction(139**2 + 1, 139**2)
+    checked, possible = forest_interval((11, 37, 61, 109, 139), lower, target, 7, set(), allowed,
+                                        first_simple=277)
+    assert not possible
+    print(f"The prefix (121, 277) requires at least six repeated bases ({checked} simple-forest states).")
+
+
+def verify_supply_after_121():
+    reserved_product = prod(RESERVED)
+    for base in BASES:
+        for destination in (11, 61):
+            period = lcm(12, destination - 1)
+            assert not any(pow(base, exponent, destination) == destination - 1
+                           and avoids_reserved(pow(base, exponent, reserved_product))
+                           for exponent in range(period))
+    assert pow(61, 5, 11) == 10 and pow(61, 2, 11) != 1
+    assert (61**5 + 1) % 121 != 0
+    assert [b for b in range(6) if pow(61, b, 7) == 6] == [3]
+
+
 def main():
     directory = Path(__file__).parent
     binary = run_path(str(directory / "erdos1052-small-binary-transfer.py"))
@@ -325,6 +375,8 @@ def main():
     check_least_component(gaps['primes_below'], binary['factor_counts'])
     check_first_additional_base(pure["could_be_prime"], binary["factor_counts"])
     check_second_additional_base(gaps["primes_below"], pure["could_be_prime"], binary["factor_counts"])
+    check_fifth_base_after_121(pure["could_be_prime"], binary["factor_counts"])
+    verify_supply_after_121()
     print("Any completion at D=4033 needs at least four repeated odd primes.")
     print("Beyond 37 and 109, one repeated base is below 15,000 and another is below 10^10.")
 
