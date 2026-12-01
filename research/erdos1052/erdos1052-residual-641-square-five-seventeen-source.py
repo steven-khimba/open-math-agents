@@ -177,6 +177,15 @@ def verify_large_odd_divisor_floor():
     assert (CENTER**8 + 1) // 2 > 3_556_801
 
 
+def verify_analytic_odd_divisor_cap():
+    numerator = TARGET.numerator
+    c = 14 * (2 * numerator + 1)
+    assert 4 * numerator < 2**25 and c < 2**28
+    assert 25 + 28 * (2**14 - 1) < 458_750
+    assert CENTER**5 > 2**88 and 2 * 85_000 < 2**18
+    assert 88 * (4 * (85_000 - 1) // 5) - 18 > 13 * 458_750
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Run the verifier without Python optimization.')
@@ -233,6 +242,7 @@ def verify():
           flush=True)
     verify_odd_center_exponent()
     verify_large_odd_divisor_floor()
+    verify_analytic_odd_divisor_cap()
 
 
 if __name__ == '__main__':

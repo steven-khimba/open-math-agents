@@ -165,3 +165,45 @@ The case \(t=5\) is forbidden by the return to 641. For
 cannot all have value below \(3{,}556{,}801^2\).
 This second large row is also \(1\bmod8\), so the parity
 row \(5\bmod8\) is distinct from both.
+
+## An unconditional upper bound on odd prime divisors
+
+The retained-layer argument also gives an absolute upper
+bound without an ordered search. Use the fixed abundance
+\(R=N/D=5570560/5546907\) of the 16 rows. Suppose two
+rows each have value at least \(M=2^{458750}\).
+Delete them and sort the other 14 row values
+\(x_1\le\cdots\le x_{14}\). Write
+\(S_i=\prod_{j\le i}x_j\) and
+\(A_i=\prod_{j\le i}(1+1/x_j)\), with empty products one.
+All \(A_i<R\). Since the denominator of \(A_i\)
+divides \(S_i\), the nonzero difference satisfies
+\[
+R-A_i\ge\frac{1}{D S_i}.
+\]
+The two deleted factors give \(R-A_{14}<2R/M\).
+
+Let \(C=14(2N+1)\). Inductively \(S_i\le C^{2^i-1}\).
+Indeed, this bound implies \(M>4NS_i\), since
+\(4N<2^{25}\), \(C<2^{28}\), and \(i\le14\).
+For \(i<14\) it follows that
+\(A_{14}-A_i>1/(2DS_i)\). Thus the product of the
+remaining \(k=14-i\) visible factors exceeds
+\(1+1/(2NS_i)\). If \(x_{i+1}>k\), its upper bound
+\[
+(1+1/x_{i+1})^k\le (1-k/x_{i+1})^{-1}
+\]
+gives \(x_{i+1}\le k(1+2NS_i)\le CS_i\).
+When \(x_{i+1}\le k\) this last bound holds directly.
+Multiplication by \(S_i\) proves the induction. At
+\(i=14\) the gap estimates contradict one another.
+
+For any \(r\ge85000\), the retained layer exceeds
+\(M^{13}\): at \(r=85000\) this follows from
+\(Q^5>2^{88}\) and \(2r<2^{18}\), and the ratio
+\(Q^{4(r-1)}/(2r)\) is increasing. Hence one recipient
+row has value at least \(M\), and the central row
+\(Q^e\ge Q^{4r}\) also exceeds \(M\). This contradicts
+the preceding separation argument. Every odd prime
+divisor of the even exponent on 205441 is therefore
+strictly below 85,000.
