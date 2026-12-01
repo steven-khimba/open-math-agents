@@ -354,6 +354,21 @@ no smaller than \(x\). Their combined log abundance is at most
 \(2k/(x-1)\) by telescoping. Consequently \(x-1\le 2k(P+1)\)
 and \(\log x\le F+W+\log(6k)\).
 
+The exact dyadic cost can sharpen this step. If \(c\)
+is the retained cost, the numerator \(PA\) is divisible
+by \(2^c\), by cancellation of odd factors only. Since
+\(1<A<2\), we have \(c<1+\log_2 P\). Let \(\Delta\)
+be the least positive residue of \(-P\) modulo \(2^c\).
+Then \(PA-P\ge\Delta\), so the chain estimate gives
+\[
+ x\le 1+\frac{2k}{\log(1+\Delta/P)}.
+\]
+If a deletion leaves the component unchanged, let \(B'\)
+be the product of the internal transfers removed in that
+step. Then \(P'=PB'\) and \(c'\le c\), since the retained
+ancestry shrinks. The residues therefore satisfy
+\(\Delta'\equiv B'\Delta\pmod{2^{c'}}\).
+
 Delete the remaining internal contributions from that row
 to the original \(C\). Their total weight is less than
 \(\log x\), since the odd part of \(x+1\) is smaller than \(x\).
@@ -373,6 +388,108 @@ Starting the same recurrence with this initial weight and
 Substituting \(L/2^k\) and absorbing its logarithm gives
 \(L\ll_R 2^k(F+k+1)\), including \(k=0\) when the direct
 transfers alone supplied all internal edges.
+
+### Deletion with suppliers on ancestry chains
+
+Mark some of the physical supplier rows of \(C\), with total
+unmarked internal log weight \(M\), and partition the \(k\)
+marked rows into \(d\) ancestry chains within origin groups.
+Suppose one chain contains \(n\) marked rows and the
+other chains together contain \(m=k-n\). Then
+\[
+ L\le 2^m\left(1+\frac{n}{m+1}\right)^{m+1}
+             \bigl(F+M+\log(6d)\bigr),
+ \qquad L=\max_{q\in C}e_q\log q.
+\]
+There need not be a dominant directed cycle in \(C\).
+
+Run the preceding deletion procedure after removing all
+unmarked internal supply initially. Thus the initial external
+input weight is \(F+M\). Fix the target \(q\) and delete a
+smallest remaining internal supplier in its current component
+at each step. To obtain the cut bound on its size, use the
+lowest current internal supplier of each active chain to
+cover all retained rows by at most \(d\) ancestry paths.
+This replaces \(k\) by \(d\) in the reciprocal-gap estimate.
+The component of \(q\) can only shrink. Its
+remaining eligible physical suppliers are consequently a
+shrinking set, so deletion sizes are nondecreasing. All
+previously deleted suppliers on the same ancestry chain as
+the current supplier \(x\) lie below \(x\).
+
+Let \(h\) be the original marked internal weight of \(x\)
+and \(\sigma\) the sum of deleted weights in its chain.
+If a row \(y\) has simple child \(z\) and marked transfer
+factor \(d_y\), then \(y+1\ge 2d_yz\), so \(y\ge d_yz\).
+At the bottom use \(y\ge d_y\). Packing the marked factors
+on the path below and including \(x\) gives
+\(\log x\ge h+\sigma\). On deleting \(x\), all its still
+present marked contributions to \(C\) are deleted at once.
+The preceding cut bound therefore gives
+\[
+ h\le K+W-\sigma,\qquad K=F+M+\log(6d),
+\]
+with \(W\) now counting only deletions of marked rows.
+Along a run of \(\ell\) deletions on the same chain, \(W-\sigma\)
+stays constant, so \(K+W\) grows by at most \(1+\ell\).
+Other steps each grow it by at most 2. There are at most
+\(m\) other steps, hence at most \(m+1\) runs on the chosen
+chain, with lengths summing to at most \(n\). Arithmetic
+geometric mean, padding with zero lengths, bounds the
+product of their growth factors by
+\((1+n/(m+1))^{m+1}\). At stopping, the target log size
+is at most \(F+M+W\), proving the claim.
+
+Another bound uses only the number \(d\) of chains.
+Write \(A_t=K+W_t\) after \(t\) deletions. The accumulated
+weight in a chain immediately after it is updated is at most
+the preceding value of \(A_t\). The last updates in distinct
+chains occurred at distinct times. Since \(A_t\) is
+nondecreasing, \(A_t/K\le f_d(t)\), where \(f_d(t)=0\) for
+\(t<0\) and
+\[
+ f_d(t)=1+\sum_{i=1}^{d} f_d(t-i)\qquad(t\ge0).
+\]
+In particular \(f_1(t)=t+1\), and \(f_2(t)=\mathrm{Fib}_{t+3}-1\),
+with \(\mathrm{Fib}_0=0,\ \mathrm{Fib}_1=1\).
+For fixed \(d\ge2\), \(f_d(t)=O_d(\lambda_d^t)\), where
+\(\lambda_d\in(1,2)\) solves
+\(\lambda_d^d=\sum_{i=0}^{d-1}\lambda_d^i\). Adding
+\(1/(d-1)\) makes the recursion homogeneous, and its
+initial values are bounded by a multiple of \(\lambda_d^t\).
+
+Let \(b\) be the total residual dyadic cost. Here \(k\le b\)
+and \(F\le\log D_{2^a}<b\log 2\). If \(M\) is polynomially
+bounded in \(b\), a bounded \(m\) gives \(L\) polynomial
+in \(b\). More generally \(m=o(b)\) gives \(\log L=o(b)\)
+when \(b\) tends to infinity, because
+\((m+1)\log(1+b/(m+1))=o(b)\).
+The [cycle calculation](erdos1052-cycle-chains.md) gives
+an alternative proof when the chosen transfers follow a
+directed cycle.
+
+### Deletion by bands of supplier height
+
+Alternatively, partition the logarithmic heights of the
+marked suppliers into bands \([U_j,\rho U_j)\), with
+\(\rho>1\) and \(U_j=\rho^j\). In each occupied band let
+\(d_j\) be the number of ancestry chains in a partition
+of its suppliers. Then with \(K'=F+M+\log(6k)\),
+\[
+ L\le K'\prod_j(1+\rho d_j).
+\]
+At each step choose the band containing the smallest
+current internal supplier in the component of \(q\).
+Delete all remaining marked transfers in that band
+throughout the original \(C\). The cut bound puts the
+logarithmic height of the chosen smallest supplier at
+most \(K'+W\), and hence all suppliers in that band at
+most \(\rho(K'+W)\). Along any one ancestry chain the
+product of all its marked transfer factors is at most
+the largest row of the chain, by the packing inequality
+above. Deleting the band therefore adds at most
+\(\rho d_j(K'+W)\) to \(W\). Each band is deleted at
+most once, which gives the product bound at stopping.
 
 ### The budget identity for a component
 
