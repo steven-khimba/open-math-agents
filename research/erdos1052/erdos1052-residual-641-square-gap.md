@@ -280,4 +280,19 @@ This procedure excludes 19 of the 31 pairs with initial simple
 
 The remaining second simple rows are 29, 37, 41 and 61. Each of
 these cases requires \(3^2\), and the cases 29 and 37 also require
-\(7^2\).
+\(7^2\). For 61, the simple row 13 supplies one factor of 5, so
+the repeated base 5 is mandatory. Applying the same abundance cap
+with exponent floor four excludes all exponents of 5 above three.
+The ordered replay for \(5^3\) excludes that exponent in 15 states,
+with largest next-value bound 1,134. Thus the remaining case with
+second simple row 61 requires \(5^2\).
+
+In each of the four remaining cases, the exponent on 641 differs
+from three. The odd successor of \(641^3\) contains \(3^2\) and 13,
+so for second simple row 29 or 41 it would overfill 3, and for
+61 it would overfill 13 after incorporating \(5^2\). By divisibility
+of odd successors, these three cases exclude every odd multiple of
+three as the exponent on 641. With second simple row 37, the ordered
+replay with \(641^3\) takes 80 states and largest bound 63,167.
+With this second simple row, odd multiples of nine are also excluded
+by \(v_3(641^e+1)=1+v_3(e)\) for odd \(e\), since 3 has exponent two.

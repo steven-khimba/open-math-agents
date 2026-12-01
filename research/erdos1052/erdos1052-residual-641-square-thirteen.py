@@ -123,8 +123,35 @@ def verify():
         assert result == expected, (second, result)
         print(f'Excluded pair (13, {second}) in {result[0]:,} states (largest bound {result[1]:,}).')
     assert tuple(survivors) == (29, 37, 41, 61)
+    verify_open_pair_cuts(survivors, primes, factor, search)
     print('Remaining second simple rows:', ', '.join(map(str, survivors)))
     return survivors
+
+
+def verify_open_pair_cuts(survivors, primes, factor, search):
+    occupied, floors = survivors[61]
+    incoming = TWO_SIMPLE['incoming_for'](occupied, factor)
+    assert 5 not in occupied and incoming[5] == 1
+    target = TARGET / prod(ABUNDANCE(p**e) for p, e in occupied.items())
+    modulus = prod(p for p in (3, 5, 13) if p in occupied and incoming[p] == occupied[p])
+    assert remaining_upper(19 - len(occupied), primes, incoming, occupied,
+                           floors | {5: 4}, modulus) < target
+    result = search(occupied | {5: 3}, floors, factor, first_exponent)
+    assert result == (15, 1134), result
+    survivors[61] = occupied | {5: 2}, floors
+    print('Pair (13, 61) requires 5 squared. The exponent-three replay took 15 states.')
+
+    # For every odd multiple of three the odd successor of 641 cubed divides
+    # the odd successor of the actual 641 power. These three ledgers overflow.
+    assert factor((SEED**3 + 1) // 2) == {3: 2, 13: 1, 67: 1, 107: 1, 157: 1}
+    for second, excess_prime in ((29, 3), (41, 3), (61, 13)):
+        occupied, _ = survivors[second]
+        incoming = TWO_SIMPLE['incoming_for'](occupied | {SEED: 3}, factor)
+        assert incoming[excess_prime] > occupied[excess_prime]
+    occupied, floors = survivors[37]
+    result = search(occupied | {SEED: 3}, floors, factor, first_exponent)
+    assert result == (80, 63_167), result
+    print('Pair (13, 37) excludes 641 cubed in 80 states.')
 
 
 if __name__ == '__main__':
