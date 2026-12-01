@@ -79,7 +79,7 @@ def verify(transfer, terminal_cap, state_limit, target=None, upper=None):
                         if upper is not None and abundance >= upper:
                             successor *= 2
                             continue
-                        if uniform and abundance >= target:
+                        if (uniform or upper is not None) and abundance >= target:
                             raise AssertionError(f"Abundance cap reached at {p}: {abundance}")
                         if abundance < target:
                             next_roots = (*retained, p)
@@ -91,7 +91,7 @@ def verify(transfer, terminal_cap, state_limit, target=None, upper=None):
     return visited, greatest_horizon
 
 
-def verify_mantissa_gaps(maximum_exponent, state_limit):
+def verify_mantissa_gaps(maximum_exponent, state_limit, *, terminal_cap=2, bounded_return=False):
     resolution = 1 << 80
     visited = 0
     greatest_horizon = 0
@@ -102,7 +102,8 @@ def verify_mantissa_gaps(maximum_exponent, state_limit):
         lower = Fraction(grid - 1, resolution)
         upper = Fraction(grid + 2, resolution)
         try:
-            count, horizon = verify(None, 2, state_limit, lower, upper)
+            count, horizon = verify(transfer if bounded_return else None, terminal_cap,
+                                    state_limit, lower, upper)
         except (RuntimeError, AssertionError) as error:
             raise RuntimeError(f"Mantissa gap failed for exponent {exponent}") from error
         visited += count
@@ -125,7 +126,20 @@ def main():
                       help="Check the fixed gaps with two terminals and any 3-adic return")
     mode.add_argument("--three-power-mantissa-gaps", type=int, metavar="EXPONENT",
                       help="Check two-terminal gaps at mantissas up to this exponent")
+    mode.add_argument("--three-terminal-mantissa-gaps", action="store_true",
+                      help="Check bounded 3-adic return for three terminals through exponent 12")
+    mode.add_argument("--pure-cross-layer-gap", action="store_true",
+                      help="Check the two-terminal gap around 4/3 for a pure cross layer")
     args = parser.parse_args()
+    if args.three_terminal_mantissa_gaps:
+        count, horizon = verify_mantissa_gaps(12, args.state_limit, terminal_cap=3, bounded_return=True)
+        print(f"Three-terminal mantissa gaps through exponent 12: {count:,} states, horizon {horizon:,}")
+        return
+    if args.pure_cross_layer_gap:
+        center, width = Fraction(4, 3), Fraction(1, 1 << 80)
+        count, horizon = verify(None, 2, args.state_limit, center - width, center + width)
+        print(f"Two-terminal gap at 4/3: {count:,} states, horizon {horizon:,}")
+        return
     if args.uniform_two_terminal_gaps:
         for start, stop in TWO_TERMINAL_GAPS:
             lower, upper = Fraction(start, 1000), Fraction(stop, 1000)

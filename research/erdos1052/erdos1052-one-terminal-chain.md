@@ -430,6 +430,78 @@ eventually pure, which is impossible by the
 binary-periodicity argument. The finite prefix
 tree then gives a gap on both sides of \(V\).
 
+### An explicit one-terminal bound uniform in the transfer
+
+Suppose the binary forest is unary from terminal \(p_0\) up to seed
+root \(p_N\), with \(p_0+1=2^{b_0}c_0\) and direct seed factor \(D_0\),
+so \(D_0p_N=2^a+1\). Write
+\(p_{i+1}+1=2^{b_{i+1}}c_{i+1}p_i\) and
+\(B_i=2^{S_i}G_i\) for the product of multipliers through node \(i\),
+excluding \(p_0+1\). The odd valuation balance gives \(D=D_0c_0G_N\).
+With \(j=\lfloor\log_2D\rfloor\), \(T=D/2^j\) and
+\(R=(p_0+1)/T\), telescoping the abundance gives
+\[
+ B_NR=\frac{2^a}{D_0},\qquad a=j+b_0+S_N.
+\]
+Set \(e_i=p_i-B_iR\). The exact recurrence is
+\[
+ e_N=1/D_0,\qquad e_{i+1}=2^{b_{i+1}}c_{i+1}e_i-1.
+\]
+Reading backwards shows that \(0<e_i\le1\). Its reduced denominator
+is exactly \(d_i=D/(c_0G_i)\), with odd numerator since \(j\ge1\).
+In particular \(e_i<1\) whenever \(d_i>1\), and every charged edge
+shrinks the denominator by a factor at least 3. If \(D_0=1\) and
+\(a\ge4\), the prime \(2^a+1\) has \(a\) a power of two. It cannot
+end with a cost-one pure edge, whose child \(2^{a-1}+1\) would then
+be composite. Since \(e_i=1\) forces all its subsequent edges to be
+pure and of cost one, in these large cases every pure stretch has
+nontrivial denominator. Any charged edge has multiplier at most
+\(2d_i\), because \(e_i\ge1/d_i\) and \(e_{i+1}+1\le2\).
+
+On a pure stretch of denominator \(d\), write \(e_i=n/d\) with
+\(0<n<d\) odd. The cost is the first \(b\) for which \(2^bn>d\): the
+next numerator \(2^bn-d\) must lie in \((0,d)\). These are the odd
+representatives on the multiplication-by-2 cycle modulo \(d\). One
+cycle takes \(L=\operatorname{ord}_d(2)\) dyadic bits. It acts on the
+actual primes by \(p\mapsto2^Lp-e_i(2^L-1)\). If the largest prime
+\(r\mid d\) is non-Wieferich, then \(v_r(2^L-1)=v_r(d)\): the orders
+at powers of smaller primes have no factor \(r\), while the order at
+\(r^{v_r(d)}\) has \(r\)-valuation \(v_r(d)-1\). Thus the cycle
+translates nontrivially modulo \(r\). The actual primes are simple
+and cannot equal this repeated base. The stretch has fewer than
+\(rL\le d^2\) dyadic bits, including the last partial cycle.
+
+For \(a\ge\log_2(2D)\), the binary abundance is at least
+\((1+1/D)/(1+1/(2D))=1+1/(2D+1)\). The unary-tail bound gives
+\(p_0\le4D+3\), hence \(b_0=O(\log D)\). If all prime divisors of
+\(D\) are non-Wieferich, the pure-stretch costs sum to at most
+\(D^2(1+1/9+1/9^2+\cdots)=(9/8)D^2\). The charged costs contribute
+at most \(\lfloor\log_3 D\rfloor\log_2(2D)\). Therefore
+\(a=O(D^2)\) uniformly in \(D\) in this branch, or
+\(D\gg\sqrt a\). If the non-Wieferich support lies below a fixed
+\(r_{\max}\), each stretch costs at most \(r_{\max}d\) and the
+successive denominators sum to at most \(3D/2\), giving a linear
+bound in \(D\) up to \(O((\log D)^2)\) overhead. For \(D=3^u\),
+translation modulo 3 allows fewer than two full periods in each
+pure stretch, since the starting residue also avoids zero.
+Its period has \(L=2d/3\), so the total pure cost is at most
+\(2D\) and \(a\le2D+O((\log D)^2)\). The same arguments work
+whenever the indicated affine translation is available at an
+active repeated prime in each cycle.
+
+There is an unconditional explicit bound as well. Reduce the affine
+cycle modulo the starting simple prime \(p\) of the stretch. It is
+a permutation, so within \(p\) cycles it would revisit zero,
+which is impossible for a later larger prime. The stretch has fewer
+than \(pL\le pD\) dyadic bits. Starting from \(x_0=4D+3\), define
+\(x_{i+1}=2D x_i 2^{D(x_i+1)}\). Each pure stretch followed by a
+charged edge takes a prime at most \(x_i\) to one at most \(x_{i+1}\);
+the same upper bound also covers the final pure stretch. With
+\(c=\lfloor\log_3D\rfloor\) we obtain \(2^a+1\le D x_{c+1}\).
+For the omitted small exponents, \(a<\log_2(2D)\) or \(a<4\).
+This gives a finite bound directly from \(D\), including Wieferich
+support.
+
 ### A uniform bound from the divisor layers
 
 Write \(a=km\) with \(k\) a power of two and \(m\) odd.
