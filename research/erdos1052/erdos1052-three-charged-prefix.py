@@ -13,6 +13,7 @@ COUPLED = run_path(str(HERE / 'erdos1052-three-root-coupled.py'))
 CHARGED = run_path(str(HERE / 'erdos1052-charged-two-root-prefix.py'))
 PRIMES = COUPLED['PRIMES']
 NONZERO = tuple((1 << prime) - 2 for prime in PRIMES)
+CERTIFICATES = ((17, 136, 12420), (289, 150, 91347))
 members = COUPLED['members']
 multiply_masks = COUPLED['multiply_masks']
 divisors = CHARGED['divisors']
@@ -149,9 +150,10 @@ def verify():
     arm = extend(extend(root, 2, 17), 4, 1)
     assert arm.shift == 341
     assert all(endpoint_mask(arm, i, p) == 1 << (14347 % p) for i, p in enumerate(PRIMES))
-    precision, peak = verify_case(4, 17, 136)
-    assert (precision, peak) == (136, 12420)
-    print(f'Seed 17, odd multiplier budget 17: rejected at {precision} bits (peak {peak:,} states).')
+    for budget, precision, peak in CERTIFICATES:
+        assert verify_case(4, budget, precision) == (precision, peak)
+        print(f'Seed 17, odd multiplier budget {budget}: '
+              f'rejected at {precision} bits (peak {peak:,} states).', flush=True)
 
 
 if __name__ == '__main__':

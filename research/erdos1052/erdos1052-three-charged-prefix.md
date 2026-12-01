@@ -3,14 +3,15 @@
 Fix three positive odd anchors. Each path takes prime values above
 its anchor and follows steps \(x\mapsto2^u m x-1\), with \(u\ge1\)
 and positive odd \(m\). Suppose the product of the odd step
-multipliers over all three paths divides 17. Then there are only
+multipliers over all three paths divides 289. Then there are only
 finitely many solutions of
 \[
 17 P_1P_2P_3=2^a+1
 \]
 with endpoints of these paths. In particular there are only finitely
-many unitary perfect numbers at binary transfer 289 with at most
-three unary seed arms, allowing repeated outputs on interior rows.
+many unitary perfect numbers at binary transfers 289 and 4,913 with
+at most three unary seed arms, allowing repeated outputs on interior
+rows.
 
 ## The weighted residue sieve
 
@@ -64,22 +65,27 @@ subject to the total budget, leaving some budget available for
 unseen edges if needed.
 
 The [exact replay](erdos1052-three-charged-prefix.py) uses the
-auxiliary primes through 43. It rejects the case of budget 17 at
-136 bits, with a peak of 12,420 states. Run
+auxiliary primes through 43. Run
 `python3 erdos1052-three-charged-prefix.py` in this directory.
 
-## Application to binary transfer 289
+| Odd step budget | First zero precision | Peak states |
+| ---: | ---: | ---: |
+| 17 | 136 | 12,420 |
+| 289 | 150 | 91,347 |
 
-At total transfer 289 the binary simple abundance is
-\((289/256)/(1+2^{-a})<4/3\). The binary group cannot supply 3,
+## Application to binary transfers 289 and 4,913
+
+At total transfer \(T=289\) or \(T=4913\), the binary simple
+abundance is \((T/2^{\lfloor\log_2 T\rfloor})/(1+2^{-a})<4/3\).
+The binary group cannot supply 3,
 because it would be a simple row and its abundance alone would
 reach \(4/3\). Thus \(a\) is even and every simple seed root is
 \(1\bmod3\). The direct repeated part \(D_0\) of \(2^a+1\) is
-then \(2\bmod3\), hence nontrivial. It can only be 17 or 289.
+then \(2\bmod3\), hence a nontrivial power of 17.
 
 In the three-arm case each arm is a charged path from anchor 1,
 including the terminal's odd output as the first multiplier if
-needed. The total odd step multiplier divides \(289/D_0\).
+needed. The total odd step multiplier divides \(T/D_0\).
 An infinite family must have \(D_0\) times the product of bounded
 roots equal to the first Fermat factor 17, by the charged layer
 count and the order of 2 modulo 17. Therefore it requires
