@@ -234,3 +234,30 @@ starting from the fixed odd anchor \(Y\), so the charged single-root
 theorem bounds \(a\). This perfect-power argument allows any
 fixed transfer and does not require the transfer primes to be
 non-Wieferich.
+
+For three children, one can also take \(t\) prime if some prime
+\(q\mid u\) has even order for 2. In this case the two-factor split
+still has a factor containing only one child copy. The first factor
+is ruled out as above. For the other, fix \(E\mid d\) and consider
+\[
+ EP=Q=\frac{X^t+u^t}{X+u},\qquad X=2^B,
+\]
+with \(B\to\infty\). This quotient is asymptotic to
+\(2^{(t-1)B}\). Apply the
+[single-root layer argument](erdos1052-charged-layer-count.md#a-single-root-cannot-absorb-a-growing-layer)
+up to the point where it leaves the exceptional anchor 1. Its
+normalised rational-limit argument depends only on the indicated
+asymptotic, and shows that the path must be pure from anchor 1,
+\(E=1\), and its total cost is \((t-1)B\) on a subsequence.
+
+The exact shift \(X^{t-1}-Q\) has first two base-\(X\) digits
+\(u-1\) and \(X-u^2\) for sufficiently large \(X\), by the
+alternating geometric expansion. The first bit of the second
+block is therefore a marker at forward cost \(B+1\). Its vertex
+is \(2^{B+1}-(2u-1)\), since the first block and this first bit give
+shift prefix \(2(u-1)+1\). It is followed by \(B-O_u(1)\)
+unit steps from the leading ones of \(X-u^2\). Modulo \(q\), its
+shifted value \(p-1\) is \(2^{B+1}\). Unit steps double this
+residue, and an even order of 2 makes one of those residues
+\(-1\), producing a multiple of \(q\) beyond \(q\). This
+contradiction eliminates the remaining singleton factor.
