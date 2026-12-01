@@ -95,9 +95,9 @@ To see the weight without factoring large numbers, `19+1=4*5` and
 `W_3(87211)=3`. The replay checks every factor and primality needed.
 
 If `a` is an odd multiple of 27, `2^27+1` divides `2^a+1`, giving
-`W_3(2^a+1)>=8`, contrary to the required value five. This one
-progression includes the previously noted classes `a=81,243,405 mod
-486`.
+`W_3(2^a+1)>=8`, contrary to the required value five. Thus any odd
+surviving exponent has `v3(a)<=2`. This one progression includes the
+previously noted classes `a=81,243,405 mod 486`.
 
 ## Limitation
 
