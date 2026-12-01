@@ -1,7 +1,7 @@
 """Replay normalized abundance restrictions on pure negative binary layers."""
 
 from fractions import Fraction
-from functools import cache
+from functools import cache, lru_cache
 from itertools import combinations
 from math import isqrt, prod
 from pathlib import Path
@@ -98,21 +98,28 @@ def verify_larger_dyadic_part(k, horizon, small_primes):
     """Exclude the single residue left after the modulus-1260 screen."""
     binary_index = 315 * k
     period = 2 * binary_index
-    unit = 1 << horizon
     fermat_number = (1 << k) + 1
-    moduli = tuple(p for p in small_primes if pow(2, period, p) == 1) + (fermat_number,)
+    small_moduli = tuple(p for p in small_primes if pow(2, period, p) == 1)
+    moduli = (*small_moduli, fermat_number)
     assert k >= 16 and k & (k - 1) == 0
-    assert horizon % 2 == 0 and binary_index >= horizon + 3
+    assert horizon % 2 == 0 and horizon < 3 * k and binary_index >= horizon + 3
     assert all(1 < p < 1 << binary_index and p % 2 for p in moduli)
     assert all(pow(2, period, p) == 1 for p in moduli)
-    residues = [tuple(pow(2, binary_index, p) for p in moduli)]
+    residues = [tuple(pow(2, binary_index, p) for p in small_moduli)]
     for _ in range(horizon):
-        residues.append(tuple(2 * r % p for r, p in zip(residues[-1], moduli)))
+        residues.append(tuple(2 * r % p for r, p in zip(residues[-1], small_moduli)))
+    fermat_mask = (1 << k) - 1
 
-    @cache
+    @lru_cache(maxsize=16384)
     def allowed(exponent, offset):
-        return all((r - offset) % p not in (0, p - 1)
-                   for r, p in zip(residues[exponent], moduli))
+        if any((r - offset) % p in (0, p - 1)
+               for r, p in zip(residues[exponent], small_moduli)):
+            return False
+        # Modulo 2^k+1, 2^B is -1 and the k-bit digits have alternating signs.
+        block, inner = divmod(exponent, k)
+        residue = (1 << inner) * (-1 if block % 2 == 0 else 1)
+        folded = (offset & fermat_mask) - ((offset >> k) & fermat_mask) + (offset >> (2 * k))
+        return (residue - folded) % fermat_number not in (0, fermat_number - 1)
 
     def advance(exponent, endpoint):
         last, offset = endpoint
@@ -123,47 +130,32 @@ def verify_larger_dyadic_part(k, horizon, small_primes):
                 return exponent, offset
         return None
 
-    known_upper = {}
-
-    def path_upper(first, endpoint):
-        """Upper bound an individual path's remaining weight, including its tail."""
-        trail = []
-        key = first, endpoint
-        while key not in known_upper:
-            exponent, last_vertex = key
-            first_odd_step = exponent + (last_vertex[0] - exponent + 1) % 2
-            for candidate in range(first_odd_step, horizon + 1, 2):
-                successor = advance(candidate, last_vertex)
+    def path_upper(first, endpoint, cutoff):
+        """Upper bound a path's remaining weight in units of 2^-cutoff."""
+        weight = 1  # Geometric tail beyond the cutoff.
+        while first <= cutoff:
+            first_odd_step = first + (endpoint[0] - first + 1) % 2
+            for exponent in range(first_odd_step, cutoff + 1, 2):
+                successor = advance(exponent, endpoint)
                 if successor is not None:
-                    # Later first steps are at least two exponents higher.
-                    trail.append((key, unit >> candidate))
-                    key = candidate + 1, successor
+                    # Any later first step is at least two scales later.
+                    weight += 1 << (cutoff - exponent)
+                    first, endpoint = exponent + 1, successor
                     break
             else:
-                known_upper[key] = 1
                 break
-        total = known_upper[key]
-        for key, weight in reversed(trail):
-            total += weight
-            known_upper[key] = total
-        return total
+        return weight
 
     terminals = {
         e for e in range(3, horizon + 1, 2)
         if all((binary_index + e) % p for p in EXPONENT_MODULI) and allowed(e, 1)
     }
-    unborn_upper = [0] * (horizon + 2)
-    for e in range(horizon, 2, -1):
-        unborn_upper[e] = unborn_upper[e + 1]
-        if e in terminals:
-            # A full unary path through the cutoff and its geometric
-            # tail give two units of terminal weight.
-            unborn_upper[e] += 2 * (unit >> e)
 
-    pending = [(3, 3 * (unit // 4), ((2, 3),))]
+    # The integer deficit is 2^(e-1) times one minus the visible sum.
+    pending = [(3, 1, ((2, 3),))]
     visited = 0
     while pending:
-        e, weight, endpoints = pending.pop()
+        e, deficit, endpoints = pending.pop()
         visited += 1
         if len(endpoints) == 1 and e > 2 * k - 1:
             continue
@@ -172,40 +164,51 @@ def verify_larger_dyadic_part(k, horizon, small_primes):
             second = last - offset.bit_length() + 1
             if e > second + max(8, 1 + 4 * (second - 1) // 315):
                 continue
-            # In the absence of the third terminal the first two
-            # stems occupy each scale from one through e - 2 once.
-            # The offset bits give the scales each unary stem has used.
+            # Until the third terminal the first two stems occupy each
+            # scale through e-2, as encoded by the endpoint offset bits.
             left, right = (offset << (e - 1 - last) for last, offset in endpoints)
             if ((left ^ right) >> 1) != (1 << (e - 2)) - 1:
                 continue
-        future = sum(path_upper(e, endpoint) for endpoint in endpoints) + unborn_upper[e]
-        # The unseen terminal tail is at most 4/3 units before normalization.
-        if weight + future + 1 < unit:
+        if len(endpoints) == 3 and k.bit_length() <= 15775:
+            last, offset = endpoints[2]
+            third = last - offset.bit_length() + 1
+            fourth_limit = third + max(83, 21 + 4 * (third + 1) // 315)
+            if e >= fourth_limit:
+                continue
+        if e > horizon:
+            assert deficit > len(endpoints) + 1, (k, horizon, deficit, len(endpoints))
             continue
-        assert e <= horizon, (k, horizon, weight, endpoints)
-        increment = unit >> e
+
+        cutoff = min(horizon, e + 24 + e % 2)
+        unseen = sum(2 << (cutoff - j) for j in range(e, cutoff + 1) if j in terminals)
+        tail = unseen + sum(path_upper(e, endpoint, cutoff) for endpoint in endpoints)
+        # The unseen terminal tail beyond this even cutoff is at most
+        # 4/3 units, so a deficit of tail+2 or more is impossible.
+        if tail + 1 < deficit << (cutoff - e + 1):
+            continue
+
+        next_deficit = 2 * deficit
         if len(endpoints) == 1:
-            # The second terminal starts precisely at the first
-            # missing scale of the compulsory stem.
+            # The second terminal starts precisely at the first missing
+            # scale of the compulsory stem.
             successor = advance(e, endpoints[0])
-            if weight + increment < unit:
-                if successor is not None and e < 2 * k - 1:
-                    pending.append((e + 1, weight + increment, (successor,)))
-                if e in terminals:
-                    pending.append((e + 1, weight + increment, (*endpoints, (e, 1))))
+            if successor is not None and e < 2 * k - 1:
+                pending.append((e + 1, next_deficit - 1, (successor,)))
+            if e in terminals:
+                pending.append((e + 1, next_deficit - 1, (*endpoints, (e, 1))))
             continue
-        choices = [(weight, ())]
+        choices = [(next_deficit, ())]
         for endpoint in endpoints:
             successor = advance(e, endpoint)
-            stay = [(total, updated + (endpoint,)) for total, updated in choices]
+            stay = [(remaining, updated + (endpoint,)) for remaining, updated in choices]
             if successor is not None:
-                stay.extend((total + increment, updated + (successor,))
-                            for total, updated in choices if total + increment < unit)
+                stay.extend((remaining - 1, updated + (successor,))
+                            for remaining, updated in choices if remaining > 1)
             choices = stay
-        for total, updated in choices:
-            pending.append((e + 1, total, updated))
-            if e in terminals and total + increment < unit:
-                pending.append((e + 1, total + increment, updated + ((e, 1),)))
+        for remaining, updated in choices:
+            pending.append((e + 1, remaining, updated))
+            if e in terminals and remaining > 1:
+                pending.append((e + 1, remaining - 1, (*updated, (e, 1),)))
     return visited
 
 
@@ -299,7 +302,7 @@ def verify():
     small_primes = tuple(p for p in range(3, 2000, 2) if is_prime(p))
     larger_horizons = {
         16: 40, 32: 76, 64: 144, 128: 272, 256: 528,
-        512: 1040, 1024: 2064, 2048: 4112, 4096: 8208,
+        512: 1040, 1024: 2064, 2048: 4112, 4096: 8208, 8192: 16400,
     }
     for k, horizon in larger_horizons.items():
         states = verify_larger_dyadic_part(k, horizon, small_primes)

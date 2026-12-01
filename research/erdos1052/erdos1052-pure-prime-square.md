@@ -5,7 +5,7 @@ two and \(m\) odd. For a layer at an odd index \(d>1\), put
 \(b=d/\operatorname{rad}(d)\) and \(B=kb\). If its cyclotomic
 error is negative and it has no odd return, then \(315\mid b\)
 whenever \(4\mid k\). No such layer is pure for any power
-of two \(k\) from 4 through 4096. In particular every prime-power layer spends an
+of two \(k\) from 4 through 8192. In particular every prime-power layer spends an
 odd return when \(k\ge4\). These results allow any number
 of terminals.
 
@@ -219,7 +219,9 @@ third terminal is absent, its upper spacing bound limits
 the current scale. The first two stems must occupy each
 scale through two before the current one exactly once.
 Their unary offsets encode their occupied scales as bits,
-so the replay checks this occupancy directly.
+so the replay checks this occupancy directly. Once exactly three
+stems have begun, the [fourth-terminal spacing bound](#forcing-an-early-fourth-terminal)
+also limits the current scale whenever \(k<2^{15775}\).
 
 Let \(S\) be the current visible sum plus all of these integer
 upper bounds. For the even horizons used here, completely
@@ -229,6 +231,16 @@ unseen terminals add at most \(4/3\) units before the factor
 \((1-2/(3U))x/(x-1)<1-1/x\) for \(x\ge 8U\).
 The verifier checks this size condition and the modular
 periods before searching.
+
+At each search step the same inequality applies at any even
+cutoff between the current scale and the final horizon. The
+verifier uses the nearest even cutoff at least 24 scales ahead,
+clipped at the final horizon. The integer deficit before scale
+\(e\) is \(2^{e-1}\) times one minus the visible weight.
+If scale \(e\) is added to \(c\) paths, the next deficit is
+exactly twice the old deficit minus \(c\). This arithmetic
+avoids carrying an integer with the width of the final horizon
+in the search state.
 
 The following rows exhaust with no surviving profile.
 
@@ -243,6 +255,7 @@ The following rows exhaust with no surviving profile.
 | 1024 | 2064 | 3,263 |
 | 2048 | 4112 | 6,674 |
 | 4096 | 8208 | 13,770 |
+| 8192 | 16400 | 28,481 |
 
 ## A second terminal close to the first
 
