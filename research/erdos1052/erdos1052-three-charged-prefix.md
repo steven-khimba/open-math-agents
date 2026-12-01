@@ -8,11 +8,10 @@ finitely many solutions of
 \[
 17 P_1P_2P_3=2^a+1
 \]
-with endpoints of these paths. In particular there are only finitely
-many unitary perfect numbers at binary transfers 289 and 4,913 with
-at most three unary seed arms, allowing repeated outputs on interior
-rows. The same conclusion holds at transfer 83,521 by combining the
-prefix result with an abundance gap.
+with endpoints of these paths. Combining the prefix result with
+abundance gaps also gives finiteness of unitary perfect numbers at
+each binary transfer \(17^e\) for \(2\le e\le7\) with at most three
+unary seed arms, allowing repeated outputs on interior rows.
 
 ## The weighted residue sieve
 
@@ -136,5 +135,34 @@ units below reverse bit 72. At most one growing root reduces to the
 charged single-root result.
 For 83,521 it covers every solution with at most three unary seed
 arms: its mantissa is below \(4/3\), so the no-simple-3 argument
-above forces the direct part to be nontrivial. For the other three
-transfers the case with direct part one is not covered by this argument.
+above forces the direct part to be nontrivial.
+
+## The unit-direct cases for higher powers of 17
+
+For \(e=5,6,7\) the direct part can a priori be one. If \(a\) is
+even, the three-root product is \(2\bmod3\), and some seed root
+\(P\) is \(2\bmod3\). This root is \(1\bmod4\) because the order
+of 2 modulo \(P\) has two-part at least four. Thus its last step
+has cost one and is \(P=2\cdot17^j x-1\). Here \(x\equiv0\bmod3\),
+so \(x=3\): it cannot be the initial anchor 1. This root is
+bounded, since \(j\le e\). In an infinite family with three
+roots, the charged layer count makes it the fixed Fermat factor
+\(2^b+1\). For \(j>0\) this would give
+\(2^{b-1}\equiv-1\pmod{17}\) and hence \(b-1\equiv4\pmod8\),
+which is impossible for a power of two \(b\). Thus \(P=5\) and
+the simple rows 5 and 3 supply abundance \(8/5\), greater than
+the binary mantissa at each of these three transfers.
+
+If \(a\) is odd, seed root 3 is fixed and its successor has no
+odd output. The other two roots obey \(3PQ=2^a+1\). The replay
+checks the [weighted two-root verifier](erdos1052-charged-two-root-prefix.md)
+at seed 3 and budget \(17^5\), with zero states at 91 bits and
+peak 55,652. Thus the case \(e=5\) is excluded. For \(e=6,7\),
+the same certificate forces at least six units of 17 to appear
+before reverse bit 91 in the two growing arms. Deleting those
+charged rows and their simple ancestors has vanishing abundance
+cost and leaves at most \(e-6\) returns. The root 3 stays in that
+forest. The gaps in the table allow even the larger budget
+\(e-4\), and so exclude both cases. When there are at most two
+roots and the direct part is one, the same mod-3 arguments force
+a bounded root, leaving at most one growing charged path.

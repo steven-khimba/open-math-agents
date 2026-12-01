@@ -17,6 +17,9 @@ NONZERO = tuple((1 << prime) - 2 for prime in PRIMES)
 CERTIFICATES = ((17, 136, 12420), (289, 150, 91347))
 VISIBLE_GAPS = ((4, 12, 21, 13204), (5, 24, 321, 192217017),
                 (6, 52, 29933, 351329300450235), (7, 52, 12846, 17648940458130702))
+UNIT_DIRECT_BUDGET = 17**5
+UNIT_DIRECT_PRECISION = 91
+UNIT_DIRECT_PEAK = 55652
 members = COUPLED['members']
 multiply_masks = COUPLED['multiply_masks']
 divisors = CHARGED['divisors']
@@ -158,6 +161,7 @@ def verify():
         print(f'Seed 17, odd multiplier budget {budget}: '
               f'rejected at {precision} bits (peak {peak:,} states).', flush=True)
     verify_visible_gaps()
+    verify_unit_direct()
 
 
 def verify_visible_gaps():
@@ -172,6 +176,15 @@ def verify_visible_gaps():
         assert result == (states, horizon)
         print(f'Transfer {transfer}: rejected the remaining {exponent - 4} returns '
               f'in a gap of width 2^-{bits} ({states:,} states).', flush=True)
+
+
+def verify_unit_direct():
+    CHARGED['verify_case'](3, UNIT_DIRECT_BUDGET, UNIT_DIRECT_PRECISION, UNIT_DIRECT_PEAK)
+    print(f'Seed 3, odd step budget {UNIT_DIRECT_BUDGET}: '
+          f'rejected at {UNIT_DIRECT_PRECISION} bits (peak {UNIT_DIRECT_PEAK:,} states).', flush=True)
+    for exponent in (5, 6, 7):
+        transfer = 17**exponent
+        assert 5 * transfer < 8 * (1 << (transfer.bit_length() - 1))
 
 
 if __name__ == '__main__':
