@@ -105,16 +105,7 @@ def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
         if residue_bound and ((remaining.numerator >> rows) * remaining.denominator) % 4 == 3:
             # The odd successor product is 3 mod 4. Some row must be 5 mod 8,
             # so its base is 5 mod 8 and its repeated exponent is odd.
-            residue_floor = max(last + 1, 61**3)
-            for prime in (5, 13, 29, 37, 53):
-                if prime in forbidden:
-                    continue
-                exponent = max(3, floors.get(prime, 2), incoming[prime])
-                exponent += 1 - exponent % 2
-                value = prime**exponent
-                while value <= last:
-                    value *= prime**2
-                residue_floor = min(residue_floor, value)
+            residue_floor = ORDERED['least_five_mod_eight_row'](last, forbidden, incoming, floors)
             if any(p % 8 == 5 for p in starts):
                 row_floors[-1] = max(residue_floor, row_floors[-1])
             elif optional:

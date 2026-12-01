@@ -86,9 +86,44 @@ def bounded_successor_factors(value, known, new_places):
     return result
 
 
+def least_five_mod_eight_row(last, forbidden, incoming, floors):
+    lower_bound = max(last + 1, 61**3)
+    for prime in (5, 13, 29, 37, 53):
+        if prime in forbidden:
+            continue
+        exponent = max(3, floors.get(prime, 2), incoming[prime])
+        exponent += 1 - exponent % 2
+        value = prime**exponent
+        while value <= last:
+            value *= prime**2
+        lower_bound = min(lower_bound, value)
+    return lower_bound
+
+
+def visible_row_bounds(starts, last, occupied, incoming, exponent_floors, baseline_floor, missing_parity):
+    row_floors = {p: p**e for p, e in starts.items()}
+    if baseline_floor is None and not missing_parity:
+        return tuple(row_floors.values())
+    obligations = []
+    if baseline_floor is not None:
+        obligations.append((1, baseline_floor))
+    if missing_parity:
+        obligations.append((5, least_five_mod_eight_row(last, occupied, incoming, exponent_floors)))
+    optional_floors = []
+    for residue, floor in obligations:
+        matching = (p for p in row_floors if p % 8 == residue)
+        prime = max(matching, key=row_floors.__getitem__, default=None)
+        if prime is None:
+            optional_floors.append(floor)
+        else:
+            row_floors[prime] = max(row_floors[prime], floor)
+    return (*row_floors.values(), *optional_floors)
+
+
 def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_exponent'],
            relaxed_row=None, known_successor=None, anonymous_row=None, discrete_relaxation=False,
-           *, anonymous_minimum_prime=1, relaxed_return_floors=None):
+           *, anonymous_minimum_prime=1, relaxed_return_floors=None,
+           visible_one_mod_eight_floor=None, visible_parity=False):
     assert relaxed_row is not None or (known_successor is None and anonymous_row is None)
     assert not discrete_relaxation or (relaxed_row is not None and anonymous_row is None)
     assert anonymous_row is not None or anonymous_minimum_prime == 1
@@ -98,6 +133,12 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
         assert 0 < minimum_total <= relaxed_row[1] and 0 < first_return <= second_return
     supplied = TWO_SIMPLE['incoming_for'](fixed, factor) + (known_successor or Counter())
     target = TARGET / prod(ABUNDANCE(p**e) for p, e in fixed.items())
+    if visible_parity:
+        assert relaxed_row is None or relaxed_row[0] % 8 == 1
+        assert anonymous_row is None or anonymous_row[1] % 8 == 0
+        odd_numerator, remainder = divmod(target.numerator, 2**(19 - len(fixed)))
+        assert remainder == 0 and odd_numerator % 2 == target.denominator % 2 == 1
+        target_odd_parity = odd_numerator * target.denominator % 4 == 3
     ratio = Fraction(1)
     if relaxed_row is not None:
         # Consume this base's place, retaining only certified outgoing
@@ -117,10 +158,14 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
     visits = largest_limit = 0
 
     def visit(remaining, width, last, occupied, incoming, chosen, numerator_primes, denominator_primes,
-              anonymous_prime, ratio):
+              anonymous_prime, ratio, one_mod_eight_seen):
         nonlocal visits, largest_limit
         visits += 1
         missing_returns = (minimum_total - incoming[relaxed_row[0]] if relaxed_return_floors is not None else 0)
+        missing_baseline = visible_one_mod_eight_floor is not None and not one_mod_eight_seen
+        missing_parity = visible_parity and sum(value % 8 == 5 for value in chosen) % 2 != target_odd_parity
+        if missing_baseline + missing_parity > width:
+            return
         if width == 0 and missing_returns > 0:
             return
         if discrete_relaxation:
@@ -174,7 +219,11 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
         starts = {p: least_exponent(p) for p in mandatory}
         if None in starts.values():
             return
-        limit = ONE_SIMPLE['next_limit'](remaining, width, last, tuple(p**e for p, e in starts.items()))
+        row_floors = visible_row_bounds(starts, last, occupied, incoming, exponent_floors,
+                                       visible_one_mod_eight_floor if missing_baseline else None, missing_parity)
+        if len(row_floors) > width:
+            return
+        limit = ONE_SIMPLE['next_limit'](remaining, width, last, row_floors)
         largest_limit = max(largest_limit, limit)
         if missing_returns > 0:
             patterns = ((first_return,),) if missing_returns == 1 else ((second_return,), (first_return, first_return))
@@ -225,7 +274,9 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
                 visit(rest, width - 1, value, next_rows, extra, (*chosen, value),
                       {p for p in numerator_primes | {prime} if rest.numerator % p == 0},
                       {p for p in denominator_primes | successors.keys() if rest.denominator % p == 0},
-                      designation, ratio)
+                      designation, ratio, one_mod_eight_seen or (visible_one_mod_eight_floor is not None
+                                                                 and prime % 8 == 1
+                                                                 and value >= visible_one_mod_eight_floor))
 
         if relaxed_row is None and width <= 2:
             for value in tail_candidates(remaining, width, last, mandatory, numerator_primes | denominator_primes):
@@ -253,7 +304,7 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
     numerator_primes = set(factor(target.numerator)) if relaxed_row is None else set()
     denominator_primes = set(factor(target.denominator)) if relaxed_row is None else set()
     visit(target, 19 - len(fixed) - (anonymous_row is not None), 1, fixed, supplied, (),
-          numerator_primes, denominator_primes, None, ratio)
+          numerator_primes, denominator_primes, None, ratio, False)
     return visits, largest_limit
 
 
