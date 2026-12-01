@@ -320,6 +320,8 @@ def verify():
     next_109['verify']()
     cut_109 = run_path(str(directory / 'erdos1052-residual-65537-109-139021-simple.py'))
     cut_109['verify']()
+    leaf_109 = run_path(str(directory / 'erdos1052-residual-65537-109-139753-16349197.py'))
+    leaf_109['verify']()
 
 
 if __name__ == '__main__':

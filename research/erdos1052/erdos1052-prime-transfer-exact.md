@@ -195,7 +195,15 @@ whole 139021 branch. A
 [two-slot replay](erdos1052-residual-65537-109-caps.py)
 also excludes the later prefix
 \((3,5,7,13,109,157,139393,30072613)\) after checking 11,779
-prime powers. The wider 139393 branch remains open.
+prime powers. The
+[whole 139393 replay](erdos1052-residual-65537-109-139393.py)
+uses this exclusion and closes all continuations after 139393
+in 1,489,084 prefix states. A
+[separate abundance check](erdos1052-residual-65537-109-139753-16349197.py)
+excludes the later prefix ending in \((139753,16349197)\).
+The five compulsory bases there leave only one optional slot
+for the odd successor of 65537, and the resulting abundance
+cap is below the exact target.
 
 A [separate exponent check](erdos1052-residual-65537.py)
 excludes all odd exponents at 65537. In the 73 branch
