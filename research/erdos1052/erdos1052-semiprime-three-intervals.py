@@ -38,12 +38,17 @@ def next_with_charge(roots, charge, cutoff, horizon, pure_vertices, could_be_pri
 
 
 def verify_gap(lower, upper, pure_vertices, could_be_prime, *, base=3, budget=1, omit_three=False,
-               required_five=False):
+               required_prime=None):
     # The pure generator uses odd Mersenne exponents, so handle simple 3 here.
-    if required_five:
-        # With repeated base 3, simple 5 is first and spends one unit of return.
-        assert base == 3 and budget >= 1
-        stack = [(5, Fraction(6, 5), (5,), budget - 1)] if Fraction(6, 5) < upper else []
+    if required_prime is not None:
+        assert base == 3 and budget >= 1 and required_prime in (5, 7)
+        # With repeated base 3, the only possible simple row before 7 is 5.
+        if required_prime == 5:
+            prefixes = [(5, Fraction(6, 5), (5,), budget - 1)]
+        else:
+            prefixes = [(7, Fraction(8, 7), (7,), budget),
+                        (7, Fraction(48, 35), (5, 7), budget - 1)]
+        stack = [prefix for prefix in prefixes if prefix[1] < upper]
     else:
         stack = [(3, Fraction(1), (), budget)]
         if not omit_three and base != 3 and Fraction(4, 3) < upper:

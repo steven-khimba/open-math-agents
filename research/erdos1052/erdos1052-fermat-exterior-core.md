@@ -51,7 +51,7 @@ For example, with no exterior core the retained forest is pure and
 the [strict pure-forest gap](erdos1052-terminal-prime-bounds.md#a-strict-abundance-gap-for-pure-forests)
 already gives finiteness.
 
-## Excluding exterior core \(3^2\)
+## Excluding exterior cores \(3^2\) and \(3^3\)
 
 Suppose the only exterior repeated power is \(3^2\). The successor
 \(3^2+1=10\) supplies 5, which must be simple because it is outside
@@ -79,3 +79,14 @@ as \(t\) increases. The other term of (1) and the correction
 \(\log(1+2^{-b})\) together are below \(2^{-55}\). Therefore
 \(9/5-P\le(9/5)2^{-54}<2^{-52}\). In particular the exclusion holds
 for every \(b\ge2^{66}\).
+
+For exterior core \(3^3\), the successor \(3^3+1=28\) forces simple
+7. Its successor has no odd part, so it remains in the retained
+forest. There are exactly two possible prefixes through 7: \((7)\)
+or \((5,7)\). The former has abundance \(8/7\) and may still supply
+three copies of 3. The latter has abundance \(48/35\) and can supply
+two more copies of 3, since 5 already supplies one. The same replay
+starts from both prefixes and proves the gap
+\([27/14-2^{-52},27/14)\) in 107,015 states. Here \(A_E=28/27\),
+so the deletion bound gives the same explicit threshold: all
+\(b\ge2^{66}\) are excluded for exterior core \(3^3\) as well.
