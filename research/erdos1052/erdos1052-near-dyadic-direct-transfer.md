@@ -116,3 +116,35 @@ These conditions already exclude all-direct transfer at offsets
 A composite solution at any of these offsets would therefore require
 some repeated output to be supplied by a simple row of the binary
 forest.
+
+## Prime powers, including internal transfers
+
+At every fixed odd offset \(k>1\), there are only finitely many indices
+\(b\) at which \(D=2^b+k\) can be a prime-power transfer, allowing
+internal transfer and arbitrary branching. Suppose \(D=p^j\) with
+\(p\ne3\). For \(2^b\ge16k\), the binary group cannot supply 3,
+by the same abundance bound as for prime transfer. Thus \(a\) is
+even and every simple seed root is \(1\bmod3\). Putting
+\(c=2^{v_2(a)}\), the factor \(2^c+1\) of the seed is \(2\bmod3\).
+If \(p\) did not divide it, its prime factors would all be simple
+seed roots, a contradiction. It follows that the order of 2 modulo
+\(p\) is \(2c\), and in particular \(p\equiv1\pmod{2c}\).
+
+Although only part of the transfer may be direct, raising \(p\) to
+the power \(j\) still gives \(2c\mid D-1\). Consequently
+\(2c\le 2^{v_2(k-1)}\), bounding \(c\) in terms of \(k\). The
+possible primes \(p\mid 2^c+1\) then range over a finite set. Add
+\(p=3\) to that set to cover the exception. For each fixed \(p\)
+the equation \(p^j=2^b+k\) is the rational S-unit equation
+\(p^j/k-2^b/k=1\), with the fixed support of \(2pk\). Its finiteness
+follows from the [S-unit theorem](https://www.numdam.org/item/?id=CM_1984__53_2_225_0).
+
+At offsets 3, 5 and 7 the exclusion for \(b\ge7\) is elementary.
+For \(p=3\), offset 3 never gives a multiple of 3, and offsets 5
+and 7 have the wrong residue modulo 8 to be powers of 3. For
+\(p\ne3\), the even exponent \(a\) gives \(c\ge2\), hence
+\(p^j\equiv1\pmod4\), excluding offsets 3 and 7. At offset 5,
+\(p^j\equiv5\pmod8\) forces \(c=2\). The initial Fermat factor is
+then 5, so \(p=5\), whereas \(5\nmid2^b+5\). These three offsets
+therefore exclude prime-power transfers without any restriction
+on where the binary group supplies them.
