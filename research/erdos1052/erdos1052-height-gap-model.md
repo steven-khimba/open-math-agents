@@ -104,3 +104,75 @@ below, and positive selected charge persists at arbitrarily
 large row sizes. The construction leaves the unnamed odd
 columns open. A uniform positive abundance gap cannot follow
 from the stated partial balances alone.
+
+## An infinite system with exact odd balance and abundance two
+
+There is a countably infinite set of odd prime powers \(p^{e_p}\),
+with each base used at most once and every exponent finite, such
+that every odd successor factor belongs to its support, and
+\[
+ e_q=\sum_{p}v_q(p^{e_p}+1)\quad(q\text{ odd}),\qquad
+ \prod_p (1+p^{-e_p})=2.
+\]
+There is no binary origin in this system. It models what remains
+if a diagonal limit retains the full odd balance and the real
+abundance while the binary component escapes.
+
+Start with the four simple powers \(3,5,7,13\), of abundance
+\(128/65\). Maintain a finite set of assigned rows with fixed
+exponents. At an assigned base, incoming valuation so far must
+be at most its assigned exponent. Keep a queue of two types of
+obligation: assign a row at an unassigned successor prime, or fill
+a deficit at an assigned base. For a queued unassigned prime,
+record all the valuations supplied before its assignment. For
+each outstanding obligation there is only one entry in the queue.
+
+At each stage deal with the first obligation, if there is one.
+
+1. For an unassigned prime \(q\), choose an exponent \(e_q\)
+   at least its recorded incoming valuation, divisible by every
+   \(p-1\) for assigned bases \(p\), and as large as needed.
+   Its actual successor \(q^{e_q}+1\) supplies nothing to any
+   assigned odd base, since its residue there is 2. Add its new
+   successor factors to the queue and enqueue any deficit at \(q\).
+2. For a deficit \(j>0\) at an assigned base \(q\), choose a
+   fresh prime \(y\equiv q^j-1\bmod q^{j+1}\) and
+   \(y\equiv1\bmod p\) at every other assigned base \(p\).
+   The Chinese remainder theorem and Dirichlet's theorem give
+   arbitrarily large prime choices. Take \(y\) larger than
+   every assigned or queued base. Its successor fills precisely
+   the intended deficit among assigned columns. The prime \(y\)
+   has exponent one and zero incoming valuation so far. Enqueue
+   its deficit and all new odd factors of its successor.
+
+In either case choose the new row to consume less than one
+eighth of the current positive log gap to 2. Then add a finite
+batch of discretionary simple rows to consume between one half
+and three quarters of the remaining gap. To find the batch, take
+\(R\) above every assigned or queued base. The
+[fixed-\(R\) construction above](#all-receiving-bases-large-with-many-small-nonseed-factors-per-row)
+gives arbitrarily large independent sets of prime rows with charge
+at least \(1/40\), whose successors avoid all odd primes up to \(R\).
+Their log abundance is at least their charge. The initial gap
+\(\log(65/64)<1/40\) bounds all subsequent gaps, and each
+individual log contribution can be made smaller than one eighth
+of the current gap. Taking an initial segment of the batch that
+crosses half the gap gives the desired bound. Independence ensures
+that none of the batch successors supplies another batch base.
+The batch avoids all previously named columns, and its own bases
+were larger than every previously recorded factor. Assign those
+bases exponent one, enqueue their deficits, and record their
+successor factors as usual.
+
+The gap stays positive and decreases by at least a factor of two
+at each stage. The limiting real product is therefore 2.
+Every outstanding obligation eventually reaches the front,
+because a stage adds finitely many entries and new entries go to
+the back. The construction never oversupplies an assigned base.
+Consequently all incoming odd valuations are exact in the limit.
+
+This infinite system has infinite total dyadic cost. It need not
+arise as a limit of unitary perfect numbers, and it imposes no
+bound on the reciprocal mass of its high-exponent bases. Real
+abundance and exact odd balance alone therefore cannot rule out
+the relevant infinite limits.
