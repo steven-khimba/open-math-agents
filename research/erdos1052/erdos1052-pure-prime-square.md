@@ -200,6 +200,46 @@ below 50,000, and all 54 fail. For \(\ell=3,5\) the top seed
 factor has a prime divisor below \(x\), respectively 37 or 5,
 which is impossible in a pure layer.
 
+### A modular sieve for the pure top layer
+
+For fixed prime transfer the
+[negative-layer test](erdos1052-fork-and-layer-bounds.md#further-restrictions-at-prime-transfer)
+also requires \(4^{\ell+1}-3\) to be prime. A triple
+\((d,h,r)\) with prime \(d\), \(\operatorname{ord}_d(4)=h\),
+and \(4^{r+1}\equiv3\pmod d\) excludes \(\ell\equiv r\pmod h\).
+Indeed \(d\) divides \(4^{\ell+1}-3\) throughout that
+class, and the number exceeds \(d\) for \(\ell\ge629\)
+and every divisor in the table.
+
+| \(d\) | \(h\) | \(r\) | \(d\) | \(h\) | \(r\) |
+|---:|---:|---:|---:|---:|---:|
+| 23 | 11 | 3 | 359 | 179 | 123 |
+| 47 | 23 | 20 | 383 | 191 | 91 |
+| 59 | 29 | 24 | 431 | 43 | 27 |
+| 83 | 41 | 35 | 467 | 233 | 224 |
+| 107 | 53 | 34 | 479 | 239 | 131 |
+| 167 | 83 | 23 | 503 | 251 | 64 |
+| 179 | 89 | 53 | 563 | 281 | 264 |
+| 227 | 113 | 22 | 587 | 293 | 238 |
+| 263 | 131 | 106 | 719 | 359 | 111 |
+| 347 | 173 | 75 | 839 | 419 | 113 |
+
+For each row, primality of \(h\) and the congruence
+\(4^h\equiv1\pmod d\) give the asserted order, since
+\(4\not\equiv1\pmod d\). All the \(h\) are distinct and
+coprime to 630. The three primality conditions on
+\(\ell,2\ell+1,2\ell+3\) already forbid three residues
+modulo each \(h\). In every row \(r\) is distinct from
+these three residues. The Chinese remainder theorem
+therefore gives an exact fraction of excluded residue
+combinations within \(\ell\equiv629\pmod{630}\) after
+the three existing modular tests. The excluded fraction is
+\[
+  1-\prod_h\frac{h-4}{h-3}
+  =\frac{792883796835615264518155891}{2511627860719962461128622080}
+  \approx31.57\%.
+\]
+
 ## Every noninitial layer at \(k=1\) spends transfer
 
 The initial seed at \(k=1\) is 3. Either it supplies simple
