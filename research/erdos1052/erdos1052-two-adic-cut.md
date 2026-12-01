@@ -268,3 +268,75 @@ which may include bases at most \(Y\).
 Compressed valuation balance and dissipation alone admit arbitrarily large repeated powers at fixed transfer. Take \(D=3\), two bases \(3,5\) with powers \(3^e,5^f\), and cost one at each. Give base \(3\) one unit from the binary origin, send \(5^f\) along \(3\to5\), and send \(3^{e-1}\) along \(5\to3\). Choose \(e,f\) with \(1/2<5^f/3^e<2/3\). The row abundances from the compressed identities are then \(2\cdot5^f/3^e\) and \(2\cdot3^{e-1}/5^f\), each in \((1,2)\) with product \(4/3\). An irrational rotation by \(\log_3 5\), restricted to arithmetic progressions for \(e,f\), gives arbitrarily large pairs satisfying the same inequality.
 
 These pairs can satisfy the immediate support order tests \(e\equiv2\bmod4\), \(f\equiv1\bmod2\). For any fixed \(j\) they can also satisfy \(e\equiv2\bmod2^j\), \(f\equiv1\bmod2^j\). Then the odd successor identity modulo \(2^j\) agrees with that at \(3^2,5\), where it holds exactly. The normalized transition weights on the two directed edges have product \((e-1)/e\), so the spectral radius tends to one at fixed \(D\) and fixed graph size. Actual successor equalities exclude these growing pairs. Cost one leaves no simple descendants in either group, so the true local abundances tend to one. Any argument using a uniform gap for this normalized graph needs a constraint from the actual successors.
+
+## Width or outgoing transfer above a dyadic stratum
+
+Let \(S\) be any nonempty set of \(m\) odd bases of an actual
+unitary perfect number. Suppose all its bases are \(1\bmod2^K\),
+where \(K\ge2\), and all their exponents are at least \(b\ge1\).
+Let \(P\) be the product of all outside odd input factors
+entering these columns, including input from the binary origin,
+and let \(O\) be the product of all outgoing odd factors to the
+complement. Both products count the exact multiplicities.
+Then
+\[
+  2^m O > (2^{\min(m,K)}-1)\frac{2^{Kb}}{Z_b(m)},
+  \qquad
+  Z_b(m)=\sum_{j=1}^m j^{-b}.                         \tag{5}
+\]
+Thus a set of small widths in this stratum must send out a large
+odd product. For an outflow-closed set, such as a sink strongly
+connected component, \(O=1\). In that case \(m>K\), and
+\[
+ m>(b+1)K+\log_2(1-2^{-K})-\log_2 Z_b(m).              \tag{6}
+\]
+For \(b\ge2\) this implies \(m\ge(b+1)K-1\).
+For \(b\ge3\) it gives \(m\ge(b+1)K\).
+The case \(b=1\) has \(Z_1(m)\le1+\log m\).
+Every row in such a set costs one, so these lower bounds
+also constrain \(a+1\) for any closed set of the stated kind.
+
+To prove the bounds, observe that every row in the set costs
+one since its power is \(1\bmod4\). Cancel the internal factors
+using exact valuation balance. For the product of abundances
+\(A=\prod_{q\in S}(1+q^{-e_q})\), this gives \(A=2^mO/P\).
+Here \(1<A<2\), and \(P\equiv1\bmod2^K\) since all its prime
+factors are in \(S\). The positive integer
+\(\Delta=2^mO-P\) is therefore \(-1\bmod 2^{\min(m,K)}\).
+It follows that
+\[
+ \log A=-\log\left(1-\frac{\Delta}{2^mO}\right)
+   >\frac{\Delta}{2^mO}
+   \ge\frac{2^{\min(m,K)}-1}{2^mO}.
+\]
+Order the distinct bases increasingly. The \(j\)-th is at
+least \(1+j2^K\), so \(\log A\le2^{-Kb}Z_b(m)\), giving (5).
+When \(O=1\), the interval \(2^{m-1}<P<2^m\) and its residue
+exclude \(m\le K\). Substituting \(m>K\) yields (6).
+The integer bounds use \(Z_b(m)<1+1/(b-1)\) for \(b>1\).
+
+There is also a parity condition for closed sets. Let
+\(K=\min_{q\in S}v_2(q-1)\ge2\). Writing
+\(q=1+2^K r_q\), the normalised row factor is
+\[
+  \frac{q^{e_q}+1}{2q^{e_q}}
+      \equiv 1+2^{K-1}e_q r_q\pmod{2^K}.
+\]
+The product of these factors is \(1/P\equiv1\bmod2^K\)
+when the set is closed. Hence an even number of rows
+with \(v_2(q-1)=K\) may have odd exponent. A unique such
+row forces an edge leaving the set. More precisely, for
+an arbitrary cut in this stratum, \(O\) modulo \(2^K\)
+is \(1+2^{K-1}\sum_{q\in S}e_q r_q\).
+
+An odd modulus gives a related condition without assuming
+the rows cost one. If every base in an odd set \(S\) is
+\(1\bmod M\) for an odd \(M>1\), write \(c_q=v_2(q^{e_q}+1)\)
+and \(B=\sum_{q\in S}(c_q-1)\). The normalised row factors
+have product \(2^B O/P\). All of them and \(P\) are
+\(1\bmod M\), so \(O\equiv2^{-B}\bmod M\). In particular
+\(\operatorname{ord}_M(2)\mid B\) if the set is closed.
+If \(B>0\), this uses at least \(\operatorname{ord}_M(2)\)
+units of the global dyadic budget. The odd-modulus condition
+is automatic in a closed group consisting only of cost-one
+rows.
