@@ -259,7 +259,7 @@ The four remaining sorted endpoint triples modulo 128 are
 \[
 (1,1,77),\qquad (1,13,65),\qquad (13,97,97),\qquad (61,97,113).
 \]
-### Two complete exclusions using common exponent classes
+### Three complete exclusions using common exponent classes
 
 Use the common-exponent test even before the charge occurs.
 Each pure or weighted prefix restricts the possible residues
@@ -277,6 +277,7 @@ splitting off the first frozen arm as above.
 | --- | ---: | ---: | ---: | ---: |
 | \((1,1,77)\) | 54 bits | 118 | 394 by 96 bits | 110 by 72 bits |
 | \((1,13,65)\) | 71 bits | 876 | 3,397 by 102 bits | 830 by 91 bits |
+| \((13,97,97)\) | 88 bits | 2,201 | 7,884 by 122 bits | 1,870 by 104 bits |
 
 After applying the common-exponent test, the direct charges
 and held-arm charges supply the remaining cases.
@@ -285,8 +286,9 @@ and held-arm charges supply the remaining cases.
 | --- | ---: | ---: | ---: |
 | \((1,1,77)\) | 486 by 82 bits | 130 by 121 bits | 1,277 |
 | \((1,13,65)\) | 4,100 by 110 bits | 937 by 131 bits | 508 |
+| \((13,97,97)\) | 9,914 by 132 bits | 2,229 by 140 bits | 1,312 |
 
-The two classes \((13,97,97)\) and \((61,97,113)\) remain
-open for a charge at position 15 or later.
+Only \((61,97,113)\bmod128\) remains open for a charge at
+position 15 or later.
 
 Run `python3 erdos1052-seed-five-rotation.py` in this directory.
