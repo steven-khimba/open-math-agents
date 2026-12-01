@@ -5,7 +5,7 @@ binary group. The [exact replay](erdos1052-low-three-five-binary-phases.py)
 checks the finite arithmetic and abundance certificates below.
 
 - The binary closures at \(T=9\) have exactly the exponents
-  \(a=3,4,5,7,8\). For \(T=27\), an odd \(a\) must be prime.
+  \(a=3,4,5,7,8\). The transfer \(T=27\) is impossible.
 - The transfers \(5^7,5^{10},5^{13},5^{16},5^{19},5^{22},5^{25},5^{28}\)
   are impossible in all binary phases. At \(T=5^4\), the binary
   exponent must be \(22\). At \(T=5\), it must be 2 or 6.
@@ -15,6 +15,9 @@ checks the finite arithmetic and abundance certificates below.
 
 For the listed exponents, the residual odd components must still
 satisfy their balance equations.
+
+Run the verifier with `--deep` to include the final three-return
+gap at transfer 27.
 
 ## The complete binary closure at transfer nine
 
@@ -68,6 +71,70 @@ three copies directly and the path \(19\to5\) spends another.
 At \(a=25\), the seed prime 4051 supplies 1013 and its successor
 supplies \(13^2\), impossible for a simple prime. At \(a=49\),
 the seed prime 4363953127297 likewise supplies \(19^2\).
+
+## The complete exclusion at transfer 27
+
+If \(a=\ell\) is an odd prime at transfer 27, apart from
+\(\ell=3\) the noninitial layer returns two copies of 3. Its
+abundance is \((27/16)/(1+2^{-\ell})\). The search excludes
+\([(27/16)/(1+2^{-53}),27/16)\) with this two-copy budget in
+23,304 states, covering all \(\ell\ge53\). Among the smaller
+indices, 3, 5 and 7 give transfer nine. The other prime indices
+force at least three additional copies of 3, except index 47,
+where a square of the simple prime 7 is forced. The replay
+checks the following witnesses; arrows indicate forced simple
+children, with the three-copy charge counted across all shown
+vertices of each row.
+
+| Prime indices | Forced part of the forest |
+| --- | --- |
+| 11, 13 | Seed 683 or \(2731\to683\), then \(683\to19\to5\) |
+| 17, 19 | Seed 43691 or \(174763\to43691\), then \(43691\to11\) and \(43691\to331\to83\) |
+| 23 | \(2796203\to5419\to271\to17\) |
+| 29, 31 | Seed 3033169 or \(715827883\to3033169\), then \(3033169\to5\) and \(3033169\to43331\to23\) |
+| 37 | \(25781083\to920753\) |
+| 41, 43 | Seed 8831418697 or \(2932031007403\to8831418697\), then \(8831418697\to252283\to1069\to107\) |
+| 47 | Seed 165768537521 supplies \(7^2\) |
+
+At dyadic part 2, the
+[split-layer exclusion](erdos1052-three-five-split-layer-prices.md#the-small-prime-indices-at-powers-of-three)
+already covers transfer 27. At dyadic part 4 or 8, the initial
+layer spends exactly two copies, as in the transfer-nine table.
+The remaining copy forces \(m=\ell\) prime by the layer count.
+Its abundance is
+\[
+ \frac{(3/2)(1+2^{-k})}{1+2^{-k\ell}}.
+\]
+For \(k=4\), a one-return gap omitting simple 17 covers this
+value for every \(\ell\ge7\), in 768 states. At \(a=12\), seed
+241 supplies \(11^2\). At \(a=20\), the path from seed 61681
+through 30841 and 2203 supplies 19 and 29, both of which supply
+simple 5. For \(k=8\), the one-return gap omits simple 257, 43
+and 11 and covers every \(\ell\ge5\) in 1,458 states. At
+\(a=24\), the path \(673\to337\) forces \(13^2\).
+
+At dyadic part 16, the seed 65537 spends two copies of 3
+and supplies 11 and 331. The rows 11 and 83 each supply another
+copy, with 83 supplied by 331. At dyadic part 32, the seed
+641 spends a copy and supplies 107, which spends three more.
+
+For \(k\ge64\), the initial factor contains no 3. A pure
+initial forest has abundance at least \(32/17>27/16\).
+If it spends exactly two copies, its abundance is near \(9/8\)
+and the two-return gap applies, since that forest is below
+\(6/5\) and therefore omits simple 5. If it spends only one
+copy, there must be a noninitial prime-index layer. Spending
+one copy in that layer would make the product of its abundance
+and the initial abundance
+\((9/4)/(1+2^{-k\ell})>27/16\). The prime-index layer must
+instead spend both remaining copies, and its abundance is
+\((9/8)(1+2^{-k})/(1+2^{-k\ell})\). It too is below \(6/5\)
+and in the two-return gap omitting simple 5.
+
+The last possibility is three copies spent initially. Then
+\(m=1\) and the initial abundance \((27/16)/(1+2^{-k})\) lies
+in \([(27/16)/(1+2^{-64}),27/16)\). The three-return replay
+exhausts that interval in 1,655,729 states.
 
 ## Eight complete power-of-five transfer exclusions
 

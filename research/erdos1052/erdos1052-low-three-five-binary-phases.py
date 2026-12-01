@@ -1,5 +1,6 @@
 """Verify binary phase restrictions at low powers of three and five."""
 
+from argparse import ArgumentParser
 from fractions import Fraction
 from math import isqrt, prod
 from pathlib import Path
@@ -20,6 +21,7 @@ PRIME_CERTIFICATES = {
     4363953127297: (5, ((2, 7), (3, 1), (7, 2), (127, 1), (337, 1), (5419, 1))),
     18717738334417: (5, ((2, 4), (3, 2), (11, 1), (19, 1), (23, 1), (131, 1), (151, 1), (1367, 1))),
     11281292593: (5, ((2, 4), (3, 1), (163, 1), (1441883, 1))),
+    165768537521: (3, ((2, 4), (5, 1), (47, 1), (2887, 1), (15271, 1))),
 }
 
 
@@ -116,10 +118,121 @@ def verify_global_five(split):
     print(f'Powers of five excluded in every binary phase: {sorted(low - {1, 4})}.')
 
 
+def verify_twenty_seven(directory, deep):
+    helpers = run_path(str(directory / 'erdos1052-pure-forest-gap.py'))
+    capped_gap = run_path(str(directory / 'erdos1052-semiprime-three-intervals.py'))['verify_gap']
+    bound = Fraction(27, 16)
+    states, _ = capped_gap(
+        bound / (1 + Fraction(1, 2**53)), bound, helpers['next_vertices'],
+        helpers['could_be_prime'], base=3, budget=2, omit_three=True,
+    )
+    assert states == 23304
+
+    def seed_roots(indices, root):
+        assert root != 3 and prime(root)
+        assert all((pow(2, index, root) + 1) % root == 0 for index in indices)
+
+    def successors(parent, copies, *children):
+        assert all(child != 3 and prime(child) for child in children)
+        assert (parent + 1) % (3**copies * prod(children)) == 0
+
+    seed_roots((11,), 683)
+    seed_roots((13,), 2731)
+    successors(2731, 0, 683)
+    successors(683, 2, 19)
+    successors(19, 0, 5)
+    successors(5, 1)
+
+    seed_roots((17,), 43691)
+    seed_roots((19,), 174763)
+    successors(174763, 0, 43691)
+    successors(43691, 1, 11, 331)
+    successors(11, 1)
+    successors(331, 0, 83)
+    successors(83, 1)
+
+    seed_roots((23,), 2796203)
+    successors(2796203, 1, 5419)
+    successors(5419, 0, 271)
+    successors(271, 0, 17)
+    successors(17, 2)
+
+    seed_roots((29,), 3033169)
+    seed_roots((31,), 715827883)
+    successors(715827883, 0, 3033169)
+    successors(3033169, 0, 5, 43331)
+    successors(43331, 1, 23)
+    successors(23, 1)
+
+    seed_roots((37,), 25781083)
+    successors(25781083, 0, 920753)
+    successors(920753, 3)
+
+    seed_roots((41,), 8831418697)
+    seed_roots((43,), 2932031007403)
+    successors(2932031007403, 0, 8831418697)
+    successors(8831418697, 0, 252283)
+    successors(252283, 0, 1069)
+    successors(1069, 0, 107)
+    successors(107, 3)
+
+    seed_roots((47,), 165768537521)
+    successors(165768537521, 0, 7, 7)
+
+    for k, excluded, cutoff, expected in ((4, {17}, 7, 768), (8, {11, 43, 257}, 5, 1458)):
+        def pure(roots, last, limit):
+            for value, children in helpers['next_vertices'](roots, last, limit):
+                if value not in excluded:
+                    yield value, children
+
+        def could_be_prime(value):
+            return value not in excluded and helpers['could_be_prime'](value)
+
+        centre = Fraction(3, 2) * (1 + Fraction(1, 2**k))
+        states, _ = capped_gap(centre / (1 + Fraction(1, 2**(k * cutoff))), centre,
+                               pure, could_be_prime, base=3, budget=1, omit_three=True)
+        assert states == expected
+
+    seed_roots((12,), 241)
+    successors(241, 0, 11, 11)
+    seed_roots((20,), 61681)
+    successors(61681, 0, 30841)
+    successors(30841, 0, 2203)
+    successors(2203, 0, 19, 29)
+    successors(19, 0, 5)
+    successors(29, 0, 5)
+    seed_roots((24,), 673)
+    successors(673, 0, 337)
+    successors(337, 0, 13, 13)
+
+    seed_roots((16,), 65537)
+    successors(65537, 2, 11, 331)
+    seed_roots((32,), 641)
+    successors(641, 1, 107)
+
+    assert Fraction(32, 17) > bound
+    assert Fraction(9, 4) / (1 + Fraction(1, 2**12)) > bound
+    centre = Fraction(9, 8)
+    assert centre * (1 + Fraction(1, 2**64)) < min(Fraction(6, 5), centre + Fraction(1, 2**24))
+    assert centre / (1 + Fraction(1, 2**64)) > centre - Fraction(1, 2**24)
+
+    print('Transfer 27 excludes odd a and all even phases below dyadic part 64.')
+    if deep:
+        states, _ = capped_gap(
+            bound / (1 + Fraction(1, 2**64)), bound, helpers['next_vertices'],
+            helpers['could_be_prime'], base=3, budget=3, omit_three=True,
+        )
+        assert states == 1655729
+        print(f'Transfer 27 is impossible in every phase. Final gap used {states} states.')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Run without Python optimization.')
     directory = Path(__file__).parent
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--deep', action='store_true', help='replay the large three-return gap')
+    args = parser.parse_args()
     split = run_path(str(directory / 'erdos1052-three-five-split-layer-prices.py'))
     split['verify_prices']()
     split['verify_allocations']()
@@ -127,3 +240,4 @@ if __name__ == '__main__':
     verify_odd_five()
     verify_three(directory)
     verify_global_five(split)
+    verify_twenty_seven(directory, args.deep)
