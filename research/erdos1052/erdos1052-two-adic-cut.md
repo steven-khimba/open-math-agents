@@ -202,6 +202,67 @@ weight must come from bases above \(Y\) with exponent at most
 \(E\). The corresponding constraint on the reciprocal weight that controls
 abundance remains open.
 
+### An explicit cutoff from the internal valuation sum
+
+Put \(L=\log n\), and for \(Y\ge3\) set
+\[
+ W(Y)=\sum_{\substack{q>Y\\q\ {\rm odd\ prime}}}e_q\log q.
+\]
+There is an absolute constant such that
+\[
+ 2W(Y)\ge
+ L-O\left(Y^2\log Y+\frac{Y\log(2L)}{\log Y}\right).
+ \tag{4}
+\]
+In particular at least \((1/2-o(1))L\) lies above
+\(Y=\sqrt{L}/(\log L)^{1/2+\epsilon}\) for each fixed
+\(\epsilon>0\). More generally the same holds whenever
+\(Y=o(\sqrt{L/\log L})\).
+
+To prove the estimate, let \(I\) be the total log valuation
+sent between components with prime bases at most \(Y\), including
+the binary component on both sides. At a fixed odd receiver
+\(q\le Y\), the sum of the baseline valuations from donors with
+prime bases at most \(Y\) is at most
+\[
+ \sum_{\substack{p\le Y\\p\ {\rm prime}}}
+          v_q(p^{q-1}-1)\ \ll\ Y+q\log Y
+\]
+by the [multiplicative count for baseline valuations](erdos1052-large-exponent-cut.md#incoming-and-outgoing-estimates-at-different-heights).
+Here the binary baseline belongs to the same sum with \(p=2\).
+A contributing odd edge has \(v_q(p^d+1)=v_q(p^{q-1}-1)\)
+for \(d=\operatorname{ord}_q(p)/2\), and its remaining term is
+\(v_q(e_p)\). Multiply by \(\log q\) and sum over odd primes
+\(q\le Y\). Chebyshev's estimate gives \(\sum_{q\le Y}\log q\ll Y\)
+and \(\sum_{q\le Y}q\log q\ll Y^2\). Thus the internal baseline
+is \(O(Y^2\log Y)\).
+
+For each donor the sum of the exponent corrections is at most
+\(\log e_p\le\log(2L)\), since \(e_p\log p\le L\).
+There are \(O(Y/\log Y)\) prime bases at most \(Y\), including
+two. The total internal output to two is at most
+\(\sum_{3\le p\le Y}\log(p+1)=O(Y)\), since
+\(v_2(p^{e_p}+1)\le v_2(p+1)\) for odd \(p\). These estimates
+give the error term in (4) as an upper bound on \(I\).
+
+The exact total incoming log valuation to bases at most \(Y\)
+is \(L-W(Y)+\log2\). The complete outgoing valuation weight
+from bases above \(Y\) is at most \(W(Y)+\log2\), because the
+sum of all log abundances is \(\log2\). Hence
+\(L-W(Y)+\log2\le I+W(Y)+\log2\), which proves (4).
+
+The same estimate applies to a selected set \(S\) of odd bases
+at most \(Y\), together with the binary component. In the bound
+on \(I\), replace \(Y^2\log Y\) by
+\[
+ O\left(Y\sum_{q\in S}\log q
+        +\log Y\sum_{q\in S}q\log q
+        +\sum_{p\in S}\log(p+1)\right)
+\]
+and replace \(Y/\log Y\) by \(1+|S|\). The lower bound then
+concerns the log weight of the complement of the selected set,
+which may include bases at most \(Y\).
+
 ## A circulation that survives graph budgets
 
 Compressed valuation balance and dissipation alone admit arbitrarily large repeated powers at fixed transfer. Take \(D=3\), two bases \(3,5\) with powers \(3^e,5^f\), and cost one at each. Give base \(3\) one unit from the binary origin, send \(5^f\) along \(3\to5\), and send \(3^{e-1}\) along \(5\to3\). Choose \(e,f\) with \(1/2<5^f/3^e<2/3\). The row abundances from the compressed identities are then \(2\cdot5^f/3^e\) and \(2\cdot3^{e-1}/5^f\), each in \((1,2)\) with product \(4/3\). An irrational rotation by \(\log_3 5\), restricted to arithmetic progressions for \(e,f\), gives arbitrarily large pairs satisfying the same inequality.

@@ -17,13 +17,17 @@ def verify(selected=None):
     gaps = run_path(str(directory / 'erdos1052-one-return-layer-gaps.py'))
     fermat = run_path(str(directory / 'erdos1052-residual-65537-prefix.py'))
     six = run_path(str(directory / 'erdos1052-residual-65537-73-six.py'))
-    six['verify']()
+    if selected != 877:
+        six['verify']()
+    if selected in (None, 877):
+        more_sixes = run_path(str(directory / 'erdos1052-residual-65537-73-541-six.py'))
+        more_sixes['verify'](877)
     q = fermat['TRANSFER']
     replay = common['verify_prefixes']
     # Bounding the cache affects storage only.
     replay.__globals__['cache'] = lru_cache(maxsize=200_000)
 
-    for sixth in six['FLOORS'] if selected is None else (selected,):
+    for sixth in (*six['FLOORS'], 877) if selected is None else (selected,):
         prefix = (*six['PREFIX'], sixth)
         saturated = 35 if sixth == 709 else 7
         residual = {
@@ -45,5 +49,5 @@ def verify(selected=None):
 
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('sixth', type=int, nargs='?', choices=(613, 673, 709))
+    parser.add_argument('sixth', type=int, nargs='?', choices=(613, 673, 709, 877))
     verify(parser.parse_args().sixth)
