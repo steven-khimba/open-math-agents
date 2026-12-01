@@ -129,6 +129,11 @@ remaining charge budget, using the
 | 7 | 410,338,673 | 3 | 52 | 12,846 |
 
 This gives finiteness in all four cases with nontrivial direct part.
+For two rather than three arms the same deletion argument works:
+the [two-root certificate](erdos1052-charged-two-root-prefix.md)
+at direct seed 17 and budget 289 already forces those three observed
+units below reverse bit 72. At most one growing root reduces to the
+charged single-root result.
 For 83,521 it covers every solution with at most three unary seed
 arms: its mantissa is below \(4/3\), so the no-simple-3 argument
 above forces the direct part to be nontrivial. For the other three
