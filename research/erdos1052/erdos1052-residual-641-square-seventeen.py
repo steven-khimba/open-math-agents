@@ -123,10 +123,11 @@ def visible_row_bounds(starts, last, occupied, incoming, exponent_floors, baseli
 def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_exponent'],
            relaxed_row=None, known_successor=None, anonymous_row=None, discrete_relaxation=False,
            *, anonymous_minimum_prime=1, relaxed_return_floors=None,
-           visible_one_mod_eight_floor=None, visible_parity=False):
+           visible_one_mod_eight_floor=None, visible_parity=False, anonymous_prime_filter=None):
     assert relaxed_row is not None or (known_successor is None and anonymous_row is None)
     assert not discrete_relaxation or (relaxed_row is not None and anonymous_row is None)
     assert anonymous_row is not None or anonymous_minimum_prime == 1
+    assert anonymous_row is not None or anonymous_prime_filter is None
     if relaxed_return_floors is not None:
         assert relaxed_row is not None and anonymous_row is None
         minimum_total, first_return, second_return = relaxed_return_floors
@@ -139,6 +140,10 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
         odd_numerator, remainder = divmod(target.numerator, 2**(19 - len(fixed)))
         assert remainder == 0 and odd_numerator % 2 == target.denominator % 2 == 1
         target_odd_parity = odd_numerator * target.denominator % 4 == 3
+
+    def eligible_anonymous_base(prime):
+        return (prime >= anonymous_minimum_prime and prime % anonymous_row[1] == 1
+                and (anonymous_prime_filter is None or anonymous_prime_filter(prime)))
     ratio = Fraction(1)
     if relaxed_row is not None:
         # Consume this base's place, retaining only certified outgoing
@@ -147,10 +152,9 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
         assert prime not in fixed
         ratio = ABUNDANCE(prime**minimum_exponent)
         if anonymous_row is not None:
-            minimum_value, modulus = anonymous_row
-            assert all(p < anonymous_minimum_prime or p % modulus != 1
-                       for p in supplied.keys() - fixed.keys() - {prime})
-            assert all(p < anonymous_minimum_prime or p % modulus != 1 or p**e < minimum_value
+            minimum_value, _ = anonymous_row
+            assert all(not eligible_anonymous_base(p) for p in supplied.keys() - fixed.keys() - {prime})
+            assert all(p**e < minimum_value or not eligible_anonymous_base(p)
                        for p, e in fixed.items())
             ratio *= ABUNDANCE(minimum_value)
         target /= ratio
@@ -264,9 +268,8 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
             if anonymous_open:
                 # If a tried row supplies the anonymous base, designate it
                 # at its first appearance among the visible successors.
-                modulus = anonymous_row[1]
                 designations += tuple(p for p in successors if p not in possible_recipients
-                                      and p not in occupied_next and p >= anonymous_minimum_prime and p % modulus == 1)
+                                      and p not in occupied_next and eligible_anonymous_base(p))
             for designation in designations:
                 next_rows = occupied_next if designation is None else occupied_next | {designation: float('inf')}
                 if len(extra.keys() - next_rows.keys()) > width - 1:
