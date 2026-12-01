@@ -327,8 +327,64 @@ the abundance of \(19^2\) alone exceeds the abundance left for
 all unassigned rows. Its exponent is therefore at least four.
 The successor of \(11^2\) forces base 61. The exact ordered
 replay with \(61^2\) excludes that square in 711 states, so 61 has
-exponent at least three. Further replays exclude \(17^4\) and
+exponent at least three. Base 7 is saturated, and \(61^3+1\) is
+divisible by 7, so 61 has exponent at least four and no exponent
+congruent to three modulo six. Further replays exclude \(17^4\) and
 \(31^2\) in 929 and 8,661 states respectively. If base 17 occurs,
 it must have even exponent at least six, since \(17^2\) already
 exceeds the abundance available to the unassigned rows. If base 31
 occurs, it must have even exponent at least four.
+
+### The source among the thirteen unassigned rows for \((13,37)\)
+
+Deleting the six fixed rows leaves thirteen rows with dyadic cost
+one each. They receive external input \(19\cdot61\cdot641^2\),
+have external output into the fixed rows exactly \(11^2\cdot13\cdot37\),
+and have remaining abundance \(476782592/476211079\). For a source
+strongly connected component of size \(k\), let \(I\) be the
+product of its external inputs from the fixed rows and the seed,
+and let \(O\) be its odd outgoing product. Then its abundance
+is \(2^kO/I\), strictly greater than 1 and at most the remaining
+abundance. The outgoing product is coprime to \(3\cdot5\cdot7\)
+because those fixed recipients are saturated.
+
+No source can have \(I=1,19,61,19\cdot61\). In the last case the
+only odd outgoing product in the abundance window is 145 at
+\(k=3\), which violates saturation at 5. Thus the source component
+is unique and contains 641. If it receives only \(641^2\), it is the
+singleton \(641^2\), with sole outgoing prime 205441. A multi-row
+source would have an internal return to 641 and hence an even
+exponent at least four there. With two rows the other row must
+supply at least \(641^2\), making that row at least \(2\cdot641^2-1\).
+The product of these two abundance caps lies below the first odd
+outgoing product in the size-two window. For sizes at least three,
+the standalone ordered replay exhausts 29 outgoing products in
+1,885 states. Every such search reserves a row of value at least
+237,169 while an internal return remains outstanding. This lower
+bound follows by checking all smaller prime powers with odd
+successor divisible by 641.
+
+If the source is the singleton, remove it too. The new external
+input is \(19\cdot61\cdot205441\) and the remaining abundance is
+\(238391296/238106119\). Its unique source contains 205441 by the
+same dyadic window. The lone input 205441 is insufficient. A
+singleton cannot supply itself, and a two-row source would need
+a row of value at least \(2\cdot205441-1\) to return a factor to
+205441, again below the next odd outgoing abundance window. For
+sizes at least three, the same verifier exhausts 14 outputs in
+243 states. Consequently the component containing 205441 in this
+case also contains at least one of 19 and 61. If 641 is in a
+multi-row source, its component already contains at least one of
+19 and 61.
+
+A source containing the central seed and just one of 19 and 61
+has at least three rows. The seed 19 or 61 cannot return to
+641 or 205441 at any exponent below 64, so a two-row source
+would have too little abundance for its first odd outgoing
+value. A source containing all three seeded bases has at least
+four rows. In a three-row source, one of 19 and 61 must return
+to the central seed, with exponent at least 64. If the other
+has exponent above four, the abundance is again too small. At
+exponent four, the entirety of its odd successor must leave
+the component, and no outgoing value in the window is divisible
+by that successor.

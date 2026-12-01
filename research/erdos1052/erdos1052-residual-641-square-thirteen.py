@@ -201,6 +201,7 @@ def verify_open_pair_cuts(survivors, primes, factor, search):
     assert incoming[3] == occupied[3] and SEED % 3 == 2
     assert incoming[19] >= 1 and ABUNDANCE(19**2) > target
     assert incoming[61] >= 1 and ABUNDANCE(17**2) > target and 17 % 3 == 2
+    assert incoming[7] == occupied[7] and (61**3 + 1) % 7 == 0
     for prime, exponent, expected in (
         (17, 4, (929, 39_703_831)),
         (31, 2, (8661, 221_292_310_756_537)),
@@ -208,9 +209,9 @@ def verify_open_pair_cuts(survivors, primes, factor, search):
     ):
         result = search(occupied | {prime: exponent}, floors, factor, first_exponent)
         assert result == expected, (prime, exponent, result)
-    survivors[37] = occupied, floors | {17: 6, 19: 4, 31: 4, 61: 3}
+    survivors[37] = occupied, floors | {17: 6, 19: 4, 31: 4, 61: 4}
     print('Pair (13, 37) requires 5 cubed, 11 squared, an even exponent on 641, and exponent at least four on 19.')
-    print('Pair (13, 37) requires exponent at least three on 61 and excludes 17 to the fourth and 31 squared.')
+    print('Pair (13, 37) requires exponent at least four on 61 and excludes 17 to the fourth and 31 squared.')
 
 
 if __name__ == '__main__':
