@@ -175,3 +175,42 @@ eventually below \(1/(2K)\). Then \(M/L^K\to\infty\), contradicting
 (3). For fixed \(Q\), the support condition is automatic. In the
 uniform case, the leading square condition is exactly \(d=1\), since
 \(L M^k=2^C\prod_i D_i\). This proves the claimed theorem.
+
+## Arbitrary terminal sizes at a fixed source and fixed support
+
+When the source base \(p\) and the set of terminal primes \(S\) are
+both fixed, there is a simpler cost bound for a bounded number \(r\)
+of terminal leaves, even when the source exponent is odd. The
+individual \(D_i\) can use any combination of primes in \(S\) and have
+arbitrarily unequal sizes. Terminal values one are allowed. Then
+\[
+ \max_i \log D_i\ll_{p,S,r} C+1,
+ \qquad \log(p^{e_p})\ll_{p,S,r} C+1.
+\]
+
+Suppose instead that \(T=\max_i\log D_i\) grows with \(C+1=o(T)\).
+Pass to a subsequence so each \(\log D_i/T\) converges. Call the
+terminal variables with positive limiting ratio large, and freeze
+the other terminal variables at their actual values. The large set
+is nonempty. Let \(H\) be the product of those large values. The
+multiaffine root polynomial in the large variables has a leading
+monomial \(A H\) with positive integer coefficient \(A\). Each
+subtree with no large leaf is now a positive constant, and each
+physical row with a large descendant is strictly below its own
+leading monomial, by induction using the positive product and
+the subtracted one. Thus \(p^{e_p}=A H-B\) with \(B>0\).
+
+The coefficient bound for the collapsed tree, before the small
+values are substituted, bounds the resulting coefficient sum by
+\(3^{2r-1}2^C\prod_{\mathrm{small}}D_i=\exp(o(T))\). Every term
+in \(B\) omits at least one large variable, whose logarithm is at
+least a fixed positive multiple of \(T\). Hence \(A=\exp(o(T))\)
+and \(B/H\) is bounded by a negative fixed power of \(H\).
+
+Apply the Subspace Theorem to \((p^{e_p},AH)\), with difference
+and first coordinate at infinity and coordinate forms at the finite
+places of \(S\cup\{p\}\). The smooth factors \(p^{e_p},H\) cancel
+against the real product and leave at most \(B/H\). Thus on an
+infinite subsequence the two coordinates have fixed rational ratio.
+Since the ratio tends to one it must be one, contradicting \(B>0\).
+The bound on the source follows from \(p^{e_p}<2^C\prod_iD_i\).

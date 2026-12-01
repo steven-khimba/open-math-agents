@@ -144,7 +144,7 @@ by passage to a subsequence. Use the integral coordinates
 \[
  z_0=2Y^2,\qquad z_1=b_1D_1,\qquad z_2=b_2D_2,\qquad z_3=2QX.
 \]
-The gap \(z_0-z_1-z_2-\sqrt d\,z_3=-u\). Use this gap and
+The nonzero algebraic gap is \(z_0-z_1-z_2-\sqrt d\,z_3=-u\). Use it and
 \(z_0,z_1,z_2\) at infinity, and the coordinate forms at the finite
 places. The finite absolute values remove the smooth factors
 \(z_0,D_1,D_2,2Q\), so the total product is at most
