@@ -87,8 +87,9 @@ def bounded_successor_factors(value, known, new_places):
 
 
 def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_exponent'],
-           relaxed_row=None, known_successor=None, anonymous_row=None):
+           relaxed_row=None, known_successor=None, anonymous_row=None, discrete_relaxation=False):
     assert relaxed_row is not None or (known_successor is None and anonymous_row is None)
+    assert not discrete_relaxation or (relaxed_row is not None and anonymous_row is None)
     supplied = TWO_SIMPLE['incoming_for'](fixed, factor) + (known_successor or Counter())
     target = TARGET / prod(ABUNDANCE(p**e) for p, e in fixed.items())
     ratio = Fraction(1)
@@ -107,10 +108,34 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
     visits = largest_limit = 0
 
     def visit(remaining, width, last, occupied, incoming, chosen, numerator_primes, denominator_primes,
-              anonymous_prime):
+              anonymous_prime, ratio):
         nonlocal visits, largest_limit
         visits += 1
-        if relaxed_row is not None:
+        if discrete_relaxation:
+            upper = remaining * ratio
+            if upper <= 1:
+                return
+            if width == 0:
+                if remaining > 1:
+                    return
+                omitted = 1 / (upper - 1)
+                if omitted.denominator != 1:
+                    return
+                value = omitted.numerator
+                while value % relaxed_row[0] == 0:
+                    value //= relaxed_row[0]
+                assert value != 1, (remaining, upper, chosen, omitted)
+                return
+            if remaining <= 1:
+                # With other rows still needed, the omitted contribution is
+                # strictly below the upper endpoint. Raise its exponent floor
+                # until its largest permitted contribution is below that bound.
+                value = (1 / (ratio - 1)).numerator
+                while ratio >= upper:
+                    value *= relaxed_row[0]
+                    ratio = ABUNDANCE(value)
+                remaining = upper / ratio
+        elif relaxed_row is not None:
             if width == 0:
                 assert not remaining <= 1 <= remaining * ratio, chosen
                 return
@@ -183,7 +208,7 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
                 visit(rest, width - 1, value, next_rows, extra, (*chosen, value),
                       {p for p in numerator_primes | {prime} if rest.numerator % p == 0},
                       {p for p in denominator_primes | successors.keys() if rest.denominator % p == 0},
-                      designation)
+                      designation, ratio)
 
         if relaxed_row is None and width <= 2:
             for value in tail_candidates(remaining, width, last, mandatory, numerator_primes | denominator_primes):
@@ -211,7 +236,7 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
     numerator_primes = set(factor(target.numerator)) if relaxed_row is None else set()
     denominator_primes = set(factor(target.denominator)) if relaxed_row is None else set()
     visit(target, 19 - len(fixed) - (anonymous_row is not None), 1, fixed, supplied, (),
-          numerator_primes, denominator_primes, None)
+          numerator_primes, denominator_primes, None, ratio)
     return visits, largest_limit
 
 

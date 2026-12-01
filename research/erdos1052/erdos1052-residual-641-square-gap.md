@@ -485,3 +485,34 @@ excludes this last exponent class in 26,318 states, with largest
 next-value bound 4,167,852,659,283. With the earlier exclusions of \(5^5\) and
 \(5^6\), the pair \((13,29)\) therefore requires the exponent
 on 5 to be at least seven.
+
+With that exponent floor, forbidding both \(11^2\) and \(17^2\)
+puts the optimistic abundance bound below the target, while using
+both already exceeds the target. Exactly one of these rows is
+mandatory. The row \(11^2\) also rules out \(19^2\) by abundance.
+The row \(17^2\) saturates the simple base 29. Since \(5^7+1\)
+is divisible by 29, every odd multiple of seven on base 5 must
+therefore use \(11^2\).
+
+In fact every exponent on 5 forces \(11^2\). With \(17^2\)
+fixed, reserve the 5 row and retain the factor 3 that every odd
+exponent sends. When the lower endpoint of the remaining abundance
+interval falls to 1 or below, any unassigned row has abundance
+strictly greater than 1. This raises the least possible integer
+exponent of the reserved row, since its abundance must be strictly
+below the current upper endpoint. Recompute the interval from that
+higher exponent. At a terminal state, check that the required
+abundance is exactly that of a power of 5. This refined replay
+excludes all odd exponents in the \(17^2\) shape in 2,504 states,
+with largest next-value bound 9,788,973,706.
+
+For even exponents, the same discrete replay keeps the known
+factors of \((5^d+1)/2\) at the appropriate power of two \(d\).
+It excludes every exponent of 2-adic valuation one through seven.
+For multiples of 256, the possible recipient primes are 1 modulo
+512. At most twelve of the thirteen unassigned bases qualify
+because 641 does not, so at least one recipient row is greater
+than \(5^{20}\), using \(2(5^{20})^{12}<5^{256}+1\).
+The anonymous-recipient replay excludes this class in 487 states.
+Hence \((13,29)\) requires \(11^2\) and exponent at least seven on
+base 5. It excludes both \(17^2\) and \(19^2\).

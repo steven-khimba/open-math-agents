@@ -1,5 +1,6 @@
 """Exclude 5^4 in the Fermat pair with simple rows (13, 29)."""
 
+from collections import Counter
 from fractions import Fraction
 from math import prod
 from pathlib import Path
@@ -59,6 +60,48 @@ def verify():
                     relaxed_row=(SEED, 64), anonymous_row=(minimum_value, 128))
     assert result == (26_318, 4_167_852_659_283), result
     print('The remaining multiples of 64 fail in 26,318 states. The pair (13, 29) excludes 5^4.')
+    verify_remaining_shapes(primes)
+
+
+def verify_remaining_shapes(primes):
+    fixed, floors = THIRTEEN['propagate'](29, primes, FACTOR)
+    target = ORDERED['TARGET'] / prod(ABUNDANCE(p**e) for p, e in fixed.items())
+    incoming = ORDERED['TWO_SIMPLE']['incoming_for'](fixed, FACTOR)
+    assert THIRTEEN['remaining_upper'](19 - len(fixed), primes, incoming, fixed,
+                                       floors | {5: 7, 11: 3, 17: 3}, 1) < target
+    assert ABUNDANCE(11**2) * ABUNDANCE(17**2) > target
+    assert ABUNDANCE(11**2) * ABUNDANCE(19**2) > target
+    incoming_with_17 = ORDERED['TWO_SIMPLE']['incoming_for'](fixed | {17: 2}, FACTOR)
+    assert incoming_with_17[29] == fixed[29] and (5**7 + 1) % 29 == 0
+    fixed = fixed | {17: 2}
+    first = THIRTEEN['first_exponent']
+    search = ORDERED['branch']
+    classes = ((1, 7, (2_504, 9_788_973_706)), (2, 10, (133, 533_968)),
+               (4, 12, (532, 9_622_489)), (8, 8, (495, 45_461_451)),
+               (16, 16, (145, 1_847_139)), (32, 32, (143, 812_027)),
+               (64, 64, (498, 9_568_612)), (128, 128, (565, 9_568_612)))
+    listed_factors = {32: (641, 75_068_993, 241_931_001_601), 64: (769,), 128: (257,)}
+    for divisor, minimum, expected in classes:
+        value = (5**divisor + 1) // 2
+        if divisor in listed_factors:
+            primes_known = listed_factors[divisor]
+            assert value % prod(primes_known) == 0
+            assert all(FACTOR(p) == {p: 1} for p in primes_known)
+            supply = Counter(dict.fromkeys(primes_known, 1))
+        else:
+            supply = FACTOR(value)
+        result = search(fixed, floors, FACTOR, first, relaxed_row=(5, minimum),
+                        known_successor=supply, discrete_relaxation=True)
+        assert result == expected, (divisor, result)
+    # For multiples of 256, outgoing primes are 1 modulo 512. The 13
+    # remaining rows include 641, which is not a possible recipient.
+    assert all(p % 512 != 1 for p in fixed.keys() | {641})
+    minimum_value = 5**20
+    assert 2 * minimum_value**12 < 5**256 + 1
+    result = search(fixed, floors, FACTOR, first,
+                    relaxed_row=(5, 256), anonymous_row=(minimum_value, 512))
+    assert result == (487, 8_201_668), result
+    print('The 17² shape fails for every exponent on 5. The remaining pair requires 11², but excludes 17² and 19².')
 
 
 if __name__ == '__main__':
