@@ -771,6 +771,82 @@ Consecutive purity is impossible by the same test.
 Consequently \(m=1\) or \(m\) is prime, with both layers
 charged when \(m\) is prime.
 
+### Splitting a power-of-three transfer between two growing layers
+
+In the four-terminal classification, take \(D=3^u\)
+and consider either composite case \(a=3\ell,\ell^2\),
+or the case \(a=k\ell\) with \(k\) growing. The two
+terminal-bearing layers each have two terminals.
+Put \(M(n)=3^n/2^{\lfloor\log_2(3^n)\rfloor}\).
+In each case there are positive integers \(n_1,n_2\)
+with sum \(u\) such that the two layer abundances
+converge along a subsequence to \(M(n_1),M(n_2)\).
+
+For \(a=3\ell\), the fixed layers supply \(3^2\)
+directly. For the growing layers, writing \(x=2^\ell\),
+the seed factors are \((x+1)/3\) and \((x^2-x+1)/3\).
+Their layer abundances are therefore \(2^{f_i}3^{h_i+1}\)
+times factors tending to 1, where \(h_i\) counts the
+return at 3 and \(f_i\) is the dyadic cost minus the
+degree of the layer evaluated in powers of 2. Thus
+\(n_i=h_i+1\) and \(n_1+n_2=u\). For \(a=\ell^2\),
+the fixed layer supplies 3 directly and the growing
+seed factors are \((2^\ell+1)/3\) and
+\((2^{\ell^2}+1)/(2^\ell+1)\). Here \(n_1=h_1+1\)
+and \(n_2=h_2\ge1\), because the top layer cannot
+be pure. For growing \(k\) and \(a=k\ell\), both
+layers are charged, with no fixed layer, and the
+normalized cyclotomic factors tend to 1. This gives
+\(n_i=h_i\ge1\). In all three cases pass to a
+subsequence with fixed \(n_i,f_i\). The latter are
+bounded because each layer's abundance is between
+1 and 2. As \(3^{n_i}\) is an odd power greater than
+1, the limiting abundance is strictly between 1
+and 2 and its dyadic scaling is determined.
+
+The other layers have abundance 1. The product of
+the limits is therefore \(M(u)\), which forces
+\[
+ \{n_1\log_2 3\}+\{n_2\log_2 3\}<1.
+\]
+A positive partition of \(u\) satisfies that inequality
+if and only if some \(1\le n<u\) has
+\(\{n\log_2 3\}<\{u\log_2 3\}\). The three branches
+are hence excluded at every record low of this
+sequence of fractional parts, including \(u=2,7,12,53\).
+There are infinitely many such records by irrationality
+and density. This condition is independent of the
+finite certificate below.
+
+The [two-sided mantissa search](erdos1052-bounded-terminal-transfer.py)
+checks whether any forest with two terminals and
+arbitrary 3-adic return has abundance in a small
+interval containing \(M(n)\). Its endpoints are
+\((j-1)/2^{80}\), \((j+2)/2^{80}\) with
+\(j=\lfloor2^{80}M(n)\rfloor\), so \(M(n)\) is
+strictly interior. Search as in the uniform cap,
+using the lower endpoint as the tail target. A
+prefix at or above the upper endpoint can never
+reenter the interval, because adding vertices
+increases abundance. Any prefix within the interval
+would fail the check. The replay verifies gaps for
+all \(1\le n\le5000\).
+
+```sh
+python3 erdos1052-bounded-terminal-transfer.py --three-power-mantissa-gaps 5000
+```
+
+This proves finiteness for each \(D=3^u\) through
+\(u=5000\) with at most two binary terminals,
+since the binary abundance tends to \(M(u)\).
+For the three four-terminal branches above, when
+\(u\le10001\) at least one of the positive summands
+\(n_i\) is at most 5000. The associated layer would
+eventually enter its excluded interval. Hence for
+these transfers an unbounded four-terminal family
+can only have \(a=k\ell\) with fixed \(k\), or
+\(a=k\) with \(k\) growing.
+
 ### Unary paths from a Fermat seed
 
 Suppose \(a=k\) is a large power of two.
@@ -1079,6 +1155,64 @@ to be 1 modulo 11. That would again force a fixed
 bound its root. The remaining two-fork case is
 open.
 
+### Congruences at the two early forks
+
+In the two-fork case let \(P\) be the charged seed
+root and \(Q\) the uncharged one. Let \(j\) count
+unary edges above the fork on the \(Q\) side. They
+are all cost-one and uncharged, so its node at
+depth \(i\) is \(1+(Q-1)2^{-i}\) modulo 11.
+Every node on either bounded trunk avoids 0 and
+\(-1\) modulo 11. The first would be composite
+for large \(a\); the second forces a fixed simple
+child 11, which bounds the seed root by the same
+marked-path transport used above. Also \(PQ\equiv-1\)
+modulo 11, so \(Q\ne1\) modulo 11, as that would
+force \(P\equiv-1\). For \(0\le i\le j\) the trunk
+excludes \(Q-1\equiv-2^i,-2^{i+1}\pmod{11}\).
+As 2 has order 10 modulo 11 this gives \(j\le7\).
+
+Put \(b=j+1\), and let \(X,Y\) be the children at
+that fork. The fork itself has dyadic cost 1
+and no charge, since its node is 1 modulo 3 and
+1 modulo a large power of 2. Therefore
+\[
+ Q=1+2^b(XY-1),\qquad
+ XY\equiv1\pmod {2^{s+1-b}},\qquad XY\equiv1\pmod3.
+\]
+If both children are 2 modulo 3 they each spend
+at least one factor of 3. If both are 1 modulo 3,
+then they share the same valuation of \(X-1,Y-1\)
+at 2, and it is at most 9. Indeed, if both were 1
+modulo \(2^{10}\), each of the first nine nodes on
+each arm would have cost 1 and no charge. Such an
+edge's parent cannot be 0 modulo 11, since 11 itself
+has cost 2. It also cannot be \(-1\) modulo 11, since
+its only child would have to be 11, giving parent
+21. The nine nodes exclude all ten nonzero residues
+of \(X-1\), and likewise of \(Y-1\). This would give
+\(X\equiv Y\equiv1\pmod{11}\) and then \(Q\equiv1\),
+a contradiction. The equality of valuations follows
+from \(XY\equiv1\bmod 2^{s+1-b}\) for sufficiently
+large \(s\).
+
+At the charged fork, call the children \(U,V\).
+Let \(A,H\) be the total dyadic cost and the total
+3-adic return through that fork, including its
+successor factor. The bounded trunk gives
+\(P=2^A3^HUV-C\) with \(C\) bounded and \(H\ge1\).
+Since \(P\equiv1\pmod{2^{s+1}}\), the quotient
+\(R=(C+1)/2^A\) is an odd integer for sufficiently
+large \(s\). Also \(3\nmid R\), because \(P\equiv2\)
+modulo 3. In particular
+\[
+ P=1+2^A(3^HUV-R),\qquad UV\equiv R3^{-H}\pmod {2^{s+1-A}}.
+\]
+The same formula fixes \(P\) modulo \(3^H\), hence
+fixes \(XY\) modulo \(3^H\) via \(PQ=2^a+1\) and
+the formula for \(Q\). These congruences constrain
+both forks but do not exclude every case.
+
 ### A uniform abundance cap for powers of 3
 
 With up to three binary terminals and transfer \(3^u\)
@@ -1106,6 +1240,27 @@ By equidistribution of the fractional parts of
 \(u\log_2 3\), these mantissas occur for a proportion
 \(1-\log_2(3673/2000)\), about 12.3%, of transfer exponents
 in the natural-density limit.
+
+### Uniform gaps with two terminals
+
+The same interval verifier excludes the following
+half-open intervals with at most two terminals and
+arbitrary return supported on 3, with 3 excluded as
+a simple vertex:
+\[
+ [1.591,1.596),\ [1.609,1.612),\ [1.627,1.634),\
+ [1.635,1.636),\ [1.639,2).
+\]
+If \(M(u)\) is interior to one of these intervals, its
+lower endpoint \(L\) gives \(2^a<L/(M(u)-L)\), since
+\(M(u)/(1+2^{-a})\) must be below \(L\). These ranges
+cover about 30.1 percent of the transfer exponents in
+the natural-density limit, independently of any
+finite cutoff on \(u\).
+
+```sh
+python3 erdos1052-bounded-terminal-transfer.py --uniform-two-terminal-gaps
+```
 
 ### Real abundance bounds for the two disjoint paths
 
