@@ -61,6 +61,24 @@ a power of two and is a bijection modulo \(q\). Some positive iterate
 returns the starting residue zero to zero, producing a larger multiple
 of \(q\) in the prime path. This contradiction proves the claim.
 
+This gives a terminating enumeration for any fixed anchor and multiplier
+bound. Fix \(c=a-S\) from the bounded list and an allowed total odd
+product \(M\). At a prefix of cost \(C\), endpoint \(y\), and remaining
+product \(J\), first test whether it already solves the equation. For a
+nonempty continuation put \(\eta=Jy-2^{c+C}/E\). The exact equation and
+the expansion for a continuation of first cost \(u\) give
+\[
+ 0<\eta=\epsilon+2^{C-S}/E\le(2J+1/E)2^{-u}.
+\]
+So \(\eta\le0\) rules out any extension, and otherwise only finitely
+many next costs and odd divisors of \(J\) are possible. The retained
+prefix tree has no infinite branch: the bounds on \(2^{-C}\eta\) force
+\(2^{-C}Jy\to2^c/E\) along such a branch. Its odd multipliers eventually
+equal one, so this is again the rational limit that forces a periodic
+pure suffix. A finitely branching tree with no infinite branch is
+finite, so the enumeration certifies exhaustion without a closed-form
+bound on \(a\).
+
 ## Two roots and a fixed odd seed factor
 
 Let \(D>1\) be fixed and odd. Suppose that
