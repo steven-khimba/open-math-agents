@@ -13,10 +13,10 @@ For \(D>1\), only finitely many solutions exist unless
 \(D=2^b+1\) for a power of two \(b\). Even in that case, all but
 finitely many solutions have \(a=bm\) with \(m\) an odd prime, and
 both \(P,Q\) have order \(2bm\) for the base \(2\). These conclusions
-also allow the anchor \(3\). The binary-prefix arguments below prove
-finiteness for the exceptional factors \(D=2^b+1\) with
-\(b\in\{1,2,4,8,16,32,64,128,256,512,1024,2048,4096\}\), including composite values
-of \(D\). The unit factor \(D=1\) is treated in the
+also allow the anchor \(3\). The binary-prefix arguments below, together
+with the [uniform finite-state certificate](erdos1052-fixed-seed-uniform.md),
+prove finiteness for every exceptional Fermat factor \(D=2^b+1\),
+including composite values of \(D\). The unit factor \(D=1\) is treated in the
 [two moving pure roots at a unit odd seed](erdos1052-moving-root-unit-seed.md)
 note.
 
