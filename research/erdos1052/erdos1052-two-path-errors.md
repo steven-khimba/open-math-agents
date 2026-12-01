@@ -60,6 +60,17 @@ For a single pure step from a prime \(p>3\), reducing \(2^u p-1\) modulo \(3\) s
 
 Two primes greater than \(3\) in different nonzero classes modulo \(3\) cannot be advanced by the same multiplier \(2^u\). It permutes their two residues, so one of the resulting primes would be divisible by \(3\) and larger than \(3\). Thus an entire common multiplier word past that cutoff requires the two paths to start the word with equal residues modulo \(3\).
 
+There is an additional restriction modulo \(5\) once every vertex and its child exceed \(5\). A parent cannot be \(0\bmod5\) by primality, and it cannot be \(-1\bmod5\) because its successor has just the preceding child as odd part. With the eventual odd costs, the allowed states and transitions are
+\[
+ \begin{array}{c|cc}
+     &u=1\bmod4&u=3\bmod4\\ \hline
+ 1&1&2\\
+ 2&3&\text{forbidden}\\
+ 3&\text{forbidden}&3
+ \end{array}
+\]
+Thus an infinite tail either stays at state \(1\) and uses costs \(1\bmod4\), or eventually stays at state \(3\) and uses costs \(3\bmod4\). Two synchronized tails therefore have the same eventual residue modulo \(5\) as well. Since successive common multipliers only multiply the difference by a power of two, synchronized paths must start with difference divisible by \(15\).
+
 If the two paths have the same multiplier word from a pair of fixed starting primes, their cumulative costs agree and
 \[
  q_n-p_n=(q_0-p_0)2^{S_n},\qquad \beta-\alpha=q_0-p_0.
@@ -77,6 +88,18 @@ This definition uses the specified digit word, without any convention about term
 For any fixed odd prime \(r\) there is also a finite binary word that forces a selected value divisible by \(r\), independently of the starting residue. Choose \(k\) with \(2^k\ge2r\). From a starting residue \(u\bmod r\), after a length-\(k\) word encoding the integer \(j\) the resulting residue is \(2^ku-j\bmod r\). There is an odd \(j\) in \([0,2^k)\) with \(j\equiv2^ku\bmod r\), since that interval contains at least \(r\) odd integers and \(r\) is odd. The word for that \(j\) ends in a \(1\), and kills the chosen starting residue at a marked time. To make one word work for all residues, enumerate the \(r\) original starting residues. After each already constructed prefix, take the current residue reached by the next original start and append its killing block. The earlier caught starts already had a selected zero. This builds a word of length at most \(rk\) that cannot occur anywhere sufficiently late in a pure prime path, since the prime at a caught time exceeds \(r\).
 
 Consequently a pure prime path does not have a disjunctive binary digit sequence, meaning one in which every finite binary word occurs. Such a sequence would contain arbitrarily long repetitions of the forbidden word and hence contain it arbitrarily late. This applies to either normalization, since the non-dyadic binary digits of \(\alpha\) after its integer part are the complement of the digits of \(p_0-\alpha\). Avoidance of such words is a necessary arithmetic restriction, not a proof that the two irrational limits cannot have rational product.
+
+## Exact roots and more than two paths
+
+Exact matches on fixed paths satisfy stronger
+[root spacing bounds](erdos1052-two-root-spacing.md).
+[Ridout's theorem applied to exact root products](erdos1052-root-transcendence.md)
+also rules out a bounded number of mismatches in the
+aligned dyadic marks. For an arbitrary fixed number
+of pure paths, the
+[merged overlap bounds](erdos1052-many-path-overlap.md)
+use the parity of the number of paths and the odd part
+of the limiting denominator.
 
 ## Finite synchronized roots
 
