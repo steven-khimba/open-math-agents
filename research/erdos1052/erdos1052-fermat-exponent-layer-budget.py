@@ -47,6 +47,12 @@ def verify():
     assert max(10 + 2 - 2 + 1, 11 + 1 - 2 + 1, 10) < 2**4
     print('Both simple pairs exclude four distinct odd prime factors in either central exponent.')
 
+    # Each large-exponent block described in the companion note exceeds 641^107.
+    assert 641**108 > 218 * 641**107
+    assert 641**326 > 326**3 * 641**321
+    assert 641**128 > 2 * 641**107
+    assert max(15 * 7, 11 * 9) <= 107
+
 
 if __name__ == '__main__':
     verify()
