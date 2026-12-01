@@ -148,9 +148,9 @@ exclude \((3,5,7,13,109,193,841,9340957)\) and
 use these exclusions and close the entire 193 and 241
 branches in 1,468,605 and 2,838,488 prefix states.
 The only remaining sixth component after 109 is 157.
-Two [local replays](erdos1052-residual-65537-109-138637.py)
-exclude its seventh components 138637 and 138793 after
-checking 12,237 and 8,149 prime powers.
+Three [local replays](erdos1052-residual-65537-109-138637.py)
+exclude its seventh components 138637, 138793 and 138937
+after checking 12,237, 8,149 and 2,953 prime powers, respectively.
 At the start
 \((3,5,7,13,109,157,138577)\), the frontier replay
 rules out a five-component tail and leaves seven

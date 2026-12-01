@@ -1,4 +1,4 @@
-"""Exclude two five-base continuations after 3, 5, 7, 13, 109, 157."""
+"""Exclude five-base continuations after 3, 5, 7, 13, 109, 157."""
 
 from fractions import Fraction
 from math import ceil, floor, gcd, isqrt, prod
@@ -13,6 +13,8 @@ CASES = (
      280_445_524, 280_920_693, 12_237),
     ((*START, 138793), ((11, 8, 10), (79, 6, 8), (29, 6, 8), (2393, 4, 6)),
      85_667_582, 85_966_242, 8_149),
+    ((*START, 138937), ((11, 8, 10), (79, 6, 8), (127, 4, 6), (547, 4, 6)),
+     52_245_229, 52_351_332, 2_953),
 )
 
 
