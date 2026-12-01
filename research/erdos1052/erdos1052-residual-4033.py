@@ -197,17 +197,17 @@ def smooth_parts(limit, bases):
     return tuple(values)
 
 
-def forest_interval(bases, lower, upper, cost, required, is_possible_simple, first_simple=None):
+def forest_interval(bases, lower, upper, cost, required, is_possible_simple, simple_prefix=()):
     """Test a closed abundance interval in an overestimate of the simple forest."""
     if upper < 1:
         return 0, False
     stack = [(SMALL_SIMPLE_LIMIT, Fraction(1), (), cost, frozenset(required))]
-    if first_simple is not None:
-        abundance = Fraction(first_simple + 1, first_simple)
-        cost -= twos(first_simple + 1)
+    if simple_prefix:
+        abundance = prod(Fraction(p + 1, p) for p in simple_prefix)
+        cost -= sum(twos(p + 1) for p in simple_prefix)
         if abundance > upper or cost < 0:
             return 0, False
-        stack = [(first_simple, abundance, (first_simple,), cost, frozenset(required) - {first_simple})]
+        stack = [(simple_prefix[-1], abundance, simple_prefix, cost, frozenset(required) - set(simple_prefix))]
     checked = 0
     while stack:
         last, abundance, roots, left, pending = stack.pop()
@@ -341,10 +341,10 @@ def check_extra_bases_after_121(could_be_prime, factor_counts):
     # The second component 277 is simple and forces a repeated 139.
     # If there were exactly five repeated bases, the same exponent bounds
     # at 37, 61 and 109 would hold, since 139 is none of the forced bases.
-    assert factor_counts(278) == {2: 1, 139: 1} and 139 < 277
+    assert factor_counts(277) == {277: 1} and factor_counts(278) == {2: 1, 139: 1} and 139 < 277
     lower_at_277 = lower / Fraction(139**2 + 1, 139**2)
     checked, possible = forest_interval((11, 37, 61, 109, 139), lower_at_277, target, 7, set(), allowed,
-                                        first_simple=277)
+                                        simple_prefix=(277,))
     assert not possible
     print(f"The prefix (121, 277) requires at least six repeated bases ({checked} simple-forest states).")
 
@@ -354,6 +354,7 @@ def check_extra_bases_after_121(could_be_prime, factor_counts):
     assert 79 % 5 == 4 and (97**2 + 1) % 5 == 0 and (97**3 + 1) % 7 == 0
     reserved_product = prod(RESERVED)
     for second, base in ((157, 79), (193, 97)):
+        assert factor_counts(second) == {second: 1}
         assert factor_counts(second + 1) == {2: 1, base: 1} and base < second
         for source in (37, 61, base):
             assert not any(pow(source, exponent, 109) == 108
@@ -369,11 +370,38 @@ def check_extra_bases_after_121(could_be_prime, factor_counts):
         for removed in range(1, 7):
             loss = Fraction(horizon + 1, horizon)**removed
             scans, possible = forest_interval((11, 37, 61, 109, base), lower / (repeated_upper * loss),
-                                               target, 7 - removed, set(), allowed, first_simple=second)
+                                               target, 7 - removed, set(), allowed, simple_prefix=(second,))
             checked += scans
             assert not possible, (second, removed)
         print(f"The prefix (121, {second}) requires at least six repeated bases "
               f"({checked} simple-forest states).")
+
+    # The third-component replay leaves these seven starts after 121, 241.
+    # At 361 the new repeated 19 forces another repeated base, since
+    # 181 cannot occur as a simple component between 121 and 241.
+    assert 361 == 19**2 and factor_counts(362) == {2: 1, 181: 1} and 121 < 181 < 241
+    assert factor_counts(241) == {241: 1} and factor_counts(242) == {2: 1, 11: 2}
+    checked = 0
+    for third, base, exponent in ((397, 199, 1), (421, 211, 1), (457, 229, 1), (577, 17, 2),
+                                  (613, 307, 1), (661, 331, 1)):
+        assert factor_counts(third) == {third: 1}
+        assert factor_counts(third + 1) == {2: 1, base: exponent} and base < third
+        power = base**2
+        while power <= third or not avoids_reserved(power) or (power + 1) % 11 == 0:
+            power *= base
+        # Only the support containing 17 permits a lower exponent at 37.
+        repeated_powers = (37**(8 if base == 17 else 16), 61**4, 109**32, power)
+        repeated_upper = prod(Fraction(w + 1, w) for w in repeated_powers)
+
+        def permits_no_return_to_11(p):
+            return allowed(p) and (p + 1) % 11 != 0
+
+        scans, possible = forest_interval((11, 37, 61, 109, base), target / repeated_upper, target, 7,
+                                           set(), permits_no_return_to_11, simple_prefix=(241, third))
+        checked += scans
+        assert not possible, third
+    print(f"The prefix (121, 241) requires at least six repeated bases "
+          f"({checked} simple-forest states and the third-component replay).")
 
 
 def verify_supply_after_121():

@@ -261,6 +261,22 @@ and remains in the forest. The replay checks every \(j\)
 from one through six, reducing the cost by \(j\) and
 allowing that loss. It excludes both intervals.
 
+After \((121,241)\), the third-component replay leaves
+361, 397, 421, 457, 577, 613 and 661. At \(361=19^2\),
+the successor forces 181. That prime lies strictly between
+121 and 241, so it must also be repeated, giving six
+repeated bases directly. Each of the other third components
+is a simple prime and forces a different repeated base,
+respectively 199, 211, 229, 17, 307 or 331. The two simple
+primes are terminals. The successor of 241 exhausts the
+supply at 11, so no remaining simple or repeated component
+may supply 11. For each fixed support, the replay uses the
+least permissible repeated powers to bound their abundance,
+starts the simple forest at the two terminals, and checks
+the remaining interval. All six enumerations exhaust in
+129 states altogether. Thus a least component of 121 always
+requires at least six repeated bases.
+
 Write the 61 component as \(61^b\). The four components at
 \(11,37,61,109\) each have dyadic cost one. The 37 and 109
 successors cannot supply either 11 or 61, as checked by
