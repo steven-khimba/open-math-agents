@@ -58,7 +58,7 @@ def exclude_multivertex_source(width, output, fixed, seed, input_exponent, seed_
 
 def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
                  successor_coprime=105, least_exponent=first_exponent, return_floors=None,
-                 residue_bound=False, residue_return_floors=None):
+                 residue_bound=False, residue_return_floors=None, ordinary_floor=None, row_allowed=None):
     target = Fraction(2**width * prod(p**e for p, e in outgoing.items()),
                       prod(p**e for p, e in inputs.items()))
     visits = largest_limit = 0
@@ -113,6 +113,13 @@ def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
             else:
                 return
         limit = NEXT_LIMIT(remaining, rows, last, row_floors)
+        if ordinary_floor is not None and not any(p not in inputs and p**e >= ordinary_floor
+                                                  for p, e in occupied.items()):
+            # This reserved row is distinct from the original input bases.
+            seed_floors = tuple(p**e for p, e in starts.items() if p in inputs)
+            if len(seed_floors) >= rows:
+                return
+            limit = min(limit, NEXT_LIMIT(remaining, rows, last, (*seed_floors, ordinary_floor)))
         if return_seed is not None:
             seed, first_return = return_seed
             missing = occupied.get(seed, floors[seed]) - incoming[seed]
@@ -138,6 +145,8 @@ def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
             if not last < value <= limit or value % 4 != 1 or prime in forbidden:
                 return
             if exponent < max(floors.get(prime, 2), incoming[prime]):
+                return
+            if row_allowed is not None and not row_allowed(prime, exponent, rows):
                 return
             left = remaining / ABUNDANCE(value)
             if left < 1 or ((left == 1) != (rows == 1)):
