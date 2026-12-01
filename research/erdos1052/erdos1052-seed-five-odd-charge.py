@@ -1,6 +1,7 @@
 """Certify the first 22 reverse markers of odd-cost charges at seed 5."""
 
 from functools import cache
+from fractions import Fraction
 from pathlib import Path
 from runpy import run_path
 
@@ -15,6 +16,8 @@ COUNTS = (1, 1, 1, 3, 4, 8, 11, 18, 25, 38, 53, 77, 107, 152,
           211, 294, 404, 554, 756, 1033, 1401, 1899)
 DEPTHS = (30, 15, 27, 71, 40, 36, 37, 56, 48, 51, 49, 69, 58, 51,
           58, 60, 54, 78, 66, 69, 63, 62)
+VISIBLE_GAPS = ((2, 24, 86, 2717973), (3, 40, 18101, 117422917180949),
+                (4, 40, 7823, 509991842947))
 
 
 @cache
@@ -62,6 +65,21 @@ def verify():
     for budget, precision, peak in ((25, 96, 4878), (125, 110, 39150)):
         CHARGED['verify_case'](3, budget, precision, peak)
         print(f'Seed 3, odd step budget {budget}: rejected at {precision} bits (peak {peak:,} states).')
+    verify_visible_gaps()
+
+
+def verify_visible_gaps():
+    helpers = run_path(str(DIRECTORY / 'erdos1052-pure-forest-gap.py'))
+    verify_gap = run_path(str(DIRECTORY / 'erdos1052-semiprime-three-intervals.py'))['verify_gap']
+    for exponent, bits, states, horizon in VISIBLE_GAPS:
+        transfer = 5**exponent
+        target = Fraction(transfer, 1 << (transfer.bit_length() - 1))
+        radius = Fraction(1, 1 << bits)
+        result = verify_gap(target - radius, target, helpers['next_vertices'],
+                            helpers['could_be_prime'], base=5, budget=exponent - 2)
+        assert result == (states, horizon)
+        print(f'Transfer {transfer}: rejected the remaining {exponent - 2} returns '
+              f'in a gap of width 2^-{bits} ({states:,} states).', flush=True)
 
 
 if __name__ == '__main__':

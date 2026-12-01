@@ -62,3 +62,45 @@ respectively. Thus any infinite three-arm family at transfer 25
 or 125 must have direct part 5. The odd-cost restriction above
 then applies at transfer 25, where only one charge of size 5
 remains after the direct output.
+
+## A visible-return proof for actual transfers 25, 125 and 625
+
+At transfer 625 the direct part is also nontrivial. Its mantissa
+625/512 is below 4/3, so there is no simple 3 in the binary forest.
+Since the transfer is coprime to 3, the binary group cannot supply
+3 at all. The exponent is even and every simple seed root is
+\(1\bmod3\). The direct part is then \(2\bmod3\). The charged
+layer count forces this nontrivial direct part to be exactly 5
+in any infinite family, as at transfers 25 and 125.
+
+At total transfer \(T=5^e\) for \(e=2,3,4\), suppose such an
+infinite three-arm family exists at direct part 5. The
+[unweighted three-root certificate](erdos1052-three-root-coupled.md)
+forces at least one unit of 5 to appear before reverse bit 200.
+This applies even when the remaining budget allows several charged
+steps: otherwise all three prefixes through those bits are pure.
+Delete the visible charged rows and their simple ancestors. Each
+deleted row grows with its seed root, since the total odd step
+product and its reverse dyadic cost are bounded, so the deletion
+has vanishing abundance cost. The retained forest has at most
+\(e-2\) units of return at 5, because one was direct and another
+was deleted. Its abundance approaches the binary mantissa
+\(W=T/2^{\lfloor\log_2 T\rfloor}\) strictly from below.
+
+The exact replay also checks the one-sided gap \([W-2^{-j},W)\)
+for the corresponding charged-forest class.
+
+| Total transfer | Remaining budget | \(j\) | States |
+| ---: | ---: | ---: | ---: |
+| 25 | 0 | 24 | 86 |
+| 125 | 1 | 40 | 18,101 |
+| 625 | 2 | 40 | 7,823 |
+
+This gives finiteness at each of these transfers with three unary
+seed arms, allowing repeated outputs anywhere along the arms. The
+[weighted two-root certificates](erdos1052-charged-two-root-prefix.md)
+give finiteness with two growing roots at direct seed 5 for the
+budgets 5, 25 and 125. At direct part one the mod-3 argument forces
+a bounded seed root if there are two arms, leaving at most one
+growing charged path. The single-path case is already finite by
+the charged layer result.
