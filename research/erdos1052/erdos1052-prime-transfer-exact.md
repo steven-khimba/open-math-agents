@@ -161,7 +161,13 @@ excludes 5, 9, 12, 15 and 17. The ten vertices outside
 \((3,5,7,13)\) must be strongly connected. A
 [separate successor check](erdos1052-residual-65537-109-simple.py)
 forces at least one of the three optional components
-to be a repeated prime power.
+to be a repeated prime power. A
+[replay of the first optional component](erdos1052-residual-65537-109-first-repeat.py)
+forces the exponents at 65537, 11, 79 and 6299 to be at least
+128, 18, 14 and 16, respectively. One optional component
+must exceed \(65537^{40}\). The smallest is confined to
+\([2258799706,4517599413]\). The replay excludes all 901
+repeated prime powers eligible to be the smallest.
 
 A [separate exponent check](erdos1052-residual-65537.py)
 excludes all odd exponents at 65537. In the 73 branch
