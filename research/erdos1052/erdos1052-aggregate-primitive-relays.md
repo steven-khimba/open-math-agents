@@ -128,3 +128,62 @@ cannot consist solely of paths with maximum cost
 \(b\le(1-\epsilon)\log_{100/81}\log_2 p\) for any fixed
 \(0<\epsilon<1\). This estimate and (1) apply in different
 ranges of \(p,t,b\).
+
+## A resultant bound for a branching subtree
+
+A separate argument allows branching and other odd receiving primes.
+It bounds the return from one entire simple subtree rooted at a prime
+\(z\mid p^e+1\). Take all simple descendants of \(z\), with total
+dyadic cost \(C\), and assume their combined odd transfer into the
+repeated columns is \(p^H D\), where \(p\nmid D\). Let \(u\mid e\)
+be any integer dividing the valuation returned to \(p\) at each
+individual row of the subtree, including zero valuations. Then
+\[
+ H\log p\ \le\ \frac{e}{u}\,C\log3
+                    +\left(\frac{e}{u}-1\right)\log D .
+ \tag{3}
+\]
+In particular, when \(D=1\), an entire branching subtree returning
+at least \(\eta e\) to \(p\) has cost \(C\ge\eta u\log_3 p\).
+The estimate with \(u=1\) requires no phase or congruence assumption.
+
+For a simple vertex \(v\), let \(c_v\) be its dyadic cost and write
+\(D_v p^{u h_v}\) for its repeated-prime transfer. Using the simple
+children \(w\) of each vertex, recursively form the integer polynomial
+\[
+ F_v(X)=2^{c_v}D_v X^{h_v}\prod_w F_w(X)-1.
+\]
+At \(X=p^u\) it gives the value of the vertex. If \(F\) denotes the
+root polynomial, its resultant with \(X^{e/u}+1\) is a nonzero
+integer divisible by \(z\). For completeness, this resultant is the
+determinant of multiplication by \(F\) on
+\(\mathbb Z[X]/(X^{e/u}+1)\). Modulo \(z\), evaluation at \(p^u\)
+is defined and sends \(F\) to zero. The multiplication map therefore
+has a proper image modulo \(z\), so its determinant is divisible
+by \(z\). Over the complex numbers the determinant is the product
+of \(F(\omega)\) over the roots \(\omega^{e/u}=-1\).
+Each \(F(\omega)\) is \(-1\) plus twice an algebraic integer, so
+cannot be zero.
+
+For every such \(\omega\), use \(|\omega|=1\) and
+\[
+ |F_v(\omega)|
+ \le (2^{c_v}+1)D_v\prod_w M_w
+ \quad\text{if } M_w\ge\max(1,|F_w(\omega)|).
+\]
+Since \(2^{c_v}+1\le3^{c_v}\), induction gives
+\(|F(\omega)|\le 3^C D\). Thus
+\(\log z\le(e/u)(C\log3+\log D)\).
+On the other hand, cancellation within the subtree gives
+\[
+ z\prod_{v}\left(1+\frac1v\right)=2^C p^H D .
+\]
+The product of abundances is less than two since it uses only odd
+simple rows of the whole solution. Also \(C\ge1\). Hence
+\(z\ge p^H D\), proving (3).
+
+If several distinct simple roots have the same polynomial \(F\) and
+the same \(u\), the same determinant is divisible by their product.
+This gives (3) for a single rooted subtree and an aggregate bound
+for sets that share the polynomial. It leaves open how to combine
+arbitrarily many branching subtrees with different polynomials.
