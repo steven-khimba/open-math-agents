@@ -143,6 +143,14 @@ At the narrower start \((3,5,7,13,109,157,138577)\), it
 also rules out a five-component tail and leaves seven
 unit-cost components. In that tail the repeated exponent
 at 65537 cannot have 2-adic valuation 0, 1, 2, 3, 4 or 6.
+A [separate exponent check](erdos1052-residual-65537.py)
+excludes all odd exponents at 65537, with no assumption
+on the ordered prefix. In the [73 subcase](erdos1052-residual-65537-73-27361.py)
+with prefix \((3,5,7,13,73,541,27361)\), a continuation
+must use exponents at least 11, 6, 32 and 4 at
+37, 271, 65537 and 13681 respectively, and exactly
+three additional unit-cost components, at least one
+of which repeats a prime.
 The overall transfer 65537 remains open.
 
 The separate [small-transfer classification](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite)
