@@ -54,7 +54,8 @@ logarithmic abundance is therefore \(z(T)=\log(2^b/T)\).
 With at most \(K\) rows, at least one of them has cost
 \(c\ge b/K\). Its value is at least \(2^c-1\ge2^{c-1}\),
 so its logarithmic abundance is at most
-\(\delta=2^{1-b/K}\). Removing that one row shows that
+\(\delta=2^{1-b/K}\le1\). This includes \(\delta=1\) when
+\(K=b\). Removing that one row shows that
 \(z(T)\) lies within \(\delta\) of \(E_{K-1}\), even if the
 other rows have arbitrarily large values.
 
@@ -90,6 +91,10 @@ connected component of the physical successor graph. Let
 outside, including binary supply, and let \(O\) be the product
 of odd factors it sends outside. These products have disjoint
 prime supports because they are indexed by their destinations.
+At a base \(q\) in the set with row \(q^e\), the external
+and internal supply exponents sum to \(e\) by the full
+valuation identity. In particular \(v_q(I)\le e\), so \(I\)
+divides the product of the rows.
 If the set has dyadic cost \(c\) and \(k_C\) physical rows, its
 abundance is \(2^cO/I\) by the
 [valuation cut identity](erdos1052-residual-prefix-cardinality.md#a-supply-cut-for-optional-high-cost-bases).
@@ -107,8 +112,8 @@ terms for 2 and the primes of \(IO\), plus the variable
 logarithm of the rational prefix. The prime exponents in
 \(I,O\) and the coefficient \(c\) are all bounded by \(B_I\).
 The same Matveev recurrence bounds one plus the sum of all row
-logarithms \(\log(w+1)\) by \(M_C^{k_C}\). Since the incoming
-product \(I\) divides the product of the rows, this gives
+logarithms \(\log(w+1)\) by \(M_C^{k_C}\). The divisibility of
+the row product by \(I\) therefore gives
 \[
  1+\log I\le M_C^{k_C},\qquad
  \frac IO>2^{k_C-1}\ge
@@ -130,8 +135,8 @@ at most \(K\) dyadic units, and \(I\) grows. Then:
 - If all receiver primes in \(O\) satisfy
   \(p\le\exp((\log\log I)^A)\) for a fixed \(A>0\),
   their number is \(\gg_{K,S,A}\log\log I/\log\log\log I\).
-- If the number of receiver primes is at most a fixed \(m\ge1\),
-  the largest satisfies
+- If there are between one and \(m\) receiver primes for fixed
+  \(m\ge1\), the largest satisfies
   \[
    \log P^+(O)\gg_{K,S,m}
    \frac{(\log I)^{1/(Km)}}{(\log\log I)^{1/m}}.
