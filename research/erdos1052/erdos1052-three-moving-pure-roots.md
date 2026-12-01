@@ -1,13 +1,14 @@
 # Three moving pure roots at a fixed odd seed
 
-Fix an odd positive integer \(D\) and three odd prime anchors. Consider
-solutions
+Fix an odd positive integer \(D\) and three positive odd anchors. There
+are only finitely many solutions of
 \[
 D P_1P_2P_3=2^a+1,\qquad a\ge1,
 \]
 where each \(P_i\) is the endpoint of a prime path from its fixed anchor.
 A path is pure if all edges are \(p\mapsto 2^u p-1\) for integral
-\(u\ge1\). Empty paths and repeated anchors or roots are allowed.
+\(u\ge1\), with every vertex after its anchor prime. Empty paths at
+prime anchors and repeated anchors or roots are allowed.
 
 In any infinite family, after taking a subsequence and relabelling the
 paths, \(a=bm\) with \(b\) a fixed power of two and \(m\) an unbounded
@@ -18,10 +19,10 @@ odd prime. There are two possibilities.
   \(DR=2^b+1\). The problem reduces to a two-root seed with fixed
   multiplier \(DR\).
 
-The [uniform two-root theorem](erdos1052-fixed-seed-uniform.md)
+The [two-root theorem for odd anchors](erdos1052-fixed-seed-odd-anchors.md)
 excludes the second case for every fixed \(D\) and fixed \(R\).
 Consequently the three-root unit seed \(D=1\) has only finitely
-many solutions for arbitrary fixed odd prime anchors. The
+many solutions. The
 argument below also proves finiteness for \(D=3\).
 
 The remaining possible infinite families have all three roots
@@ -34,7 +35,17 @@ Fermat cases with \(D\ge5\) are the remaining cases of this reduction.
 The [three-root periodic certificate](erdos1052-three-root-uniform.md)
 excludes all fixed power-of-two \(b\ge128\). The
 [coupled residue certificate](erdos1052-three-root-coupled.md) excludes
-\(b=4,8,16,32,64\), leaving only the all-growing \(D=5\) case.
+\(b=2,4,8,16,32,64\), completing the proof. A fixed number of reverse
+bits never reaches the anchor on a growing path, so that certificate
+applies to arbitrary odd anchors.
+
+The elementary factorisation proof in the next two sections is
+written for prime anchors. For arbitrary odd anchors use the
+[charged layer count](erdos1052-charged-layer-count.md) with every
+odd step multiplier one. If \(D=1\), an odd seed exponent gives a
+bounded root 3. At an even seed exponent, a root \(2\bmod3\) is
+\(1\bmod4\), so its last step is unit and its predecessor is the
+prime 3 or the fixed original anchor. That root is again bounded.
 
 ## A pure endpoint cannot approach an odd-scaled power of two
 
@@ -146,10 +157,13 @@ divide \(2^a+1\), since \(2\) has odd order at such a prime.
 Therefore each path ends at cost one or two. Reducing the seed
 modulo \(4\) shows an odd number of roots are \(3\bmod4\), so
 an odd number of paths end at cost two. For a growing root ending
-at cost two, the path must be precisely \((u,2)\) from anchor \(3\).
-Indeed only the first edge at an anchor above \(3\) can have even
-cost, and from anchor \(3\) only the first two edges can have even
-cost. Any one-edge path of cost two has bounded root.
+at cost two, the preceding prime must be \(2\bmod3\), since otherwise
+the root would be a larger multiple of 3 unless the preceding prime
+is 3 itself, which bounds the root. The predecessor of that preceding
+prime is divisible by 3. It is therefore the prime 3, at which we
+reroot the path, or the fixed original anchor. The resulting path has
+precisely two steps \((u,2)\). Any one-edge path of cost two has bounded
+root.
 
 Write \(V_i\) for the shift along path \(i\) of total cost \(S_i\).
 The seed implies
