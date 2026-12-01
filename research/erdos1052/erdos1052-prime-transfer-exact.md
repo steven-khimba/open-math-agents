@@ -172,7 +172,13 @@ repeated prime powers eligible to be the smallest. A
 then checks 16,100,243 eligible first primes. The sole first
 prime with no new successor base leaves a four-integer
 interval without a value 1 modulo 12. All other candidates
-fail the joint support and abundance checks, closing 138577.
+fail the joint support and abundance checks, closing 138577. The
+[next branch at 138841](erdos1052-residual-65537-109-138841-simple.py)
+also closes. Its repeated exponents are divisible by 128 at
+65537 and by 16 at 11, 79 and 6311. Two replays check 194
+repeated prime powers and 597,624 eligible first primes.
+The sole first prime with a smooth successor would force
+the middle component to be divisible by 5.
 
 A [separate exponent check](erdos1052-residual-65537.py)
 excludes all odd exponents at 65537. In the 73 branch
@@ -196,7 +202,11 @@ the already saturated prime 5. The
 [fourth local replay](erdos1052-residual-65537-73-383161.py)
 excludes \((3,5,7,13,73,541,29473,383161)\). The sole value
 1 modulo 12 in \([68656166,68656177]\) is a product of three
-distinct primes.
+distinct primes. A
+[fifth local replay](erdos1052-residual-65537-73-293221.py)
+excludes \((3,5,7,13,73,541,30181,293221)\). In the decisive
+interval \([100564803,100564827]\) the first value congruent to
+1 modulo 12 oversupplies 7 and the other is composite.
 
 The overall transfer 65537 remains open.
 

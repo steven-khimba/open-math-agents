@@ -12,8 +12,6 @@ def verify_first_optional_simple():
         raise RuntimeError('Run without Python -O to check the certificate.')
     directory = Path(__file__).resolve().parent
     binary = run_path(str(directory / 'erdos1052-small-binary-transfer.py'))
-    shared = run_path(str(directory / 'erdos1052-residual-4033-prefix.py'))
-    gaps = run_path(str(directory / 'erdos1052-one-return-layer-gaps.py'))
     residual = run_path(str(directory / 'erdos1052-residual-65537-prefix.py'))
     phases = run_path(str(directory / 'erdos1052-residual-65537-109-phases.py'))
     phases['verify']()
@@ -71,6 +69,26 @@ def verify_first_optional_simple():
     high = floor(2 * target / (target - maximum))
     assert (low, high) == (2_258_799_706, 4_517_599_413)
 
+    tried, fits = check_repeated_first(target, floors, huge, available_returns)
+    assert (tried, fits) == (901, 660)
+    print(f'{prefix}: the first optional atom must be simple ({tried} repeated candidates).')
+    return floors, huge
+
+
+def check_repeated_first(target, floors, huge, available_returns):
+    directory = Path(__file__).resolve().parent
+    factor = run_path(str(directory / 'erdos1052-small-binary-transfer.py'))['factor_counts']
+    smooth_choices = run_path(str(directory / 'erdos1052-residual-4033-prefix.py'))['smooth_choices']
+    primes_below = run_path(str(directory / 'erdos1052-one-return-layer-gaps.py'))['primes_below']
+
+    def abundance(value):
+        return Fraction(value + 1, value)
+
+    maximum = abundance(huge) * prod(abundance(p**e) for p, e in floors.items())
+    low = ceil(1 / (target - 1))
+    high = floor(2 * target / (target - maximum))
+    known = floors.keys() | available_returns | {3, 5, 7}
+
     def allowed(value):
         return value % 12 == 1 and gcd(value * (value + 1), 35) == 1
 
@@ -88,7 +106,7 @@ def verify_first_optional_simple():
 
     tried = 0
     fits = 0
-    for base in gaps['primes_below'](isqrt(high) + 1):
+    for base in primes_below(isqrt(high) + 1):
         if base in known:
             continue
         power = base**2
@@ -138,12 +156,10 @@ def verify_first_optional_simple():
                     # huge receiver. The middle successor is smooth.
                     support = [(p, None) for p in floors.keys() | {base, large}]
                     support.extend((p, 1 - outgoing.get(p, 0)) for p in available_returns)
-                    candidates = shared['smooth_choices'](sorted(support), lower, upper, 1)
+                    candidates = smooth_choices(sorted(support), lower, upper, 1)
                     assert not any(compatible_middle(w, base, outgoing) for w in candidates)
 
-    assert (tried, fits) == (901, 660)
-    print(f'{prefix}: the first optional atom must be simple ({tried} repeated candidates).')
-    return floors, huge
+    return tried, fits
 
 
 if __name__ == '__main__':

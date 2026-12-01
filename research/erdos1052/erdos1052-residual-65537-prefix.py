@@ -54,8 +54,8 @@ def verify_narrow_connectivity(factor, low):
     print(f'{NARROW_PREFIX}: all ten vertices outside (3, 5, 7, 13) are strongly connected.')
 
 
-def verify_low_phases(prefixes, factor, target, low, floors, support):
-    """Exclude four dyadic exponent phases at the narrow 109 branch."""
+def verify_phase_two_factor(factor):
+    """Return the certified large prime factor of 65537^4 + 1."""
     # Exact primality certificates for the large factor of 65537^4+1
     # and its predecessor chain, in dependency order.
     large = 542_584_411_746_660_593
@@ -74,10 +74,16 @@ def verify_low_phases(prefixes, factor, target, low, floors, support):
             assert p in certified or factor(p) == {p: 1}
             assert gcd(pow(witness, (n - 1) // p, n) - 1, n) == 1
         certified.add(n)
+    assert TRANSFER**4 + 1 == 2 * 17 * large
+    return large
+
+
+def verify_low_phases(prefixes, factor, target, low, floors, support):
+    """Exclude four dyadic exponent phases at the narrow 109 branch."""
+    large = verify_phase_two_factor(factor)
 
     # At phase two, the two added bases leave only one optional slot.
     # The base 17 is below the lower bound and has an even exponent.
-    assert TRANSFER**4 + 1 == 2 * 17 * large
     assert 17 % 3 == 2 and 17**6 < low < 17**8
     assert not {17, large} & set(support)
     larger_floors = floors | {17: 17**8, large: large}
@@ -300,12 +306,16 @@ def verify():
     third_73['verify_stalled_prefix']()
     fourth_73 = run_path(str(directory / 'erdos1052-residual-65537-73-383161.py'))
     fourth_73['verify_stalled_prefix']()
+    fifth_73 = run_path(str(directory / 'erdos1052-residual-65537-73-293221.py'))
+    fifth_73['verify_stalled_prefix']()
     caps_109 = run_path(str(directory / 'erdos1052-residual-65537-109-caps.py'))
     caps_109['verify']()
     narrow_109 = run_path(str(directory / 'erdos1052-residual-65537-109-simple-certificate.py'))
     narrow_109['verify']()
     later_109 = run_path(str(directory / 'erdos1052-residual-65537-109-138637.py'))
     later_109['verify']()
+    next_109 = run_path(str(directory / 'erdos1052-residual-65537-109-138841-simple.py'))
+    next_109['verify']()
 
 
 if __name__ == '__main__':

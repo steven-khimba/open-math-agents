@@ -1,4 +1,4 @@
-// Enumerate a conservative superset of surviving pairs after 109,157,138577.
+// Enumerate conservative optional-pair candidates after 109,157.
 
 #include <algorithm>
 #include <array>
@@ -10,15 +10,30 @@
 using Integer = std::uint64_t;
 using Wide = __uint128_t;
 
+#ifdef ERDOS1052_RESIDUAL_138841
+static constexpr Integer low = 70'601'988;
+static constexpr Integer high = 141'203'977;
+static constexpr Integer numerator = 3'953'640'758'912;
+static constexpr Integer denominator = 3'953'640'702'913;
+static constexpr Integer precision = 100'000'000'000'000'000;
+static constexpr Integer abundance_error = 3;
+static constexpr Integer sieve_limit = 12000;
+static constexpr std::array<Integer, 11> known{3, 5, 7, 11, 13, 79, 109, 157, 6311, 65537, 138841};
+static constexpr std::array<Integer, 4> returns{13, 109, 157, 138841};
+#else
 static constexpr Integer low = 2'258'799'706;
 static constexpr Integer high = 4'517'599'413;
 static constexpr Integer numerator = 3'946'123'086'464;
 static constexpr Integer denominator = 3'946'123'084'717;
-static constexpr Integer difference = numerator - denominator;
 static constexpr Integer precision = 10'000'000'000'000'000'000ULL;
-static constexpr Integer smooth_limit = 1'000'000'000'000'000'000;
+static constexpr Integer abundance_error = 2;
+static constexpr Integer sieve_limit = 68000;
 static constexpr std::array<Integer, 11> known{3, 5, 7, 11, 13, 79, 109, 157, 6299, 65537, 138577};
 static constexpr std::array<Integer, 4> returns{13, 109, 157, 138577};
+#endif
+static constexpr Integer difference = numerator - denominator;
+static constexpr Integer smooth_limit = 1'000'000'000'000'000'000;
+static_assert(high < sieve_limit * sieve_limit);
 
 static unsigned return_bit(Integer prime) {
     const auto index = std::find(returns.begin(), returns.end(), prime);
@@ -115,9 +130,7 @@ static void smooth(unsigned index, Integer value, unsigned return_mask, std::vec
 }
 
 int main() {
-    // Both the largest first candidate and every half-successor
-    // are below 68000^2.
-    const auto primes = sieve_primes(68000);
+    const auto primes = sieve_primes(sieve_limit);
     std::vector<SmoothPart> smooth_values;
     smooth(0, 1, 0, smooth_values);
     std::sort(smooth_values.begin(), smooth_values.end(), [](const auto& a, const auto& b) {
@@ -198,18 +211,19 @@ int main() {
             const Wide scale = Wide(denominator) * (first + 1);
             const Wide gap = Wide(difference) * first - denominator;
             const Wide upper_reciprocal = ceil_div(scale, gap);
-            // Write X = scale/gap. With a fixed abundance cap 1+2/P,
+            // Write X = scale/gap. With a fixed abundance cap 1+E/P,
             // the last admissible middle component is at most
-            // X + 2X(X+1)/(P-2X). Rounding X up keeps this bound
+            // X + EX(X+1)/(P-EX). Rounding X up keeps this bound
             // conservative and avoids the overflowing product P*scale.
-            if (2 * upper_reciprocal >= precision) {
+            const Wide scaled_error = abundance_error * upper_reciprocal;
+            if (scaled_error >= precision) {
                 std::cout << "wide-band " << first << ' ' << successor.count << ' '
                           << extra[0] << ' ' << extra[1] << '\n';
                 ++wide_band;
                 continue;
             }
             const Wide raw_high = upper_reciprocal
-                + 2 * upper_reciprocal * (upper_reciprocal + 1) / (precision - 2 * upper_reciprocal);
+                + scaled_error * (upper_reciprocal + 1) / (precision - scaled_error);
             if (raw_high > smooth_limit) {
                 std::cout << "wide-band " << first << ' ' << successor.count << ' '
                           << extra[0] << ' ' << extra[1] << '\n';
