@@ -171,7 +171,7 @@ The finite residue tables are independently replayable and use the
 full multiplicative-group orders; they do not make the invalid step of
 reducing an exponent of \(p\) merely modulo the order of 2.
 
-## Remaining gap
+## Global exclusion
 
 The family (1) is exactly the terminal Mersenne family in the primitive
 three-row analysis after relabelling the simple rows: take the new
@@ -181,11 +181,11 @@ base to be \(r_{\rm new}=q\).  The new recipient has dyadic cost
 \(p+1\).  Thus the two apparently different branches meet in one
 exceptional family rather than leaving two independent gaps.
 
-The current argument does not rule out its members.  The unresolved
-arithmetic equation is
+The local argument above leaves the arithmetic equation
 \[
  \frac{(2^d(2^c-1)-1)^e+1}{2^d(2^c-1)}=2^z-1
 \]
-under the prime and congruence restrictions above.  Its Mersenne
-exponents \(c,z\) and the multiplier cost \(d\) all lie in the two
-thin residue classes recorded in (R).
+under the prime and congruence restrictions above.  The independent
+[terminal-family sieve and sole-repeated-base argument](erdos1052-terminal-mersenne-sieve.md)
+now excludes all global completions of this family. Thus no actual
+unitary perfect number occurs in this three-row nonprimitive branch.
