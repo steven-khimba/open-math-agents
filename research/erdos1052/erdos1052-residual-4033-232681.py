@@ -9,9 +9,35 @@ from runpy import run_path
 
 
 
+def certify_successor_factors(trial_factor):
+    """Prove the factorisations that would need long trial division."""
+    large = 34_204_751_749_540_297
+    precursor = 475_065_996_521_393
+
+    def certify(number, predecessor, known):
+        assert prod(p**e for p, e in predecessor.items()) == number - 1
+        assert all(p in known or trial_factor(p) == {p: 1} for p in predecessor)
+        # A witness for each prime in the complete predecessor forces
+        # every prime divisor of number to be 1 modulo number - 1.
+        witnesses = [a for a in range(2, 100) if pow(a, number - 1, number) == 1]
+        assert all(any(gcd(pow(a, (number - 1) // p, number) - 1, number) == 1 for a in witnesses)
+                   for p in predecessor)
+
+    certify(precursor, {2: 4, 41: 1, 10687: 1, 67763261: 1}, set())
+    certify(large, {2: 3, 3: 2, precursor: 1}, {precursor})
+    certified = {
+        116719**4 + 1: {2: 1, 2713: 1, large: 1},
+        large + 1: {2: 1, 17: 1, 47: 1, 31567: 1, 678072853: 1},
+    }
+    for value, decomposition in certified.items():
+        assert prod(p**e for p, e in decomposition.items()) == value
+        assert all(p == large or trial_factor(p) == {p: 1} for p in decomposition)
+    return certified
+
+
 def verify_shape(fourth):
     prefix = (73, 757, 1753, fourth)
-    new_base = {232681: 116341, 232741: 116371, 233161: 1597}[fourth]
+    new_base = {232681: 116341, 232741: 116371, 233161: 1597, 233437: 116719}[fourth]
     base_floors = {37: 3, 109: 4, 379: 2, 877: 2, new_base: 2}
     directory = Path(__file__).parent
     residual = run_path(str(directory / 'erdos1052-residual-4033.py'))
@@ -20,7 +46,12 @@ def verify_shape(fourth):
     pure = run_path(str(directory / 'erdos1052-pure-forest-gap.py'))
     replay = run_path(str(directory / 'erdos1052-residual-4033-prefix.py'))
     support = run_path(str(directory / 'erdos1052-residual-4033-757-prefixes.py'))
-    factors, primes_below = binary['factor_counts'], gaps['primes_below']
+    trial_factor, primes_below = binary['factor_counts'], gaps['primes_below']
+    certified = certify_successor_factors(trial_factor) if fourth == 233437 else {}
+
+    def factors(value):
+        return Counter(certified[value]) if value in certified else trial_factor(value)
+
     possible_prime = pure['could_be_prime']
     abundance, allowed = support['abundance'], support['allowed']
     least_power, valuation = support['least_power'], support['valuation']
@@ -52,6 +83,11 @@ def verify_shape(fourth):
     def bound(floors, unit_cost=True):
         return prod(abundance(least_power(p, e, low, unit_cost)) for p, e in floors.items())
 
+    period = lcm(*(p - 1 for p in (*residual['RESERVED'], 109)))
+
+    def can_return_109(p):
+        return any(pow(p, e, 109) == 108 and allowed(pow(p, e, 4 * 1365)) for e in range(period))
+
     # Six-component tails have exactly one unforced slot. Each initial
     # minimum compulsory power forces more than one extra base.
     floors = base_floors.copy()
@@ -82,6 +118,14 @@ def verify_shape(fourth):
         for p in extra:
             can_be_simple = p >= low and allowed(p) and len(factors(p + 1).keys() - known - extra - {2}) <= free
             extended[p] = 1 if can_be_simple else 2
+        if fourth == 233437:
+            for p, exponent in extended.items():
+                if p == base:
+                    continue
+                power = least_power(p, exponent, low)
+                while abundance(value) * abundance(power) >= target:
+                    power = least_power(p, valuation(power, p) + 1, low)
+                extended[p] = valuation(power, p)
         cap = abundance(value) * bound({p: e for p, e in extended.items() if p != base})
         if free == 0:
             if cap >= target:
@@ -102,16 +146,22 @@ def verify_shape(fourth):
             start = max(low, (1 / (target / abundance(value) - 1)).__ceil__())
             stop = (1 / (relative - 1)).__floor__()
             bases = extended.keys() | set(prefix)
-            assert all(len(factors(w)) != 1 or not factors(w).keys().isdisjoint(bases)
-                       for w in smooth_values(start, stop, bases))
+            for w in smooth_values(start, stop, bases):
+                roots = factors(w)
+                if len(roots) != 1 or not roots.keys().isdisjoint(bases):
+                    continue
+                assert fourth == 233437
+                active_bases = bases | roots.keys()
+                low_phases = ({41, 1721441}, {17, 97}, {1601})
+                assert all(not phase <= active_bases for phase in low_phases)
+                recipients = sum(p % 109 == 1 for p in active_bases)
+                supplied = 1 + sum(valuation(p + 1, 109) for p in (*prefix, w))
+                supplied += sum(valuation(p**108 - 1, 109) + recipients
+                                for p in extended.keys() - {109} if can_return_109(p))
+                assert supplied < 32, (base, w, supplied)
         floors[base] = valuation(value, base) + 1
     cap = bound(floors)
     assert target > cap
-
-    period = lcm(*(p - 1 for p in (*residual['RESERVED'], 109)))
-
-    def can_return_109(p):
-        return any(pow(p, e, 109) == 108 and allowed(pow(p, e, 4 * 1365)) for e in range(period))
 
     assert not any(can_return_109(p) for p in floors.keys() - {109, 1597})
     if new_base == 1597:
@@ -276,16 +326,21 @@ def verify_shape(fourth):
         factor_limit=1_000_000_000_000, require_strong=True, minimum_repeated=8, unit_cost_only=True,
     )
     print(f'{prefix}: any completion needs exactly seven repeated bases and one later simple prime.')
+    return floors
 
 
 def verify(fourth=232681):
-    verify_shape(fourth)
-    remaining = Path(__file__).with_name('erdos1052-residual-4033-232681-two.py')
-    run_path(str(remaining))['verify'](fourth)
+    floors = verify_shape(fourth)
+    if fourth == 233437:
+        remaining = Path(__file__).with_name('erdos1052-residual-4033-233437-two.py')
+        run_path(str(remaining))['verify'](floors)
+    else:
+        remaining = Path(__file__).with_name('erdos1052-residual-4033-232681-two.py')
+        run_path(str(remaining))['verify'](fourth)
 
 
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--fourth', type=int, choices=(232681, 232741, 233161), default=232681)
+    parser.add_argument('--fourth', type=int, choices=(232681, 232741, 233161, 233437), default=232681)
     args = parser.parse_args()
     verify(args.fourth)

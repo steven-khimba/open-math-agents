@@ -162,7 +162,7 @@ excludes eleven after 67 and six after 73. The
 five-repeated-base bounds below exclude all nine remaining
 possibilities after 67 and also \((73,1297)\),
 \((73,1237)\), \((73,1213)\), \((73,1051)\),
-\((73,967)\), \((73,787)\), \((73,691)\) and \((73,631)\).
+\((73,967)\), \((73,823)\), \((73,787)\), \((73,691)\) and \((73,631)\).
 The five-base replay with
 a segmented cap of 250 million also excludes \((73,1201)\)
 in 6,959,529 prefix states. With a cap of 300 million it
@@ -182,9 +182,9 @@ The strengthened fourth replay closes every continuation
 of \((121,241)\) and every third component after \((121,157)\)
 except 1093. The final replay below closes this last branch
 after 121. The six-base replay also excludes \((73,1093)\),
-leaving the following 12 second components after 73.
+leaving the following 11 second components after 73.
 \[
-541,547,577,613,661,673,733,757,823,841,877,997 .
+541,547,577,613,661,673,733,757,841,877,997 .
 \]
 
 Within \((73,757)\), the
@@ -200,21 +200,21 @@ excludes fifth components 109528213 and 136522993 after
 alone have too little abundance, leaving two unit-cost slots.
 
 The [three-slot certificate](erdos1052-residual-4033-232681.py)
-closes the fourth components 232681, 232741 and 233161 after
+closes the fourth components 232681, 232741, 233161 and 233437 after
 \((73,757,1753)\). In each case five bases are compulsory
 and eight unit-cost components remain. The return budget at 109
 excludes zero or one repeated base among the three unforced
-components. Segmented replays exclude three in 790, 574 and
-409 states, respectively. A separate exact search excludes the
-case of two additional repeated bases and one simple prime.
+components. Segmented replays exclude three in 790, 574, 409
+and 347 states, respectively. Separate exact searches exclude
+the case of two additional repeated bases and one simple prime.
+For 233437, the last check uses 158 first powers when the
+additional bases are bounded and 142 possible first simple
+primes when one base is large.
 
 The replay can start directly at a prefix beyond the small
-catalogue. After \((73,757,1753,233437)\), it excludes
-fifth components 63401473 and 63402433 in one and two
-states at the usual factorisation cap. A ten-trillion cap
-excludes \((73,841,1453,54517,35381377)\) in seven states.
-These exclusions are used in replays of the corresponding
-second-component branches.
+catalogue. A ten-trillion factorisation cap excludes
+\((73,841,1453,54517,35381377)\) in seven states. The replay
+after \((73,841)\) uses that exclusion.
 
 For \((73,1093)\), the
 [six-base certificate](erdos1052-residual-4033-sixth-73-1093.py)
@@ -264,6 +264,14 @@ the last base lies below 10000. No surviving support contains
 3121, so 79 cannot supply 109. Deletion of a simple supplier of
 at least eight copies of 109 excludes the remaining supports.
 The five-base replay excludes \((73,631)\) in 1,060,400 states.
+
+The [823 certificate](erdos1052-residual-4033-fifth-73-823.py)
+forces five repeated bases. At exactly four repeats the unknown
+base is below 10000. Only 521 can supply 109, and that would
+force a simple successor chain through 79 below the fixed second
+component. The remaining return must come from simple suppliers,
+which the exact forest bounds exclude. The five-base replay
+then excludes \((73,823)\) in 54,544 states.
 
 The [997 certificate](erdos1052-residual-4033-fifth-73-997.py)
 forces five repeated bases. In the exactly-four case the fourth
@@ -765,9 +773,11 @@ python3 erdos1052-residual-4033-757-prefixes.py --replay
 python3 erdos1052-residual-4033-232681.py
 python3 erdos1052-residual-4033-232681.py --fourth 232741
 python3 erdos1052-residual-4033-232681.py --fourth 233161
+python3 erdos1052-residual-4033-232681.py --fourth 233437
 python3 erdos1052-residual-4033-sixth-73-1093.py --replay-frontier
 python3 erdos1052-residual-4033-fifth-73-967.py
 python3 erdos1052-residual-4033-fifth-73-691.py
+python3 erdos1052-residual-4033-fifth-73-823.py
 python3 erdos1052-residual-4033-fifth-73-631.py
 python3 erdos1052-residual-4033-fifth-73-877.py
 python3 erdos1052-residual-4033-757-prefixes.py --replay-877

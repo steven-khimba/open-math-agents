@@ -266,7 +266,7 @@ def main():
         certified = exclusions.get(second, frozenset())
         if second == 757:
             three_slot = run_path(str(directory / 'erdos1052-residual-4033-232681.py'))
-            for fourth in (232681, 232741, 233161):
+            for fourth in (232681, 232741, 233161, 233437):
                 three_slot['verify'](fourth)
                 certified = certified | {(73, 757, 1753, fourth)}
         if second == 997:
@@ -274,8 +274,6 @@ def main():
             local['verify']()
             certified = certified | {(73, 997, 1153, 39601)}
         large_prefixes = {
-            757: (((73, 757, 1753, 233437, 63401473), (73, 757, 1753, 233437, 63402433)),
-                  1_000_000_000_000),
             841: (((73, 841, 1453, 54517, 35381377),), 10_000_000_000_000),
         }
         if second in large_prefixes:
