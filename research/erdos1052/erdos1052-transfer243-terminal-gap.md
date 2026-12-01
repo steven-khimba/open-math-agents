@@ -90,6 +90,4 @@ python3 erdos1052-pratt-transfer-replay.py
 ```
 
 The one-path and residual reductions used to reach this core are not
-Lean-formalised by these scripts.  No conclusion is made for nine or
-more binary terminals, other residual configurations, or Erdős 1052 as
-a whole.
+Lean-formalised by these scripts. This older certificate alone makes no conclusion for nine or more binary terminals. The later [uncapped certificate](erdos1052-uncapped-243-gap.md) excludes this specific core for every terminal count; other residual configurations and Erdős 1052 as a whole remain open.

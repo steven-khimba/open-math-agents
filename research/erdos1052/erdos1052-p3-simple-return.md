@@ -39,4 +39,4 @@ number. Over odd \(3\le e<100000\) it reports only \(e=3,5\), both with
 \(v=0\), and no required-return case \(v>0\). This finite computation
 is not an exclusion for unbounded \(e\).
 
-Subsequent work gives a [complete classification of this local p=3 branch](erdos1052-p3-classification.md): positive return is impossible and zero return leaves only transfer 243. The corresponding binary forest remains open.
+Subsequent work gives a [complete classification of this local p=3 branch](erdos1052-p3-classification.md): positive return is impossible and zero return leaves only transfer 243. The resulting transfer-243 core has since been [excluded without a terminal cap](erdos1052-uncapped-243-gap.md).

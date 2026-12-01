@@ -1,0 +1,18 @@
+ck(x,msg)=if(!x,error(msg));
+x=2^31-1;
+y=2^89-1;
+z=2*x*y-1;
+expected=2658455990331891706522233841366597633;
+expectedord=1329227995165945853261116920683298816;
+ck(isprime(x),"x is not proven prime");
+ck(isprime(y),"y is not proven prime");
+ck(z==expected,"wrong root value");
+ck(isprime(z),"root is not proven prime");
+ck(z+1==2*x*y,"wrong fork identity");
+o=znorder(Mod(2,z));
+ck(o==expectedord,"wrong exact order");
+ck(valuation(o,2)==31,"wrong order 2-part");
+a0=o/2;
+ck(valuation(a0,2)==30,"wrong seed phase");
+ck(Mod(2,z)^a0==Mod(-1,z),"root does not divide the seed");
+print("two-adic skeleton example verified");

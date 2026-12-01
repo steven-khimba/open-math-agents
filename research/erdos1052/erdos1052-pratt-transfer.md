@@ -117,5 +117,4 @@ the binary group's successor product is a divisor of \(D\).
 
 Consequently, conditional on the compressed-supplier setup and the checked
 finite factorisation/weight scan, there is no binary exponent \(a\le80\) for
-the exact transfer \(D=3^5\).  A complete branch exclusion would still need
-an argument for all \(a>80\), or an independently checked finite upper bound.
+the exact transfer \(D=3^5\).  The later [uncapped abundance-gap certificate](erdos1052-uncapped-243-gap.md) supplies an independent upper bound \(a\le60\) for this core, closing it when combined with the finite scan here.

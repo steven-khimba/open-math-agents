@@ -20,9 +20,7 @@ single residual tuple
 \[
  (e,q,r,c,z,v)=(5,61,31,1,5,0).                 \tag{2}
 \]
-It classifies this local residual branch; it does not exclude the
-fixed-transfer-243 binary forest belonging to (2), and therefore does
-not by itself settle Erdős 1052.
+This local classification does not itself exclude the binary forest. The later [uncapped transfer-243 certificate](erdos1052-uncapped-243-gap.md), combined with the finite Pratt replay, now excludes the core (2) without a terminal cap. These results do not settle Erdős 1052.
 
 ## The zero-return case
 

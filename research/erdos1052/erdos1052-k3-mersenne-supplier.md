@@ -379,4 +379,4 @@ configuration, either:
    it must satisfy (12)--(14), while \(q\) is terminal Mersenne and
    the large restrictions (19)--(20) hold.
 
-The repeated-third-row part of the prime-cofactor alternative is also [globally excluded](erdos1052-repeated-mersenne-exclusion.md). In the remaining simple-third-row case, the sole repeated base is 3 for a >=14; its [local classification](erdos1052-p3-classification.md) leaves only 3^5, 61, 31 and binary transfer 243. The transfer-243 forest remains open, as do the bounded-a configurations.
+The repeated-third-row part of the prime-cofactor alternative is also [globally excluded](erdos1052-repeated-mersenne-exclusion.md). In the remaining simple-third-row case, the sole repeated base is 3 for a >=14; its [local classification](erdos1052-p3-classification.md) leaves only 3^5, 61, 31 and binary transfer 243. The resulting transfer-243 core is now [excluded without a terminal cap](erdos1052-uncapped-243-gap.md). The a<14 configurations are not covered by this argument.
