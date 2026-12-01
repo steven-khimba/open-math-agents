@@ -115,10 +115,8 @@ def verify_fermat_exclusions(primes, widths, verify_gap, filters):
 
 def verify_remaining_exponents(primes, prime_index, binary):
     # For a = k*l, the adjusted mantissa is W/(1+2^-a) once a >= bits+2.
-    # The pure top layer of a = 2*l^2 requires l > 1,000,000.
     assert max(prime_index[1].values()) == 34
     assert max(prime_index[2].values()) == 38
-    assert max(prime_index[2].values()) + 1 < 2_000_000
     viable = defaultdict(list)
     for q in primes:
         exponents = {1, 2, 4, 8, 16, 32}

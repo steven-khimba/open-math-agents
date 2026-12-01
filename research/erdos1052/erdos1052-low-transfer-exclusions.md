@@ -54,34 +54,16 @@ in the initial layer is sufficient for these tests. With no
 unit left, \(a=k\). With one unit left and \(k\ge4\), the bound
 \(\Omega(m)\le J\) leaves only \(m=1\) or an odd prime.
 
-The same [negative-layer certificate](erdos1052-pure-prime-square.md#pure-negative-layers-at-k1)
-covers the smaller dyadic parts. At \(k=1\), any pure negative
-layer has squarefree index divisible by 15. With \(v_3(D)\le1\)
-there are no pure negative layers, and if \(T\le4/3\) then
-\(\tau(m)\le J+1\). At \(k=2\), any pure negative layer has
-index 3 or reduced index \(b\equiv-1\bmod1260\). Thus all
-negative layers spend transfer when the prime factors of
-\(m\) are all 1 modulo 3. With \(T\le8/5\) this gives
-\(\tau(m)\le J+1\) in that case as well.
-
-If \(k=2\) and \(D\) is coprime to 15, the initial chain
-\(5\to3\) contributes \(8/5\). A pure positive layer would
-also have abundance at least \(8/5\), so every positive
-layer spends transfer throughout this branch. For \(m>1\),
-this yields the pointwise bound
-\[
-  2^{\omega(m)-1}-1
-   +\omega(m)-\mathbf{1}_{3\mid m}
-   +\sum_{\ell\mid m}\left\lfloor\frac{v_\ell(m)-1}{2}\right\rfloor
-  \le J .
-\]
-The three terms count distinct layers: nonempty even
-squarefree indices, prime indices other than 3, and odd
-prime-power indices \(\ell^j\) with \(j\ge3\). In the
-last group, \(b=\ell^{j-1}\equiv1\bmod4\) cannot be
-\(-1\bmod1260\). For instance, with two transfer units
-available, \(m\) has at most two distinct primes, and
-any two-prime support must include 3.
+At \(k=1\) every noninitial layer spends return, so
+\(\tau(m)\le J+1\) with no restriction on the mantissa.
+At \(k=2\) the only possible pure negative index is 3.
+If \(5\nmid D\), simple 3 is absent from every noninitial
+pure layer, whether repeated or already supplied from
+the initial factor 5. The pure no-3 cap then excludes
+all pure positive layers at \(k=2\), which would have
+abundance at least \(8/5\). Thus
+\(\tau(m)\le J+1+\mathbf{1}_{3\mid m}\) for \(k=2\)
+and \(5\nmid D\).
 
 ## Exact finite replay
 

@@ -7,12 +7,12 @@ It allows any number of binary terminals and any repeated
 odd prime powers.
 
 The [pointwise shape theorem](erdos1052-one-return-layer-gaps.md#exponent-shapes-for-all-prime-transfers)
-restricts \(a\) to \(2^s,\ell,2\ell,2\ell^2\), with \(\ell\)
+restricts \(a\) to \(2^s,\ell,2\ell\), with \(\ell\)
 an odd prime. Write \(T_q=q/2^{\lfloor\log_2 q\rfloor}\).
 
 ## Prime-index layers
 
-For \(a=k\ell\) or \(k\ell^2\), \(k=1,2\), the noninitial
+For \(a=k\ell\), \(k=1,2\), the noninitial
 prime-index layer spends the sole return at \(q\). Its exact
 abundance is the dyadic mantissa of
 \[
@@ -38,11 +38,6 @@ dyadic normalization stays in the same interval. For all
 666 primes in the range, the replay finds \(b\le34\) at
 \(k=1\) and \(b\le38\) at \(k=2\). Thus the first two
 shapes give \(\ell\le31\) and \(2\ell\le38\), respectively.
-The prime-square shape requires
-[\(\ell>10^6\)](erdos1052-pure-prime-square.md#consequences-for-transfer-and-the-k2-branch)
-from its pure top layer, incompatible with \(2\ell\le38\)
-from the prime-index layer.
-
 ## The power-of-two exponents
 
 Let \(a=2^s\), \(s\ge6\). The replay checks that \(q\) does

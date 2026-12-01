@@ -6,51 +6,84 @@ Write \(a=km\) with \(m\) odd. If the binary transfer is an odd
 prime \(q\notin\{3,5\}\), then every solution has one of the
 following exponent shapes:
 \[
- a=2^s,\qquad a=\ell,\qquad a=2\ell,\qquad a=2\ell^2 ,
+ a=2^s,\qquad a=\ell,\qquad a=2\ell ,
 \]
-where \(\ell\) is an odd prime. The last case has a pure top
-layer and requires \(\ell>10^6\). The restrictions hold
+where \(\ell\) is an odd prime. The restrictions hold
 pointwise even when \(q\) varies.
 
-- At \(k=1\), \(v_3(D)\le1\), so every negative layer
-  [spends transfer](erdos1052-pure-prime-square.md#pure-negative-layers-at-k1).
-  In particular every prime-power index spends one unit.
+- At \(k=1\), every noninitial layer
+  [spends transfer](erdos1052-pure-prime-square.md#every-noninitial-layer-at-k1-spends-transfer).
   There is only one unit, so \(m=1\) or an odd prime.
 - At \(k\ge4\), the [initial layer spends transfer](erdos1052-fork-and-layer-bounds.md#pure-binary-layers-without-a-terminal-cap),
   and so does every prime-power index by the
   [negative-layer certificate](erdos1052-pure-prime-square.md).
   Thus \(m=1\).
 - At \(k=2\) and \(q\notin\{3,5\}\), the initial chain
-  \(5\to3\) is simple and contributes \(8/5\). Every
-  prime-index layer except possibly index 3 spends a
-  unit. Hence \(m\) has at most one distinct prime factor
-  other than 3. If 3 and \(\ell\ne3\) both divide \(m\),
-  the positive layer at index \(3\ell\) must also spend
-  a unit. With zero transfer it would have abundance at
-  least \(8/5\), since \(g_{3\ell}>0\) and
-  \(\exp(g_{3\ell})\le5/4\). Combined with the initial chain
-  that exceeds 2. Thus \(m\) is a power of one prime.
-  If that prime is \(\ell\ne3\), the layers at \(\ell\)
-  and \(\ell^3\) would both charge, since the latter's
-  reduced index \(\ell^2\) is 1 modulo 4. Thus the power
-  is at most two. If the prime is 3, every index \(3^j\)
-  with \(j\ge2\) charges, so only \(m=3\) or \(9\) remains.
-  The case \(m=3\) is already a prime index. At \(m=9\), the
-  top seed is \(4033=37\cdot109\).
+  \(5\to3\) is simple and contributes \(8/5\). A pure
+  positive layer would itself contribute at least \(8/5\)
+  and is therefore impossible. The only possible pure
+  negative index is 3, by the
+  [split-seed theorem](erdos1052-pure-prime-square.md#the-split-seed-excludes-all-other-pure-negative-layers-at-k2).
+  So either \(m=1\), \(m\) is prime, or \(m=9\).
+  At \(m=9\), the top seed is \(4033=37\cdot109\).
   The prime 109 would supply 5 if simple, so it must be
-  the repeated \(q\). But the other seed prime 37 must
-  then be simple, and \(37\to19\) also supplies 5 through
-  \(19+1=20\). Either supply conflicts with the initial
-  chain.
+  the repeated \(q\). But 37 and 19 must then be simple,
+  and \(37\to19\) also supplies 5 through \(19+1=20\).
+  The initial seed already supplies simple 5.
 - At \(k=2\) and \(q=3\) or 5 the initial layer already
   spends the unit. Every prime-power layer must then be
   pure. Only \(m=1\) and \(m=3\) are possible, since the
-  only pure prime-index layer is 3 and index 9 is charged.
+  only pure prime-power index is 3.
 
-In the surviving prime and prime-square shapes with \(k=1,2\)
-and \(q\notin\{3,5\}\), the noninitial prime-index layer
-receives the sole return. The following bound needs no
-terminal cap.
+In the surviving odd-prime and twice-prime exponent shapes,
+the noninitial prime-index layer receives the sole return.
+The following bound needs no terminal cap.
+
+## An index restriction for twice-prime exponents
+
+If \(q>5\), \(a=2\ell\), and \(\ell\ne3\), then
+\(\ell\equiv1\bmod1290240\). The initial pure chain
+\(5\to3\) contributes \(8/5\). The
+[low-layer split](erdos1052-semiprime-shapes.md#excluding-ell2-and-3ell-at-k2)
+therefore shows that an index layer spending only one
+unit must have \(\ell\equiv\pm1\bmod8\). The case
+\(\ell=7\) gives the seed \(3277=29\cdot113\), both
+factors 2 modulo 3. Both would have to be repeated
+or they would supply a second simple 3.
+
+For \(\ell\ge17\), put \(B'=(\ell-1)/2\) and \(z=2^{B'}\).
+The divided plus half \(S_\ell^+/5\), if pure, has
+abundance \((5/4)/(1+1/z+1/(2z^2))\). This is in the
+pure no-3 gap \([1.245,1.252)\), so the sole unit is
+spent in that half. The minus half is pure and has
+abundance
+\[
+  A=\frac1{1-1/z+1/(2z^2)}.
+\]
+Every vertex is above \(z\), since \(A<1+1/(z-1)\).
+Also \(1-1/z\le z\log A<1\), using the quadratic
+Taylor polynomial of \(\exp(-1/z)\) for the upper
+bound. If \(B'\) is odd, the Mersenne path bound
+\(z\log A\le2z/[3(z-1)]\) is too small. Hence \(B'\)
+is even and \(\ell\equiv1\bmod8\).
+
+The normalized
+[finite-scale certificate](erdos1052-pure-prime-square.md#what-the-first-dyadic-scales-must-contain)
+applies to this half. To check its starting vertices,
+without terminal \(2z-1\) the normalized path sum
+is at most \(z/[3(z-1)]\). If its parent is absent
+or differs from \(4z-3\), the next successor on that
+path is at least \(8(2z-1)\). A multiplier 4 would
+give a composite parent modulo 3, and a multiplier 6
+would supply 3 below the vertex lower bound. The
+terminal's contribution is at most \(z/(2z-1)\) and
+the later log tail at most \(2z/(16z-10)\). Even
+adding \(z/[3(z-1)]\) is too small for \(z\ge256\).
+So the two compulsory vertices of that certificate
+are present. Since \(4\mid B'\), the certificate
+requires \(1260\mid B'\) and excludes each dyadic
+part of \(B'\) from 4 through 1024. Thus
+\(2048\cdot315\mid B'\), as claimed.
 
 ## The quantitative layer gap
 
