@@ -87,6 +87,71 @@ So any pure layer must have a profile satisfying
  s<U\le s+n+2.
 \]
 
+## The dyadic cost of a pure tree
+
+In a pure negative layer with \(B\ge8\), let \(r=\operatorname{rad}(d)\)
+and \(f=\varphi(r)\). The cyclotomic factor is \(\Phi_{2r}(x)\),
+since \(\Phi_{2d}(Y)=\Phi_{2r}(Y^b)\). The total dyadic cost is
+\(k\varphi(d)=Bf\). Each terminal exceeds \(x\) and has a power of
+two as its successor, so its cost is at least \(B+1\). Thus the
+number of terminals is at most \(\lfloor Bf/(B+1)\rfloor<f\).
+
+Write each tree as an integer polynomial evaluated at \(x\).
+A terminal of cost \(B+e\) has polynomial \(2^eX-1\).
+An internal vertex of cost \(u\) has polynomial
+\(2^u\prod_j P_j(X)-1\), where the \(P_j\) are its children's
+polynomials. A subtree with \(L\) terminals and total cost \(C\)
+has degree \(L\) and leading coefficient \(2^h\), where
+\(h=C-BL\). In particular \(h\ge1\) and it increases by at
+least one from any child to its parent.
+
+For a subtree polynomial \(P\), the sum of absolute
+coefficients satisfies \(\|P\|_1\le2^{h+L}-1\).
+At a terminal this is \(2^e+1\le2^{e+1}-1\). At a
+parent the coefficient norm is at most
+\(2^u\prod_j\|P_j\|_1+1\). By induction the product is at
+most \(\prod_j(2^{h_j+L_j}-1)<2^{\sum_j(h_j+L_j)}\).
+These are integers, so multiplying by \(2^u\) and adding
+one still leaves at least one unit of slack.
+
+The root prime \(p=P(x)\) divides \(\Phi_{2r}(x)\), so the
+polynomials share a root modulo \(p\) and \(p\) divides their
+integer resultant. This resultant is nonzero because the
+cyclotomic polynomial is irreducible of degree \(f>L\). Its
+roots have absolute value one, so the product formula for the
+resultant gives
+\[
+ x^L < p \le \left|\operatorname{Res}(\Phi_{2r},P)\right|
+ < 2^{f(h+L)}.
+\]
+The strict lower bound follows from the terminal values and the
+fact that each parent is at least the product of its children.
+Thus every root tree satisfies \(h>(B/f-1)L\).
+This bound allows any number of forks.
+
+If \(f\ge4\), the whole layer has at most \(f-2\) terminals.
+To exclude \(f-1\), take the product \(Q\) of all root
+polynomials. At \(f-1\) terminals its leading coefficient is
+\(x\) and its degree is odd. The constant of each subtree has
+sign \((-1)^L\) and absolute value strictly below its leading
+coefficient. To see the strict bound, write \(A_j\) for the
+children's leading coefficients and \(c_j\) for their absolute
+constants. The difference between the parent's leading coefficient
+and absolute constant is
+\[
+ 2^u\Bigl(\prod_j A_j-\prod_j c_j\Bigr)+(-1)^L.
+\]
+At a terminal the difference is \(2^e-1\ge1\). At a unary
+parent a difference of one requires cost one and a child with
+difference one. At a fork the product difference is at least
+\(A_1A_2-(A_1-1)(A_2-1)\ge3\), since \(A_j\ge2\) and
+\(c_j\ge1\). The same product estimate applies when combining
+multiple roots. Hence the full forest can have difference one
+only for a single unary tree with one terminal. But \(Q(x)\)
+equals \(\Phi_{2r}(x)\equiv1\pmod{x}\), and \(-x<Q(0)<0\).
+It follows that \(Q(0)=1-x\), giving difference one with
+\(f-1\ge3\) terminals, a contradiction.
+
 ## Replay and consequences
 
 The [certificate](erdos1052-pure-prime-square.py) checks these
