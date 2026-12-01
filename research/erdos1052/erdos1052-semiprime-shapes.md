@@ -146,7 +146,7 @@ For \(k\ge4\), two elementary bounds hold without a
 terminal cap. Writing \(J=\Omega(D)\), they are
 \[
  \tau(m)\le31\,J^{12/11},
- \qquad \tau(m)\ll J\log(2J).
+ \qquad \tau(m)\ll J\min\{k,\log(2J)\}.
 \]
 The first has the explicit constant 31. The second uses
 the least omitted odd prime and the positive layer count.
@@ -255,13 +255,35 @@ Using \(T\ll J^{3/2}\) from (2) yields
 \(p\) divides \(m\), the elementary Chebyshev lower
 bound for the prime count gives
 \(p\ll(r+2)\log(r+3)\ll\log(2J)\). This proves the
-near-linear bound.
+logarithmic bound.
+
+For the bound in \(k\), suppose \(R>8\). If every odd
+prime through \(2k-1\) divided \(m\), then requiring each
+of their exponents in \(d\) to be at least two would remove
+at most \(2\sum_{q\mid m}1/(e_q+1)\le4/R\) of all divisors.
+More than half would remain, with \(B=kb\) divisible by
+every odd prime through \(2k-1\). Each odd offset
+\(j\in[3,2k-1]\) shares a prime factor with \(B\), making
+\(B+j\) composite. The
+[compulsory second terminal](erdos1052-pure-prime-square.md#a-second-terminal-close-to-the-first)
+can therefore occur at none of those offsets.
+Every retained layer spends transfer, contradicting
+\(R>8\). Thus \(p\le2k-1\) and \(R<8p<16k\).
+The same bound for \(R\le8\) is immediate.
 
 In particular, if \(T/J\) tends to infinity, every
 fixed odd prime eventually divides \(m\). Its exponent
 also tends to infinity by the reciprocal-sum bound.
-The earlier auxiliary-prime inequality remains an
-explicit bound for any fixed chosen prime.
+One can quantify the size of \(m\) required for a large
+ratio: all odd primes through \(R/8\) divide \(m\).
+Writing \(S\) for that set, Cauchy's inequality gives
+\[
+ \log m+\sum_{q\in S}\log q
+ \ge \frac R2\left(\sum_{q\in S}\sqrt{\log q}\right)^2
+ \gg \frac{R^3}{\log R}
+\]
+for sufficiently large \(R\), by the Chebyshev bounds.
+Consequently \(R\ll(\log(2m)\log\log(3m))^{1/3}\).
 
 ## Pointwise shapes when \(\Omega(D)=2\)
 
