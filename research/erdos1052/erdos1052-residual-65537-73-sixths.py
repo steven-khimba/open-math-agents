@@ -3,7 +3,7 @@
 from argparse import ArgumentParser
 from fractions import Fraction
 from functools import lru_cache
-from math import gcd
+from math import gcd, prod
 from pathlib import Path
 from runpy import run_path
 
@@ -29,15 +29,18 @@ def verify(selected=None):
 
     for sixth in (*six['FLOORS'], 877) if selected is None else (selected,):
         prefix = (*six['PREFIX'], sixth)
-        saturated = 35 if sixth == 709 else 7
+        saturated = {3, 5, 7} if sixth == 709 else {3, 7}
+        saturated_product = prod(saturated)
         residual = {
             'TARGET': Fraction(1 << 17, q),
             'COST': 17,
             'RESERVED': set(),
+            'MASS_EXCLUDED_SUCCESSORS': saturated,
             'SMALL_SIMPLE_LIMIT': 0,
             'twos': binary['twos'],
-            # The eight remaining components have cost one.
-            'avoids_reserved': lambda w: w <= sixth or (w % 12 == 1 and gcd(w + 1, saturated) == 1),
+            # The eight remaining components have cost one. The supplied
+            # exponents at the saturated bases cannot receive another unit.
+            'avoids_reserved': lambda w: w <= sixth or (w % 4 == 1 and gcd(w + 1, saturated_product) == 1),
         }
         assert not replay(
             (prefix,), residual, gaps['primes_below'], binary['factor_counts'], 1_000_000,

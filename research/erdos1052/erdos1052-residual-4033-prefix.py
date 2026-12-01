@@ -165,19 +165,41 @@ def even_total_count_parity(remaining, used, supplied):
     return len(used) % 2
 
 
+def least_periodic_power(base, exponent, low, excluded_product, period, parity=None):
+    """Find a power satisfying the explicit periodic successor exclusions."""
+    if parity is None:
+        step, trials = base, period
+    else:
+        exponent += (parity - exponent) % 2
+        step, trials = base * base, period // 2
+    value = base**exponent
+    while value < low:
+        value *= step
+    for _ in range(trials):
+        if gcd(value + 1, excluded_product) == 1:
+            return value
+        value *= step
+    return None
+
+
 def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix_length=None, *,
                     segment_limit=None, factor_limit=FACTOR_LIMIT, require_strong=False, minimum_repeated=4,
                     unit_cost_only=False, certified_exclusions=frozenset(),
                     minimum_exponents=MINIMUM_EXPONENTS, count_parity=even_total_count_parity):
     """Replay closures from individual starts or fixed increasing prefixes.
 
-    Each mandatory base receives one incoming unit from the binary group.
+    Each mandatory repeated base receives one incoming unit from the binary group.
     The parity callback may return None when a prefix imposes no count parity.
+    MASS_EXCLUDED_SUCCESSORS may list additional odd primes known to be
+    absent from every successor of a component extending a starting prefix.
     """
     avoids_reserved, twos = residual["avoids_reserved"], residual["twos"]
     target, cost = residual["TARGET"], residual["COST"]
     reserved = residual["RESERVED"]
     reserved_product = prod(reserved)
+    mass_excluded = set(reserved) | set(residual.get("MASS_EXCLUDED_SUCCESSORS", ()))
+    mass_excluded_product = prod(mass_excluded)
+    exponent_period = lcm(2, *(prime - 1 for prime in mass_excluded))
     assert residual["SMALL_SIMPLE_LIMIT"] < limit <= factor_limit
     assert len(minimum_exponents) <= minimum_repeated <= cost
 
@@ -208,6 +230,11 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
 
     def component(value, base, exponent):
         return Component(value, base, exponent, twos(value + 1))
+
+    def least_bound_power(base, exponent, low, parity=None):
+        # The exact atom predicate need not be periodic and can only
+        # constrain candidate enumeration, not the abundance bound.
+        return least_periodic_power(base, exponent, low, mass_excluded_product, exponent_period, parity)
 
     restricted_successors = {}
 
@@ -339,7 +366,6 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
     if segment_limit is not None:
         assert limit < segment_limit <= factor_limit
         marking_primes = tuple(primes_below(isqrt(segment_limit) + 1))
-        exponent_period = lcm(*(p - 1 for p in reserved))
         cost_lists = {}
         for atom in atoms:
             cost_lists.setdefault(atom.cost, []).append(atom.value)
@@ -349,19 +375,12 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
 
         @lru_cache(maxsize=50_000)
         def required_masses(base, exponent, low):
-            # Admissibility is periodic in the exponent modulo exponent_period.
             # The dyadic cost is one for even exponents and v2(base+1) for odd ones.
             masses = []
             for parity, charge in ((0, 1), (1, twos(base + 1))):
-                value = base**(exponent + (parity - exponent) % 2)
-                step = base * base
-                while value < low:
-                    value *= step
-                for _ in range(max(1, exponent_period // 2)):
-                    if avoids_reserved(value):
-                        masses.append((charge, mass(value)))
-                        break
-                    value *= step
+                value = least_bound_power(base, exponent, low, parity)
+                if value is not None:
+                    masses.append((charge, mass(value)))
             return tuple(masses)
 
         @lru_cache(maxsize=28_000)
@@ -452,17 +471,15 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
     @cache
     def least_power(prime, exponent, low, cost_one=False):
         even_only = cost_one and twos(prime + 1) != 1
-        if even_only and exponent % 2:
-            exponent += 1
-        step = prime**2 if even_only else prime
-        value = prime**exponent
-        while value < low or not avoids_reserved(value):
-            value *= step
-        return value
+        return least_bound_power(prime, exponent, low, 0 if even_only else None)
 
     def upper_abundance(required, occupied, count, low, repeats, cost_one):
-        upper = prod(abundance(least_power(p, exponent, low, cost_one))
-                     for p, exponent in required.items())
+        upper = Fraction(1)
+        for prime, exponent in required.items():
+            value = least_power(prime, exponent, low, cost_one)
+            if value is None:
+                return Fraction(0)
+            upper *= abundance(value)
         remaining = count - len(required)
         # Allow every non-mandatory-seed base in required to be repeated.
         # This can weaken the upper bound when it is actually simple.
