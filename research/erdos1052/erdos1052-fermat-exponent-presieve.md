@@ -14,3 +14,38 @@ For each candidate exponent \(e=2^s m\), a prime of even order \(n\) for the cen
 Every known internal destination has an exponent floor from the incoming copies and the requirement that its dyadic cost be one. For each remaining free slot, use the smallest available abundance bound at a distinct optional base. An optional base above the table cannot improve these bounds, since its minimum square exceeds the last selected value. For this upper bound the optional bases may overlap the unspecified layer recipients. The resulting product can only overestimate the attainable abundance. If it is below the required target, the exponent is impossible. For example, 2,640 on 205441 in the post-singleton \((5,17)\) case is within the height and layer-count limits, but the row floors put the abundance below its target.
 
 The counts are for this screen, which combines some previously known constraints with the new order catalogue and abundance bounds. Further exact phase exclusions apply independently to its retained exponents.
+
+## Independent check of the reservations
+
+The four cases inherit their frozen rows, repeated-row floors,
+and exponent ceilings from the linked reductions. Their remaining
+widths are 17, 16, 14 and 13, respectively. In each case the
+reduced target has exactly that 2-adic valuation in its numerator
+and an odd denominator. The freeze leaves all remaining rows
+repeated and of dyadic cost one. The order catalogue uses exact
+orders for the sieve primes and for every frozen or initially
+seeded base other than the central base. The baseline factors
+divide a successor at a power-of-two exponent, which fixes their
+orders. The central base cannot divide its own successor.
+Consequently a missing primitive order requires a distinct row
+outside the frozen, seeded and already recorded bases.
+
+The odd part of the target is (3mod4) for the two
+((5,17)) cases and (1mod4) for the two ((13,29)) cases.
+When (4mid e) in ((5,17)), the central base and every
+central recipient are (1mod8), including recipients of
+unseen orders. The only other seeded base is 3, whose cost-one
+exponent is even. The required (5mod8) row therefore needs
+its own slot. Its exponent is odd and at least three. Since
+simple 5 is frozen, its base is at least 13.
+
+For a free slot, the exponent scan enforces cost one and checks
+only receiver moduli already saturated by known supplies. The
+relevant residue cycles have period dividing 12, so the scan
+covers every possibility. The chosen optional floors are below
+(2048^2), the minimum row value of an optional base outside the
+table. An actual free row is eligible in this broader list even
+though the list also allows an unspecified missing-layer or parity
+base. That overlap enlarges the abundance upper bound. A fresh
+replay reproduced the four rejection counts
+1,010, 7, 796 and 109.
