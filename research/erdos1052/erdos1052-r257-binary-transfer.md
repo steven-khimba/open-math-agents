@@ -8,14 +8,13 @@ Write $D=257^u$ for the part of the odd transfer
 from the binary group that is supported on the repeated
 prime. Then
 $$
-u\ge33001,\qquad
-\sum_{p\in F_{2^a}}v_{257}(p+1)\ge33000.
+u\ge40001,\qquad
+\sum_{p\in F_{2^a}}v_{257}(p+1)\ge40000.
 $$
 The upper bound on $a$ in this branch remains open.
 Since the incoming valuation at 257 cannot exceed \(e\),
-this gives \(e\ge33001\). The binary width gives
-\(a\ge\lfloor\log_2(257^{33001})\rfloor=264193\), which
-rounds to \(a\ge264200\) in the phase \(a\equiv8\pmod{16}\).
+this gives \(e\ge40001\). The binary width gives
+\(a\ge\lfloor\log_2(257^{40001})\rfloor=320232\), already in the phase \(a\equiv8\pmod{16}\).
 The [compulsory-cut certificate](#excluding-valuation-ten-by-a-compulsory-forest-cut)
 also rules out \(v_2(e)=10\), leaving \(2^{19}\mid e\).
 
@@ -134,8 +133,8 @@ therefore has another prime factor that is 2 modulo 3,
 which is impossible. Hence $257\nmid m$ and
 $v_{257}(2^a+1)=1$. This agrees with the direct seed
 balance in [e-zl's PR 68855](https://github.com/lefttosolve2/open-math-agents/pull/68855).
-Subtracting that single direct valuation from $u\ge33001$
-forces at least 33000 units of valuation through simple
+Subtracting that single direct valuation from $u\ge40001$
+forces at least 40000 units of valuation through simple
 successors in the binary group.
 
 ## Excluding every transfer exponent through 2168
@@ -1639,7 +1638,7 @@ It would give
 \(h_d\ge D_d\ge k\), contradicting the same bound on
 \(r^{j_d}\omega_d=Q_d/r^{h_d}\). Thus \(j_d\ge1\).
 
-If \(j_d\le33000\), then \(j_d<k\), so
+If \(j_d\le40000\), then \(j_d<k\), so
 \(r^{j_d}\omega_d\) is strictly within 1 of
 the odd integer \(r^{j_d}\). It lies between the same
 two consecutive powers of 2. Hence
@@ -1665,38 +1664,38 @@ For this check the selected forest may spend one extra
 2-adic unit in the static partition test. Its lower
 target is still covered by the same conservative tail
 factor. The widened check first exhausts the allocations
-through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-33000)
-cover the indices through 33,000.
+through \(j_d=5341\). The [remaining searches](#excluding-deficits-through-40000)
+cover the indices through 40,000.
 
 The initial factor \(B\) already satisfies the same
-lower bound \(j_1\ge33001\), with degree \(k\).
+lower bound \(j_1\ge40001\), with degree \(k\).
 The degrees of all layers sum to \(e\) and their
 returns sum to \(e-u\), so \(\sum_{d\mid m} j_d=u\).
 Consequently
 
 \[
- u\ge33001\,\tau(m).
+ u\ge40001\,\tau(m).
 \]
 
 The 2-adic costs give a second divisor bound:
 
 \[
  \left\lfloor u\log_2(257/256)\right\rfloor
- \ge 186\tau(m)-1.
+ \ge 225\tau(m)-1.
 \]
 
-Put \(G=257/256\). The exact inequality \(G^{33001}>2^{185}F\)
+Put \(G=257/256\). The exact inequality \(G^{40001}>2^{224}F\)
 and \(\omega_d>1/F\) give
-\(r^{j_d}\omega_d>2^{8j_d+185}\) for each \(d>1\).
+\(r^{j_d}\omega_d>2^{8j_d+224}\) for each \(d>1\).
 Since its abundance exceeds one, the integer cost
-\(C_d\) is at least \(8j_d+186\). This estimate also
+\(C_d\) is at least \(8j_d+225\). This estimate also
 holds when the exact rounding formula for \(C_d\) no
 longer applies. The initial factor contributes
-\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+185\).
+\(8j_1+\lfloor\log_2(G^{j_1})\rfloor\ge8j_1+224\).
 Summing and using the full simple forest's cost
 \(\lfloor\log_2(r^u)\rfloor\) gives the displayed
-inequality. The divisor bound above gives \(u\ge66002\)
-and \(a\ge528392\) when \(m>1\), and \(u\ge99003\)
+inequality. The divisor bound above gives \(u\ge80002\)
+and \(a\ge640472\) when \(m>1\), and \(u\ge120003\)
 when \(m\) is composite.
 
 When \(u<k\), every layer permits exact rounding, since
@@ -1871,15 +1870,15 @@ Writing \(t=\tau(m)\), let \(g_X\) and \(J_X\) denote
 the second and third columns. Their contribution is
 
 \[
- u\ge33001t+(J_X-33001)\max(0,t-g_X).
+ u\ge40001t+(J_X-40001)\max(0,t-g_X).
 \]
 
 The cost bound also gains
-\(49\max(0,t-g_X)\) units above \(186t-1\) whenever the number of
+\(10\max(0,t-g_X)\) units above \(225t-1\) whenever the number of
 layers exceeds the number of visible components.
 With at least five layers, one layer avoids the visible
 components in every cutoff configuration. This gives
-\(u\ge4\cdot33001+41781=173785\) even at the
+\(u\ge4\cdot40001+41781=201785\) even at the
 4,840 cutoff, which has four visible components.
 
 ### A joint check for two repeated-seed layers
@@ -2033,7 +2032,7 @@ full period. Thus each displayed class requires at
 least two repeated roots and at least five dyadic
 units in the simple repeated forest.
 
-## Excluding deficits through 33,000
+## Excluding deficits through 40,000
 
 The static partition check leaves two allocations for
 \(5342\le u\le5467\), both with \(u=5342\). They share the
@@ -2104,16 +2103,23 @@ deficit 23,824. At the same cutoff, both sides
 also need 131,071 at deficit 27,424. They need 8,191 at
 deficit 30,394 and 131,071 at deficit 31,603.
 
+The next 3,528 collisions use 8,191 at deficits 33,772,
+34,981 and 35,594, and 131,071 at 36,759 and 38,581.
+At cutoff 4,840 both sides need 131,071 at 35,211,
+263,167 at 38,012, and 524,287 at 39,604.
+At 38,980 the complement needs both 1,048,573 and
+16,842,751, and the selected forest needs one of them.
+
 Outside the collision cases, the exact prefix test leaves
-336 allocations. The same abundance search excludes each
+420 allocations. The same abundance search excludes each
 on the indicated side. A new supplier of the designated
 prefix prime must also meet that prefix's lower bound.
 
 | Prefix cutoff | Excluded on the complement | Excluded on the selected side |
 |---|---|---|
-| 5,056 | 5547, 7957, 8143, 8925, 9111, 9423, 9609, 13690, 14081, 17957, 18846, 22615, 22801, 25914, 26882, 27068, 27380, 27566, 27771, 27957, 30181, 31647, 32038 | 5733, 8348, 8534, 9814, 10000, 12224, 12410, 12615, 12801, 13113, 13299, 13876, 14267, 16882, 17068, 17380, 17566, 18143, 18348, 18534, 19032, 21149, 21335, 21647, 21833, 22038, 22224, 23113, 23299, 26100, 26305, 26491, 30367, 30572, 30758, 31833, 32224 |
-| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237, 9423, 9609, 9814, 10312, 10703, 12489, 13690, 14081, 15788, 16677, 16882, 17957, 18348, 18846, 19237, 19735, 21149, 22615, 22801, 23113, 24002, 25914, 26882, 27380, 27771, 28269, 30055, 30181, 31647, 32038 | 5468, 5733, 6045, 7254, 8143, 8534, 9111, 10000, 10126, 11023, 11201, 11521, 11912, 12224, 12410, 12615, 12801, 12987, 13299, 13876, 14002, 14267, 14393, 14970, 15290, 15468, 16179, 16756, 17068, 17254, 17380, 17566, 17645, 18143, 18534, 18660, 19032, 20055, 20126, 20446, 21335, 21521, 21647, 21833, 21912, 22224, 22536, 22927, 23299, 23425, 24322, 24393, 24713, 25211, 25602, 25788, 26100, 26179, 26305, 26491, 26677, 27068, 27194, 27566, 27692, 27957, 28660, 28980, 29158, 29478, 30367, 30446, 30572, 30758, 30944, 31070, 31461, 31833, 31959, 32224, 32350, 32927 |
-| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854, 9423, 9467, 9787, 10312, 10356, 10659, 10676, 11201, 11565, 11868, 12232, 12481, 12757, 13370, 13690, 13734, 14054, 14579, 14926, 14943, 15832, 16135, 16357, 16748, 17112, 17637, 17913, 17957, 18321, 18526, 18846, 19735, 21379, 21904, 22588, 23069, 23113, 24002, 24349, 24891, 25238, 25646, 26171, 26447, 26855, 27060, 27380, 27744, 28269, 28616, 29505, 29825, 30438, 31327, 31647, 32011, 32216, 32536, 32900 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379, 9743, 9992, 11023, 11548, 11912, 12437, 12801, 12845, 13121, 13646, 14010, 14259, 14535, 14623, 15290, 15468, 15815, 16179, 16704, 17024, 17068, 17388, 17593, 18001, 18277, 18802, 18890, 19210, 19415, 19557, 20446, 20624, 20766, 20971, 21335, 21655, 21860, 22180, 22224, 22268, 22544, 22793, 23157, 23433, 23477, 23682, 24046, 24366, 24713, 25033, 25255, 25558, 25602, 25922, 26127, 26491, 26535, 26811, 27336, 27700, 27949, 28313, 28633, 28980, 29158, 29522, 29869, 30189, 30714, 30758, 30802, 31078, 31691, 31967, 32580, 32883 |
+| 5,056 | 5547, 7957, 8143, 8925, 9111, 9423, 9609, 13690, 14081, 17957, 18846, 22615, 22801, 25914, 26882, 27068, 27380, 27566, 27771, 27957, 30181, 31647, 32038, 34448, 35337, 35914, 36100, 36305, 36491, 36803, 39106 | 5733, 8348, 8534, 9814, 10000, 12224, 12410, 12615, 12801, 13113, 13299, 13876, 14267, 16882, 17068, 17380, 17566, 18143, 18348, 18534, 19032, 21149, 21335, 21647, 21833, 22038, 22224, 23113, 23299, 26100, 26305, 26491, 30367, 30572, 30758, 31833, 32224, 34634, 34839, 35025, 35523, 36989, 39292, 39604, 39790 |
+| 4,840 | 5547, 6365, 6436, 6934, 7831, 7957, 8222, 8720, 8925, 9237, 9423, 9609, 9814, 10312, 10703, 12489, 13690, 14081, 15788, 16677, 16882, 17957, 18348, 18846, 19237, 19735, 21149, 22615, 22801, 23113, 24002, 25914, 26882, 27380, 27771, 28269, 30055, 30181, 31647, 32038, 33425, 34448, 35914, 36305, 36803, 37194, 39106 | 5468, 5733, 6045, 7254, 8143, 8534, 9111, 10000, 10126, 11023, 11201, 11521, 11912, 12224, 12410, 12615, 12801, 12987, 13299, 13876, 14002, 14267, 14393, 14970, 15290, 15468, 16179, 16756, 17068, 17254, 17380, 17566, 17645, 18143, 18534, 18660, 19032, 20055, 20126, 20446, 21335, 21521, 21647, 21833, 21912, 22224, 22536, 22927, 23299, 23425, 24322, 24393, 24713, 25211, 25602, 25788, 26100, 26179, 26305, 26491, 26677, 27068, 27194, 27566, 27692, 27957, 28660, 28980, 29158, 29478, 30367, 30446, 30572, 30758, 30944, 31070, 31461, 31833, 31959, 32224, 32350, 32927, 33247, 33745, 34136, 34634, 34713, 34839, 35025, 35337, 35523, 35602, 36100, 36226, 36491, 36617, 36989, 37692, 38083, 38403, 39292, 39478, 39790, 39869, 39995 |
+| 3,528 | 5520, 6045, 6392, 6409, 6934, 7298, 7601, 8214, 8490, 8854, 9423, 9467, 9787, 10312, 10356, 10659, 10676, 11201, 11565, 11868, 12232, 12481, 12757, 13370, 13690, 13734, 14054, 14579, 14926, 14943, 15832, 16135, 16357, 16748, 17112, 17637, 17913, 17957, 18321, 18526, 18846, 19735, 21379, 21904, 22588, 23069, 23113, 24002, 24349, 24891, 25238, 25646, 26171, 26447, 26855, 27060, 27380, 27744, 28269, 28616, 29505, 29825, 30438, 31327, 31647, 32011, 32216, 32536, 32900, 33425, 34456, 34705, 35069, 35914, 36278, 36803, 37150, 37372, 38723, 38972 | 5476, 5725, 6089, 7281, 7645, 8170, 8534, 9103, 9379, 9743, 9992, 11023, 11548, 11912, 12437, 12801, 12845, 13121, 13646, 14010, 14259, 14535, 14623, 15290, 15468, 15815, 16179, 16704, 17024, 17068, 17388, 17593, 18001, 18277, 18802, 18890, 19210, 19415, 19557, 20446, 20624, 20766, 20971, 21335, 21655, 21860, 22180, 22224, 22268, 22544, 22793, 23157, 23433, 23477, 23682, 24046, 24366, 24713, 25033, 25255, 25558, 25602, 25922, 26127, 26491, 26535, 26811, 27336, 27700, 27949, 28313, 28633, 28980, 29158, 29522, 29869, 30189, 30714, 30758, 30802, 31078, 31691, 31967, 32580, 32883, 33247, 33789, 34092, 34136, 34661, 35025, 35345, 35550, 35870, 35958, 36234, 36483, 36847, 37167, 37514, 37692, 38039, 38056, 38359, 38403, 38928, 39248, 39292, 39336, 39612, 39817, 39861 |
 
 For each index \(j\), the selected forest uses the
 widened window from \(T_R(j)/F\) to \(F T_R(j)\);
