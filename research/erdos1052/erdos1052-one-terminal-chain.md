@@ -306,6 +306,16 @@ of one of its elements. Some positive \(n\) therefore has
 \(g_n=1\), which implies \(q_n\equiv p\equiv0\pmod p\).
 Since the chain is strictly increasing, \(q_n\) is composite.
 
+The word also has a nonrecurring prefix after deleting its
+first letter \(u_0\), while keeping the same modulus \(d\).
+If every prefix of the shortened word recurred, some letter
+would precede positive occurrences of arbitrarily long
+prefixes, by finiteness of the alphabet. Prepend that letter
+to the shortened word. Every prefix of the resulting word
+would recur. The replacement leaves the first image of
+\(0\) equal to \(-1\) and all subsequent affine steps
+unchanged modulo \(p\), so the same contradiction follows.
+
 In particular, no prime chain has an eventually uniformly
 recurrent gap word, meaning one in which every finite block
 occurs with bounded gaps. The same proof applies to ordinary
