@@ -1,6 +1,7 @@
 """Check documented factors in the seven-row source of the pair (13, 29)."""
 
 from ast import literal_eval
+from bisect import bisect_left, bisect_right
 from fractions import Fraction
 from math import isqrt, prod
 from pathlib import Path
@@ -11,6 +12,11 @@ from subprocess import run
 DIRECTORY = Path(__file__).parent
 LAYER = run_path(str(DIRECTORY / 'erdos1052-fermat-five-layer-budget.py'))
 MINIMUM_PRIME = 123_000_000
+INPUT_PRODUCT = 641**2 * 5**4 * 61
+MAXIMUM_OUTPUT = 128 * 3 * 7 * 11**2 * 13 * 29
+FIXED = {3, 7, 11, 13, 29}
+SEEDED = {5, 61, 641}
+FLOORS = {17: 3, 19: 4}
 # Candidate factors from the Cunningham Project main tables, 29 November
 # 2026, Table 5+, and FactorDB. Every factor is proved prime below.
 FACTORS = {
@@ -300,16 +306,9 @@ def floor_root(value, exponent):
     return lower
 
 
-def verify_three_large_recipients():
-    """In a seven-row source, three such recipients leave no possible fourth row."""
+def visible_abundance_bounds(large_rows):
     abundance = LAYER['PAIR']['ABUNDANCE']
-    input_product = 641**2 * 5**4 * 61
-    fixed_output = 3 * 7 * 11**2 * 13 * 29
-    maximum_output = 128 * fixed_output
-    assert maximum_output < MINIMUM_PRIME
-    forbidden = {3, 5, 7, 11, 13, 29, 61, 641}
-    floors = {17: 3, 19: 4}
-    extra = abundance(5**257) * abundance((MINIMUM_PRIME + 1)**2)**3
+    extra = abundance(5**257) * abundance((MINIMUM_PRIME + 1)**2)**large_rows
     intervals = [(abundance(61**exponent), abundance(61**exponent)) for exponent in range(2, 9)]
     intervals.append((Fraction(1), abundance(61**9)))
     bounds = []
@@ -318,12 +317,23 @@ def verify_three_large_recipients():
                                            (Fraction(1), abundance(641**6))):
             lo = lower * minimum_seed
             hi = upper * maximum_seed * extra
-            bounds.append((lo.numerator * input_product, lo.denominator * 128,
-                           hi.numerator * input_product, hi.denominator * 128))
+            bounds.append((lo.numerator * INPUT_PRODUCT, lo.denominator * 128,
+                           hi.numerator * INPUT_PRODUCT, hi.denominator * 128))
+    return bounds
 
-    for output in range(input_product // 128 + 1, maximum_output):
-        if output % 2 == 0 or output % 3 or any(output % p == 0 for p in (5, 61, 641)):
-            continue
+
+def output_windows():
+    assert MAXIMUM_OUTPUT < MINIMUM_PRIME
+    return (output for output in range(INPUT_PRODUCT // 128 + 1, MAXIMUM_OUTPUT)
+            if output % 2 and output % 3 == 0 and all(output % p for p in SEEDED))
+
+
+def verify_three_large_recipients():
+    """In a seven-row source, three such recipients leave no possible fourth row."""
+    bounds = visible_abundance_bounds(3)
+    forbidden = FIXED | SEEDED
+
+    for output in output_windows():
         for lo_num, lo_den, hi_num, hi_den in bounds:
             lo_gap = output * lo_den - lo_num
             if lo_gap <= 0:
@@ -338,12 +348,88 @@ def verify_three_large_recipients():
                 first = max(3, floor_root(lower - 1, exponent) + 1)
                 last = floor_root(upper, exponent)
                 for prime in range(first, last + 1):
-                    if prime in forbidden or output % prime == 0 or exponent < floors.get(prime, 2):
+                    if prime in forbidden or output % prime == 0 or exponent < FLOORS.get(prime, 2):
                         continue
                     value = prime**exponent
                     if value % 4 != 1 or (value + 1) % 3 == 0:
                         continue
                     assert LAYER['FACTOR'](prime) != {prime: 1}, (output, value, prime, exponent)
+
+
+def verify_two_large_rows():
+    """Reconstruct both ordinary rows, then test their successor recipients."""
+    bounds = visible_abundance_bounds(2)
+    forbidden = FIXED | SEEDED
+    limits = []
+    for output in output_windows():
+        for lo_num, lo_den, hi_num, hi_den in bounds:
+            lo_gap = output * lo_den - lo_num
+            if lo_gap <= 0:
+                continue
+            hi_gap = output * hi_den - hi_num
+            assert hi_gap > 0, (output, 'unbounded first row')
+            low = (lo_num + lo_gap - 1) // lo_gap
+            high = 2 * output * hi_den // hi_gap - 1
+            if low <= high:
+                limits.append((output, low, high, lo_num, lo_den, hi_num, hi_den))
+
+    maximum = max(high for _, _, high, *_ in limits)
+    powers = []
+    for prime in range(3, isqrt(maximum) + 1, 2):
+        if prime in forbidden or LAYER['FACTOR'](prime) != {prime: 1}:
+            continue
+        value = prime**FLOORS.get(prime, 2)
+        while value <= maximum:
+            if value % 4 == 1 and (value + 1) % 3:
+                powers.append((value, prime))
+            value *= prime
+    powers.sort()
+    values = [value for value, _ in powers]
+    candidates = set()
+    for output, low, high, lo_num, lo_den, hi_num, hi_den in limits:
+        for value, prime in powers[bisect_left(values, low):bisect_right(values, high)]:
+            if output % prime == 0:
+                continue
+            lo_gap = output * lo_den * value - lo_num * (value + 1)
+            if lo_gap <= 0:
+                continue
+            hi_gap = output * hi_den * value - hi_num * (value + 1)
+            assert hi_gap > 0, (output, value, 'unbounded second row')
+            lower = max(value + 1, (lo_num * (value + 1) + lo_gap - 1) // lo_gap)
+            upper = hi_num * (value + 1) // hi_gap
+            if lower > upper:
+                continue
+            for exponent in range(2, upper.bit_length()):
+                first = max(3, floor_root(lower - 1, exponent) + 1)
+                last = floor_root(upper, exponent)
+                for other in range(first, last + 1):
+                    if (other in forbidden or other == prime or output % other == 0
+                            or exponent < FLOORS.get(other, 2)):
+                        continue
+                    second = other**exponent
+                    if (second % 4 == 1 and (second + 1) % 3
+                            and LAYER['FACTOR'](other) == {other: 1}):
+                        candidates.add((output, value, second, prime, other))
+
+    for output, value, second, prime, other in candidates:
+        outgoing = LAYER['FACTOR'](output)
+        recipients = LAYER['FACTOR']((value + 1) // 2) + LAYER['FACTOR']((second + 1) // 2)
+        if any(recipients[p] > outgoing[p] for p in FIXED):
+            continue
+        unhosted = recipients.keys() - SEEDED - {prime, other} - outgoing.keys()
+        assert any(p < MINIMUM_PRIME for p in unhosted), (output, value, second)
+        # Also exclude the variant with one arbitrary donor base and one
+        # known large prime above 10^100. That donor cannot host two bases.
+        assert sum(p < 10**100 for p in unhosted) >= 2, (output, value, second)
+    return len(candidates)
+
+
+def strip_small_factors(exponent, remaining):
+    # Every prime divisor of (5^r + 1)/6 is 1 modulo 2r for these prime r.
+    for divisor in range(2 * exponent + 1, MINIMUM_PRIME + 1, 2 * exponent):
+        while remaining % divisor == 0:
+            remaining //= divisor
+    return remaining
 
 
 def verify():
@@ -359,18 +445,37 @@ def verify():
         for factor in factors:
             while remaining % factor == 0:
                 remaining //= factor
-        # Any prime divisor of this block is 1 modulo 2r. Removing even
-        # composite candidates here cannot remove any large prime.
-        for divisor in range(2 * exponent + 1, MINIMUM_PRIME + 1, 2 * exponent):
-            while remaining % divisor == 0:
-                remaining //= divisor
-        assert remaining > 1, exponent
+        assert strip_small_factors(exponent, remaining) > 1, exponent
         values.extend(factors)
+
+    eligible = {r for r in range(257, 875) if LAYER['FACTOR'](r) == {r: 1}}
+    assert len(eligible) == 96
+    special = {293, 347}
+    assert special <= eligible - FACTORS.keys()
+    for exponent in sorted(eligible - FACTORS.keys()):
+        block = (5**exponent + 1) // 6
+        remaining = strip_small_factors(exponent, block)
+        assert remaining > MINIMUM_PRIME
+        if exponent in special:
+            assert remaining > 10**100 and block % remaining**2 != 0
+            assert 5**1004 < 3**2000
+            assert all(pow(seed, power, remaining) != remaining - 1
+                       for seed in (61, 641) for power in range(1, 2000))
+            values.append(remaining)
+            continue
+        assert pow(2, remaining - 1, remaining) != 1, exponent
+        for power in range(2, remaining.bit_length()):
+            if (MINIMUM_PRIME + 1)**power > remaining:
+                break
+            assert floor_root(remaining, power)**power != remaining, (exponent, power)
+
     expression = f'v={values};print(vector(#v,i,isprime(v[i])))\n'
     result = run(['gp', '-fq', '-s', '134217728'], input=expression, text=True, capture_output=True, check=True)
     assert literal_eval(result.stdout) == [1] * len(values), result.stderr
     verify_three_large_recipients()
     print(f'Excluded {len(FACTORS)} exponents in the seven-row source:', ', '.join(map(str, FACTORS)))
+    assert verify_two_large_rows() == 32
+    print('No seven-row proper source has a prime exponent at least 257 on 5.')
 
 
 if __name__ == '__main__':

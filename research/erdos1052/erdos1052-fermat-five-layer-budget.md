@@ -92,9 +92,42 @@ The optional verifier checks 120 primes in 60 pairs, their divisibility
 and the nontrivial cofactors, and the common abundance-interval proof.
 Candidate pairs come from the Cunningham Project for exponents at
 most 600 and FactorDB above 600. This excludes 60 of the 96 possible
-prime exponents \(257\le r\le874\) in the seven-row odd class. The
-other 36, and the full-component cases, remain open.
+prime exponents \(257\le r\le874\) in the seven-row odd class.
 [Optional verifier](erdos1052-fermat-five-cunningham.py),
 [Cunningham Project table](https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt),
 [Example FactorDB entry](https://factordb.com/index.php?id=1100000000002087172),
 [PARI/GP primality documentation](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Arithmetic_functions.html#isprime)
+
+## The remaining seven-row odd exponents
+
+For 34 of the other 36 exponents, strip every possible prime factor
+at most 123 million from \((5^r+1)/6\). The cofactor has a base-two
+Fermat compositeness witness and is not a perfect power, so it has
+two distinct prime factors above the threshold. Neither can leave the
+source. This uses no further table data.
+
+For \(r=293,347\) the stripped cofactor is a single proved prime
+\(Q>10^{100}\), occurring only once in the output of the row on 5.
+The row on \(Q\) is repeated, so it requires another input from inside
+the source. Direct modular checks for all exponents below 2,000 show
+that neither 641 nor 61 can send to it. This covers all possible
+exponents on those rows by the exact row-value horizon. The additional
+donor is therefore another ordinary row, of value at least \(2Q-1\).
+
+Both situations leave at most two ordinary rows besides the two
+large rows. The same abundance enclosures now give a finite interval
+for the smaller ordinary row, then an exact interval for the larger
+one after fixing the smaller. The verifier obtains 32 pairs of
+prime-power values. In every pair either the successors already
+exceed some fixed outgoing capacity, or they require an internal
+recipient below 123 million that is neither a seeded nor a selected
+ordinary base. This rules out the cases with two large prime bases.
+In the \(Q\) cases, every pair that passes the capacity test instead
+requires at least two such unidentified bases below \(10^{100}\).
+They cannot equal \(Q\), and the additional large donor row can host
+at most one. These cases are therefore excluded too.
+
+All 96 large-prime exponents in the seven-row odd class are excluded.
+Together with the other proper-source replays, an odd prime divisor
+at least 257 on the exponent of 5 now forces the full source component
+in either stage. The full-component cases remain open.
