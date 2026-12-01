@@ -110,3 +110,47 @@ claimed exponent \(2r+2\). This estimate concerns the pure
 unary path above \(x\). Side branches or multiple roots at
 the repeated origin introduce additional factors in the exact
 successor equation.
+
+## Large valuations from a single simple supplier
+
+Let \(x\) be any simple row in the group of an odd origin
+\(p^e\). Suppose a repeated receiving prime \(q\) has
+\(q^h\mid x+1\) for \(h\ge1\). Write \(C_{\rm out}\) for
+the dyadic cost outside the subtree of \(x\), including
+the origin, and \(D_{\rm out}\) for the corresponding
+odd transfer. Here the group can have several roots
+and no restriction on the other transfers.
+
+Fold the other branches above \(x\) into the path
+multipliers. Their product \(U\) gives
+\(p^e=Ux-V\) with \(0<V<U\), because each odd step is
+an even multiplier followed by subtracting one. For each
+folded side subtree of cost \(c\) and transfer \(D'\), its
+root \(y\) has \(y\prod_{u}(1+1/u)=2^cD'\) by
+successor cancellation over that subtree. In particular
+\(y<2^cD'\). Including the path multipliers and all side
+subtrees therefore gives
+\[
+ U\le 2^{C_{\rm out}}D_{\rm out},
+ \qquad U<\frac{p^e}{x-1},
+ \qquad q^h\mid p^e+U+V.
+\]
+If \(p=q\), then \(h\le e\) by the full valuation
+balance. Hence \(p^h\mid U+V\) and
+\(h\log p<\log(2U)\).
+
+If \(p\ne q\) are fixed, apply Yu's theorem at \(q\)
+to \(p^e/(-(U+V))-1\). Both bases are \(q\)-adic
+units by the displayed divisibility. One can use the
+fixed field \(\mathbb Q(i)\), unramified at odd \(q\),
+to meet the root of unity condition in the theorem.
+Since the second base has log height at most
+\(\log(2U)\), the bound is
+\[
+ h\ll_{p,q}(1+\log U)\log(3e)
+ \ll_{p,q}(1+C_{\rm out}+\log D_{\rm out})\log(3e).
+\]
+In particular \(h\gg e\) requires cost or logarithmic
+transfer of order at least \(e/\log e\) outside the
+supplier's subtree. The ratio bound for \(U\) gives
+the same lower bound on \(\log(p^e/(x-1))\).
