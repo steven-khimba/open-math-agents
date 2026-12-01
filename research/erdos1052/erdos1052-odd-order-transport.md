@@ -128,6 +128,59 @@ cofactor condition with \(h\) bounded by a common \(H<v_q(e)\), their
 full transfer to \(q\) is at most
 \(e\log(p+1)q^{H-v_q(e)}+\log e\).
 
-The order restrictions depend on common prime factors of the receiver and
-the source exponent. For branching, a large first cofactor sum can still
-allow cancellation modulo higher powers of the receiver.
+## Transfers to other receivers by reducing their output products
+
+Let \(\ell\mid e\) be odd and consider a simple root subtree in which every
+repeated output prime is different from \(\ell\). For each row \(v\), let
+\(D_v\) be its actual repeated output product and choose a nonzero odd
+integer \(R_v\equiv D_v\pmod{\ell^j}\). Evaluate the root using
+\[
+ T_v=2^{c_v}R_v\prod_{w\text{ child of }v}T_w-1.
+\]
+This gives \(z\equiv T_z\pmod{\ell^j}\). All \(T_v\) are odd and cannot
+equal \(-1\), since the preceding product is nonzero. So \(T_z=1\) if
+and only if \(c_v=1\) and \(R_v=1\) at every row. The necessity follows
+by descending from the root, since \(2^{c_v}R_v\prod T_w=2\) forces all
+factors other than the two to have absolute value one. Any child with
+absolute value one must equal one, so \(R_v\) must also be positive.
+
+If the exact exception fails, then
+\[
+ \ell^j>1+3^{\sum_v c_v}\prod_v|R_v|
+ \quad\Longrightarrow\quad v_\ell(d_z)<j.
+\]
+This follows from the same magnitude bound as above, and applies even
+when \(\ell\) receives no transfer from the subtree. For instance, if all
+receiving primes are \(1\bmod\ell^j\), take \(R_v=1\). If they are all
+\(\pm1\bmod\ell^j\), take the corresponding sign for each \(R_v\). Either
+a nonunit row or a negative sign forces the order loss when the bound is
+small enough. The layers eligible for such subtrees carry fraction
+\(\ell^{j-1-v_\ell(e)}\) of baseline weight for \(j\le v_\ell(e)\).
+
+There is a separate first correction when every row has cost one and each
+\(D_v\equiv1\pmod\ell\). If some actual \(D_v\ne1\), put
+\(u=\min_{v:D_v\ne1}v_\ell(D_v-1)\). Then
+\[
+ z\equiv 1+\sum_v 2^{s_v+1}(D_v-1)\pmod{\ell^{u+1}},
+\tag{3}
+\]
+where \(s_v\) denotes the depth of row \(v\). The constant term with
+all \(D_v=1\) is one at each row. At each ancestor the linear term
+acquires a factor of two, and terms of degree at least two are multiples
+of \(\ell^{2u}\). Thus if there is just one row attaining \(u\), then
+\(v_\ell(z-1)=u\), without any cost or depth cap.
+
+In particular, suppose the only receiver is a prime \(q\equiv1\pmod\ell\),
+and the nontrivial output products are \(q^{h_v}\). Put
+\(k=\min_{h_v>0}v_\ell(h_v)\). Lifting gives
+\(u=v_\ell(q-1)+k\) and reduces the question of whether the correction
+in (3) vanishes to
+\[
+ \sum_{v:v_\ell(h_v)=k}2^{s_v}\frac{h_v}{\ell^k}\equiv0\pmod\ell.
+\]
+Indeed \((q^{h_v}-1)/\ell^u\) is congruent to
+\(((q-1)/\ell^{v_\ell(q-1)})(h_v/\ell^k)\) at each minimal row.
+Finally, actual transfers through distinct subtrees in any common eligible
+set of layers can again be charged once to each root. This can suppress
+short transfers using a prime divisor of the source exponent wholly
+separate from the set of receivers.

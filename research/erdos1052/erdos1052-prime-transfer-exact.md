@@ -1,10 +1,12 @@
-# Exact screening of prime transfers below 112,919
+# Exact exclusion of prime transfers below 131,073
 
 There is no unitary perfect number with prime binary transfer
-\(5<q<112919\). The initial screen gives an exponent bound
-\(a\le43\) for this whole range and checks all resulting
+\(5<q<131073\). In the initial range \(q<112919\), the screen
+gives an exponent bound \(a\le43\) and checks all resulting
 binary closures. The sole remaining case \(q=65537,\ a=16\)
 is excluded by the [complete residual certificate](erdos1052-residual-65537-complete.py).
+The [extension certificate](erdos1052-prime-transfer-131073.py)
+excludes all 1,558 prime transfers in \([112919,131073)\).
 The result allows any number of binary terminals and any
 repeated odd prime powers.
 
@@ -306,3 +308,24 @@ available as `c++`. The Python certificate compiles
 `erdos1052-prime-transfer-fermat-candidates.cpp` in a temporary
 directory with `c++ -O3 -std=c++20`, runs both groups, and deletes the
 temporary executable.
+
+## The extension to 131,073
+
+The same prime-index and Fermat shape arguments apply across the next
+1,558 primes. For the finite exponents the extension checks 17,811
+binary closures and finds none. For the remaining powers of two, the
+Fermat gaps have width at most 34 except for six transfers. Five use
+the existing width-38 root search. For \(q=112919\), the required gap
+width is 43, but the centre and the seed correction bound the necessary
+root search by 11,366,798,721,025. That lies inside the existing width-42
+search window. The certificate checks the shifted gaps for every
+eligible root from these two searches.
+
+The sole direct Fermat transfer in the extension at exponent at least
+64 is \(q=114689\), dividing \(2^{4096}+1\). The two distinct seed
+primes 26,017,793 and 63,766,529 are both \(2\bmod3\). They would both
+supply 3, which must be simple when the binary transfer is \(q\) alone.
+The certificate checks their primality and seed divisibility directly.
+
+Run the extension with `python3 erdos1052-prime-transfer-131073.py`.
+It also uses the temporary C++20 root search.
