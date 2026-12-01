@@ -186,6 +186,24 @@ def verify_analytic_odd_divisor_cap():
     assert 88 * (4 * (85_000 - 1) // 5) - 18 > 13 * 458_750
 
 
+def verify_baseline_return_bounds():
+    fourth = (CENTER**4 + 1) // 2
+    eighth = (CENTER**8 + 1) // 2
+    sixteenth = 3_556_801
+    for prime, order, factors in (
+            (fourth, 1070, (2, 5, 107)),
+            (eighth, 1070, (2, 5, 107)),
+            (sixteenth, 20544, (2, 3, 107))):
+        assert FACTOR(order).keys() == set(factors)
+        assert pow(prime, order, CENTER) == 1
+        assert all(pow(prime, order // p, CENTER) != 1 for p in factors)
+    residue = (pow(fourth, 535, CENTER**2) + 1) % CENTER**2
+    assert 0 < residue < CENTER**2 and residue % CENTER == 0
+    assert 3609 < CENTER and eighth**535 > CENTER**3610 and 20544 // 2 > 3609
+    assert tuple((1 << phase) * 11 - maximum_return for phase, maximum_return
+                 in ((2, 1), (3, 0), (4, 0))) == (43, 88, 176)
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Run the verifier without Python optimization.')
@@ -243,6 +261,7 @@ def verify():
     verify_odd_center_exponent()
     verify_large_odd_divisor_floor()
     verify_analytic_odd_divisor_cap()
+    verify_baseline_return_bounds()
 
 
 if __name__ == '__main__':

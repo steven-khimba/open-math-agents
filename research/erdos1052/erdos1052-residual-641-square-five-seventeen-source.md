@@ -207,3 +207,26 @@ row has value at least \(M\), and the central row
 the preceding separation argument. Every odd prime
 divisor of the even exponent on 205441 is therefore
 strictly below 85,000.
+
+## What the baseline recipient can return
+
+The [exact height bound](erdos1052-fermat-exponent-horizons.md)
+bounds every row in the component below \(Q^{3610}\).
+The certified baseline primes at \(t=2,3\) have order
+1070 modulo \(Q\); their exponents would have to be odd
+multiples of 535 to return a factor to \(Q\).
+In the \(t=2\) phase the exponent is below \(Q\), and
+the 535th power plus one has valuation exactly one at
+\(Q\). Lifting the exponent therefore gives at most one
+returned copy of \(Q\). In the \(t=3\) phase even the
+535th power exceeds \(Q^{3610}\). The \(t=4\) baseline
+prime has order 20,544 modulo \(Q\), and its exponent
+is below 3,610, so it cannot return to \(Q\) either.
+
+If \(r\ge11\) divides \(e\), reserving the row at \(Q\)
+and the certified baseline row in these three phases
+leaves visible supply requirements of at least
+43, 88 or 176 copies of \(Q\), respectively. These
+counts include the one copy already supplied by
+\(641^2\). The bounds apply before any factorisation of
+the odd-layer recipient is attempted.
