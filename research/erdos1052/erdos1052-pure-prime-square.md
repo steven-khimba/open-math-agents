@@ -517,6 +517,25 @@ this forces \(K\ge1261\). Together with \(K\le2k-1\)
 and the existing replay through \(k=2048\), this rules
 out the two-terminal pure layer for every \(k<4096\).
 
+The same residue test propagates to later switches as long
+as eight further scales are covered through \(B-1\).
+At the first switch the compulsory stem has residue 1
+modulo all the primes used above, including the four
+return obstructions. Once the second stem starts at
+\(K\equiv1\pmod{1260}\), it also has residue 1
+throughout its initial run. At any later switch, if the
+resuming stem was idle for \(S\) scales, its first vertex
+has residue \(2^{S+1}-1\). The stem giving way has residue
+1 and cannot return after just one through four pairs,
+by the same four obstructions. The resuming stem
+therefore supplies all of the next eight covered scales.
+Apply the residue test with \(K=S+1\) to get
+\(1260\mid S\). This restores residue 1 at the new
+active stem and proves the propagation. In particular
+every completed run whose successor starts at least
+eight covered scales before the end has length divisible
+by 1260.
+
 ## Consequences for transfer and the \(k=2\) branch
 
 If \(k\ge4\) and the whole binary abundance is below \(4/3\),
