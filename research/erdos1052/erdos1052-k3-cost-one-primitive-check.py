@@ -10,8 +10,8 @@ classification.  It checks
 * third-row exponents 2 <= f <= 12.
 
 The simple high-cost base q is not size-bounded: every prime factor of
-p**e+1 is considered.  SymPy supplies exact integer factorisation and
-primality testing for this small replay.
+p**e+1 is considered.  SymPy supplies integer factorisation and primality checks for this
+replay; the bounded search is diagnostic, not a formal certificate.
 """
 
 from fractions import Fraction
