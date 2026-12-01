@@ -209,6 +209,49 @@ factor of \(D\) exceeds \(G\), every proper divisor of
 \(D\) is smaller than \(D/G\). Thus there is one source
 component and it contains the whole support of \(D\).
 
+There is also a bound on the number of sources that uses
+only \(D\) and \(G\). The incoming products \(I_1,\ldots,I_t\)
+of the source components are disjoint factors of \(D\).
+Multiplying their abundance bounds gives
+\[
+ 1+\frac GD\ \ge\ \prod_{j=1}^t(1+I_j^{-1})
+ \ \ge\ (1+D^{-1/t})^t .
+\]
+For the second inequality, apply AM–GM to the terms in
+each elementary symmetric sum of the \(I_j^{-1}\), using
+\(\prod I_j\le D\). In particular, two sources would give
+\(G\ge 2\sqrt D+1\). Thus \(G<2\sqrt D+1\) forces a unique
+source, without any restriction on the prime factors of
+\(D\).
+
+If that source is proper, its abundance is strictly below
+the full abundance and its incoming product \(I\) satisfies
+\(I>D/G\). Hence the product \(D/I\) of all direct binary
+supplies to other components is a divisor of \(D\) smaller
+than \(G\). Every complete prime-power block in \(D\) of
+size at least \(G\) must enter the source. At fixed gap this
+bounds both the number of components and the direct binary
+supply outside the source, independently of \(D\).
+
+The same condition makes the entire condensation a chain
+ordered by reachability. At a topological cut after a
+processed set, write \(N=2^sF\) and \(H=2^c-N\).
+The remaining abundance is \(1+H/N\), and the incoming
+products of its source components divide the frontier
+product \(F\) in disjoint blocks. Two sources would give
+\[
+ H\ge N(2/\sqrt F+1/F)=2\sqrt{2^sN}+2^s\ge2\sqrt D+1,
+\]
+which is impossible since \(H\le G\). Every nonempty
+remainder therefore has exactly one source. In the
+resulting topological ordering, consecutive components
+must have an edge between them. Otherwise the latter
+component would already be another source before the former
+was processed. If the next component is proper in the
+remainder, its incoming product \(I\) satisfies \(I>N/H\),
+so the product of frontier blocks bypassing it is
+\(F/I<H/2^s\).
+
 ## The outgoing valuations determine the 2-adic cost
 
 By (1), $\log_2(w/D_w)<c_w<1+\log_2(w/D_w)$.
