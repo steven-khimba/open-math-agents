@@ -5,7 +5,7 @@ prime. Suppose all steps are \(x\mapsto2^u x-1\) except a single
 possible step of the form \(x\mapsto5\cdot2^u x-1\). In any
 unbounded family satisfying \(5P_1P_2P_3=2^a+1\), exactly one
 endpoint is \(13\bmod16\), and the other two are \(1\bmod16\).
-The charge cannot occur before reverse position 11.
+The charge cannot occur before reverse position 15.
 
 The [charged layer count](erdos1052-charged-layer-count.md)
 forces \(a=2m\) for growing odd primes \(m\), and the three
@@ -205,6 +205,17 @@ possible sorted endpoint triples
 (1,1,13),\quad (1,33,45),\quad (13,33,33),\quad
 (33,49,61),\quad (45,49,49).
 \]
-These cases remain open for one weighted step.
+With these five classes fixed, the same first-charge enumeration
+rejects four more positions.
+
+| Charge position | Pair cases | Pair rejection by | Triple cases | Triple rejection by |
+| ---: | ---: | ---: | ---: | ---: |
+| 11 | 16 | 51 bits | 7 | 121 bits |
+| 12 | 22 | 52 bits | 6 | 136 bits |
+| 13 | 27 | 57 bits | 11 | 132 bits |
+| 14 | 68 | 55 bits | 14 | 123 bits |
+
+These residue classes remain open for a charge at position 15
+or later.
 
 Run `python3 erdos1052-seed-five-rotation.py` in this directory.

@@ -22,6 +22,7 @@ LOW_AT_FOUR = extend(UNIT_ENDING, 4, 1)
 CHARGED_AT_FIVE = extend(UNIT_ENDING, 5, 5)
 FOUR_UNITS = extend(THREE_UNITS, 4, 1)
 FIVE_UNITS = extend(FOUR_UNITS, 5, 1)
+REMAINING_MOD64 = {(1, 1, 13), (1, 33, 45), (13, 33, 33), (33, 49, 61), (45, 49, 49)}
 
 
 def is_frozen(arm):
@@ -161,9 +162,12 @@ def reject_prefix(arms, start, pair_precision, triple_precision):
     return 'triple', triple_with_fixed_charge(*arms, start, triple_precision)
 
 
-def verify_charge_position(position, pair_summary, triple_summary):
+def verify_charge_position(position, pair_summary, triple_summary, allowed_residues=None):
     results_by_kind = {'pair': [], 'triple': []}
     for arms in sorted(first_charge_prefixes(position)):
+        residues = tuple(sorted(-arm.shift % 64 for arm in arms))
+        if allowed_residues is not None and residues not in allowed_residues:
+            continue
         kind, result = reject_prefix(arms, position + 1, pair_summary[1], triple_summary[1])
         results_by_kind[kind].append(result)
     pair_results, triple_results = results_by_kind['pair'], results_by_kind['triple']
@@ -254,7 +258,7 @@ def verify_remaining_mod64():
             residues.add(tuple(sorted(-arm.shift % 64 for arm in arms)))
     assert doubles == 2
     assert sorted(pairs) == [(27, 13), (40, 37), (50, 38)]
-    assert residues == {(1, 1, 13), (1, 33, 45), (13, 33, 33), (33, 49, 61), (45, 49, 49)}
+    assert residues == REMAINING_MOD64
     print('Remaining sorted endpoint residues modulo 64:', sorted(residues), flush=True)
 
 
@@ -289,6 +293,12 @@ def verify():
         verify_charge_position(position, pair_summary, triple_summary)
     verify_high_phase_25()
     verify_remaining_mod64()
+    for position, pair_summary, triple_summary in (
+            (11, (16, 51, 24), (7, 121, 2864)),
+            (12, (22, 52, 32), (6, 136, 9872)),
+            (13, (27, 57, 30), (11, 132, 3066)),
+            (14, (68, 55, 31), (14, 123, 2247))):
+        verify_charge_position(position, pair_summary, triple_summary, REMAINING_MOD64)
 
 
 if __name__ == '__main__':
