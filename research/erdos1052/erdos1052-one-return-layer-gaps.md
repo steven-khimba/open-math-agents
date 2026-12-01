@@ -86,6 +86,39 @@ $$
 a<3\cdot2^{30}.
 $$
 
+## Uniform bounds away from gap endpoints
+
+There is a version that allows \(q\) to vary. Remove its
+charged path in addition to the vertices removed above. The
+additional deletion costs at most \(K=q/(q-1)\) by the
+[charged-path estimate](erdos1052-prime-transfer-spectrum.md#removing-charged-paths).
+For any pure no-3 gap \([L,U)\), put
+\[
+  W=3T_q/4,\qquad \eta=W/(KL)-1.
+\]
+If \(W\le U\) and \(\eta>0\), the Fermat branch is impossible
+whenever
+\[
+  2^{1-a}+\frac1{4a+1}<\eta
+\]
+and there is no direct return in the seed. Indeed, the
+remaining pure abundance is at least
+\(W/\bigl(K(1+2^{-a})(1+1/p_3)\bigr)>L\) and is below \(U\).
+A sufficient bound is
+\(a>\max\{\log_2(4/\eta),(2/\eta-1)/4\}\).
+
+For a prime-index layer with fixed dyadic normalization, use
+\(W=W_{q,k}\) and the same \(\eta\). After removing the sole
+charged path there is only the factor \(1+2^{-k\ell}\) in
+the comparable bound. For a pure gap containing the reduced
+layer, \(2^{-k\ell}\le\eta\) suffices for exclusion when
+\(W\le U\). These bounds are uniform on closed mantissa
+intervals with a positive lower bound on \(\eta\). The
+margin cannot be bounded away from zero over all mantissas
+by this argument. For example, an isolated pure terminal
+7 contributes \(8/7\), exactly the limit \(W\) when the
+prime mantissa tends to \(32/21\).
+
 ## Certified finite prime classes
 
 The exact replay screens every odd prime $q<5000$. It certifies 485

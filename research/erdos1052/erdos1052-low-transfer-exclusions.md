@@ -39,7 +39,7 @@ Then
 \[
   \tau(m)-1-Z\le J.
 \]
-The certificate also gives \(Z=0\) at \(k=4\) and \(k=8\)
+The certificate also gives \(Z=0\) for \(4\le k\le1024\)
 regardless of \(M\). Indeed at each eligible reduced index
 \(b=d/\operatorname{rad}(d)\)
 dividing \(M\), at most one pure negative layer can occur.

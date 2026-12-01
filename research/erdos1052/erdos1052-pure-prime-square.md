@@ -4,8 +4,8 @@ Write the dyadic exponent as \(a=km\), with \(k\) a power of
 two and \(m\) odd. For a layer at an odd index \(d>1\), put
 \(b=d/\operatorname{rad}(d)\) and \(B=kb\). If its cyclotomic
 error is negative and it has no odd return, then \(315\mid b\)
-whenever \(4\mid k\). No such layer is pure at \(k=4\) or
-\(k=8\). In particular every prime-power layer spends an
+whenever \(4\mid k\). No such layer is pure for any power
+of two \(k\) from 4 through 1024. In particular every prime-power layer spends an
 odd return when \(k\ge4\). These results allow any number
 of terminals.
 
@@ -116,6 +116,59 @@ the second at \(H=20\) using vertex moduli \(7,19,31,127,181,257\).
 The lower bounds on \(B\) in these two cases are well above
 the required cutoffs \(H+1\).
 
+## Extending the cutoff for larger dyadic parts
+
+For each remaining \(k\), odd \(b\) divisible by 315 gives the
+single residue \(B\equiv315k\pmod{630k}\). The larger-cutoff
+replay checks this residue with every prime below 2000 whose
+base-2 order divides \(630k\), together with \(2^k+1\).
+The latter modulus works whether or not it is prime: it is odd,
+below \(x\), and divides \(2^{630k}-1\). If it divides a vertex or
+its successor, a forbidden odd divisor below \(x\) follows.
+All auxiliary tests therefore apply throughout this residue.
+
+The search processes successive exponents \(e\) through \(H\).
+At a step each existing path can stay dormant or advance to an
+allowed vertex at \(e\). An allowed terminal at \(e\) can also
+be added once. This gives every visible profile used above.
+As soon as a partial profile reaches \(U\) visible units it
+can be discarded.
+
+For the other direction, bound each visible path independently.
+An eligible first advance at exponent \(t\) contributes
+\(2^{H-t}\) units to the visible sum. Every later first advance
+has exponent at least \(t+2\), because the edge cost is odd.
+Even awarding one vertex at each exponent from \(t+2\) through
+\(H\) and a full unit for the path beyond the cutoff gives at
+most \(2^{H-t-1}\) units. Thus greedily taking the earliest
+eligible step bounds the continuation from above, with one
+unit when no advance remains. Treat every potential unborn
+terminal through \(H\) as present for this upper bound and
+apply the same path estimate to it.
+
+Let \(S\) be the current visible sum plus all of these integer
+upper bounds. For the even horizons used here, completely
+unseen terminals add at most \(4/3\) units before the factor
+\(x/(x-1)\) in the log bound. If \(S+1<U\), integrality gives
+\(S\le U-2\). The upper bound on \(x\log A\) is then at most
+\((1-2/(3U))x/(x-1)<1-1/x\) for \(x\ge 8U\).
+The verifier checks this size condition and the modular
+periods before searching.
+
+The following rows exhaust with no surviving profile.
+
+| \(k\) | \(H\) | Visited states |
+| ---: | ---: | ---: |
+| 16 | 40 | 66 |
+| 32 | 76 | 138 |
+| 64 | 144 | 289 |
+| 128 | 272 | 622 |
+| 256 | 528 | 1,244 |
+| 512 | 1040 | 2,488 |
+| 1024 | 2064 | 4,996 |
+
+## Consequences for transfer and the \(k=2\) branch
+
 If \(k\ge4\) and the whole binary abundance is below \(4/3\),
 the positive layers must also spend return. Thus with \(J\)
 units of return available outside the initial layer,
@@ -139,7 +192,25 @@ The only surviving residue is \(B=2\ell\equiv-2\pmod{1260}\),
 and every surviving profile contains the second terminal
 \(8x-1\). In particular \(\ell\equiv629\pmod{630}\), and both
 \(2^{2\ell+1}-1\) and \(2^{2\ell+3}-1\) must be prime. This
-does not exclude the remaining \(k=2\) branch.
+leaves an unbounded congruence class. Within \(\ell<10^6\),
+the replay checks all 54 triples where \(\ell\), \(2\ell+1\)
+and \(2\ell+3\) are prime. It uses actual \(B=2\ell\) in the
+modular arithmetic with \(H=20\) and trial-verified primes
+below 50,000, and all 54 fail. For \(\ell=3,5\) the top seed
+factor has a prime divisor below \(x\), respectively 37 or 5,
+which is impossible in a pure layer.
+
+At \(k=2\) a fixed finite collection of auxiliary primes
+cannot alone remove every residue from the leading-profile
+test. Choose \(B\equiv-2\) modulo the common order modulus
+and the tested terminal exponent moduli. Then \(x\equiv1/4\)
+at each auxiliary prime. The first terminal and its parent
+reduce to \(-1/2\) and \(-2\), and the terminal \(8x-1\)
+and each of its successive cost-one parents reduce to \(1\).
+The resulting formal profile survives every finite horizon:
+the first two vertices contribute \(3/4\) and the other
+path contributes \(1/4-2^{-H}\). This leaves the general
+\(k=2\) case open.
 
 Run the replay from this directory.
 
