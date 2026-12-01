@@ -28,7 +28,15 @@ def unary_gap(lower, upper, budget, next_with_charge, pure_vertices, could_be_pr
         if horizon <= cutoff:
             continue
 
-        candidates = next_with_charge(roots, charge, cutoff, horizon, pure_vertices,
+        candidate_budget = charge
+        if candidate_budget is None:
+            # A row <= horizon that spends k copies needs 2 * 5**k <= horizon + 1.
+            candidate_budget = 0
+            least_successor = 10
+            while least_successor <= horizon + 1:
+                candidate_budget += 1
+                least_successor *= 5
+        candidates = next_with_charge(roots, candidate_budget, cutoff, horizon, pure_vertices,
                                       could_be_prime, 5)
         for prime, children, remaining_charge in candidates:
             if len(children) > 1 or (not children and terminals == TERMINAL_CAP):
@@ -36,7 +44,8 @@ def unary_gap(lower, upper, budget, next_with_charge, pure_vertices, could_be_pr
             weight = abundance * Fraction(prime + 1, prime)
             if weight < upper:
                 remaining = tuple(child for child in roots if child not in children)
-                stack.append((prime, weight, (*remaining, prime), remaining_charge,
+                budget_after = remaining_charge if charge is not None else None
+                stack.append((prime, weight, (*remaining, prime), budget_after,
                               terminals + int(not children)))
     return visited
 

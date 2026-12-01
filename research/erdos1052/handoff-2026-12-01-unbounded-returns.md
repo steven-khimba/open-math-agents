@@ -1,0 +1,9 @@
+# Erdős 1052 handoff, 1 December 2026
+
+The finiteness conjecture is open. These are restricted mathematical results with exact Python replays.
+
+- **Transfer \(5^e\) with up to three unary seed arms.** The next-row horizon \(H\) allows every local charge \(5^j\) with \(2\cdot5^j\le H+1\). Keeping the total charge budget unrestricted gives abundance gaps \([997/500,1999/1000)\) and \([2-2^{-52},2)\), checked in 84 and 820 states. The first gap rules out every \(e\ge5\) whose dyadic mantissa lies in \([399/200,1999/1000]\), a set of exponents of natural density \(\log_2(1999/1995)\). The second gap also gives an exclusion near mantissa 2 for \(e\ge23\). [Proof and replay](erdos1052-unbounded-five-unary-gaps.md)
+- **Fermat transfer \(2^{32}+1\).** If the source feeds 641 at dyadic cost 14, the downstream group has input \(641^2\) and cost 19. It must contain another repeated base below 8,000. Deleting the repeated powers and their simple supplier paths otherwise leaves a pure abundance in a gap verified in 55 states. [Proof and replay](erdos1052-residual-641-square-gap.md)
+- **Lean starting point.** The merged R25 file supplies `sum_udiv_eq_prod`, `prod_eq_two_mul`, `factorization_of_mem_udiv` and `two_adic_balance`. Use these to formalise the product and dyadic accounting before proving the next-row horizon. The R48 proposal offers a parallel route through Goto’s size bound and a uniform bound on the number of prime factors. [Merged R25](https://github.com/lefttosolve2/open-math-agents/pull/119515) · [Open R48](https://github.com/lefttosolve2/open-math-agents/pull/168182)
+
+The abundance search still needs a uniform way to handle more arms, forks and transfer at several repeated bases. The cost-14 case leaves a bounded list of candidates for the second repeated base, whose exponents and suppliers still need to be controlled.
