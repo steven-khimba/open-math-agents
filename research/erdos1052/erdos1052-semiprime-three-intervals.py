@@ -37,11 +37,17 @@ def next_with_charge(roots, charge, cutoff, horizon, pure_vertices, could_be_pri
                     successor *= 2
 
 
-def verify_gap(lower, upper, pure_vertices, could_be_prime, *, base=3, budget=1, omit_three=False):
+def verify_gap(lower, upper, pure_vertices, could_be_prime, *, base=3, budget=1, omit_three=False,
+               required_five=False):
     # The pure generator uses odd Mersenne exponents, so handle simple 3 here.
-    stack = [(3, Fraction(1), (), budget)]
-    if not omit_three and base != 3 and Fraction(4, 3) < upper:
-        stack.append((3, Fraction(4, 3), (3,), budget))
+    if required_five:
+        # With repeated base 3, simple 5 is first and spends one unit of return.
+        assert base == 3 and budget >= 1
+        stack = [(5, Fraction(6, 5), (5,), budget - 1)] if Fraction(6, 5) < upper else []
+    else:
+        stack = [(3, Fraction(1), (), budget)]
+        if not omit_three and base != 3 and Fraction(4, 3) < upper:
+            stack.append((3, Fraction(4, 3), (3,), budget))
     states = greatest_horizon = 0
     while stack:
         last, abundance, roots, charge = stack.pop()

@@ -1,0 +1,23 @@
+"""Verify the one-sided gap for the Fermat residual with exterior core 3^2."""
+
+from fractions import Fraction
+from pathlib import Path
+from runpy import run_path
+
+
+def verify():
+    if not __debug__:
+        raise RuntimeError('Run the verifier without Python optimization.')
+    directory = Path(__file__).parent
+    helpers = run_path(str(directory / 'erdos1052-pure-forest-gap.py'))
+    verify_gap = run_path(str(directory / 'erdos1052-semiprime-three-intervals.py'))['verify_gap']
+    target = Fraction(9, 5)
+    width = Fraction(1, 1 << 52)
+    states, horizon = verify_gap(target - width, target, helpers['next_vertices'],
+                                 helpers['could_be_prime'], base=3, budget=2, required_five=True)
+    assert (states, horizon) == (11075, 183399921026107)
+    print(f'Exterior core 3^2: gap at 9/5 from below, {states:,} states, horizon {horizon:,}.')
+
+
+if __name__ == '__main__':
+    verify()
