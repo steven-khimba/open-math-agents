@@ -65,3 +65,23 @@ In a six-row source, the exponent is exactly \(r\), and the row \(5^r\) is last.
 In the seven-row source with exponent \(2r\), the row on 5 is again last. It supplies the fixed base 13, so the outgoing product is divisible by 13. Applying the block argument with \(X=25\) gives an internal recipient with value greater than \(10^{86}\): the upper bound on the external output multiplied by \((10^{86})^4\) is less than \(5^{512}/514\). Reserving that recipient rules out all 5,743 outgoing products in 399,828 states.
 
 Thus a large odd prime divisor after the singleton requires the full thirteen-row source. Before the singleton it requires either the full source or a seven-row source with exponent \(r\) itself, where \(257\le r\le874\).
+
+## Cunningham factors in the seven-row source
+
+For this seven-row source the outgoing product is at most
+\(2^{14-7}\cdot3\cdot7\cdot11^2\cdot13\cdot29=122618496\).
+The latest Cunningham table supplies four distinct factors above 123 million
+of \((5^r+1)/6\) for each of the following prime exponents:
+307, 311, 317, 349, 367, 373, 401, 419, 421, 433, 463, 467,
+479, 487, 523, 563, 577 and 599. The factors, including reconstructed
+prime cofactors where used, were independently checked for primality.
+[Cunningham Project, Table 5+](https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt)
+
+All four factors must be internal recipients. This occupies every
+ordinary row. Their combined abundance is bounded by the abundance
+of four rows of value \((123000001)^2\). The same filled-slot test
+as above, using this smaller bound, excludes all these exponents.
+The optional verifier checks the factor products, proves primality
+with PARI/GP `isprime`, and verifies the dyadic windows.
+[Optional Cunningham verifier](erdos1052-fermat-five-cunningham.py),
+[PARI/GP documentation](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Arithmetic_functions.html#isprime)
