@@ -177,6 +177,48 @@ bound on the reciprocal mass of its high-exponent bases. Real
 abundance and exact odd balance alone therefore cannot rule out
 the relevant infinite limits.
 
+### Exact closure with arbitrarily large repeated bases and outgoing support
+
+For any cutoffs \(R\ge13\) and \(L\ge1\), the infinite construction
+can have every repeated base above \(R\), with one repeated origin
+supplying at least \(L\) distinct repeated bases directly. Its
+incoming and outgoing odd balance is exact and its real abundance
+is still 2.
+
+After the four initial simple rows, choose a prime \(p>R\) and
+assign exponent \(e=2^s m\), with \(m\) odd and \(s\ge1\).
+Require \(e\) to be divisible by \(u-1\) for every odd prime
+\(u\le R\), choose \(m\) with at least \(L\) divisors, and take
+\(e\) large enough for the new row to use less than one eighth
+of the positive initial log gap. Its successor has no odd factor
+at most \(R\). For each \(d\mid m\), the
+[Bang–Zsigmondy theorem](https://doi.org/10.1007/BF01692444)
+gives a prime of order \(2^{s+1}d\) for base \(p\). This prime
+divides \(p^{2^sd}+1\), hence \(p^e+1\). The orders are distinct,
+so at least \(L\) new receiving bases are queued. The construction
+assigns each of these bases a repeated exponent.
+
+For the remaining queue steps, protect all odd primes through
+\(R\) in the same congruences as the previously assigned bases.
+In particular the auxiliary deficit donors avoid supplying them
+unless they are a named target. The discretionary simple batches
+can still be found above each stage's cutoff with charge at least
+\(1/40\). As before, each stage spends between one half and three
+quarters of the remaining positive log gap on its discretionary
+batch, so the limiting abundance is exactly 2. Fair queue processing
+fills every assigned incoming column and assigns every prime in
+an actual successor, including those of the wide origin.
+
+A genuine binary seed can also be included at the outset. Choose
+\(a=2^t\) large with \(t\) above the base-2 order phases at all
+odd primes through \(R\) and at \(p\). Then \(2^a+1\) supplies none
+of these protected bases. Queue all of its odd factors and take
+\(a\) large enough to keep the initial log gap positive. The
+abundance 2 now includes the binary factor. This is still a
+countably infinite system with infinite total dyadic cost. It
+leaves open whether a finite system can close with total dyadic
+cost exactly \(a+1\).
+
 ## Two cost-one parents suffice for the named repair
 
 The named repair can use a bounded number of parent rows even when the number of selected primes tends to infinity. Use the same selected class \(S\) of primes \(x\equiv1\bmod4\) and its disjoint set \(P\) of receiving bases. If fitting the abundance deficit of the small block, first thin \(S\) as above.
