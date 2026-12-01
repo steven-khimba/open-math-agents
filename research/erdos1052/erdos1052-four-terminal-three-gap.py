@@ -57,6 +57,25 @@ def verify():
         assert states == expected
         print(f'{terminals}-terminal power-of-five gap without 3 [{lower}, {upper}): {states} states.')
     assert Fraction(99, 50) * (1 - Fraction(1, 5**5)) * Fraction(3, 4) * Fraction(60, 62) > Fraction(1436, 1000)
+    assert Fraction(99, 50) * (1 - Fraction(1, 5**5)) > Fraction(1979, 1000)
+    assert Fraction(199, 100) * (1 - Fraction(1, 5**5)) > Fraction(1989, 1000)
+
+    parent_gaps = ((29, 1989, 56), (41, 1979, 23), (47, 1979, 48), (59, 1979, 38))
+    for parent, thousandths, expected in parent_gaps:
+        def next_rows(roots, pending, cutoff, horizon):
+            for prime, children, _ in next_five_rows(roots, None, cutoff, horizon):
+                if pending and prime > parent:
+                    continue
+                if (3 in children) == (prime == parent):
+                    yield prime, children, pending and prime != parent
+
+        lower = Fraction(thousandths, 1000)
+        states = gap_helpers['bounded_forest_gap'](
+            lower, Fraction(2), True, next_rows, omit_three=False, terminal_cap=4,
+            allow_forks=True,
+        )
+        assert states == expected
+        print(f'Power-of-five gap with parent {parent} of 3 [{lower}, 2): {states} states.')
 
 
 if __name__ == '__main__':

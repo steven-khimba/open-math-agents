@@ -121,3 +121,21 @@ below \(1436/1000\). For \(q\ge61\), the original lower bound
 \(1436/1000\). This leaves only primes below 61 whose successor
 contains exactly one factor of 3, with 5 excluded as a repeated
 prime. The branch at 41 has the other simple child 7.
+
+The replay further checks parent-specific gaps. In the increasing
+row search, only the prescribed parent can consume 3, and a
+sequence that has yet to include that parent cannot skip past it.
+The search may still report a partial forest below the prescribed
+parent. Allowing such prefixes only enlarges the search.
+
+| Parent of 3 | Abundance gap | States |
+| ---: | --- | ---: |
+| 29 | \([1989/1000,2)\) | 56 |
+| 41 | \([1979/1000,2)\) | 23 |
+| 47 | \([1979/1000,2)\) | 48 |
+| 59 | \([1979/1000,2)\) | 38 |
+
+For \(u\ge5\), the actual abundance is at least \(1979/1000\)
+when \(W\ge99/50\), and at least \(1989/1000\) when
+\(W\ge199/100\). The former window therefore limits the parent
+to \(11,23,29\), and the latter to \(11,23\).
