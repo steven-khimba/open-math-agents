@@ -46,3 +46,14 @@ Use the [ordered next-value bound](erdos1052-residual-641-square-sixteen.py) on 
 Consequently a proper five-row source cannot have an odd prime divisor \(r\ge257\) on the exponent of 5. At size six, the exponent can only be \(r\) in this class, since \(2r\) already exceeds the bound. At size seven before the singleton, only \(r\) or \(2r\) are possible: \(3r\) is an odd multiple of three, and \(4r>1,003\).
 
 The same bounds pin down the order of the row on 5 in these cases. The penultimate row of a six-row source has value below \(5^{250}\) before the singleton and below \(5^{243}\) after it. Thus \(5^e\) must be the last row when \(r\ge257\). In a seven-row source, the third-largest row is below \(5^{252}\) and the penultimate row is below \(5^{502}\). Hence \(5^e\) is among the last two rows, and is last when \(e=2r\) or \(e\ge502\).
+
+The obligatory fixed destination narrows the finite ranges further. If \(e=r\), the source output is an odd multiple of 3, and if \(e=2r\) it is an odd multiple of 13. For source input \(I\), the first permissible \(2^kO-I>0\) is then larger than 1. Dividing the first ordered-value bound by this minimum gap and repeating the recurrence gives:
+
+| Source | Exponent form | Upper bound on \(e\) |
+| --- | --- | ---: |
+| six rows, before singleton | \(r\) | 453 |
+| six rows, after singleton | \(r\) | 440 |
+| seven rows, before singleton | \(r\) | 874 |
+| seven rows, before singleton | \(2r\) | 844 |
+
+In the seven-row odd class, \(5^r\) is last for \(r\ge438\). In the even class \(5^{2r}\) is always last. An odd exponent on 5 also saturates 3, so any surviving 641 exponent is even in that class.

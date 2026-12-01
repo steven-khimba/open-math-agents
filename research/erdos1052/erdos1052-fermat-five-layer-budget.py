@@ -51,6 +51,24 @@ def verify_exponent_horizons():
                 assert 5**exponent <= limit < 5**(exponent + 1)
             denominator *= limit + 1
 
+    # In the surviving large-prime phases the row on 5 sends to a
+    # fixed base. Restrict the initial source output to its odd multiples.
+    stages_with_output = ((15_664_838_125, target, 6, 3, 83, 227, 453),
+                          (15_664_838_125, target, 7, 3, 659, 437, 874),
+                          (15_664_838_125, target, 7, 13, 2963, 422, 844),
+                          (7_832_438_125, target / PAIR['ABUNDANCE'](641**2), 6, 3, 83, 220, 440))
+    for source_input, bound, width, recipient, gap, penultimate, last in stages_with_output:
+        multiple = source_input // (2**width * recipient) + 1
+        multiple += int(multiple % 2 == 0)
+        assert 2**width * recipient * multiple - source_input == gap
+        denominator = source_input * (width * bound.numerator * source_input // (gap * bound.denominator))
+        for rows in range(width - 1, 1, -1):
+            limit = (rows * bound.numerator * denominator) // bound.denominator - 1
+            if rows == 2:
+                assert 5**penultimate <= limit < 5**(penultimate + 1)
+            denominator *= limit + 1
+        assert 5**last <= denominator < 5**(last + 1)
+
 
 def verify():
     if not __debug__:
