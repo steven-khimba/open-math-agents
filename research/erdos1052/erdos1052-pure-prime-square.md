@@ -200,6 +200,240 @@ below 50,000, and all 54 fail. For \(\ell=3,5\) the top seed
 factor has a prime divisor below \(x\), respectively 37 or 5,
 which is impossible in a pure layer.
 
+## Pure negative layers at \(k=1\)
+
+Here \(B=b\) is odd. If \(B\ge3\), then \(x\ge8\), and every
+terminal has positive even offset \(j\) since its Mersenne
+exponent is odd. The terminal-path sum gives
+\[
+  x\log A\le \frac{2x}{3(x-1)}\le \frac{16}{21}.
+\]
+The lower bound from the leading log term is
+\(1-1/(2x)-2/x^2\ge29/32\), a contradiction.
+
+This leaves \(B=1\), a squarefree index \(d\). There is no
+simple 3 in this noninitial layer: the initial seed 3 either
+supplies it in the initial layer or contributes a repeated
+factor. Every remaining pure abundance is below 1.319 by
+the certified no-3 gap. If \(3\nmid d\), the log correction
+after the leading term is at most \(\sum_{j\ge5,\ j\ {\rm odd}}
+2^{-j}=1/24\), giving abundance at least
+\((3/2)(1-1/24)>1.319\). If \(3\mid d\) and \(5\nmid d\),
+keep the 3 term. The remaining log correction is at most
+\(1/96\), giving abundance at least \((4/3)(1-1/96)>1.319\).
+Thus the only possible pure negative layers at \(k=1\)
+are squarefree indices divisible by 15. In particular
+all negative layers spend transfer if \(v_3(D)\le1\):
+an odd exponent divisible by 3 would put a direct factor
+9 into \(D\).
+
+## Pure negative layers at \(k=2\)
+
+For \(B=2b\ge13\), test all residues \(B\equiv2\bmod4\).
+At horizon 12, the primes below 8000 whose base-2 order
+divides 1260 leave only residues \(430,1150,1258\) modulo
+1260. Each surviving profile has the terminal \(8x-1\).
+The six lifts of these residues are all at least 430.
+At horizon 20, testing primes below 50,000 whose base-2
+order divides 2520 leaves only \(B\equiv2518\pmod{2520}\).
+This conclusion holds for any pure negative index, including
+those with composite reduced index \(b\).
+
+At \(B=6\), the log bound places the abundance in the
+certified no-3 gap \([1.009,1.032)\). At \(B=10\) the
+mandatory terminal would be \(2^{11}-1=23\cdot89\).
+At \(B=2\) the index is squarefree. If \(3\nmid d\), the log
+correction after the leading term is at most
+\(\sum_{j\ge5,\ j\ {\rm odd}}4^{-j}=1/960\). The abundance
+is then in the certified no-3 gap \([1.245,1.252)\).
+If \(3\mid d\) and \(d>3\), keep the term at 3. The next
+term in the correction is positive: it corresponds to
+the least remaining prime, and its coefficient is positive
+because \(d\) has an odd number of prime factors.
+It dominates the subsequent tail. The resulting abundance
+belongs to \([(16/13)(1-1/960),16/13)\), which the replay
+excludes outright. Thus the sole pure negative squarefree
+index at \(k=2\) is \(d=3\), with seed 13 and chain
+\(13\to7\).
+
+For a pure prime-power index \(d=\ell^j\) with \(j\ge2\),
+the nonsquarefree criterion is \(\ell^{j-1}\equiv-1\bmod1260\).
+In particular \(j\) must be even and
+\(\ell\equiv59\bmod60\): modulo 4 the exponent \(j-1\)
+must be odd, and modulo 3 and 5 this odd exponent must
+take \(\ell\) to \(-1\). These restrictions are independent
+of the number of terminals.
+
+## A third terminal in the surviving nonsquarefree phase
+
+The phase \(B\equiv2518\pmod{2520}\) gives \(1260\mid N=b+1\)
+and \(4x=2^{2N}\). The compulsory vertices are \(P=2x-1\),
+its parent \(Q=4x-3\), and a second terminal \(M=8x-1\).
+Any additional terminal has offset \(j\ge13\). Indeed,
+at \(j=5,7,9,11\) its Mersenne exponent \(B+j=2N+(j-2)\)
+is divisible by 3, 5 or 7.
+
+Let \(m\) be the number of consecutive cost-one unary steps
+above \(M\), ending at
+\(M_m=2^m(8x-2)+1\). The first non-unit unary cost above \(M_m\)
+is at least 11. The costs \(3,5,7,9\) all divide \(2N\);
+a step of one of those costs \(u\) would give a vertex
+divisible by \(2^u-1\), since \(M_m\equiv1\bmod(2^{2N}-1)\).
+A merging parent at that point has successor at least
+\(2xM_m\), which gives the same tail bound.
+
+For a first unary cost \(v\) above \(Q\), the candidate
+\(2^v Q-1\) is divisible by 5 when \(v\equiv1\bmod4\).
+Otherwise it is 3 modulo 5 and its next unary cost cannot
+be one. The costs \(v=3,11\) are impossible since
+\(v+1\mid N\) makes \(2^{v+1}+1\) a proper divisor of the
+candidate. The only possible unary cost below 15 is 7.
+If that cost occurs, the leading weight of \(P,Q\), the
+new vertex, and the unit-cost \(M\)-path is
+\(1-2^{-(m+3)}+2^{-9}\), so \(m\le5\). The remaining
+normalized log abundance is bounded by the geometric paths.
+Including the visible part, the normalized upper bound is
+\(x/(x-1)\) times
+\[
+  1-2^{-(m+3)}+2^{-9}+2^{-11}+2^{-(m+13)}+1/3072.
+\]
+The term \(2^{-11}\) bounds the tail above the new vertex
+since its next step costs at least three. The \(M\)-tail
+starts at least eleven steps after its prefix, giving
+\(2^{-(m+13)}\). The other terminal paths start at odd
+offsets at least 13, giving \(1/3072\). For any merge, the
+factor \(2x\) is sufficient for the corresponding tail
+estimate on the marked path. At \(m=5\) this upper bound
+is already below \(1-1/x\). Thus a first unary cost above
+\(Q\) is at least 15.
+
+The same leading bound now requires \(m\ge9\). The entire
+continuation of \(Q\) contributes at most \(2^{-16}x/(x-1)\)
+regardless of whether it is unary or merges. At \(m\le8\)
+the normalized upper bound is at most \(x/(x-1)\) times
+\(1-2^{-11}+2^{-16}+2^{-21}+1/3072\), again below \(1-1/x\).
+Both numerical comparisons use the actual phase, which
+has \(x\ge 2^{2518}\).
+
+For the next scale put \(s=2^{-m}\), \(y=xs\), and let \(A_0\)
+be the abundance of \(P,Q,M,\ldots,M_m\). Telescoping gives
+\[
+ A_0=\frac{4x}{4x-3}\frac{8x}{8x-2+s},\qquad
+ R=x^2(A/A_0-1).
+\]
+At the comparison abundance \(1+1/x\), the same expansion
+gives
+\[
+ R_0=x^2((1+1/x)/A_0-1)
+     =\frac y8-\frac{13}{16}+\frac{s+(6-3s)/x}{32}.
+\]
+The log correction from the comparison abundance is
+positive and at most \(x^{-3}/(1-x^{-2})\). Since \(A_0>1\),
+this yields \(0\le R_0-R<2/x\). For a prime-square top
+layer the exact correction is
+\((x^2+R_0)x^{-\ell}/(1+x^{-\ell})\).
+In either case
+\(y/8-13/16-2/x\le R\le R_0<y/8\).
+Also \(R\ge0\), so \(y\le4\) is impossible. In particular
+\(m\le B-3\).
+
+For a unary extension of \(Q\) at cost \(v\), put \(z=x2^{-v}\).
+Its first vertex \(r=2^vQ-1\) contributes at least \(z/4\)
+to \(R\). Its next step has factor at least eight, so the
+entire path past \(Q\) contributes at most
+\(x^2(1/r+2/(8r-2))\le z/3\) to \(x^2\log(A/A_0)\).
+If \(Q\) is a root or its first extension is a merge, put
+\(z=0\) and end its marked path there. In the merge case
+the parent is assigned to another child. This accounts
+for that parent in the other child's terminal path. The
+\(M\)-side remainder contributes at most
+\(x^2 2^{-10}/(M_m-1)\le y/4096\) on the same scale.
+
+Write \(E\) for the scaled log abundance of all terminal
+paths other than these two. As \(A/A_0<1+1/x\), the log
+bound gives
+\[
+  z/4\le R\le \frac{101}{100}
+     \left(\frac z3+\frac{y}{4096}+E\right).
+\]
+Both \(y\) and nonzero \(z\) are powers of two. If \(y=8\)
+then \(R<1/4\), so \(z\le1/2\). For \(y=16\) we have
+\(R<5/4\), giving \(z\le4\), and \(z=4\) would give the
+even unary cost \(v=B-2\). For \(y\ge32\), \(z<y/2\)
+gives \(z\le y/4\). In each case the lower bound for \(R\)
+exceeds the displayed upper bound if \(E\le y/512\).
+The replay checks the first two values and the value and
+slope for \(y\ge32\).
+
+If every additional offset were at least \(m+11\), the
+terminal-path sum would give
+\[
+ E\le \frac{x}{x-1}
+       \sum_{\substack{j\ge m+11\\j\ {\rm odd}}}2^{B+1-j}
+   \le \frac{x}{x-1}\frac{y}{768}<\frac{y}{512}.
+\]
+Thus a third Mersenne terminal has offset
+\(13\le j\le m+10\). In particular its exponent is at
+most \(2B+5\): the bound \(m\le B-3\) gives \(2B+7\), but
+\(2B+7\) is divisible by 3 in the surviving phase.
+
+In an unbounded family with a fixed prime transfer \(q\)
+and \(a=2\ell^2\), the initial chain \(5\to3\) has one
+terminal and the charged prime-index layer has another
+once \(\ell\) is large. Indeed, a prime factor of that
+layer's seed is either a prime of order \(4\ell\), or
+\(\ell\) with \(\ell\mid5\). A fixed \(q\) therefore cannot
+be a direct factor of the growing seed, so a charged
+vertex and its terminal must exist. The pure top layer
+requires three further terminals. The prime-square shape
+is therefore excluded for any unbounded family with at
+most four binary terminals.
+
+## Root and terminal costs in the remaining phase
+
+Let \(\rho\) and \(t\) be the numbers of roots and terminals
+of the pure top layer. The root product is
+\(F=(x^\ell+1)/(x+1)\). For \(\ell\ge7\), \(x\equiv4\bmod\ell\)
+and \(F\equiv1\bmod\ell\). A prime divisor \(r\) of \(F\)
+cannot divide \(x+1\), since then \(F\equiv\ell\bmod r\).
+Thus the order of \(x\) modulo \(r\) is \(2\ell\), and the
+order of 2 modulo \(r\) is \(4\ell^2\). Every root is 1
+modulo \(4\ell^2\), so its dyadic cost is one. Its odd
+successor part is greater than one and has a child
+greater than \(x\). Hence \(r>2x-1\). Comparing the root
+product with \(F<x^{\ell-1}\) gives \(\rho\le\ell-2\).
+
+Since \(x\equiv-1\bmod5\), \(F\equiv\ell\equiv4\bmod5\).
+An individual vertex cannot be 4 modulo 5, since its
+successor would supply 5, below the vertex lower bound.
+This forces \(\rho\ge2\). If \(\rho=2\), both roots must
+be 2 modulo 5 or both 3 modulo 5. In the first case each
+root must have at least two children: its child product
+\((r+1)/2\) is 4 modulo 5, the residue forbidden for a
+single child. The first case therefore requires \(t\ge4\).
+
+For every terminal exponent \(B+j\), \(j\) is positive
+and odd and \(\gcd(j-2,105)=1\) since \(1260\mid\ell+1\).
+Let \(S_t\) sum the \(t\) least such distinct offsets.
+The roots are nonterminal, so the exact layer cost gives
+\[
+  2\ell t+S_t+\rho\le 2\ell(\ell-1).
+\]
+There are 48 eligible offsets per period 210, and thus
+\(S_t=(35/16)t^2+O(t)\). In particular
+\(\limsup_{\ell\to\infty}t/\ell\le
+8(\sqrt{43/2}-2)/35<0.603\) in this phase.
+
+A terminal \(2^{B+j}-1\) with \(j+1<\log_2(\ell+1)\)
+cannot lead to a root along unit-cost steps alone. Such
+a chain preserves residue 1 modulo \(\ell\) in both
+directions. The terminal would therefore satisfy
+\(2^{B+j}\equiv2\bmod\ell\), or
+\(2^{j+1}\equiv1\bmod\ell\), using \(2^B\equiv4\bmod\ell\).
+This is impossible when \(2^{j+1}-1<\ell\). In particular
+the two compulsory terminals both need a non-unit step
+or a merge on their way to a root.
+
 At \(k=2\) a fixed finite collection of auxiliary primes
 cannot alone remove every residue from the leading-profile
 test. Choose \(B\equiv-2\) modulo the common order modulus
