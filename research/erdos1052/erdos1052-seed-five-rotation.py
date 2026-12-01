@@ -19,6 +19,48 @@ THREE_UNITS = extend(TWO_UNITS, 3, 1)
 CHARGED_AT_THREE = extend(UNIT_ENDING, 3, 5)
 CHARGED_AT_FOUR = extend(TWO_UNITS, 4, 5)
 LOW_AT_FOUR = extend(UNIT_ENDING, 4, 1)
+CHARGED_AT_FIVE = extend(UNIT_ENDING, 5, 5)
+FOUR_UNITS = extend(THREE_UNITS, 4, 1)
+FIVE_UNITS = extend(FOUR_UNITS, 5, 1)
+
+
+def is_frozen(arm):
+    return any(mask == 1 << (p - 1)
+               for p, mask in zip(PRIMES, arm.residue_masks, strict=True))
+
+
+def first_charge_prefixes(charge_position):
+    states = {(UNIT_ENDING, TWO_UNITS, TWO_UNITS),
+              (UNIT_ENDING, THREE_UNITS, THREE_UNITS)}
+    for position in range(4, charge_position + 1):
+        next_states = set()
+        for arms in states:
+            left, middle, right = (arm.shift for arm in arms)
+            parity = ((5 * left * middle * right + 1) >> position) & 1
+            for i, j in product((0, 1), repeat=2):
+                bits = (i, j, parity ^ i ^ j)
+                if position == charge_position:
+                    charge_choices = tuple(
+                        index for index, (arm, marked) in enumerate(zip(arms, bits, strict=True))
+                        if marked and (position - arm.last_marker) % 2 == 0
+                    )
+                else:
+                    charge_choices = (None,)
+                for charged_index in charge_choices:
+                    candidates = [
+                        extend(arm, position, 5 if index == charged_index else 1)
+                        if marked else arm
+                        for index, (arm, marked) in enumerate(zip(arms, bits, strict=True))
+                    ]
+                    if None in candidates:
+                        continue
+                    if charged_index is None:
+                        next_states.add(tuple(sorted(candidates)))
+                    elif sum(map(is_frozen, candidates)) < 2:
+                        charged = candidates.pop(charged_index)
+                        next_states.add((charged, *sorted(candidates)))
+        states = next_states
+    return states
 
 
 def pair_with_frozen_shift(frozen_shift, first_arm, second_arm, start, precision):
@@ -59,9 +101,7 @@ def triple_with_fixed_charge(charged, first_pure, second_pure, start, precision)
     @lru_cache(maxsize=131072)
     def arm_conditions(arm):
         roots = tuple(endpoint_mask(arm, i, p) for i, p in enumerate(PRIMES))
-        frozen = any(mask == 1 << (p - 1)
-                     for p, mask in zip(PRIMES, arm.residue_masks, strict=True))
-        return roots, frozen
+        return roots, is_frozen(arm)
 
     @lru_cache(maxsize=131072)
     def product_exponents(index, left, middle, right):
@@ -113,6 +153,24 @@ def triple_with_fixed_charge(charged, first_pure, second_pure, start, precision)
     raise AssertionError('The triple with a fixed charge survived.')
 
 
+def verify_charge_position(position, expected):
+    results = {}
+    for arms in sorted(first_charge_prefixes(position)):
+        shifts = tuple(arm.shift for arm in arms)
+        precision, peak = expected[shifts]
+        frozen = [arm for arm in arms if is_frozen(arm)]
+        if frozen:
+            first, second = [arm for arm in arms if arm != frozen[0]]
+            result = pair_with_frozen_shift(frozen[0].shift, first, second, position + 1, precision)
+        else:
+            result = triple_with_fixed_charge(*arms, position + 1, precision)
+        assert result == (precision, peak)
+        results[shifts] = result
+    assert results == expected
+    print(f'First charge at {position}: rejected all {len(results)} prefixes '
+          f'by {max(precision for precision, _ in results.values())} bits.', flush=True)
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Run without Python optimization.')
@@ -120,17 +178,28 @@ def verify():
             (11, UNIT_ENDING, UNIT_ENDING, 4, 45, 68),
             (11, TWO_UNITS, THREE_UNITS, 4, 43, 46),
             (23, UNIT_ENDING, CHARGED_AT_FOUR, 5, 47, 42),
-            (23, LOW_AT_FOUR, TWO_UNITS, 5, 47, 73)):
+            (23, LOW_AT_FOUR, TWO_UNITS, 5, 47, 73),
+            (47, CHARGED_AT_FIVE, FOUR_UNITS, 6, 22, 3)):
         assert pair_with_frozen_shift(frozen, x, y, start, precision) == (precision, peak)
         print(f'Frozen shift {frozen}, prefixes {x.shift}/{y.shift}: '
               f'rejected at {precision} bits (peak {peak:,} states).', flush=True)
     for charged, x, y, start, precision, peak in (
             (CHARGED_AT_THREE, UNIT_ENDING, UNIT_ENDING, 4, 148, 19192),
             (CHARGED_AT_THREE, TWO_UNITS, THREE_UNITS, 4, 129, 2908),
-            (CHARGED_AT_FOUR, LOW_AT_FOUR, TWO_UNITS, 5, 142, 20445)):
+            (CHARGED_AT_FOUR, LOW_AT_FOUR, TWO_UNITS, 5, 142, 20445),
+            (CHARGED_AT_FIVE, THREE_UNITS, FIVE_UNITS, 6, 86, 826),
+            (CHARGED_AT_FIVE, TWO_UNITS, TWO_UNITS, 6, 164, 12568)):
         assert triple_with_fixed_charge(charged, x, y, start, precision) == (precision, peak)
         print(f'Charged prefix {charged.shift}, other prefixes {x.shift}/{y.shift}: '
               f'rejected at {precision} bits (peak {peak:,} states).', flush=True)
+    verify_charge_position(6, {
+        (327, 19, 23): (16, 3),
+        (327, 39, 67): (62, 32),
+        (339, 7, 23): (47, 45),
+        (339, 15, 79): (26, 5),
+        (339, 31, 63): (42, 10),
+        (339, 95, 127): (28, 11),
+    })
 
 
 if __name__ == '__main__':

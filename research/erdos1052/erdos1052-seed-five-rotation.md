@@ -7,7 +7,7 @@ unbounded family satisfying \(5P_1P_2P_3=2^a+1\), exactly one
 endpoint is \(13\bmod16\). The other two are either both
 \(1\bmod16\) or both \(9\bmod16\). In the latter case the three
 residues modulo 32 are \(29,25,25\), respectively. The charge
-cannot occur before reverse position 5.
+cannot occur before reverse position 7.
 
 The [charged layer count](erdos1052-charged-layer-count.md)
 forces \(a=2m\) for growing odd primes \(m\), and the three
@@ -105,6 +105,57 @@ where the two high shifts are \(15\bmod16\), every possible
 step at bit 4 has odd cost, so that bit cannot carry the charge.
 Since earlier odd-cost charges were already ruled out, the
 charge cannot occur before bit 5 in either case.
+
+## A charge at the fifth bit
+
+Suppose the single charge occurs at bit 5. All steps at earlier
+bits are pure. If the prefixes modulo 32 are 3, 7, 7, the
+charge has to be on the low arm, because the two high-arm
+gaps are odd. An odd number of arms has a marker, since
+\(5\cdot3\cdot7^2\equiv31\pmod{64}\).
+If both high arms have markers, each has two unit gaps
+followed by a gap of three. Modulo 5 the two unit gaps leave
+the current vertex in \(\{1,4\}\). The gap of three then forces
+the next vertex to be \(4\bmod5\), so its predecessor on the
+forward path is divisible by 5. The charge is already on the
+low arm. Both high arms therefore freeze, which is impossible.
+If neither has a marker, the prefixes 163, 7, 7 fail the
+exact test at 164 bits.
+
+Otherwise the prefixes modulo 16 are 3, 15, 15. A high arm
+with a bit-4 marker has an odd gap to bit 5. A high arm without
+one has followed three pure unit gaps, so its vertex is
+\(1\bmod5\). It cannot accept a weighted predecessor,
+which would require the current vertex to be \(4\bmod5\).
+Thus the charge must be on the low arm. This excludes a
+bit-4 marker on that arm, since the gap from bit 4 to bit 5
+is odd. Because \(5\cdot3\cdot15^2\equiv15\pmod{32}\),
+exactly one high arm has a bit-4 marker.
+
+The prefixes modulo 32 are now 3, 31, 15. Since
+\(5\cdot3\cdot31\cdot15\equiv-1\pmod{64}\), exactly one high arm
+joins the low arm in marking bit 5. If that arm has prefix 15,
+its pure gap of two forces a bounded predecessor modulo 3,
+giving fixed shift 47. The remaining pair of prefixes 163 and
+31 fails at 22 bits. If the marked arm has prefix 31, the
+triple of prefixes 163, 15, 63 fails at 86 bits. These cases
+exhaust a first charge at bit 5.
+
+## A charge at the sixth bit
+
+The verifier starts from the only remaining prefixes modulo 16,
+\((3,7,7)\) and \((3,15,15)\). It enumerates pure markers at
+bits 4 and 5, followed by one charge at bit 6. The parity of
+the markers is fixed by the low congruence, and the charge
+must carry an even gap by the small odd-charge certificate.
+Each step retains every allowable predecessor residue at
+each sieve prime. Once the charge is spent, two frozen arms
+are impossible as before.
+
+Six prefixes reach this stage. Five have one frozen arm, so
+the verifier applies the pair test to the remaining shifts.
+Those cases all fail by 62 bits. The only other prefix,
+\((339,31,63)\), fails the coupled triple test at 42 bits.
 
 Run `python3 erdos1052-seed-five-rotation.py` in this directory.
 The remaining unique-low-phase strata are open for one weighted
