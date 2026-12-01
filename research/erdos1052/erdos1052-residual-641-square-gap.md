@@ -420,8 +420,33 @@ in this class. This relaxed replay excludes the class in 26,020
 states. For exponents congruent to four modulo eight, the same
 method uses cap \(A(641^{12})\) and both successor factors at
 \(641^4\), excluding the class in 5,826 states. The replays with
-certified successor factors at \(641^8\) and \(641^{16}\) exclude
-the corresponding odd-multiple exponent classes in 1,634 and 254
-states. Thus \((13,37)\) requires all thirteen unassigned rows to
-form one strongly connected component, with exponent divisible by
-32 on 641 and odd outgoing product 58201.
+certified successor factors at \(641^8\), \(641^{16}\) and
+\(641^{32}\) exclude the corresponding odd-multiple exponent classes
+in 1,634, 254 and 5,824 states. The two large factors for the last
+of these were identified in FactorDB. The verifier checks the
+factorization and certifies primality recursively using Pocklington's
+criterion. [FactorDB entry for the odd successor of \(641^{32}\)](https://factordb.com/index.php?id=1100000000008457405)
+
+If the exponent \(e\) on 641 is divisible by 64, any odd prime
+\(q\) dividing \((641^e+1)/2\) has multiplicative order of 641
+with 2-adic valuation \(v_2(e)+1\). Thus \(q\equiv1\pmod{128}\).
+The two mandatory bases 19 and 61 do not meet that congruence,
+and neither does any fixed base. At most ten other rows can
+therefore receive the successor of 641. With
+\(M=858595067816644669\), the exact inequality
+\(2(M-1)^{10}<641^{64}+1\) implies that at least one recipient row
+has value at least \(M\). Otherwise the part of the successor
+assigned to each prospective recipient would be at most \(M-1\).
+
+Reserve the 641 row and one such recipient row. Leave their
+incoming capacities unbounded and ignore their outgoing supplies.
+Widen the abundance interval using their two caps \(A(641^{64})\)
+and \(A(M)\). The recipient prime need not be known at the start.
+If it appears as a successor of a searched row, the replay
+branches on designating it at its first appearance. The other
+branch leaves the recipient anonymous. No seeded or fixed base
+can be designated. This relaxation fails in 47,833 states, with
+largest next-value bound 1,607,624,015,914. Together with the
+previous classes, this excludes the pair \((13,37)\) completely.
+The two-simple case with first simple prime 13 now excludes 28 of
+its 31 possible second simple primes. Only 29, 41 and 61 remain.

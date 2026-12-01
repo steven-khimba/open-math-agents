@@ -87,7 +87,8 @@ def bounded_successor_factors(value, known, new_places):
 
 
 def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_exponent'],
-           relaxed_row=None, known_successor=None):
+           relaxed_row=None, known_successor=None, anonymous_row=None):
+    assert relaxed_row is not None or (known_successor is None and anonymous_row is None)
     supplied = TWO_SIMPLE['incoming_for'](fixed, factor) + (known_successor or Counter())
     target = TARGET / prod(ABUNDANCE(p**e) for p, e in fixed.items())
     ratio = Fraction(1)
@@ -97,11 +98,16 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
         prime, minimum_exponent = relaxed_row
         assert prime not in fixed
         ratio = ABUNDANCE(prime**minimum_exponent)
+        if anonymous_row is not None:
+            minimum_value, modulus = anonymous_row
+            assert all(p % modulus != 1 for p in (fixed.keys() | supplied.keys()) - {prime})
+            ratio *= ABUNDANCE(minimum_value)
         target /= ratio
         fixed = fixed | {prime: float('inf')}
     visits = largest_limit = 0
 
-    def visit(remaining, width, last, occupied, incoming, chosen, numerator_primes, denominator_primes):
+    def visit(remaining, width, last, occupied, incoming, chosen, numerator_primes, denominator_primes,
+              anonymous_prime):
         nonlocal visits, largest_limit
         visits += 1
         if relaxed_row is not None:
@@ -136,6 +142,7 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
         if limit <= last:
             return
         possible_recipients = (mandatory.keys() | occupied.keys()) - saturated
+        anonymous_open = anonymous_row is not None and anonymous_prime is None
 
         def try_value(value, prime, exponent):
             if not last < value <= limit or value % 4 != 1 or prime in occupied:
@@ -155,18 +162,28 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
             # entirely over nonsaturated known recipients. More generally
             # stop factoring as soon as the remaining places are all used.
             successors = bounded_successor_factors(successor, possible_recipients,
-                                                   optional_count - (prime not in mandatory))
+                                                   optional_count - (prime not in mandatory) + anonymous_open)
             if successors is None:
                 return
             extra = incoming + successors
             occupied_next = occupied | {prime: exponent}
             if any(extra[p] > e for p, e in occupied_next.items()):
                 return
-            if len(extra.keys() - occupied_next.keys()) > width - 1:
-                return
-            visit(rest, width - 1, value, occupied_next, extra, (*chosen, value),
-                  {p for p in numerator_primes | {prime} if rest.numerator % p == 0},
-                  {p for p in denominator_primes | successors.keys() if rest.denominator % p == 0})
+            designations = (anonymous_prime,)
+            if anonymous_open:
+                # If a tried row supplies the anonymous base, designate it
+                # at its first appearance among the visible successors.
+                modulus = anonymous_row[1]
+                designations += tuple(p for p in successors if p not in possible_recipients
+                                      and p not in occupied_next and p % modulus == 1)
+            for designation in designations:
+                next_rows = occupied_next if designation is None else occupied_next | {designation: float('inf')}
+                if len(extra.keys() - next_rows.keys()) > width - 1:
+                    continue
+                visit(rest, width - 1, value, next_rows, extra, (*chosen, value),
+                      {p for p in numerator_primes | {prime} if rest.numerator % p == 0},
+                      {p for p in denominator_primes | successors.keys() if rest.denominator % p == 0},
+                      designation)
 
         if relaxed_row is None and width <= 2:
             for value in tail_candidates(remaining, width, last, mandatory, numerator_primes | denominator_primes):
@@ -193,7 +210,8 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
 
     numerator_primes = set(factor(target.numerator)) if relaxed_row is None else set()
     denominator_primes = set(factor(target.denominator)) if relaxed_row is None else set()
-    visit(target, 19 - len(fixed), 1, fixed, supplied, (), numerator_primes, denominator_primes)
+    visit(target, 19 - len(fixed) - (anonymous_row is not None), 1, fixed, supplied, (),
+          numerator_primes, denominator_primes, None)
     return visits, largest_limit
 
 

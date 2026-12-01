@@ -16,6 +16,17 @@ NEXT_LIMIT = ORDERED['ONE_SIMPLE']['next_limit']
 SEED = 641
 FIXED = {13: 1, 37: 1, 3: 2, 7: 2, 5: 3, 11: 2}
 FIRST_RETURN = 237_169
+SUCCESSOR_32 = (2168884115355594539309079138182266267777,
+                152121500614160256081164637411288459963155618447233)
+POCKLINGTON_FACTORS = {
+    632142937: (45491,),
+    164060954242503853059883: (632142937, 261577),
+    2168884115355594539309079138182266267777: (164060954242503853059883,),
+    8562282393323: (109433, 12907),
+    7569057635697533: (8562282393323,),
+    292047559129397: (34962541,),
+    152121500614160256081164637411288459963155618447233: (7569057635697533, 292047559129397),
+}
 
 
 def output_windows(input_product, width, target, fixed_caps):
@@ -216,8 +227,27 @@ def verify_proper_sources(fixed, seed, input_exponent, seed_floor, first_return,
     print(f'Seed {seed}: excluded complements for {count:,} proper-source targets ({checked:,} replays).', flush=True)
 
 
+@cache
+def certify_prime(prime):
+    factors = POCKLINGTON_FACTORS.get(prime)
+    if factors is None:
+        assert FACTOR(prime) == {prime: 1}
+        return
+    divisor = prod(factors)
+    assert 1 < divisor <= prime - 1 and (prime - 1) % divisor == 0 and divisor > isqrt(prime)
+    assert pow(2, prime - 1, prime) == 1
+    for factor in factors:
+        certify_prime(factor)
+        assert gcd(pow(2, (prime - 1) // factor, prime) - 1, prime) == 1
+
+
 def known_successor(divisor):
     value = (SEED**divisor + 1) // 2
+    if divisor == 32:
+        assert value == prod(SUCCESSOR_32)
+        for prime in SUCCESSOR_32:
+            certify_prime(prime)
+        return Counter(dict.fromkeys(SUCCESSOR_32, 1))
     witnesses = {
         8: {17: 3, 919_743_313: 5, 911_420_263_841: 3},
         16: {1153: 5, 23_315_203_713_889: 7, 50_947_140_610_241: 3, 296_558_338_967_393: 3},
@@ -296,14 +326,23 @@ def verify():
     for divisor, minimum, expected in ((2, 10, (26_020, 2_009_529_079_238)),
                                        (4, 12, (5_826, 19_276_583_208)),
                                        (8, 8, (1_634, 2_600_056_970)),
-                                       (16, 16, (254, 50_448_045))):
+                                       (16, 16, (254, 50_448_045)),
+                                       (32, 32, (5_824, 16_015_771_628))):
         # If the exponent is an odd multiple of divisor, every factor
         # of this odd successor is mandatory, even in the relaxed replay.
         supplied = known_successor(divisor)
         result = ORDERED['branch'](FIXED, floors, FACTOR, first,
                                    relaxed_row=(SEED, minimum), known_successor=supplied)
         assert result == expected, (divisor, result)
-    print('The exponent on 641 must be divisible by 32.')
+    # Divisibility by 64 forces each recipient prime to be 1 modulo 128.
+    # The other twelve rows include 19 and 61, so at most ten qualify.
+    minimum_value = 858_595_067_816_644_669
+    assert all(p % 128 != 1 for p in FIXED.keys() | {19, 61})
+    assert 2 * (minimum_value - 1)**10 < SEED**64 + 1
+    result = ORDERED['branch'](FIXED, floors, FACTOR, first,
+                               relaxed_row=(SEED, 64), anonymous_row=(minimum_value, 128))
+    assert result == (47_833, 1_607_624_015_914), result
+    print('The pair (13, 37) has no residual: the last exponent class fails in 47,833 states.')
 
 
 if __name__ == '__main__':
