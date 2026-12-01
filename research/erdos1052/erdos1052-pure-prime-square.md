@@ -662,6 +662,152 @@ among the completed pairs and cannot extend to
 the even position \(i+2\). Hence it must occupy
 \(i+1\) alongside the third terminal.
 
+### Exactly three terminal stems
+
+The [three-stem replay](erdos1052-pure-three-stem.py)
+leaves two types of initial arrangement. If \(T-K\le8\),
+then \(T=K+2\) and \(K\equiv1259\pmod{1260}\). If
+\(T-K\ge10\), then \(K\equiv1\pmod{1260}\) and
+\(T\equiv1\) or \(1259\pmod{1260}\). The doubling
+argument below rules out the close case and the later
+case with \(T\equiv1259\). The only remaining type
+therefore has \(T-K\ge1260\), with both offsets
+1 modulo 1260.
+
+For the replay, let \(c_e\) count the one-terminal stems
+occupying scale \(e\). At each scale before \(B\), the
+scaled deficit
+\[
+ 2^e\left(1-\sum_{h\le e}c_h2^{-h}\right)
+\]
+is a positive integer at most three. Positivity follows
+from \(\alpha<1\). Each of the three finite tails
+contributes less than \(2^{-e}\), and
+\(\alpha>1-2^{-B}\), giving the upper bound. The replay
+doubles the deficit and subtracts the number of stems
+advanced. It tests the odd cost of each advance and
+rejects a vertex or its successor divisible by a listed
+prime. The orders of 2 at those primes divide 1260, so
+the costs may be reduced modulo 1260.
+
+For the close gaps the state at \(K\) has scaled deficit
+one. The compulsory stem last appeared at \(K-1\)
+with residue 1 at each tested prime, and the second
+terminal appeared at \(K\). The third terminal must
+enter at \(T\). The replay covers the next 56 scales.
+
+For the later gaps, there is single occupancy through
+\(T-2\), so every switch through \(T-9\) meets the
+seven-scale buffer. In particular \(K\equiv1\pmod{1260}\)
+and each completed block up to that point has length
+divisible by 1260. At \(T-9\) both stems have residue 1
+at their last occupied scales. The inactive stem last
+appeared at a scale divisible by 1260. The replay uses
+that residue for its timestamp, which preserves every
+later cost parity and power-of-two residue. It then
+covers the scales through \(T+40\), forcing the third
+terminal at \(T\). Both horizons are below \(B\) by
+the bounds on \(K,T\) and \(B\ge315k\).
+
+#### Removing the two-scale branch
+
+In the close case the replay pins the second stem
+at \(U,U+1\) for \(U=K\), and the third stem at
+\(U+2,U+3\). In the case \(T\equiv1259\) with a
+later third stem, it pins the third stem at \(U,U+1\)
+for \(U=T\), with the formerly idle stem resuming
+at \(U+2,U+3\). In both arrangements there is
+single occupancy before \(U\). Every normal switch
+before \(U\) is 1 modulo 1260.
+
+The stem at \(U,U+1\) has residue \(-2\) at the
+latter scale modulo every test prime. It supplies
+no further vertices through \(B-16\). To see this,
+start after the pair \(U+2,U+3\), with scaled deficit
+one. The active stem has residue 1. The idle stem
+last appeared at phase \(1258\) with residue 1, and
+the stem at \(U+1\) last appeared at phase zero
+with residue \(-2\). For each odd phase, the replay
+tests all ways to fill the next pair and continue
+through 14 scales. A surviving pair lies wholly
+on the active stem or wholly on the idle stem.
+The latter requires phase 1259. In either case
+the state conditions persist for the next pair.
+This gives single occupancy on the two continuing
+stems, with switches at phase 1259, through
+\(B-16\).
+
+We now double a period \(P=315E\), starting at
+\(P=1260\), with \(E\) a power of two. We maintain
+\(P\mid B\) and \(P\mid U+1\), and ordinary switches
+before and after the two special scales have phases
+1 and \(-1\) respectively modulo \(P\). Before \(U\),
+every block has length at least \(P-2\), since the
+last block runs from phase 1 through \(U-1\).
+The first post-switch block starts at \(R=U+2\),
+at phase 1. It also has length at least \(P-2\)
+before an ordinary switch at phase \(-1\), or
+until the end of the relevant buffer.
+
+Use the modulus \(2^E+1\). The initial compulsory
+run first forces \(2P\mid B\), using the collision
+at scale \(2E-1\le P-2\) as before. Each pre-switch
+run then forces its idle length divisible by
+\(2P\), and each start is 1 modulo \(2P\).
+Let \(j\) denote the last pre-switch start. The
+stem occupying \(R\) last appeared at \(j-1\);
+in the close case it has virtual scale zero and
+\(j=1\). Its idle length is \(R-j\), congruent
+to \(U+1\) modulo \(2P\). The first \(2E-1\)
+vertices of its block force the positive sign
+modulo \(2^E+1\), giving \(2P\mid U+1\).
+
+The first ordinary switch after \(R\) resumes
+the stem that last occupied \(U-1\), so its idle
+length is its start minus \(U\). This is divisible
+by \(P\) by the old alignment. The same collision
+test forces divisibility by \(2P\), hence phase
+\(-1\) for the switch. Later ordinary switches
+use the differences of their start scales, so
+the alignment doubles throughout. As in the
+two-terminal argument, each step adds \(2E-2\)
+to the buffer. With initial buffer seven it is
+less than \(4P/315\) at the next doubling.
+The start \(R\) meets every new buffer, since
+\(P\le U+1\), \(U\le5k\), and \(B\ge315k\).
+The iteration forces the positive integer
+\(U+1\) divisible by unbounded powers of two.
+This excludes both arrangements.
+
+#### The remaining three-terminal case
+
+If both offsets are 1 modulo 1260, the
+two-colour prefix extends through \(T-2\),
+at least 1,258 scales beyond \(K\).
+Take each prime \(p\le1253\) for which 2 has
+order \(p-1\) modulo \(p\). The initial run
+forces \(p-1\mid B\), since otherwise it contains
+a multiple of \(p\). Applying the same argument
+across a switch needs only \(p-1\) consecutive
+vertices, so the seven-scale buffer increases
+to at most \(p+5\le1258\). It still covers the
+first switch. Therefore \(p-1\mid K-1\) as well.
+
+The exact replay identifies 78 such primes.
+The least common multiple of 1260 and their
+predecessors has 268 bits and 41 distinct odd
+prime factors, including 3. Since this period
+divides \(K-1\) and \(K\le2k-1\), the dyadic
+part satisfies \(k\ge2^{267}\). Every odd prime
+in the period divides \(b=B/k\), hence its
+square divides the odd part \(m\) of the
+exponent. The divisors of the product of those
+squares that omit 3 all spend binary transfer
+with at most one exception by the
+[divisor-count bound](erdos1052-semiprime-shapes.md#a-subquadratic-divisor-count-for-arbitrary-transfer).
+Consequently this case requires
+\(\Omega(D)\ge3^{40}-1\).
+
 ## Consequences for transfer and the \(k=2\) branch
 
 If \(k\ge4\) and the whole binary abundance is below \(4/3\),
