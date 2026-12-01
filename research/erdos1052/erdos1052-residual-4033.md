@@ -162,7 +162,7 @@ excludes eleven after 67 and six after 73. The
 five-repeated-base bounds below exclude all nine remaining
 possibilities after 67 and also \((73,1297)\),
 \((73,1237)\), \((73,1213)\), \((73,1051)\),
-\((73,967)\) and \((73,787)\). The five-base replay with
+\((73,967)\), \((73,787)\) and \((73,691)\). The five-base replay with
 a segmented cap of 250 million also excludes \((73,1201)\)
 in 6,959,529 prefix states. With a cap of 700 million it
 excludes \((73,1153)\) in 23,231,755 prefix states.
@@ -180,9 +180,9 @@ The strengthened fourth replay closes every continuation
 of \((121,241)\) and every third component after \((121,157)\)
 except 1093. The final replay below closes this last branch
 after 121. The six-base replay also excludes \((73,1093)\),
-leaving the following 15 second components after 73.
+leaving the following 14 second components after 73.
 \[
-541,547,577,613,631,661,673,691,733,757,823,841,877,997,1033 .
+541,547,577,613,631,661,673,733,757,823,841,877,997,1033 .
 \]
 
 Within \((73,757)\), the
@@ -206,6 +206,14 @@ components. Segmented replays exclude three in 790, 574 and
 409 states, respectively. A separate exact search excludes the
 case of two additional repeated bases and one simple prime.
 
+The replay can start directly at a prefix beyond the small
+catalogue. After \((73,757,1753,233437)\), it excludes
+fifth components 63401473 and 63402433 in one and two
+states at the usual factorisation cap. A ten-trillion cap
+excludes \((73,841,1453,54517,35381377)\) in seven states.
+These exclusions are used in replays of the corresponding
+second-component branches.
+
 For \((73,1093)\), the
 [six-base certificate](erdos1052-residual-4033-sixth-73-1093.py)
 covers all 18 third components left by the five-base replay.
@@ -223,6 +231,15 @@ With exactly four bases, deleting simple suppliers bounds the
 unknown base below 10000. Successor restrictions leave the
 required 109 return to simple primes. The five-base segmented
 replay excludes the branch in 70,286 prefix states.
+
+The [691 certificate](erdos1052-residual-4033-fifth-73-691.py)
+forces five repeated bases. The second component forces 173 to
+repeat and uses two dyadic units. With four repeated bases,
+parity leaves at most four further simple vertices. The fourth
+base lies below 10000, and exact successor restrictions rule out
+every repeated supply to 109. Deletion of a simple supplier of
+at least eight copies of 109 then excludes the remaining supports.
+The five-base replay closes \((73,691)\) in 338,872 states.
 
 The [877 certificate](erdos1052-residual-4033-fifth-73-877.py)
 also forces a fifth repeated base. With four repeated bases,
@@ -730,8 +747,10 @@ python3 erdos1052-residual-4033-232681.py --fourth 232741
 python3 erdos1052-residual-4033-232681.py --fourth 233161
 python3 erdos1052-residual-4033-sixth-73-1093.py --replay-frontier
 python3 erdos1052-residual-4033-fifth-73-967.py
+python3 erdos1052-residual-4033-fifth-73-691.py
 python3 erdos1052-residual-4033-fifth-73-877.py
 python3 erdos1052-residual-4033-757-prefixes.py --replay-877
+python3 erdos1052-residual-4033-757-prefixes.py --replay-841
 python3 erdos1052-residual-4033-sixth-73-1033.py
 python3 erdos1052-residual-4033-sixth-73-1153.py
 ~~~

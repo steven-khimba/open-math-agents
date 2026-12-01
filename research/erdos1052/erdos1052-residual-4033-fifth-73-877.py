@@ -142,7 +142,7 @@ def verify():
     # A repeated return to 109 is possible only in the listed phase classes.
     # Each such class contains q^2+1 and its forced simple chain reaches a
     # reserved prime, an unavailable prime below the prefix, or a Mersenne
-    # terminal, impossible in the strongly connected residual graph.
+    # terminal whose dyadic cost already exceeds the whole residual budget.
     period = lcm(*(p - 1 for p in (*reserved, 109)))
 
     def return_phases(base):
@@ -166,11 +166,19 @@ def verify():
     assert factor_counts(16381 + 1) == {2: 1, 8191: 1} and 8191 + 1 == 2**13
     assert factor_counts(1361**2 + 1) == {2: 1, 926161: 1}
     assert factor_counts(926161 + 1) == {2: 1, 571: 1, 811: 1}
-    assert 29 < PREFIX[0] < 151 < 571 < 811 < PREFIX[-1]
+    # With exactly four repeated bases, every displayed outside-support
+    # factor would have to be simple. These assertions encode why none is.
+    assert 3121 not in (*FIXED_BASES, 79) and (3121 + 1) % 7 == 0
+    assert all(p not in (*FIXED_BASES, 101) for p in (5101, 2551, 11, 29))
+    assert all(p not in (*FIXED_BASES, 139) for p in (9661, 4831, 151))
+    assert 8191 not in (*FIXED_BASES, 181)
+    assert all(p not in (*FIXED_BASES, 1361) for p in (926161, 571, 811))
+    assert 11 < 29 < PREFIX[0] < 151 < 571 < 811 < PREFIX[-1]
+    assert residual["twos"](8191 + 1) == 13 > residual["COST"]
 
     @cache
     def supported(component, support):
-        """Check the exact simple closure while factorisation remains cheap."""
+        """Check exact simple closure under the exactly-four-bases hypothesis."""
         pending = [
             (p, exponent) for p, exponent in factor_counts(component + 1).items()
             if p != 2 and p not in support

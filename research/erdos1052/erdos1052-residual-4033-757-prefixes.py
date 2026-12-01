@@ -220,6 +220,8 @@ def main():
                         help='search after (73, 757) using the certified exclusions')
     parser.add_argument('--replay-733', action='store_true',
                         help='search after (73, 733) using the certified exclusion')
+    parser.add_argument('--replay-841', action='store_true',
+                        help='search after (73, 841) using the large-prefix replay')
     parser.add_argument('--replay-877', action='store_true',
                         help='search after (73, 877) using the certified exclusion')
     args = parser.parse_args()
@@ -242,6 +244,7 @@ def main():
     for second, enabled, segment_limit, factor_limit in (
         (757, args.replay, 300_000_000, 1_000_000_000_000),
         (733, args.replay_733, 300_000_000, 50_000_000_000_000),
+        (841, args.replay_841, 300_000_000, 1_000_000_000_000),
         (877, args.replay_877, 100_000_000, 1_000_000_000_000),
     ):
         if not enabled:
@@ -254,12 +257,25 @@ def main():
         else:
             fifth = run_path(str(directory / 'erdos1052-residual-4033-fifth-73.py'))
             fifth['verify']((second,))
-        certified = exclusions[second]
+        certified = exclusions.get(second, frozenset())
         if second == 757:
             three_slot = run_path(str(directory / 'erdos1052-residual-4033-232681.py'))
             for fourth in (232681, 232741, 233161):
                 three_slot['verify'](fourth)
                 certified = certified | {(73, 757, 1753, fourth)}
+        large_prefixes = {
+            757: (((73, 757, 1753, 233437, 63401473), (73, 757, 1753, 233437, 63402433)),
+                  1_000_000_000_000),
+            841: (((73, 841, 1453, 54517, 35381377),), 10_000_000_000_000),
+        }
+        if second in large_prefixes:
+            large_starts, large_factor_limit = large_prefixes[second]
+            assert not verifier['verify_prefixes'](
+                large_starts, residual, primes_below, factor_counts, 1_500_000,
+                segment_limit=segment_limit, factor_limit=large_factor_limit,
+                require_strong=True, minimum_repeated=5,
+            )
+            certified = certified | set(large_starts)
         open_prefixes = verifier['verify_prefixes'](
             [(73, second)], residual, primes_below, factor_counts, 1_500_000,
             segment_limit=segment_limit, factor_limit=factor_limit,

@@ -26,7 +26,7 @@ SEGMENTED_EXCLUSIONS = (
 )
 LARGE_SEGMENT_EXCLUSIONS = ((67, 1873), (67, 1933), (67, 2017), (73, 1321), (73, 1381), (73, 1453))
 FIVE_REPEAT_EXCLUSIONS = ((67, 1531), (67, 1597), (67, 1621), (67, 1627), (67, 1657), (67, 1681), (67, 1723),
-                          (67, 1753), (67, 1801), (73, 787), (73, 967), (73, 1051),
+                          (67, 1753), (67, 1801), (73, 691), (73, 787), (73, 967), (73, 1051),
                           (73, 1213), (73, 1237), (73, 1297))
 FIVE_REPEAT_BATCHES = (
     (FIVE_REPEAT_EXCLUSIONS, 100_000_000),
@@ -237,11 +237,12 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
         known_part = (value - 1) // remainder
         if known_part * known_part <= value:
             return False
-        # A Pocklington witness forces every prime divisor of value to
-        # be 1 modulo known_part. The latter exceeds sqrt(value).
-        return any(pow(base, value - 1, value) == 1 and
-                   all(gcd(pow(base, (value - 1) // prime, value) - 1, value) == 1 for prime in divisors)
-                   for base in range(2, 20))
+        # A Pocklington witness for each prime in known_part forces
+        # every prime divisor of value to be 1 modulo known_part.
+        witnesses = [base for base in range(2, 20) if pow(base, value - 1, value) == 1]
+        return all(any(gcd(pow(base, (value - 1) // prime, value) - 1, value) == 1
+                       for base in witnesses)
+                   for prime in divisors)
 
     def capped_atoms(value, required, used, count, repeated_only):
         """Check exact candidates beyond the factorisation cap using their support."""
@@ -629,8 +630,9 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
         used = {}
         supplied = {p: 1 for p in MINIMUM_EXPONENTS}
         for value in prefix:
-            atom = by_value[value]
-            if atom.base in used or atom.cost > width:
+            assert value <= factor_limit, (prefix, value, factor_limit)
+            atom = by_value.get(value) if value <= limit else admissible_large_atom(value)
+            if atom is None or atom.base in used or atom.cost > width:
                 return False, visited, ()
             extended = extend(atom, used, supplied)
             if extended is None:
@@ -688,10 +690,13 @@ def main():
                 residual["check_fifth_base_after_67"](pure["could_be_prime"], factor_counts)
             if (73, 1297) in strengthened:
                 residual["check_fifth_base_after_73_1297"](pure["could_be_prime"], factor_counts)
-            if (73, 967) in strengthened:
-                fifth_after_967 = run_path(str(directory / "erdos1052-residual-4033-fifth-73-967.py"))
-                fifth_after_967["verify"]()
-            other_73 = [second for first, second in strengthened if first == 73 and second not in (967, 1297)]
+            standalone_seconds = (691, 967)
+            for second in standalone_seconds:
+                if (73, second) in strengthened:
+                    fifth = run_path(str(directory / f"erdos1052-residual-4033-fifth-73-{second}.py"))
+                    fifth["verify"]()
+            other_73 = [second for first, second in strengthened
+                        if first == 73 and second not in (*standalone_seconds, 1297)]
             if other_73:
                 fifth_after_73 = run_path(str(directory / "erdos1052-residual-4033-fifth-73.py"))
                 fifth_after_73["verify"](tuple(other_73))
