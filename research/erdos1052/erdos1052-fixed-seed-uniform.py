@@ -128,27 +128,37 @@ def verify():
     assert history[144] == history[324]
     assert max(map(len, history)) == 89
 
-    def reject_at(position):
-        assert not any(
+    def has_accepting_suffix(position):
+        return any(
             accepts_suffix(left, right, carry, suffix)
             for left, right, carry, _, suffix in history[position]
         )
 
     # The constant block has length b - 3 - SUFFIX_BITS = b - 43.
     for b in (64, 128, 256):
-        reject_at(b - 3 - SUFFIX_BITS)
+        assert not has_accepting_suffix(b - 3 - SUFFIX_BITS)
+
+    cycle_start, period = 144, 180
+
+    def cycle_position(b):
+        return cycle_start + (b - 3 - SUFFIX_BITS - cycle_start) % period
 
     # Modulo 180, powers of two from exponent 2 onward cycle every 12.
-    assert 180 == 4 * 45 and pow(2, 12, 45) == 1
-    positions = [
-        144 + ((1 << exponent) - 3 - SUFFIX_BITS - 144) % 180
-        for exponent in range(9, 21)
-    ]
+    assert period == 4 * 45 and pow(2, 12, 45) == 1
+    positions = [cycle_position(1 << exponent) for exponent in range(9, 21)]
     assert positions == [289, 261, 205, 273, 229, 321, 145, 153, 169, 201, 265, 213]
-    for position in positions:
-        reject_at(position)
+    assert not any(has_accepting_suffix(position) for position in positions)
 
+    surviving_residues = [
+        residue for residue in range(period)
+        if has_accepting_suffix(cycle_position(residue))
+    ]
+    assert surviving_residues == [0, 178, 179]
+    assert {residue % 45 for residue in surviving_residues}.isdisjoint(
+        pow(2, exponent, 45) for exponent in range(12)
+    )
     print("Every power-of-two b >= 64 rejected; reachable-set period 180.")
+    print("For b >= 187, surviving b modulo 180:", surviving_residues)
 
 
 if __name__ == "__main__":

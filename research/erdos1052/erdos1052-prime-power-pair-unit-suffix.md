@@ -149,3 +149,45 @@ the first \(q-1\) powers of \(2\bmod q\).
 This rules out fixed nonunit residue classes of \(\ell\)
 for a growing pair layer. It does not bound \(\ell\) in
 the common residue class \(1\bmod53558505\).
+
+## A short arm in a prime-power pair
+
+In the prime-power layer case, one of the two total costs
+eventually satisfies
+\[
+  \min(S_P,S_Q)<2B+C,
+\]
+where \(C=38\) suffices for arbitrary odd prime anchors, and
+\(C=34\) suffices if both original anchors exceed \(41\).
+
+For masks at a reverse precision that grows with \(B\), reroot
+each path at its last prime at most \(41\) if its original
+anchor is at most \(41\). All later vertices exceed \(41\).
+This loses at most four units of total cost: a nonempty
+prefix of cost \(s\) from \(x\ge3\) has endpoint greater
+than \(2^s(x-1)\), and a prefix ending at most \(41\) thus
+has \(s\le4\). Leave paths with larger anchors alone. At a
+precision at most the rerooted total cost, every shift marker
+corresponds to a vertex strictly above its anchor, so all
+markers used by the masks have primes above \(41\).
+
+If both rerooted path costs were at least \(2B+34\)
+along an unbounded subsequence, the product identity would
+give the shift congruence with multiplier \(2^B+1\) through
+that precision. The preceding unit-suffix result gives
+\(B-3\) initial ones on each arm. The
+[uniform residue certificate](erdos1052-fixed-seed-uniform.md#residue-coverage-for-a-variable-binary-exponent)
+would then require \(B\equiv0,178,179\bmod180\), so
+\(B\bmod45\) would be \(0,43\) or \(44\). But the full-order
+primes \(11\) and \(19\) give \(\ell\equiv1\bmod45\),
+hence \(B=b\ell^{j-1}\equiv b\bmod45\). No power of two
+has residue \(0,43\) or \(44\bmod45\), as the period
+divides \(12\). This contradiction proves the short-arm bound.
+
+In fact the constant can be taken as \(34\) for the rerooted
+paths. Either way, \(\log_2 P+\log_2 Q=B(\ell-1)+o(1)\)
+and \(\log_2 P_i=S_i+O(1)\) for fixed anchors. Thus the
+two costs are asymptotically unbalanced in such a family:
+the shorter exceeds \(B\) by a quantity tending to infinity
+yet is less than \(2B+O(1)\), whereas the longer is
+\(B(\ell-1)-S_{\min}+O(1)\). The shorter-arm interval remains open.

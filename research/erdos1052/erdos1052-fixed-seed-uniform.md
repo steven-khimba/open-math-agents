@@ -157,3 +157,23 @@ in the certificate are
 Each gives zero accepting tagged states after the
 40-bit suffix. This contradicts the existence of the
 shift pair and proves finiteness for every fixed \(D\).
+
+
+## Residue coverage for a variable binary exponent
+
+The same certificate tests all \(180\) positions in the cycle.
+When the binary scaling parameter is an arbitrary integer \(B\)
+and \(B-43\ge144\), the only classes admitting any shift prefix
+through \(2B+34\) bits are
+\[
+B\equiv0,\ 178,\ 179\pmod{180}.
+\]
+This test requires the two shifts to begin with \(B-3\) ones
+and the exact product congruence with odd multiplier \(2^B+1\)
+through all \(2B+34\) bits. A rejected residue class therefore
+gives an obstruction only when both path costs supply that
+precision and all prime vertices used by the residue masks
+exceed the auxiliary primes. See the
+[two-root prime-power layer](erdos1052-prime-power-pair-unit-suffix.md#a-short-arm-in-a-prime-power-pair)
+application, which reroots past finitely many small vertices
+when applying these masks to growing \(B\).
