@@ -309,7 +309,66 @@ forests because successors decrease strictly, and each
 fixed \(D\) has finitely many
 [residual configurations](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite).
 
-## The budget for the terminal transfer sites
+## Dividing out the shortest path to a first transfer site
+
+The path division also applies when transfer sites lie in
+different binary trees. Let \(L\) now be the minimum cost of
+a path from a binary root to its first simple transfer site,
+including the cost of that site. Put \(b=B-L\), \(A=a-L\)
+and \(D_*=D/D_0\) as before. If \(D_*>1\), then the
+same estimate (2) holds with these definitions, with no
+restriction on the number of binary roots.
+
+To see this, formally replace each transfer multiplier
+\(A_v>1\) by a variable \(X_v\). Retain exactly the ancestors
+of these sites and the sites themselves. Fold all other pure
+subtrees into their parent's multiplier or the origin. At
+each retained vertex the formal expansion is
+\[
+ F_v=K_v X_v\prod_c F_c-1,
+\]
+where \(X_v=1\) at an uncharged vertex and \(K_v\ge2\)
+is its dyadic multiplier times its pure child roots.
+Every retained leaf is a transfer site. With
+\(N_v=1+\lVert F_v\rVert_1\) for coefficient norm
+\(\lVert\cdot\rVert_1\), at a nonleaf
+\(N_v\le K_v\prod_c N_c\), since the extra products in
+\(\prod_c(1+\lVert F_c\rVert_1)\) have sum at least one.
+At a leaf \(N_v\le 2K_v\). The product of the \(K_v\) and
+the folded pure origin roots is at most \(2^B\), by
+pure-subtree cancellation. Thus the whole expansion before
+the factor \(D_0\) has norm at most \(2^{B+\ell}\), where
+\(\ell\) counts the terminal transfer sites.
+
+Each nonconstant monomial chooses the dyadic multipliers on
+the path to at least one first transfer site, so its
+coefficient is divisible by \(2^L\). The shortest such
+path contains only one transfer site, so
+\(\ell\le m\le b+1\). If its formal constant term is
+\(c_{\varnothing}\), divide the seed identity by \(2^L\):
+\[
+ 2^A=D_0\sum_{M>1} c_M M + C,\qquad
+ C=(D_0c_{\varnothing}-1)/2^L\in\mathbb Z .
+\]
+Here \(M\mid D_*\) ranges over grouped positive odd values
+of the nonconstant monomials. The norm bound gives
+\(\sum_{M>1}|c_M|+|C|/D_0\le 2^{O(b+1)}\).
+There are at most \(H-1\) such monomials because the
+formal constant is included in the chain count of \(H\).
+
+For \(D_0>1\), compare partial sums of the nonconstant
+terms with the target \(2^A/D_0\). Every error is nonzero
+by divisibility. For the final comparison use \(M=1\)
+as the next monomial to bound the correction. The height
+and tail estimates in (2) apply unchanged, using the
+complementary divisors of \(D_*\), and the last bound is
+for \(R=\log D_*\). For \(D_0=1\), include the
+constant at monomial 1 and take a minimal vanishing
+subcollection with \(-2^A\). The selected monomials have
+gcd 1 and the same bounds apply. Both cases use at most
+\(H-1\) recurrence steps and prove (2).
+
+## Counting disjoint subtrees at terminal transfer sites
 
 Let \(\ell>0\) again count the simple vertices with \(A_v>1\)
 and no proper descendant with that property, and put \(s=|S|\).
@@ -395,3 +454,38 @@ The [single-prime proof](erdos1052-prime-power-binary-cost.md)
 uses exponent gaps directly. The complementary-divisor
 estimate supplies the height bound when the odd terms
 use several primes and need not be nested by divisibility.
+
+### Concentrated transfer into fixed primes
+
+In a repeated group at a fixed base \(p\), choose factors
+of the simple multipliers at at most \(k\) sites. Suppose
+these chosen factors are supported on a fixed set \(S\).
+Let \(D_*\) be their product and \(M=D/D_*\) the product of
+all other transfer factors, including direct factors.
+If \(H\) is the corresponding chain product, then
+\[
+ e\ll_{p,S}(B+1+\log M)
+       \bigl(K_{p,S}(1+\log e)\bigr)^H,\qquad H\le2^k.
+\]
+The primes in \(M\) can vary. For bounded \(k\), writing
+\(b=B+1+\log M\) gives \(e\ll_{p,S,k} b(1+\log b)^{2^k}\).
+
+Indeed, expand the successor product and group by the
+chosen monomials only. An ungrouped coefficient is a
+power of two times a divisor of \(M\), of absolute value
+at most \(2^B M\). There are at most \(2^B\) raw terms.
+Thus the sum of absolute grouped coefficients, after
+including the subtracted constant, has logarithm \(O(b)\).
+All raw expansion terms are even. A minimal zero sum
+containing \(-p^e\) includes the only other odd term \(-1\),
+so the coefficient at monomial 1 is odd and survives.
+If \(e=O_p(b)\) the assertion is immediate. Otherwise
+\(\log D_* \asymp_p e\), using the group's abundance
+between 1 and 2, and \(\log D_*\le e\log p+\log 2\).
+The complementary-divisor recurrence above starts at
+\(R_1=O(b)\) and now has variable height \(O(b+|S|R_i)\),
+with all logarithmic coefficients \(O_p(e)\).
+It takes at most \(H\) steps to reach the monomial 1.
+The explicit bound in \(b\) follows by inverting
+\(e/(1+\log e)^{2^k}\ll_{p,S,k}b\), an eventually
+increasing function of \(e\).
