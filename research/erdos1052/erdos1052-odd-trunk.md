@@ -1,0 +1,112 @@
+# A 2-adic bound on pure unary trunks at a repeated origin
+
+Fix an odd prime \(p\) and a finite set \(S\) of odd primes.
+Suppose the repeated component \(p^e\) has exactly one simple
+root \(z\) in its
+[compressed supplier group](erdos1052-compressed-suppliers.md).
+Write
+\[
+  p^e+1=Kz,\qquad K=2^{b_0}D_0,\qquad b_0=v_2(p^e+1),
+\]
+where the direct odd factor \(D_0\) is supported on \(S\).
+Assume the path from an odd prime \(x\) up to \(z\) is pure
+and unary. This means each node on the path strictly above
+\(x\) has just the preceding node as its simple child and
+spends no odd transfer. The structure and transfer below
+\(x\) are unrestricted.
+
+If every step on this path has dyadic cost one, its length
+\(L\) satisfies \(L=O_{p,S}((\log(3e))^2)\). More generally,
+if \(r\) steps have cost greater than one, the total dyadic
+cost \(s\) on the path satisfies
+\[
+  s\le \bigl(C_{p,S}\log(3e)\bigr)^{2r+2}.
+\]
+Consequently a cost of at least \(e^\delta\), for fixed
+\(\delta>0\), requires \(r\gg_{p,S,\delta}\log e/\log\log e\)
+for sufficiently large \(e\).
+
+## The unit-cost path
+
+The first estimate is the bound \(K\ll_{p,S}e\). At any
+\(q\in S\) dividing \(p^e+1\), the least positive \(d\) with
+\(p^d\equiv-1\bmod q\) is half the order of \(p\bmod q\).
+Then \(d\mid e\), the quotient \(e/d\) is odd, and \(q\nmid d\).
+Lifting at \(q\) shows
+\[
+  v_q(p^e+1)=v_q(p^d+1)+v_q(e).
+\]
+The product of the \(q\)-parts of \(e\) over \(q\in S\) divides
+\(e\), so \(D_0\ll_{p,S}e\). The source cost \(b_0\) is one
+when \(e\) is even and is \(v_2(p+1)\) when \(e\) is odd.
+
+When all steps have cost one, the map \(y\mapsto2y-1\)
+gives \(z=1+2^L(x-1)\). Hence
+\[
+  p^e-(K-1)=K\,2^L(x-1)>0 .
+\]
+This difference has 2-adic valuation at least \(b_0+L\).
+
+Theorem 1 of
+[Yu, *p-adic logarithmic forms and group varieties II*](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/89/4/110761/p-adic-logarithmic-forms-and-group-varieties-ii)
+applied with the two bases \(p\) and an odd integer \(U\)
+gives
+\[
+  v_2(p^e/U-1)\ll_p (1+\log|U|)\log(3e),
+  \qquad U\ne p^e.
+\]
+Use the field \(\mathbb Q(\zeta_3)\), which contains the
+required primitive cube root of unity for the prime 2.
+The prime above 2 is unramified, so its ideal valuation on
+rationals agrees with \(v_2\). Both bases are units at that
+prime. For \(U=\pm1\), lifting the exponent also gives the
+displayed estimate directly. The height of the integer \(U\)
+is \(\log|U|\), and
+the exponent coefficients are \(e\) and \(-1\). These
+hypotheses also allow \(U<0\).
+
+Taking \(U=K-1\), which is odd and has height \(O_{p,S}(\log(3e))\),
+proves the unit-cost bound.
+
+## A bounded number of nonunit steps
+
+Order the step costs \(b_j\ge1\) from \(x\) up to \(z\).
+Let \(t_j=\sum_{k>j}b_k\) and \(s=\sum_j b_j\).
+After shifting each prime by 1, composition of the steps gives
+\[
+  z=1+2^s(x-1)+
+     \sum_{j:\,b_j>1}\bigl(2^{t_j+b_j}-2^{t_j+1}\bigr).
+\]
+Keep the signed terms of exponent less than \(s\), combining
+terms with equal exponents and removing zero coefficients.
+Write the result as \(\sum_{i=1}^{m} c_i2^{u_i}\), where
+\(1\le u_1<\cdots<u_m<s\) and \(m\le2r\). The exponents of
+the positive terms are distinct before grouping, and so are
+the exponents of the negative terms. Thus \(|c_i|\le1\).
+Set \(u_0=0\) and \(u_{m+1}=s\).
+
+For \(0\le i\le m\), put
+\[
+  U_i=K\left(1+\sum_{j=1}^i c_j2^{u_j}\right)-1.
+\]
+The integer \(U_i\) is odd and may be negative. A prefix of the
+sorted exponents cannot retain the positive term of a pair
+without retaining its lower negative term. Each remaining pair
+therefore contributes either its positive difference, its
+positive term alone, or zero. The top term \(2^s(x-1)\)
+also remains. It follows that \(p^e-U_i>0\) and
+\[
+  v_2(p^e-U_i)\ge b_0+u_{i+1}.
+\]
+The height of \(U_i\) satisfies
+\(1+\log|U_i|\ll_{p,S}\log(3e)+u_i\).
+Applying Yu's bound with \(U_i\) gives
+\[
+  u_{i+1}\ll_{p,S}
+       \bigl(\log(3e)+u_i\bigr)\log(3e).
+\]
+Iterate from \(u_0=0\) through \(u_{m+1}=s\) to obtain the
+claimed exponent \(2r+2\). This estimate concerns the pure
+unary path above \(x\). Side branches or multiple roots at
+the repeated origin introduce additional factors in the exact
+successor equation.
