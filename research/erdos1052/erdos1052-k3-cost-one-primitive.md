@@ -61,8 +61,4 @@ a quadratic nonresidue and forces that order to have 2-adic valuation
 Finally, `5^3+1=2*3^2*7`, `7+1=2^3`, and `3^2+1=2*5`.
 The deficits give `T=25`; costs sum to 5 and
 `(126/125)(8/7)(10/9)=32/25`.  Thus this branch reduces to the exact
-transfer-25 ledger.  The existing transfer-25 certificates prove
-finiteness only under restrictions on the binary forest (for example,
-at most two unary seed arms, or at most three unary seed arms in the
-corresponding charged result).  They do not globally exclude transfer
-25, so a separate unrestricted binary argument is still required.
+transfer-25 ledger.  The [binary completion argument](erdos1052-transfer-25-residual-ledger.md), using the existing unrestricted split-layer certificate, excludes this particular ledger.  Consequently no actual unitary perfect number occurs in the three-row, cost-one primitive-supplier branch.  This does not exclude transfer 25 with other residual ledgers.
