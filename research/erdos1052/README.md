@@ -23,7 +23,7 @@ The [problem remains open](https://lefttosolve.com/p/Erdos1052.erdos_1052).
 - An independent [joint two-layer certificate](erdos1052-r257-binary-transfer.md#a-joint-check-for-two-repeated-seed-layers) excludes the transfers through 15,002 when the exponent of 257 is not a power of two.
 - At fixed transfer, [a bound on vertices outside a path in each prime-index layer](erdos1052-r257-binary-transfer.md#prime-index-layers-with-bounded-branching-off-a-path) gives an effective bound on the exponent of 2.
 - At bounded layer return, [the two-terminal case](erdos1052-r257-binary-transfer.md#both-terminals-are-bounded-at-fixed-layer-return) has effectively bounded terminal primes. The modular checks force at least eleven return units near two disjoint roots and at least seven near a merge when both arms are long enough.
-- With at most two binary terminals, [prime transfers and powers of 3 through 19,683](erdos1052-one-terminal-chain.md#large-exponents-at-fixed-transfer-with-two-binary-terminals) give finite sets for each fixed transfer. The latter proof reduces to disjoint paths at an odd prime exponent and uses a paired-prefix certificate.
+- With at most two binary terminals, [prime transfers and powers of 3 through \(3^{1000}\)](erdos1052-one-terminal-chain.md#large-exponents-at-fixed-transfer-with-two-binary-terminals) give finite sets for each fixed transfer. The latter proof reduces to disjoint paths at an odd prime exponent and uses an exact search with real abundance bounds.
 - For a [sole repeated Fermat prime](erdos1052-r257-binary-transfer.md#ordinary-children-in-the-squarefree-seed-layers), every nontrivial squarefree divisor layer consumes a separate dyadic budget. In the sole-257 branch a [finiteness criterion](erdos1052-r257-binary-transfer.md#a-finiteness-criterion-from-the-primitive-successors) applies when there are boundedly many prime factors of \(a/8\) and its top layer, and the odd factors of all top-layer successors come from a fixed finite set.
 - The [exact layer rounding identity](erdos1052-r257-binary-transfer.md#exact-rounding-across-the-binary-seed-layers) forces at least 177 units of indirect 257-transfer into one cyclotomic layer. An independent [terminal-path bound](erdos1052-r257-binary-transfer.md#exclusion-of-transfer-exponent-889) excludes transfer exponent 889 across all three prefixes.
 - The [shifted-root bounds](erdos1052-shifted-root-suppliers.md) limit every individual return valuation and give quadratic exponent bounds when returns are separated into distinct root trees or distinct child subtrees below one branch point.
@@ -50,6 +50,7 @@ python3 erdos1052-fifth-core.py
 python3 erdos1052-two-terminal-cutoff.py
 python3 erdos1052-two-small-repeats.py
 python3 erdos1052-two-core-terminal-cap.py
+python3 erdos1052-two-arm-abundance.py
 python3 erdos1052-small-binary-transfer.py
 python3 erdos1052-r257-binary-transfer.py
 python3 erdos1052-three-v11-terminal-bound.py --limit 1000

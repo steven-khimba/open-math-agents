@@ -544,10 +544,70 @@ boundedly many vertices off the other path, since
 vertices below the cutoff are bounded in number.
 The [modular verifier](erdos1052-prime-two-terminal.cpp)
 excludes all four classes of odd prime exponents
-modulo 12 when this budget is at most eight. Thus
-for every fixed \(D=3^u\) with \(u\le9\) there are
-only finitely many solutions with at most two
-binary terminals.
+modulo 12 when this budget is at most eight. A
+separate real abundance argument covers larger
+transfers.
+
+### Real abundance bounds for the two disjoint paths
+
+List each path upwards from its terminal. If a node
+is \(p\), its parent is at least \(2p-1\). The function
+\(B(p)=(p+1)/(p-1)\) satisfies
+\[
+ \frac{B(p)}{B(2p-1)}=1+\frac1p.
+\]
+Thus a path starting at \(p\) has abundance at most
+\(B(p)\), including all larger nodes on the same path.
+
+The two terminals are distinct primes at least 5.
+If they are a pair other than 5 and 7, their combined
+bound is at most \(8/5\). For the pair 5 and 7, the
+least possible parent of 5 is 19, so its path has
+abundance at most \((6/5)B(19)=4/3\). The first parent
+of 7 is 13 or at least 41, since the only eligible
+forms are \(2^b3^h\cdot7-1\) and 27 is composite.
+If the parent is 13, its own parent is at least 103,
+since 25, 51 and 77 are composite. These bounds give
+the 7 path abundance at most
+\((8/7)(14/13)B(103)=832/663\). It follows that
+\[
+ \frac{3^u}{2^{\lfloor\log_2(3^u)\rfloor}}>\frac{3328}{1989}
+\]
+excludes unbounded families at that fixed transfer.
+This holds for infinitely many \(u\) by density of
+the fractional parts of \(u\log_2 3\).
+
+The [real abundance certificate](erdos1052-two-arm-abundance.py)
+checks the other small transfers by building the two
+paths upwards in increasing prime order. A state has
+current partial abundance \(A<T\), where
+\(T=3^u/2^{\lfloor\log_2(3^u)\rfloor}\). It records
+the highest included node on each started path, the
+last included prime and the remaining budget for the
+3-adic factors. The next node on a started path is
+\(2^b3^h p-1\), where \(p\) is its recorded node.
+An unstarted path uses \(p=1\) for this same rule.
+All candidates have \(b\ge1\), exceed the last prime,
+and pass necessary tests for primality.
+
+Write \(g=T/A-1>0\). If both paths have their next
+node beyond \(H=2+\lfloor8/g\rfloor\), their combined
+tail has abundance at most \(B(H)^2<1+g\). Otherwise
+the verifier enumerates the first new node through
+\(H\). It can prune an extension earlier when the
+product of the upper bounds from the least candidate
+next nodes, multiplied by \(A\), is strictly below
+\(T\). A continuation at or above \(T\) cannot belong
+to the original family, whose abundance is always
+less than \(T\). The finite exhausted search therefore
+gives a positive gap from below: every pruned part
+of the search has an explicit upper bound below
+\(T\), and a path pair that stops at an included
+prefix has that prefix's abundance.
+
+The default replay exhausts \(1\le u\le1000\). For
+each of these transfers, at most two binary terminals
+give only finitely many solutions.
 
 ### The paired-prefix certificate
 
