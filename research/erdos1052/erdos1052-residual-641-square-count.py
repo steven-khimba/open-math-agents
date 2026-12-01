@@ -40,6 +40,36 @@ def finite_gap(width, lower, next_vertices):
     return states
 
 
+def verify_many_repeats(factor):
+    primes = tuple(p for p in range(3, 100, 2) if factor(p) == {p: 1})
+
+    def repeat_upper(number, simple=None, no_square_at=None):
+        floors = [p**2 for p in primes if p not in (simple, no_square_at)]
+        if no_square_at is not None:
+            floors.append(no_square_at ** (4 if no_square_at % 4 == 3 else 3))
+        floors.sort()
+        return (1 + Fraction(1, SEED**2)) * prod(1 + Fraction(1, x) for x in floors[:number])
+
+    # No simple rows is impossible by abundance, regardless of the
+    # count of additional repeated rows (at most eighteen).
+    assert repeat_upper(18) < TARGET
+    maximum = repeat_upper(17)
+    assert 18 < maximum / (TARGET - maximum) < 20
+    candidates = tuple(p for p in primes if p <= 19 and p % 4 == 1)
+    assert candidates == (5, 13, 17)
+    for simple in candidates:
+        target = TARGET / (1 + Fraction(1, simple))
+        if simple == 5:
+            assert 3 in factor(simple + 1)
+            assert target < 1 + Fraction(1, 3**2)
+            assert repeat_upper(17, simple, 3) < target
+        else:
+            for base in (3, 5, 7):
+                assert repeat_upper(17, simple, base) < target
+            assert factor(3**2 + 1)[5] + factor(7**2 + 1)[5] > 2
+    print('The downstream group cannot have seventeen or eighteen further repeated bases.')
+
+
 def verify():
     if not __debug__:
         raise RuntimeError('Run the verifier without Python optimization.')
@@ -77,6 +107,7 @@ def verify():
                 cases += 1
         print(f'{repeated} additional repeats: one lies strictly below {cutoff:,}.')
     assert cases == 1140
+    verify_many_repeats(factor)
 
 
 if __name__ == '__main__':

@@ -115,3 +115,32 @@ at their tested thresholds \(Y\). The thresholds for
  1202,924,695,468,244,59,22,13,9.
 \]
 Thus \(Y=2300\) works without a restriction on \(m\).
+
+## The downstream group needs at least two simple rows
+
+No group of cost 19 and abundance \(2^{19}/641^2\) can consist
+entirely of repeated rows. Bound the compulsory 641 power by
+\(1+641^{-2}\) and the other repeated powers by the factors
+\(1+p^{-2}\) for the first 18 odd primes. Their product is still
+below the required abundance.
+
+In particular, eighteen additional repeated bases are impossible.
+If there were exactly seventeen additional repeated bases, the
+cost budget would leave room for at most one simple row \(x\).
+There must be one, and then all 19 rows have dyadic cost one. Using
+the first 17 odd prime squares as the abundance cap for the
+additional repeated powers gives \(x\le19\). Since \(x\equiv1
+\pmod4\), the only possibilities are 5, 13 and 17.
+
+If \(x=5\), its successor supplies 3. The row at 3 must be repeated,
+and \(3^2\) together with the simple 5 already exceeds the target.
+Dyadic cost one requires its exponent to be even, so the power at 3
+is at least \(3^4\). With that floor and with 5 unavailable as a repeat,
+the 17 largest remaining repeated abundance factors cannot reach
+the target. If \(x=13\) or 17, the same abundance-cap test forces all
+three squares \(3^2,5^2,7^2\): omit any one square, allowing its next
+possible power of dyadic cost one, and the maximum product falls
+short. But \(3^2+1=10\) and \(7^2+1=50\) then supply a total of three
+copies of 5 to the required \(5^2\), a contradiction. This excludes
+seventeen additional repeated bases as well. The arithmetic caps
+are checked in the row-count replay.
