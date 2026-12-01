@@ -7,7 +7,7 @@ Besides 37 and 109, one repeated base is below 15,000
 and another is below \(10^{10}\). It must also have
 at least one simple prime outside the binary closure.
 Its least residual component must be \(67,73\) or \(121\).
-The two replays below verify these restrictions.
+The detailed prefix replays below further restrict it to \(73\).
 
 ## Necessary residual data
 
@@ -161,10 +161,11 @@ after 73, and four after 121. The segmented replay below
 excludes eleven after 67 and six after 73. The
 five-repeated-base bounds below exclude all nine remaining
 possibilities after 67 and also \((73,1297)\),
-\((73,1237)\) and \((73,1213)\). The five-base replay with
+\((73,1237)\), \((73,1213)\), \((73,1051)\) and
+\((73,787)\). The five-base replay with
 a segmented cap of 250 million also excludes \((73,1201)\)
-in 6,959,529 prefix states. Thus the least residual
-component is 73 or 121. There are 20 possibilities after
+in 6,959,529 prefix states. At this stage the least residual
+component is 73 or 121. There are 18 possibilities after
 73, with maximum 1153.
 
 The third-component replay initially leaves 25 triples
@@ -177,8 +178,8 @@ and \((121,157,1753)\) with larger numerical caps. This leaves
 eight triples after 121 before the fourth-component replay.
 The strengthened fourth replay closes every continuation
 of \((121,241)\) and every third component after \((121,157)\)
-except 1093. Across the two surviving first components
-there are 21 two-component prefixes.
+except 1093. The final replay below closes this last branch
+after 121. The 18 two-component prefixes after 73 remain.
 
 The segmented replay extends generic candidate enumeration
 beyond the catalogue using an exact segmented prime sieve
@@ -446,11 +447,29 @@ with eight, its fixed support forces a simple supplier of 109
 whose deletion excludes the case in 11 forest states. The
 nine-base replay excludes it in 110,322 prefix states.
 
-A segmented replay with the eight-base bound excludes all
-simple fourths from 260000 upwards that force one new repeated
-base. The two simple fourths forcing no new repeated base
-are 167017 and 171757. Of the original 862 fourth values,
-567 remain after these checks.
+The [1093 nine-base verifier](erdos1052-residual-4033-ninth-1093.py)
+covers every simple fourth in the interval that forces exactly
+one new repeated base. With exactly eight repeated bases there
+is one further repeated base and one further simple prime.
+Deleting the unknown repeated power and its possible simple
+supplier bounds that repeated base below \(10^8\). Modular
+lifting and the distinct primitive factors of repeated
+suppliers force the remaining simple to supply at least five
+copies of 109, apart from one low-valuation support that is
+checked directly. The resulting abundance intervals exclude
+the generic supports and reduce the fixed supports to nine
+exact exponent splits. The nine-base replay then excludes all
+938 admissible simple fourths forcing one new repeated base,
+including all 842 on the original fourth frontier.
+
+The last fourths are 167017 and 171757, both simple and
+forcing no new repeated base. Their three fixed simple
+vertices, the eight-repeat lower bound, and even parity
+force every vertex to have dyadic cost one. The segmented
+replay with that restriction excludes both in 466,430 and
+123,943 prefix states, respectively. It uses factorisation
+limits of 500 billion and 5 trillion. This closes the whole
+branch starting at 121.
 
 ## A fifth repeated base when the least component is 67
 
@@ -634,5 +653,6 @@ python3 erdos1052-residual-4033-eighth-361.py
 python3 erdos1052-residual-4033-eighth-397.py
 python3 erdos1052-residual-4033-eighth-1201.py
 python3 erdos1052-residual-4033-eighth-1093.py
-python3 erdos1052-residual-4033-1093-support.py --upper-band 260000
+python3 erdos1052-residual-4033-1093-support.py
+python3 erdos1052-residual-4033-ninth-1093.py --replay
 ~~~

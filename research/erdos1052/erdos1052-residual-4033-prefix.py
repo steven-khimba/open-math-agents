@@ -26,7 +26,7 @@ SEGMENTED_EXCLUSIONS = (
 )
 LARGE_SEGMENT_EXCLUSIONS = ((67, 1873), (67, 1933), (67, 2017), (73, 1321), (73, 1381), (73, 1453))
 FIVE_REPEAT_EXCLUSIONS = ((67, 1531), (67, 1597), (67, 1621), (67, 1627), (67, 1657), (67, 1681), (67, 1723),
-                          (67, 1753), (67, 1801), (73, 1213), (73, 1237), (73, 1297))
+                          (67, 1753), (67, 1801), (73, 787), (73, 1051), (73, 1213), (73, 1237), (73, 1297))
 LARGE_FIVE_REPEAT_EXCLUSIONS = ((73, 1201),)
 SEGMENTED_EXCLUSIONS_AFTER_121 = (
     (121, 157, 1297), (121, 157, 1381), (121, 157, 1453), (121, 157, 1657), (121, 157, 1681),
@@ -154,7 +154,8 @@ def smooth_choices(bases, low, high, width):
 
 
 def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix_length=None, *,
-                    segment_limit=None, factor_limit=FACTOR_LIMIT, require_strong=False, minimum_repeated=4):
+                    segment_limit=None, factor_limit=FACTOR_LIMIT, require_strong=False, minimum_repeated=4,
+                    unit_cost_only=False):
     """Replay closures from individual starts or fixed increasing prefixes."""
     avoids_reserved, twos = residual["avoids_reserved"], residual["twos"]
     target, cost = residual["TARGET"], residual["COST"]
@@ -184,7 +185,8 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
 
     def allows_atom(value):
         # A strongly connected graph has no vertex with a purely dyadic successor.
-        return value % 2 == 1 and avoids_reserved(value) and (not require_strong or bool(value & (value + 1)))
+        return (value % 2 == 1 and (not unit_cost_only or value % 4 == 1)
+                and avoids_reserved(value) and (not require_strong or bool(value & (value + 1))))
 
     def component(value, base, exponent):
         return Component(value, base, exponent, twos(value + 1))
@@ -316,7 +318,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
             return tuple(start + offset for offset in range(1 - start % 2, length, 2)
                          if marked[offset] and start + offset > 2)
 
-        def segment_atoms(low, high):
+        def segment_atoms(low, high, repeated_only):
             def primes():
                 start = low // SEGMENT_SIZE * SEGMENT_SIZE
                 for block in range(start, high + 1, SEGMENT_SIZE):
@@ -342,7 +344,8 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
                     value *= prime
                     exponent += 1
             key = lambda atom: atom.value
-            yield from merge(primes(), sorted(powers, key=key), key=key)
+            simple = () if repeated_only else primes()
+            yield from merge(simple, sorted(powers, key=key), key=key)
 
     @cache
     def admissible_large_atom(value):
@@ -447,6 +450,10 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
             gap = remaining - 1
             low = max(last + 2, (gap.denominator + gap.numerator - 1) // gap.numerator)
             cost_one = segment_limit is not None and maximum_cost == 1
+            # Every missing mandatory seed is also a repeated base.
+            # If they fill the remaining slots with the other repeats,
+            # simple primes cannot contribute to a completion.
+            repeated_only = repeats + missing_seeds == count
 
             def enough_abundance(first):
                 # If A is the remaining product, then 1 - 1/A <= sum 1/(w+1).
@@ -510,15 +517,18 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
                     high = tighten_high(cut, min(high, segment_limit))
                 else:
                     high = min(high, limit)
-                start = bisect_left(values, low)
-                end = bisect_right(values, min(high, limit))
-                candidates = atoms[start:end]
+                catalogue, keys = (repeated_atoms, repeated_values) if repeated_only else (atoms, values)
+                start = bisect_left(keys, low)
+                end = bisect_right(keys, min(high, limit))
+                candidates = catalogue[start:end]
                 if high >= cut:
-                    candidates = chain(candidates, segment_atoms(cut, high))
+                    candidates = chain(candidates, segment_atoms(cut, high, repeated_only))
 
             for atom in candidates:
                 if atom is None:
                     return True  # A potentially admissible value exceeded the factorisation limit.
+                if repeated_only and atom.exponent == 1:
+                    continue
                 if atom.cost > maximum_cost or atom.base in used:
                     continue
                 if atom.exponent < required.get(atom.base, 1):
