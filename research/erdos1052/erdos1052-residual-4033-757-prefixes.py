@@ -80,6 +80,17 @@ def verify_two_slot_prefix(prefix, residual, factor_counts, primes_below, could_
     assert target.numerator % 3 == ((-1)**len(prefix) * target.denominator) % 3 != 0
     full_support_cap = prod(abundance(least_power(p, e, low, unit_cost=False))
                             for p, e in required.items())
+    if full_support_cap >= target:
+        minima = []
+        for p, exponent in required.items():
+            value = least_power(p, exponent, low, unit_cost=False)
+            # With no optional atom, every successor must be supported
+            # on known bases. Above this cutoff use the abundance cap
+            # without a successor check.
+            while value < 10**15 and factor_counts(value + 1).keys() - known - {2}:
+                value = least_power(p, valuation(value, p) + 1, low, unit_cost=False)
+            minima.append(value)
+        full_support_cap = prod(map(abundance, minima))
     assert full_support_cap < target, (prefix, 'no optional atoms')
 
     # Each new successor base requires a distinct slot. Test the lowest
@@ -212,7 +223,7 @@ def main():
     residual['verify_extra_successors'](factor_counts)
     assert factor_counts(109**4 + 1) == {2: 1, 41: 1, 1721441: 1}
     exclusions = {
-        757: frozenset((73, 757, 1753, fourth) for fourth in (232597, 232633)),
+        757: frozenset((73, 757, 1753, fourth) for fourth in (232597, 232633, 232753, 232801, 233173)),
         733: frozenset(((73, 733, 1933, 70501, 109528213),)),
     }
     for certified in exclusions.values():
@@ -228,10 +239,16 @@ def main():
         verifier['verify_strong_connectivity'](residual)
         fifth = run_path(str(directory / 'erdos1052-residual-4033-fifth-73.py'))
         fifth['verify']((second,))
+        certified = exclusions[second]
+        if second == 757:
+            three_slot = run_path(str(directory / 'erdos1052-residual-4033-232681.py'))
+            for fourth in (232681, 232741, 233161):
+                three_slot['verify'](fourth)
+                certified = certified | {(73, 757, 1753, fourth)}
         open_prefixes = verifier['verify_prefixes'](
             [(73, second)], residual, primes_below, factor_counts, 1_500_000,
             segment_limit=300_000_000, factor_limit=factor_limit,
-            require_strong=True, minimum_repeated=5, certified_exclusions=exclusions[second],
+            require_strong=True, minimum_repeated=5, certified_exclusions=certified,
         )
         print(f'Remaining open starts: {tuple(open_prefixes)}')
 
