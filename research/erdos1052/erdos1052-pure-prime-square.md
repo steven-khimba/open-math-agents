@@ -437,6 +437,38 @@ If its next edge has cost \(u\), the tail in units of
 \((2^{-K},2^{1-K})\), so \(u=K\). Its cost is exactly the offset of the
 second terminal.
 
+### A terminal count using the forest constant
+
+The same argument also gives
+\[
+ B(f-L-1)>
+ \frac{L-1}{2}\bigl(H+\log_2(L-1)\bigr)+\log_2(1-2^{-B}).
+\]
+In particular a layer at the terminal cap \(L=f-2\)
+must spend at least this much of its reduced exponent
+\(B\) on the other \(L-1\) terminals.
+
+The forest constant satisfies \(Q(0)\equiv1\pmod{x}\)
+and \(\lvert Q(0)\rvert>1\). The compulsory vertex at
+scale 2 has constant \(-3\), and the absolute constant
+of an ancestor is at least the product of those of
+its children, by the recurrence and the signs of the
+constants. Thus \(\lvert Q(0)\rvert\ge x-1\).
+
+The compulsory vertex at scale \(H\) has the real zero
+\(1-2^{-H}\). Every ancestor has value \(-1\) at a
+child's real zero and positive value at 1, so the root
+polynomial of that tree has a real zero at least
+\(1-2^{-H}\). The other \(L-1\) zeros have sum of squared
+moduli less than \(2^{-H}\), since \(|z|^2<\operatorname{Re}z\)
+and \(\alpha<1\). The geometric mean bound and the
+leading coefficient of \(Q\) therefore give
+\[
+ x-1\le |Q(0)|<
+ x^{f-L}\left(\frac{2^{-H}}{L-1}\right)^{(L-1)/2}.
+\]
+Taking base-2 logarithms proves the inequality.
+
 ### Exactly two terminal stems
 
 Suppose a pure negative layer has exactly two terminals.
