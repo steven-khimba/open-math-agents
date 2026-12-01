@@ -4,7 +4,7 @@
 
 The strongest newly merged Lean result is a genuine one-path finiteness theorem for a **fixed rational reciprocal product**, not a complete fixed-transfer theorem and not a solution of Erdős 1052. A second merged proof constructs an unconditional completely additive Pratt-tree weight. Together they isolate useful structural work—bound the number of roots and rule out two arbitrarily long disjoint binary chains—but an additional abundance bridge is still required because the binary abundance occurring in the transfer problem varies with the exponent.
 
-No cross-problem commit in the audited interval supplied a new primitive-divisor, multiplicative-order, Zsigmondy, Matveev, Mateev, Bugeaud–Laurent, or comparable theorem that closes that gap.
+No cross-problem commit whose theorem diff was reviewed supplied a new primitive-divisor, multiplicative-order, Zsigmondy, Matveev, Mateev, Bugeaud–Laurent, or comparable theorem that closes that gap. The bulk-sync and moving-snapshot limitations are detailed below.
 
 ## Audit interval and coverage
 
@@ -15,6 +15,10 @@ No cross-problem commit in the audited interval supplied a new primitive-divisor
 - **441/441 exact Erdős 1052 commits** were fetched with their diffs; zero fetch errors.
 - **565/565 other Erdős commits** were fetched with their diffs; zero fetch errors.
 - A separate `google-deepmind/formal-conjectures` default-branch scan fetched the latest 100 commits, whose range extended back to 2026-11-28. This fully covered all **25 commits** in the requested interval, including **9 commits touching 11 Erdős problem files**. None contained a transferable 1052 arithmetic lemma; they were proof-link, problem-entry, or unrelated results.
+
+A second, subject-independent audit completed after a blob-filtered shallow fetch of the same repository. On the fetched `origin/main` snapshot there were **2,934 reachable commits** whose committer timestamps lay in the exact interval. Of these, **1,929** had subjects containing none of ASCII `Erdos`, lowercase `erdos`, or accented `Erdős`. Every one of those 1,929 commits was compared with its **first parent** for changed paths matching `Erdos*`/`erdos-*`: **9** touched such paths and **2** touched Erdős 1052 paths. One of the two was a genuine hidden 1052 proof (`80aac69...`, documented below); the other was a large upstream-sync merge (`ddffd856...`, discussed under limitations). The shallow 5,000-commit history reached back to commit `01494810...` at `2026-11-30T18:26:23Z`, safely before the lower endpoint of the requested interval.
+
+An earlier live REST inventory, taken while the branch history was moving, returned **2,952 unique in-window commits**, 18 more than the later fetched `origin/main` snapshot. The earlier 2,952-SHA set was not retained as a standalone artefact, so those 18 identities cannot now be reconstructed by subtracting the later set. They are therefore **not** claimed as individually changed-path-audited. The authoritative exhaustive statement in this report is for the later 2,934-commit reachable `origin/main` snapshot; the separate 1,006 title-matched diffs were all fetched at search time.
 
 The three key open-math-agents commits below have equal Git author and committer timestamps according to GitHub's commit API. The time filter itself was applied to committer/default-branch indexing.
 
@@ -120,6 +124,26 @@ private lemma shifted_power_congruence {b e q : ℕ} (hq : q.Prime)
 
 It is proved using existing Mathlib machinery (`Nat.pow_pow_add_primeFactors_one_lt`) and then used inside a conditional reduction. It is directly relevant to dyadic congruence layers, but because it is private it would need to be reproved or extracted for reuse.
 
+## 4. Hidden generic-title 1052 proof: divisibility by 3
+
+- Commit: [`80aac69de78b571bb3e606dbbf29fcd8d536fd3e`](https://github.com/lefttosolve2/open-math-agents/commit/80aac69de78b571bb3e606dbbf29fcd8d536fd3e)
+- Subject: `Prove when 1 + p^e is divisible by 3. (#119683)`
+- Author time: `2026-12-01T07:28:40Z`
+- Committer time: `2026-12-01T07:28:40Z`
+- Added proof file: [`proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H1.R2.H3.R3.H1.lean`](https://github.com/lefttosolve2/open-math-agents/blob/80aac69de78b571bb3e606dbbf29fcd8d536fd3e/proofs/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H1.R2.H3.R3.H1.lean)
+
+Its public theorem `OMA.solution` proves the reduction hypothesis `H1`:
+
+```lean
+∀ p e : ℕ,
+  (p % 3 = 2 ∧ Odd e → 3 ∣ 1 + p ^ e) ∧
+  ((p % 3 = 1 ∨ (p % 3 = 2 ∧ Even e)) → ¬ 3 ∣ 1 + p ^ e)
+```
+
+The proof uses `ZMod 3`. It is a useful exact three-adic ledger fact, but elementary and does not address the fixed-transfer/forest gap.
+
+This is a proof of **H1 only**, not the parent reduction. The parent file defines `main : H1 → H2 → H3 → H4 → ...`; its comment labels H1, H2 and H3 “proved” and H4 open, but the exact sibling tree on the audited snapshot contains proof files only for H1 and H2, not H3. H2 predates this interval. Therefore this audit treats H1 as machine-proved by `80aac69...`, does not infer a merged proof of H3 from the comment alone, and does not treat the conditional parent `main` as solved.
+
 ## Cross-problem findings
 
 The full 565-commit non-1052 diff scan found no recent cross-problem theorem that materially advances the general-transfer gap. The nearest utilities were standard p-adic subtraction/factorial lemmas in Erdős 396 proofs, such as a valuation comparison under `p^L ∣ n+1`; they do not supply root bounds, disjoint-chain bounds, exact forest cancellation, or a new primitive-divisor theorem. They are therefore not promoted as a strategic dependency.
@@ -128,10 +152,11 @@ The `formal-conjectures` Erdős commits in-window concerned problems 44, 148, 16
 
 ## Important limitations
 
-1. **Commit-name scope.** The 1,006 open-math-agents commits are exhaustive for default-branch commits in the exact interval whose indexed commit metadata matched `Erdos`/`erdos`. A generically titled commit that changed an Erdős file could be missed.
-2. **Live generic-history fetch.** A blob-filtered shallow fetch of `origin main` (`git fetch --depth=5000 --filter=blob:none origin main`) was still active when this report was written. It had live `git remote-https` children but no output and no visible `index-pack`, so no byte progress or completion can be claimed. It was being observed without restart.
-3. **Merged versus proposed.** This report covers default-branch/merged commits. It does not treat an unmerged PR commit as merged, nor a conditional reduction as proof of its assumptions.
-4. **Lean trust boundary.** No added key file contained local `sorry`, `admit`, or `axiom`, and immediate imported reduction files checked were also clean. A full transitive import and `#print axioms` audit was not performed. GitHub commit signatures for the key bot merges were unsigned; signature status is orthogonal to Lean checking.
+1. **Current-main versus moving REST snapshot.** The subject-independent first-parent path audit is exhaustive for all 2,934 commits reachable from the later fetched `origin/main` snapshot in the exact interval. The earlier REST inventory returned 2,952 commits while branch history was moving. Because its complete SHA set was not persisted, the 18-item difference cannot be identified or classified retrospectively from the later branch alone; this report does not imply that those 18 are unreachable through GitHub if their SHAs were known, nor that their generic-title diffs were checked. All 1,006 title-matched diffs were separately fetched and reviewed.
+2. **Generic merges.** The first-parent scan found `ddffd856...`, an upstream-sync merge whose comparison with its first parent listed 8,776 Erdős paths, including 4,280 1052 paths. It was classified as a bulk import of duplicate upstream history from its merge role and path shape. Those 8,776 individual file diffs were **not** theorem-by-theorem reviewed, so no such claim is made. The meaningful generic-title, non-sync 1052 hit was the `80aac69...` proof above.
+3. **First-parent semantics.** Generic commits were checked against their first parent, which is the appropriate view of what each commit introduced onto the audited branch. Alternate-parent comparisons of merges can expose large duplicate histories and were not treated as thousands of new results.
+4. **Merged versus proposed.** This report covers default-branch/merged commits. It does not treat an unmerged PR commit as merged, nor a conditional reduction as proof of its assumptions.
+5. **Lean trust boundary.** No added key file contained local `sorry`, `admit`, or `axiom`, and immediate imported reduction files checked were also clean. A full transitive import and `#print axioms` audit was not performed. GitHub commit signatures for the key bot merges were unsigned; signature status is orthogonal to Lean checking.
 
 ## Recommended focus
 
