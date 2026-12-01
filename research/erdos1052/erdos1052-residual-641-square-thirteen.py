@@ -195,8 +195,13 @@ def verify_open_pair_cuts(survivors, primes, factor, search):
     assert 11 not in occupied and first_exponent(11, max(floors.get(11, 2), incoming[11]), modulus) == 2
     assert remaining_upper(19 - len(occupied), primes, incoming, occupied,
                            floors | {11: 3}, modulus) < target
-    survivors[37] = occupied | {11: 2}, floors
-    print('Pair (13, 37) requires 5 cubed and 11 squared.')
+    occupied = occupied | {11: 2}
+    target /= ABUNDANCE(11**2)
+    incoming = TWO_SIMPLE['incoming_for'](occupied, factor)
+    assert incoming[3] == occupied[3] and SEED % 3 == 2
+    assert incoming[19] >= 1 and ABUNDANCE(19**2) > target
+    survivors[37] = occupied, floors | {19: 4}
+    print('Pair (13, 37) requires 5 cubed, 11 squared, an even exponent on 641, and exponent at least four on 19.')
 
 
 if __name__ == '__main__':

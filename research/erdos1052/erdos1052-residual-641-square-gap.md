@@ -321,3 +321,7 @@ states, with largest bound 29,006,418,872. Thus \(5^3\) is mandatory
 for this second simple row. With this power frozen, excluding
 \(11^2\) from the optimistic abundance cap puts the cap below the
 target, forcing \(11^2\) as well.
+The fixed rows now saturate 3. Since \(641\equiv-1\pmod3\),
+its exponent must be even. The simple row 37 forces base 19, and
+the abundance of \(19^2\) alone exceeds the abundance left for
+all unassigned rows. Its exponent is therefore at least four.
