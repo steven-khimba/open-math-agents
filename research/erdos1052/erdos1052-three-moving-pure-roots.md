@@ -30,7 +30,9 @@ growing, \(D=2^b+1\) with \(b\ge2\) a power of two, and
 order \(2bm\) for the base \(2\). For the first such case
 \(D=5\), the [sparse-shift certificate](erdos1052-three-root-sparse-shifts.md)
 requires at least nine edges in each path. The all-growing
-Fermat cases with \(D\ge5\) remain open by these arguments.
+Fermat cases with \(D\ge5\) are the remaining cases of this reduction.
+The [three-root periodic certificate](erdos1052-three-root-uniform.md)
+excludes all fixed power-of-two \(b\ge128\).
 
 ## A pure endpoint cannot approach an odd-scaled power of two
 
