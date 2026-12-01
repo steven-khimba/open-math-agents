@@ -44,3 +44,5 @@ Use the [ordered next-value bound](erdos1052-residual-641-square-sixteen.py) on 
 | full component | 132,512 | 64,284 |
 
 Consequently a proper five-row source cannot have an odd prime divisor \(r\ge257\) on the exponent of 5. At size six, the exponent can only be \(r\) in this class, since \(2r\) already exceeds the bound. At size seven before the singleton, only \(r\) or \(2r\) are possible: \(3r\) is an odd multiple of three, and \(4r>1,003\).
+
+The same bounds pin down the order of the row on 5 in these cases. The penultimate row of a six-row source has value below \(5^{250}\) before the singleton and below \(5^{243}\) after it. Thus \(5^e\) must be the last row when \(r\ge257\). In a seven-row source, the third-largest row is below \(5^{252}\) and the penultimate row is below \(5^{502}\). Hence \(5^e\) is among the last two rows, and is last when \(e=2r\) or \(e\ge502\).

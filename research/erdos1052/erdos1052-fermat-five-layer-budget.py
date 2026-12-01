@@ -39,6 +39,18 @@ def verify_exponent_horizons():
                 denominator *= (rows * bound.numerator * denominator) // bound.denominator
             assert 5**exponent <= denominator < 5**(exponent + 1)
 
+    positions = ((15_664_838_125, target, 6, {2: 249}),
+                 (15_664_838_125, target, 7, {3: 251, 2: 501}),
+                 (7_832_438_125, target / PAIR['ABUNDANCE'](641**2), 6, {2: 242}))
+    for input_product, bound, width, expected in positions:
+        denominator = input_product
+        for rows in range(width, 1, -1):
+            limit = (rows * bound.numerator * denominator) // bound.denominator - 1
+            if rows in expected:
+                exponent = expected[rows]
+                assert 5**exponent <= limit < 5**(exponent + 1)
+            denominator *= limit + 1
+
 
 def verify():
     if not __debug__:
