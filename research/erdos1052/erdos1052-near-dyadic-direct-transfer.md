@@ -81,3 +81,38 @@ positive offsets \(1<k\le K\), **every sufficiently large index
 information on whether the numbers \(2^b+k\) are prime. The terminal
 window above still applies to composite transfers with all output
 direct.
+
+## The first three composite offsets cannot be entirely direct
+
+For all-direct transfer \(D=2^b+k\), every prime \(p\mid D\) divides
+the seed, so \(v_2(\operatorname{ord}_p(2))=v_2(a)+1\). With
+\(c=2^{v_2(a)}\), each \(p\) is therefore \(1\bmod 2c\). If
+\(c\ge4\), the quadratic-residue calculation above gives the stronger
+\(p\equiv1\pmod{4c}\), even when its order has an odd part. Multiplying
+these congruences gives \(2c\mid D-1\), and \(4c\mid D-1\) for
+\(c\ge4\). Thus \(c\) is bounded by the fixed offset when \(k>1\),
+using \(v_2(D-1)=v_2(k-1)\). For sufficiently large \(b\) the small
+initial factor \(2^c+1\) must itself divide \(D\): any prime divisor
+of it left as a simple seed root would contribute more than the
+available abundance as \(A\to1\).
+
+If \(c=1\), the primes of \(D\) can only be \(1\) or \(3\bmod8\).
+The class \(7\bmod8\) has odd order for 2, and the class \(5\bmod8\)
+has order of two-part four, by quadratic reciprocity. Therefore
+\(D\equiv1\) or \(3\pmod8\) when \(c=1\).
+
+These conditions already exclude all-direct transfer at offsets
+\(k=3,5,7\) for \(b\ge7\), for composite as well as prime values.
+
+- For \(k=3\), the congruence \(2c\mid D-1\) forces \(c=1\).
+  The seed then contains 3, which cannot be simple since \(A<4/3\).
+  But \(3\nmid 2^b+3\).
+- For \(k=5\), one has \(c\in\{1,2\}\). The class \(D\equiv5\pmod8\)
+  excludes \(c=1\). For \(c=2\) the seed contains 5, which cannot be
+  simple since \(A<6/5\), but \(5\nmid2^b+5\).
+- For \(k=7\), one again needs \(c=1\) from \(2c\mid D-1\), in
+  conflict with \(D\equiv7\pmod8\).
+
+A composite solution at any of these offsets would therefore require
+some repeated output to be supplied by a simple row of the binary
+forest.
