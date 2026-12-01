@@ -107,3 +107,33 @@ is 7, that row alone makes \(B\ge8/7\). The two intervals are
 disjoint. In particular every prime transfer in the corresponding
 open mantissa interval admits only finitely many solutions in the
 given parity branch, with arbitrary internal placement of the charge.
+
+## The upper mantissa edge in the even branch
+
+In the even branch \(B<5/4\). We claim the stronger upper bound
+\(B\le8192/6561\). Without terminal 7 the earlier bound suffices.
+If the arm from 7 omits the unit step to 13, its maximum abundance
+is \(32/27\), and the other arm contributes at most \(256/243\).
+Their product is \(8192/6561\). Suppose instead that the vertex
+13 occurs. The other terminal cannot be 31, since those two arms
+would contribute at least \((16/13)(32/31)=512/403>5/4\).
+
+If the other terminal is 127, the unit continuation to 253 and
+the cost-three continuation to 1015 are composite. A pure
+continuation therefore starts at a prime at least 4063, giving
+an arm bound \((128/127)(4064/4062)\). The arm from 7 cannot
+contain 103 in this case: its first three rows would contribute
+\(128/103\) and the terminal 127 alone raises the product above
+\(5/4\). Without 103, the next allowed ancestor of 13 has cost
+at least five, so its value is at least 415. These two bounds
+give product at most \(524288/420417<8192/6561\).
+
+Otherwise the second terminal is at least 8191, since \(2^{11}-1\)
+is composite. The arm from 7 now contributes at most \(512/411\):
+without 103 its preceding bound suffices; with 103 the unit
+continuation to 205 is composite, so the first further prime is
+at least 823. Together the two arms contribute at most
+\((512/411)(8192/8190)=2097152/1683045<8192/6561\).
+This proves the claim. It follows that **every fixed prime transfer
+with \(T_q>65536/32805\)** is finite with at most three unary seed
+arms, since the odd branch already has a smaller upper bound.
