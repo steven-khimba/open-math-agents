@@ -209,7 +209,19 @@ def verify_prefix_floors():
                 floor(1 / (after_second / cap_known - 1)),
             ))
     assert counts == [2, 2]
+
+    # Every prime divisor of 65537^e + 1 other than two has an
+    # order of exact 2-part 2^(v2(e)+1), divisible by 64 here.
+    # No known base can receive it, including 65537 itself.
+    # The entire odd part therefore divides the product of the
+    # three optional atoms, forcing at least one above 65537^10.
+    assert all(p % 64 != 1 for p in known - {TRANSFER})
+    assert TRANSFER**32 + 1 > 2 * TRANSFER**30
+    cap_with_large = cap_known * abundance(TRANSFER**10)
+    first_optional_cap = floor(2 * target / (target - cap_with_large))
+    assert first_optional_cap == 362_945_023
     print(f'{PREFIX}: floors {floors}, three optional cost-one atoms including a repeat.')
+    print(f'One optional atom exceeds {TRANSFER}^10, and the least is at most {first_optional_cap}.')
     return floors, 1
 
 

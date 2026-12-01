@@ -139,18 +139,34 @@ The separate [65537 frontier replay](erdos1052-residual-65537-prefix.py)
 forces the increasing prefix \((3,5,7,13)\). It then finds
 fifth components 67, 73 and 109. The exact segmented replay
 excludes 67 in 842,233 prefix states, leaving 73 and 109.
-At the narrower start \((3,5,7,13,109,157,138577)\), it
-also rules out a five-component tail and leaves seven
-unit-cost components. In that tail the repeated exponent
-at 65537 cannot have 2-adic valuation 0, 1, 2, 3, 4 or 6.
+With fifth component 109, the only possible sixth
+components are 157, 193 and 241. The
+[narrow 109 replays](erdos1052-residual-65537-109-caps.py)
+exclude \((3,5,7,13,109,193,841,9340957)\) and
+\((3,5,7,13,109,241,457,33493)\), checking 26,269 and
+2,298 prime powers. At the start
+\((3,5,7,13,109,157,138577)\), the frontier replay
+rules out a five-component tail and leaves seven
+unit-cost components. In that tail the repeated
+exponent at 65537 cannot have 2-adic valuation
+0, 1, 2, 3, 4 or 6. The ten vertices outside
+\((3,5,7,13)\) must be strongly connected.
+
 A [separate exponent check](erdos1052-residual-65537.py)
-excludes all odd exponents at 65537, with no assumption
-on the ordered prefix. In the [73 subcase](erdos1052-residual-65537-73-27361.py)
-with prefix \((3,5,7,13,73,541,27361)\), a continuation
-must use exponents at least 11, 6, 32 and 4 at
-37, 271, 65537 and 13681 respectively, and exactly
-three additional unit-cost components, at least one
-of which repeats a prime.
+excludes all odd exponents at 65537. In the 73 branch
+the [local replay](erdos1052-residual-65537-73-simple.py)
+excludes the whole prefix \((3,5,7,13,73,541,27361)\).
+Three optional components would be needed. One must
+exceed \(65537^{10}\), and the smallest must be simple.
+An exact segmented sieve checks 1,948,162 first-prime
+candidates, with the final successor and abundance
+checks excluding every continuation. A
+[second 73 replay](erdos1052-residual-65537-73-19256353.py)
+also excludes \((3,5,7,13,73,541,27409,19256353)\).
+The support and abundance bounds force the smaller
+additional component into the integer interval
+\([56874569,56874576]\), where none is 1 modulo 12.
+
 The overall transfer 65537 remains open.
 
 The separate [small-transfer classification](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite)

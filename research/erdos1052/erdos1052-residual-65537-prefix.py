@@ -1,6 +1,7 @@
 """Verify the residual frontier for the direct binary transfer 65537."""
 
 from fractions import Fraction
+from itertools import combinations
 from math import ceil, floor, gcd, prod
 from pathlib import Path
 from runpy import run_path
@@ -22,6 +23,35 @@ def remaining_count_parity(remaining, used, supplied):
     # is 1 modulo 3 and contributes -1 modulo 3 to the remaining target.
     assert remaining.numerator % 3 and remaining.denominator % 3
     return int(remaining.numerator % 3 != remaining.denominator % 3)
+
+
+def verify_narrow_connectivity(factor, low):
+    """Force the source component in the raw successor graph."""
+    for value, primes in ((3, ()), (5, (3,)), (7, ()), (13, (7,))):
+        assert tuple(p for p in factor(value + 1) if p != 2) == primes
+    small_vertices = (109, 157, 138577)
+    remaining_bound = abundance(low)**7
+    # Every residual vertex sends out an odd product smaller than its
+    # own value. Internal supplies cancel in a strongly connected
+    # component and the frontier product decreases topologically, so
+    # each component has total incoming product at most TRANSFER.
+    # A component has abundance 2^cost*outgoing/incoming, hence at
+    # least 1 + 1/TRANSFER. No all-large component can attain this.
+    assert remaining_bound < abundance(TRANSFER)
+    # Every source requires external input, so the sole source contains
+    # 65537 and has incoming product TRANSFER. The four named sinks and
+    # their predecessors cannot reach 65537, so only the three other
+    # prefix vertices can be present at this source.
+    for count in range(len(small_vertices) + 1):
+        for subset in combinations(small_vertices, count):
+            lower = TRANSFER * prod(map(abundance, subset))
+            upper = lower * remaining_bound
+            possibilities = tuple(range(floor(lower) + 1, floor(upper) + 1))
+            assert possibilities == ((66560,) if subset == small_vertices else ())
+    # All other components contain at least one small vertex, and the
+    # four stripped vertices form the known terminal chains.
+    assert 66560 == (1 << 10) * 65
+    print(f'{NARROW_PREFIX}: all ten vertices outside (3, 5, 7, 13) are strongly connected.')
 
 
 def verify_low_phases(prefixes, factor, target, low, floors, support):
@@ -92,6 +122,75 @@ def verify_low_phases(prefixes, factor, target, low, floors, support):
     print(f'{NARROW_PREFIX}: the repeated exponent at 65537 avoids dyadic phases 2, 3, 4, and 6.')
 
 
+def verify_late_phase_support(factor, target, low, floors, support):
+    """Constrain the other repeated powers when the 65537 exponent phase is high."""
+    # Phase at least five at 65537 means each odd successor factor has
+    # order divisible by 64. No fixed support prime can receive it.
+    # The 65537 base itself never divides its own successor.
+    known_bases = support.keys() | set(NARROW_PREFIX)
+    assert all((p - 1) % 64 for p in known_bases - {TRANSFER})
+    q_successor_minimum = (TRANSFER**32 + 1) // 2
+    successor_bases = {
+        (11, 1): (61,),
+        (11, 2): (7321,),
+        (11, 3): (17, 6304673),
+        (79, 1): (3121,),
+        (79, 2): (41, 433, 1097),
+        (79, 3): (17, 97, 6481, 70978049),
+        (6299, 1): (1753, 11317),
+        (6299, 2): (17, 27481, 1684903313),
+        (6299, 3): (2609, 53508017),
+    }
+    for (p, phase), bases in successor_bases.items():
+        assert len(set(bases)) == len(bases) and not set(bases) & known_bases
+        assert all(factor(r) == {r: 1} and pow(p, 1 << phase, r) == r - 1 for r in bases)
+
+    assert len(successor_bases[79, 3]) > 3
+    for key in ((79, 2), (6299, 2)):
+        bases = successor_bases[key]
+        assert len(bases) == 3 and all((p - 1) % 64 for p in bases)
+
+    # Two distinct low-order factors and the successor of 65537 fill
+    # all three optional slots. One component must contain the entire
+    # odd successor of 65537 and contributes negligible abundance.
+    two_known = [successor_bases[key] for key in ((11, 3), (6299, 1), (6299, 3))]
+    two_known.extend(successor_bases[11, phase] + successor_bases[79, 1] for phase in (1, 2))
+    for bases in two_known:
+        assert len(set(bases)) == 2 and all((p - 1) % 64 for p in bases)
+        least = []
+        for p in bases:
+            value = p
+            while value < low:
+                value *= p
+            least.append(value)
+        upper = prod(map(abundance, (*floors.values(), *least, q_successor_minimum)))
+        assert upper < target, bases
+    print(f'{NARROW_PREFIX}: phase at 6299 is at least four, phases 2 and 3 at 79 and '
+          'phase 3 at 11 are impossible, and 11 and 79 cannot both have phases below four.')
+
+    def supply_phase(p, receiver):
+        order_multiple = receiver - 1
+        odd_part = order_multiple // (order_multiple & -order_multiple)
+        value = pow(p, odd_part, receiver)
+        phase = -1
+        while value != 1:
+            value = value * value % receiver
+            phase += 1
+        return phase
+
+    # These three simple prefix components still need their single
+    # incoming unit. The order tests give the only phase at which a
+    # fixed base could supply one. A negative phase means odd order.
+    for receiver, phases in (
+        (13, (0, 1, -1, 1)),
+        (157, (0, -1, 1, -1)),
+        (138577, (3, 3, 2, 3)),
+    ):
+        assert factor(receiver) == {receiver: 1}
+        assert tuple(supply_phase(p, receiver) for p in (TRANSFER, 11, 79, 6299)) == phases
+    print(f'{NARROW_PREFIX}: optional components must supply 138577 and at least one of 13 or 157.')
+
+
 def verify_short_continuation(prefixes, binary, target):
     """Exclude the five-component continuation at the narrow 109 branch."""
     factor = binary['factor_counts']
@@ -136,7 +235,9 @@ def verify_short_continuation(prefixes, binary, target):
     assert candidates == (2_262_685_255, 2_368_849_911)
     assert all(value % 3 == 0 or value % 5 == 0 for value in candidates)
     print(f'{NARROW_PREFIX}: a continuation would use seven components of cost one.')
+    verify_narrow_connectivity(factor, low)
     verify_low_phases(prefixes, factor, target, low, floors, support)
+    verify_late_phase_support(factor, target, low, floors, support)
 
 
 def verify():
@@ -174,17 +275,29 @@ def verify():
             count_parity=count_parity, **bounds,
         )
 
-    small_bounds = {
-        'segment_limit': 10**7, 'factor_limit': 10**10,
-        'count_parity': lambda *context: None,
-    }
-    fourths = replay((3, 5), 100_000, prefix_length=4, **small_bounds)
+    small_bounds = {'segment_limit': 10**7, 'factor_limit': 10**10}
+
+    def without_parity(*context):
+        return None
+
+    fourths = replay((3, 5), 100_000, prefix_length=4, count_parity=without_parity, **small_bounds)
     assert fourths == {3: (PREFIX,)}
-    fifths = replay((PREFIX,), 100_000, prefix_length=5, **small_bounds)
+    fifths = replay((PREFIX,), 100_000, prefix_length=5, count_parity=without_parity, **small_bounds)
     assert fifths == {PREFIX: tuple((*PREFIX, p) for p in (67, 73, 109))}, fifths
     assert not replay(((*PREFIX, 67),), 1_000_000, segment_limit=10**8, factor_limit=10**12)
     print(f'{PREFIX}: the fifth component is 73 or 109.')
+    after_109 = (*PREFIX, 109)
+    sixths = replay((after_109,), 100_000, prefix_length=6, **small_bounds)
+    assert sixths == {after_109: tuple((*after_109, p) for p in (157, 193, 241))}, sixths
+    print(f'{after_109}: the sixth component is 157, 193 or 241.')
     verify_short_continuation(prefixes, binary, target)
+
+    caps_73 = run_path(str(directory / 'erdos1052-residual-65537-73-simple.py'))
+    caps_73['verify_stalled_prefix']()
+    later_73 = run_path(str(directory / 'erdos1052-residual-65537-73-19256353.py'))
+    later_73['verify_second_stalled_prefix']()
+    caps_109 = run_path(str(directory / 'erdos1052-residual-65537-109-caps.py'))
+    caps_109['verify']()
 
 
 if __name__ == '__main__':
