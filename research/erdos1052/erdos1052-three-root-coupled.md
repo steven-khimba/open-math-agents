@@ -6,10 +6,10 @@ many solutions of
 \[
  (1+2^b)P_1P_2P_3=2^a+1
 \]
-with endpoints of three such paths for \(b=4,8,16,32,64\). No
+with endpoints of three such paths for \(b=2,4,8,16,32,64\). No
 disjointness of the paths is required. The
 [large Fermat seed theorem](erdos1052-three-root-uniform.md) handles
-all powers of two \(b\ge128\). The case \(b=2\) is separate.
+all powers of two \(b\ge128\).
 
 ## The conditions used in the search
 
@@ -23,7 +23,8 @@ the base 2. In particular every root is \(1\bmod2b\), and for
 Write each root as \(P_i=2^{S_i}x_i-V_i\). The reverse shift \(V_i\)
 has a one-bit, called a marker, at each reverse cumulative cost,
 including zero and excluding the final cost at the anchor. It
-begins with \(\log_2(4b)\) consecutive ones for \(b\ge4\). At
+begins with two consecutive ones for \(b=2\) and \(\log_2(4b)\)
+consecutive ones for \(b\ge4\). At
 each fixed precision the three shifts satisfy
 \[
  D V_1V_2V_3\equiv-1.
@@ -42,6 +43,14 @@ mask determines the residue of the original endpoint by
 \]
 Thus the masks also determine the candidate products of the three
 endpoints modulo \(\ell\).
+
+This fixed-precision sieve also applies to paths from arbitrary fixed
+positive odd anchors once all three roots grow and the exponent and
+orders above are known. Any inspected position remains strictly above
+the anchor because the total cost in each path grows. See the
+[charged layer count](erdos1052-charged-layer-count.md) and
+[two-root theorem for odd anchors](erdos1052-fixed-seed-odd-anchors.md)
+for reductions applicable to that variant.
 
 For \(\ell\nmid D\), compare those products with
 \((2^{bm}+1)D^{-1}\pmod\ell\), as \(m\) ranges over units modulo
@@ -65,6 +74,7 @@ in this directory.
 
 | \(b\) | First zero precision | Peak states |
 | ---: | ---: | ---: |
+| 2 | 200 | 27,703 |
 | 4 | 110 | 2,816 |
 | 8 | 99 | 2,745 |
 | 16 | 84 | 969 |
