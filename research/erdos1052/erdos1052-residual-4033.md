@@ -239,6 +239,28 @@ later simple parent. The replay checks 24 states and
 excludes this interval as well, forcing at least six
 repeated bases after \((121,277)\).
 
+The second components 157 and 193 also force at least six
+repeated bases. With exactly five, the new base would be 79
+or 97, respectively, and its exponent would be at least
+four. For 79, odd exponents supply the reserved prime 5,
+while exponent two forces 3121, which cannot be simple
+because its successor supplies 7. At 97 the exponents two
+and three supply reserved primes 5 and 7. The earlier
+exponent bounds at 37, 61 and 109 still apply in both cases.
+
+None of these repeated powers can supply 109. For 79, an
+exponent that supplies 109 would be 54 modulo 108, hence
+2 modulo 4, again forcing 3121. The other exclusions follow
+from the orders and admissible residues checked in the
+replay. At least 31 copies of 109 must therefore come from
+at most seven simple vertices. One of them is at least
+\(H=2\cdot109^5-1\). Delete it and its simple ancestors.
+All \(j\) deleted primes are at least \(H\), so the loss
+is at most \((1+1/H)^j\). The second component is a terminal
+and remains in the forest. The replay checks every \(j\)
+from one through six, reducing the cost by \(j\) and
+allowing that loss. It excludes both intervals.
+
 Write the 61 component as \(61^b\). The four components at
 \(11,37,61,109\) each have dyadic cost one. The 37 and 109
 successors cannot supply either 11 or 61, as checked by

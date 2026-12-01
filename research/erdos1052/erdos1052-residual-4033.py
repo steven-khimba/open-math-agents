@@ -318,8 +318,8 @@ def check_second_additional_base(primes_below, could_be_prime, factor_counts):
     print(f"Checked {coarse_states:,} coarse states and {band_states:,} exponent-band states.")
 
 
-def check_fifth_base_after_121(could_be_prime, factor_counts):
-    """Exclude exactly four repeated bases when the least component is 121."""
+def check_extra_bases_after_121(could_be_prime, factor_counts):
+    """Rule out small repeated supports when the least component is 121."""
     verify_extra_successors(factor_counts)
     assert 121 == 11**2 and 121 + 1 == 2 * 61 and 61 < 121
     # With repeated bases 11, 37, 61 and 109 only, the forced successor
@@ -342,11 +342,38 @@ def check_fifth_base_after_121(could_be_prime, factor_counts):
     # If there were exactly five repeated bases, the same exponent bounds
     # at 37, 61 and 109 would hold, since 139 is none of the forced bases.
     assert factor_counts(278) == {2: 1, 139: 1} and 139 < 277
-    lower /= Fraction(139**2 + 1, 139**2)
-    checked, possible = forest_interval((11, 37, 61, 109, 139), lower, target, 7, set(), allowed,
+    lower_at_277 = lower / Fraction(139**2 + 1, 139**2)
+    checked, possible = forest_interval((11, 37, 61, 109, 139), lower_at_277, target, 7, set(), allowed,
                                         first_simple=277)
     assert not possible
     print(f"The prefix (121, 277) requires at least six repeated bases ({checked} simple-forest states).")
+
+    # The second component 157 or 193 forces a fifth repeated base, 79 or
+    # 97. With exactly five bases the new exponent must be at least four.
+    assert factor_counts(79**2 + 1) == {2: 1, 3121: 1} and (3121 + 1) % 7 == 0
+    assert 79 % 5 == 4 and (97**2 + 1) % 5 == 0 and (97**3 + 1) % 7 == 0
+    reserved_product = prod(RESERVED)
+    for second, base in ((157, 79), (193, 97)):
+        assert factor_counts(second + 1) == {2: 1, base: 1} and base < second
+        for source in (37, 61, base):
+            assert not any(pow(source, exponent, 109) == 108
+                           and avoids_reserved(pow(source, exponent, reserved_product))
+                           and (source != 79 or exponent % 4 == 0)
+                           for exponent in range(108))
+
+        # All 31 remaining returns to 109 come from at most seven simple
+        # vertices. Remove one of valuation >=5 and its simple ancestors.
+        horizon = 2 * 109**5 - 1
+        repeated_upper = Fraction(base**4 + 1, base**4)
+        checked = 0
+        for removed in range(1, 7):
+            loss = Fraction(horizon + 1, horizon)**removed
+            scans, possible = forest_interval((11, 37, 61, 109, base), lower / (repeated_upper * loss),
+                                               target, 7 - removed, set(), allowed, first_simple=second)
+            checked += scans
+            assert not possible, (second, removed)
+        print(f"The prefix (121, {second}) requires at least six repeated bases "
+              f"({checked} simple-forest states).")
 
 
 def verify_supply_after_121():
@@ -375,7 +402,7 @@ def main():
     check_least_component(gaps['primes_below'], binary['factor_counts'])
     check_first_additional_base(pure["could_be_prime"], binary["factor_counts"])
     check_second_additional_base(gaps["primes_below"], pure["could_be_prime"], binary["factor_counts"])
-    check_fifth_base_after_121(pure["could_be_prime"], binary["factor_counts"])
+    check_extra_bases_after_121(pure["could_be_prime"], binary["factor_counts"])
     verify_supply_after_121()
     print("Any completion at D=4033 needs at least four repeated odd primes.")
     print("Beyond 37 and 109, one repeated base is below 15,000 and another is below 10^10.")
