@@ -187,3 +187,26 @@ the same \(u\), the same determinant is divisible by their product.
 This gives (3) for a single rooted subtree and an aggregate bound
 for sets that share the polynomial. It leaves open how to combine
 arbitrarily many branching subtrees with different polynomials.
+
+For a further aggregate variant, take \(D=1\) for every selected
+branching subtree and assume a common divisor \(u\mid e\) of
+the returned valuations at every row. Put \(E=e/u\). If the
+dyadic cost of each selected subtree is at most \(b\), then
+\[
+ \frac{\sum H}{e}\ \le\
+ \min\left(1,\frac{2b(1+8E)^b\log 3}{u\log p}\right).
+\]
+In fact the polynomial class modulo \(X^E+1\) is specified
+by the rooted tree, its positive dyadic costs \(c_v\), and
+the labels \(h_v\bmod2E\), since \(X^{2E}\equiv1\) in that
+quotient. For \(N\) vertices and total cost \(C\), there are
+at most \(4^{N-1}\) rooted ordered trees, by encoding their
+contours as words of length \(2(N-1)\) with two symbols.
+There are \(\binom{C-1}{N-1}\) cost assignments and at most
+\((2E)^N\) label assignments. Summing over \(N\) gives the
+bound \(2E(1+8E)^{C-1}\le(1+8E)^C\) for the number of
+classes. At a fixed class, the determinant used in (3) is
+common to all distinct roots and their total \(H\log p\)
+is at most \(EC\log3\). Summing this bound through \(C=b\)
+proves the inequality. A common \(u\) is essential for this
+estimate to be small when the number of subtree shapes grows.

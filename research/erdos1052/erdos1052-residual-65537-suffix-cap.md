@@ -17,3 +17,31 @@ The certificate excludes costs five and four, and rules out any five-component c
 A cost-four component would also force five future components. The three obligatory cost-one components leave a pair with costs four and two, so the entire cyclotomic factor must go to one new base. The same restriction applies to a pair of cost-three components in a five-component continuation. In these cases the sole recipient exceeds \(65537^{31}\), and the corresponding rational pair bands are empty. With all costs at most three, a five-component continuation would otherwise require more than two non-unit costs. Three components cannot spend the budget of nine because all three obligatory components have cost one. Thus there are seven or nine future components. Seven allows one cost-three component or two cost-two components. Nine requires every component to have cost one.
 
 The bounds apply before any sixth-component choice. A prefix replay from fifth component 73 may reject future atoms with cost above three and branches that cannot accommodate at least seven future atoms. After fifth component 109, the general cost-five result holds even before choosing the sixth component. The separate [109/157 certificate](erdos1052-residual-65537-109-157-eight-11.py) applies to that live continuation, where the stronger eight-component, unit-cost condition is already available.
+
+## Whole-prefix replay and the abundance bounds
+
+In the segmented replay, the exact atom predicate is used to
+enumerate candidates. The conservative abundance bounds use
+only the periodic exclusions declared as reserved or saturated
+successor primes, so they do not depend on any unstated period
+of the atom predicate. Earlier runs with arbitrary residue
+filters in the abundance bound did not certify their reported
+state counts. The [regression check](erdos1052-prefix-mass-check.py)
+includes the missed even-exponent class at 37. After 709
+saturates the base 5, \(37^2\equiv-1\bmod5\) fails the successor
+filter, but \(37^4\equiv1\bmod5\) is admissible at that column.
+
+The [corrected replays](erdos1052-residual-65537-73-sixths.py)
+exclude the entire sixth-component continuations at 613, 673,
+709 and 877, in 1,018,791, 600,493, 200,321 and 3,765,821
+states respectively. The separate [577 replay](erdos1052-residual-65537-73-577.py)
+also uses the corrected bound. Exact local certificates at
+[541](erdos1052-residual-65537-73-118297.py) and
+[961](erdos1052-residual-65537-73-52201.py) exclude individual
+prefixes within those branches.
+
+After 109 and 157, the eight-future-component case now
+[forces \(128\mid v_{65537}(n)\)](erdos1052-residual-65537-109-157-eight-q5.py).
+For this branch the [bounds at a later prefix](erdos1052-residual-65537-109-144961-3191737.py)
+use the divisibility together with the exponent lower bounds at
+11 and 79.

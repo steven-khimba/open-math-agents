@@ -25,8 +25,9 @@ def verify():
         'RESERVED': set(),
         'SMALL_SIMPLE_LIMIT': 0,
         'twos': binary['twos'],
-        # The remaining eight components have cost one, and 3 and 7
-        # are saturated by 5 and 13, respectively.
+        # The remaining eight components have cost one. The bound can
+        # use 3 and 7 because 5 and 13 have already filled their supply.
+        'MASS_EXCLUDED_SUCCESSORS': {3, 7},
         'avoids_reserved': lambda w: w <= prefix[-1] or (w % 12 == 1 and gcd(w + 1, 7) == 1),
     }
     replay = common['verify_prefixes']
