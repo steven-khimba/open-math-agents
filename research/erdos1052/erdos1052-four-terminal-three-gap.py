@@ -1,4 +1,4 @@
-"""Verify the uncapped power-of-three gap with four binary terminals."""
+"""Verify uncapped abundance gaps at powers of three and five."""
 
 from fractions import Fraction
 from pathlib import Path
@@ -11,7 +11,8 @@ def verify():
     directory = Path(__file__).parent
     helpers = run_path(str(directory / 'erdos1052-pure-forest-gap.py'))
     charged = run_path(str(directory / 'erdos1052-semiprime-three-intervals.py'))
-    forest_gap = run_path(str(directory / 'erdos1052-five-power-unary-gaps.py'))['forest_gap']
+    gap_helpers = run_path(str(directory / 'erdos1052-five-power-unary-gaps.py'))
+    forest_gap = gap_helpers['forest_gap']
 
     lower = Fraction(1979, 1000)
     states = forest_gap(lower, Fraction(2), None, charged['next_with_charge'],
@@ -32,6 +33,30 @@ def verify():
                             base=5, terminal_cap=3, allow_forks=True)
         assert states == expected
         print(f'Three-terminal power-of-five gap with forks [{lower}, {upper}): {states} states.')
+
+    def next_five_rows(roots, charge, cutoff, horizon):
+        candidate_budget = 0
+        least_successor = 10
+        while least_successor <= horizon + 1:
+            candidate_budget += 1
+            least_successor *= 5
+        yield from charged['next_with_charge'](
+            roots, candidate_budget, cutoff, horizon, helpers['next_vertices'],
+            helpers['could_be_prime'], 5,
+        )
+
+    cases_without_three = (
+        (4, Fraction(1469, 1000), Fraction(2), 80),
+        (3, Fraction(1436, 1000), Fraction(3, 2), 33),
+    )
+    for terminals, lower, upper, expected in cases_without_three:
+        states = gap_helpers['bounded_forest_gap'](
+            lower, upper, None, next_five_rows, omit_three=True, terminal_cap=terminals,
+            allow_forks=True,
+        )
+        assert states == expected
+        print(f'{terminals}-terminal power-of-five gap without 3 [{lower}, {upper}): {states} states.')
+    assert Fraction(99, 50) * (1 - Fraction(1, 5**5)) * Fraction(3, 4) * Fraction(60, 62) > Fraction(1436, 1000)
 
 
 if __name__ == '__main__':

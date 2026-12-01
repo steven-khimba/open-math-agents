@@ -88,3 +88,36 @@ strictly below \(W\) and at least \(W(1-5^{-u})(1-1/x)\), with
 \(x\ge5^{\lceil(u-k-5)/4\rceil}\). The lower-bound comparisons are
 the same as in the unary proof, since increasing \(k\) and \(u\)
 together preserves the bound on \(x\) and improves \(1-5^{-u}\).
+
+## Powers of five and the position of 3
+
+For \(T=5^u\), the replay also verifies two gaps when 3 is
+absent from the simple forest. These allow arbitrary forks and
+returns to 5:
+
+| Terminal cap | Abundance gap | States |
+| ---: | --- | ---: |
+| 4 | \([1469/1000,2)\) | 80 |
+| 3 | \([1436/1000,3/2)\) | 33 |
+
+If the exponent \(a\) is odd, 3 divides \(2^a+1\) and is a simple
+seed root because transfer is supported on 5. It is an isolated
+terminal, since its successor is 4. Delete it and apply the
+three-terminal gap: the retained abundance is less than \(3/2\),
+so it must be below \(1436/1000\). The original abundance is then
+below \(718/375\). Thus \(W(1-5^{-u})\ge718/375\) excludes odd
+\(a\) with at most four terminals. For arbitrary \(a\), the
+four-terminal gap forces the presence of 3 as soon as
+\(W(1-5^{-u})\ge1469/1000\).
+
+In particular, with \(u\ge5\) and \(W\ge99/50\), the exponent
+\(a\) must be even. In this range the parent of 3 is one of
+\(11,23,29,41,47,59\). To see this, delete 3 and its ancestors.
+If its parent is \(q\), the deleted vertices contribute at most
+\((4/3)(q+1)/(q-1)\). The retained forest has at most three
+terminals and abundance below \(3/2\), so its abundance must be
+below \(1436/1000\). For \(q\ge61\), the original lower bound
+\(W(1-5^{-u})\) divided by the deleted upper bound exceeds
+\(1436/1000\). This leaves only primes below 61 whose successor
+contains exactly one factor of 3, with 5 excluded as a repeated
+prime. The branch at 41 has the other simple child 7.
