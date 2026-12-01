@@ -116,7 +116,7 @@ at their tested thresholds \(Y\). The thresholds for
 \]
 Thus \(Y=2300\) works without a restriction on \(m\).
 
-## The downstream group needs at least two simple rows
+## Seventeen or eighteen additional repeated bases are impossible
 
 No group of cost 19 and abundance \(2^{19}/641^2\) can consist
 entirely of repeated rows. Bound the compulsory 641 power by
