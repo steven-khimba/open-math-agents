@@ -188,3 +188,117 @@ sequence. Otherwise a subsequence with bounded values
 would pass its full odd abundance to the same diagonal
 limit and force it to equal 2. This alternative applies
 also when small repeated primes persist.
+
+## Compactness of the discounted valuation matrix
+
+Suppose \(B\ge1\) is fixed and \(M_{V_B}(a^{1/(2(B+4))})\)
+stays bounded along a sequence with \(a\to\infty\). Index
+rows by prime powers \(w\) and columns by primes \(q\),
+including 2 in both roles. For a full prime-power
+component \(w\) of \(n\), define
+\[
+  D_n(w,q)=\frac{v_q(w+1)}{w+1}.
+\]
+All other rows are zero. Along a subsequence on which
+each prime exponent stabilises or tends to infinity,
+the matrices converge in \(\ell^1\), where the norm
+sums the absolute entries over both indices. The limit
+has exactly the rows corresponding to finite positive
+limiting exponents.
+
+Write \(\Omega(m)=\sum_q v_q(m)\). The norm of one row
+is \(\Omega(w+1)/(w+1)\). The sum of this bound over all
+odd prime powers of exponent at least two converges
+by comparison with \(\sum_p (\log p)/p^2\).
+The binary row has norm \(O(a2^{-a})\). For simple rows
+through \(a^2\), (3) at exponent class \(j=0\) gives
+reciprocal weight \(O(i^{-2})\) in each block
+\([2^i,2^{i+1})\), also for a truncated block.
+
+For large multiplicities take \(z=3/2\). The function
+\(f(m)=z^{\Omega(m)}\) is \(1*g\) under Dirichlet
+convolution, with \(g(p^k)=(z-1)z^{k-1}\) for \(k\ge1\).
+Positivity gives, for \(T\ge3\),
+\[
+ \sum_{m\le T} f(m)
+ \le T\prod_{p\le T}\left(1+\frac{z-1}{p-z}\right)
+ \ll T(\log T)^{z-1}.
+\]
+The product bound follows from
+\(\sum_{p\le T}1/p\le\log\log T+O(1)\).
+Split the simple rows in block \(i\) at
+\(U=20\log(i+1)\). The rows with \(\Omega(w+1)\le U\)
+contribute \(O(\log(i+1)/i^2)\). For the rest, use
+\[
+ \Omega(m)\mathbf 1_{\Omega(m)>U}
+ \ll z^{\Omega(m)}z^{-U/2}
+\]
+and sum over \(m\le2^{i+1}+1\). After dividing by \(2^i\)
+the resulting bound is \(O(i^{-3})\). There are at most
+\(a+1\) simple rows by the dyadic balance. Those above
+both \(X\) and \(a^2\) have combined norm
+\(O(\log X/\sqrt X)\), since \(\log(w+1)/(w+1)\)
+is decreasing for large \(w\). These estimates give a
+uniform norm tail. All rows through \(X\) have finitely
+many columns and stabilise along the subsequence, which
+proves convergence.
+
+### Local deficits and the binary transfer ratio
+
+For a fixed odd receiver \(q\) with finite limiting
+exponent \(e_q^*\), the retained rows account for an
+integer \(b_q\le e_q^*\) of its unweighted valuation.
+Every finite sum of their valuations is at most \(e_q^*\)
+by the exact balance. There are finitely many retained
+rows with positive contribution at \(q\). Once \(X\)
+contains them, the rows above \(X\) supply exactly
+\(\Delta_q=e_q^*-b_q\) units in all sufficiently late
+terms. At most \(\Delta_q\) such rows are involved, and
+their combined log abundance is at most \(\Delta_q/X\).
+For a finite set of receivers use the sum of its
+deficits. The deficits remain terms of the limiting
+unweighted balance.
+
+A bounded test on the matrix gives log abundance
+exactly. In row \(w\) use the coefficient
+\[
+ \frac{(w+1)\log(1+1/w)\log q}{\log(w+1)}
+\]
+for each \(q\le w+1\), and zero otherwise. The
+coefficients are uniformly bounded. Their sum against
+the row is \(\log(1+1/w)\), since
+\(\sum_q v_q(w+1)\log q=\log(w+1)\). The same
+holds for any set of rows whose indicator stabilises
+along a further subsequence, by the uniform tail.
+
+For instance, take the simple odd rows in the binary
+group and pass to a subsequence where binary-group
+membership stabilises at each row. Write \(S\) for the
+limiting set of simple primes in this group. If the
+binary transfer \(D>1\), the binary-group identity
+gives
+\[
+  \frac{D}{2^{\lfloor\log_2 D\rfloor}}
+   =(1+2^{-a})\prod_{w\text{ simple in the binary group}}
+                       (1+1/w).
+\]
+Its mantissa converges to \(\prod_{w\in S}(1+1/w)\).
+If the least prime divisor \(r\) of \(D\) tends to
+infinity, the prefix through \(r-2\) is pure. An odd
+repeated divisor of a visible successor would divide
+\(D\) and be smaller than \(r\). All simple children
+belong to the same prefix by unique supply and strict
+decrease. Its abundance is at most \(2-\eta\), where
+\(\eta=1/20000000000\) is the
+[pure-forest gap](erdos1052-terminal-prime-bounds.md#a-strict-abundance-gap-for-pure-forests).
+Above \(r-2\) and through \(a^2\), the sum of simple
+log abundances is \(O(1/\log r)\) by (3). Above both
+cutoffs the sum is \(O((a+1)/\max(r-2,a^2))=O(r^{-1/2})\).
+Thus
+\[
+ \frac{D}{2^{\lfloor\log_2 D\rfloor}}
+ \le (2-\eta)(1+2^{-a})\exp\!\bigl(O(1/\log r)\bigr).
+\]
+The restriction uses the bounded truncated mass
+assumption and permits arbitrary multiplicity in
+the transfer.

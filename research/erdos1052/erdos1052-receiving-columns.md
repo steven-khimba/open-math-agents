@@ -101,3 +101,124 @@ a vanishing fraction of \(\log X\). This localises the
 many-column obstruction to unusually large valuations
 at small prime bases. It leaves open a uniform charge
 bound for the resulting rows.
+
+## A dyadic criterion for the high-valuation class
+
+Fix \(0<\varepsilon<1\) and \(\kappa>0\), and consider the high-valuation
+class in which at least \(\kappa\log\log(x+1)\) distinct odd primes
+\(p\le Y(x+1)\) dividing \(x+1\) have \(V_p>(x+1)^{1-\varepsilon}\).
+For a dyadic block \(Z\le x<2Z\), put
+\[
+ S_Z=\{p\text{ odd prime}:p\le Y(2Z+1),\ V_p>Z^{1-\varepsilon}\},
+ \qquad \mu_Z=\sum_{p\in S_Z}\frac{1}{p-1},
+ \qquad k=\lfloor\kappa\log\log Z\rfloor.
+\]
+For large \(Z\), every product of \(k\) primes from \(S_Z\) is
+at most \(Y(2Z+1)^k\le\sqrt Z\). Each row in the class is counted
+at least once by the progression \(-1\) modulo such a product.
+Brun–Titchmarsh therefore bounds its charge in the block by
+\[
+ \frac{C}{\log Z}\frac{\mu_Z^k}{k!}.
+\]
+The factorial divides out the orders of the \(k\) distinct primes.
+In blocks with \(\mu_Z\le k/(2\mathrm e)\), this is at most
+\(C2^{-k}/\log Z=O((\log Z)^{-1-\kappa\log 2})\), using
+\(k!\ge(k/\mathrm e)^k\) and accounting for the rounding of \(k\).
+Their charge has uniformly vanishing tail. In particular, if the full
+class has a nonvanishing uniform tail, there are solutions and
+blocks \(Z\to\infty\) with \(\mu_Z>k/(2\mathrm e)\).
+These blocks have a positive proportion of the prime harmonic mass
+through \(Y(2Z+1)\) at bases whose valuations exceed \(Z^{1-\varepsilon}\).
+
+## A stronger condition from the full incoming ledger
+
+Fix \(t>0\) and \(0<\delta<1\). Set \(V_p=0\) for absent odd bases.
+In every solution set aside the simple rows \(x\) with some odd
+\(p\mid x+1\) satisfying \(V_p\le t(x+1)/[p(1+\log p)^\delta]\).
+The deleted charge is at most
+\(t\sum_{p\ \mathrm{odd\ prime}}1/[p(1+\log p)^\delta]\), as in the
+[normalised valuation ledger](erdos1052-donor-height.md#uniform-small-column-consequence).
+For the dyadic block starting at \(Z\), write
+\[
+ L_Z=\{p\text{ odd prime}:p\le Y(2Z+1),\
+              V_p\le tZ/[p(1+\log p)^\delta]\},
+ \qquad \ell_Z=\sum_{p\in L_Z}\frac1p.
+\]
+Every retained row avoids \(-1\) modulo each prime in \(L_Z\).
+The charge of retained rows in the block satisfies
+\[
+ \sum_x\frac1{x+1}\ll \frac{\exp(-\ell_Z)}{\log Z}+Z^{-1/2},
+\tag{1}
+\]
+with an absolute constant for sufficiently large \(Z\).
+
+For (1), use the [quadratic upper-bound sieve](erdos1052-rough-terminal-sieve.md#a-uniform-sieve-estimate)
+with support on odd squarefree integers up to \(z=Z^{1/12}\).
+There is a forbidden residue \(0\) at each odd sieve prime and a
+second forbidden residue \(-1\) at primes in \(L_Z\). Let
+\(\nu(p)=1+\mathbf1_{p\in L_Z}\), so the residue count modulo a
+squarefree integer is the product of its \(\nu(p)\). The same Selberg
+weights give the main term \(Z/G(z)\) with
+\[
+ G(z)=\sum_{\substack{d\le z\\ d\text{ odd squarefree}}}
+                \prod_{p\mid d}\frac{\nu(p)}{p-\nu(p)}.
+\]
+In the notation of the linked proof, \(|g(d)\lambda_d|\le1\)
+and \(g(d)\ge1/d\). The residue error for \([d,e]\) is at
+most \(2^{\omega([d,e])}\le de\), so the total error is at
+most \(\sum_{d,e\le z}d^2e^2\le z^6\).
+
+Take \(R=z^\gamma\) with a fixed sufficiently small \(\gamma>0\).
+The unrestricted product over odd primes at most \(R\) defines weights
+on their squarefree products. After normalisation, the expected
+logarithm of a product is
+\(\sum_{3\le p\le R}\nu(p)\log p/p\ll\log R\).
+The elementary Chebyshev bound makes the implicit constant absolute,
+so \(\gamma\) can be chosen to keep this expectation at most
+\(\tfrac12\log z\). At least half the product weight then has
+\(d\le z\). Since \(Y(2Z+1)\le R\) for large \(Z\),
+\[
+ G(z)\ge\tfrac12\prod_{3\le p\le R}(1-\nu(p)/p)^{-1}
+ \gg \log Z\exp(\ell_Z).
+\]
+The first-residue factors give the usual Mertens product, and the
+second-residue multiplier at \(p\) is \((p-1)/(p-2)\ge\exp(1/p)\).
+Dividing the count by \(Z\) proves (1).
+
+For each fixed \(A>1\), the charge in blocks with
+\(\ell_Z\ge A\log\log\log Z\) now has uniformly vanishing tail
+after the ledger deletion. Indeed, the bound in (1) is summable
+over dyadic \(Z=2^m\) because its main term is
+\(O(1/[m(\log m)^A])\). If the simple rows have a nonvanishing
+uniform tail, take \(t\) small enough that the ledger deletion costs
+less than half that tail. Then for each fixed \(A>1\) there are
+solutions and blocks \(Z\to\infty\) in which
+\[
+ \sum_{\substack{3\le p\le Y(2Z+1)\\
+             V_p>tZ/[p(1+\log p)^\delta]}}\frac1p
+ \ge \log\log Z-(A+2)\log\log\log Z-O(1).
+\tag{2}
+\]
+This follows from \(\log\log Y(2Z+1)=\log\log Z-2\log\log\log Z+o(1)\)
+and Mertens' estimate for the reciprocal primes. The conclusion
+applies to a sequence of blocks. Conversely, for a family in which
+some fixed \(A>1\) works in the lower bound on \(\ell_Z\) at all
+sufficiently large blocks for each \(t>0\) (the threshold may
+depend on \(t\)), (1) and the uniform ledger deletion show that
+the entire simple-row tail vanishes uniformly.
+
+There is a log-size constraint on the blocks in (2). For any
+fixed \(B>A+2\), the primes through
+\(W=\exp(\log Z/(\log\log Z)^B)\) have reciprocal mass
+\(\log\log Z-B\log\log\log Z+O(1)\). Therefore the primes in (2)
+above \(W\) still have reciprocal mass \(\gg_{A,B}\log\log\log Z\).
+Their contributions to \(\log n\) satisfy
+\(v_p(n)\log p\ge V_p\log p\gg(tZ/p)(\log W)^{1-\delta}\).
+Summing shows
+\[
+ \log n\gg_{A,B,\delta}
+ tZ\left(\frac{\log Z}{(\log\log Z)^B}\right)^{1-\delta}
+                  \log\log\log Z.
+\]
+This quantifies the valuation mass demanded by a charge-bearing band.
+It leaves open how to exclude such bands across all solutions.

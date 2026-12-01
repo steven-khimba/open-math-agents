@@ -1,0 +1,106 @@
+# A reciprocal-charge obstruction for selected valuation columns
+
+The charge of an odd component \(w\) is \(r(w)=1/(w+1)\). For a component with prime base \(p\) and exponent \(e_p\), its receiving column records the valuations \(v_p(w+1)\) over the rows that supply it. The normalized column divides these valuations by \(e_p\).
+
+A finite collection of actual prime rows can have charge bounded away from zero at arbitrarily large heights even when their receiving columns are exactly filled and all those receivers have arbitrarily large exponents. The construction below also prescribes high dyadic phases, permits adding the receivers' actual successor rows, and makes the contribution of the selected rows to the normalized columns arbitrarily small. The balance is imposed on the specified columns. Full unitary perfect balance would also impose it on the new primes in the auxiliary successors.
+
+## Prime rows with disjoint receiving bases
+
+Take the primes \(x\equiv1\bmod4\) in \((X,X^2]\), and join two of these primes when the smaller divides the successor of the larger. There cannot be two such divisors of one successor, since the product of two integers exceeding \(X\) is at least \((\lfloor X\rfloor+1)^2\); take \(X\) integral, so this exceeds \(X^2+1\). Directing the edges downwards therefore gives a forest. Indeed the largest vertex of any undirected cycle would have two outgoing edges. The charge of the full interval tends to \((\log 2)/2\) by [Mertens' theorem for arithmetic progressions](https://doi.org/10.1016/0022-314X(74)90032-8), since replacing \(1/x\) by \(1/(x+1)\) changes the sum by \(O(1/X)\). Choose the heavier class of a bipartition. Its set \(S\) has charge at least \((\log 2)/4-o(1)\), and no base in \(S\) divides another selected successor.
+
+Let \(P\) be the odd prime divisors of the selected successors, and put \(V_p=\sum_{x\in S}v_p(x+1)\) for \(p\in P\). Since \(S\cap P=\varnothing\), the exponents at the selected prime bases can remain one. For each \(p\in P\), choose \(e_p>V_p\) as large as desired. Require each exponent to be a multiple of \(2^h\), with \(h\ge1\), and of every \(q-1\) for \(q\in S\cup P\). The actual row \(p^{e_p}\) supplies no odd valuation to any of these named columns, by Fermat's little theorem for \(q\ne p\), and directly for \(q=p\).
+
+For each \(p\in P\), add a prime \(y_p\) whose successor supplies exactly \(e_p-V_p\) units at \(p\) and nothing to the other named columns. Specifically, if \(j=e_p-V_p\), impose
+\[
+ y_p\equiv p^j-1\bmod p^{j+1},\qquad
+ y_p\equiv1\bmod q\quad(q\in (S\cup P)\setminus\{p\}),\qquad
+ y_p\equiv1\bmod4.
+\]
+These are coprime residue conditions on coprime moduli. The Chinese remainder theorem and [Dirichlet's theorem](https://doi.org/10.2307/1969454) give arbitrarily large prime choices. Add one such prime for each \(x\in S\), using \(j=1\) and targeted at \(x\), to fill the named simple columns exactly as well. Choose all auxiliary prime bases distinct and outside the named sets. Their total charge can be made arbitrarily small. The newly introduced odd prime factors and the incoming columns of the auxiliary prime rows need further balance, which this construction does not impose.
+
+In particular, for every \(M,L>0\) the choices can give \(e_p>L\) and \(p^{e_p}>(x+1)^M\) whenever \(p\mid x+1\) for \(x\in S\). With \(D_{\max}=\max_{x\in S}(x+1)\), choose the \(e_p\) so that
+\[
+ D_{\max}\sum_{p\in P} V_p/e_p<\eta .
+\]
+Then each selected row satisfies
+\[
+ (x+1)\sum_{p\in P}m(p)\frac{v_p(x+1)}{e_p}<\eta
+\]
+simultaneously for all weights \(0\le m(p)\le1\). A prescribed unbounded weight causes no difficulty on the finite set \(P\), since the individual \(e_p\) may be increased. Thus the positive selected charge does not force any corresponding lower bound on the selected share of the normalized receiving columns.
+
+## All receiving bases large, with many small nonseed factors per row
+
+The positive lower bound can persist as the least prime in \(P\) tends to infinity. Fix \(R\ge65537\) first. Let \(\mathcal A\) be the primes congruent to \(1\bmod4\) whose successors avoid all odd primes at most \(R\). This is a fixed union of reduced residue classes modulo \(M_R=4\prod_{3\le p\le R,\ p\ \mathrm{prime}}p\). Its prime harmonic density is
+\[
+ \delta_R=\frac12\prod_{3\le p\le R,\ p\ \mathrm{prime}}
+               \left(1-\frac1{p-1}\right)>0.
+\]
+Put \(K=\exp(1/\delta_R)\). As \(X\) tends to infinity with \(R\) fixed, take all complete dyadic intervals starting at \(X\) within \((X,X^K]\). The primes of \(\mathcal A\) in these intervals have charge \(1+o_R(1)\). The same interval sum with \(1/(p-1)\) in place of \(1/(p+1)\) is also \(1+o_R(1)\).
+
+In a dyadic interval \((Y,2Y]\), orient the same successor graph downwards and separate out-neighbours \(p\le Y^{1/4}\). When \(p\) is in the candidate vertex set, \(p>X\). The condition \(p\mid x+1\) replaces each allowed class modulo \(M_R\) by one class modulo \(M_Rp\). The [Bombieri–Vinogradov theorem](https://doi.org/10.1112/S0025579300005313) bounds the sum of errors over these moduli, since \(M_R\) is fixed and \(M_Rp\le M_RY^{1/4}\). Thus the mean number of those neighbours, conditional on \(x\) in the allowed classes of the interval, is at most
+\[
+ \sum_{\substack{p\in\mathcal A\\X<p\le X^K}}\frac1{p-1}+o_R(1)=1+o_R(1).
+\]
+Here the sum can run over the entire interval \((X,X^K]\), separately from the prime harmonic estimate on its complete dyadic subintervals. Each successor has at most four distinct prime factors larger than \(Y^{1/4}\) for large \(Y\), since the product of five exceeds \(2Y+1\). Passing from counting measure to charge in a dyadic interval multiplies the small-neighbour mean by at most two. The charge-weighted average out-degree is therefore at most \(7\) for large \(X\), uniformly over these intervals with \(R\) fixed. Discarding vertices with out-degree exceeding \(16\) removes at most \(7/17\) of the charge. The remaining graph is \(17\)-colourable by processing vertices in increasing order.
+
+At the same time one can require many factors \(p\equiv3\bmod4\) of the successor, with \(R<p\le X^{1/8}\). The number of these factors has mean
+\[
+ \mu=\sum_{\substack{R<p\le X^{1/8}\\p\equiv3\bmod4}}\frac1{p-1}
+      =\tfrac12\log\log X+O_R(1)
+\]
+and variance \(O(\mu)\) in each dyadic interval of candidate primes. For the second moment, the distinct-pair conditions use moduli \(M_Rpq\le M_RX^{1/4}\), and each such modulus occurs at most twice in the ordered-pair count. Bombieri–Vinogradov makes the total errors in each moment \(o_R(1)\) after normalization by the interval count. The main terms are those of independent indicators with means \(1/(p-1)\). Chebyshev's inequality, together with the factor-of-two comparison of charge and counting measure, therefore allows us to delete charge \(o_R(1)\) while keeping at least \(\tfrac14\log\log X\) such factors at every retained vertex.
+
+One of the \(17\) colour classes then has charge at least \(1/40\) for all sufficiently large \(X\). Use that class as \(S\) in the same padding argument. Every receiving base is above \(R\). Writing \(d=(x+1)/2\), the \(\tfrac14\log\log X\) factors all have \(p^2\le d\), and they are nonseed for even binary exponent \(a\), since an odd prime dividing \(2^a+1\) then has order for base \(2\) divisible by \(4\). Also \(x+1\le d^2\). For \(k=\lfloor\log_2 \max_{p\mid d}p\rfloor\), the factor count eventually exceeds \(\lfloor \log_{100}(k+1)/7\rfloor\), since \(k=O_R(\log X)\).
+
+One may add an actual binary origin with \(a\equiv16\bmod32\) without supplying any of the named columns in this large-base construction. Every named prime is larger than \(65537\). For those at which the order of \(2\) is \(32d_p\) with \(d_p\) odd, one has \(d_p>1\), as order \(32\) would imply divisibility of \(2^{16}+1=65537\). Choose \(a/16\) odd and \(1\bmod d_p\) simultaneously. Taking this \(a\) large enough, the overall dyadic budget \(a+1\) can be filled exactly by adding harmless auxiliary primes congruent to \(1\bmod4\) and \(1\) modulo the named bases. Every odd row then has cost one. This adds no supply to the named columns and can add arbitrarily little charge.
+
+The remaining unitary-perfect constraints include balance at the unnamed columns, closure under the successor prime factors there, and the full abundance equation. The construction shows why a reciprocal-charge bound using only the tall selected receivers, their normalized capacities and the prime rows that feed them needs additional information from those constraints.
+
+## The full abundance can approach two from below
+
+The large-base construction also admits an arbitrarily small positive
+abundance deficit. Add the four simple components
+\(3,5,7,13\), whose combined abundance is \(128/65\). They
+supply 3 and 7 once and require one unit each at 5 and 13.
+Include these four bases in the named set for the padding
+construction. Every selected successor avoids these four small primes by
+the definition of \(\mathcal A\).
+The repeated exponents can be multiples of the added \(q-1\)
+as well, and the binary origin avoids these four bases by its
+phase. The two missing units at 5 and 13 are supplied by the
+same auxiliary-prime construction.
+
+The selected class has total log abundance at least its
+charge \(1/40\), which exceeds \(\log(65/64)\). Since each
+individual log factor is at most \(1/X\), keep a subset whose
+log abundance lies strictly below \(\log(65/64)\), with gap
+at most \(1/X\). For example take an initial segment just
+before the threshold is first reached. An equality at that
+threshold would require a product of the selected abundance
+factors equal to \(65/64\). Each selected prime is larger
+than 13 and divides no other selected successor, so every
+nonempty selected product has an uncancelled prime in its
+denominator. Hence this equality cannot occur. Also,
+\[
+ 0\le \log(1+1/x)-\frac1{x+1}\le\frac1{x^2}.
+\]
+The retained selected charge therefore tends to
+\(\log(65/64)>0\).
+
+Perform the padding on this retained subset. The repeated
+exponents and the padding primes can be chosen large enough
+to use less than half the positive log gap to 2. Choose the
+binary exponent large enough after these choices. Its
+abundance contribution can be made arbitrarily small. The
+additional primes needed for the dyadic budget can be taken
+arbitrarily large for this fixed exponent, so they also
+fit inside the gap. In the budget count use the actual
+four costs \(2,1,3,1\) of the small block. All other odd
+rows still have cost one.
+
+Thus the named odd columns and the full dyadic valuation
+balance hold exactly, the total abundance approaches 2 from
+below, and positive selected charge persists at arbitrarily
+large row sizes. The construction leaves the unnamed odd
+columns open. A uniform positive abundance gap cannot follow
+from the stated partial balances alone.
