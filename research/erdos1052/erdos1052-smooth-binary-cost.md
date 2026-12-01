@@ -148,6 +148,46 @@ If also (ellle L) for a fixed positive integer (L), the bound
 (Hle(1+m)^L) gives
 (mgg_{S,delta,L}(log a/loglog a)^{1/L}).
 
+## The budget for the terminal transfer sites
+
+Let (ell>0) again count the simple vertices with (A_v>1)
+and no proper descendant with that property, and put (s=|S|).
+Their subtrees are disjoint. At each of these vertices write
+(p_i+1=c_i d_i), with (d_i=A_i) and
+(c_i=2^{b_i}prod_{u	ext{ child of }i}p_u).
+Each child subtree has no repeated transfer, so a child
+root (p_u) is less than two to the power of that subtree's
+dyadic cost. This follows by multiplying its successors
+and cancelling all simple primes except (p_u). Consequently
+[
+  sum_ilog c_ile Blog 2,qquad
+  sum_ilog d_ilelog D.
+]
+The pairs ((c_i,d_i)) are distinct because so are the primes
+(p_i). For (0<	aule1), summing over all positive
+integers in the first coordinate and (S)-smooth integers
+in the second gives
+[
+ sum_i c_i^{-2}d_i^{-	au}
+ le zeta(2)prod_{qin S}(1-q^{-	au})^{-1}
+ ll_s 	au^{-s}.
+]
+The last comparison uses (qge3) and is uniform in (S) of
+the given cardinality. The arithmetic-geometric mean inequality
+bounds the left side below by
+(ellexp(-(2Blog2+	aulog D)/ell)). Taking
+(	au=min(1,ell/max(1,log D))) shows that
+[
+ 2Blog 2 ge ellleft(logell-slog(1+log D/ell)-O_s(1)
+ight).
+]
+For the binary origin (log D=O(a)), and (ellle Ble a+1).
+For any fixed (arepsilon>0), either
+(ell<a^{s/(s+1)+arepsilon}) or the bracket is
+(gg_{s,arepsilon}log a) for large (a).
+It follows that
+(ellll_{s,arepsilon}a^{s/(s+1)+arepsilon}+B/log a).
+
 ## Varying support of bounded cardinality
 
 The dependence on the primes in (1) can be kept explicit.
