@@ -18,13 +18,19 @@ odd prime. There are two possibilities.
   \(DR=2^b+1\). The problem reduces to a two-root seed with fixed
   multiplier \(DR\).
 
-In particular, for \(D=1\) only the second case can occur. The fixed root
-must be the Fermat prime \(2^b+1\) and must be either one of the anchors
-or \(5\), by the [unit seed residue argument](erdos1052-moving-root-unit-seed.md).
-The fixed-seed two-root certificates exclude every power of two \(b\)
-through \(4096\). Thus the three-root unit seed has only finitely many
-solutions unless an anchor is a Fermat prime \(2^b+1\) with \(b>4096\).
-For \(D=3\), finiteness holds for all anchors, as proved below.
+The [uniform two-root theorem](erdos1052-fixed-seed-uniform.md)
+excludes the second case for every fixed \(D\) and fixed \(R\).
+Consequently the three-root unit seed \(D=1\) has only finitely
+many solutions for arbitrary fixed odd prime anchors. The
+argument below also proves finiteness for \(D=3\).
+
+The remaining possible infinite families have all three roots
+growing, \(D=2^b+1\) with \(b\ge2\) a power of two, and
+\(a=bm\) with \(m\) an unbounded odd prime. Each root then has
+order \(2bm\) for the base \(2\). For the first such case
+\(D=5\), the [sparse-shift certificate](erdos1052-three-root-sparse-shifts.md)
+requires at least nine edges in each path. The all-growing
+Fermat cases with \(D\ge5\) remain open by these arguments.
 
 ## A pure endpoint cannot approach an odd-scaled power of two
 
@@ -206,4 +212,4 @@ assert counts == [1, 2, 4, 6, 9, 11, 9, 8, 6, 4, 4, 4, 0]
 The empty last level contradicts the existence of the two remaining
 growing shifts. This proves finiteness for \(D=3\) with arbitrary fixed
 odd prime anchors. For the two-root reductions, see the
-[fixed odd seed note](erdos1052-moving-root-fixed-seed.md).
+[uniform two-root theorem](erdos1052-fixed-seed-uniform.md).
