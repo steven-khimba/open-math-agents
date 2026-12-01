@@ -658,6 +658,22 @@ may be multiplied across suppliers. In particular with
 squarefree \(I\) and \(C=u\), all forced primes are
 external and \(\sum_i v_p(e_i)\le u-1\).
 
+With squarefree \(I\), the external input contributes
+one copy of \(p\) and only the other vertices of the
+component can supply the rest. If there are \(m\) such
+suppliers, then \(m\le C-1\). Writing \(h_i\) for
+the minimal-order baseline of each supplier, the same
+aggregate bound gives
+\[
+  e_p\le u + m(C-u) + \sum_i h_i.
+\]
+Indeed \(\sum_i t_i\le u-1\), and each supplier can
+contribute at most \(C-u\) units of amplification
+before its excess is counted. If all baselines are
+at most \(H\), this bounds \(e_p\) by
+\(u+(C-1)(C-u+H)\). In the saturated case \(u=C\),
+baseline one therefore gives \(e_p\le 2C-1\).
+
 ## The outgoing valuations determine the 2-adic cost
 
 By (1), $\log_2(w/D_w)<c_w<1+\log_2(w/D_w)$.

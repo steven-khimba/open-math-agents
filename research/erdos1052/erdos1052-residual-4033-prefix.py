@@ -155,7 +155,7 @@ def smooth_choices(bases, low, high, width):
 
 def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix_length=None, *,
                     segment_limit=None, factor_limit=FACTOR_LIMIT, require_strong=False, minimum_repeated=4,
-                    unit_cost_only=False):
+                    unit_cost_only=False, certified_exclusions=frozenset()):
     """Replay closures from individual starts or fixed increasing prefixes."""
     avoids_reserved, twos = residual["avoids_reserved"], residual["twos"]
     target, cost = residual["TARGET"], residual["COST"]
@@ -423,6 +423,8 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
         def visit(remaining, width, last, used, supplied, repeats):
             nonlocal visited
             visited += 1
+            if certified_exclusions and tuple(p**e for p, e in used.items()) in certified_exclusions:
+                return False
             if remaining < 1:
                 return False
             if remaining == 1:

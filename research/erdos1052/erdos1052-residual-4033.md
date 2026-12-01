@@ -181,6 +181,25 @@ of \((121,241)\) and every third component after \((121,157)\)
 except 1093. The final replay below closes this last branch
 after 121. The 18 two-component prefixes after 73 remain.
 
+Within \((73,757)\), the
+[fourth-prefix certificate](erdos1052-residual-4033-757-prefixes.py)
+excludes 232597 and 232633 after the third component 1753.
+Both fourths already force six repeated bases. The six-component
+tail has too little abundance, so parity forces an eight-component
+tail with all costs one. Exact successor supports and the return
+budget at 109 exclude the two available slots beyond the six
+mandatory bases. With these prefixes removed, the next numerical
+cap occurs at fourth component 232681.
+
+For \((73,1093)\), the
+[six-base certificate](erdos1052-residual-4033-sixth-73-1093.py)
+covers all 18 third components left by the five-base replay.
+The third components 1297 and 1681 fix the two additional bases
+in the exactly-five case. The other third components fix one base
+and bound the remaining unknown base by deleting large simple
+suppliers. The numerical replay with six repeated bases excludes
+the two fixed-support thirds.
+
 The segmented replay extends generic candidate enumeration
 beyond the catalogue using an exact segmented prime sieve
 and direct enumeration of higher prime powers. It uses
@@ -655,4 +674,6 @@ python3 erdos1052-residual-4033-eighth-1201.py
 python3 erdos1052-residual-4033-eighth-1093.py
 python3 erdos1052-residual-4033-1093-support.py
 python3 erdos1052-residual-4033-ninth-1093.py --replay
+python3 erdos1052-residual-4033-757-prefixes.py --replay
+python3 erdos1052-residual-4033-sixth-73-1093.py --replay-frontier
 ~~~
