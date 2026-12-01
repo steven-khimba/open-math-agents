@@ -396,30 +396,84 @@ exponents at least three, one factor in
 \((p^{e-1}-q)(q^{f-1}-p)=pq+1\) already exceeds the
 right side. Only the three-vertex case remains.
 
-For prime \(D=p\), suppose the source has only one
-repeated base. Its vertices are \(p^e\) and two simple
-primes. Both simple primes exceed \(p\) since each
-vertex has abundance below the source abundance
-\(1+1/p\).
+For prime \(D=p\), the exponent of the vertex \(p^e\)
+is even because its cost is one. If \(e\ge4\), the other
+two vertices must return at least three copies of \(p\).
+Either both supply \(p\), giving lower bounds
+\(2p-1\) and \(2p^2-1\) on their values, or just one
+does, giving lower bounds \(2p^3-1\) and \(p+2\).
+In either case these two upper abundance factors times
+\(1+p^{-4}\) fall below \(1+1/p\) for \(p\ge23\),
+so \(e=2\).
 
-The exponent \(e\) is even since the first vertex costs one.
-If \(e\ge4\), the two simple primes must return at least
-three copies of \(p\). Either both supply \(p\), in which
-case their values are bounded below by \(2p-1\) and
-\(2p^2-1\), or just one does, giving lower bounds
-\(2p^3-1\) and \(p+2\). In either case these two upper
-abundance factors times \(1+p^{-4}\) fall below \(1+1/p\)
-for \(p\ge23\).
-
-For \(e=2\), the odd part of \(p^2+1\) is too small to
+If the other two vertices are simple, the odd part of
+\(p^2+1\) is too small to
 contain both greater primes. Strong connectivity therefore
 forces a path from \(p^2\) through one simple prime \(q\)
 to the other \(r\), then back to \(p\). In particular
 \(q\ge4p-3\) and \(r\ge2p-1\). Their abundance times
 \(1+p^{-2}\) again falls below \(1+1/p\) for \(p\ge23\).
-This excludes a prime-transfer split with just one repeated
-base in the source. Squarefree gap-nine transfers with
-at least four prime factors also have no split.
+Thus the source cannot have just one repeated base.
+
+Suppose instead it has an internal repeated vertex
+\(R=r^f\) and one simple vertex \(s\). The outgoing odd
+product is \(O=(p+1)/8\). If \(R\) supplies \(s\),
+the odd part \(M=(p^2+1)/2\) can supply only \(r\)
+and outgoing factors. Since \(\gcd(M,O)=1\), it
+supplies only \(r\) and divides \(R\). If \(R>M\) then
+\(R\ge3M\), and the abundance upper bound using
+\(p^2,3M,p+2\) is below \(1+1/p\) for \(p\ge23\).
+Thus \(R=M\), and the abundance identity gives
+\(s=p+3+12/(p-3)\), which is not an integer.
+
+If \(p^2\) supplies \(s\), strong connectivity
+forces \(R\) to supply \(p\). It cannot also supply
+the simple vertex, so \(R+1=2pk\) with \(k\mid O\).
+Write \(O=kl\), so \(p=8kl-1\), with \(k,l\)
+odd. Solving the abundance equation gives
+\[
+ s=\frac{p^2+1}{2T},\qquad T=2l(2k-1)-1.
+\]
+Modulo \(T\), we have \(p\equiv4l+1\) and
+\((2k-1)p\equiv2k+1\). Hence \(T\) divides both
+\(8l^2+4l+1\) and \(4k^2+1\). For \(k\ge3\) the
+second divisibility gives \(l\le k\). If \(l\ge3\),
+the first odd dividend lies below \(3T\), so it
+equals \(T\). This would give \(2k=4l+3+1/l\),
+impossible. At \(l=1\) we need \(4k-3\mid13\),
+also impossible for odd \(k\ge3\). Finally \(k=1\)
+requires \(2l-1\mid5\). Only \(l=3\) has \(p\ge23\),
+and it gives \(R=45\), which is not a prime power.
+
+Thus a prime gap-nine transfer can split only if all three
+vertices of its first component are repeated. Write the
+other two powers as \(R=r^f\) and \(S=s^g\), with \(R\)
+supplying the one copy of \(p\) returned inside the
+source. The coprimality argument for \(M\) still applies.
+If \(M\) supplied only one of these bases, its power would
+equal \(M\) or be at least \(3M\), and the preceding
+abundance contradictions would apply. Thus \(M\) contains
+both bases. Strong connectivity now forces \(S\) to
+supply \(R\). If \(R\) did not supply \(S\), the full
+power \(S\) would divide \(p^2+1\) and the preceding
+divisor argument for \(T\) would apply unchanged. Hence
+the two internal bases supply one another.
+
+Both \(r,s\) are \(1\bmod4\) since they divide
+\(p^2+1\). As \(R\) supplies \(p\), its exponent is odd
+and \(r\) is a quadratic nonresidue modulo \(p\).
+Quadratic reciprocity and \(p^2\equiv-1\pmod r\) give
+\(r\equiv5\pmod8\). In the decompositions
+\(R+1=2p s^v k\) and \(S+1=2r^u l\), the first
+congruence gives \(k\equiv1\pmod4\), because
+\(R\equiv5\pmod8\) and \(p\equiv3\pmod4\).
+Since \(kl=O\equiv3\pmod4\), the second then gives
+\(S\equiv5\pmod8\). Hence \(s\equiv5\pmod8\) and its
+exponent is odd as well. This leaves only the mutually
+supplying, odd-exponent internal pair in the prime case.
+
+Squarefree gap-nine transfers with at least four prime
+factors cannot split.
 
 In the remaining three-vertex case every value exceeds
 \(D\), the second exceeds \(2D\), and the third exceeds
