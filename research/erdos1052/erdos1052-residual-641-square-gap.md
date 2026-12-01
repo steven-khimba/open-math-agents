@@ -7,6 +7,7 @@ output exactly 641. The residual group downstream then has input
 \(641^2\), dyadic cost 19 and abundance \(2^{19}/641^2\).
 This forces **another repeated base strictly below 8,000** in the
 downstream group. In particular 641 cannot be its sole repeated base.
+The row-count refinement below improves the cutoff to 2,300.
 
 Suppose all other repeated bases are at least 8,000. Remove the
 repeated powers, and every simple supplier of a repeated base with
@@ -64,3 +65,53 @@ Thus this phase forces repeated 3 or 17. If \(t=4\), the successor
 supplies 1,153; if simple, it supplies 577; and a simple 577 supplies
 \(17^2\). Hence this phase forces a repeat among 17, 577 and 1,153.
 All these successor divisibilities are checked in the same replay.
+
+## The row-count refinement
+
+The same method gives a further repeated base below **2,300**, and
+below **738** when there is exactly one additional repeated base.
+Suppose all \(m\ge1\) additional repeated bases are at least \(Y\).
+Then 3 is absent, whether as a simple prime or as a repeat. Every
+simple donor is \(1\bmod3\), since otherwise its successor would
+supply 3. Thus there are stricter spacing rules for the rows removed
+by the deletion argument.
+
+Let \(n\) count the retained simple rows and let \(s\) count the
+simple donors charged to 641. With one row for \(641^e\), the other
+simple donor starts number at most \(d=18-n-m-s\). These counts
+refer to the starts of the removed paths, so the sets of counted
+rows are disjoint even when the paths overlap. The replay lists
+the first 18 possible simple donors charged to 641 in the
+progression \(p=2\cdot641j-1\), \(j\equiv2\pmod3\), and uses the
+product of the first \(s\) path factors to bound those donors.
+
+For any other repeated receiver \(r\ge Y\), write a donor as
+\(p=2rj-1\). The residue \(p\equiv1\pmod3\) restricts \(j\) to
+one residue class modulo 3, either one or two. The \(i\)-th
+distinct donor to this receiver therefore has path factor at most
+\[
+ f_i=\frac{Y(3i-2)}{Y(3i-2)-1}.
+\]
+The sequence \(f_i\) decreases, so the greatest product over \(d\)
+donors distributed among \(m\) receivers is obtained by balancing
+their counts. If \(d=mu+v\) with \(0\le v<m\), the resulting bound
+is \((\prod_{i=1}^{u}f_i)^m f_{u+1}^{v}\). Along with the bounds on
+the donors to 641 and on the repeated powers, this gives a total
+deletion bound for each \((n,m,s)\).
+
+The [row-count replay](erdos1052-residual-641-square-count.py) also
+sharpens the pure gap when \(n\) is small. A retained forest with
+at most \(n\) rows, at target deficit \(L/A-1>0\) after a partial
+product \(A\), can reach \(L\) only if its next row is at most
+\(hL/(L-A)\), where \(h\) is the number of row places left. The
+replay uses this cap along with the ordinary pure-forest horizon.
+For example it excludes \([1.270472,1.28)\) with at most three
+rows, and \([1.272679,1.28)\) with at most six. Combining these
+caps and deletion bounds excludes all 1,140 triples \((n,m,s)\)
+at their tested thresholds \(Y\). The thresholds for
+\(m=1,2,\ldots,18\), in order, are
+\[
+ 738,1240,1623,1917,2112,2300,2195,1830,1501,
+ 1202,924,695,468,244,59,22,13,9.
+\]
+Thus \(Y=2300\) works without a restriction on \(m\).
