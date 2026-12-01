@@ -36,6 +36,20 @@ def verify():
     print(f'Pure gap checked in {states} states (horizon {horizon:,}).')
     print('Residual input 641 squared requires another repeated base below 8000.')
 
+    smaller_cutoff = 7_500
+    assert all(factor(p) != {p: 1} or p % 3 == 2
+               for p in range(2 * SEED - 1, 2 * smaller_cutoff - 1, 2 * SEED))
+    without_three = (1 + Fraction(1, SEED**2)) * Fraction(
+        smaller_cutoff, smaller_cutoff - 1
+    ) ** (RESIDUAL_COST - 1)
+    assert lower < target / without_three
+    print('Without a repeated 3, the further repeated base is below 7500.')
+
+    assert factor(SEED + 1)[3] == 1
+    assert factor(17 + 1)[3] == 2 and pow(SEED, 1 << 3, 17) == 16
+    assert factor(1153) == {1153: 1} and pow(SEED, 1 << 4, 1153) == 1152
+    assert factor(1153 + 1) == {2: 1, 577: 1} and factor(577 + 1) == {2: 1, 17: 2}
+
 
 if __name__ == '__main__':
     verify()
