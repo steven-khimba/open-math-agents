@@ -160,6 +160,52 @@ its own group has a growing number of simple
 descendants. Hence the external ratio $I/O$ of its
 strongly connected component must also tend to infinity.
 
+### The gap below the next power of two
+
+The residual graph after binary closure has abundance
+\(2^c/D\), where \(D>1\) is the binary transfer and
+\(c=\lceil\log_2 D\rceil\). Let \(G=2^c-D\). In a
+topological ordering of the strongly connected components,
+let \(s_i\) be the total dyadic cost through component \(i\),
+and let \(F_i\) be the odd frontier product after those
+components have been processed. The frontier includes all
+supplies to unprocessed bases from the binary transfer or
+processed components, so \(F_0=D\) and \(F_h=1\) for
+\(h\) strongly connected components.
+
+Cancelling the supplies internal to the processed set gives
+its abundance as \(N_i/D\) with \(N_i=2^{s_i}F_i\).
+Every new component has abundance greater than one, hence
+\[
+ D=N_0<N_1<\cdots<N_h=2^c.
+\]
+Each difference \(N_{i+1}-N_i\) is a positive odd multiple
+of \(2^{s_i}\). Since every strongly connected component
+has dyadic cost at least one, \(s_i\ge i\). It follows that
+\[
+ G\ge\sum_{i=0}^{h-1}2^{s_i}\ge 2^h-1.
+\]
+In particular there are at most \(\lfloor\log_2(G+1)\rfloor\)
+strongly connected components. If there are at least two,
+all components other than the last have combined dyadic
+cost at most \(\lfloor\log_2(G-1)\rfloor\), since
+\(2^{s_{h-1}}\le 2^c-N_{h-1}<G\).
+
+For \(D=2^c-1\) the residual graph must be strongly connected.
+For \(D=2^c-3>1\), a split into two components forces
+\(s_1=1\) and \(N_1=D+1\). Its first component consists of
+one prime power with abundance \((D+1)/D\), so that power
+is exactly \(D\). Thus the graph is strongly connected in
+this case too whenever \(D\) has at least two distinct prime
+factors.
+
+The incoming product \(I\) of any source component divides
+\(D\), and its abundance is at least \(1+1/I\). The full
+abundance is \(1+G/D\), so \(I\ge D/G\). If every prime
+factor of \(D\) exceeds \(G\), every proper divisor of
+\(D\) is smaller than \(D/G\). Thus there is one source
+component and it contains the whole support of \(D\).
+
 ## The outgoing valuations determine the 2-adic cost
 
 By (1), $\log_2(w/D_w)<c_w<1+\log_2(w/D_w)$.
