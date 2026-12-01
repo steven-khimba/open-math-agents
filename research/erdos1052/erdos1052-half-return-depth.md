@@ -190,13 +190,15 @@ the first \(j\) sites. Their returns already use
 \((1-2^{-j})E+o(E)\) of the bound in (8), and their
 minimum supplies the remaining \(2^{-j}E+o(E)\).
 Hence their strict descendants outside the selected
-sites carry only \(o(E)\) return. In particular any
-fixed number of the largest sites must eventually be
-pairwise incomparable in the ancestor order: if one
-were below another, choose \(j\) to include the ancestor
-but exclude that descendant. Together with (7), the
-macroscopic returns in such a profile must be on
-different branches of a single dominant tree.
+sites carry only \(o(E)\) return. In particular a larger site cannot lie above a
+smaller site of positive limiting size. This argument
+does not exclude the reverse ancestor order. The
+[ancestor-return inequality](erdos1052-ancestral-return-gap.md)
+does exclude a macroscopic ancestor above the largest
+site when it returns \(E/2-o(E)\). Together with (7),
+all these macroscopic returns must be in the dominant
+tree, and the half-sized site is incomparable with
+the others.
 
 The [exact replay](erdos1052-half-return-depth.py)
 checks the path identities and depth bound on several

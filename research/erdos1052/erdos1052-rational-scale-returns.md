@@ -226,3 +226,42 @@ clustering still needs a different argument.
 The [exact replay](erdos1052-rational-scale-returns.py)
 checks prime divisibility after removal of the \(p\)-part,
 including both cancelling and non-cancelling local layers.
+
+## Prime factors outside a selected forest
+
+Take any nonempty collection of complete simple trees
+under \(p^E\). In this section \(Z,H,C,D\) refer only to
+those trees, and \(d_*=E-H\). Let \(Q=(p^E+1)/Z\).
+When \(E=2^t\) with \(t\ge1\), let \(k\) count the odd
+prime factors of \(Q\), with multiplicity. If \(H>0\),
+then
+\[
+  p^{d_*}+p^{-H} >
+   \frac{D\,E(2E+1)^k}{d_*\log_2 3+\log_p2}.            \tag{6}
+\]
+In particular a tree returning almost all the valuation
+has a larger minimum deficit if it leaves even one
+other odd factor in the source layer. For fixed \(p\),
+\(k=1\) gives \(d_*>2\log_p E-\log_p d_*-O_p(1)\).
+When \(k=0\) the entire odd source product is selected.
+
+Indeed, the product of the selected trees' abundances
+\(\mathcal A\) is below two, and
+\[
+  Z\mathcal A=2^C p^H D,\qquad
+  Q2^C D=(p^{d_*}+p^{-H})\mathcal A.
+\]
+At \(A=1\), the grade gap bound (3) and the monomial count
+give
+\[
+ E \le 2^M(E-\log_p Z+\log_p B)
+   < 2^C(d_*+C\log_p(3/2)+\log_p2).
+\]
+Here \(B\le3^C D\), \(M\le C\) as every return uses a
+row, and the bound on \(Z\) uses \(\mathcal A<2\).
+Since \(Q\) is even and \(H>0\), the exact abundance
+identity gives \(2^C\le p^{d_*}-1\), and hence
+\(C<d_*\log_2 p\). Finally all odd divisors of
+\(p^{2^t}+1\) have order \(2E\) for \(p\), so
+\(Q\ge2(2E+1)^k\). Substituting these into the bound
+on \(Q2^C D\) gives (6).
