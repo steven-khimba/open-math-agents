@@ -574,6 +574,32 @@ starts at excess at least one, so even its highest
 bit has position at most \(B-3\). This proves the
 bound on both stems.
 
+### Two terminals in one root tree
+
+If the two stems join, let \(T\) be the total cost at
+the fork and on the unary path above it. Write \(v_1,v_2\)
+for the absolute constants of the two unary polynomials
+entering the fork. Then
+\[
+ Q(0)=2^T v_1v_2-C,
+\]
+where \(C\) has an initial 1 bit and successive 1 bits
+at the cumulative costs counted back along the unary
+path to the fork. The highest bit has position
+\(T-u\), where \(u\ge1\) is the cost of the fork.
+This follows by applying the recurrence first at the
+fork and then at each of its ancestors.
+
+The exact congruence \(Q(0)\equiv1\pmod{2^B}\) gives
+\(C\equiv-1\pmod{2^{\min(T,B)}}\).
+If \(T\ge B\), the final \(B-1\) unary steps above
+the fork all have cost one. If \(T<B\), then
+\(C=2^T-1\) since \(C<2^T\). In that case the
+fork and every step above it have cost one, and
+\(v_1v_2\equiv1\pmod{2^{B-T}}\). The inverse argument
+for separate roots therefore applies to the two
+stems with precision \(B-T\) in this case.
+
 ### Before the third terminal
 
 With exactly three terminals, consider the first scale
