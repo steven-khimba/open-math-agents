@@ -117,5 +117,4 @@ supplier is forced into one of two Mersenne-dominated families:
 All configurations with overlapping third-base support, and all
 prime-quotient configurations with a repeated third row, are excluded.
 The [terminal-family argument](erdos1052-terminal-mersenne-sieve.md)
-now also excludes alternative 2 globally. The Mersenne-supplier
-alternative 1 is narrowed in the [separate reduction](erdos1052-k3-mersenne-supplier.md).
+now also excludes alternative 2 globally. The Mersenne-supplier alternative 1 is also excluded by the [completed reduction](erdos1052-k3-mersenne-supplier.md) and its [small-exponent check](erdos1052-k3-simple-mersenne-small.md).
