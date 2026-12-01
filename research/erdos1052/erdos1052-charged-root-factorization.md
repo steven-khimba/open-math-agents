@@ -123,3 +123,43 @@ contradiction and the finite-state sieve still apply. The branch with
 interior multipliers now requires at least one to occur within bounded
 reverse cost of an endpoint, along a subsequence of any infinite
 family.
+
+## Consequences at fixed binary transfer
+
+Write \(T\) for the total odd binary transfer in a unitary perfect
+number. Suppose the simple binary forest consists of at most two
+unary seed arms, allowing repeated outputs anywhere along an arm.
+Read each arm from its terminal to its seed root, using initial
+anchor 1. Each odd step factor is exactly the product of repeated
+outputs at that row. Thus the product of odd step factors on both
+arms is \(T/D\), where \(D\mid T\) is the direct repeated output of
+the seed, and \(DPQ=2^a+1\) when both arms exist. No arms, or just
+one arm, give finiteness at fixed \(T\) by the single-root result.
+
+For two arms and \(D=1\), an infinite family would have even \(a\),
+since odd \(a\) forces an endpoint equal to 3. As before a root
+\(P\equiv2\pmod3\) is also \(1\pmod4\), and its final dyadic cost
+is one. In the last step \(P=2m p-1\), this implies \(3\mid mp\).
+If \(3\nmid m\), then \(p=3\) or \(p\) is the fixed initial anchor,
+and the bounded factor \(m\) makes \(P\) bounded. Therefore an infinite
+family with \(D=1\) requires \(3\mid T\), and at least one root
+itself transfers a factor of 3 to the repeated part.
+
+For \(D>1\), the factorisation above forces \(D=2^b+1\) with \(b\) a
+power of two. If \(D=T\), no odd multiplier remains on the two arms,
+and the [uniform fixed-seed theorem for arbitrary odd anchors](erdos1052-fixed-seed-odd-anchors.md)
+makes the family finite. Consequently two unary arms have only
+finitely many solutions at every fixed \(T\) coprime to 3 with no
+proper Fermat divisor \(D>1\). This includes every fixed prime
+\(T>3\), even with unrestricted interiors, and every power of a
+non-Fermat prime \(T_0>3\). For the latter, a Fermat value cannot be a
+proper prime power: if \(r^k-1=2^b\) and \(k\) has an odd factor
+greater than one, the corresponding geometric sum is odd and greater
+than one. If \(k\) is even, \(r^{k/2}-1\) and \(r^{k/2}+1\) must be
+the adjacent powers of two 2 and 4, giving \(r^k=9\), which is not a
+Fermat value.
+
+In each finite case the seed argument bounds \(a\). The
+[bounded-transfer residual enumeration](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite)
+then bounds the remaining groups. The result holds for any finite
+set of transfer values satisfying the same conditions.
