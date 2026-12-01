@@ -70,3 +70,37 @@ excludes \(S\equiv3\pmod4\), and the root modulo 7 excludes
 respectively \(S\equiv4\) and \(6\pmod{10}\). These exclusions apply
 to the unbounded branch since both values are larger than the fixed
 sieve primes.
+
+## The three remaining shifts cannot freeze early
+
+At most one of the unit-ending shifts has seven low ones. If two
+did, the third would be \(15^{-1}\equiv111\pmod{128}\), with
+markers \(0,1,2,3,5,6\). The reverse gap two forces residue minus
+one modulo 3 after the initial unit run, and the next marker
+would then give zero. Also none of the shifts has fourteen low
+ones: the other two would satisfy \(15VW\equiv-1\pmod{2^{14}}\),
+contradicting the [seed-three pair test](erdos1052-three-moving-pure-roots.md#the-case-d3).
+
+The [early-freeze certificate](erdos1052-four-pure-at-three-prefix.py)
+also shows that no marker in the first 22 bits of any unit-ending
+shift has residue minus one modulo any of
+\(3,5,7,11,13,19,37,41\). At the root, residue minus one would
+give a fixed predecessor prime after a unit step, so the endpoint
+would be bounded. At a later marker, residue minus one at prime
+\(q\) would force its earlier predecessor to be the prime \(q\),
+or to be the fixed composite initial anchor if that is the end of
+the path. Reroot at \(q\) in the first case. Both cases make the
+shift equal the finite word \(f\) consisting of markers through
+the current marker. A reroot loses bounded cost, so the other
+two unit-ending shifts must satisfy \(15 f V W\equiv1\) at every
+fixed precision.
+
+The verifier works through the possible finite words of just one
+unit-ending arm. At each new marker whose mask permits minus one,
+it checks the resulting two-arm equation at 96 bits. All 3,293
+candidate words fail, making it valid to erase minus one from
+each such mask before proceeding. In particular every gap
+between markers in the 22-bit window is odd: the first reverse
+unit step gives residue one modulo 3, and an even gap from state
+one would give minus one. This narrows the surviving branch but
+does not yet exclude it.
