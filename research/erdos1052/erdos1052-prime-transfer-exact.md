@@ -135,6 +135,16 @@ It has no simple binary vertices. Its residual problem is
 an abundance of \(2^{17}/65537\) at dyadic cost 17,
 with a repeated power of 65537 as a compulsory component.
 
+The separate [65537 frontier replay](erdos1052-residual-65537-prefix.py)
+forces the increasing prefix \((3,5,7,13)\). It then finds
+fifth components 67, 73 and 109. The exact segmented replay
+excludes 67 in 842,233 prefix states, leaving 73 and 109.
+At the narrower start \((3,5,7,13,109,157,138577)\), it
+also rules out a five-component tail and leaves seven
+unit-cost components. In that tail the repeated exponent
+at 65537 cannot have 2-adic valuation 0, 1, 2, 3, 4 or 6.
+The overall transfer 65537 remains open.
+
 The separate [small-transfer classification](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite)
 includes \(q=3,5\) and finds only \(90\) at transfer 3.
 

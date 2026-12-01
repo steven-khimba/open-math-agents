@@ -160,16 +160,26 @@ def smooth_choices(bases, low, high, width):
     yield from walk(0, 1)
 
 
+def even_total_count_parity(remaining, used, supplied):
+    """The remaining count makes the total residual component count even."""
+    return len(used) % 2
+
+
 def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix_length=None, *,
                     segment_limit=None, factor_limit=FACTOR_LIMIT, require_strong=False, minimum_repeated=4,
-                    unit_cost_only=False, certified_exclusions=frozenset()):
-    """Replay closures from individual starts or fixed increasing prefixes."""
+                    unit_cost_only=False, certified_exclusions=frozenset(),
+                    minimum_exponents=MINIMUM_EXPONENTS, count_parity=even_total_count_parity):
+    """Replay closures from individual starts or fixed increasing prefixes.
+
+    Each mandatory base receives one incoming unit from the binary group.
+    The parity callback may return None when a prefix imposes no count parity.
+    """
     avoids_reserved, twos = residual["avoids_reserved"], residual["twos"]
     target, cost = residual["TARGET"], residual["COST"]
     reserved = residual["RESERVED"]
     reserved_product = prod(reserved)
     assert residual["SMALL_SIMPLE_LIMIT"] < limit <= factor_limit
-    assert len(MINIMUM_EXPONENTS) <= minimum_repeated <= cost
+    assert len(minimum_exponents) <= minimum_repeated <= cost
 
     if segment_limit is not None:
         trial_primes = (2, *primes_below(isqrt(factor_limit) + 1))
@@ -309,7 +319,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
     for prime in primes_below(limit + 1):
         if prime in reserved:
             continue
-        exponent = MINIMUM_EXPONENTS.get(prime, 1)
+        exponent = minimum_exponents.get(prime, 1)
         value = prime**exponent
         while value <= limit:
             if value > residual["SMALL_SIMPLE_LIMIT"] and allows_atom(value):
@@ -347,7 +357,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
                 step = base * base
                 while value < low:
                     value *= step
-                for _ in range(exponent_period // 2):
+                for _ in range(max(1, exponent_period // 2)):
                     if avoids_reserved(value):
                         masses.append((charge, mass(value)))
                         break
@@ -403,7 +413,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
                 for block in range(start, high + 1, SEGMENT_SIZE):
                     for prime in segment_primes(block):
                         if (low <= prime <= high and prime not in reserved
-                                and prime not in MINIMUM_EXPONENTS and allows_atom(prime)):
+                                and prime not in minimum_exponents and allows_atom(prime)):
                             yield component(prime, prime, 1)
 
             powers = []
@@ -412,7 +422,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
                     break
                 if prime in reserved:
                     continue
-                exponent = max(2, MINIMUM_EXPONENTS.get(prime, 1))
+                exponent = max(2, minimum_exponents.get(prime, 1))
                 value = prime**exponent
                 while value < low:
                     value *= prime
@@ -435,7 +445,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
         if len(factorisation) != 1:
             return None
         base, exponent = next(iter(factorisation.items()))
-        if base in reserved or exponent < MINIMUM_EXPONENTS.get(base, 1):
+        if base in reserved or exponent < minimum_exponents.get(base, 1):
             return None
         return component(value, base, exponent)
 
@@ -456,7 +466,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
         remaining = count - len(required)
         # Allow every non-mandatory-seed base in required to be repeated.
         # This can weaken the upper bound when it is actually simple.
-        extra_repeated = max(0, repeats - len(required.keys() - MINIMUM_EXPONENTS.keys()))
+        extra_repeated = max(0, repeats - len(required.keys() - minimum_exponents.keys()))
         if extra_repeated > remaining:
             return Fraction(0)
         # A value can be used in both relaxations above. An unlisted value
@@ -506,13 +516,13 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
                 return False
             if remaining < 1:
                 return False
+            parity = count_parity(remaining, used, supplied)
             if remaining == 1:
-                return width == 0 and repeats == 0 and len(used) % 2 == 0 and supplied == used
-            # Modulo 3 the total residual component count is even.
-            count = width - (len(used) + width) % 2
+                return width == 0 and repeats == 0 and parity in (None, 0) and supplied == used
+            count = width if parity is None else width - (width - parity) % 2
             required = {p: e for p, e in supplied.items() if p not in used}
             missing_seeds = 0
-            for p, exponent in MINIMUM_EXPONENTS.items():
+            for p, exponent in minimum_exponents.items():
                 if p not in used:
                     missing_seeds += 1
                     required[p] = max(required.get(p, 0), exponent)
@@ -521,7 +531,8 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
             maximum_cost = width
             if segment_limit is not None:
                 minimum_count = max(len(required), repeats + missing_seeds)
-                minimum_count += (len(used) + minimum_count) % 2
+                if parity is not None:
+                    minimum_count += (parity - minimum_count) % 2
                 if minimum_count > count:
                     return False
                 maximum_cost -= max(1, minimum_count) - 1
@@ -616,7 +627,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
                 if extended is None:
                     continue
                 enlarged, incoming = extended
-                new_repeat = atom.base not in MINIMUM_EXPONENTS and atom.exponent > 1
+                new_repeat = atom.base not in minimum_exponents and atom.exponent > 1
                 if visit(remaining / abundance(atom.value), width - atom.cost, atom.value,
                          enlarged, incoming, max(0, repeats - new_repeat)):
                     if prefix_length is None or len(used) >= prefix_length:
@@ -627,9 +638,9 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
 
         assert prefix and all(a < b for a, b in zip(prefix, prefix[1:]))
         remaining, width = target, cost
-        repeats = minimum_repeated - len(MINIMUM_EXPONENTS)
+        repeats = minimum_repeated - len(minimum_exponents)
         used = {}
-        supplied = {p: 1 for p in MINIMUM_EXPONENTS}
+        supplied = {p: 1 for p in minimum_exponents}
         for value in prefix:
             assert value <= factor_limit, (prefix, value, factor_limit)
             atom = by_value.get(value) if value <= limit else admissible_large_atom(value)
@@ -641,7 +652,7 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
             used, supplied = extended
             remaining /= abundance(value)
             width -= atom.cost
-            repeats = max(0, repeats - (atom.base not in MINIMUM_EXPONENTS and atom.exponent > 1))
+            repeats = max(0, repeats - (atom.base not in minimum_exponents and atom.exponent > 1))
         possible = visit(remaining, width, prefix[-1], used, supplied, repeats)
         if prefix_length is not None:
             assert not possible, f"Unenumerated prefix after {prefix}"
