@@ -148,6 +148,54 @@ If also (ellle L) for a fixed positive integer (L), the bound
 (Hle(1+m)^L) gives
 (mgg_{S,delta,L}(log a/loglog a)^{1/L}).
 
+## One transfer site on a path
+
+Suppose there is exactly one simple vertex with (A_v>1).
+Let (D_1=A_v), so (D=D_0D_1) with (D_0=A_0).
+Let (P) be the total dyadic cost of the simple vertices
+off the path from this vertex to its root. Those vertices
+form subtrees with no repeated transfer, whose root product
+(J) satisfies (Jle 2^P) by successor cancellation.
+
+Fold the off-path subtrees into the multipliers along the path
+and at the origin. Nested substitution of the path successors
+gives
+[
+ 2^a+1=D_0(U D_1-V),qquad U=2^{B-P}J,qquad 0<V<U.
+]
+To see the last inequality, expand the subtractions by one at
+the simple vertices on the path. After dividing by (U) their
+sum is bounded by the initial segment of the geometric series
+(sum_{jge1}2^{-j}=1), since each simple multiplier is at
+least two. Thus
+[
+ 0<1-rac{2^a}{UD}
+    =rac{D_0V+1}{UD}lerac{2}{D_1}.
+]
+Apply Matveev to the logarithm of (UD/2^a), using the
+fixed primes in (S), the base 2 and the integer (J) of
+logarithmic height at most (Plog2). The coefficients are
+(O_S(a+1)), and comparison with the displayed upper bound
+for (D_1>4) gives
+[
+ log D_1ll_S(1+P)(1+log a).
+]
+The bounded case (D_1le4) satisfies the same estimate.
+Also (D_0ll_S a): for each (qmid D_0) the least
+positive (h) with (2^hequiv-1mod q) divides (a),
+with (a/h) odd and (q
+mid h). Lifting the exponent
+gives (v_q(2^a+1)=v_q(2^h+1)+v_q(a)). The product
+of the terms (q^{v_q(a)}) divides (a).
+Using (B=a-lfloorlog_2 D
+floor) now gives
+[
+ Bge a-O_S((1+P)(1+log a)).
+]
+In particular a single path ending at its only simple
+transfer site uses (Bge a-O_S(log a)), even when
+the path has unbounded length.
+
 ## The budget for the terminal transfer sites
 
 Let (ell>0) again count the simple vertices with (A_v>1)
