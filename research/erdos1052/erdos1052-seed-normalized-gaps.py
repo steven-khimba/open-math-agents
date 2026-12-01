@@ -78,7 +78,46 @@ def verify_seven(by_support):
     assert Fraction(8, 5) * Fraction(1025, 1024) * inflated < Fraction(381, 200)
     assert Fraction(4, 3) * Fraction(129, 128) * inflated < Fraction(381, 200)
     assert Fraction(4, 3) * Fraction(130, 129) * Fraction(2**64 + 1, 2**64) * inflated < Fraction(381, 200)
-    print('Additional powers-of-seven seed and parent bounds verified.', flush=True)
+    verify_forced_thirteen_chain(by_support, cap)
+
+
+def unary_parent_primes(child, bound):
+    candidates = []
+    odd = child
+    while 2 * odd - 1 < bound:
+        factor = 2
+        while factor * odd - 1 < bound:
+            prime = factor * odd - 1
+            if small_prime(prime):
+                candidates.append(prime)
+            factor *= 4
+        odd *= 7
+    return sorted(candidates)
+
+
+def verify_forced_thirteen_chain(by_support, remainder_cap):
+    assert 2 * 181 * 31 - 1 >= 1447
+    assert unary_parent_primes(181, 1447) == []
+    base = Fraction(112, 65) * remainder_cap
+    assert base * Fraction(1025, 1024) * Fraction(182, 181) * Fraction(1448, 1446) < Fraction(1887, 1000)
+
+    # The only candidate extra children in a fork with successor below 8301 are 31 and 37.
+    assert 2 * 103 * 41 - 1 >= 8300 and 2 * 103 * 31**2 - 1 >= 8300
+    assert sorted(p for p in range(31, 41) if small_prime(p) and p % 3 == 1) == [31, 37]
+    assert 37 + 1 == 2 * 19 and 19 + 1 == 4 * 5
+    assert 2 * 103 * 31 - 1 == 6385 and 6385 % 5 == 0
+    assert 8 * 103 * 31 - 1 >= 8300 and 2 * 103 * 31 * 7 - 1 >= 8300
+    assert unary_parent_primes(103, 8300) == [823]
+    assert base * Fraction(16385, 16384) * Fraction(104, 103) * Fraction(8301, 8299) < Fraction(189, 100)
+    assert pow(2, 411, 823) == 1
+
+    # 7**3 has too low a mantissa, and 7**4 already requires a >= 14 in this phase.
+    assert Fraction(7**3, 256) < Fraction(189, 100) and 7**4 > 2**10 + 1
+    chain_cap = Fraction(2363, 2000)
+    assert by_support((7,))(chain_cap, Fraction(3, 2), omit_three=True,
+                            required_parents=((13, 103), (103, 823))) == 58655
+    assert Fraction(8, 5) * Fraction(16385, 16384) * chain_cap < Fraction(9453, 5000)
+    print('Powers of seven: forced chain checked in 58,655 states. New cutoff 1.8906.', flush=True)
 
 
 def verify():

@@ -62,11 +62,14 @@ def make_terminal_deficit(support, next_rows):
     return terminal_deficit
 
 
-def verify_gap(lower, upper, support, next_rows, terminal_deficit, *, omit_three=False):
+def verify_gap(lower, upper, support, next_rows, terminal_deficit, *, omit_three=False,
+               required_parents=()):
     stack = [(3, Fraction(1), ())]
     if not omit_three and 3 not in support and Fraction(4, 3) < upper:
         stack.append((3, Fraction(4, 3), (3,)))
     visited = 0
+    parent_by_child = dict(required_parents)
+    mandatory_rows = sorted(set(parent_by_child) | set(parent_by_child.values()))
     while stack:
         last, abundance, roots = stack.pop()
         visited += 1
@@ -74,6 +77,9 @@ def verify_gap(lower, upper, support, next_rows, terminal_deficit, *, omit_three
             return None
 
         cutoff = max(last, int(abundance / (upper - abundance)))
+        next_mandatory = next((prime for prime in mandatory_rows if prime > last), None)
+        if next_mandatory is not None and next_mandatory <= cutoff:
+            continue
         deficit = 1 - abundance / lower
         power = (cutoff + 1).bit_length()
         if Fraction(2 * len(roots), cutoff + 1) + terminal_deficit(power - 1) < deficit:
@@ -81,8 +87,13 @@ def verify_gap(lower, upper, support, next_rows, terminal_deficit, *, omit_three
         while Fraction(2 * len(roots), 1 << power) + terminal_deficit(power) >= deficit:
             power += 1
         horizon = (1 << power) - 2
+        if next_mandatory is not None:
+            horizon = min(horizon, next_mandatory)
 
         for prime, children in next_rows(roots, cutoff, horizon):
+            if any((child in children) != (prime == parent)
+                   for child, parent in parent_by_child.items()):
+                continue
             new_abundance = abundance * Fraction(prime + 1, prime)
             if new_abundance < upper:
                 remaining = tuple(child for child in roots if child not in children)
