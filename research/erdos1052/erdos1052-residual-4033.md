@@ -165,10 +165,12 @@ The third-component replay initially leaves 25 triples
 after 121. A strengthened segmented replay uses the
 six-repeated-base bound below to exclude every continuation
 of \((121,193)\) and \((121,277)\), six triples after
-\((121,157)\), and five after \((121,241)\). This leaves ten
-triples after 121. The possible third components after 157 are
-1093, 1153, 1201, 1213, 1237, 1321, 1621 and 1753. After
-241 the third component is 361 or 397. Across all three
+\((121,157)\), and five after \((121,241)\). The
+seven-repeated-base bound then excludes \((121,157,1621)\)
+and \((121,157,1753)\) with larger numerical caps. This leaves
+eight triples after 121. The possible third components after
+157 are 1093, 1153, 1201, 1213, 1237 and 1321. After 241 the
+third component is 361 or 397. Across all three
 first components there are 41 surviving two-component prefixes.
 
 The segmented replay extends generic candidate enumeration
@@ -182,6 +184,10 @@ to be reachable from one. The replay checks those conditions
 through the known edges and remaining incoming valuations.
 It keeps viable branches open at the generic cap of
 20,000,000 or the separate factorisation cap of 50,000,000,000.
+The larger replay uses caps of 200,000,000 and
+500,000,000,000 respectively. When the remaining slots all
+have forced bases, even larger candidates can be checked
+exactly by dividing their successors by the known bases.
 
 ## The residual successor graph is strongly connected
 
@@ -299,7 +305,8 @@ requires at least six repeated bases.
 
 ### A seventh repeated base after 121 and 157
 
-For each of the eight surviving triples after \((121,157)\),
+For each of the eight triples after \((121,157)\) left by
+the six-repeated-base replay,
 the third component is a simple prime and supplies a base
 between 157 and that prime. This base must be repeated, as
 must 79 from 157. If there are exactly six repeated bases,

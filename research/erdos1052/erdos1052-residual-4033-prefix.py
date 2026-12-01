@@ -29,6 +29,7 @@ SEGMENTED_EXCLUSIONS_AFTER_121 = (
     (121, 157, 1873), (121, 193, 541), (121, 193, 673), (121, 241, 421), (121, 241, 457),
     (121, 241, 577), (121, 241, 613), (121, 241, 661), (121, 277, 313), (121, 277, 361),
 )
+LARGE_SEGMENT_EXCLUSIONS_AFTER_121 = ((121, 157, 1621), (121, 157, 1753))
 
 
 class Component(NamedTuple):
@@ -144,9 +145,40 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
     def component(value, base, exponent):
         return Component(value, base, exponent, twos(value + 1))
 
+    restricted_successors = {}
+
     @cache
     def successors(atom):
+        if atom in restricted_successors:
+            return restricted_successors[atom]
         return factor_counts((atom.value + 1) >> atom.cost)
+
+    def supported_atom(value, required, used):
+        """Test a large atom when every remaining base is already known."""
+        if not allows_atom(value):
+            return None
+        for base in required:
+            if value % base == 0:
+                break
+        else:
+            return None
+        quotient, exponent = value, 0
+        while quotient % base == 0:
+            quotient //= base
+            exponent += 1
+        if quotient != 1 or exponent < required[base]:
+            return None
+        atom = component(value, base, exponent)
+        quotient = (value + 1) >> atom.cost
+        factors = {}
+        for destination in required.keys() | used.keys():
+            while quotient % destination == 0:
+                factors[destination] = factors.get(destination, 0) + 1
+                quotient //= destination
+        if quotient != 1:
+            return None
+        restricted_successors[atom] = factors
+        return atom
 
     initial_atoms = []
     for prime in primes_below(limit + 1):
@@ -384,7 +416,11 @@ def verify_prefixes(starts, residual, primes_below, factor_counts, limit, prefix
                     if not low <= value <= high:
                         continue
                     if value > factor_limit:
-                        if gcd(value * (value + 1), reserved_product) == 1:
+                        if segment_limit is not None and len(required) == count:
+                            atom = supported_atom(value, required, used)
+                            if atom is not None:
+                                yield atom
+                        elif gcd(value * (value + 1), reserved_product) == 1:
                             yield None
                         continue
                     atom = by_value.get(value) if value <= limit else admissible_large_atom(value)
@@ -525,6 +561,13 @@ def main():
                                        segment_limit=SEGMENT_LIMIT, factor_limit=SEGMENT_FACTOR_LIMIT,
                                        require_strong=True, minimum_repeated=6)
             excluded = {prefix[1:] for prefix in SEGMENTED_EXCLUSIONS_AFTER_121}
+            assert all(prefix[1:] in pairs and prefix[1:] not in excluded
+                       for prefix in LARGE_SEGMENT_EXCLUSIONS_AFTER_121)
+            residual["check_seventh_base_after_121_157"](pure["could_be_prime"], factor_counts)
+            assert not verify_prefixes(LARGE_SEGMENT_EXCLUSIONS_AFTER_121, residual, primes_below, factor_counts,
+                                       1_500_000, segment_limit=200_000_000, factor_limit=500_000_000_000,
+                                       require_strong=True, minimum_repeated=7)
+            excluded.update(prefix[1:] for prefix in LARGE_SEGMENT_EXCLUSIONS_AFTER_121)
             print(f"121: {len(pairs) - len(excluded)} second and third component pairs remain "
                   f"in {[pair for pair in pairs if pair not in excluded]}.")
 
