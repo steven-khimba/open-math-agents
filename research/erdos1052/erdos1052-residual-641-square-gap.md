@@ -244,7 +244,18 @@ additional repeats coexist with exactly two simple rows. The same
 exact initial caps bound their respective second simple values by
 804 and 352. In the first case \(5+1\) supplies repeated 3, with
 even exponent at least four. In the other, \(13+1\) supplies
-repeated 7. These two smaller-simple branches remain to be checked.
+repeated 7.
+
+## The first simple row is 5
+
+The [simple-5 replay](erdos1052-residual-641-square-five.py) applies
+the square abundance caps and the known incoming odd factors to
+all 66 eligible second primes through 804. Only 17, 37 and 41
+survive that cap. The exact ordered searches exclude \((5,37)\)
+and \((5,41)\) in 49 and 35 states, respectively. In the remaining
+case \((5,17)\), abundance alone forces exponents at least five
+on the mandatory base 3 and at least three on bases 7, 11 and 13
+if present. The dyadic cost requires even exponents at 3, 7 and 11.
 
 ## The first simple row is 13
 

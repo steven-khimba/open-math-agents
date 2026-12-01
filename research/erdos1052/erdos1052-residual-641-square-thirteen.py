@@ -65,9 +65,9 @@ def remaining_upper(width, primes, incoming, occupied, floors, modulus):
     return best * prod(map(ABUNDANCE, optional))
 
 
-def propagate(second, primes, factor):
-    occupied = {13: 1, second: 1}
-    floors = {}
+def propagate(second, primes, factor, *, first=13, floors=None):
+    occupied = {first: 1, second: 1}
+    floors = {} if floors is None else floors.copy()
     while True:
         incoming = TWO_SIMPLE['incoming_for'](occupied, factor)
         if any(incoming[p] > e for p, e in occupied.items()):
