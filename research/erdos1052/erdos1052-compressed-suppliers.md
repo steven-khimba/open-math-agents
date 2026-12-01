@@ -118,6 +118,26 @@ on a directed cycle itself. At least
 $e_q-\lfloor\log_q(2^a+1)\rfloor$ units of its valuation
 are internal to that component, since $D_{2^a}\le2^a+1$.
 
+There is a quantitative version for the weights on the cycle
+itself. Write \(s=|R|\), \(F=\log D_{2^a}\) and
+\(L_q=e_q\log q\). If \(L_q>F\), some directed cycle
+through \(q\) has every edge of weight at least
+\[
+ \frac{L_q-F}{s^2}.
+\]
+Self-edges count as cycles. To prove this, attach a sink to
+each repeated vertex \(w\) with edge weight \(\log(w/D_w)\).
+All repeated vertices now conserve weight, with total input
+\(F\) from the binary source. Repeatedly subtract the
+minimum edge weight around a simple directed cycle. This
+removes at least one internal edge each time, so it uses
+at most \(s^2\) cycles. The remaining acyclic weights
+decompose into source-to-sink paths of total weight \(F\).
+Each such path enters \(q\) at most once. Thus at least
+\(L_q-F\) of the original incoming weight at \(q\) was
+removed along cycles through \(q\). One of those cycles
+carried at least the displayed weight.
+
 ### The integer budget between components
 
 In the contracted graph, multiply the odd prime powers
