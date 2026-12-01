@@ -219,8 +219,9 @@ cap is below the exact target. The
 [same whole-prefix runner with argument 139753](erdos1052-residual-65537-109-139393.py)
 uses that exclusion to close the entire branch in 1,413,275
 prefix states. The [two-slot replay](erdos1052-residual-65537-109-caps.py)
-also excludes the later prefix ending in \((139981,15258037)\)
-after checking 19,488 prime powers.
+also excludes the later prefixes ending in \((139981,15258037)\)
+and \((140401,11091757)\) after checking 19,488 and 540 prime
+powers, respectively.
 
 A [separate exponent check](erdos1052-residual-65537.py)
 excludes all odd exponents at 65537. In the 73 branch
