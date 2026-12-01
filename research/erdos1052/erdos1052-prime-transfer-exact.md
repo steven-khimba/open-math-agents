@@ -1,7 +1,7 @@
-# Exact exclusion of prime transfers below 13,879
+# Exact exclusion of prime transfers below 25,981
 
 There is no unitary perfect number with prime binary transfer
-\(5<q<13879\). The proof gives an exponent bound \(a\le38\)
+\(5<q<25981\). The proof gives an exponent bound \(a\le38\)
 for this whole range and checks all resulting binary closures.
 It allows any number of binary terminals and any repeated
 odd prime powers.
@@ -35,9 +35,9 @@ Whenever \(k\ell\ge b+2\), the normalized value
 \(W_k/(1+2^{-k\ell})\) is strictly inside the gap. It is
 greater than the lower endpoint, which is above 1, so the
 dyadic normalization stays in the same interval. For all
-1,636 primes in the range, the replay finds \(b\le34\) at
-\(k=1\) and \(b\le38\) at \(k=2\). Thus the first two
-shapes give \(\ell\le31\) and \(2\ell\le38\), respectively.
+2,854 primes in the range, the replay finds \(b\le38\) at
+\(k=1\) and \(b\le42\) at \(k=2\). Thus the first two
+shapes give \(\ell\le37\) and \(2\ell\le38\), respectively.
 ## The power-of-two exponents
 
 Let \(a=2^s\), \(s\ge6\). The replay checks that \(q\) does
@@ -47,9 +47,9 @@ indices where its size permits this. A prime divisor
 \(p\equiv1\bmod4a\): the order gives \(p\equiv1\bmod2a\)
 and quadratic reciprocity gives that 2 is a quadratic
 residue, so its order divides \((p-1)/2\).
-At \(s=11\), the only possible direct transfer below 13879
-would be \(8193=3\cdot2731\), which is composite. At
-\(s\ge12\), the lower bound \(4a+1\) exceeds 13879.
+The replay checks direct seed divisibility by modular
+exponentiation at every index through 37. At \(s\ge13\),
+the lower bound \(4a+1\) exceeds 25981.
 
 All seed roots are simple. The seed is 2 modulo 3, so
 exactly one root \(p_3\) supplies simple 3. Since
@@ -68,10 +68,10 @@ Removing \(p_3\) and 3 leaves a forest of abundance
 This forest has at most one return at \(q\) and all its
 simple vertices are 1 modulo 3. If \(W\le1\) it cannot
 exist. Otherwise the replay finds a gap
-\([W-2^{-b},W)\) with \(b\le34\). It rules out
+\([W-2^{-b},W)\) with \(b\le38\). It rules out
 \(p_3>3\cdot2^b\) for \(a\ge b+2\), since the deviation
 from \(W\) is at most \(W(2^{-a}+1/p_3)<2^{-b}\).
-The bound \(p_3\ge4a+1\) already suffices at \(s\ge34\).
+The bound \(p_3\ge4a+1\) already suffices at \(s\ge38\).
 
 At \(s=6,7,8,9\), one known prime seed factor in each
 case is 2 modulo 3, so it must be \(p_3\). The certificate
@@ -79,18 +79,25 @@ checks its seed divisibility by modular exponentiation
 and its primality by recursively verifying the full
 factorisation of its predecessor and Lucas witnesses.
 The factors at \(s=6,9\) supply \(3^2\). Those at \(s=7,8\)
-exceed \(3\cdot2^{34}\). The factor data are available
+exceed \(3\cdot2^{38}\). The factor data are available
 in the [Fermat Search factor tables](https://www.fermatsearch.org/factors/composite.php),
 and the replay verifies every factor used.
 
-For \(10\le s\le33\), the replay enumerates every possible
-small \(p_3\le3\cdot2^{34}\) in the progression \(1\bmod4a\)
-with residue 2 modulo 3. It tests seed divisibility by
-modular exponentiation, so it never constructs the large
-Fermat number. The sieve permits composite moduli as
-candidates after ruling out small prime divisors. This can
-only retain extra cases. For each candidate still
-compatible with \(q\), it certifies a gap below
+For gap widths at most 34, the Python replay enumerates every
+possible small \(p_3\le3\cdot2^{34}\) for \(10\le s\le33\)
+in the progression \(1\bmod4a\) with residue 2 modulo 3.
+The three wider targets are \(q=13879,14009,25801\), all of
+width 38. A C++20 enumerator exhausts the enlarged range
+\(p_3\le3\cdot2^{38}\) for \(10\le s\le37\). For each transfer
+it leaves exactly
+\[
+ (s,p_3)=(11,974849),\qquad(19,70525124609).
+\]
+Both enumerators test seed divisibility by modular exponentiation,
+so they never construct the large Fermat number. Their sieves permit
+composite moduli as candidates after ruling out small prime divisors;
+this can only retain extra cases. For each candidate still
+compatible with \(q\), the replay certifies a gap below
 \(C=Wp_3/(p_3+1)\), or uses the fact that \(C\le1\).
 The actual abundance is \(C/(1+2^{-a})\), strictly below
 \(C\) and inside the certified gap. This excludes every
@@ -149,3 +156,9 @@ Run the certificate with:
 ~~~sh
 python3 erdos1052-prime-transfer-exact.py
 ~~~
+
+The focused width-38 enumeration requires a C++20 compiler
+available as `c++`. The Python certificate compiles
+`erdos1052-prime-transfer-fermat-candidates.cpp` in a temporary
+directory with `c++ -O3 -std=c++20`, runs it, and deletes the
+temporary executable.
