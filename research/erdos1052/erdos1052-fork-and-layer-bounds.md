@@ -118,6 +118,108 @@ transfer. For a fork and non-Wieferich support the terminal bound
 is \(2^{O(D^2)}\), improving to \(2^{O(D)}\) with fixed support.
 The two arm lengths still require a separate argument.
 
+## Lower bounds and congruences for the fork children
+
+Remove the arm whose head is \(x\), with abundance
+\(A_x=2^{C_x}G_x/x\). Keep the other arm, the fork and the trunk as
+one path, absorbing \(x\) into the odd multiplier at the fork.
+The retained path has abundance \((T/A_x)/(1+2^{-a})\). Begin its
+error recurrence with an abstract head 1 immediately before its
+terminal; the terminal successor is then the first multiplier.
+The target is \(T/A_x\), so the initial error denominator is
+\[
+ d_* = Dx/G_x.
+\]
+All subsequent odd multipliers divide the remaining denominator,
+since the only added factor is \(x\) at the fork. The denominator
+shrinks at each charged step and its primes are repeated bases or
+\(x\), all unavailable as simple vertices on the retained path.
+The error at the seed root is again \(1/D_0\). Before that root the
+error cannot equal 1 for \(a\ge4\): a final unit-cost unary edge
+would give a composite child under the Fermat seed, and a final
+fork step absorbs \(x\) so cannot be pure.
+
+When \(x\) and all primes of \(D\) are non-Wieferich, the pure-run
+transport applies to this denominator. Write \(R_*\) for the largest
+prime dividing \(Dx\). The pure dyadic cost is at most
+\((3/2)R_*d_*\) and the charged cost is at most
+\(\Omega(d_*)\log_2(2d_*)\). Also \(C_x<\log_2(2x)\) since
+\(A_x<2\). Adding costs yields the necessary inequality
+\[
+ a\le \lfloor\log_2D\rfloor+\log_2(2x)
+     +(3/2)R_*d_*+\Omega(d_*)\log_2(2d_*).
+\]
+In particular each non-Wieferich child of a growing fork satisfies
+\(x\gg\sqrt{a/D}\) at fixed smooth non-Wieferich support. This
+argument applies to either choice of arm.
+
+For \(D=3^u\) one can often translate modulo 3 even when the child
+is Wieferich. Suppose the fork kernel has denominator \(d=3^h\).
+It has \(h>0\) for \(a\ge4\), since 3 is repeated and excludes the
+unit-error fork exception. While \(x\) is present in the retained
+path denominator, the exponent of 3 there is at least \(h\). If
+\(v_3(\operatorname{ord}_x(2))<h\), the order modulo its active
+\(3^e x\) has 3-adic valuation \(e-1\). Thus every pure run
+translates nontrivially modulo 3. It lasts fewer than two periods,
+each of length at most \(2d_i/3\) for active denominator \(d_i\).
+Once \(x\) is absorbed the same holds with a power of 3 alone.
+The geometric sum of denominators gives
+\[
+ a\le 2Dx/G_x+O((\log(Dx))^2+\log x).
+\]
+If neither arm satisfies the criterion, then both children are 1
+modulo \(3^h\), since their orders divide \(x-1,y-1\). In place of
+the linear lower bound, the kernel then gives the exact constraint
+\[
+ 2^{a-S}+k\equiv3^h\pmod {3^{2h}}.
+\]
+This determines \(a-S\) modulo \(2\cdot3^{2h-1}\), because 2 has
+that order modulo \(3^{2h}\) and \(3\nmid k\).
+
+## Removing a numerator-one fork trunk
+
+If the kernel numerator is \(k=1\), put \(n=a-S\). The seed
+identity becomes \(2^n+1=dxy\). Remove the entire trunk including
+the fork and use exponent \(n\) in place of \(a\). The two child
+arms then have roots \(x,y\) directly supplied by this new seed.
+The new direct factor \(d\) replaces exactly the old direct factor
+and the odd return from the removed trunk, since the denominator
+below the fork is precisely that part of \(D\). The binary
+2-adic cost drops by \(S\), so both balances are preserved and
+we get a unitary perfect number with the same repeated core and
+binary transfer, now with two disjoint arms.
+
+For fixed \(D=3^u\) and a growing family this implies \(d=3\) and
+\(n\) an odd prime. Indeed \(d>1\) and \(n\) is odd. The
+[two-terminal classification for powers of 3](erdos1052-one-terminal-chain.md#transfers-that-are-powers-of-3)
+forces the resulting odd exponent to be prime in an unbounded
+sequence. Then LTE gives \(v_3(2^n+1)=1\) once \(n>3\). In the
+case \(d=3\) the numerator is necessarily 1, and more generally
+\(3\nmid n\) follows immediately from the seed identity since
+neither child is 3. Each child then has order dividing \(2n\),
+so both satisfy the linear lower bound without a Wieferich
+assumption. The already verified finiteness of the disjoint case
+for \(3^u\) through \(u=5000\) therefore excludes these numerator-one
+fork trunks in the same range.
+
+There is a related filter for perfect-power numerators. Fix a
+kernel \(d=3^h\), \(k=c^t\) with odd \(t\ge3\), and suppose \(t\mid n\).
+The factors of \(2^n+c^t\) obtained from the sum of \(t\)-th powers
+both grow with \(n\). With only two simple primes available, for
+large \(n\) each factor must consist of one child times a power of
+3. The first is \(2^{n/t}+c\) and is divisible by 3, since odd
+powers preserve residues modulo 3 and the whole product is
+divisible by 3. Its child is therefore 2-adically near
+\(c/3^\alpha\) with \(1\le\alpha\le h\), to growing precision.
+The downward unary reference keeps its active denominator at 3.
+It enters \((0,1)\) in bounded time, since each step contracts
+the distance above 1 by at least 2 and a nonintegral reference
+has denominator bounded by the fixed transfer times \(3^h\).
+Once in \((0,1)\), pure periods translate modulo 3; only boundedly
+many charged steps and bounded total cost occur. The terminal
+would then be bounded, and reversing the edges bounds the child,
+a contradiction. Thus such kernels cannot persist with \(t\mid n\).
+
 ## Pure binary layers without a terminal cap
 
 The [pure-forest certificate](erdos1052-pure-forest-gap.py) gives
@@ -223,3 +325,83 @@ of two, \(\ell\), \(2\ell\), and \(2\ell^2\), the last with pure top
 layer. The general shape result also applies to infinitely many
 fixed powers \(3^u\), including \(u=2,7,12,53\), independently of
 the number of binary terminals.
+
+
+## Uniform abundance caps with arbitrary odd return
+
+There is a direct search that does not bound the odd transfer at all.
+Reserve a set of primes known to be repeated, and let every odd
+multiplier outside the ordinary children vary freely. For a prefix
+with current roots and product \(J\) of all its simple primes, choose
+a subset of roots as the children of the next prime \(p\) and put
+\(C\) equal to their product. Enumerate \(p=2mC-1\) and require
+\(\gcd(m,J)=1\): a copy of an earlier simple prime is forbidden
+in the multiplier, even if it is also a chosen child. Every actual
+forest is included because a simple child is always smaller than
+its parent and never has two suppliers. A prime in the reserved
+set is never a candidate vertex. The empty child set starts a new
+terminal if the cap allows it.
+
+The [arbitrary-return certificate](erdos1052-arbitrary-transfer-cap.py)
+uses the [same tail horizon](erdos1052-one-terminal-chain.md#an-exact-gap-for-forests-with-forks)
+as the fixed-transfer search. Each remaining vertex lies on an
+upward path starting at a visible root or an unused terminal, so
+if the first omitted vertex is at least \(x\), the remaining
+abundance is at most \(((x+1)/(x-1))^L\) for that number \(L\) of
+paths. This gives a finite range for \(p\) when testing whether the
+forest can reach a fixed cap. The exact replay exhausts these
+cases, proving strict upper bounds:
+
+| Required repeated primes | Two binary terminals | Three binary terminals |
+| --- | ---: | ---: |
+| 3 | \(1639/1000\) | \(3673/2000\) |
+| 3, 5 | \(143/100\) | \(81/50\) |
+| 3, 5, 7 | \(123/100\) | \(7/5\) |
+
+If \(U\) is the corresponding bound and the transfer mantissa
+\(T=D/2^{\lfloor\log_2D\rfloor}\) exceeds \(U\), then
+\(2^a<U/(T-U)\). This holds uniformly over varying transfers in
+any mantissa interval bounded away from \(U\). The repeated bases
+may include any additional primes.
+
+```sh
+python3 erdos1052-arbitrary-transfer-cap.py
+```
+
+## Further restrictions at prime transfer
+
+Let the fixed binary transfer be an odd prime \(q\) and write
+\(T_q=q/2^{\lfloor\log_2 q\rfloor}\). In the non-Fermat shapes
+above, the pure initial layer is terminal \(3\) for \(a=\ell\),
+of abundance \(4/3\), and is the chain \(5\to3\) for
+\(a=2\ell,2\ell^2\), of abundance \(8/5\). In each case the
+growing prime-index layer must be charged, so the limiting
+abundance of that layer is greater than 1. Consequently
+\(T_q>4/3\) in the first case and \(T_q>8/5\) in the others.
+The fixed simple primes in the initial layer cannot be repeated
+bases, ruling out \(q=3\) in the first case and \(q=3,5\) in
+the others. For sufficiently large \(\ell\), \(q\) is not a direct
+factor of the growing layer, since a fixed prime cannot have
+growing order. Hence the prime-index layer assigns its one unit
+of return at \(q\) to a single simple successor.
+
+The fixed simple 3 already has its supplier. Thus any repeated
+base \(r\equiv2\pmod3\) has even exponent, and all simple vertices
+outside that fixed chain avoid residue 2 modulo 3. In the two
+shapes with \(k=2\), 5 also has its supplier. Each repeated base
+therefore satisfies \(r^{e_r}\not\equiv-1\pmod5\), giving even
+\(e_r\) for \(r\equiv4\pmod5\) and excluding \(e_r\equiv2\pmod4\)
+for \(r\equiv2,3\pmod5\). For \(a=\ell\), the growing seed
+factor \((2^\ell+1)/3\) must be 1 modulo 3 since its roots all
+are. This forces \(\ell\equiv1\pmod6\) for \(\ell>3\).
+
+For \(a=2\ell^2\) the top layer is pure. Its reduced exponent
+is \(2\ell\), so the [negative-layer test](erdos1052-compressed-suppliers.md#consecutive-pure-layers-of-prime-power-index)
+forces both \(2^{2\ell+1}-1\) and \(2^{2\ell+2}-3\) to be prime.
+The first forces \(2\ell+1\) prime, so \(\ell\equiv5\pmod6\)
+and \(\ell\not\equiv2\pmod5\) for \(\ell>5\). The second
+excludes \(\ell\equiv3\pmod5\) by divisibility by 11.
+This leaves \(\ell\equiv11,29\pmod{30}\) and simultaneous
+primality of all four numbers. Finally, any Mersenne prime
+transfer is already covered by the [squarefree replacement](erdos1052-compressed-suppliers.md#replacing-groups-by-simple-mersenne-primes),
+which leaves only 90 in that branch.
