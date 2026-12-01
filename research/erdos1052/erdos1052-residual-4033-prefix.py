@@ -24,8 +24,8 @@ SEGMENTED_EXCLUSIONS = (
     (67, 2083), (67, 2137), (67, 2251), (67, 2293), (67, 2593), (67, 2707),
     (67, 2797), (67, 2803), (73, 1621), (73, 1657), (73, 1681),
 )
-LARGE_SEGMENT_EXCLUSIONS = ((67, 1873), (67, 1933), (67, 2017), (73, 1381), (73, 1453))
-FIVE_REPEAT_EXCLUSIONS = ((67, 1681), (67, 1723), (67, 1753), (67, 1801))
+LARGE_SEGMENT_EXCLUSIONS = ((67, 1873), (67, 1933), (67, 2017), (73, 1321), (73, 1381), (73, 1453))
+FIVE_REPEAT_EXCLUSIONS = ((67, 1627), (67, 1657), (67, 1681), (67, 1723), (67, 1753), (67, 1801), (73, 1297))
 SEGMENTED_EXCLUSIONS_AFTER_121 = (
     (121, 157, 1297), (121, 157, 1381), (121, 157, 1453), (121, 157, 1657), (121, 157, 1681),
     (121, 157, 1873), (121, 193, 541), (121, 193, 673), (121, 241, 421), (121, 241, 457),
@@ -554,10 +554,29 @@ def main():
         strengthened = [start for start in starts if start in FIVE_REPEAT_EXCLUSIONS]
         if strengthened:
             pure = run_path(str(directory / "erdos1052-pure-forest-gap.py"))
-            residual["check_fifth_base_after_67"](pure["could_be_prime"], factor_counts)
+            if any(start[0] == 67 for start in strengthened):
+                residual["check_fifth_base_after_67"](pure["could_be_prime"], factor_counts)
+            if (73, 1297) in strengthened:
+                residual["check_fifth_base_after_73_1297"](pure["could_be_prime"], factor_counts)
             assert not verify_prefixes(strengthened, residual, primes_below, factor_counts, 1_500_000,
                                        segment_limit=100_000_000, factor_limit=1_000_000_000_000,
                                        require_strong=True, minimum_repeated=5)
+        return
+    if argv[1:] == ["--fourth-after-121-241"]:
+        verify_strong_connectivity(residual)
+        pure = run_path(str(directory / "erdos1052-pure-forest-gap.py"))
+        residual["check_seventh_base_after_121_241_361"](pure["could_be_prime"], factor_counts)
+        run_path(str(directory / "erdos1052-residual-4033-seventh-397.py"), run_name="__main__")
+        expected = {
+            (121, 241, 361): (2797, 2857, 2917, 3061, 3481, 3517, 3721, 3733, 4057, 4177, 4513, 4933),
+            (121, 241, 397): (1657, 1681, 1753, 2293, 2557, 2917),
+        }
+        survivors = verify_prefixes(expected, residual, primes_below, factor_counts, 1_500_000,
+                                    prefix_length=4, require_strong=True, minimum_repeated=7)
+        fourths = {start: tuple(prefix[-1] for prefix in frontier) for start, frontier in survivors.items()}
+        assert fourths == expected
+        for start, candidates in fourths.items():
+            print(f"{start}: fourth component lies in {list(candidates)}.")
         return
     survivors = verify_prefixes(firsts, residual, primes_below, factor_counts, PREFIX_LIMIT)
     assert tuple(survivors) == (67, 73, 121, 157)

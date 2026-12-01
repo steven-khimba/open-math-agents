@@ -158,10 +158,10 @@ necessary conditions for a completion of this binary closure.
 At the larger catalogue bound, a replay over all second
 components initially leaves 20 possibilities after 67, 30
 after 73, and four after 121. The segmented replay below
-excludes eleven after 67 and five after 73. The
-five-repeated-base bound below excludes another four
-after 67. The remaining five and 25 possibilities have
-maxima 1657 and 1321.
+excludes eleven after 67 and six after 73. The
+five-repeated-base bounds below exclude another six after
+67 and also \((73,1297)\). The remaining three and 23
+possibilities have maxima 1621 and 1237.
 
 The third-component replay initially leaves 25 triples
 after 121. A strengthened segmented replay uses the
@@ -173,7 +173,7 @@ and \((121,157,1753)\) with larger numerical caps. This leaves
 eight triples after 121. The possible third components after
 157 are 1093, 1153, 1201, 1213, 1237 and 1321. After 241 the
 third component is 361 or 397. Across all three
-first components there are 32 surviving two-component prefixes.
+first components there are 28 surviving two-component prefixes.
 
 The segmented replay extends generic candidate enumeration
 beyond the catalogue using an exact segmented prime sieve
@@ -362,6 +362,12 @@ the prime 6922921, which cannot occur in that forest or in
 the omitted tail. Thus all eight surviving triples after
 121 require at least seven repeated bases.
 
+The fourth-component replay after \((121,241)\) leaves
+twelve values after 361 and six after 397. After 361 they
+are 2797, 2857, 2917, 3061, 3481, 3517, 3721, 3733, 4057,
+4177, 4513 and 4933. After 397 they are 1657, 1681, 1753,
+2293, 2557 and 2917.
+
 ## A fifth repeated base when the least component is 67
 
 The first successor is \(68=4\cdot17\), so 17 is repeated.
@@ -377,6 +383,16 @@ would supply 7. The replay bounds the fourth power by its
 least admissible value and checks the resulting abundance
 interval with the first two simple components fixed. Across
 the eleven simple second components it exhausts 313 states.
+
+For \((73,1297)\), the second successor \(1298=2\cdot11\cdot59\)
+forces repeated bases 11 and 59. Exactly four repeated
+bases would therefore fix the support at 11, 37, 59 and
+109. The powers at 11 and 59 must each have exponent at
+least eight. Odd exponents supply 3, and dyadic valuations
+one and two force an extra repeated base. The other minimum
+exponents are 16 at 37 and 32 at 109. The simple-forest
+interval with the two fixed components exhausts in 149
+states.
 
 Write the 61 component as \(61^b\). The four components at
 \(11,37,61,109\) each have dyadic cost one. The 37 and 109
@@ -516,5 +532,6 @@ python3 erdos1052-residual-4033-prefix.py --second-components
 python3 erdos1052-residual-4033-prefix.py --third-after-121
 python3 erdos1052-residual-4033-prefix.py --segmented-prefixes
 python3 erdos1052-residual-4033-prefix.py --segmented-after-121
+python3 erdos1052-residual-4033-prefix.py --fourth-after-121-241
 python3 erdos1052-residual-4033-seventh-397.py
 ~~~

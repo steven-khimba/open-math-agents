@@ -252,6 +252,24 @@ remainder, its incoming product \(I\) satisfies \(I>N/H\),
 so the product of frontier blocks bypassing it is
 \(F/I<H/2^s\).
 
+Any proper source also gives a direct test on the prime
+factors of \(D\), even outside the chain regime. Process it
+first and write \(J=D/I\). Both \(N_1\) and \(D\) are
+multiples of \(J\), so \(N_1-D\ge J\). The source contains
+every prime dividing \(D/J\), and therefore its dyadic cost
+\(s_1\) is at least \(\omega(D/J)\). Together with
+\(2^c-N_1\ge2^{s_1}\), this gives
+\[
+   G\ge J+2^{\omega(D/J)} .
+\]
+If no divisor \(J\) of \(D\) meets this inequality, the
+residual graph is strongly connected. In particular at
+fixed \(G>1\) this holds as soon as the number of distinct
+prime factors of \(D\) exceeds
+\(\lfloor\log_2(G-1)\rfloor+\lfloor\log_3(G-1)\rfloor\).
+Indeed a bypass \(J<G\) has at most
+\(\lfloor\log_3(G-1)\rfloor\) distinct odd prime factors.
+
 For squarefree \(D\), the first component in any
 topological ordering has dyadic cost at least two. Cost
 one would give a single vertex of value \(w=I\), with
@@ -303,6 +321,82 @@ and \(q^2-2q-2\). At \(q=5\) the only prime root is
 \(p=7\), giving \(D=35\) with gap 29. A squarefree
 gap-five transfer therefore always has a strongly
 connected residual graph.
+
+The same conclusion holds for squarefree gap-seven
+transfers. A proper first component again has cost two,
+now with \(N_1=D+3\). Its incoming product is \(D\) or
+\(D/3\), since the bypass divides both \(D\) and 3.
+In the latter case set \(I=D/3\), so \(I\equiv3\pmod4\)
+and the first component has abundance \((I+1)/I\).
+The one- and two-vertex analysis for gap five applies
+to \(I\) here. It leaves only \(I=3\) or \(35\),
+neither of which gives a squarefree gap-seven transfer
+\(D=3I\).
+
+If the incoming product is \(D\), one vertex would
+have value \(D/3\). This is impossible if \(3\nmid D\)
+and cannot receive all prime factors of \(D\) if
+\(3\mid D\). Thus there must be two vertices and
+\(D=pq\), with both exponents at least two. If one
+prime is 3 then both primes are \(3\bmod4\), making
+both exponents even because each vertex has cost one.
+They cannot supply one another since \(-1\) is a
+quadratic nonresidue at each prime.
+
+For \(3\nmid D\), order the vertices as \(p^e,q^f\)
+with \(p<q\). Their abundance equation is
+\[
+ (3p^{e-1}-q)(3q^{f-1}-p)=D+3.
+\]
+Both factors are positive. If \(f\ge3\), the second
+factor exceeds \(D+3\), so \(f=2\). Put
+\(d=3p^{e-1}-q\). The equation gives \(0<d<p\) and
+\((3d-p)p^{e-1}=d^2+1\). If \(e\ge3\) then
+\(0<d^2+1<p^2\le p^{e-1}\), which is impossible.
+Thus both exponents are two, and the same equation
+gives \((p-q)^2=D-1\). But \(D-1=2^c-8\) is
+\(8\bmod16\), which rules out the split.
+
+At squarefree gap nine, a split must start with three
+vertices of cost one and absorb the whole binary transfer.
+Indeed the first cost is two or three, giving
+\(N_1=D+5\) or \(D+1\) respectively. With cost two the
+bypass is 1 or 5. Bypass 5 again leaves abundance
+\((I+1)/I\), with \(I=D/5\equiv3\pmod4\). The earlier
+analysis gives \(I=3\) or 35, neither admissible here.
+
+With cost two and bypass 1, the first component cannot
+be a single vertex of value \(D/5\) since it receives all
+prime factors of \(D\). If \(D=p\) is prime and the
+two vertices are \(p^e,w\), their equation gives
+\((5p^{e-1}-1)(5w-p)=p+5\), impossible for \(e\ge2\).
+For \(D=pq\), label \(p\equiv3\pmod4\) and
+\(q\equiv1\pmod4\). The exponents \(e,f\) are even and
+odd respectively. The equation is
+\[
+ (5p^{e-1}-q)(5q^{f-1}-p)=pq+5 .
+\]
+It forces \(p>q\) and \(e=2\), since otherwise one factor
+already exceeds \(pq+5\). In particular
+\(5p-q\mid q^2+25\), giving \(p\le(q^2+q+25)/5\).
+Now the second factor is at least \(5q^2-p\), which
+exceeds \((pq+5)/(4p)\) under this bound. This contradicts
+the identity because the first factor exceeds \(4p\).
+
+With cost three the bypass is 1 and abundance is
+\((D+1)/D\). A single vertex cannot have value \(D\).
+If there are two vertices and \(D=p\) is prime, then
+\(p\equiv7\pmod8\), so its repeated exponent must be even
+to allow the other vertex any dyadic cost. The earlier
+prime identity rules it out. If \(D=pq\), the vertex
+at \(p\equiv3\pmod4\) must have cost two, forcing odd
+exponent. The vertex at \(q\equiv1\pmod4\) must supply
+\(p\), forcing an odd exponent as well. With both
+exponents at least three, one factor in
+\((p^{e-1}-q)(q^{f-1}-p)=pq+1\) already exceeds the
+right side. Only the three-vertex case remains. In
+particular a squarefree gap-nine transfer with at least
+four prime factors has a strongly connected residual graph.
 
 ## The outgoing valuations determine the 2-adic cost
 

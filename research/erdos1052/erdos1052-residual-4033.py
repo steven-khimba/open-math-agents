@@ -554,6 +554,29 @@ def check_fifth_base_after_67(could_be_prime, factor_counts):
     print(f"A least component of 67 requires at least five repeated bases ({checked} simple-forest states).")
 
 
+def check_fifth_base_after_73_1297(could_be_prime, factor_counts):
+    assert factor_counts(74) == {2: 1, 37: 1}
+    assert factor_counts(1297) == {1297: 1} and factor_counts(1298) == {2: 1, 11: 1, 59: 1}
+    assert 11 < 73 and 59 < 73 and 11 % 3 == 59 % 3 == 2
+    assert factor_counts(11**2 + 1) == {2: 1, 61: 1} and 61 < 73
+    assert factor_counts(11**4 + 1) == {2: 1, 7321: 1} and (7321 + 1) % 7 == 0
+    assert factor_counts(59**2 + 1) == {2: 1, 1741: 1} and (1741 + 1) % 13 == 0
+    assert pow(59, 4, 17) == 16 and 17 < 73
+    verify_extra_successors(factor_counts)
+    # Exactly four repeated bases would fix the support below. The
+    # low exponent phases at 11 and 59 force reserved or extra bases.
+    repeated = (11**8, 37**16, 59**8, 109**32)
+    upper = prod(Fraction(w + 1, w) for w in repeated)
+
+    def allowed(p):
+        return p > 1297 and p % 3 == 1 and avoids_reserved(p) and could_be_prime(p)
+
+    states, possible = forest_interval((11, 37, 59, 109), TARGET / upper, TARGET, 8,
+                                       set(), allowed, simple_prefix=(73, 1297))
+    assert not possible
+    print(f"The prefix (73, 1297) requires at least five repeated bases ({states} simple-forest states).")
+
+
 def main():
     directory = Path(__file__).parent
     binary = run_path(str(directory / "erdos1052-small-binary-transfer.py"))
@@ -572,6 +595,7 @@ def main():
     check_seventh_base_after_121_157(pure["could_be_prime"], binary["factor_counts"])
     check_seventh_base_after_121_241_361(pure["could_be_prime"], binary["factor_counts"])
     check_fifth_base_after_67(pure["could_be_prime"], binary["factor_counts"])
+    check_fifth_base_after_73_1297(pure["could_be_prime"], binary["factor_counts"])
     print("Any completion at D=4033 needs at least four repeated odd primes.")
     print("Beyond 37 and 109, one repeated base is below 15,000 and another is below 10^10.")
 
