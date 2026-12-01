@@ -66,22 +66,35 @@ In the seven-row source with exponent \(2r\), the row on 5 is again last. It sup
 
 Thus a large odd prime divisor after the singleton requires the full thirteen-row source. Before the singleton it requires either the full source or a seven-row source with exponent \(r\) itself, where \(257\le r\le874\).
 
-## Cunningham factors in the seven-row source
+## Large factored primes in the seven-row source
 
 For this seven-row source the outgoing product is at most
 \(2^{14-7}\cdot3\cdot7\cdot11^2\cdot13\cdot29=122618496\).
-The latest Cunningham table supplies four distinct factors above 123 million
-of \((5^r+1)/6\) for each of the following prime exponents:
-307, 311, 317, 349, 367, 373, 401, 419, 421, 433, 463, 467,
-479, 487, 523, 563, 577 and 599. The factors, including reconstructed
-prime cofactors where used, were independently checked for primality.
-[Cunningham Project, Table 5+](https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt)
+Any factor of \((5^r+1)/6\) above 123 million must therefore be an
+internal recipient. Three distinct such primes occupy at least three
+of the four ordinary rows. To prove their existence it suffices to
+verify two documented large primes, strip all of their powers, and
+remove every possible smaller factor. A prime of \((5^r+1)/6\) is
+\(1\bmod 2r\), so the small-factor scan is finite and complete.
+Any cofactor that remains gives a third distinct large prime.
 
-All four factors must be internal recipients. This occupies every
-ordinary row. Their combined abundance is bounded by the abundance
-of four rows of value \((123000001)^2\). The same filled-slot test
-as above, using this smaller bound, excludes all these exponents.
-The optional verifier checks the factor products, proves primality
-with PARI/GP `isprime`, and verifies the dyadic windows.
-[Optional Cunningham verifier](erdos1052-fermat-five-cunningham.py),
-[PARI/GP documentation](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Arithmetic_functions.html#isprime)
+The fourth ordinary row must have abundance in a short rational
+interval for each possible outgoing product. To construct the interval,
+bound the three large row abundances between 1 and
+\(A(123000001^2)\), and the row on 5 between 1 and \(A(5^{257})\).
+The row on 641 has even exponent because the odd power on 5 already
+saturates 3. Treat exponent four exactly and bound larger even exponents
+by \(A(641^6)\). Treat exponents two through eight on 61 exactly, and
+bound higher exponents by \(A(61^9)\). The resulting intervals admit
+no possible prime-power value for the fourth ordinary row.
+
+The optional verifier checks 120 primes in 60 pairs, their divisibility
+and the nontrivial cofactors, and the common abundance-interval proof.
+Candidate pairs come from the Cunningham Project for exponents at
+most 600 and FactorDB above 600. This excludes 60 of the 96 possible
+prime exponents \(257\le r\le874\) in the seven-row odd class. The
+other 36, and the full-component cases, remain open.
+[Optional verifier](erdos1052-fermat-five-cunningham.py),
+[Cunningham Project table](https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt),
+[Example FactorDB entry](https://factordb.com/index.php?id=1100000000002087172),
+[PARI/GP primality documentation](https://pari.math.u-bordeaux.fr/dochtml/html-stable/Arithmetic_functions.html#isprime)
