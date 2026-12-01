@@ -185,9 +185,40 @@ def verify_small_five_indices():
     print(f'Power-of-five exponents excluding the entire a=2m phase: {sorted(excluded)}.')
 
 
+def verify_small_three_indices():
+    paths = {
+        7: (29, 5),
+        11: (397, 199, 5),
+        13: (157, 79, 5),
+        17: (26317, 13159, 5),
+        19: (229, 5),
+        23: (277, 139, 5),
+        29: (107367629, 5),
+        31: (5581, 2791, 349, 5),
+        37: (149, 5),
+        41: (10169, 5),
+        43: (173, 29, 5),
+        47: (3761, 19, 5),
+        9: (37, 19, 5),
+    }
+    assert set(paths) - {9} == {q for q in range(7, 53, 2) if small_prime(q)}
+    assert (4**5 + 1) % 25 == 0
+    for index, path in paths.items():
+        seed_prime(index, path[0])
+        assert path[-1] == 5
+        for parent, child in zip(path, path[1:]):
+            assert child != 3 and small_prime(child) and (parent+1) % child == 0
+
+    assert 4 + 1 == 5 and 4**3 + 1 == 5 * 13
+    assert all(small_prime(prime) for prime in (5, 7, 13))
+    assert 5 + 1 == 2 * 3 and 13 + 1 == 2 * 7 and 7 + 1 == 8
+    print(f'Power-of-three exponents excluding the entire a=2m phase: {list(BLOCKED[3][1:])}.')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Run without Python optimization.')
     verify_prices()
     verify_allocations()
     verify_small_five_indices()
+    verify_small_three_indices()

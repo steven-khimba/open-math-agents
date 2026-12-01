@@ -193,3 +193,35 @@ transfer exponents \(1,1,2,4\), respectively. In particular,
 \(u=5,7,10,13,16,19,22,25,28\)**. Within this phase the displayed
 powers \(u=1,2,4\) leave only \(a\in\{2,6\},a=10,a=22\),
 respectively, as far as the binary transfer is concerned.
+
+## The small prime indices at powers of three
+
+For all 27 displayed powers of 3, the only possible seed indices
+are \(m=1,3\). The index 5 would put another copy of the simple
+prime 5 in the seed, since \(25\mid4^5+1\). Each remaining
+prime index below 53 forces a path to the same simple 5, which
+is already supplied by the initial seed:
+
+| Index dividing \(m\) | Path from a seed prime |
+| ---: | --- |
+| 7 | \(29\to5\) |
+| 11 | \(397\to199\to5\) |
+| 13 | \(157\to79\to5\) |
+| 17 | \(26317\to13159\to5\) |
+| 19 | \(229\to5\) |
+| 23 | \(277\to139\to5\) |
+| 29 | \(107367629\to5\) |
+| 31 | \(5581\to2791\to349\to5\) |
+| 37 | \(149\to5\) |
+| 41 | \(10169\to5\) |
+| 43 | \(173\to29\to5\) |
+| 47 | \(3761\to19\to5\) |
+| 9 | \(37\to19\to5\) |
+
+The last row excludes every higher power of 3 from \(m\).
+The replay verifies every prime and divisibility in the table.
+At \(m=1,3\), only the simple seed prime 5 returns any 3.
+The latter index adds the pure chain \(13\to7\). Thus the
+**whole phase \(a=2m\) is excluded at every displayed power
+\(3^u\) with \(u>1\)**. Within this phase \(u=1\) leaves only
+\(a\in\{2,6\}\) at the level of binary transfer.
