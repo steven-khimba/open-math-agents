@@ -1,10 +1,11 @@
-# Exact exclusion of prime transfers below 25,981
+# Exact screening of prime transfers below 112,919
 
 There is no unitary perfect number with prime binary transfer
-\(5<q<25981\). The proof gives an exponent bound \(a\le38\)
-for this whole range and checks all resulting binary closures.
-It allows any number of binary terminals and any repeated
-odd prime powers.
+\(5<q<112919\), except possibly \(q=65537\) with binary
+exponent \(a=16\). The proof gives an exponent bound
+\(a\le43\) for this whole range and checks all resulting
+binary closures. It allows any number of binary terminals
+and any repeated odd prime powers.
 
 The [pointwise shape theorem](erdos1052-one-return-layer-gaps.md#exponent-shapes-for-all-prime-transfers)
 restricts \(a\) to \(2^s,\ell,2\ell\), with \(\ell\)
@@ -35,9 +36,9 @@ Whenever \(k\ell\ge b+2\), the normalized value
 \(W_k/(1+2^{-k\ell})\) is strictly inside the gap. It is
 greater than the lower endpoint, which is above 1, so the
 dyadic normalization stays in the same interval. For all
-2,854 primes in the range, the replay finds \(b\le38\) at
+10,690 primes in the range, the replay finds \(b\le42\) at
 \(k=1\) and \(b\le42\) at \(k=2\). Thus the first two
-shapes give \(\ell\le37\) and \(2\ell\le38\), respectively.
+shapes give \(\ell\le43\) and \(2\ell\le38\), respectively.
 ## The power-of-two exponents
 
 Let \(a=2^s\), \(s\ge6\). The replay checks that \(q\) does
@@ -48,8 +49,8 @@ indices where its size permits this. A prime divisor
 and quadratic reciprocity gives that 2 is a quadratic
 residue, so its order divides \((p-1)/2\).
 The replay checks direct seed divisibility by modular
-exponentiation at every index through 37. At \(s\ge13\),
-the lower bound \(4a+1\) exceeds 25981.
+exponentiation at indices 6 through 41. At \(s\ge15\),
+the lower bound \(4a+1\) exceeds 112919.
 
 All seed roots are simple. The seed is 2 modulo 3, so
 exactly one root \(p_3\) supplies simple 3. Since
@@ -68,10 +69,10 @@ Removing \(p_3\) and 3 leaves a forest of abundance
 This forest has at most one return at \(q\) and all its
 simple vertices are 1 modulo 3. If \(W\le1\) it cannot
 exist. Otherwise the replay finds a gap
-\([W-2^{-b},W)\) with \(b\le38\). It rules out
+\([W-2^{-b},W)\) with \(b\le42\). It rules out
 \(p_3>3\cdot2^b\) for \(a\ge b+2\), since the deviation
 from \(W\) is at most \(W(2^{-a}+1/p_3)<2^{-b}\).
-The bound \(p_3\ge4a+1\) already suffices at \(s\ge38\).
+The bound \(p_3\ge4a+1\) already suffices at \(s\ge42\).
 
 At \(s=6,7,8,9\), one known prime seed factor in each
 case is 2 modulo 3, so it must be \(p_3\). The certificate
@@ -79,19 +80,25 @@ checks its seed divisibility by modular exponentiation
 and its primality by recursively verifying the full
 factorisation of its predecessor and Lucas witnesses.
 The factors at \(s=6,9\) supply \(3^2\). Those at \(s=7,8\)
-exceed \(3\cdot2^{38}\). The factor data are available
+exceed \(3\cdot2^{42}\). The factor data are available
 in the [Fermat Search factor tables](https://www.fermatsearch.org/factors/composite.php),
 and the replay verifies every factor used.
 
 For gap widths at most 34, the Python replay enumerates every
 possible small \(p_3\le3\cdot2^{34}\) for \(10\le s\le33\)
 in the progression \(1\bmod4a\) with residue 2 modulo 3.
-The three wider targets are \(q=13879,14009,25801\), all of
-width 38. A C++20 enumerator exhausts the enlarged range
-\(p_3\le3\cdot2^{38}\) for \(10\le s\le37\). For each transfer
-it leaves exactly
+The C++20 enumerator handles the fourteen targets of width 38
+and five of width 42, extending the ranges for \(p_3\) and \(s\)
+to \(3\cdot2^{38}\) and 37, or \(3\cdot2^{42}\) and 41,
+respectively. The width-38 group checks 25,753,581 moduli and
+leaves the same two candidates for every member:
 \[
  (s,p_3)=(11,974849),\qquad(19,70525124609).
+\]
+The width-42 group checks 411,943,825 moduli and retains those
+two candidates together with
+\[
+ (s,p_3)=(21,4485296422913),\qquad(36,2748779069441).
 \]
 Both enumerators test seed divisibility by modular exponentiation,
 so they never construct the large Fermat number. Their sieves permit
@@ -108,8 +115,8 @@ power-of-two exponent \(a\ge64\).
 The replay follows the complete small binary seeds at the
 remaining powers of two and prime-index exponents. It
 spends exactly one unit at \(q\), rejects duplicate
-supplies, and checks the exact dyadic cost. This leaves 12
-binary closures over eight primes. It then uses exact
+supplies, and checks the exact dyadic cost. This leaves 15
+binary closures over ten primes. It then uses exact
 [residual-component enumeration and abundance bounds](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite).
 
 In particular, when simple 3 already has its supplier
@@ -121,8 +128,12 @@ use either its most abundant repeated component or its
 allowed simple component, and overestimates the
 contribution of large primes. Where this bound does
 not suffice, each exact residual tuple shares a prime
-base with the binary closure. None of the 12 closures
-extends to a unitary perfect number.
+base with the binary closure. These checks exclude 14 of
+the 15 closures. The remaining closure has \(q=65537\) and
+\(a=16\), since \(2^{16}+1=65537\) transfers directly.
+It has no simple binary vertices. Its residual problem is
+an abundance of \(2^{17}/65537\) at dyadic cost 17,
+with a repeated power of 65537 as a compulsory component.
 
 The separate [small-transfer classification](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite)
 includes \(q=3,5\) and finds only \(90\) at transfer 3.
@@ -157,8 +168,8 @@ Run the certificate with:
 python3 erdos1052-prime-transfer-exact.py
 ~~~
 
-The focused width-38 enumeration requires a C++20 compiler
+The focused width-38 and width-42 enumerations require a C++20 compiler
 available as `c++`. The Python certificate compiles
 `erdos1052-prime-transfer-fermat-candidates.cpp` in a temporary
-directory with `c++ -O3 -std=c++20`, runs it, and deletes the
+directory with `c++ -O3 -std=c++20`, runs both groups, and deletes the
 temporary executable.

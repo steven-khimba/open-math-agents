@@ -1,4 +1,4 @@
-"""Exclude every prime binary transfer strictly between 5 and 25,981."""
+"""Screen prime binary transfers strictly between 5 and 112,919."""
 
 from collections import defaultdict
 from fractions import Fraction
@@ -10,12 +10,20 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 
 
-LIMIT = 25_981
+LIMIT = 112_919
 BASE_FERMAT_BITS = 34
 GAP_BITS = (6, 10, 14, 18, 22, 26, 30, 34, 38, 42, 46)
 SHIFTED_GAP_BITS = (10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58)
-FOCUSED_FERMAT_WIDTHS = {13879: 38, 14009: 38, 25801: 38}
-FOCUSED_FERMAT_CANDIDATES = ((11, 974849), (19, 70525124609))
+FOCUSED_FERMAT_GROUPS = {
+    38: (13879, 14009, 25801, 26417, 28463, 51869, 52807, 56983,
+         91691, 92413, 103967, 104417, 106373, 111031),
+    42: (25981, 51563, 55967, 103951, 111149),
+}
+FOCUSED_FERMAT_CANDIDATES = {
+    38: ((11, 974849), (19, 70525124609)),
+    42: ((11, 974849), (19, 70525124609), (21, 4485296422913), (36, 2748779069441)),
+}
+FOCUSED_FERMAT_TESTED = {38: 25_753_581, 42: 411_943_825}
 
 # Each entry gives a witness and the full factorisation of p-1.
 PRIMALITY_WITNESSES = {
@@ -89,24 +97,14 @@ def root_candidates(index, cutoff):
     ]
 
 
-def verify_fermat_exclusions(primes, widths, verify_gap, filters):
+def verify_fermat_exclusions(widths, verify_gap, filters):
     # For p_3 > 3*2^bits and a >= bits+2 the root removal error is < 2^-bits.
     max_bits = max(widths.values())
     cutoff = 3 << max_bits
     assert max_bits == BASE_FERMAT_BITS
-    assert min(KNOWN_ROOTS) == 6 and 1 << min(KNOWN_ROOTS) >= max_bits + 2
-    for index, p in KNOWN_ROOTS.items():
-        certify_prime(p)
-        assert p >= LIMIT and pow(2, 1 << index, p) == p - 1 and p % 3 == 2
-        assert p % 18 == 17 or p > cutoff
-
-    # Above this index all q are too small to be direct and all p_3 exceed the cutoff.
-    assert 4 * (1 << max_bits) + 1 > max(cutoff, LIMIT)
-    for index in range(min(KNOWN_ROOTS), max_bits):
+    assert 4 * (1 << max_bits) + 1 > cutoff
+    for index in range(max(KNOWN_ROOTS) + 1, max_bits):
         a = 1 << index
-        assert all(pow(2, a, q) != q - 1 for q in primes), index
-        if index in KNOWN_ROOTS:
-            continue
         for p in root_candidates(index, cutoff):
             for q, bits in widths.items():
                 if p > 3 << bits or (p % 18 == 11 and (p + 1) % q):
@@ -118,20 +116,14 @@ def verify_fermat_exclusions(primes, widths, verify_gap, filters):
     print(f"Fermat targets of width at most {max_bits} checked.")
 
 
-def focused_fermat_candidates(directory, widths):
-    """Compile and run the exact enlarged-cutoff enumerator once."""
-    source = directory / "erdos1052-prime-transfer-fermat-candidates.cpp"
-    maximum = max(widths.values())
-    with TemporaryDirectory(prefix="erdos1052-prime-transfer-") as temporary:
-        executable = Path(temporary) / "fermat-candidates"
-        run(["c++", "-O3", "-std=c++20", str(source), "-o", str(executable)], check=True)
-        result = run(
-            [str(executable), str(maximum), *(str(q) for q in sorted(widths))],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-
+def focused_fermat_candidates(executable, bits, transfers):
+    """Run the exact root enumeration for one group with a common cutoff."""
+    result = run(
+        [str(executable), str(bits), *(str(q) for q in transfers)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
     candidates = defaultdict(list)
     summary = None
     for line in result.stdout.splitlines():
@@ -142,63 +134,83 @@ def focused_fermat_candidates(directory, widths):
             summary = {key: int(value) for key, value in fields.items()}
         else:
             raise AssertionError(line)
-    cutoff = 3 << maximum
-    assert summary == {"bits": maximum, "cutoff": cutoff, "tested": 25_748_736, "modular": 2}
-    assert set(candidates) == set(widths)
-    assert all(tuple(candidates[q]) == FOCUSED_FERMAT_CANDIDATES for q in widths)
+    roots = FOCUSED_FERMAT_CANDIDATES[bits]
+    assert summary == {
+        "bits": bits, "cutoff": 3 << bits, "tested": FOCUSED_FERMAT_TESTED[bits],
+        "modular": len(roots),
+    }
+    assert set(candidates) == set(transfers)
+    assert all(tuple(candidates[q]) == roots for q in transfers)
+    print(f"Fermat width {bits}: {summary['tested']:,} moduli checked for {len(transfers)} primes.")
     return candidates
 
 
 def verify_all_fermat_exclusions(directory, primes, widths, verify_gap, filters):
     """Use the Python replay at width 34 and exact focused wider cutoffs."""
-    focused = {q: bits for q, bits in widths.items() if bits > BASE_FERMAT_BITS}
-    ordinary = {q: bits for q, bits in widths.items() if bits <= BASE_FERMAT_BITS}
-    assert focused == FOCUSED_FERMAT_WIDTHS
-    verify_fermat_exclusions(primes, ordinary, verify_gap, filters)
+    focused = defaultdict(list)
+    ordinary = {}
+    for q, bits in widths.items():
+        if bits <= BASE_FERMAT_BITS:
+            ordinary[q] = bits
+        else:
+            focused[bits].append(q)
+    assert len(ordinary) == 6494
+    assert {bits: tuple(group) for bits, group in focused.items()} == FOCUSED_FERMAT_GROUPS
 
-    maximum = max(focused.values())
+    maximum = max(focused)
     cutoff = 3 << maximum
-    assert min(KNOWN_ROOTS) == 6 and max(KNOWN_ROOTS) == 9
+    assert tuple(KNOWN_ROOTS) == (6, 7, 8, 9)
     assert 1 << min(KNOWN_ROOTS) >= maximum + 2
     for index, p in KNOWN_ROOTS.items():
         certify_prime(p)
         assert p >= LIMIT and pow(2, 1 << index, p) == p - 1 and p % 3 == 2
         assert p % 18 == 17 or p > cutoff
 
-    # The ordinary replay checked direct divisibility through index 33.
-    # Check every additional index covered by the enlarged cutoff.
+    # This includes transfers whose centre is at most one. After the last
+    # checked index the Fermat-prime congruence bounds every factor above LIMIT.
     assert 4 * (1 << maximum) + 1 > max(cutoff, LIMIT)
-    for index in range(BASE_FERMAT_BITS, maximum):
+    for index in range(min(KNOWN_ROOTS), maximum):
         assert all(pow(2, 1 << index, q) != q - 1 for q in primes), index
 
-    candidates = focused_fermat_candidates(directory, focused)
-    for q, roots in candidates.items():
-        bits = focused[q]
-        for index, p in roots:
-            assert 10 <= index < bits and p <= 3 << bits
-            assert p % 18 != 17 and pow(2, 1 << index, p) == p - 1
-            center = Fraction(3 * q, 4 << (q.bit_length() - 1)) * Fraction(p, p + 1)
-            gap = find_one_sided_gap(center, verify_gap, q, *filters, SHIFTED_GAP_BITS)
-            assert 1 << index >= gap + 2
+    verify_fermat_exclusions(ordinary, verify_gap, filters)
+    source = directory / "erdos1052-prime-transfer-fermat-candidates.cpp"
+    with TemporaryDirectory(prefix="erdos1052-prime-transfer-") as temporary:
+        executable = Path(temporary) / "fermat-candidates"
+        run(["c++", "-O3", "-std=c++20", str(source), "-o", str(executable)], check=True)
+        for bits, group in sorted(focused.items()):
+            candidates = focused_fermat_candidates(executable, bits, group)
+            for q, roots in candidates.items():
+                for index, p in roots:
+                    assert 10 <= index < bits and p <= 3 << bits
+                    assert p % 18 != 17 and pow(2, 1 << index, p) == p - 1
+                    assert p % 18 != 11 or (p + 1) % q == 0
+                    center = Fraction(3 * q, 4 << (q.bit_length() - 1)) * Fraction(p, p + 1)
+                    if center > 1:
+                        gap = find_one_sided_gap(center, verify_gap, q, *filters, SHIFTED_GAP_BITS)
+                        assert 1 << index >= gap + 2
     print("All power-of-two exponents a >= 64 excluded.")
 
 
 def verify_remaining_exponents(primes, prime_index, binary):
     # For a = k*l, the adjusted mantissa is W/(1+2^-a) once a >= bits+2.
-    assert max(prime_index[1].values()) == 38
+    assert max(prime_index[1].values()) == 42
     assert max(prime_index[2].values()) == 42
     viable = defaultdict(list)
+    index_primes = (3, 5, *(p for p in primes if p <= 43))
     for q in primes:
+        # A nonnegative binary-forest cost also requires a >= floor(log2(q)).
         exponents = {1, 2, 4, 8, 16, 32}
         for k in (1, 2):
-            exponents.update(k * p for p in primes if k * p <= prime_index[k][q] + 1)
-            exponents.update(k * p for p in (3, 5) if k * p <= prime_index[k][q] + 1)
+            exponents.update(k * p for p in index_primes if k * p <= prime_index[k][q] + 1)
         for a in sorted(exponents):
             group = binary["binary_group"](a, q, set())
             if group is not None:
                 viable[q].append((a, group))
-    assert sum(map(len, viable.values())) == 12
-    assert len(viable) == 8
+    assert sum(map(len, viable.values())) == 15
+    assert len(viable) == 10
+    # This direct seed transfer leaves no simple vertices to rule out in
+    # the residual search. Retain its complete unresolved binary closure.
+    assert viable.pop(65537) == [(16, set())]
 
     for q, groups in viable.items():
         width = q.bit_length()
@@ -214,7 +226,8 @@ def verify_remaining_exponents(primes, prime_index, binary):
             occupied = {binary["prime_power_base"](w) for w in residual}
             for a, simple in groups:
                 assert occupied & simple, (q, a, residual)
-    print("12 surviving binary closures checked against residuals; none extend to a solution.")
+    print("14 binary closures excluded by exact residual checks.")
+    print("Unresolved binary closure: q=65,537, a=16, no simple vertices.")
 
 
 def main():
@@ -224,7 +237,7 @@ def main():
     binary = run_path(str(directory / "erdos1052-small-binary-transfer.py"))
     verify_gap = run_path(str(directory / "erdos1052-semiprime-three-intervals.py"))["verify_gap"]
     primes = tuple(p for p in original["primes_below"](LIMIT) if p > 5)
-    assert len(primes) == 2854
+    assert len(primes) == 10690
 
     fermat_widths = {}
     filters = forest_filters(pure, k=0)
@@ -232,7 +245,7 @@ def main():
         center = Fraction(3 * q, 4 << (q.bit_length() - 1))
         if center > 1:
             fermat_widths[q] = find_one_sided_gap(center, verify_gap, q, *filters, GAP_BITS)
-    assert len(fermat_widths) == 1656
+    assert len(fermat_widths) == 6513
     verify_all_fermat_exclusions(directory, primes, fermat_widths, verify_gap, filters)
 
     prime_index = {}
@@ -243,7 +256,7 @@ def main():
             for q in primes
         }
     verify_remaining_exponents(primes, prime_index, binary)
-    print(f"No unitary perfect number has prime binary transfer 5 < q < {LIMIT:,}.")
+    print(f"No unitary perfect number has prime binary transfer 5 < q < {LIMIT:,}, except possibly q=65,537.")
 
 
 if __name__ == "__main__":
