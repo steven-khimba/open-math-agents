@@ -74,3 +74,20 @@ Examples \((c,q,p)\) produced by the congruence construction are
 \]
 In each case direct integer valuation checks give
 \(v_2(p+1)=1\), \(v_q(p^3+1)=1\), and \(v_3(p^3+1)=2\).
+
+## Fixed-exponent generalisation
+
+The exponent 3 is not special.  Fix any odd prime \(r\).  In the first
+Dirichlet step impose \(q\equiv1\pmod r\) as well as exact dyadic cost
+\(c\).  Then \(q\equiv1\pmod {2r}\), so \(\Phi_{2r}\) has roots modulo
+\(q\).  Choose a non-Hensel lift of one such root modulo \(q^2\), and in
+the second Dirichlet step impose
+\[
+ p\equiv1\pmod4,\qquad p\equiv r-1\pmod {r^2}.
+\]
+The same proof gives a primitive supplier \(p^r\) with dyadic cost one
+and \(v_q(p^r+1)=1\).  LTE gives
+\(v_r(p^r+1)=v_r(p+1)+v_r(r)=2\), while
+\(r\nmid q+1\).  Thus the primitive low-cost obstruction exists with
+any prescribed odd-prime repeated exponent; taking \(r=3\) gives the
+smallest fixed third row.
