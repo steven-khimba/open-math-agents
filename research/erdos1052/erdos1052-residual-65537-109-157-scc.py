@@ -60,6 +60,25 @@ def verify():
     assert 66560 >> 10 == 65
     print(f'{prefix}: every vertex outside {terminals} belongs to the source component.')
 
+    # The supplies at 3 and 5 are full. Each remaining atom is 1
+    # modulo 3, so its abundance is -1 modulo 3. Thus there are
+    # an even number of future atoms. Besides q, both 11 and 79
+    # are compulsory repeats from the two anchors.
+    assert factor(109 + 1) == {2: 1, 5: 1, 11: 1}
+    assert factor(157 + 1) == {2: 1, 79: 1}
+    assert remaining.numerator % 3 == remaining.denominator % 3 == 1
+    assert (11 % 3, 79 % 5, q % 3, q % 5, q**2 % 5) == (2, 4, 2, 2, 4)
+    assert max(11**4, 79**2) < low
+
+    # If exactly four future atoms remain, the single optional
+    # component must receive every odd factor of q^(2^s)+1.
+    # Here s>=2, so such prime factors have order divisible by 8
+    # and none can be an already named recipient.
+    assert all((p - 1) % 8 for p in (*prefix, 11, 79))
+    upper = prod(map(abundance, (11**6, 79**4, q**4, (q**4 + 1) // 2)))
+    assert upper < remaining
+    print(f'{prefix}: at least six further components are required.')
+
 
 if __name__ == '__main__':
     verify()

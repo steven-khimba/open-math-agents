@@ -154,6 +154,54 @@ These inequalities control prime-base sizes under log weight
 weights a row \(x\) by \(1/(x+1)\); that conversion remains
 open.
 
+### At least half the logarithmic size lies above a growing cutoff
+
+Write \(L=\log n\), and let \(K\) be the number of repeated odd
+bases. For each fixed \(0<\delta<1/2\), as \(n\) grows through
+unitary perfect numbers,
+\[
+  \sum_{\substack{q>L^{1/2-\delta}\\q\text{ odd}}} e_q\log q
+  \ge (1/2-o(1))L.
+\]
+If \(K\) stays bounded, the same statement holds with cutoff
+\(L^{1-\delta}\) for each fixed \(0<\delta<1\).
+
+To prove this, fix \(A>0\), use the indicated cutoff \(Y\), and
+put \(E=Y(2\log L)^A\). For large \(L\) each exponent satisfies
+\(\log e_p\le 2\log L\). The total \(H_p\) from sources with
+\(p\le Y\) and \(e_p\le E\) is \(O(YE)\) by Chebyshev's bound
+on \(\sum_{p\le Y}\log p\). With at most \(K\) repeats, the
+simple bases instead contribute \(O(Y)\), and the remaining
+sources contribute at most \((K+1)E\log Y\), including the
+binary origin. Both estimates are \(o(L)\) with their respective
+cutoffs for any fixed \(A\).
+
+Every other source with \(p\le Y\) has
+\(Y<e_p/(\log e_p)^A\). By the cyclotomic moment bound above,
+these sources together send
+\(O(e^{-A}L)+o(L)\) log weight to odd receivers at most \(Y\).
+For the lifting corrections,
+\(\log e_p/H_p\le \log E/(E\log 2)\) once \(E\) is large,
+so their sum is \(o(L)\). The total log loss to the dyadic
+valuation from all odd sources at most \(Y\) is
+\(O(\sum_{p\le Y}\log(p+1))=O(Y)\), and the binary successor
+has no dyadic loss.
+
+Let \(W=\sum_{q>Y}H_q\), with the sum over odd primes.
+The sources at most \(Y\) therefore send at least
+\(L-W-O(e^{-A}L)-o(L)\) to the receivers above \(Y\).
+The latter can receive exactly \(W\), by the valuation balance.
+Thus \(2W\ge L-O(e^{-A}L)-o(L)\). First let \(L\) grow for
+fixed \(A\), then let \(A\) grow.
+
+Likewise the odd receivers at most \(Y\) get at most
+\(O(e^{-A}L)+o(L)\) of their log weight from sources with
+\(e_p>E\), irrespective of their bases. The other sources
+at most \(Y\) carry only \(o(L)\), so the remaining incoming
+weight must come from bases above \(Y\) with exponent at most
+\(E\). The corresponding constraint on the reciprocal weight that controls
+abundance remains open.
+
 ## A circulation that survives graph budgets
 
 Compressed valuation balance and dissipation alone admit arbitrarily large repeated powers at fixed transfer. Take \(D=3\), two bases \(3,5\) with powers \(3^e,5^f\), and cost one at each. Give base \(3\) one unit from the binary origin, send \(5^f\) along \(3\to5\), and send \(3^{e-1}\) along \(5\to3\). Choose \(e,f\) with \(1/2<5^f/3^e<2/3\). The row abundances from the compressed identities are then \(2\cdot5^f/3^e\) and \(2\cdot3^{e-1}/5^f\), each in \((1,2)\) with product \(4/3\). An irrational rotation by \(\log_3 5\), restricted to arithmetic progressions for \(e,f\), gives arbitrarily large pairs satisfying the same inequality.
