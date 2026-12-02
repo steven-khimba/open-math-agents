@@ -151,6 +151,47 @@ In fact $v>0$. If $v=0$, reducing $a^e+3=4b^u$ modulo 16 gives $b^u\equiv1\pmod4
 
 Both high rows therefore receive from $s$, so both bases are $1\bmod3$. It follows from $H_f(c)=a^k$ that $a\equiv1\pmod3$. Modulo 16 the first equation gives $u+v$ even. If both were even, $a^e+3$ would again be four times a square, which the same factorisation excludes. Thus $u$ and $v$ are both odd.
 
+## A branching origin has prime exponent
+
+Continue in the branching case above. Every nontrivial divisor $t$ of the odd exponent $g$ forces an odd prime of order $2t$ in $b^g+1$. Only $a,c$ are available, so $g$ is prime or the square of a prime. If $b$ is non-Mersenne, at least one of $a,c$ divides $b+1$ and cannot be primitive at any $2t>2$. Thus $g$ is prime in that case. Suppose instead $b=2^i-1$ is Mersenne, with $b>3$ since $s$ supplies it.
+
+Assume $g=\ell^2$. The quotients
+
+$$ H_\ell(b)=\frac{b^\ell+1}{b+1},\qquad
+   H_\ell(b^\ell)=\frac{b^{\ell^2}+1}{b^\ell+1} $$
+
+must have different prime factors of orders $2\ell$ and $2\ell^2$, respectively. The two quotients cannot share a prime: by lifting the exponent a shared prime would have to be $\ell$, which cannot itself have order $2\ell$ modulo the same prime. Thus each quotient is a pure power of its primitive prime. The first cannot be a power of $c$, since the [singleton Mersenne edge exclusion](#a-singleton-edge-between-mersenne-bases) applied to $b^\ell$ would force $b=3$. Hence $H_\ell(b)=a^j$ and $H_\ell(b^\ell)=c^w$. The exponents $j,w$ are odd by the square classification for negative-base alternating quotients. The [Bennett–Levin divisibility](https://arxiv.org/pdf/1312.4037) gives $j\mid b-1$, so $j\le(b-1)/2$.
+
+Write $c=2^n-1$. If $n\le i$, reducing the second quotient modulo $2^n$ gives $\ell\equiv-1\pmod{2^n}$, contrary to its primitive order $2\ell^2\mid c-1$. Thus $n>i$, so reducing modulo $2^i$ gives $\ell\equiv-1\pmod{2^i}$ and $\ell\ge b$. Consequently $a^j=H_\ell(b)>b^{\ell-2}>b^j$, giving $a>b$.
+
+The deficits at $a,b,c$ have parities even, even, odd: they are $e-j-k$, $g-u$, and $f-v-w$. Hence $c$ contributes at least one copy to $D_S$. Since $c>b$ and
+
+$$ D_S=\frac{4(b+1)(c+1)}{A_S}<4(b+1)(c+1), $$
+
+it cannot contribute three copies. Also $a,b$ cannot contribute a positive even deficit, since either would give at least $b^2 c>4(b+1)(c+1)$. This leaves $D_S=c$, contradicting the same balance with $A_S<2$. Thus the Mersenne branching exponent must be prime.
+
+## The Mersenne branching origin is the larger high row and is saturated
+
+Still take $b$ Mersenne. Put $D=D_S$ and use
+
+$$ D A_S=4(b+1)(c+1),\qquad
+ A_S=(1+3/a^e)(1+1/b^g)(1+1/c^f),\qquad a^e>3bc. $$
+
+The middle identity groups the even repeated row with its simple child. The inequality follows from $a^e+3=4b^u c^v$ with $u,v\ge1$. The deficit at $b$ is even, since $g,u$ are odd. The deficit at $c$ has the parity of $w$, since $f,v$ are odd.
+
+If $w$ is odd and $c>b$, the deficit at $c$ must equal one, because $c^3>4(b+1)(c+1)$. As the indices of the two Mersenne primes are odd, $c\ge4b+3$. Put $N=4(b+1)(1+1/c)$, so $D/c=N/A_S$. We have
+
+$$ 4(b+1)<N<4(b+1)+2,
+ \qquad 0<N-D/c\le N(3/a^e+1/b^g+1/c^f)<1. $$
+
+For the last inequality, $N<6b$ and the three terms give an upper bound $6(1/c+1/b^2+b/c^3)<1$ for $b\ge7$ and $c\ge4b+3$. Thus the integer $D/c$ equals $4(b+1)$ or $4(b+1)+1$. The former is even and the latter is divisible by 3 since the Mersenne index of $b$ is odd. Both are impossible since all fixed repeated bases are $1\bmod3$. So $b>c$. Any positive deficit at $b$ would then give $D\ge b^2c>4(b+1)(c+1)$, because the deficit at $c$ is odd. Therefore $b$ is saturated.
+
+If $w$ is even, it is at least two. The quotient $H_g(b)=a^j c^w$ cannot be a square, so $j$ is odd. Now all three deficits are even, and $D$ and $4(b+1)(c+1)$ are squares because the Mersenne indices are both odd. The exact balance and the square gap give
+
+$$ 1\le\sqrt D(3/a^e+1/b^g+1/c^f). $$
+
+Indeed the difference between the squares is at least $2\sqrt D$, and $A_S-1\le2(3/a^e+1/b^g+1/c^f)$. If $c>b$, then $b^g+1=2^z a^j c^w$ gives $b^g>c^2$ and $c^f\ge c^3$. Using $\sqrt D<4\sqrt{bc}$ gives a right-hand side less than $4/\sqrt{bc}+4/c+4/c^2<1$ for $b\ge7,c\ge4b+3$. Thus $b>c$. If $b$ had a positive even deficit, then $b^2\le D<4(b+1)(c+1)$ would force $b=4c+3$, because any larger odd-index Mersenne base is at least $16c+15$. For $b=4c+3$ and $c\ge7$, the terms on the right are bounded by $4/\sqrt{bc}+4/b^2+4b/c^3<1$, using $\sqrt D<4\sqrt{bc}<4b$ and $b^g\ge b^3$. This again contradicts the square gap. Therefore $b$ is saturated in the even-$w$ case as well.
+
 ## Transfers of bit length at most twelve
 
 The [complete four-row enumeration through 4095](erdos1052-four-row-transfer-range.md#exact-residual-enumeration) applies to $D_S$ since it uses only the closed abundance equation, distinct bases, the sum of costs and capacities at primes dividing $D_S$. Filtering that list for precisely three repeated rows leaves $D_S=13,15,27$.

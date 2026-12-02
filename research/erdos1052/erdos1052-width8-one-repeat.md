@@ -1,6 +1,6 @@
-# Two excluded trees for a fixed four-row group with one repeat
+# Fixed four-row groups with one repeated origin
 
-Consider a closed downstream group consisting of the least repeated base $p$, its row $p^e$, and three distinct simple rows. Assume residual width eight in an unbounded-transfer family. The [least repeated base bound](erdos1052-terminal-prime-bounds.md#a-bound-for-the-least-repeated-prime-for-any-bounded-count) gives $p\le10^{13}$ once the binary exponent is at least 14. We exclude both the three-leaf star and the tree in which one simple child of the origin supplies the other two simple primes. We also exclude all four rows having dyadic cost one in any topology.
+Consider a closed downstream group consisting of the least repeated base $p$, its row $p^e$, and three distinct simple rows. Assume residual width eight in an unbounded-transfer family. The [least repeated base bound](erdos1052-terminal-prime-bounds.md#a-bound-for-the-least-repeated-prime-for-any-bounded-count) gives $p\le10^{13}$ once the binary exponent is at least 14. We exclude all three branching trees. The chain has exactly three local ledgers, of which two are excluded by the forest interval checks below. The third is the chain at $3^7$ with limiting forest abundance $243/128$. We also exclude all four rows having dyadic cost one in any topology.
 
 ## The all-low case
 
@@ -525,4 +525,311 @@ for h in range(1, 200):
                 assert (pow(p, e, 1 << BITS) + (pow(p, v, 1 << BITS) << (c+2))-1) % (1 << BITS)
 assert counts == [105480, 31232, 542]
 print(counts)
+~~~
+
+## The chain of three simple descendants
+
+Let the edges be $p^e\to q\to r\to s$. The three rows may return factors to $p$, subject to its incoming capacity. Exactly three local ledgers survive the following complete enumeration.
+
+| $p^e$ | $q,r,s$ | Total dyadic cost | Deficit at $p$ | Limiting forest abundance |
+| ---: | --- | ---: | ---: | ---: |
+| $5^4$ | $313,157,79$ | 7 | $125$ | $125/64$ |
+| $3^7$ | $547,137,23$ | 8 | $243$ | $243/128$ |
+| $7^3$ | $43,11,3$ | 9 | $343$ | $343/256$ |
+
+### Even exponent
+
+We have $p^e+1=2q$ with $e=2^h$ and $q\equiv1\pmod4$. Thus $p^e+3=4p^u r$, where $u=1$ for $p=3$ and $u=0$ otherwise. The valuation at $p$ of $p^e+3+4p^u$ is $u+w$, where $w$ counts returns from $r$. It follows that $w=1$ for $p=7$ and $w=0$ otherwise.
+
+If $p=3$, $e=2$ would give $r=1$, and $e=4$ gives $r=7$ and an empty next odd part. At $e\ge8$, the identity $3^{e-1}+5=2^A s$ has $A=4$ by reduction modulo 32. Hence $3^{e-1}+21=2^{d+4}3^v$ at the terminal. The valuation forces $v=1$, giving $3^{e-2}+7=2^{d+4}$. The square root $3^{(e-2)/2}\ge27$ is absent from the complete list $1,3,5,11,181$ of possible roots. [T. Nagell, *The Diophantine Equation $x^2+7=2^n$*](https://projecteuclid.org/journals/arkiv-for-matematik/volume-4/issue-2-3/The-Diophantine-equation-x272n/10.1007/BF02592006.pdf)
+
+If $p=7$, $7^{e-1}+1=8s$ because $e-1$ is odd. Then $7^{e-1}+9$ is a power of two, as it is coprime to seven. Its exponent is even by reduction modulo three. Factoring $7^{e-1}=(2^j-3)(2^j+3)$ forces the smaller factor to be one, since seven cannot divide both. Thus $e=2$ and $q=25$ is composite.
+
+For all remaining $p$, write $p^e+7=2^A s$ and $s+1=2^d p^v$. When $4\mid e$, reduction modulo 16 gives $A=3$, so $p^e+15=2^{d+3}p^v$. For $p\ne5$ the valuation gives $v=0$. Modulo five the exponent $d+3$ is divisible by four. This makes 15 the difference of distinct positive fourth powers, the smaller at least $p^4>1$, which is impossible. For $p=5$ we get $v=1$ and $5^{e-1}+3=2^{d+3}$. If $8\mid e$ the left side is 16 modulo 32 and exceeds 16. At $e=4$ the displayed $5^4$ ledger is obtained.
+
+Finally suppose $e=2$. If $v>0$ then $s\ge2p-1$ and $p\mid2^A+7$, whereas $2^A=(p^2+7)/s<p-7$ for $p>15$. The small primes $5,11,13$ give respectively $s=1$, $s=1$, and composite $q$. If $v=0$, then $p^2=2^A(2^d-1)-7$ and $p\le10^{13}$ gives $A,d<90$. No permitted prime survives the square check below.
+
+### Odd exponent
+
+Here $p=2^a-1$ and $q=(p^e+1)/(p+1)$ is prime, so $e$ is prime by the plus factorisation. The congruence $q\equiv1\pmod p$ precludes a return from $q$. With $U=(p+1)2^b$ and $K=p+2+U$, the equations are
+$$
+q+1=2^b r,\quad r+1=2^c p^w s,\quad s+1=2^d p^v,\qquad
+p^e=2^{a+b+c+d}p^{w+v}-U2^c p^w-K.
+$$
+Since $U$ is coprime to $p$ and $s$ differs from $p$, $w=v_p(K)$ follows from $p^e+K=U2^c p^w s$. Here $v+w<e$ by the abundance cancellation.
+
+For completeness a uniform exponent bound works regardless of where the returns occur. Let $C=a+b+c+d$, $\delta=e-v-w$ and order the four physical rows from the smallest to the largest. Since $2^C/p^\delta$ is their abundance, it lies strictly between one and two, and $C<50e$. After removing a prefix, let $F$ be the product of its reciprocal abundances and let $x$ be the next row. The rational form $F2^C p^{-\delta}-1$ is strictly positive and at most $(1+1/x)^4-1<8/x$ for $x\ge3$. At each of the four stages apply the same three-logarithm bound as in the star calculation, taking $L=1+\log(50e)$ and $T=1+\sum_{\rm prefix}\log(x_i+1)$ as a height bound for $F$. For the empty prefix use only the two remaining arguments. This gives
+$$
+\log x < \log8+31\cdot10^{13}LT,\qquad T_{\rm next}<10^{15}LT.
+$$
+After four stages we have $e<(10^{15}L)^4$, since the largest row is $p^e$. The ratio of $e$ to $L^4$ is increasing for $e\ge3$ and the inequality fails at $e=2^{250}$. Hence $e<2^{250}$.
+
+Now put $N=360$. If $a+b\ge N$, the equation forces $p^e\equiv-p-2\pmod{2^N}$. It suffices to try $b=N-a$ for all such $b$. For $a+b<N$ with $a+b+c\ge N$, lift $p^e\equiv-K$. For $a+b+c<N\le a+b+c+d$, lift $p^e\equiv-K-U2^cp^w$ using the exact $w=v_p(K)$. Across the eight Mersenne bases none of these residues admits an odd exponent $3\le e<2^{250}$. The powers are lifted in nine-bit blocks by the same uniqueness argument as for the original one-bit lift.
+
+In the last case $a+b+c+d<N$, we have $p^w\le K<2^{N+1}$ and $p^{w+v}\mid K+U2^c p^w<2^{2N+2}$. The exact identity therefore gives $e<3N+2$. For each of these small exponents, strip powers of two and $p$ at each successive row and test all three simple row candidates. The two odd ledgers in the table survive. The [unrestricted 343 interval certificate](erdos1052-k3-simple-supplier-gap.py) excludes the final one, even if all its simple primes are allowed in the limiting forest.
+
+~~~python
+from math import isqrt
+
+
+def strip(x, base):
+    exponent = 0
+    while x % base == 0:
+        exponent += 1
+        x //= base
+    return exponent, x
+
+
+def bounded_chain_log(p, bits, bound):
+    modulus = 1 << bits
+    inverse = pow(p, -1, modulus)
+    s = strip(p*p-1, 2)[0]
+    assert 1 << (bits-s+1) > bound
+    step = p*p % modulus
+    blocks = []
+    for i in range(0, bits-s, 9):
+        width = min(9, bits-s-i)
+        mask = (1 << width)-1
+        table = {}
+        power = 1
+        for digit in range(1 << width):
+            key = ((power-1) >> (s+i)) & mask
+            assert key not in table
+            table[key] = digit, pow(power, -1, modulus)
+            power = power * step % modulus
+        step = power
+        blocks.append((i, s+i, mask, table))
+
+    def solve(residue):
+        residual = residue * inverse % modulus
+        if residual % (1 << s) != 1:
+            return None
+        e = 1
+        for i, shift, mask, table in blocks:
+            digit, adjustment = table[((residual-1) >> shift) & mask]
+            e += digit << (i+1)
+            if e >= bound:
+                return None
+            residual = residual * adjustment % modulus
+        assert residual == 1 and pow(p, e, modulus) == residue % modulus
+        return e
+    return solve
+
+
+for A in range(3, 90):
+    for d in range(2, 90):
+        n = (1 << A) * ((1 << d)-1)-7
+        p = isqrt(n)
+        assert not (p*p == n and 3 < p <= BASE_LIMIT and possible_prime(p)
+                    and possible_prime((n+1)//2) and possible_prime((n+3)//4)
+                    and possible_prime((1 << d)-1))
+
+N = 360
+chains = []
+for a in [i for i in range(2, 44) if possible_prime(2**i-1)]:
+    p = 2**a-1
+    solve = bounded_chain_log(p, N, 1 << 250)
+    for b in range(1, N-a+1):
+        U = (p+1) << b
+        K = p+2+U
+        w = strip(K, p)[0]
+        targets = [-K]
+        targets.extend(-K-((U*p**w) << c) for c in range(1, N-a-b))
+        assert all(solve(target) in (None, 1) for target in targets)
+    for e in range(3, 3*N+3, 2):
+        if not possible_prime(e):
+            continue
+        q = (p**e+1)//(p+1)
+        b, r = strip(q+1, 2)
+        if r in (1, p):
+            continue
+        c, odd = strip(r+1, 2)
+        w, s = strip(odd, p)
+        if s == 1:
+            continue
+        d, odd = strip(s+1, 2)
+        v, final = strip(odd, p)
+        if final == 1 and len({p,q,r,s}) == 4 and all(prime_screen(x) for x in (q,r,s)):
+            chains.append((p,e,q,r,s,b,c,d,w,v))
+assert chains == [(3,7,547,137,23,2,1,3,1,1), (7,3,43,11,3,2,2,2,0,0)]
+print(chains)
+~~~
+
+The $5^4$ chain is an actual local core. Nevertheless its limiting forest cannot approach $125/64$ from below. The uncapped gap checker below omits the already occupied primes $5,79,157,313$ and allows at most three copies of five as odd output. It excludes the half-open interval of width $2^{-100}$, after visiting 6,081,226 states. Run this separate block from the research directory.
+
+~~~python
+from runpy import run_path
+verify = run_path('erdos1052-k3-simple-supplier-gap.py')['verify']
+assert verify(125, 5, (79,157,313), 2**100, 6081226) == (6081226, 2**66-2, 11)
+assert verify(343, 7, (), 10**18, 1518) == (1518, 2**39-2, 7)
+~~~
+
+## An even repeated origin cannot have two direct children and one grandchild
+
+Let the edges be $p^e\to q,r$ and $q\to s$, with $e$ even. We have $p^e+1=2qr$, and both direct children are one modulo four. Thus $r=2p^v-1$ with $v\ge1$. Modulo $p$, $2q\equiv-1$, precluding a return from $q$. Hence $q=2s-1$. Any return from $s$ would now force $p=5$ by the same congruence. If $s\equiv1\pmod4$ all four rows are low, which was excluded above. It follows that $s\equiv3\pmod4$.
+
+If $e=2^h$, the order of $p$ modulo $q$ is $2^{h+1}$, so $s=(q+1)/2\equiv1\pmod{2^h}$. This forces $h=1$. Then $2p^v-1$ divides $p^2+1$ and the other odd factor $q$ is at least three. This implies $v=1$. As $2p\equiv1\pmod r$ we obtain $r\mid5$, hence $p=3$, for which $p^2+1$ has only one odd prime factor.
+
+If an odd prime $\ell$ divides $e$, put $m=e/\ell$. The proper divisor $p^m+1$ has dyadic valuation one and its complementary odd quotient exceeds one. Thus its odd part is exactly $q$ or $r$. In the first case the complementary quotient is $r$, which would equal one modulo $p$ instead of minus one. In the second case $p^m+1=2r=4p^v-2$, forcing $p=3$. The equation $3^{m-1}+1=4\cdot3^{v-1}$ gives $v=1,m=2,r=5$. Here $s$ cannot return, so $s=2^d-1$. Then $q=2^{d+1}-3=(9^\ell+1)/10$, giving $9^\ell+31=10\cdot2^{d+1}$. As $\ell$ is odd, $v_2(9^\ell-1)=3$, so the left side also has valuation three. Thus $d=1$, impossible for a prime $s$. This rules out the entire even-exponent asymmetric fork.
+
+## The odd-exponent asymmetric fork
+
+Continue with direct children $q,r$ and one additional edge $q\to s$, now with $e$ odd. Write $a=v_2(p+1)$. The multiplicity of each simple child in $p^e+1$ is one, so at most one divides $p+1$ because the odd quotient $(p^e+1)/(p+1)$ also exceeds one. Both direct returns vanish in every case below.
+
+- If $q\mid p+1$, then $p+1=2^a q$, and $q,s<p$, so neither can return. The other leaf $r=(p^e+1)/(p+1)$ equals one modulo $p$ and cannot return. Hence both $r,s$ are Mersenne primes. Writing $s=2^d-1$, we obtain $q=2^b s-1$ and $p=2^a q-1$. The upper bound on $p$ makes $a,b,d\le43$. For each possible base the remaining equation is $p^e+p+2=(p+1)2^c$, with $r=2^c-1$.
+- If $r\mid p+1$, then $r<p$ cannot return, so $r=2^c-1$ and $p+1=2^a r$. The alternating quotient is $q$ and satisfies $q\equiv1\pmod p$, so $q$ cannot return either. The last leaf may return. Here $p^e+p+2=(p+1)2^b(2^d p^w-1)$. Again the base belongs to a finite list.
+- If neither divides $p+1$, then $p=2^a-1$ is Mersenne. Its row has cost at least two, so the reciprocity lemma excludes a direct return. Thus $r=2^c-1$, $s=2^d p^w-1$, $q=2^b s-1$. In this case $(p^e+1)/(p+1)=qr$ forces $e$ prime or a prime square by the strict divisor-chain argument in the [Mersenne fork proof](erdos1052-width7-mersenne-fork.md#composite-exponents). That argument for the shape of the exponent uses only that the quotient is the product of two distinct primes. In the first two cases the alternating quotient is prime, so $e$ must be prime.
+
+The prefix logarithm estimate in the chain section applies to all three cases. Its four steps require only that the four rows are closed and that their product of abundances equals $2^C/p^\delta$. In particular $e<2^{250}$ and every dyadic cost is below $50e$. We use $N=360$ as before.
+
+In the first case, $c\ge N$ forces $p^e\equiv-p-2$ modulo $2^N$; otherwise $p^e<2^{N+44}$. In the second case put $U=(p+1)2^b$. If $a+b+d\ge N$, lift $p^e\equiv-p-2-U$. All $b$ with $a+b\ge N$ give the same residue. Otherwise $p^w\mid p+2+U$ by strict capacity, so $p^e<2^{2N+89}$, using $r<2^{44}$.
+
+For the third case set $B=a+b+d$ and $H=(p+1)(2^b+1)$. The exact identity is
+$$
+p^e+1=2^B p^w(2^c-1)-H(2^c-1).
+$$
+If $B\ge N$, lift the residue $-H(2^c-1)-1$, testing all possible $c<N$ and the single class $c\ge N$. All $b$ with $a+b\ge N$ also give the same residue. If $B<N$ and $c<N$, then $p^w\mid H(2^c-1)+1$ by strict capacity. Using $H<2^{N+1}$ gives $p^e<2^{4N+2}$.
+
+It remains that $B<N$ and $c\ge N$. For each fixed $a,b$ the exact bound $w$ comes from
+$$
+H2^c\equiv H-1\pmod{p^w},\qquad 0<c<50\cdot2^{250}.
+$$
+If $p\mid H$ this forces $w=0$. Otherwise lift $2^c=(H-1)/H$ at $p$ exactly as in the terminal-return calculation. Each step determines $c$ modulo $a p^{j-1}$. When no positive representative is small enough, all larger $j$ are excluded. This bounds $w$, allowing both $s=2^dp^w-1$ and $q=2^b s-1$ to be calculated explicitly from $b,d<N$. Then lift $p^e\equiv-(p+1)q-1\pmod{2^N}$. In every large-index test an exponent producing $p^e+1<2^{N-2}$ is impossible. Indeed $q\ge2^{b+d-2}$ in the last case, and the other cases have at least the same size bound from the designated large exponent or exponent sum.
+
+The necessary primality screens leave 62 bases in the first case and 35 in the second. They give 62 and 12,129 large-index tests respectively. In the third case the upper bounds for $w$ when $B<N$ are $168,94,53,38,21,16,14,9$ for the eight increasing Mersenne bases. None of the three cases leaves a valid local ledger. This rules out the asymmetric fork for both parities.
+
+~~~python
+N, exponent_bound = 360, 1 << 250
+mersenne_indices = [
+    j for j in range(2, N) if possible_prime(j) and possible_prime(2**j-1)
+]
+
+
+def reject_large(solve, p, residue):
+    e = solve(residue)
+    assert e is None or e < 3 or (e < 1000 and p**e+1 < 2**(N-2))
+
+
+def reject_rows(p, q, r, s):
+    assert len({p, q, r, s}) < 4 or not all(prime_screen(x) for x in (p, q, r, s))
+
+
+initial_counts = []
+for case in (1, 2):
+    bases = set()
+    for j in mersenne_indices:
+        leaf = 2**j-1
+        for b in range(1, 45 if case == 1 else 2):
+            used = (leaf << b)-1 if case == 1 else leaf
+            if not prime_screen(used):
+                continue
+            for a in range(1, 45):
+                p = (used << a)-1
+                if p > BASE_LIMIT:
+                    break
+                if p not in (used, leaf) and possible_prime(p):
+                    bases.add((p, a, used, leaf))
+
+    lifts = 0
+    for p, a, used, leaf in sorted(bases):
+        solve = bounded_chain_log(p, N, exponent_bound)
+        if case == 1:
+            reject_large(solve, p, -p-2)
+            lifts += 1
+        else:
+            for b in range(1, N-a+1):
+                reject_large(solve, p, -p-2-((p+1) << b))
+                lifts += 1
+        for e in range(3, N+45 if case == 1 else 2*N+90, 2):
+            if not possible_prime(e):
+                continue
+            quotient = (p**e+1)//(p+1)
+            if case == 1:
+                if (quotient+1).bit_count() == 1:
+                    reject_rows(p, used, quotient, leaf)
+            else:
+                _, s = strip(quotient+1, 2)
+                if s <= 1 or s == p:
+                    continue
+                _, odd = strip(s+1, 2)
+                if strip(odd, p)[1] == 1:
+                    reject_rows(p, quotient, used, s)
+    initial_counts.append((len(bases), lifts))
+assert initial_counts == [(62, 62), (35, 12129)]
+
+
+def asymmetric_return_bound(p, a, b):
+    H = (p+1)*(2**b+1)
+    if H % p == 0:
+        return 0
+    T = H-1
+    c = next((i for i in range(a) if (H*2**i-T) % p == 0), None)
+    if c is None:
+        return 0
+    j, modulus, period = 1, p, a
+    while c <= 50 * exponent_bound and (c or period <= 50 * exponent_bound):
+        higher = modulus*p
+        old = pow(2, c, higher)
+        target = T * pow(H, -1, higher) % higher
+        assert (target-old) % modulus == 0
+        digit = ((target-old)//modulus) * pow(old, -1, p) % p
+        c += digit*period
+        period *= p
+        modulus = higher
+        j += 1
+    return j-1
+
+
+third_counts = []
+for a in [i for i in range(2, 44) if possible_prime(2**i-1)]:
+    p = 2**a-1
+    solve = bounded_chain_log(p, N, exponent_bound)
+    caps = {b: asymmetric_return_bound(p, a, b) for b in range(1, N-a)}
+    small_leaves = []
+    for w in range(1+max(caps.values())):
+        for d in (mersenne_indices if w == 0 else range(1, N)):
+            if w and gcd(w, d) > 1:
+                continue
+            s = (p**w << d)-1
+            if s != p and prime_screen(s):
+                small_leaves.append((w, d, s))
+    big_B = big_c = 0
+    for b in range(1, N-a+1):
+        H = (p+1)*(2**b+1)
+        for c in mersenne_indices + [N]:
+            if 2**c-1 != p:
+                reject_large(solve, p, -H*(2**c-1)-1)
+                big_B += 1
+        if b in caps:
+            for w, d, s in small_leaves:
+                if a+b+d >= N or w > caps[b]:
+                    continue
+                q = (s << b)-1
+                if q != p and prime_screen(q):
+                    reject_large(solve, p, -(p+1)*q-1)
+                    big_c += 1
+    for e in range(3, 4*N+91, 2):
+        if not possible_prime(e) and isqrt(e)**2 != e:
+            continue
+        quotient = (p**e+1)//(p+1)
+        for c in mersenne_indices:
+            r = 2**c-1
+            if r == p or quotient % r:
+                continue
+            q = quotient//r
+            if q <= 1:
+                continue
+            _, s = strip(q+1, 2)
+            if s in (1, p):
+                continue
+            _, odd = strip(s+1, 2)
+            if strip(odd, p)[1] == 1:
+                reject_rows(p, q, r, s)
+    third_counts.append((a, max(caps.values()), big_B, big_c))
+
+assert third_counts == [
+    (2,168,4296,1683), (3,94,4284,311), (5,53,4260,183), (7,38,4236,109),
+    (13,21,4164,93), (17,16,4116,78), (19,14,4092,78), (31,9,3948,78),
+]
+print(initial_counts, third_counts)
 ~~~

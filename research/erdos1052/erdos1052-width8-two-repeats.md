@@ -609,3 +609,177 @@ assert min(residues) > 2**64
 ~~~
 
 Thus an odd chain at one repeated origin is impossible under reciprocal direct supply.
+
+## Reciprocal direct supply and an even chain at one repeated origin
+
+Suppose both repeated exponents are even and the simple rows form the chain $a^e\to s\to t$. With direct reciprocal supply between the repeated rows, the equations are
+$$
+a^e+1=2s b^v,\qquad b^f+1=2a^u,\qquad
+s+1=2t a^\alpha b^\beta,\qquad t+1=2^d a^\gamma b^\delta ,
+$$
+where $u,v>0$. Both repeated bases and $s$ are $1\bmod4$, as their suppliers have even exponents. Thus $s$ has cost one and $d\ge11$ by the small-cost exclusion. Since $a$ is the only recipient of $b^f$, the distinct primitive layers force $f$ to be a power of two. Cohn gives $u\le2$, since the exceptional $b=239$ is $3\bmod4$. The quartic equation $X^4+1=2Y^2$ gives $u=1$ when $f\ge4$. [Cohn's classification](https://doi.org/10.1017/S0017089500031207) · [Quartic reduction](https://publikacio.uni-eszterhazy.hu/3296/1/AMI_47_from211to218.pdf#page=5)
+
+Substitution gives $a^e+2b^v+1=4t a^\alpha b^{v+\beta}$. If $\alpha>0$, then $2b^v\equiv-1\pmod a$. Since $b^f\equiv-1\pmod a$, raising to $2f$ gives $a\mid2^{2f}-1$, so $a\le2^f+1$. For $u=1$, the equation $a=(b^f+1)/2$ contradicts this because $b\ge5$. For $u=2$ we have $f=2$, so $a\le5$ and hence $a=5,b=7$, contrary to $b\equiv1\pmod4$. Therefore $\alpha=0$.
+
+Now $s=2t b^\beta-1\equiv5\pmod8$, since $t\equiv-1\pmod8$ and $b\equiv1\pmod4$. The order of $a$ modulo $s$ has dyadic valuation $1+v_2(e)$ and divides $s-1$, so $v_2(e)=1$. Every divisor $j$ of the odd part of $e$ requires a distinct primitive prime of order $4j$. Only $s,b$ are available, so $e=2$ or $e=2\ell$ for an odd prime $\ell$.
+
+### Exponent twice an odd prime
+
+If $e=2\ell$, the primitive primes at orders $4$ and $4\ell$ occupy the two receiving bases. If $b$ is in the baseline, then $a^2+1=2b^w$ with $w\le2$, again by Cohn since $a\equiv1\pmod4$. For $f\ge4$ we would have $u=1$ and $a=(b^f+1)/2>b^2$, contradicting $a^2+1\le2b^2$. For $f=2$, the two equations $a^2+1=2b^w$ and $b^2+1=2a^u$ are impossible. If $u=w=1$, multiply the inequalities $a^2<2b$ and $b^2<2a$. If $u=w=2$, add the two equations. If one valuation is one and the other is two, eliminate the square with coefficient two to give $a^2-4a+3=0$ or the same equation at $b$.
+
+If $s$ is in the baseline, then $s=(a^2+1)/2$. The congruence $s\equiv5\pmod8$ forces $a\equiv5\pmod8$. The chain gives $a^2+3=4t b^\beta$. If $\beta>0$ and $u=1$, then $a\equiv1/2\pmod b$ forces $b=13$. Also $a\equiv5\pmod8$ forces $f=2$ since $a=(b^f+1)/2$, hence $a=85$ is composite. If $\beta>0$ and $u=2$, then $a^2\equiv1/2\pmod b$ forces $b=7$, contrary to $b\equiv1\pmod4$. Thus $\beta=0$ and $t+1=(a^2+7)/4$.
+
+If $\delta>0$ and $u=1$, reduce $a^2+7$ modulo $b$ to obtain $b=29$. Again $f=2$, giving $a=421$ and $v_2(t+1)=3<11$. If $\delta>0$ and $u=2$, then $b\mid15$ and hence $b=5$, but this gives $a^2=13$. Also $\gamma>0$ would force $a\mid7$, inconsistent with $a\equiv1\pmod4$. Hence $t$ is terminal and $a^2+7=2^{d+2}$. The [Ramanujan–Nagell theorem](https://projecteuclid.org/journals/arkiv-for-matematik/volume-4/issue-2-3/The-Diophantine-equation-x272n/10.1007/BF02592006.pdf#page=1) leaves $a=181$ at cost $d\ge11$. Then $u=1$ gives $b=19$ and $f=2$, contrary to $b\equiv1\pmod4$. For $u=2$, $f=2$ and $b^2=65521$ is not a square.
+
+### Square at the chain origin
+
+It remains that $e=2$. If $u=2$, then the two equations at $a,b$ give $a^2\equiv-1\pmod b$ and $a^2\equiv1/2\pmod b$, forcing $b=3$. This is impossible. If $u=1$, then $a\equiv1/2\pmod b$ and $a^2\equiv-1\pmod b$, so $b=5$ and $a=(5^f+1)/2$. Reduction modulo $25$ gives $v_5(a^2+1)=1$, so $v=1$. The equation
+$$
+s+1=(a^2+11)/10
+$$
+then gives $\beta=0$, since $a^2+11\equiv45/4\pmod{25}$ has valuation one. Consequently
+$$
+t+1=\frac{a^2+31}{20}
+    =\frac{5^{2f}+2\cdot5^f+125}{80}.
+$$
+For $f=2,4,8$, the valuations at 2 of this expression are $1,2,6$, respectively. For every power of two $f\ge16$, put $w=5^f-1$. Lifting gives $64\mid w$. The numerator is $128+4w+w^2$, of valuation seven, so $d=3$. All cases contradict $d\ge11$.
+
+~~~python
+def v2(n):
+    return (n & -n).bit_length() - 1
+
+assert v2((421**2 + 7)//4) == 3
+assert 255**2 < 65521 < 256**2
+assert [
+    v2((5**(2*f) + 2*5**f + 125)//80) for f in (2,4,8)
+] == [1,2,6]
+~~~
+
+Therefore no two-repeat four-row fixed set can have direct reciprocal supply between its repeated rows.
+
+## Mutual reachability with neither direct repeated-to-repeated edge
+
+If the repeated origins reach each other but neither directly supplies the other, each must have a simple child supplying the other repeat. These are distinct children: a simple row has only one supplier, and both paths need at least one simple row. Thus the four rows have the equations
+$$
+p^e+1=2^a s,\qquad q^f+1=2^b t,\qquad
+s+1=2^c p^\alpha q^\beta,\qquad t+1=2^d p^\gamma q^\delta ,
+$$
+with $\beta,\gamma>0$. An even repeated exponent gives cost one at the repeat and its simple child. An odd repeated exponent and a sole simple recipient force the base to be Mersenne: otherwise the baseline $p+1$ and the odd quotient would both have to use the same simple prime. The child of a high repeated origin cannot return to it by reciprocity. If both exponents are even, all four costs are one, already excluded.
+
+### Opposite exponent parities
+
+Relabel so that $p=2^a-1$ and $e$ is odd, while $f$ is even. Neither repeated base can be 3. If $p=3$, then $t=(q^f+1)/2\equiv1\pmod3$, so $t$ cannot supply $p$. If $q=3$, then the other Mersenne base $p>3$ is $1\bmod3$, and $s=(p^e+1)/(p+1)\equiv1\pmod3$, so $s$ cannot supply $q$.
+
+As $f$ is even, $t$ is low and $q^f+1=2t$. If $\delta>0$, reducing this last equation modulo $q$ gives $1\equiv-2\pmod q$, impossible. Thus $t+1=2p^\gamma$ and $q^f+3=4p^\gamma$. If $\gamma$ is even, a difference of two positive squares equals 3 and forces $p=1$. At $\gamma=1$, the equation becomes $q^f+7=2^{a+2}$, and the [Ramanujan–Nagell solutions](https://projecteuclid.org/journals/arkiv-for-matematik/volume-4/issue-2-3/The-Diophantine-equation-x272n/10.1007/BF02592006.pdf#page=1) give only $p=13,61,16381$ for $q\ne3$, none Mersenne. At odd $\gamma\ge3$, the classical classification of $X^2+3=4Y^\gamma$ gives $(X,Y,\gamma)=(37,7,3)$ for $Y>1$. [Chakraborty, Hoque and Sharma, Proposition 3.1](https://arxiv.org/abs/1812.11874) Here $X=q^{f/2}$, so $q=37$ and $f=2$. But $q\mid s+1$ would require $7^e\equiv-9\pmod{37}$. This is impossible because $7^9\equiv1$ and $(-9)^9\equiv-1\pmod{37}$.
+
+### Both exponents odd
+
+Let $p=2^a-1<q=2^b-1$ be the two Mersenne bases. As above, neither can be 3, since the quotient at the other cannot supply 3. Their own children do not return, so
+$$
+p^e+p+2=2^{a+c}q^\beta,\qquad
+q^f+q+2=2^{b+d}p^\gamma,\qquad
+1\le\beta\le f,\quad 1\le\gamma\le e.
+$$
+The least-base bound gives $a\le43$. We derive an explicit bound for $b$ using this bound only at $p$.
+
+The two positive multiplicative forms given by division through by $p^e,q^f$ respectively, then subtraction of one, have values $(p+2)/p^e$ and $(q+2)/q^f$. The coefficient in front of $\log2$ in either does not exceed one plus the binary logarithm of the respective power. For the form with denominator $p^e$ take coefficient bound $\max(f,86e)$, not assuming $\beta\le e$; however the identity gives $q^\beta<p^e+p+2<2p^e$, so $q>p$ gives $\beta\le e$. Thus $86e$ suffices. For the form with denominator $q^f$ the identity gives $p^\gamma<2q^f$, so $2bf$ bounds $\gamma$ as well as the other coefficients. Applying the real rational three-argument Matveev estimate as above gives the deliberately relaxed bounds
+$$
+e<2+1.5\cdot10^{11}b(1+\log(86e)),\qquad
+f<2+4.5\cdot10^{12}(1+\log(2bf)).
+$$
+The terms $\log(p+2)/\log p$ and $\log(q+2)/\log q$ are each below two.
+
+Now use
+$$
+1+\Lambda=2^{b+d-bf}p^\gamma=(1-2^{-b})^f+(2^b+1)2^{-bf}.
+$$
+The right side is below one and above $1-f2^{-b}$. The first inequality uses $f\ge3$ and $(2^b+1)2^{-bf}<2^{-b}$. Thus $\Lambda\ne0$, its magnitude is less than $f2^{-b}$, and the two-argument Matveev bound with coefficient parameter $\max(bf,e)$ gives
+$$
+b<\log_2 f+3\cdot10^{10}(1+\log\max(bf,e)).
+$$
+If $b\ge2^{60}$, the preceding three-argument bounds imply $e<b^2$ and $f<b$, by testing at those thresholds and using monotonicity of the bounds divided by the exponent. Then $b<7\cdot10^{10}\log b$, impossible for $b\ge2^{60}$. With $b<2^{60}$, the same inequalities give $e<2^{110}$ and $f<2^{60}$ by testing at those powers of two.
+
+Write $\xi=\log p/\log2$. For each possible $a$ there is a rational $A/B$ with $\gcd(A,B)=1$, $2^{111}<B<2^{122}$ and $|\xi-A/B|<1/B^2$. The exact interval computation below verifies this from rational logarithm series enclosures. Hence for $0<\gamma\le e<2^{110}$ and integer $k$,
+$$
+|k+\gamma\xi|>1/(2B)>2^{-123}.
+$$
+If $b\ge256$, then $|\Lambda|<f2^{-b}$ gives $|\log(1+\Lambda)|/\log2<3f2^{-b}<2^{-194}$, a contradiction at $k=b+d-bf$. Thus $b<256$, and the three-argument bounds now give $e,f<2^{52}$. Repeating the approximation with $2^{53}<B<2^{61}$ gives $|k+\gamma\xi|>2^{-62}$ and rules out $b\ge128$.
+
+If $c\ge128$, the first successor equation gives $p^e\equiv-p-2\pmod{2^{a+128}}$. If $d\ge128$, there is an analogous relation at $q$. The even residue of the exponent minus one after division by the base is unique by the same lifting argument used for the Mersenne-chain equations above. Over all odd Mersenne indices $3\le a,b<128$, these least residues exceed $2^{52}$. Thus $c,d<128$.
+
+The total cost now satisfies $C=a+b+c+d\le424$. Let $D_S=p^{e-\gamma}q^{f-\beta}$ be the fixed input product. Multiplication gives
+$$
+0<2^C-D_S
+=D_S\left(\left(1+\frac{p+2}{p^e}\right)\left(1+\frac{q+2}{q^f}\right)-1\right).
+$$
+Since $D_S<2^C$ and $p,q\ge7$, the right side is less than one if both $e,f>220$. So at least one exponent is at most 220. The finite check below tests each side as the possible small exponent with the appropriate bounds on the base indices and cost. It even allows composite Mersenne bases and composite odd exponents.
+
+~~~python
+from fractions import Fraction
+
+def log2_bounds(terms=180):
+    z = Fraction(1,3)
+    lo = sum(2*z**(2*k+1)/(2*k+1) for k in range(terms))
+    return lo, lo + 2*z**(2*terms+1)/((2*terms+1)*(1-z*z))
+
+log2_lo, log2_hi = log2_bounds()
+
+def ratio_bounds(a, terms=180):
+    x = Fraction(1, 1 << a)
+    lo = sum(x**k/k for k in range(1,terms+1))
+    hi = lo + x**(terms+1)/((terms+1)*(1-x))
+    return a-hi/log2_lo, a-lo/log2_hi
+
+
+def verify_approximation(a, lower_bits, upper_bits):
+    lo, hi = ratio_bounds(a)
+    value = lo
+    previous_numerator, numerator = 0, 1
+    previous_denominator, denominator = 1, 0
+    while denominator <= 1 << lower_bits:
+        k = value.numerator//value.denominator
+        previous_numerator, numerator = numerator, k*numerator + previous_numerator
+        previous_denominator, denominator = denominator, k*denominator + previous_denominator
+        value = 1/(value-k)
+    assert denominator < 1 << upper_bits
+    approximant = Fraction(numerator,denominator)
+    assert approximant.denominator == denominator
+    assert max(abs(approximant-lo), abs(approximant-hi)) < Fraction(1,denominator**2)
+
+
+for a in range(3,44,2):
+    verify_approximation(a,111,122)
+    verify_approximation(a,53,61)
+
+for m in range(3,128,2):
+    base = (1 << m)-1
+    modulus = 1 << (m+128)
+    target = (-base-2)*pow(base,-1,modulus) % modulus
+    assert target % (1 << (m+1)) == 1
+    residue = 0
+    for bit in range(1,128):
+        step = 1 << (m+bit+1)
+        if pow(base,residue,step) != target % step:
+            residue += 1 << bit
+        assert pow(base,residue,step) == target % step
+    assert residue > 2**52
+
+for a in range(3,44,2):
+    p = (1 << a)-1
+    for b in range(a+2,128,2):
+        q = (1 << b)-1
+        for base, other in ((p,q), (q,p)):
+            for e in range(3,221,2):
+                successor = (base**e+1)//(base+1)+1
+                c = (successor & -successor).bit_length()-1
+                if not 0 < c < 128:
+                    continue
+                odd = successor >> c
+                if odd <= 1:
+                    continue
+                while odd % other == 0:
+                    odd //= other
+                assert odd != 1
+~~~
+
+Together with the mixed and even cases, this excludes mutual reachability when neither repeated origin supplies the other directly.
