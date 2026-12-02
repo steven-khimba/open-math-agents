@@ -1299,3 +1299,142 @@ assert checked == 18
 ~~~
 
 Together with the low-donor and even-receiver exclusions, this rules out every exactly-one-direct split configuration.
+
+## The odd chain and the odd fork with a Mersenne receiver
+
+Suppose the single direct edge is $a\to b$, both repeated exponents $e,f$ are odd, and both simple rows lie below $b$. The donor has only one odd recipient, so its baseline $a+1$ is a power of two: any odd factor of the baseline would be $b$, leaving no recipient for a primitive divisor at order $2e$. The same argument applies at $b$ if the simple rows form a chain. We first treat the case where both $a=2^m-1$ and $b=2^n-1$ are Mersenne. This includes every chain with both exponents odd.
+
+### A common bound on the Mersenne receiver
+
+The source equation is
+$$
+\frac{a^e+1}{a+1}=b^h,\qquad h\ge1.
+$$
+The distinct primitive layers force $e$ to be prime and $\operatorname{ord}_b(a)=2e$. The negative base $-a$ is outside the exceptional bases of [Bennett and Levin, Proposition 1](https://arxiv.org/pdf/1312.4037). Thus if $h>1$, the equation forces $h$ odd and $h\mid a-1$, since $a$ is prime. These facts also hold for $h=1$. If $n\le m$, the left side is $e\bmod 2^n$ and the right side is $-1\bmod 2^n$, impossible since $e\le(b-1)/2$. Therefore $a<b$. The least-base bound gives $a\le10^{13}$, so $m\le43$ and $h\le(a-1)/2<2^{42}$.
+
+Set $\Lambda=2^{nh+m}a^{-e}-1$. The source equation gives
+$$
+1+\Lambda=(1+a^{-e})(1-2^{-n})^{-h}.
+$$
+Here $h2^{-n}<1/4$ and $a^{-e}<2h2^{-n}$. Bernoulli's inequality yields $0<\Lambda<4h2^{-n}$. The exponent parameter is at most $2nh$ since $e<nh+m$ and $m<n$. Applying the real rational two-argument [Matveev estimate](https://www.mathnet.ru/eng/im314) on $2,a$, with constant $10^{10}$ before the logarithmic heights, yields
+$$
+n<\log_2(4h)+3\cdot10^{11}(1+\log(2nh)).
+$$
+The right side divided by $n$ decreases for $n\ge2^{60}$ and is less than one there, even at $h=2^{42}$. Hence $n<2^{60}$ and $e<2^{103}$. For each possible $m\le43$, the replay gives a reduced $A/B$ with $2^{104}<B<2^{128}$ and $|\log_2 a-A/B|<1/B^2$. Therefore any integer $k$ satisfies $|k-e\log_2 a|>1/(2B)>2^{-129}$, by $0<e<B/2$. Yet the displayed form at $k=nh+m$ gives
+$$
+0<nh+m-e\log_2 a< 6h2^{-n}<2^{45-n}.
+$$
+This forces $n<175$. The [exact Mersenne order scan through index 521](erdos1052-mersenne-order-scan.gp) leaves only $a=3,b=7,e=3$, giving $h=1$. This order reduction uses only the source equation and applies equally to both placements of the simple rows.
+
+### Chain at the receiver
+
+For $(a,b)=(3,7)$ the first simple row is $s=(7^f+1)/8$, with $s+1=(7^f+9)/8$. This successor is prime to 3 and 7. Hence it supplies only the second simple row $t$, and $s+1=2^c t$. Since $s\equiv1\pmod7$, a return from $t$ to 7 would force $2^{c-1}\equiv-1\pmod7$, inconsistent with order three. Mutual reachability now forces
+$$
+t+1=2^d3^\gamma,\qquad 1\le\gamma\le3,\qquad
+7^f+9+2^{c+3}=2^{3+c+d}3^\gamma.
+$$
+The odd rational units $-7$ and $9$ are multiplicatively independent. Corollary 1 of [Bugeaud and Laurent](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf) with $p=2$, $D=1$, and log heights $3\log 2,4\log 2$ gives
+$$
+3+c=\nu_2((-7)^f-9)<1320(10+\log f)^2.
+$$
+Use the positive real form $2^{3+c+d}3^\gamma7^{-f}-1=(9+2^{c+3})7^{-f}$, whose coefficients are bounded by $6f$ because $2^{3+c}= (7^f+9)/t$ with $t\ge3$. The degree-one three-argument Matveev constant is less than $1.5\cdot10^{11}$ before the log heights. This gives
+$$
+f<c+4+1.5\cdot10^{11}(1+\log(6f)).
+$$
+Combining the bounds gives $f<2^{50}$ by testing at that threshold and using decrease of the logarithmic bound divided by $f$ thereafter. If $c\ge128$, lift $7^f\equiv-9\pmod{2^{131}}$. If $c<128$ and $d\ge128$, lift $7^f\equiv-9-2^{c+3}$ to the same modulus. The least odd residues all exceed $2^{50}$. If both costs are below 128 then $7^f<2^{262}$, so $f<131$. The exact check leaves $(f,c,d,t,3^\gamma)=(3,2,2,11,3)$, of total cost nine. The [small-cost exclusion](#small-total-dyadic-cost) rules it out.
+
+### Fork at the Mersenne receiver
+
+The children satisfy $st=(7^f+1)/8\equiv1\pmod3$. At least one child must return to 3, so both are $2\bmod3$ and both return. For any child $x\in\{s,t\}$ the order of 7 modulo $x$ is $2r$ for some odd $r$, since $7^f\equiv-1\pmod x$ and $f$ is odd. Euler's criterion then gives $(7/x)=(-1)^{(x-1)/2}$. Reciprocity gives $(x/7)=1$, so neither child is $-1\bmod7$ or returns to 7. Thus $s+1=2^c3^u$ and $t+1=2^d3^v$, with $u,v\ge1$ and $u+v\le3$. If one exponent is two, its child is $1\bmod7$, the only possible nonzero square of the form $9\cdot 2^d-1\bmod7$. A child with exponent one is either 2 or 4 modulo 7. These cannot multiply to $st\equiv1\pmod7$. Hence $u=v=1$.
+
+Relabel so $c<d$ because $s=3\cdot2^c-1$ and $t=3\cdot2^d-1$ are distinct. Lifting at 2 in
+$$
+7^f-7=8(9\cdot2^{c+d}-3\cdot2^c-3\cdot2^d)
+$$
+gives $c=\nu_2(f-1)$, so $s<3f$. The positive form $3\cdot2^{d+3}s7^{-f}-1=(8s+1)7^{-f}$ has coefficient bound $6f$, since $3\cdot2^{d+3}s<2\cdot7^f$. The four-argument degree-one Matveev estimate has constant below $2\cdot10^{13}$ before the log heights. It gives
+$$
+f<2+\log(3f)+2\cdot10^{13}\log(3f)(1+\log(6f)).
+$$
+This is impossible for $f\ge2^{80}$ by the same monotonicity check, so $c\le80$. For $d\ge256$, lift $7^f\equiv7-24\cdot2^c\pmod{2^{256}}$. The 80 odd residues all exceed $2^{80}$. For $d<256$ we have $7^f<2^{342}$ and thus $f<171$. The exact check leaves $(f,s,t)=(5,11,191)$, with $c=2,d=6$ and total cost 13. The small-cost exclusion applies again.
+
+### Exact odd-chain and Mersenne-fork replay
+
+The first part certifies the logarithm approximants by positive rational series as in the high split replay. For the lifts, $\nu_2(7^2-1)=4$, so each exponent bit flips the next congruence bit. Run the linked PARI order scan separately from this directory.
+
+~~~python
+from fractions import Fraction
+from math import gcd
+
+
+def log_bounds(z):
+    term, lower = z, Fraction(0)
+    for k in range(165):
+        lower += 2*term/(2*k+1)
+        term *= z*z
+    return lower, lower + 2*term/(331*(1-z*z))
+
+
+lo2, hi2 = log_bounds(Fraction(1, 3))
+for m in (2, 3, 5, 7, 13, 17, 19, 31):
+    a = 2**m - 1
+    b = 2**(m-1)
+    lower, upper = log_bounds(Fraction(a-b, a+b))
+    lo, hi = m-1+lower/hi2, m-1+upper/lo2
+    value = lo
+    previous_n, n, previous_d, d = 0, 1, 1, 0
+    while d <= 2**104:
+        q = value.numerator//value.denominator
+        previous_n, n = n, q*n+previous_n
+        previous_d, d = d, q*d+previous_d
+        value = 1/(value-q)
+    rational = Fraction(n, d)
+    assert 2**104 < d < 2**128 and gcd(n,d) == 1
+    assert max(abs(lo-rational), abs(hi-rational)) < Fraction(1,d*d)
+
+
+def v2(n):
+    return (n & -n).bit_length() - 1
+
+
+def odd_residue(target, width):
+    modulus = 1 << width
+    target = target*pow(7,-1,modulus) % modulus
+    assert target % 16 == 1
+    even = 0
+    for bit in range(1,width-3):
+        step = 1 << (4+bit)
+        if pow(7,even,step) != target % step:
+            even += 1 << bit
+        assert pow(7,even,step) == target % step
+    return even+1
+
+
+chain_residues = [odd_residue(-9,131)]
+chain_residues += [odd_residue(-9-2**(c+3),131) for c in range(1,128)]
+assert len(chain_residues) == 128 and min(chain_residues) > 2**50
+chain = []
+for f in range(3,131,2):
+    successor = (7**f+9)//8
+    c = v2(successor)
+    t = successor >> c
+    d = v2(t+1)
+    odd = (t+1) >> d
+    if t >= 3 and c < 128 and d < 128 and odd in (3,9,27):
+        chain.append((f,c,d,t,odd))
+assert chain == [(3,2,2,11,3)]
+
+assert min(odd_residue(7-24*2**c,256) for c in range(1,81)) > 2**80
+fork = []
+for f in range(3,171,2):
+    c = v2(f-1)
+    s = 3*2**c-1
+    product = (7**f+1)//8
+    t, remainder = divmod(product,s)
+    if remainder == 0 and t > s and t % 3 == 2:
+        d = v2((t+1)//3)
+        if t+1 == 3*2**d:
+            fork.append((f,s,t,c,d))
+assert fork == [(5,11,191,2,6)]
+~~~
+
+The exactly-one-direct chain with both exponents odd is therefore excluded. For the fork with both exponents odd, the remaining receiver is non-Mersenne.
