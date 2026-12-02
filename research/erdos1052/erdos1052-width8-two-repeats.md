@@ -1441,6 +1441,8 @@ The exactly-one-direct chain with both exponents odd is therefore excluded. The 
 
 ## The remaining chain has an odd donor and an even receiver
 
+The reductions below lead to separate exclusions for a [larger receiver](erdos1052-width8-mixed-chain-larger-receiver.md) and a [smaller receiver](erdos1052-width8-mixed-chain-smaller-receiver.md). Together they close the fixed two-repeat case.
+
 Let $a^e\to b^f\to s\to t$ be the remaining chain. If $e$ were even then $b\mid a^e+1$ would give $b\equiv1\pmod4$. An odd $f$ with just one odd recipient requires $b+1$ to be a power of two, since a primitive divisor of $b^{2f}-1$ lies outside the baseline. This gives $b\equiv3\pmod4$ and excludes that orientation.
 
 In the other orientation, $a$ is Mersenne, $e$ is an odd prime, and $b^h=(a^e+1)/(a+1)$ with $\operatorname{ord}_b(a)=2e$. The exponent $h$ is odd by [the same Nagell–Ljunggren restriction](#a-common-bound-on-the-mersenne-receiver). In particular $b\ne3$. Since $f$ is even, $b^f+1=2s$ and $s\equiv1\pmod4$, and $b\nmid s+1$ since $2(s+1)\equiv3\pmod b$. Thus
