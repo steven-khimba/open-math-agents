@@ -32,7 +32,50 @@ The identity $(1-2\sum_{i\ge1}C_{i-1}z^i)^2=1-4z$ holds in formal power series b
 
 If $d/c\to3$, take $j=2$. Then $m/c\to3$, while $\log_2 x/c\to2$ and $|S_2|\sim2^{2c+1}$. Hence $x=|S_2|$ eventually. Comparing to $x\sim M$ gives $2^{(d-3c)/2}\to1$, so $d=3c$ eventually, contradicting primality. For a finite limit $\tau>3$, choose an integer $(\tau+1)/2<j<\tau$; the interval has length greater than one. Then $jc>(d+c)/2+\Omega(c)$ and $m-jc=\Omega(c)$. Thus $x=o(|S_j|)$ and $x+|S_j|=o(2^{m-1})$. This is a contradiction. It follows that $d/c\to\infty$ in any surviving family.
 
-Finally suppose $d\le(1-\epsilon)c^2$ along a subsequence and set $j=\lceil(d+c)/(2c)\rceil+1$. Then $jc\ge(d+c)/2+c$, and $(j+1)c<d$ eventually since $d/c\to\infty$. Hence $m=(j+1)c$. Using $1\le C_i\le4^i$ and summing a geometric upper bound gives $2^{jc}\le|S_j|\le 2^{jc+2j+2}$. Here $2j\le(1-\epsilon)c+5$, so $|S_j|=o(2^{m-1})$. Also $x=o(|S_j|)$ by the choice of $j$. Their square congruence yields the same contradiction. This proves the claimed quadratic separation. It leaves arbitrarily large ratios $d/c^2$ and the one-return case open.
+Finally suppose $d\le(1-\epsilon)c^2$ along a subsequence and set $j=\lceil(d+c)/(2c)\rceil+1$. Then $jc\ge(d+c)/2+c$, and $(j+1)c<d$ eventually since $d/c\to\infty$. Hence $m=(j+1)c$. Using $1\le C_i\le4^i$ and summing a geometric upper bound gives $2^{jc}\le|S_j|\le 2^{jc+2j+2}$. Here $2j\le(1-\epsilon)c+5$, so $|S_j|=o(2^{m-1})$. Also $x=o(|S_j|)$ by the choice of $j$. Their square congruence yields the same contradiction. This proves the claimed quadratic separation. A complementary quadratic norm argument below excludes the remaining no-return range.
+
+## Finiteness of the two-Mersenne square equation
+
+In fact the square equation
+
+$$x^2=4(2^c-1)(2^d-1)-3,\qquad 2\le c\le d,$$
+
+has only finitely many integer solutions. This excludes the no-return fork. The proof uses the norm of an algebraic integer in a quadratic order and works for composite exponents too. It suffices to take $x>0$.
+
+Set $A=2^c$, $s=A-1$, $D=1-4A$ and $K=\mathbf Q(\sqrt D)$, using the embedding with $\operatorname{Im}\sqrt D>0$. Consider
+
+$$\alpha_0=(1+\sqrt D)/2,\qquad \beta=(x+\sqrt D)/2.$$
+
+Their norms are $A$ and $s2^d$. Both have odd trace. The order $R=\mathbf Z[\alpha_0]$ has odd discriminant $D$, so it has odd index in the maximal order $\mathcal O_K$. The polynomial $X^2-X+A$ of $\alpha_0$ splits into distinct linear factors modulo 2. Thus 2 splits in $\mathcal O_K$. Each of $\alpha_0,\beta$ has its entire dyadic norm at just one prime above 2, since divisibility at both primes would force even trace. Take $\alpha$ to be $\alpha_0$ or its conjugate so that $\alpha$ and $\beta$ have positive valuation at the same prime. Write $d=nc+r$ with $0\le r<c$.
+
+The following two algebraic integers have complementary residual dyadic norms:
+
+$$\gamma_n=\beta\bar\alpha^{n}/2^{nc},\qquad \gamma_{n+1}=\beta\bar\alpha^{n+1}/2^d,$$
+$$N(\gamma_n)=s2^r,\qquad N(\gamma_{n+1})=s2^{c-r}.$$
+
+Indeed, for $m=n,n+1$ the valuations of $\beta\bar\alpha^m$ at the two primes above 2 are $d,mc$. Division by $2^{\min(d,mc)}$ preserves integrality. The resulting element is also in $R[1/2]$, because $x$ is odd and $\beta\in R$. The odd index gives $\mathcal O_K\cap R[1/2]=R$. Consequently for each $m$ we can write $\gamma_m=(u_m+w_m\sqrt D)/2$ for rational integers $u_m,w_m$. This preserves the factor $\sqrt{|D|}$ in its imaginary part even when $D$ has a large square divisor.
+
+### A polynomial bound on the number of norm divisions
+
+Since $\beta=\alpha^n\gamma_n$, put $z_1=\alpha/\bar\alpha$ and $z_2=\gamma_n/\bar\gamma_n$. The exact identity $z_1^n z_2=\beta/\bar\beta$ differs from 1 by $\sqrt{|D|}/|\beta|\ll 2^{-d/2}$ and is unequal to 1. Both algebraic numbers have degree at most two and absolute logarithmic heights $O(c)$ uniformly in $K$. Indeed, $\alpha$ and $\gamma_n$ are imaginary quadratic algebraic integers with both archimedean absolute values $\sqrt A$ and $\sqrt{s2^r}<2^c$, respectively. Passing to the quotient by the conjugate at most doubles the height.
+
+Take principal complex logs. An integral multiple of $2\log(-1)$ with coefficient $O(n+1)$ adjusts $n\log z_1+\log z_2$ to the principal log of $\beta/\bar\beta$. This nonzero linear form has absolute value $O(2^{-d/2})$ for large $d$. The [Baker–Wüstholz bound for complex logarithmic forms](https://doi.org/10.1515/crll.1993.442.19), with at most three logarithms in degree two, bounds the negative logarithm of its absolute value by $O(c^2\log(2n+2))$. Terms with zero logarithm can be omitted. Since $d\ge nc$, this gives $n\ll c\log(2n+2)$, hence $n\ll c\log(2c)$. In particular bounded $c$ admits only bounded $d$. All constants in this step are absolute and effective.
+
+### The odd norm exponent cannot occur at a small angle
+
+It remains to exclude $c\to\infty$. Let $r_n=r$ and $r_{n+1}=c-r$. The argument of $\alpha$ differs from $\pi/2$ or $-\pi/2$ by $O(A^{-1/2})$, and the argument of $\beta$ differs from zero by $O(2^{-d/2})$. The expression for $\gamma_m$ shows that its argument differs from a multiple of $\pi$ for even $m$, or an odd multiple of $\pi/2$ for odd $m$, by $O((m+1)/\sqrt A)$. This tends to zero because $m\le n+1\ll c\log(2c)$.
+
+For the even index $m$ in $\{n,n+1\}$, the imaginary part therefore gives
+
+$$|w_m|\ll(m+1)2^{(r_m-c)/2}.$$
+
+Here $|\gamma_m|=\sqrt{s2^{r_m}}$ and $|\operatorname{Im}\gamma_m|=|w_m|\sqrt{|D|}/2$. Also $w_m\ne0$: a real algebraic integer in this imaginary quadratic field is a rational integer, whereas $s2^{r_m}$ is not a square since its odd part $2^c-1$ is $3\bmod4$. Thus $2^{c-r_m}\ll(m+1)^2$. For the other, odd index $m'$, write $r'=c-r_m$. The power $2^{r'}$ is now polynomially bounded in $c$.
+
+The angle at $m'$ gives $|u_{m'}|\ll(m'+1)2^{r'/2}$. The norm alone gives $|w_{m'}|\ll2^{r'/2}$. In particular both coefficients are polynomially bounded in $c$. Write $u=u_{m'}$, $w=w_{m'}$. The exact norm equation is
+
+$$4A(w^2-2^{r'})=w^2-u^2-4\cdot2^{r'}.$$
+
+The right side has polynomial size in $c$, while $A=2^c$. Hence the integer $w^2-2^{r'}$ must vanish eventually. Substitution then gives $u^2=-3\cdot2^{r'}$, a contradiction. This proves finiteness. It does not enumerate all finite solutions. For example, $(c,d,x)=(2,3,9),(2,7,39)$ satisfy the equation.
 
 ## Exponent descent for a returning grandchild
 

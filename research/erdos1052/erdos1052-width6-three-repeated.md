@@ -1,6 +1,6 @@
 # Width six with three growing repeated rows and one growing simple row
 
-Suppose binary transfer tends to infinity at residual width six. The [width-five transfer bound](erdos1052-width5-transfer-bound.md) gives a subsequence with exactly two fixed rows and four growing rows. Suppose three of the growing rows are repeated and one is simple. Then at most one growing repeated row has dyadic cost at least two. If the least growing repeated base $p$ has odd exponent, its row has high cost, $p+1$ is supported on $2,3$, and the simple row and the binary forest each supply exactly one growing prime copy. The two recipients differ, and the binary recipient differs from $p$.
+Suppose binary transfer tends to infinity at residual width six. The [width-five transfer bound](erdos1052-width5-transfer-bound.md) gives a subsequence with exactly two fixed rows and four growing rows. If three growing rows are repeated and one is simple, the least growing repeated base has even exponent, and at most one growing repeated row has dyadic cost at least two.
 
 The assertions concern a sequence of unbounded transfer. After each finite choice of a supply graph or of fixed exterior factors, we work on a subsequence on which the choice is constant. The arguments also apply to any remaining infinite subsequence with the indicated topology.
 
@@ -76,4 +76,28 @@ In fact $s$ supplies exactly one copy of a growing base $q$. Each growing base i
 
 If $r=p$, the column sums of the three-group matrix $M$ are one at $p$ and zero elsewhere. Therefore the row of $M^{-1}$ at $p$ consists entirely of ones, so $b_p=\Delta C_G>\Delta c_p^{\rm row}$. This contradicts the vanishing form. If $r=q$, the positive integer $2^{C_G}F_G-r=r(P-1)$ would be $r/s+O(r/p^2)$ as all three repeated values are at least $p^2$. Now $r/s\le (s+1)/(2s)$, while $r/p^2=O(T^{O(1)}/p)$ tends to zero. This also gives a contradiction. Thus $r\ne p,q$.
 
-The remaining cases have zero or one high repeated row. When there is no high repeated row, the growing simple row must have unbounded cost because otherwise the total residual cost bounds transfer. Its repeated supplier then has odd exponent, whereas the least growing repeated base has even exponent by the preceding argument. These restrictions leave width six open. The arguments above use ordinary mathematics and are not formalised in Lean here.
+## The least growing repeated exponent is even
+
+Continue under the assumption that the least growing repeated base $p$ has odd exponent. Write $p+1=2^c3^k$ and $s+1=2^d3^lq$. Set $F=F_G$, $H=4F/3^k$ and $K=2^{C_G}F-r$. Here $H$ is a fixed positive integer because the odd part $3^k$ of $p+1$ divides the exterior factor of $p^e+1$. The balance and $C_G=c+d+2$ give
+
+$$ r=2^dH(p+1)-K,\qquad
+K=r(P-1)=\frac rs+O(r/p^2)>0. $$
+
+The error tends to zero since $r=O(pT^{O(1)})$ and $p>\exp(T^\epsilon)$. Thus $K$ is a positive integer with $s/r\le1+o(1)$. Also $r\ll 2^dp$ by the first identity and $s\ge2^dp-1$ since $q\ge p$. In particular $K$ is bounded, and $s\ll 2^dp$ as well.
+
+Let $P_{\rm rep}$ be the product of the three repeated-row abundances, so $P=(1+1/s)P_{\rm rep}$. Substituting $s=2^d3^lq-1$ and the expression for $r$ yields a positive integer
+
+$$ m=K3^lq-H(p+1)=\frac{Ks-r}{2^d}
+   =\frac{r(s+1)}{2^d}(P_{\rm rep}-1). \tag{3} $$
+
+Since $P_{\rm rep}-1=O(p^{-2})$, this gives $m=O(2^d)=o(p)$. If $q=p$, (3) would give $m=(K3^l-H)p-H$. A nonzero integer coefficient of $p$ gives absolute value at least $p-H$, and a zero coefficient gives $m=-H$. Thus $q\ne p$. We already know $q\ne r$, so the three repeated bases are $p,q,r$. Also $s+1\ge2q$, with $s/r\le1+o(1)$, hence $q<r$ eventually.
+
+The row at $q$ cannot have exponent two. Its successor $q^2+1$ can contain neither the high base $p\equiv3\pmod4$ nor the fixed base 3. It would take the form $2s^j r^v$, where $j\in\{0,1\}$ and $v\ge0$. If $j+v\le1$, this is $O(pT^{O(1)})=o(q^2)$. If $v\ge2$, it is at least $2r^2>q^2+1$. If $j=v=1$, it is $2sr>q^2+1$ since $s\ge2q-1$ and $r>q$. These are all possibilities.
+
+The repeated rows at $p$ and $q$ now have exponents at least three, and the one at $r$ has exponent at least two. Hence $P_{\rm rep}-1\le r^{-2}+O(p^{-3})$. Using (3) and $r,s\ll 2^dp$ gives
+
+$$ 0<m\le \frac{s+1}{2^d r}+O(2^d/p)\le \frac12+o(1), $$
+
+where $2^d\le T^{O(1)}$ and $d\ge1$. This contradicts integrality and excludes the odd least growing repeated exponent.
+
+The remaining cases have zero or one high repeated row and an even exponent at the least growing repeated base. When there is no high repeated row, the growing simple row must have unbounded cost because otherwise the total residual cost bounds transfer. Its repeated supplier then has odd exponent. These restrictions leave width six open. The arguments above use ordinary mathematics and are not formalised in Lean here.

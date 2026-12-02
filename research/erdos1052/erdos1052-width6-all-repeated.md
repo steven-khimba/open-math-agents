@@ -1,4 +1,6 @@
-# The least moving base among repeated rows has even exponent
+# Four growing repeated rows at residual width six
+
+At residual width six, a family with four growing repeated rows cannot have unbounded binary transfer. The argument begins with a least-base restriction that holds at any fixed width.
 
 Fix a bound on the number of residual physical rows. Consider a family with fixed rows and growing rows along a subsequence, where every growing row is repeated and its base tends to infinity. Assume the three conditions below, as in the [bounded downstream reduction](erdos1052-bounded-denominator-finiteness.md#an-obligatory-bounded-group-at-every-fixed-residual-width).
 
@@ -154,39 +156,21 @@ $$
 \Lambda_2=(u+iv)\log p+(v-2c)\log2
 =\log\frac{z^2-z+1}{(z+1)^2}-v\log(1-1/(r+1)).
 $$
-The first term on the right is $-O(1/z)$, and the second is at least $1/(r+1)$. Since $r<q\ll z^{4/5}(\log z)^C$, we have $\Lambda_2>0$ eventually. Its magnitude also tends to zero faster than the reciprocal of any fixed power of $\log z$. Thus $A\Lambda_2-(u+iv)\Lambda_1$ is a positive integer multiple of $\log2$ tending to zero, a contradiction. This excludes every smooth cubic, so the unique high base $z$ in a remaining unbounded family has a growing prime factor in $z+1$.
+The first term on the right is $-O(1/z)$, and the second is at least $1/(r+1)$. Since $r<q\ll z^{4/5}(\log z)^C$, we have $\Lambda_2>0$ eventually. Its magnitude also tends to zero faster than the reciprocal of any fixed power of $\log z$. Thus $A\Lambda_2-(u+iv)\Lambda_1$ is a positive integer multiple of $\log2$ tending to zero, a contradiction. This excludes every smooth cubic.
 
-### Both non-donors need a low supplier
+### Excluding a nonsmooth successor
 
-This applies with smooth or nonsmooth $z+1$. Suppose one non-donor receives from no other growing row besides $z$, and call the other non-donor $r$. The sole donor is $q$. The row at $r$ cannot send to the first non-donor or to $z$, so its only moving recipient is $q$. The sole-recipient argument makes its exponent even, since an odd low row needs two moving recipients. It follows that its equation is
-$$
-r^f+1=2q^k.
-$$
-Here even exponent rules out an exterior factor 3. Cohn's classification of $X^2+1=2Y^k$ for $k>2$ gives $k\le2$ eventually. [Cohn, Theorem 2](https://doi.org/10.1017/S0017089500031207) The row at $q$ needs a second moving recipient in addition to $z$, so it also sends to $r$. Write its equation as $q^\ell+1=2Fz^g r^b$ with $F$ a bounded power of 3.
+Suppose $z+1$ contains a growing prime. Exactly one of the two receiving bases, say $p$, divides $z+1$, since the other base $r$ must be a primitive divisor at order $2g$. Write $t=2^c$, so $z+1=Ht p^w$ with $w\ge1$ and $H$ a bounded power of 3. In particular $t/z\to0$. Let $x=p^e$ be the physical row at $p$.
 
-The odd part of $q+1$ can contain no factor of the first non-donor, and if $r\mid q+1$ then $r^f+1=2q^k$ gives $1\equiv2(-1)^k\pmod r$, impossible. Thus $q+1=2H z^j$ with $H$ a bounded power of 3 and $j>0$ for large $q$. Lifting the exponent gives $z^{g-j}=z^{v_z(\ell)}\le\ell$. If the high row sends $v>0$ copies to $r$, then $b+v\le f$. Consequently
-$$
-\tfrac12 q^{\ell-1}
-\le\frac{q^\ell+1}{q+1}
-=\frac{F}{H}z^{g-j}r^b
-\le \frac{F}{H}\ell\, r^{f-v}
-<\frac{2F}{H}\,\ell\, q^2/r^v.
-$$
-This would bound $r^v q^{\ell-3}/\ell$. But $q^{\ell-3}/\ell\ge1/3$ for all $q\ge3$ and $\ell\ge3$, while $r^v$ grows. Thus both recipients need a low supplier, even if they also receive binary supply. In particular both recipients have positive deficits relative to the output of $z$ alone.
+The nonsmooth description above gives $g$ prime. The odd factors of $(z^g+1)/(z+1)$ are supported on $3,p,r$. The contribution at 3 is at most 3 by odd lifting, and the contribution at $p$ is $p^{v_p(g)}$. If $g\ne p$ the row at $r$ is therefore at least $(z^g+1)/(3(z+1))\gg z^{g-1}\ge z^2$. If $g=p$, its value is at least $(z^p+1)/(3p(z+1))\gg z^{p-2}$, since $p<z$. Both cases put the row at $r$ at size $\gg z^2$. The high row and the donor have values at least $z^3$ and $2z^3-1$, respectively.
 
-
-In the remaining nonsmooth case, name the baseline recipient $p$ and the primitive recipient $r$. The high equations have the precise form
+Let $A_*$ be the abundance product of those three rows, so $A_*=1+O(z^{-2})$. The exact residual identity is
 $$
-z+1=2^c H p^w,\qquad
-z^g+1=(z+1)J p^{[g=p]}r^v,\qquad \operatorname{ord}_r(z)=2g.
+D=\frac{Kt}{(1+1/x)A_*},
+\qquad K\in\{24,216\}.
 $$
-Here $g$ is an odd prime, $w,v>0$, $H$ is a fixed power of 3, and $J=3$ if $g=3$ and $3\mid z+1$, while $J=1$ otherwise. Indeed $v_p((z^g+1)/(z+1))=v_p(g)$ by odd lifting, and the same formula at 3 gives its asserted contribution. Both recipients' exponents strictly exceed the amounts $w+[g=p]$ and $v$ supplied to them by $z$ alone.
-
-
-The case $g=p$ is also impossible. The primitive order would give $r\equiv1\pmod p$, so $r$ could supply neither $p$ nor $z$. Its sole growing recipient would be $q$, giving $r^f+1=2q^k$ with $k\le2$ as above. The low supplier of $p$ must then be $q$. Moreover $r^v=(z^p+1)/((z+1)Jp)\gg z^{p-2}$, so $q/z\to\infty$ and $q>D=O(z)$. If $\ell\ge3$ is the exponent at $q$, its remaining $\ell-k$ copies must come from $p$. Thus the equation at $p$ is
+The integer $Kt-D$ is strictly positive. Its size is at most a constant times $t(1/x+z^{-2})$, and $t/z^2\to0$. Thus $x=O(t)$. Now the integer
 $$
-p^e+1=2F_p q^{\ell-k}r^m.
+Kt x-D(x+1)=Kt x(1-A_*^{-1})
 $$
-Since $q^\ell\equiv-1\pmod p$ and $r\equiv1\pmod p$, this gives $q^k\equiv-2F_p\pmod p$.
-
-But $r$ cannot divide $q+1$ by its sole-recipient equation, so $q+1=2G p^i z^j$ with $G$ a bounded power of 3. Since $z\equiv-1\pmod p$, the residue of $q$ modulo $p$ is represented by $-1$ if $i>0$ and by $2G(-1)^j-1$ if $i=0$. These belong to a fixed finite set of odd integers. Since $k\le2$ and $F_p$ is bounded, $q^k\equiv-2F_p\pmod p$ makes $p$ divide a bounded nonzero odd integer, a contradiction. Thus the remaining nonsmooth exponent satisfies $g\ne p$.
+is strictly positive but is $O(t x/z^2)=O((t/z)^2)=o(1)$. This contradiction excludes a nonsmooth successor and completes the four-growing-repeated case at width six.
