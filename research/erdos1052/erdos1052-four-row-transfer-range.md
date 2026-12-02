@@ -1,10 +1,10 @@
-# Exactly four residual rows at transfers through 131073
+# Exactly four residual rows at transfers through 262145
 
-Under the [compressed-supplier decomposition](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite), Wall's known number \(146361946186458562560000\) is the only unitary perfect number with exactly four odd residual rows and binary transfer \(D\le131073\). The range includes every transfer of bit length at most seventeen. In particular there is no such four-row solution at binary exponent at most 17, since \(D\le2^a+1\).
+Under the [compressed-supplier decomposition](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite), Wall's known number \(146361946186458562560000\) is the only unitary perfect number with exactly four odd residual rows and binary transfer \(D\le262145\). The range includes every transfer of bit length at most eighteen. Since \(D\le2^a+1\), it covers all binary exponents \(a\le18\), including Wall's number at \(a=18\).
 
 ## Exact residual enumeration
 
-The residual rows have distinct odd prime bases, total dyadic cost \(b=\operatorname{bitlength}(D)\), and abundance \(2^b/D\). Each \(p\mid D\) is a repeated residual base of exponent at least \(\max(2,v_p(D))\). The [replay](erdos1052-four-row-transfer-replay.py) visits 544,420 states through 4095, then 1,621,894, 812,929 and 1,728,915 for composite transfers in the extensions through 32769, 65537 and 131073 respectively. The last band includes 27,060 composite transfers and yields no additional rows. The [prime-transfer exclusion](erdos1052-prime-transfer-exact.md) covers the primes in the extensions, including the 5,708 in the last band. The resulting exact lists under these necessary conditions are as follows.
+The residual rows have distinct odd prime bases, total dyadic cost \(b=\operatorname{bitlength}(D)\), and abundance \(2^b/D\). Each \(p\mid D\) is a repeated residual base of exponent at least \(\max(2,v_p(D))\). The [replay](erdos1052-four-row-transfer-replay.py) visits 544,420 states through 4095, then 1,621,894, 812,929, 1,728,915 and 3,345,112 for composite transfers in the extensions through 32769, 65537, 131073 and 262145 respectively. The last band includes 54,787 composite transfers and yields no additional rows. The [prime-transfer exclusion](erdos1052-prime-transfer-exact.md) covers the primes in the extensions, including the 10,749 in the last band. The resulting list satisfies the necessary residual conditions.
 
 | \(D\) | Residual rows | Further check |
 | ---: | --- | --- |

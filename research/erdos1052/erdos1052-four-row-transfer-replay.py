@@ -154,9 +154,13 @@ def main():
     assert third_band == [(65341, [(361, 8191, 16381, 32761)])], third_band
     assert third_states == 812_929 and third_primes == 3_031
 
-    final_band, final_states, final_primes = composite_band(65539, 131073)
+    fourth_band, fourth_states, fourth_primes = composite_band(65539, 131073)
+    assert not fourth_band, fourth_band
+    assert fourth_states == 1_728_915 and fourth_primes == 5_708
+
+    final_band, final_states, final_primes = composite_band(131075, 262145)
     assert not final_band, final_band
-    assert final_states == 1_728_915 and final_primes == 5_708
+    assert final_states == 3_345_112 and final_primes == 10_749
 
     residual = (79, 157, 313, 625)
     simple = HELPERS['binary_group'](18, 125, {5, 79, 157, 313})
@@ -168,7 +172,8 @@ def main():
     print(f'{len(hits)} four-row ledgers at D<=4095 in {states:,} states')
     print(f'Only D=7203 adds a ledger through 32769 among composite transfers ({extension_states:,} states)')
     print(f'Only D=65341 adds a ledger through 65537 among composite transfers ({third_states:,} states)')
-    print(f'No additional ledgers through 131073 among composite transfers ({final_states:,} states)')
+    print(f'No additional ledgers through 131073 among composite transfers ({fourth_states:,} states)')
+    print(f'No additional ledgers through 262145 among composite transfers ({final_states:,} states)')
     print('Wall ledger and complete seed verified')
     verify_binary_65341()
 
