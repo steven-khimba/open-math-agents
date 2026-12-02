@@ -519,6 +519,70 @@ theorem binaryTransfer_eq_one_iff {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n) 
       omega
     simp [binaryTransfer, selectedTransfer, primePart, hempty]
 
+/-- The full binary transfer is at most the initial seed. -/
+theorem binaryTransfer_le_seed {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n) :
+    binaryTransfer n ≤ 1 + 2 ^ n.factorization 2 := by
+  by_cases hc : binaryCost n = 0
+  · have hempty : binaryRows n = ∅ := by
+      by_contra hne
+      obtain ⟨p, hp⟩ := Finset.nonempty_iff_ne_empty.mpr hne
+      obtain ⟨hp2, hpn⟩ := Finset.mem_erase.mp (binaryRows_simple hp).1
+      have hpo := (Nat.prime_of_mem_primeFactors hpn).odd_of_ne_two hp2
+      have hval := Nat.prime_two.factorization_pos_of_dvd (by omega : 1 + p ≠ 0)
+        (even_iff_two_dvd.mp hpo.one_add)
+      have hle : (1 + p).factorization 2 ≤ binaryCost n :=
+        Finset.single_le_sum (fun q _ => Nat.zero_le ((1 + q).factorization 2)) hp
+      omega
+    have hp := binary_transfer_product hn
+    simp [hc, hempty] at hp
+    exact hp.le
+  · have hpow : 2 ≤ (2 : ℕ) ^ binaryCost n := by
+      simpa only [pow_one] using Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ))
+        (show 1 ≤ binaryCost n by omega)
+    have hu := (binary_transfer_window hn).2.1
+    have hcompare : 2 * binaryTransfer n ≤ 2 * 2 ^ n.factorization 2 := by
+      calc
+        2 * binaryTransfer n ≤ 2 ^ binaryCost n * binaryTransfer n :=
+          Nat.mul_le_mul_right _ hpow
+        _ ≤ 2 ^ (n.factorization 2 + 1) := hu
+        _ = 2 * 2 ^ n.factorization 2 := by rw [pow_succ, mul_comm]
+    have hs := (mul_le_mul_iff_of_pos_left (by decide : (0 : ℕ) < 2)).mp hcompare
+    omega
+
+/-- Integer spacing at an aligned cut. `input` is its binary input, `outside` is its
+other input and omitted internal transfer, and `spill` is binary transfer outside the cut. -/
+theorem perfect_power_input_gap {n L m K input outside spill : ℕ}
+    (hn : Erdos1052.IsUnitaryPerfect n) (hm : 0 < m) (ha : n.factorization 2 = m * L)
+    (hspill : 0 < spill) (hout : 0 < outside) (hK : Odd K)
+    (hD : binaryTransfer n = input * spill) (hcut : input * outside = K ^ L) :
+    (2 ^ m) ^ L < (2 ^ binaryCost n * spill) * (2 ^ m - 1) ^ L ∨
+      (2 ^ m + 1) ^ L ≤ (1 + 2 ^ n.factorization 2) * outside := by
+  let M := (2 : ℕ) ^ m
+  have hEven : Even M := (by decide : Even (2 : ℕ)).pow_of_ne_zero hm.ne'
+  have hNe : K ≠ M := fun h => hK.not_two_dvd_nat (even_iff_two_dvd.mp (h.symm ▸ hEven))
+  by_cases hl : K < M
+  · have hinput : input ≤ (M - 1) ^ L := by
+      calc
+        input = input * 1 := (mul_one _).symm
+        _ ≤ input * outside := Nat.mul_le_mul_left input (show 1 ≤ outside from hout)
+        _ = K ^ L := hcut
+        _ ≤ (M - 1) ^ L := Nat.pow_le_pow_left (by omega) _
+    exact Or.inl (calc
+      M ^ L = 2 ^ n.factorization 2 := by rw [ha, pow_mul]
+      _ < 2 ^ binaryCost n * binaryTransfer n := (binary_transfer_window hn).1
+      _ = (2 ^ binaryCost n * spill) * input := by rw [hD]; ac_rfl
+      _ ≤ (2 ^ binaryCost n * spill) * (M - 1) ^ L := Nat.mul_le_mul_left _ hinput)
+  · have hinput : input ≤ 1 + 2 ^ n.factorization 2 := by
+      calc
+        input = input * 1 := (mul_one _).symm
+        _ ≤ input * spill := Nat.mul_le_mul_left input (show 1 ≤ spill from hspill)
+        _ = binaryTransfer n := hD.symm
+        _ ≤ 1 + 2 ^ n.factorization 2 := binaryTransfer_le_seed hn
+    exact Or.inr (calc
+      (M + 1) ^ L ≤ K ^ L := Nat.pow_le_pow_left (by omega) _
+      _ = input * outside := hcut.symm
+      _ ≤ (1 + 2 ^ n.factorization 2) * outside := Nat.mul_le_mul_right _ hinput)
+
 /-- Any set of certified odd vertices gives a lower bound for full binary transfer,
 including a penalty for the rows that cannot be reached as simple rows. -/
 theorem binaryTransfer_ge_projection {n seed : ℕ} {vertices : Finset ℕ}
@@ -638,3 +702,5 @@ end Erdos1052.CommonMultipleTransfer
 #print axioms Erdos1052.CommonMultipleTransfer.binary_transfer_window
 #print axioms Erdos1052.CommonMultipleTransfer.binaryCost_add_clog_transfer
 #print axioms Erdos1052.CommonMultipleTransfer.binaryTransfer_eq_one_iff
+#print axioms Erdos1052.CommonMultipleTransfer.binaryTransfer_le_seed
+#print axioms Erdos1052.CommonMultipleTransfer.perfect_power_input_gap

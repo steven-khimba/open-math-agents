@@ -27,6 +27,8 @@ If the table says cost $C$ and copies $J$, every visited row through the failing
 
 The [sharper charge cutoffs](erdos1052-three-v11-sharper-charge-cutoffs.md) give the same total cap of two copies above $H=3\cdot2^{81}$, with exactly one charged seed root in every surviving stage $t\ge63$. The unary argument applies with this lower cutoff. In a row of the table with cumulative cost $C$ and cumulative charge $J$, a fork must occur before the failing row if $q>H\,2^C3^J$. The largest threshold is $27\cdot2^{92}$, so the first-six-rows conclusion applies in all surviving stages $t\ge95$, where $q\ge2^{t+2}+1$. The immediate-fork conditions improve to $q>27\cdot2^{82}$ for $q\equiv8\pmod {27}$ and $q>9\cdot2^{82}$ for $q\equiv20\pmod {27}$.
 
+The first-six-rows conclusion in fact holds in every surviving stage $t\ge70$. For $70\le t\le94$ the replay directly tests every candidate $q=1+j2^{t+2}$ at or below its residue-class threshold for the necessary congruence $2^{2^t}\equiv-1\pmod q$. The two hits are in stages $71$ and $73$, both already excluded by the [Fermat screen](erdos1052-three-v11-fermat-stage-screen.md). For $63\le t\le69$ the same check in the classes $8$ and $20\bmod27$ has no hits, so those two classes require an immediate fork at every surviving stage $t\ge63$. The replay discards candidates divisible by a small prime, since each candidate exceeds all the primes used for that sieve.
+
 In the class $q\equiv8\pmod {27}$, the root itself uses both copies permitted above $H$. Its simple children have product $(q+1)/18\equiv-1\pmod3$, so at least one of them supplies a copy of $3$ and lies at or below $H$.
 
 ## Exact replay
@@ -66,5 +68,34 @@ thresholds = {residue: H * 2**cost * 3**copies
               for residue, (_, cost, copies) in expected.items()}
 assert max(thresholds.values()) == 27 * 2**92 < 2**97 + 1
 assert thresholds[8] == 27 * 2**82 and thresholds[20] == 9 * 2**82
+
+def small_seed_hits(stages, residue_bounds):
+    sieve_primes = (3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59)
+    hits = []
+    for t in stages:
+        stride = 2**(t + 2)
+        assert stride > max(sieve_primes)
+        count = (max(residue_bounds.values()) - 1) // stride
+        allowed = bytearray(b'\x01') * (count + 1)
+        for prime in sieve_primes:
+            first = -pow(stride, -1, prime) % prime
+            if first <= count:
+                allowed[first::prime] = b'\x00' * ((count - first) // prime + 1)
+        inverse = pow(stride, -1, 27)
+        for residue, bound in residue_bounds.items():
+            first = ((residue - 1) * inverse - 1) % 27 + 1
+            for j in range(first, (bound - 1) // stride + 1, 27):
+                if allowed[j]:
+                    q = 1 + j * stride
+                    if pow(2, 2**t, q) == q - 1:
+                        hits.append((t, residue, q))
+    return hits
+
+assert small_seed_hits(range(70, 95), thresholds) == [
+    (71, 17, 6450752615599935361908737),
+    (73, 14, 188894659314785808547841),
+]
+assert not small_seed_hits(range(63, 70), {r: thresholds[r] for r in (8, 20)})
+print('Checked all general and immediate-fork height exceptions.')
 PY
 ~~~

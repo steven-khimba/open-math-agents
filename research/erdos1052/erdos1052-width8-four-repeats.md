@@ -72,4 +72,8 @@ for transfer in range(3, 61440, 2):
 assert states == 8_088_976
 ```
 
-The unresolved four-repeat cases have one or two high rows and a strongly connected supply graph. The restrictions above concern the fixed four-row part of an unbounded-transfer family. They leave the uniform bound on the binary exponent open.
+## Consequence for width eight
+
+The remaining four-repeat cases have one or two high rows. For two high rows, the possibilities are [both branching](erdos1052-width8-four-repeats-two-high-branching.md), [both singleton with the same low recipient](erdos1052-width8-four-repeats-two-high-common-recipient.md), and [all other cases with a singleton](erdos1052-width8-two-high-singletons.md). The [one-high argument](erdos1052-width8-four-repeats-one-high.md) excludes the final configuration.
+
+By the [width-seven limit argument](erdos1052-width7-fixed-triple.md), unbounded transfer at width eight requires exactly four fixed rows, including a repeated row. The [one-repeat](erdos1052-width8-one-repeat.md), [two-repeat](erdos1052-width8-two-repeats.md), and [three-repeat](erdos1052-width8-three-repeats.md) arguments exclude the other fixed sets as collected in the [research index](README.md). Hence the binary transfer is uniformly bounded through residual width eight. Bounding the binary exponent remains open.
