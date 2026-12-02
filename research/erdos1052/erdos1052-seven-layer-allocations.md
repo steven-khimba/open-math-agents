@@ -105,6 +105,14 @@ divisible by \(y^2-y+1\). This follows from
 \(y^2-y+1=0\) implying \(y^5=1-y\) and \(y^{10}=-y\).
 The divisor is proper for \(y\ge2\), a contradiction.
 
+The [Lean proof](erdos1052-pure-half-chain.lean) checks this chain obstruction
+for every \(B\ge2\). It adapts the modular period lemma from
+[A214791](https://github.com/lefttosolve2/open-math-agents/pull/119795)
+to reduce the power of 2 modulo 11 to its residue within one period.
+It also checks the finite residue table and the penultimate factorization.
+The cyclotomic argument forcing this chain from a unitary perfect number
+is given above as a mathematical proof.
+
 This also gives a general statement for any transfer support. If
 \(a=2m\) and \(\ell\mid m\) is prime, the half of the first
 prime-index layer with normalized seed factor near 2 must return

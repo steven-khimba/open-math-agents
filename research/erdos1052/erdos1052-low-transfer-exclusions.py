@@ -63,8 +63,8 @@ def subtract_initial_factors(k, budget):
     return remaining if captured % 3 == 2 else None
 
 
-def close_seed(seed, budget, mantissa):
-    """Check a divisor of the seed, returning its remaining transfer and cost."""
+def seed_closure(seed, budget, mantissa):
+    """Check a seed divisor and return its remaining transfer, cost and simple rows."""
     pending = [seed]
     seen = set()
     remaining = budget.copy()
@@ -88,7 +88,13 @@ def close_seed(seed, budget, mantissa):
                     return None
                 pending.append(p + 1)
 
-    return remaining, cost
+    return remaining, cost, frozenset(seen)
+
+
+def close_seed(seed, budget, mantissa):
+    """Check a seed divisor and return its remaining transfer and cost."""
+    closure = seed_closure(seed, budget, mantissa)
+    return None if closure is None else closure[:2]
 
 
 def deletion_loss(budget, target):

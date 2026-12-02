@@ -1,13 +1,16 @@
-# A mod-16 restriction on one charge at seed 5
+# Finiteness of seed-five triples with one possible weighted step
 
 Fix three positive odd anchors and paths whose later vertices are
-prime. Suppose all steps are \(x\mapsto2^u x-1\) except a single
-possible step of the form \(x\mapsto5\cdot2^u x-1\). In any
-unbounded family satisfying \(5P_1P_2P_3=2^a+1\), exactly one
-endpoint is \(13\bmod16\), and the other two are \(1\bmod16\).
-The only remaining sorted endpoint triples modulo 64 are
-\((1,1,13)\), \((13,33,33)\) and \((33,49,61)\). The charge
-cannot occur before reverse position 15.
+prime. Suppose all steps are \(x\mapsto2^u x-1\), with \(u\ge1\),
+except a single possible step of the form \(x\mapsto5\cdot2^u x-1\).
+There are finitely many endpoint triples satisfying
+\(5P_1P_2P_3=2^a+1\). The proof rules out an unbounded family
+by enumerating exact reverse prefixes with odd step product
+dividing 5.
+
+This gives a [fixed-transfer finiteness theorem](erdos1052-terminal-heavy-fixed-transfer.md)
+with one possible interior multiplier 5 and arbitrary terminal
+outputs at each fixed power of 5.
 
 The [charged layer count](erdos1052-charged-layer-count.md)
 forces \(a=2m\) for growing odd primes \(m\), and the three
@@ -259,7 +262,7 @@ The four remaining sorted endpoint triples modulo 128 are
 \[
 (1,1,77),\qquad (1,13,65),\qquad (13,97,97),\qquad (61,97,113).
 \]
-### Three complete exclusions using common exponent classes
+### Complete exclusions using common exponent classes
 
 Use the common-exponent test even before the charge occurs.
 Each pure or weighted prefix restricts the possible residues
@@ -278,6 +281,7 @@ splitting off the first frozen arm as above.
 | \((1,1,77)\) | 54 bits | 118 | 394 by 96 bits | 110 by 72 bits |
 | \((1,13,65)\) | 71 bits | 876 | 3,397 by 102 bits | 830 by 91 bits |
 | \((13,97,97)\) | 88 bits | 2,201 | 7,884 by 122 bits | 1,870 by 104 bits |
+| \((61,97,113)\) | 171 bits | two-freeze test applied | by 213 bits | 14,166 by 190 bits |
 
 After applying the common-exponent test, the direct charges
 and held-arm charges supply the remaining cases.
@@ -287,8 +291,12 @@ and held-arm charges supply the remaining cases.
 | \((1,1,77)\) | 486 by 82 bits | 130 by 121 bits | 1,277 |
 | \((1,13,65)\) | 4,100 by 110 bits | 937 by 131 bits | 508 |
 | \((13,97,97)\) | 9,914 by 132 bits | 2,229 by 140 bits | 1,312 |
+| \((61,97,113)\) | by 213 bits | 16,471 by 230 bits | 4,359 |
 
-Only \((61,97,113)\bmod128\) remains open for a charge at
-position 15 or later.
+These four classes exhaust the remaining charged branches. An
+unbounded family with no charge would have survived the
+[200-bit unweighted certificate](erdos1052-three-root-coupled.md).
+Thus neither odd step product 1 nor odd step product 5 can
+produce an unbounded family under the stated assumptions.
 
 Run `python3 erdos1052-seed-five-rotation.py` in this directory.

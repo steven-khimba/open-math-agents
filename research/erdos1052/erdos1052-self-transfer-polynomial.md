@@ -219,3 +219,48 @@ of possible repeated bases, the number of simple primes
 in its own group must tend to infinity. An upper bound
 on that number would already rule out unbounded exponent
 at that origin.
+
+The same expansion bounds the binary exponent when the
+binary group has at most \(N_0\) simple rows, fixed repeated
+support and a nontrivial direct transfer \(A_0\mid 2^a+1\).
+Every monomial is divisible by the odd integer \(A_0>1\).
+A minimal vanishing subsum containing \(-2^a\) must also
+contain \(-1\), since otherwise \(A_0\mid2^a\). The same
+signed S-unit argument now has \(2^a\) among its term
+magnitudes, so \(a\) is bounded without a dyadic cost cap.
+
+## Cost above the first return on each branch
+
+Use the notation of the whole simple forest of \(p^E\).
+Let \(C\) be its dyadic cost, \(M\ge1\) the number of
+simple rows returning to \(p\), \(H\) the returned exponent,
+\(d=E-H\), and \(D\) the product of other repeated outputs.
+Let \(C_0,D_0\) count the cost and other repeated outputs
+only at rows strictly before the first returning row on
+their branch, including branches with no return. Then
+\[
+ 3^{C_0}\ge 2^{C-1}\frac{(p-1)D}{(p^d-1)D_0}.        \tag{*}
+\]
+In particular
+\[
+ (3/2)^{C-M}\ge
+     \frac{2^{M-1}(p-1)}{p^d-1}.
+\]
+At deficit one, \(M\le [C\log(3/2)+\log 2]/\log 3\).
+The constraint uses the placement of nonreturning rows as
+well as the number of suppliers.
+
+To see this, write \(p^E+1=W F(p)\), where \(F\) is the
+product of the simple-root polynomials and \(W\) comprises
+the source's dyadic factor and its direct repeated output.
+At zero, each returning vertex becomes \(-1\), so only
+the stated prefix contributes to the magnitude bound
+\(\lvert F(0)\rvert\le3^{C_0}D_0\). The source identity
+gives \(WF(0)\equiv1\bmod p\), and \(W\) is even.
+An even integer in that residue class has magnitude
+at least \(p-1\). Consequently \(p-1\le W3^{C_0}D_0\).
+The exact forest abundance relation gives
+\(W2^C D<2(p^d+p^{-H})\) and hence
+\(W2^C D\le2(p^d-1)\) as \(W2^{C-1}D\) is an even
+integer and \(H>0\). Eliminating \(W\) gives (*).
+Finally \(C_0\le C-M\) and \(D_0\le D\).

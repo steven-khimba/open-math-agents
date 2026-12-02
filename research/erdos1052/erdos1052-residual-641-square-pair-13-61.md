@@ -1,0 +1,9 @@
+# The Fermat simple pair (13, 61) is impossible
+
+In the [downstream case with input \(641^2\) and dyadic cost 19](erdos1052-residual-641-square-gap.md), suppose the two simple rows are 13 and 61. The other rows are repeated prime powers of dyadic cost one. The existing abundance cap fixes \(3^2\) and \(5^2\). The required base 7 has even exponent at least four, since \(7^2\) overfills base 5. The remaining rows must also contain bases 31 and 641.
+
+Write \(e\) for the exponent on 641. The incoming ledger gives \(e\ge2\), and the successor of \(641^3\) overfills base 13. Exact ordered searches exclude \(e=2,6\). For odd \(e\ge5\) and for the remaining classes of fixed 2-adic valuation below six, reserve the 641 row, cap its abundance at the smallest exponent in the class, and keep the verified successor factors at the class's power of two. Those factors divide every successor in that class. All six relaxations exclude their entire class.
+
+If \(64\mid e\), every prime dividing the odd successor of 641 is \(1\bmod128\). The four fixed bases and the two mandatory bases 7 and 31 fail this congruence, and 641 cannot divide its own successor. This leaves at most 12 recipient rows. For \(M=880691201959815\), the inequality \(2(M-1)^{12}<641^{64}+1\) forces one of them to have value at least \(M\). Reserve that row along with 641, cap the abundance of both, and replay using the [same anonymous recipient rule as for the pair (13, 37)](erdos1052-residual-641-square-gap.md). This rules out every multiple of 64 in 107,985 states, independently of the factorisation of the successor.
+
+The [exact replay](erdos1052-residual-641-square-pair-13-61.py) covers every possible exponent. Of the 31 second-simple choices with first simple prime 13, this leaves 29 and 41 after the exclusions already recorded in the downstream case analysis.

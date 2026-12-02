@@ -1,0 +1,7 @@
+# Binary transfer 343 is impossible at every residual width
+
+Assume the binary forest from the compressed-supplier decomposition has transfer \(D=343=7^3\). The repeated-supported part of each successor in this forest is a power of 7, and all other odd factors are simple children. Prime 7 itself is repeated and cannot be a simple row. The argument imposes no restrictions on the residual rows. In particular it allows other repeated bases elsewhere if the binary forest makes no transfer to them.
+
+Set \(T=343/256\). The exact abundance of the simple rows is \(A=T/(1+2^{-a})\). The [uncapped replay](erdos1052-k3-simple-supplier-gap.py) excludes \([T-10^{-18},T)\), with no omitted simple primes besides 7. It exhausts 1,518 states and has maximum adaptive horizon \(2^{39}-2\). It uses the same relative deficit lemma as the [uncapped 243 search](erdos1052-uncapped-243-gap.md), including arbitrary forks, arbitrary terminal count, and all ways of allocating the remaining 7-power budget. A separate verifier with a smaller bound using remaining charge visited 1,112 states and agreed on the gap.
+
+This forces \(2^a+1<T\cdot10^{18}<2^{61}\), so \(a\le60\). The exact [finite replay](erdos1052-k3-simple-supplier-pratt-replay.py) tests the two necessary Pratt identities \(W_2(2^a+1)=a+1\) and \(W_7(2^a+1)=3\) for every \(1\le a\le60\). Here \(W_2(7^3)=9\) as \(7+1=8\), and \(\lfloor\log_2(7^3)\rfloor=8\). No exponent passes. Thus this transfer cannot arise from any unitary perfect number subject to the compressed-supplier decomposition.

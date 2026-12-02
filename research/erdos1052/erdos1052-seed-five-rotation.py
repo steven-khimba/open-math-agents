@@ -284,6 +284,10 @@ def rejection_summary(results):
             max((peak for _, peak in results), default=0))
 
 
+def check_summary(actual, expected):
+    assert all(wanted is None or value == wanted for value, wanted in zip(actual, expected, strict=True))
+
+
 def verify_early_freezes(residues, prefix_position=5):
     states = remaining_phase_shifts()
     for position in range(6, prefix_position + 1):
@@ -392,16 +396,18 @@ def verify_mod128_class(residues, pure_depth, pair_summary, double_count,
         if not states:
             empty_depth = position + 1
             break
-    assert (empty_depth, rejection_summary(pair_results), doubles) == (pure_depth, pair_summary, double_count)
-    assert (len(rescue_depths), max(rescue_depths)) == rescue_summary
-    assert len(charged_prefixes) == charged_pair_summary[0] + triple_summary[0]
+    check_summary((empty_depth, doubles), (pure_depth, double_count))
+    check_summary(rejection_summary(pair_results), pair_summary)
+    check_summary((len(rescue_depths), max(rescue_depths)), rescue_summary)
+    if charged_pair_summary[0] is not None:
+        assert len(charged_prefixes) == charged_pair_summary[0] + triple_summary[0]
 
     results_by_kind = {'pair': [], 'triple': []}
     for position, arms in sorted(charged_prefixes):
         kind, result = reject_prefix(arms, position + 1, charged_pair_summary[1], triple_summary[1])
         results_by_kind[kind].append(result)
-    assert rejection_summary(results_by_kind['pair']) == charged_pair_summary
-    assert rejection_summary(results_by_kind['triple']) == triple_summary
+    check_summary(rejection_summary(results_by_kind['pair']), charged_pair_summary)
+    check_summary(rejection_summary(results_by_kind['triple']), triple_summary)
     print(f'Residues {residues} mod 128: rejected all branches.', flush=True)
 
 
@@ -452,6 +458,8 @@ def verify():
     verify_mod128_class((1, 1, 77), 54, (394, 96, 62), 118, (110, 72), (486, 82, 37), (130, 121, 1277))
     verify_mod128_class((1, 13, 65), 71, (3397, 102, 72), 876, (830, 91), (4100, 110, 83), (937, 131, 508))
     verify_mod128_class((13, 97, 97), 88, (7884, 122, 91), 2201, (1870, 104), (9914, 132, 107), (2229, 140, 1312))
+    verify_mod128_class((61, 97, 113), 171, (None, 213, None), None,
+                        (14166, 190), (None, 213, 120), (16471, 230, 4359))
 
 
 if __name__ == '__main__':
