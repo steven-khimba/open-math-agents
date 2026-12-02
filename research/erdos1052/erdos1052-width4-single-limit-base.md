@@ -47,17 +47,17 @@ With fewer than four repeated rows the odd exponent \(m\) is an odd prime or a p
 
 Each of the three moving-base rows must supply another moving base, by fixed-primitive-support finiteness. On these three vertices there is either a directed three-cycle with no reciprocal pair, or a reciprocal pair of low rows and one high row \(z^g\). If the high row has moving incoming supply, its incoming and outgoing arrows must meet different low rows by reciprocity. This is the reciprocal pair together with a directed path through \(z^g\) from one low row to the other.
 
-In the reciprocal-pair case, the total residual cost is \(c_z+O_a(1)\), where \(c_z=v_2(z+1)\), so \(D=O_a(z)\). In particular \(v_z(D)\le1\) for sufficiently large \(z\). If the high row has no moving incoming supply, the fixed origin must supply it, since \(g\ge3\). The fixed exponent \(m\) is then odd, and \(a\) is Mersenne.
+In the reciprocal-pair case, put \(c_z=v_2(z+1)\) and let \(C=O_a(1)\) be the sum of the three other costs. The residual abundance identity implies \(2^{c_z+C}/D\to1\), since all four row values grow. If \(D=Mz\), write \(z+1=2^{c_z}T\) with \(M,T\) odd. On a subsequence with \(C\) fixed, \(MT=2^C(1+1/z)/(2^{c_z+C}/D)\to2^C\), impossible because \(C\ge1\) and \(MT\) is odd. Thus \(z\nmid D\) eventually. If the high row has no moving incoming supply, the fixed origin must supply its entire exponent \(g\ge3\). Then \(m\) is odd and \(a\) is Mersenne.
 
 Write \(d=\operatorname{ord}_z(a)/2>1\), since \(z\) cannot divide the fixed power of two \(a+1\). If \(z\mid m\), the exponent shapes above and \(d\mid(z-1)/2\) force \(m=z\ell\) for a distinct odd prime \(\ell\) and \(d=\ell\). The three distinct primitive orders at \(\ell,z,z\ell\) show that \(a^m\) supplies all three moving bases. Since \(a^m\) is high, reciprocity forbids the low pair returning to \(a\). Neither low row supplies \(z\) in this branch, so their equations are \(q^f+1=2r^j\) and \(r^h+1=2q^k\). The fixed origin supplies both low rows, making \(j<h\) and \(k<f\), independent of any additional supply from \(z^g\). Each row is then strictly smaller than the other, a contradiction.
 
-Thus \(z\nmid m\). Since the high row receives at most one copy of \(z\) from the binary transfer and all other copies from \(a^m\), LTE gives the necessary condition
+Thus \(z\nmid m\). Since the high row receives all copies of \(z\) from \(a^m\), LTE gives the necessary condition
 
 \[
-v_z(a^d+1)=v_z(a^m+1)\ge g-1\ge2.
+v_z(a^d+1)=v_z(a^m+1)=g\ge3.
 \]
 
-In particular this branch requires a genuine higher primitive valuation at the moving high base. This excludes the ordinary valuation-one branch even with no bound on the fixed exponent.
+In particular this branch requires a genuine higher primitive valuation at the moving high base. This excludes primitive valuations one and two even with no bound on the fixed exponent.
 
 ## Exact probes of the limiting forest
 

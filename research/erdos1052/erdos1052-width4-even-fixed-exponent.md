@@ -2,7 +2,11 @@
 
 In an unbounded sequence of binary transfers with four residual rows, take the subsequence given by the [single fixed base theorem](erdos1052-width4-single-limit-base.md). Write \(a^m\) for the repeated row whose odd prime base \(a\) stays fixed. All four row values grow, and all other bases tend to infinity. The following exclusions hold.
 
-- With exactly two or exactly three repeated rows, \(m\) must eventually be odd. In both cases the sole fixed base is then a Mersenne prime by the single fixed base theorem.
+The exponent \(m\) must eventually be odd, for every possible count of repeated rows. Thus \(a\) is a Mersenne prime. The bound \(a\le4\cdot10^{12}\) and the [exact limiting-forest gaps](erdos1052-width4-single-limit-base.md#exact-probes-of-the-limiting-forest) leave only
+\[
+a\in\{3,7,31,127\}.
+\]
+Indeed \(2^{42}-1>4\cdot10^{12}\), so checking primality of \(2^j-1\) for \(2\le j\le41\) gives \(3,7,31,127,8191,131071,524287,2147483647\). The exact gaps exclude the last four. The least prime factor of \(m\) also tends to infinity. If a fixed odd prime \(\ell\) divided \(m\) along a subsequence, any odd prime factor of \((a^\ell+1)/(a+1)>1\) would give another fixed residual base.
 
 The arguments are in prose and use Matveev's linear forms bound and the Diophantine results cited below.
 
@@ -209,3 +213,78 @@ e\log p\ll_a \log m+\log e+
 \log p\log q\, (1+\log e+\log\log p).
 \]
 Thus \(e=O_a(\log m(1+\log\log m))\). The first equation of (4), with \(\alpha\le e\), \(\beta\le f\), and \(p,q\) at most polynomial in \(m\), bounds \(m\log a\) by \(O_a((\log m)^2(1+\log\log m))\), a contradiction. This exhausts the three-repeated case.
+
+## Four repeated rows
+
+First suppose there is exactly one high row \(z^g\), where \(g\) is odd and \(g\ge3\), and write \(h=v_2(z+1)\). The [odd-integer limit argument](erdos1052-width4-single-limit-base.md#when-all-four-rows-are-repeated) gives \(z\nmid D\) eventually, since the total cost is \(h+3\). The fixed even row cannot supply \(z\) either. The high row needs a moving supplier and a moving recipient, which must be different by reciprocity. Thus one low moving row supplies the full exponent \(g\), and the other low moving row receives from \(z\) and must supply the donor to avoid fixed successor support. The donor can also supply the non-donor.
+
+With two recipients of the fixed row, both have bases \(1\bmod 2N\), so the argument just given applies to the third moving row.
+
+### Two distinct primitive layers are impossible
+
+Suppose \(m=N\ell\) and use the lower prime \(P\) and upper prime \(Q\) from (1).
+
+If \(Q\) were the non-donor, the cross case \(\eta=1\) would immediately fail, since \(Q\equiv1\bmod P\) forbids supply from \(Q\) to \(P\). If \(\eta=0\), the odd exponent \(\beta\) in (1) gives odd order of \(Q\) modulo \(a\), so \(Q\) cannot supply \(a\). Then \(Q^f+1=2P^v\) with \(P\) primitive at order \(2f\). Odd \(f\) would force \(Q+1=2\). Even \(f\) gives \(v\le2\) eventually by Størmer–Ljunggren, hence \(Q^\beta\le Q^f<2P^2\), contrary to \(Q^\beta\ge x^2-x+1>2P^2\), where \(x=a^N\).
+
+Thus \(P\) is the non-donor and
+\[
+P^f+1=AQ^v,\qquad A=2a^c,\qquad P=(x+1)/2.
+\tag{6}
+\]
+Here \(Q\) is primitive at order \(2f\). Odd \(f\) would force \(P+1=2a^j\), but \(P+1=(x+3)/2\) has \(a\)-valuation at most one. For even \(f\) a smaller layer would have fixed primitive support, so \(f\) is a power of two. When \(c>0\), \(\operatorname{ord}_a(P)=2f\) bounds \(f\). Moreover \(a^{\min(c,N)}\mid 2^f+1\) by \(2P=x+1\). Hence \(c\) is bounded as well. If \(c=0\) and \(f\ge4\), Yamada's Lemma 2.4 gives \(v=1\). For the remaining finitely many \(f,A\), the polynomial in \(Y=a^{N/2}\) in (6) is the same as in the [sole-recipient argument](#a-sole-recipient-must-also-supply-the-simple-row), with at least four simple zeros. Schinzel and Tijdeman again give \(v=1\) eventually.
+
+We now have \(AQ=P^f+1\) with \(A\) bounded. If \(\eta=1\), then \(Q\equiv1\bmod P\) implies \(P\mid A-1\), impossible. If \(\eta=0\), the donor \(Q^e\) cannot supply \(a\), so \(Q^e+1=2P^j z^u\), with odd \(e\ge3\) because it supplies the high row. The equation \(AQ=P^f+1\) gives \(P\nmid Q+1\) for large \(P\), since \(P\mid Q+1\) would imply \(P\mid A+1\). Thus \(Q+1=2z^{u_0}\). By odd LTE, \(z^{u-u_0}=z^{v_z(e)}\le e\). It follows that
+\[
+\frac{Q^{e-1}}{2e}
+\le\frac{Q^e+1}{(Q+1)z^{u-u_0}}=P^j
+\le P^f=AQ-1.
+\]
+The bound \(j\le f\) is the capacity at \(P\). Hence \(Q^{e-2}\le2Ae\), which is impossible for \(Q\to\infty\) and \(e\ge3\).
+
+### Two recipients at the same order are impossible
+
+Suppose \(m=N\), and write \(p\) for the donor and \(q\) for the non-donor. The equations are
+\[
+a^m+1=2p^\alpha q^\beta,\quad
+p^e+1=Az^g,\quad q^f+1=2a^c p^k,\quad z^g+1=2^h a^d q^w,
+\tag{7}
+\]
+where \(A=2a^b q^j\). Also \(e\) is odd, \(k+\alpha\le e\), and \(j+w+\beta\le f\), with \(\alpha,\beta,k,w\ge1\).
+
+Assume \(z\nmid p+1\). Then \(p+1=2a^s q^i\), and the part of the [two-recipient calculation above](#the-fixed-row-has-two-recipients-at-the-same-primitive-order) through (5) applies to \(p,q\). It uses only the fixed successor, the non-donor successor, and the factorisation of \(p+1\). It excludes odd \(f\) and, for even \(f\), shows that \(\log p,\log q=O_a(\log m)\) and \(f=O_a(1)\). The same odd LTE bound on \(a^b\) yields \(A\le m^{O_a(1)}e\). Using \(C=z^g+1=2^h a^d q^w\), we get \(p^e+A+1=AC\). The logarithmic comparison of \(AC\) and \(p^e\) now gives the same bound \(e=O_a(\log m(1+\log\log m))\) as in the three-repeated case. The first equation of (7) again contradicts \(m\to\infty\).
+
+Consequently \(z\mid p+1\). The only other moving recipient of \(p^e\) is \(q\), which must now be primitive at the top order \(2e\). In particular
+\[
+p+1=2a^s z^{u_0},\qquad 1\le u_0\le g,\qquad
+a^s z^{u_0}\equiv1\bmod m .
+\]
+In fact \(u_0\) is even eventually. An odd \(u_0\) forces \(a\equiv3\bmod4\) and \(s\) odd. Since \(z\equiv-1\bmod2^h\), it also forces \(a^s\equiv-1\bmod2^{\min(t,h)}\). Both \(t\) and \(h\) grow, but \(v_2(a^s+1)=v_2(a+1)\) for such \(s\), a contradiction. Since the incoming exponent at \(z\) is exactly \(g\), odd LTE gives \(g-u_0=v_z(e)\ge1\). Thus \(z\mid e\). Every proper divisor \(d_0>1\) of odd \(e\) would need a primitive prime at order \(2d_0\) in \(p^{d_0}+1\). The only possible such prime is the fixed \(a\), since \(z\) is in the baseline and \(q\) is primitive at order \(2e\). This bounds composite \(e\), so \(e=z\) eventually and \(g=u_0+1\). Since \(e>a\), the \(a\)-valuation of \(p^e+1\) equals that of \(p+1\). We obtain
+\[
+p^z+1=(p+1)zq^j,\qquad q\equiv1\bmod 2z,\qquad
+z^g+1=1+z(p+1)/(2a^s)\ll p^{3/2}.
+\tag{8}
+\]
+The last bound uses \(u_0\ge2\).
+
+If \(f\) is bounded, \(j\le f\) is bounded. The first equation in (8) then gives \(q>p^{3/2}\) with a ratio tending to infinity. But \(q\mid z^g+1\), a contradiction. If \(f\) is even and unbounded, the smaller-layer argument again forces \(f\) to be a power of two and \(c=0\) eventually, since otherwise \(2f=\operatorname{ord}_a(q)\). The relation \(q^f+1=2p^k\) and (8) give
+\[
+\frac{q^{f-j}}{2z p^{k-z+1}}\longrightarrow 1.
+\]
+We have \(f-j\ge\beta+w\ge2\), \(k\le z-\alpha\le z-1\) and \(q\ge2z+1\), contradicting that limit. If \(f\) is odd and unbounded, the only moving recipient of \(q^f\) is the top primitive prime \(p\). By the same proper-divisor argument, \(f\) is eventually prime and greater than \(a\). Then \(q^f+1=(q+1)p^k\), and
+\[
+\frac{q^{f-1-j}}{z p^{k-z+1}}\longrightarrow 1 .
+\]
+This is impossible because \(f-1-j\ge1\), \(k\le z-1\) and \(q\ge2z+1\).
+
+### A sole fixed recipient is impossible
+
+Write \(p=(a^m+1)/2\) for the sole recipient, with \(m=N\), and \(q,z\) for the other moving bases. The row at \(p\) has cost one and \(v_a(p+1)\le1\). If the rows at \(q,z\) were both high, no moving pair could be reciprocal. Each moving row needs a moving recipient, so their graph would have to be a directed three-cycle. Then \(p^e\) supplies one high prime and no other moving prime, so \(e\) is odd. Its high recipient is primitive at order \(2e\), forcing \(p+1\) to be supported on \(\{2,a\}\), which would bound \(p\).
+
+There is therefore just one high row \(z^g\). It receives the full exponent \(g\) from a single moving supplier by the odd-integer limit argument. If its supplier is \(p^e\), then \(e\) is odd and \(q\) supplies \(p\). At least one of \(q,z\) divides \(p+1\) because its \(a\)-valuation is at most one. They cannot both divide \(p+1\), since \(p^e+1\) needs a moving primitive recipient at order \(2e\). Thus \(p+1=2a^s b_0^i\) with \(s\le1\) and \(b_0\) equal to \(q\) or \(z\). The same polynomial \((Y^4+3)/(4a^s)\) at \(Y=a^{m/4}\) used in the three-repeated case forces \(i=1\) eventually. If \(b_0=z\), then \(4a^s(z+1)=a^m+3+4a^s\) bounds \(v_2(z+1)\), as above. If \(b_0=q\), the non-donor equation \(q^f+1=2a^c p^k\) and \(q=(p+1)/(2a^s)\) are exactly those in the [cost-one non-donor case](#the-fixed-row-has-one-recipient-which-supplies-the-simple-row), which was excluded.
+
+Thus \(q^f\) supplies \(z\). The row at \(p\) is the non-donor, so \(p^e+1=Aq^v\) and \(q\) is primitive at order \(2e\). Using \(p=(a^m+1)/2\), the argument for (6) gives \(A=2a^b=O_a(1)\), \(v=1\), and \(e\) a power of two. Thus \(q=(p^e+1)/A\asymp_a p^e\) and \(p\nmid q+1\). The row at \(q\) has cost one and must have \(f\) odd because it supplies \(z\). If \(z\nmid q+1\), then \(q+1=2a^s\le2a^m=O(p)\), impossible. Consequently \(q+1=2a^s z^{u_0}\). Write \(q^f+1=2a^c p^k z^g\). Odd LTE gives \(z^{g-u_0}=z^{v_z(f)}\le f\). The capacity at \(p\) gives \(k\le e-1\) because the fixed row already supplies \(p\). Therefore
+\[
+\frac12 q^{f-1}\le\frac{q^f+1}{q+1}
+= a^{c-s} p^k z^{g-u_0}\le a^m p^{e-1}f=O(p^e f).
+\]
+This would make \(q^{f-2}=O_a(f)\), impossible for growing \(q\) and \(f\ge3\). All even-exponent cases at width four are now excluded.
