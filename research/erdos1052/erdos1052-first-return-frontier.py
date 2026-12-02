@@ -10,14 +10,15 @@ def evaluate(node):
     coefficient, selected, children = node
     child_values = [evaluate(child) for child in children]
     leading = coefficient * prod(child[0] for child in child_values)
+    total_selected = int(selected) + sum(child[3] for child in child_values)
     if selected:
-        return leading, -1, [leading]
+        return leading, -1, [leading], total_selected
 
     constant = coefficient * prod(child[1] for child in child_values) - 1
     frontier = [entry for child in child_values for entry in child[2]]
     if len(frontier) == 1:
         frontier = [leading]
-    return leading, constant, frontier
+    return leading, constant, frontier, total_selected
 
 
 def random_tree(random, depth):
@@ -37,9 +38,13 @@ def check_frontier():
         constant = prod(item[1] for item in evaluations)
         private = [entry for item in evaluations for entry in item[2]]
         assert prod(private) <= leading
-        assert Fraction(constant, leading)**2 <= prod(Fraction(a - 1, a) for a in private)
+        selected = sum(item[3] for item in evaluations)
+        nested = selected - len(private)
+        assert Fraction(constant, leading)**2 <= (
+            Fraction(1, 4**nested) * prod(Fraction(a - 1, a) for a in private)
+        )
 
-    print("Squared frontier inequality checked on 500 deterministic formal forests.")
+    print("Squared frontier and nesting inequality checked on 500 deterministic formal forests.")
 
 
 def check_split_quarters(t, d, prime=3):

@@ -125,6 +125,90 @@ Thus a wide first-return frontier costs more than a
 fixed multiple of its width. This applies with arbitrary
 branching before and after the frontier.
 
+## A gap at every low-deficit selection
+
+The same argument also charges returning vertices
+below the frontier. Let \(M\) be the number of selected
+sites. At a first-return vertex the factor in the
+recursion is \(\sigma_v=2/A_v\), since \(F_v(0)=-1\).
+The full subtrees rooted at the first returns are
+disjoint and together contain all \(M\) selected sites.
+Every such site contributes a factor at least two
+to its full subtree's leading coefficient, so the
+product of the \(\sigma_v\) over first returns is at
+most \(2^{r-M}\). Keep these factors when multiplying
+the branch inequalities in the proof of (3).
+For a tree with one first-return site, the private
+root still contributes its extra factor because
+\[
+ |B_{\rm root}|/A_{\rm root}
+ =\sigma_{\rm root}-1/A_{\rm root}
+ \le \sigma_{\rm root}(1-1/A_{\rm root}).
+\]
+Thus (3) strengthens to
+\[
+  \frac{|F(0)|}{A}\le 2^{r-M}
+        \exp\left(-\tfrac12\sum_{i=1}^{r}1/A_i\right)
+  \le 2^{r-M}\exp\left(-\frac{r}{2(p^{d'}-1)^{1/r}}\right).
+                                                              \tag{5}
+\]
+The last step uses \(\prod_i A_i\le A\), arithmetic–geometric
+mean, and \(A\le p^{d'}-1\). This last inequality follows
+from the even leading coefficient and
+\(A<p^{d'}+p^{-H'}<p^{d'}+1\).
+
+Consequently every selection satisfies
+\[
+ (M-r)\log2+\frac{r}{2(p^{d'}-1)^{1/r}}
+ <
+ \log\frac{2(p^{d'}+p^{-H'})}{p^u-1}
+ \le (d'-u)\log p+\log4.                                \tag{6}
+\]
+The first term charges nested sites, while the second
+charges the surviving frontier.
+
+In particular, fix \(p\) and a positive constant \(K\).
+Let \(t=\log_2 E\). For all sufficiently large \(E\),
+**any** nonempty selection with \(d'\le Kt\) satisfies
+\(d'-u\gg_{p,K}t\).
+To see this, use the same coefficient-norm gap argument
+on \(WF(p)-1=p^E\) after freezing the other returns.
+The interval from the highest degree \(H'\) to \(E\)
+also satisfies the gap bound, by evaluating the entire
+polynomial. With at most \(2^M\) nonzero degrees before
+\(E\), this gives
+\[
+ E<2^M\bigl(d'+C\log_p(3/2)+\log_p2\bigr),
+\]
+using the retained dyadic cost at most \(C\).
+The full forest satisfies \(C<d\log_2 p\le d'\log_2 p\),
+so \(M\ge t/2\) for sufficiently large \(E\).
+If \(r\le M/2\), the left side in (6) is at least
+\(t\log2/4\). If \(r>M/2\), it exceeds
+\(t p^{-4K}/8\) because \(r>t/4\) and \(d'\le Kt\).
+Either lower bound, together with (6), proves the claim.
+
+Thus a selected minimum at distance \(o(\log E)\)
+from a logarithmic selected deficit is impossible
+regardless of the return profile or where the sites
+lie. The cut may select an arbitrary collection of
+sites. In particular it may discard all those below
+a given exponent. This replaces the need to identify
+first-return sites from positional information in the
+dyadic-tail argument below. For an exact dyadic tail,
+selecting the full forest already gives \(u=d\).
+For a perturbed tail in the stated regime it gives
+\(u=d'+o(\log E)\).
+
+A formal profile can retain linear slack on the logarithmic
+scale. For instance, splitting each dyadic weight into
+two equal copies gives a duplicated tail. With \(d\) a
+power of two, cutting at a tail weight \(u\) gives
+\(d'=2u\) throughout the tail. Thus the new gap condition
+does not by itself exclude that profile at logarithmic
+deficit. It still needs realization by prime successor
+rows and the exact source identity.
+
 ## The dyadic tail creates many first returns
 
 In (1), choose \(u\) to be the least power-of-two
