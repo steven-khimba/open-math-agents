@@ -9,6 +9,8 @@ Let $a=v_2(n)=8\ell$ for a unitary perfect number whose sole repeated odd compon
 
 This applies without a bound on the number of simple rows, roots or terminals. In particular every [seed restriction conditional on $19$](erdos1052-terminal-prime-bounds.md#further-seed-restrictions-when-19-is-present) applies to the whole prime-index branch.
 
+The [native continuation replay](erdos1052-three-v11-phase-eight-native.md) excludes every one of these four initial segments, completing the phase exclusion.
+
 ## The small primes and their suppliers
 
 The core and the initial Fermat factor $257$ force the simple branches $67\to17$, $661\to331\to83\to7$ and $257\to43\to11$. Delete these complete components. The remaining forest omits $E=\{3,7,11,17,43,67,83,257,331,661\}$, spends six copies of $3$, and has abundance
