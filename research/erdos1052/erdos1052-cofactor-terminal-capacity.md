@@ -46,6 +46,35 @@ With \(B=10^7\) the replay gives these upper bounds. The catalogue counts the ad
 
 Each case requires a supplier with \(p+1\) above its cutoff or a cofactor above \(10^7\). The [exact replay](erdos1052-high-transfer-suppliers.py) uses PARI/GP to certify the prime suppliers and integer arithmetic to maximise the disjoint terminal weights.
 
+## Generating cofactors from the terminals
+
+For a larger cofactor cap, one can enumerate the child forests by increasing row value. Begin with terminal rows of the form \(2^c d-1\), where \(d\) is supported on \(R\). Upon reaching a viable row \(x\), extend every available product of smaller compatible children by \(x\), keeping the product below \(B/2\). For each new child product \(m\), enqueue possible simple parents of the form \(2^c d m-1\) through \(B/2\). Reject shared terminals, incompatible prescribed parents, and forbidden primes as before.
+
+The order makes this exhaustive. The greatest child of any valid child product is processed after all its other children. Every generated parent is larger than its greatest child. Thus each eligible simple row is enqueued before its turn, by induction on its value. A child product is generated once at its greatest child. The replay uses strong probable-prime tests to discard composites during generation, then certifies every retained row with PARI/GP. Restricting the resulting catalogue to the earlier \(10^7\) cap reproduces every odd cofactor, its nested supply, its number of terminals, and all pairwise terminal conflicts in the exhaustive scan.
+
+## Bounding the larger catalogue without an exponential search
+
+Write \(T_m\) for a cofactor's nonempty terminal set and \(W_m\) for an upper bound on the weight defined above. Assign each terminal \(t\) the charge
+
+\[
+ \lambda_t=\max_{m:\ t\in T_m}\frac{W_m}{|T_m|}.
+\]
+
+Every cofactor has total charge at least \(W_m\) among its terminals. Disjoint families therefore have weight at most \(\lfloor\sum_t\lambda_t\rfloor\), since the weights are integers. This works at arbitrary terminal counts. For the larger replay take \(W_m=\lfloor\log_w(Y/(2m))\rfloor\) plus the nested supply. Any root supplying \(w\) has \(2m w^{v_w(p+1)}\le p+1\le Y\), so this bound does not require prime tests at those large candidate roots. Cofactors with \(2mw>Y\) cannot have a root supplying \(w\) and are omitted. The replay still certifies the pure suppliers exactly.
+
+At \(B=10^{21}\), this proves the following bounds.
+
+| \(w\) | Cutoff on \(p+1\) | Cofactors in catalogue | Upper bound on copies of \(w\) | Required |
+| ---: | ---: | ---: | ---: | ---: |
+| 15391 | \(10^{40}\) | 67,561 | \(187+230=417\) | 512 |
+| 15619 | \(10^{42}\) | 37,751 | \(186+226=412\) | 512 |
+| 16651 | \(10^{74}\) | 54,942 | \(1337+526=1863\) | 2048 |
+| 17029 | \(10^{145}\) | 43,338 | \(12057+1384=13441\) | 16384 |
+| 17839 | \(10^{74}\) | 54,430 | \(1375+547=1922\) | 2048 |
+| 18121 | \(10^{145}\) | 45,751 | \(10947+1279=12226\) | 16384 |
+
+For each of the six cases there must therefore be a supplier whose successor exceeds the corresponding cutoff, or whose cofactor exceeds \(10^{21}\). The smaller-cap table still gives separate bounds at its larger successor cutoffs.
+
 ```sh
 python3 research/erdos1052/erdos1052-high-transfer-suppliers.py
 ```

@@ -1,7 +1,10 @@
 """Replay the near-saturation supplier shells in the fixed-167772161 branch."""
 
 from array import array
+from bisect import bisect_left, bisect_right, insort
+from fractions import Fraction
 from functools import cache
+from heapq import heappop, heappush
 from math import isqrt, prod
 from subprocess import run
 
@@ -31,6 +34,15 @@ FOREST_BOUNDS = {
     17029: (160, 21, 6700, 309),
     17839: (100, 22, 1613, 189),
     18121: (160, 22, 6438, 349),
+}
+SPARSE_COFACTOR_CAP = 10**21
+SPARSE_BOUNDS = {
+    15391: (40, 67561, 187, 230),
+    15619: (42, 37751, 186, 226),
+    16651: (74, 54942, 1337, 526),
+    17029: (145, 43338, 12057, 1384),
+    17839: (74, 54430, 1375, 547),
+    18121: (145, 45751, 10947, 1279),
 }
 SMALL_SIMPLE = frozenset((3, 5, 7, 19, 31, 223, 607))
 FORCED_PARENT = {3: 5, 5: 19, 7: 223, 19: 607, 31: 3967, 607: 19423, 8191: 16381}
@@ -183,6 +195,131 @@ def forest_supply_bound(w, limit, cofactor_limit, cofactor_catalogue):
     return sum(valuation(prime + 1, w) for prime in pure), max_disjoint_supply(best_for_mask)
 
 
+def survives_prime_filter(value):
+    if value < 2:
+        return False
+    for small in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        if value % small == 0:
+            return value == small
+
+    minus_one = value - 1
+    phase = valuation(minus_one, 2)
+    odd = minus_one >> phase
+    for base in (2, 3, 5, 7, 11, 13, 17):
+        residue = pow(base, odd, value)
+        if residue in (1, minus_one):
+            continue
+        for _ in range(phase - 1):
+            residue = residue * residue % value
+            if residue == minus_one:
+                break
+        else:
+            return False
+    return True
+
+
+def sparse_cofactor_forests(cofactor_limit, w):
+    child_limit = cofactor_limit // 2
+    repeated = (*REPEATED, w)
+    multipliers = []
+    for transfer in products_in_shell(repeated, 1, (child_limit + 1) // 2):
+        multiplier = 2 * transfer
+        supply = valuation(transfer, w)
+        while multiplier <= child_limit + 1:
+            multipliers.append((multiplier, supply))
+            multiplier *= 2
+    multipliers.sort()
+    multiplier_values = [value for value, _ in multipliers]
+
+    pending = []
+    products = [1]
+    forests = {1: (0, 0, 0)}
+    processed = []
+    terminal_count = 0
+
+    def enqueue(cofactor, footprint, nested, prescribed_parent):
+        if prescribed_parent:
+            if prescribed_parent > child_limit:
+                return
+            multiplier, remainder = divmod(prescribed_parent + 1, cofactor)
+            index = bisect_left(multiplier_values, multiplier)
+            if remainder or index == len(multipliers) or multiplier_values[index] != multiplier:
+                return
+            choices = (multipliers[index],)
+        else:
+            end = bisect_right(multiplier_values, (child_limit + 1) // cofactor)
+            choices = multipliers[:end]
+        for multiplier, supply in choices:
+            prime = cofactor * multiplier - 1
+            if prime in repeated or (prime < 2224 and prime not in SMALL_SIMPLE):
+                continue
+            if prime % 3 == 2 and prime != 5:
+                continue
+            if survives_prime_filter(prime):
+                heappush(pending, (prime, footprint, nested + supply))
+
+    enqueue(1, 0, 0, 0)
+    while pending:
+        prime, footprint, supply = heappop(pending)
+        assert not processed or prime > processed[-1]
+        processed.append(prime)
+        if footprint == 0:
+            footprint = 1 << terminal_count
+            terminal_count += 1
+            supply = 0  # Count supply from terminal rows with the pure suppliers.
+
+        parent = FORCED_PARENT.get(prime, 0)
+        end = bisect_right(products, child_limit // prime)
+        for old_product in products[:end]:
+            old_mask, old_supply, old_parent = forests[old_product]
+            if footprint & old_mask or (parent and old_parent and parent != old_parent):
+                continue
+            product = prime * old_product
+            assert product not in forests
+            combined = (footprint | old_mask, supply + old_supply, parent or old_parent)
+            forests[product] = combined
+            insort(products, product)
+            enqueue(product, *combined)
+
+    assert tuple(processed) == certify_primes(processed)
+    return tuple((product, footprint, supply)
+                 for product, (footprint, supply, parent) in forests.items() if product > 1 and not parent)
+
+
+def verify_catalogue_overlap(dense, sparse):
+    dense_by_product = {product: (mask, supply) for product, mask, supply in dense}
+    sparse_by_product = {product: (mask, supply) for product, mask, supply in sparse
+                         if product <= FOREST_COFACTOR_CAP // 2}
+    assert dense_by_product.keys() == sparse_by_product.keys()
+    for product, (mask, supply) in dense_by_product.items():
+        sparse_mask, sparse_supply = sparse_by_product[product]
+        assert supply == sparse_supply and mask.bit_count() == sparse_mask.bit_count()
+        for other_product, (other_mask, _) in dense_by_product.items():
+            assert bool(mask & other_mask) == bool(sparse_mask & sparse_by_product[other_product][0])
+
+
+def sparse_supply_bound(w, limit, catalogue):
+    bases = (*REPEATED, w)
+    pure = certify_primes(branch_candidates(limit, bases, w, required_factor=w,
+                                            cofactor_limit=SPARSE_COFACTOR_CAP))
+    powers = [1]
+    while powers[-1] * w <= limit // 2:
+        powers.append(powers[-1] * w)
+
+    charges = {}
+    for cofactor, mask, nested_supply in catalogue:
+        largest_exponent = bisect_right(powers, limit // (2 * cofactor)) - 1
+        if largest_exponent <= 0:
+            continue
+        share = Fraction(largest_exponent + nested_supply, mask.bit_count())
+        while mask:
+            terminal = mask & -mask
+            mask -= terminal
+            charges[terminal] = max(charges.get(terminal, 0), share)
+
+    return sum(valuation(prime + 1, w) for prime in pure), int(sum(charges.values()))
+
+
 def verify():
     check_small_shell()
     assert max_disjoint_supply({0b001: 7, 0b010: 8, 0b011: 13, 0b100: 4}) == 19
@@ -227,8 +364,10 @@ def verify():
                   f'{supply}/{minimum_exponent} copies of w', flush=True)
 
     factors = smallest_factors(FOREST_COFACTOR_CAP // 2 + 1)
+    dense_catalogues = {}
     for w, (power, count, expected_pure, expected_other) in FOREST_BOUNDS.items():
         catalogue = cofactor_forests(factors, w)
+        dense_catalogues[w] = catalogue
         assert len(catalogue) == count
         if w == 15391:
             footprints = {cofactor: (mask, nested) for cofactor, mask, nested in catalogue}
@@ -239,6 +378,17 @@ def verify():
         assert pure + other < CASES[w]
         print(f'At most 10^{power}, w={w}, cofactor at most {FOREST_COFACTOR_CAP}: '
               f'{pure + other} of {CASES[w]} copies of w ({pure} pure, {other} with descendants)', flush=True)
+
+    for w, (power, count, expected_pure, expected_other) in SPARSE_BOUNDS.items():
+        catalogue = sparse_cofactor_forests(SPARSE_COFACTOR_CAP, w)
+        assert len(catalogue) == count
+        verify_catalogue_overlap(dense_catalogues[w], catalogue)
+        pure, other = sparse_supply_bound(w, 10**power, catalogue)
+        assert (pure, other) == (expected_pure, expected_other)
+        assert pure + other < CASES[w]
+        print(f'At most 10^{power}, w={w}, cofactor at most {SPARSE_COFACTOR_CAP}: '
+              f'supply at most {pure + other} of {CASES[w]} ({pure} pure, at most {other} with descendants)',
+              flush=True)
 
 
 if __name__ == '__main__':
