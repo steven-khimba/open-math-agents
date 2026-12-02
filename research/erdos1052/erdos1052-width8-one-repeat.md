@@ -1,6 +1,6 @@
 # Fixed four-row groups with one repeated origin
 
-Consider a closed downstream group consisting of the least repeated base $p$, its row $p^e$, and three distinct simple rows. Assume residual width eight in an unbounded-transfer family. The [least repeated base bound](erdos1052-terminal-prime-bounds.md#a-bound-for-the-least-repeated-prime-for-any-bounded-count) gives $p\le10^{13}$ once the binary exponent is at least 14. We exclude all three branching trees. The chain has exactly three local ledgers, of which two are excluded by the forest interval checks below. The third is the chain at $3^7$ with limiting forest abundance $243/128$. We also exclude all four rows having dyadic cost one in any topology.
+Consider a closed downstream group consisting of the least repeated base $p$, its row $p^e$, and three distinct simple rows. Assume residual width eight in an unbounded-transfer family. The [least repeated base bound](erdos1052-terminal-prime-bounds.md#a-bound-for-the-least-repeated-prime-for-any-bounded-count) gives $p\le10^{13}$ once the binary exponent is at least 14. We exclude all three branching trees. The chain has exactly three local ledgers, and the forest interval certificates below exclude all three. Thus the fixed closed four-row group cannot have exactly one repeated row. We also exclude all four rows having dyadic cost one in any topology.
 
 ## The all-low case
 
@@ -663,6 +663,22 @@ verify = run_path('erdos1052-k3-simple-supplier-gap.py')['verify']
 assert verify(125, 5, (79,157,313), 2**100, 6081226) == (6081226, 2**66-2, 11)
 assert verify(343, 7, (), 10**18, 1518) == (1518, 2**39-2, 7)
 ~~~
+
+### Hargrave's abundance certificate for the $3^7$ chain
+
+Mason Hargrave's version 6 certificate proves that every permitted finite configuration containing the $3^7$ core with total abundance $\rho<2$ has $\rho\le 2-2^{-90}$. This is a result about finite, forward-closed configurations with bounded receiving capacities. The gap test needs no binary seed equation. The first verifier starts from the successor closure of $3^7$, leaves $7-2=5$ incoming copies of 3 available, and checks a closed configuration even when some capacity remains unused. See the archive members *proofs/p5to8/PROOFS.txt*, §4, *proofs/p5to8/vgap4_par.py* and *proofs/verify-T2/vgap.py*. [Mason Hargrave, *Unitary perfect numbers with nearly squarefree odd part*, v6, DOI 10.5281/zenodo.24734755](https://zenodo.org/records/24734755)
+
+Let $B$ be the abundance of a finite retained simple forest omitting $3,23,137,547$, with total odd output at 3 of at most five copies. Adjoining $3^7,547,137,23$ gives exactly such a configuration: the fixed rows fill the three simple columns and use two copies of 3, while the retained forest respects the remainder. The fixed abundance is
+$$
+(1+3^{-7})(1+1/547)(1+1/137)(1+1/23)=256/243.
+$$
+Thus $B<243/128$ implies $\rho=(256/243)B<2$, and Hargrave's certificate gives
+$$
+B\le\frac{243}{128}-\frac{243}{256}\,2^{-90}.
+$$
+In particular no retained forest belongs to $[243/128-2^{-91},243/128)$. This excludes the last chain as a limit.
+
+We checked the public archive checksum and all 256 first-verifier chunk reports at *proofs/p5to8/gap/3^7_k90_s16_K256*. Their successful chunks cover indices 0 through 255 and report 398,163,093 nodes in total. The independent second-verifier summary at *proofs/p5to8/gap_q/q37/SUMMARY.txt* reports 149,223,606 nodes with zero violations and zero incomplete tasks. These are Hargrave's published computations. This note uses their output and checks its hypotheses and the rescaling above. Our local forest search reached 30 million states without an interval hit; it was stopped after checking Hargrave's certificate and is not used as a proof of this gap.
 
 ## An even repeated origin cannot have two direct children and one grandchild
 

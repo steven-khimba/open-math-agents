@@ -192,6 +192,92 @@ $$ 1\le\sqrt D(3/a^e+1/b^g+1/c^f). $$
 
 Indeed the difference between the squares is at least $2\sqrt D$, and $A_S-1\le2(3/a^e+1/b^g+1/c^f)$. If $c>b$, then $b^g+1=2^z a^j c^w$ gives $b^g>c^2$ and $c^f\ge c^3$. Using $\sqrt D<4\sqrt{bc}$ gives a right-hand side less than $4/\sqrt{bc}+4/c+4/c^2<1$ for $b\ge7,c\ge4b+3$. Thus $b>c$. If $b$ had a positive even deficit, then $b^2\le D<4(b+1)(c+1)$ would force $b=4c+3$, because any larger odd-index Mersenne base is at least $16c+15$. For $b=4c+3$ and $c\ge7$, the terms on the right are bounded by $4/\sqrt{bc}+4/b^2+4b/c^3<1$, using $\sqrt D<4\sqrt{bc}<4b$ and $b^g\ge b^3$. This again contradicts the square gap. Therefore $b$ is saturated in the even-$w$ case as well.
 
+## The non-Mersenne branching origin is also saturated
+
+If the branching base $b$ is non-Mersenne, exactly one of $a,c$ divides $b+1$. There must be a primitive recipient in $b^g+1$, so both cannot divide $b+1$. The exponent $g$ is prime by the preceding argument.
+
+First suppose $a\mid b+1$. This prime cannot also divide $H_g(b)$. Otherwise lifting the exponent gives $g=a$ and $H_a(b)=a c^w$, with only one factor of $a$ in the quotient. Expanding the alternating quotient at $b=-1\pmod a$ gives $H_a(b)\equiv a\pmod{a^2}$, since the linear coefficient is divisible by $a$. Thus $c^w\equiv1\pmod a$. But the singleton row at $c$ has primitive order $\operatorname{ord}_a(c)=2f$, and $w<f$ since $s$ also supplies $c$. This is impossible.
+
+Consequently $b+1=2^z a^j$ and $H_g(b)=c^w$, so $w$ is odd by the square classification. The deficit at $c$ is odd and positive. The even deficit at $b$ must be zero, since two copies of $b$ and one of $c$ would cost $b^2c>4\cdot2^z(c+1)>D_S$. Here $b=2^z a^j-1$ with $z\ge2$ and $a\ge5$. Moreover $c^w\equiv g\pmod a$ by reducing the alternating quotient, while $a^e+3=4b^u c^v$ gives $c^v\equiv-3/4\pmod a$ since $u$ is odd. Both $v,w$ are odd and less than the prime $f$ by $v+w\le f$. Hence
+
+$$ \operatorname{ord}_a(g)=\operatorname{ord}_a(-3/4)=2f. $$
+
+In particular $-3$ is a square modulo $a$ since $a\equiv1\pmod3$, and the congruence with $c^v$ implies $a\equiv1\pmod4$ as $c^f\equiv-1\pmod a$ and $f,v$ are odd.
+
+Now suppose $c\mid b+1$, so $b=2^z c^h-1$ for $h\ge1$. Here $b^2>4\cdot2^z(c+1)>D_S$ even without any lower bound on the deficit at $c$. The deficit at $b$ is even, so it again vanishes. The alternating quotient is $a^j$ unless $g=c$, in which case $H_c(b)=c a^j$ by lifting the exponent. If $g=c$, expansion modulo $c^2$ gives $a^j\equiv1\pmod c$. Also $a^k\equiv1\pmod c$ from $H_f(c)=a^k$, whereas $a^e\equiv-3\pmod c$ from the simple row supply. Hence
+
+$$ \operatorname{ord}_c(-3)\mid\gcd(j,k). $$
+
+In particular $j,k$ cannot be coprime in this overlap case. Whether or not there is overlap, saturation at $b$ gives $a^e+3=4b^g c^v$ and hence $c^v\equiv-3/4\pmod a$ using $b^g\equiv-1\pmod a$. The same character comparison again gives $a\equiv1\pmod4$.
+
+## The even donor has positive deficit in every branching case
+
+Suppose instead that the even donor were saturated. Since the branching high row at $b$ is saturated in all cases above, $D_S=c^{f-v-w}$. In particular $D_S/c^f\le c^{-2}$. The equality $a^e+3=4b^g c^v$ gives $3/a^e\le1/(b^g c)$.
+
+If $b$ is Mersenne or $c\mid b+1$, then $b>c$ by the respective arguments above. Thus $D_S/b^g<4(b+1)(c+1)/b^g<16/b$. If $a\mid b+1$, we have $2^z=(b+1)/a^j$ and $c^w=(b^g+1)/(b+1)$ with $w\ge1$. Consequently
+
+$$ D_S<4\cdot2^z(c+1)\le \frac{4(b^g+b+2)}{a^j},
+   \qquad \frac{D_S}{b^g}<\frac5{a^j}\le\frac5{13}, $$
+
+where $a\equiv1\pmod{12}$ and $b\ge7$. In either case, the positive integer $2^{C_S}-D_S=D_S(A_S-1)$ is at most
+
+$$ 2\left(\frac{3D_S}{a^e}+\frac{D_S}{b^g}+\frac{D_S}{c^f}\right)<1, $$
+
+using $A_S<2$ and $c\ge10^4$. This contradiction forces a positive deficit at the even donor.
+
+## The other possible overlap is also excluded
+
+Suppose $c\mid b+1$ and $g=c$, so that $b+1=2^z c^\alpha$ with $\alpha\ge1$ and $H_c(b)=c a^j$. The primitive prime $a$ has order $2c$ for $b$, so $a\equiv1\pmod{2c}$. Since $a\equiv1\pmod3$ and $c\ne3$, this gives $a\ge6c+1$. Also $b>c$, so $c$ is the least repeated base. The width-eight least-base bound gives $c\le10^{13}$. Together with $c\ge10^4$ and the Mersenne requirement, this leaves $c\in\{131071,524287,2147483647\}$.
+
+Write $c=2^y-1$. If $z=y$, the balance gives $D_S<4(c+1)^2$. The positive deficit at $a$ must be exactly one, since $a^2$ exceeds this bound. Its presence also precludes any deficit at $c$, since $ac>4(c+1)^2$. Therefore $D_S=a<4(c+1)^2$. But the positive integer $2^{C_S}-D_S=D_S(A_S-1)$ is at most
+
+$$ 2D_S(3/a^e+1/b^g+1/c^f) < \frac{40(c+1)^2}{c^3}<1, $$
+
+using $A_S<2$, $a,b>c$, and $e,f,g\ge3$. This is impossible.
+
+If $z\ne y$, then $v_2(b^u c^v-1)=\min(z,y)$ since both $u,v$ are odd and the two successor valuations differ. Using $a^e-1=4(b^u c^v-1)$ and $a\equiv1\pmod4$ gives $e\le2^{\min(z,y)}\le c+1$. We already know $L=\operatorname{ord}_c(-3)$ divides both $j,k$. Put $J=j/L$ and $K=k/L$. The exact orders verified above give $L=(c-1)/2,(c-1)/2,(c-1)/6$ for the three possible bases. Since $j+k\le e-1$, we obtain $J+K\le2,2,6$, respectively, with $K$ odd.
+
+Expand the two relevant alternating quotients modulo $c^2$. The substitution $b=-1+2^z c^\alpha$ gives $H_c(b)/c\equiv1+2^{z-1}c^\alpha$. Also $H_f(c)\equiv1-c$. Their exact values are $a^j$ and $a^k$, respectively. Raising them to $K$ and $J$ therefore gives
+
+$$ 1+K2^{z-1}c^\alpha\equiv1-Jc\pmod {c^2}. $$
+
+As $0<J<c$, this already forces $\alpha=1$. Then $K2^{z-1}\equiv-J\pmod c$. That congruence has no solution in the displayed finite ranges, as the following replay checks using $\operatorname{ord}_c(2)=y$.
+
+~~~python
+for y, cap in ((17, 2), (19, 2), (31, 6)):
+    c = (1 << y) - 1
+    for J in range(1, cap):
+        for K in range(1, cap - J + 1, 2):
+            assert all((K * (1 << z) + J) % c for z in range(y))
+~~~
+
+Thus in the non-Mersenne branching case the two factors $b+1$ and $H_g(b)$ have disjoint odd support. One is supported on $a$, and the other on $c$.
+
+## The branching cost exceeds the other high cost
+
+Write $c=2^y-1$, with $z$ still the cost of the branching row. If $z\le y$, then $D_S<4(c+1)^2$. Also $D_S/b^g<5/13$: for Mersenne $b$ or $c\mid b+1$ it follows from $b>c$ and $D_S/b^g<16/b$, and for $a\mid b+1$ it is the estimate above. The other contributions satisfy $3D_S/a^e\le D_S/(b^g c)$ and $D_S/c^f<4(c+1)^2/c^5$, since $f\ge5$ by Bennett–Levin and $k\ge3$. Consequently
+
+$$ D_S(A_S-1)\le2(3D_S/a^e+D_S/b^g+D_S/c^f)<1, $$
+
+using $c\ge10^4$. This contradicts positive integrality, so $z>y$.
+
+In particular the non-Mersenne case $a\mid b+1$ is impossible. It would have $H_g(b)=c^w$ with $w$ odd. As $b\equiv-1\pmod{2^y}$, reduction of this alternating quotient gives $g\equiv-1\pmod{2^y}$. This forces $g\ge c$, contradicting the primitive order $2g\mid c-1$. Thus if $b$ is non-Mersenne the only remaining possibility is $b+1=2^z c^w$ and $H_g(b)=a^j$. In that case $z$ is odd because $b,c\equiv1\pmod3$. It is also odd when $b$ is Mersenne.
+
+In all surviving branching cases, saturation at $b$ gives $b^u=b^g\equiv-1\pmod a$, so $c^v\equiv-3/4\pmod a$. Since $c^f\equiv-1\pmod a$, both $f,v$ are odd, and $a\equiv1\pmod3$, the quadratic characters give $a\equiv1\pmod4$. Write $e=2^t$ and $m=v_2(a-1)\ge2$. Then the odd exponents $u,v$ and the strict inequality $z>y$ give $v_2(b^u c^v-1)=y$. Since $a^e-1=4(b^u c^v-1)$, lifting the exponent gives $t+m-2=y$, so $e\le c+1$.
+
+## Even branching output forces the even donor to be the least base
+
+Assume $w$ is even. Then $j$ is odd, by the square classification for $H_g(b)$, and all deficits are even. Also $C_S=z+y+2$ is even, so the exact balance is between squares. The square-gap argument gives
+
+$$ 1\le\sqrt{D_S}(3/a^e+1/b^g+1/c^f). $$
+
+Here $b>c$, $b$ is saturated, and $a^e=4b^g c^v-3>3b^g$. Since $\sqrt{D_S}<4\sqrt{bc}$, the first two terms total less than $8/b^2<1/2$. Therefore $c^f<8\sqrt{bc}$ and $b>c^{2f-1}/64>(c/64)a^{2k}$. We also have
+
+$$ a^j c^w=\frac{b^g+1}{2^z}>\frac{b^{g-1}}2,\qquad
+ c^w<(64b)^{1/2}, $$
+
+where the second inequality uses $w<f$ and $c^{2f-1}<64b$. Thus $a^j>b^{g-3/2}/16>a^{k(2g-3)}$, using $c\ge10^4$. The congruence $H_g(b)=a^j c^w\equiv1\pmod4$ gives $g\equiv1\pmod4$, so $g\ge5$. It follows that $e\ge j+k>8k$. As $\operatorname{ord}_c(-3)\mid k$ and $e\le c+1$, the exact order table above rules out all Mersenne $c$ between $10^4$ and $10^{13}$. Thus $c>10^{13}$ and, since $b>c$, the least-base bound forces $a$ to be the least repeated base with $a\le10^{13}$.
+
 ## Transfers of bit length at most twelve
 
 The [complete four-row enumeration through 4095](erdos1052-four-row-transfer-range.md#exact-residual-enumeration) applies to $D_S$ since it uses only the closed abundance equation, distinct bases, the sum of costs and capacities at primes dividing $D_S$. Filtering that list for precisely three repeated rows leaves $D_S=13,15,27$.

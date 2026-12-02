@@ -783,3 +783,78 @@ for a in range(3,44,2):
 ~~~
 
 Together with the mixed and even cases, this excludes mutual reachability when neither repeated origin supplies the other directly.
+
+## Exactly one direct edge, split children, and an even exponent at its receiver
+
+Let $a\to b$ be the only direct edge between the repeated origins, and let $s,t$ be their respective direct simple children. The return $b\to t\to a$ is required. Suppose the exponent $f$ at $b$ is even. If the exponent $e$ at $a$ were even then all four costs would be one, already excluded. Thus $e$ is odd. The rows $b^f,t$ are low. If the row at $a$ is high, reciprocity forbids $s$ returning to $a$. If it is low, then $s$ is high by the small-cost exclusion, and the same reciprocity again forbids that return. We have
+$$
+a^e+1=2^c s b^h,\qquad b^f+1=2t,\qquad
+s+1=2^i b^\beta,\qquad t+1=2a^u b^v,\qquad h,u>0.
+$$
+The distinct primitive layers force $f$ to be a power of two. Substitution gives $b^f+3=4a^u b^v$.
+
+If $b=3$, then $v=1$ and $a^u=(3^{f-1}+1)/4$. The case $f=2$ would give $a=1$. Otherwise the right side is the odd alternating quotient at 3 with exponent $f-1$, so is $1\bmod3$. But $a\equiv-1\pmod3$ by the direct supply from $a$ to $b$. Thus $u$ is even, contrary to the square case of Nagell–Ljunggren at negative argument.
+
+If $b\ne3$, then $v=0$. Even $u$ in $b^f+3=4a^u$ is impossible by factoring a difference of squares equal to 3. If odd $u\ge3$, the [classification of $X^2+3=4Y^u$](https://arxiv.org/abs/1812.11874) gives $b=37,f=2,a=7,u=3$. The order of 7 modulo 37 is nine, inconsistent with the direct supply to 37. Thus $u=1$ and $a=(b^f+3)/4$.
+
+Suppose first $b\ne7$. The odd prime $b$ cannot divide $a+1$, since $4a\equiv3\pmod b$ would then give $b\mid7$. If $s$ does not divide $a+1$, then $a+1=2^c$ and $b^f+7=2^{c+2}$. The Ramanujan–Nagell solutions give $(b,a)=(5,7),(11,31),(181,8191)$ and $f=2$. The orders of $a$ modulo $b$ in these three cases are $4,5,10$. Only the last admits $b\mid a^e+1$ for odd $e$, and then $5\mid e$. The nonbaseline primes $b,s$ allow at most two nontrivial primitive layers, so $e=5$ or 25. For both, the $181$ valuation of $(8191^e+1)/8192$ is one, and removing that factor leaves $s+1$ with an odd factor other than 181, contrary to its equation.
+
+If $s$ divides $a+1$, then $a+1=2s$ and $s+1=(b^f+15)/8$. If $\beta>0$, then $b\mid15$, so $b=5$. The valuation at 5 gives $\beta=1$ and $5^{f-1}+3=2^{i+3}$. At $f=2$ this gives $s=4$, and at $f=4$ it gives $a=157$, whose order modulo 5 is four. For every $f\ge8$ the exponent $f-1$ is $7\bmod8$ and $5^{f-1}+3\equiv16\pmod{32}$, impossible. If $\beta=0$, then $s=2^i-1$ and $b^f+15=2^{i+3}$. If $i=2$, then $b^f=17$, impossible. Otherwise $i$ is odd because $s$ is Mersenne prime. Factoring the difference of the two squares gives $b^{f/2}=1$ or 7, contrary to $b\ne7$.
+
+Finally suppose $b=7$. If $f=2$, then $a=13$ and $a+1=14$. The only nonbaseline recipient is $s$, so $e$ is prime by the distinct primitive layers. Here $h=1+v_7(e)$. The three rows other than $s$ have cost one, so $i\ge11$. Thus $s\equiv-1\pmod{16}$ and $13^e+1\equiv-2\cdot7^h\pmod{16}$. If $h=1$ the residue on the right is 2 and is impossible for odd $e$; if $h=2$ it is 14 and forces $e\equiv1\pmod4$, contrary to $e=7$. If $f\ge4$, the odd part of $a+1$ is $7(7^{f-1}+1)/8$ with the quotient odd and greater than one. Hence $s=(7^{f-1}+1)/8$ and $s+1=(7^{f-1}+9)/8$ is prime to 7, so $7^{f-1}+9$ is a power of two. Its values at $f=4,8$ are not powers of two. For $f\ge16$, one has $7^f\equiv1\pmod{128}$ and $7^{f-1}+9\equiv64\pmod{128}$, again impossible.
+
+~~~python
+def order(x, p):
+    value = x % p
+    exponent = 1
+    while value != 1:
+        value = value*x % p
+        exponent += 1
+    return exponent
+
+assert order(7,37) == 9
+assert [order(a,b) for a,b in ((7,5),(31,11),(8191,181))] == [4,5,10]
+for e in (5,25):
+    quotient = (8191**e+1)//8192
+    assert quotient % 181 == 0 and quotient % (181**2) != 0
+    successor = quotient//181 + 1
+    assert successor % 181 != 0 and successor & (successor-1)
+for f in (4,8):
+    value = 7**(f-1)+9
+    assert value & (value-1)
+~~~
+
+Thus an even exponent at the receiver of the direct edge excludes the split placement.
+
+## Exactly one direct edge and a fork at the receiving origin
+
+Let $a\to b$ be the sole direct edge. Suppose both simple rows are children $s,t$ of $b$. The row at $a$ has only recipient $b$, and at least one of $s,t$ must return to $a$. We exclude both mixed-parity cases. The both-even case has four low costs and was already excluded.
+
+### The donor is odd and the fork origin is even
+
+The base $a=2^c-1$ is Mersenne, with $c\ge11$ by the small-cost exclusion since all other rows have cost one. Its sole prime recipient is primitive at order $2e$, so $e$ is prime. Write
+$$
+b^h=\frac{a^e+1}{a+1},\quad b^f+1=2st,\quad
+s=2a^u b^v-1,\quad t=2a^w b^x-1 .
+$$
+Here $u+w>0$, and $b\ne3$ because the quotient at $a$ is $1\bmod3$. The fixed input product is $D_S=a^P b^Q$ for $P=e-u-w\ge0$, $Q=f-h-v-x\ge0$, and $4(a+1)<D_S<8(a+1)$.
+
+If $P>0$, then $P=1$ and $b^Q$ is 5 or 7. The primitive order excludes $b=5$, while $b=7$ forces $e=3$ and would require $b^h=a^2-a+1\equiv3\pmod8$, impossible. Hence $P=0$. Put $X=a^u b^v$ and $Y=a^w b^x$. The exact identity is
+$$
+D_S=8(a+1)\frac{(1-1/(2X))(1-1/(2Y))}{(1+a^{-e})(1+b^{-f})}.
+$$
+If $u,w>0$ and both are at least two, then the positive integer $8(a+1)-D_S$ is less than one. Indeed its upper bound is
+$$
+8(a+1)\left(\frac1{2X}+\frac1{2Y}+\frac2{a^e}\right),
+$$
+using $b^f=2st-1\ge XY\ge a^e$. If one of $u,w$ is one, the other is at least two because $u+w=e$ is odd and at least three. When the exponent-one child also sends to $b$, its corresponding $X$ or $Y$ is at least $5a$, so the same upper bound is still below one. Otherwise, its value of $X$ or $Y$ is $a$. The loss from this factor alone is $4(a+1)/a>4$, while the same upper bound is below five. Thus no positive integer gap is possible when $u,w>0$.
+
+If one exponent is zero, say $u=0$, then $w=e$ and $v>0$. Both children cannot supply $b$, since then $2st\equiv2\pmod b$. Thus $x=0$. Modulo $b$, the equation $b^f+1=2st$ now gives $1\equiv-2(2a^e-1)\equiv6$, so $b=5$, already impossible by the primitive order.
+
+### The donor is even and the fork origin is odd
+
+The donor satisfies $a^e+1=2b^h$, where $e$ is a power of two and $b\equiv1\pmod4$. Cohn gives $h\le2$, with $h=1$ for $e\ge4$. For the exceptional Cohn case $(a,e,b,h)=(239,2,13,4)$, the baseline at $b$ forces $s=7$ and the other child is low because it is the quotient at $b=13$. Thus the total cost is six, already excluded.
+
+Exactly one simple child $s$ divides $b+1$: at least one does because $b$ is low, and both cannot because of the primitive prime required at the top layer. Hence $b+1=2s$ and $t=(b^f+1)/(b+1)\equiv1\pmod4$. Thus $s$ is high, and since $s<b$, its equation is $s+1=2^c a^u$ with $c\ge11$. If $u>0$, then $b\equiv-3\pmod a$. The equation at $a$ gives $2(-3)^h\equiv1\pmod a$, forcing $(a,h)=(7,1)$ or $(17,2)$. In the first case $7^e+7=2^{c+2}7^u$, hence $u=1$ and $c=1$ by taking valuations at 7 and 2. In the second, $e=2$ and $b^2=145$. Thus $u=0$, so $b=2^{c+1}-3$ and $c$ is prime.
+
+If $h=1$, then $a^e+7=2^{c+2}$. Ramanujan–Nagell with $c\ge11$ gives $a=181,e=2,b=16381$. But $t\equiv1\pmod b$, so the low child $t$ can only send to $a$, giving $t+1=2a^w$ with $w\le2$. This contradicts $t=(b^f+1)/(b+1)>b^2/2>2a^2$. If $h=2$, then $e=2$ and $a^2-2b^2=-1$ with $b=2^{c+1}-3$ and $c$ prime. The Pell calculation above excludes $c\ge11$.
