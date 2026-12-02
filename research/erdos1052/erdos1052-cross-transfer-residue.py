@@ -216,6 +216,43 @@ def check_deeper_smaller_mark():
     print("5^19: a first site supplying 3^4 keeps modulus 81 despite the smaller deeper mark")
 
 
+def check_forced_support(rows, roots, marked, multipliers, paths, allowed, zeroed, expected):
+    blocked = {row for row, selection in marked.items() if zeroed.intersection(selection)}
+    reachable = {row for row in rows if not paths[row] & blocked}
+    sites = {q: [row for row in reachable if q in marked.get(row, {})] for q in allowed}
+    if not all(sites.values()):
+        assert expected == 0
+        return
+
+    forced = set().union(*(paths[locations[0]] for locations in sites.values() if len(locations) == 1))
+    required = allowed - frozenset().union(*(marked.get(row, {}) for row in forced))
+    assert all(len(sites[q]) >= 2 and not forced.intersection(sites[q]) for q in required)
+    children = {row: tuple(child for child in rows[row] if child in reachable) for row in reachable}
+    signed = {row: multipliers[row] * (-1)**(len(rows[row]) - len(children[row])) for row in reachable}
+    root_sign = (-1)**sum(root not in reachable for root in roots)
+    forced_factor = root_sign * prod(signed[row] for row in forced)
+    residual_roots = [root for root in roots if root in reachable and root not in forced]
+    residual_roots.extend(child for row in forced for child in children[row] if child not in forced)
+
+    def evaluate(row, switched_off):
+        if switched_off.intersection(marked.get(row, {})):
+            return -1
+        return signed[row] * prod(evaluate(child, switched_off) for child in children[row]) - 1
+
+    residual_total = 0
+    for count in range(len(required) + 1):
+        for omitted in combinations(required, count):
+            off = frozenset(omitted)
+            value = prod(evaluate(root, off) for root in residual_roots)
+            residual_total += (-1)**count * value
+    leading_evaluation = prod(evaluate(root, frozenset()) for root in residual_roots)
+    proper_face_factor = prod(1 + Fraction(1, prod(q**marked[row][q] - 1 for row in sites[q]))
+                              for q in required) - 1
+    assert proper_face_factor < 1
+    assert abs(residual_total) >= (1 - proper_face_factor) * abs(leading_evaluation)
+    assert expected == forced_factor * residual_total != 0
+
+
 def check_simultaneous(source, direct, rows, roots, marked):
     parents = {child: row for row, children in rows.items() for child in children}
     multipliers = {row: (row + 1) // prod(children) for row, children in rows.items()}
@@ -240,9 +277,11 @@ def check_simultaneous(source, direct, rows, roots, marked):
         return [(-1, frozenset()), *multiply_terms(factors)]
 
     paths = {row: path(row) for row in rows}
-    def path_products(targets, allowed_rows):
+    selected_products = {row: prod(q**height for q, height in marked.get(row, {}).items()) for row in rows}
+    selected_total = prod(selected_products.values())
+    def path_products(targets, allowed_rows, factors=multipliers):
         choices = [[row for row in allowed_rows if q in marked.get(row, {})] for q in targets]
-        return [prod(multipliers[row] for row in set.union(*(paths[v] for v in group)))
+        return [prod(factors[row] for row in set.union(*(paths[v] for v in group)))
                 for group in product(*choices)]
 
     terms = multiply_terms(expand(root) for root in roots)
@@ -272,6 +311,10 @@ def check_simultaneous(source, direct, rows, roots, marked):
             assert valuation(boundary, 2) == valuation(source, 2)
             assert (source // direct - boundary) % (outside * modulus) == 0
             assert abs(boundary) <= sum(bound for face, bound in face_bounds.items() if face <= target_set)
+            if source // direct % selected_total == 0:
+                selected_modulus = gcd(*path_products(target_set, rows, selected_products))
+                assert selected_total % selected_modulus == 0
+                assert abs(boundary) >= selected_modulus and boundary % selected_modulus == 0
             boundaries[target_set] = boundary
             moduli[target_set] = outside * modulus
 
@@ -294,18 +337,22 @@ def check_simultaneous(source, direct, rows, roots, marked):
     faces[frozenset()] = source // direct
     for still_zero, after in faces.items():
         blocked = {row for row, selection in marked.items() if still_zero.intersection(selection)}
+        reachable = {row for row in rows if not paths[row] & blocked}
         for initially_zero, before in faces.items():
             if not still_zero < initially_zero:
                 continue
             toggled = initially_zero - still_zero
-            switches = [prod(q**height for q, height in selection.items() if q in toggled)
-                        for row, selection in marked.items()
-                        if not paths[row] & blocked and toggled.intersection(selection)]
-            if not switches:
+            switched_rows = {row for row in reachable if toggled.intersection(marked.get(row, {}))}
+            if not switched_rows:
                 assert before == after
-            else:
-                assert abs(after) - abs(before) >= outside * prod(switches)
-                assert abs(after) - outside >= (min(switches) - 1) * (abs(before) + outside)
+                continue
+            first_switched = [row for row in switched_rows if not (paths[row] - {row}) & switched_rows]
+            growth = prod(prod(selected_products[row] for row in reachable if first in paths[row]) - 1
+                          for first in first_switched)
+            factor_product = prod(q**marked[row][q] - 1 for row in switched_rows
+                                  for q in toggled.intersection(marked[row]))
+            assert growth >= factor_product
+            assert abs(after) - outside >= growth * (abs(before) + outside)
 
     first_marked = [row for row in marked if not (paths[row] - {row}) & marked.keys()]
     all_boundaries_equal = len(set(boundaries.values())) == 1
@@ -316,18 +363,12 @@ def check_simultaneous(source, direct, rows, roots, marked):
     for value, support in terms:
         support_sums[support] = support_sums.get(support, 0) + value
     all_targets = frozenset(all_targets)
-    for zeroed in faces:
+    for zeroed, value in faces.items():
         allowed = all_targets - zeroed
-        if not allowed:
-            continue
-        blocked = {row for row, selection in marked.items() if zeroed.intersection(selection)}
-        reachable = [selection for row, selection in marked.items() if not paths[row] & blocked]
-        if frozenset().union(*reachable) != allowed:
-            continue
-        minimums = sorted(min(q**selection[q] - 1 for selection in reachable if q in selection)
-                          for q in allowed)
-        if sum(Fraction(2**i, minimum) for i, minimum in enumerate(minimums)) <= 1:
-            assert support_sums[allowed] != 0
+        support_sum = support_sums.get(allowed, 0)
+        check_forced_support(rows, roots, marked, multipliers, paths, allowed, zeroed, support_sum)
+        if support_sum:
+            assert value * support_sum > 0
     nonzero_supports = {support for support, value in support_sums.items() if support and value}
     first_supports = {frozenset(marked[row]) for row in first_marked}
     minimal_nonzero = {support for support in nonzero_supports
@@ -353,6 +394,25 @@ def check_face_examples():
     assert valuation(modulus[frozenset({3, 11})], 3) == 3
     assert boundary[frozenset({3, 11})] == boundary[frozenset({11})]
     print("31^2 and 3^10: joint face residues, path moduli and changes of target set verified")
+
+    base = 988536977
+    roots = (11, 17, 19, 29, 13, 41)
+    assert is_prime(base) and all(is_prime(root) for root in roots)
+    assert base + 1 == 18 * prod(roots)
+    check_simultaneous(base**3 + 1, 1, {root: () for root in roots}, roots,
+                       {11: {3: 1}, 17: {3: 2}, 19: {5: 1}, 29: {5: 1}, 13: {7: 1}, 41: {7: 1}})
+    print(f"{base}^3: three exact targets with two surviving sites each")
+
+
+def check_component_polynomial():
+    first_origin, second_origin = 3**10, 11**4
+    rows = {first_origin: (1181,), 1181: (197,), 197: (),
+            second_origin: (7321,), 7321: (7, 523), 7: (), 523: (131,), 131: ()}
+    marked = {1181: {3: 1}, 197: {3: 2, 11: 1}, 131: {3: 1, 11: 1}}
+    boundary, _ = check_simultaneous(first_origin * second_origin, 1, rows,
+                                      (first_origin, second_origin), marked)
+    assert boundary[frozenset({3, 11})] == 50193 == 33 * 1521
+    print("Mixed component: joint boundary is 50193, a nonzero multiple of the modulus 33")
 
 
 def count_candidates(base, receiver, minimum, limit, max_residual, nested):
@@ -382,6 +442,7 @@ if __name__ == "__main__":
     check_mixed_cycle()
     check_deeper_smaller_mark()
     check_face_examples()
+    check_component_polynomial()
     for base, receiver, minimum in ((5, 7, 6), (19, 3, 10), (3, 19, 4)):
         count = count_candidates(base, receiver, minimum, 100_000, 100, 1)
         print(f"{base} to {receiver}, minimum {minimum}: {count} of 100,000 pass the residue test")

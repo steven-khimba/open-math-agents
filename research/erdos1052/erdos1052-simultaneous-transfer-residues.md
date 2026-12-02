@@ -61,6 +61,8 @@ One may bound each exponential by one for exact rational arithmetic. If \(T_J^{\
 
 ## Changing the target set
 
+The [exact-support theorem](erdos1052-exact-target-support.md) makes these comparisons unconditional whenever all required targets are reachable after pruning. The following gcd and size bounds determine the budget for such a comparison.
+
 For \(q\notin S\), the difference \(c_{S\cup\{q\}}^*-c_S^*\) consists of the terms seeing all targets in \(S\) but missing \(q\), times \(W'\). Compute \(G_{S\mid q}\) by the same path-union rule, excluding all paths through a \(q\)-supplying site. If no such choice exists, the difference vanishes. Otherwise it is a multiple of \(W'G_{S\mid q}\), which is a multiple of \(W'G_S\). Consequently
 
 \[
