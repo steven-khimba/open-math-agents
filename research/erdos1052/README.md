@@ -1,5 +1,9 @@
 # Erdős 1052 research checkpoint
 
+At any fixed residual width, [the rows downstream of the least repeated prime are bounded](erdos1052-bounded-denominator-finiteness.md#an-obligatory-bounded-group-at-every-fixed-residual-width). At width five, unbounded transfer would require two fixed rows and three growing rows. The [three-row argument](erdos1052-width5-three-growing-repeated.md) shows that exactly one or two of the growing rows must be simple. These are mathematical research notes awaiting independent formal verification.
+
+Four reproducible checks complement this argument. The [two-row exchange search](erdos1052-two-row-exchanges.md) recovers only the exchange between 60 and 90 among pairs from the five known examples. The [seven-row reverse screen](erdos1052-seven-reverse-screen.md) excludes 14,034 of 80,414 candidate products in its stated window. In the fixed-base branches, the [16651 check](erdos1052-16651-singleton-tail.md) rules out singleton denominators through 298 and the [17029 check](erdos1052-17029-compatible-intervals.md) forces 4194271 as the supplier of 131071.
+
 ## Five experiments on the transfer problem
 
 1. [Two-prime models and exact valuations](erdos1052-finite-precision-transfer.md) separates modular tests at fixed precision from the exact copies needed by each prime.

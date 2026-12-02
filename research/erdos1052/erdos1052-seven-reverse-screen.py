@@ -1,5 +1,7 @@
 """Screen proper sources by reserving a donor to a large outgoing prime."""
 
+from array import array
+from functools import cache
 from bisect import bisect_left, bisect_right
 from fractions import Fraction
 from itertools import combinations, product
@@ -179,9 +181,187 @@ def verify(width):
     counts = len(outputs), floor, len(control), len(reserved)
     print(width, 'composite', counts, flush=True)
     assert counts == {6: (27031, 250543, 21790, 14654), 7: (11894, 251297, 11766, 10002)}[width]
-    return result
+    earlier = (set(eligible) - reverse) | (set(outputs) - reserved)
+    control_exclusions = (set(eligible) - simple) | (set(outputs) - control)
+    return all_outputs, caps_for_seeds, earlier, set(eligible) | set(outputs), control_exclusions
+
+
+HIGH_DONOR = 10**7
+FROZEN_CAP = 3*7*11**2*13*29
+SCALE = 2**20
+
+
+def frozen_part(n):
+    part = 1
+    for p in FROZEN:
+        while n % p == 0:
+            n //= p
+            part *= p
+    return part
+
+
+@cache
+def factors(n):
+    parts = []
+    for p in TRIAL:
+        if p*p > n:
+            break
+        if n % p == 0:
+            parts.append(p)
+            while n % p == 0:
+                n //= p
+    if n > 1:
+        parts.append(n)
+    return tuple(parts)
+
+
+def anonymous_rows(limit):
+    for p in primes_through(isqrt(limit)):
+        if p == 2 or p in SEEDS or p in FROZEN:
+            continue
+        x = p**{17: 3, 19: 4}.get(p, 2)
+        while x <= limit:
+            if x % 4 == 1:
+                mask = frozen_part(x+1)
+                if FROZEN_CAP % mask == 0:
+                    yield p, x, mask
+            x *= p
+
+
+def donor_requirements(outputs, caps):
+    # For q, record the first ordinary donor of each frozen multiplicity pattern.
+    catalogue = {}
+    for _, x, mask in anonymous_rows(HIGH_DONOR):
+        for q in factors((x+1)//2):
+            by_mask = catalogue.setdefault(q, {})
+            by_mask[mask] = min(by_mask.get(mask, x), x)
+    seed_masks = {}
+    for p, cap in zip(SEEDS, caps):
+        floor = {5: 7, 61: 2, 641: 4}[p]
+        seed_masks[p] = {e: frozen_part(p**e+1) for e in range(floor, cap+1)
+                         if pow(p, e, 4) == 1}
+
+    @cache
+    def least_donor(q, available):
+        for p, cap in zip(SEEDS, caps):
+            period = order(p, q, factors(q-1))
+            if period % 2:
+                continue
+            for e in range(period//2, cap+1, period):
+                mask = seed_masks[p].get(e)
+                if mask is not None and available % mask == 0:
+                    return 0
+        compatible = [x for mask, x in catalogue.get(q, {}).items() if available % mask == 0]
+        return min(compatible, default=max(HIGH_DONOR+1, 2*q-1))
+
+    return [max(least_donor(q, gcd(o, FROZEN_CAP)) for q in factors(o)) for o in outputs]
+
+
+def seeded_options(p):
+    x = p**{5: 7, 61: 2, 641: 4}[p]
+    while x <= LIMIT:
+        mask = frozen_part(x+1)
+        if x % 4 == 1 and FROZEN_CAP % mask == 0:
+            yield x+1, x, mask, Fraction(1)
+        x *= p
+    yield 1, 1, 1, Fraction(x+1, x)
+
+
+def cohort_envelopes(outputs, width, ordinary):
+    # At the first compatible O, record an upper bound before applying the
+    # reserved donor abundance. Prefix maxima give the best such cap at each O.
+    envelopes = {}
+    base = list(anonymous_rows(LIMIT))
+    seeds = []
+    for opts in product(*(seeded_options(p) for p in SEEDS)):
+        mask = prod(o[2] for o in opts)
+        if FROZEN_CAP % mask:
+            continue
+        seeds.append((DEN*prod(o[0] for o in opts), 2**width*prod(o[1] for o in opts),
+                      mask, prod(o[3] for o in opts)))
+    # With a donor above LIMIT, its abundance is at most 1+1/LIMIT.
+    minimum_high = outputs[0]*SCALE*LIMIT//(LIMIT+1)
+    for k in range(ordinary+1):
+        extra = Fraction(LIMIT+2, LIMIT+1)**(ordinary-k)
+        for rows in combinations(base, k):
+            if len({p for p, x, m in rows}) != k:
+                continue
+            mask = prod(m for p, x, m in rows)
+            if FROZEN_CAP % mask:
+                continue
+            n = prod(x+1 for p, x, m in rows)
+            d = prod(x for p, x, m in rows)
+            for sn, sd, sm, tail in seeds:
+                combined = sm*mask
+                if FROZEN_CAP % combined:
+                    continue
+                num, den = n*sn, d*sd
+                low = (num+den-1)//den
+                if low > outputs[-1]:
+                    continue
+                high = num*SCALE*extra.numerator*tail.numerator // (den*extra.denominator*tail.denominator)
+                if high + 1 < minimum_high:
+                    continue
+                idx = bisect_left(outputs, low)
+                envelope = envelopes.get(combined)
+                if envelope is None:
+                    envelope = array('q', [0])*len(outputs)
+                    envelopes[combined] = envelope
+                if high > envelope[idx]:
+                    envelope[idx] = high
+    best = [0]*len(outputs)
+    for mask, envelope in envelopes.items():
+        maximum = 0
+        for i, o in enumerate(outputs):
+            maximum = max(maximum, envelope[i])
+            if o % mask == 0:
+                best[i] = max(best[i], maximum)
+    return best
+
+
+def extended(width, outputs, caps, earlier, old_cohort, old_control_exclusions):
+    floors = donor_requirements(outputs, caps)
+    control = cohort_envelopes(outputs, width, width-3)
+    reserved = cohort_envelopes(outputs, width, width-4)
+    baseline = set()
+    extra = set()
+    for o, donor, unrestricted, bound in zip(outputs, floors, control, reserved):
+        if unrestricted < o*SCALE:
+            baseline.add(o)
+        elif donor > LIMIT and bound < (o*SCALE*donor)//(donor+1):
+            extra.add(o)
+    # For frozen-coprime outputs the constrained small-row combinations
+    # reproduce the original unreserved intervals exactly.
+    assert baseline & old_cohort == old_control_exclusions
+    excluded = earlier | baseline | extra
+    numbers = (len(outputs), sum(f > LIMIT for f in floors), sum(f > HIGH_DONOR for f in floors),
+               len(baseline), len(extra), len(excluded), len(excluded-earlier),
+               sum(gcd(o,FROZEN_CAP)>1 for o in excluded-earlier))
+    print(width, 'all cohorts', numbers, flush=True)
+    expected = {
+        6: (160828, 158057, 156940, 29219, 50300, 79519, 54556, 35663),
+        7: (80414, 77760, 77152, 700, 13334, 14034, 9645, 5846),
+    }
+    assert numbers == expected[width]
+    assert excluded == baseline | extra
+
+
+def check_catalogue():
+    direct = set()
+    for x in range(5, 5001, 4):
+        parts = BASE['FACTOR'](x)
+        if len(parts) != 1:
+            continue
+        ((p, e),) = parts.items()
+        if p in FROZEN or p in SEEDS or e < {17: 3, 19: 4}.get(p, 2):
+            continue
+        mask = frozen_part(x+1)
+        if FROZEN_CAP % mask == 0:
+            direct.add((p, x, mask))
+    assert set(anonymous_rows(5000)) == direct
 
 
 if __name__ == '__main__':
-    verify(6)
-    verify(7)
+    check_catalogue()
+    for width in (6, 7):
+        extended(width, *verify(width))

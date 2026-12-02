@@ -89,3 +89,23 @@ for p, q in combinations(primes, 2):
 assert (mutual, binary) == (5931, 1082)
 assert survivors == [(5, 13, 2, 2, 1, 1)]
 ```
+
+## Moving primes and at most two outside copies at the larger base
+
+Allow the primes to vary with $3\le p<q$. Write $a=e-v_p(q^f+1)$ and $b=f-v_q(p^e+1)$, both nonnegative. Assume positive direct supply in both directions. The integer cofactors
+
+$$L=(p^e+1)/q^{f-b},\qquad T=(q^f+1)/p^{e-a}$$
+
+satisfy $LT-p^a q^b=p^aq^b(p^{-e}+q^{-f}+p^{-e}q^{-f})\ge1$. Consequently $\min(p^e,q^f)\le3p^aq^b$. If $q^f$ is the minimum, this implies $f\le a+b$ since $3<q$. Otherwise $q^{f-b}\le p^e+1\le3p^aq^b+1<q^{a+b+1}$, so
+
+$$f\le a+2b.$$
+
+This upper bound on the exponent of the larger prime is independent of both prime values and their lift valuations. When $a,b\le2$, the smaller prime's exponent also satisfies $e\le26$. More generally the following proof bounds $e$ in terms of $a$ if $b\le2$.
+
+Put $d=f-b\ge1$ and $s=p^{e-a}$. If $q^f$ is the minimum, then $q^d\le3p^a\le p^{a+1}$ and $f/d\le b+1$. Thus $s\le q^f+1\le p^{(a+1)(b+1)}+1$, giving $e\le a+(a+1)(b+1)$.
+
+Suppose next that $p^e$ is the minimum. We have $Lq^d\equiv1\pmod s$ and $q^f\equiv-1\pmod s$. Raising the first congruence to $f$ yields $L^f\equiv(-1)^d\pmod s$. The positive even integer $L$ is at least two, so $s\le L^f+1$. If $f\ge2b$, then $d\ge b$ and the minimum bound gives $L\le(3p^aq^b+1)/q^d\le4p^a\le p^{a+2}$. Hence $e\le a+(a+2)f$, and $f\le a+2b$ as above.
+
+When $b\le2$ and $f<2b$, positive direct supply forces $b=2$, $f=3$ and $d=1$. Now $qL=p^e+1$ and $q^3\equiv L^3\equiv-1\pmod s$. If $p\mid q+1$, lifting the exponent gives $s\mid3(q+1)$. If $p\nmid q+1$, factor $q^3+1$ to get $s\mid q^2-q+1$. Since $qL\equiv1\pmod s$, this gives $s\mid q+L-1$. The positive sum then satisfies $q+L\ge s+1$. In either case $\max(q,L)\ge s/3-1$. For $s\ge9$ this is at least $2s/9$, so $\min(q,L)\le9(sp^a+1)/(2s)\le5p^a$. Both cubes are $-1$ modulo $s$, giving $s\le (5p^a)^3+1\le p^{3(a+2)}+1$. Thus $e\le a+3(a+2)$, also true when $s<9$.
+
+For $a,b\le2$, the three bounds give $e\le11,26,14$ in their respective cases and $f\le6$ in all of them. These bounds apply regardless of the binary exponent or the number of other suppliers, subject to the stated outside-copy limits. The prime bases themselves can still vary. For larger $b$ the range $b<f<2b$ can have additional cyclotomic factors, and the cubic argument only covers $f=3$.
