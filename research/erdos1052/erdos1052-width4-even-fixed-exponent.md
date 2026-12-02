@@ -2,8 +2,7 @@
 
 In an unbounded sequence of binary transfers with four residual rows, take the subsequence given by the [single fixed base theorem](erdos1052-width4-single-limit-base.md). Write \(a^m\) for the repeated row whose odd prime base \(a\) stays fixed. All four row values grow, and all other bases tend to infinity. The following exclusions hold.
 
-- With exactly two repeated rows, \(m\) must eventually be odd.
-- With exactly three repeated rows and even \(m\), \(m\) must eventually be a power of two, and the fixed row cannot supply the simple row directly.
+- With exactly two or exactly three repeated rows, \(m\) must eventually be odd. In both cases the sole fixed base is then a Mersenne prime by the single fixed base theorem.
 
 The arguments are in prose and use Matveev's linear forms bound and the Diophantine results cited below.
 
@@ -117,7 +116,7 @@ Now \(\beta\le f\) by valuation capacity. The same exact formula for \(Q^\beta\)
 \]
 The right side is asymptotic to \(-2/x\), since \(\beta=O_a(N^2)\) and \(\log Q\gg_a P/N\). Both coefficients on the left are \(O_a(N^2)\), using the small absolute value of the form to bound the second coefficient. Matveev again gives a contradiction as \(x=a^N\) grows.
 
-Consequently any remaining even-exponent sequence with three repeated rows must have \(m=N\), and the simple row receives from a moving repeated row.
+It remains to consider \(m=N\), where the simple row receives from a moving repeated row.
 
 ### A sole recipient must also supply the simple row
 
@@ -137,3 +136,76 @@ q^{f-1}\le\frac{q^f+1}{q+1}\,(1+1/q)
 \le 2a^m p^{e-1}=O(p^e).
 \]
 Here \(d-j\le m\) and \(u\le e-1\), since \(p\) already receives a copy from \(a^m\). This contradicts \(q\asymp_a p^e\) and \(f-1\ge2\). Thus if \(m\) is even and the fixed row has a sole recipient at width four with three repeated rows, that recipient has to supply the simple prime directly.
+
+### The fixed row has one recipient, which supplies the simple row
+
+Put \(m=N\), \(p=(a^m+1)/2\), and suppose \(p^e\) supplies the simple prime \(r\). The other repeat \(q^f\) must supply \(p\). We have \(v_a(p+1)\le1\), and \(p+1=(a^m+3)/2\) has cost one.
+
+**The row \(q^f\) is high.** Reciprocity forbids \(p^e\) from supplying \(q\), so \(r\) is the only moving recipient of \(p^e\) and is primitive at order \(2e\). For odd \(e\), the support of \(p+1\) would be contained in \(\{2,a\}\), bounding \(p\). Thus \(e\) is even and \(r\) has cost one. The argument for the sole recipient that does not supply \(r\) applies to the exponent of \(p\): \(e\) is a power of two and \(p^e+1=Ar\) with \(A=2a^b=O_a(1)\). Fix \(A\) on a subsequence.
+
+The row \(r\) cannot return to \(p\) for large \(p\), since \(p\mid r+1\) would give \(p\mid A+1\). Write
+\[
+r+1=2a^c q^v,\qquad q^f+1=2^h a^d p^u.
+\]
+The cost of \(q^f\) is \(h=v_2(q+1)\), and \(D<2^{h+3}\le8(q+1)\). For large \(q\), \(v_q(D)\le1\). The fixed row and the row at \(p\) do not supply \(q\), so \(v\in\{f-1,f\}\). We also have \(1\le u\le e-1\) since the fixed row supplies \(p\). Since \(q^f\) is high, \(f\) is odd. The only moving recipient \(p\) is primitive at order \(2f\), so \(q+1=2^h a^j\) for some \(j\le d\). The equations give
+\[
+p^e+A+1=2Aa^c q^v,\qquad q^f+1=(q+1)a^{d-j}p^u .
+\]
+
+If \(v=f\), reducing the first equation mod \(p^u\) gives \(p^u\mid A+1+2Aa^c\). Here \(c\le m\), so the divisible integer is \(O_a(p)\). Its size must be at least \(p\), so \(m-c\) is bounded. Multiplying by \(a^{m-c}\) gives \(p\mid(A+1)a^{m-c}-2A\), a bounded nonzero integer. This is impossible.
+
+If \(v=f-1\), then \(q^{f-1}/(a^{d-j}p^u)=(1+1/q)/(1+q^{-f})\to1\). Consequently
+\[
+\frac{p^{e-u}}{2Aa^{c+d-j}}\longrightarrow 1.
+\]
+Since \(c+d-j\le m\) and \(a^m=2p-1\), the integer \(e-u\) must be one and \(m-(c+d-j)\) must be bounded. Passing to a constant value \(k\) of this last difference gives \(a^k=4A\), impossible by parity.
+
+**The row \(q^f\) has cost one.** Now \(r\) is high and \(e\) odd. At least one of \(q,r\) divides \(p+1\) because its \(a\)-valuation is at most one. They cannot both divide \(p+1\), since \(p^e+1\) needs a moving primitive prime at order \(2e\). If \(r\mid p+1\), then \(p+1=2a^j r\) with \(j\le1\), and \(4a^j(r+1)=a^m+3+4a^j\). As \(m=2^t\) grows, \(a^m\equiv1\bmod 2^{t+2}\). Thus \(v_2(r+1)=v_2(1+a^j)\) eventually and is bounded, making \(D\) bounded.
+
+Otherwise \(p+1=2a^j q^w\) with \(j\le1\). For \(Y=a^{m/4}\) the equation \(q^w=(Y^4+3)/(4a^j)\) has at most finitely many solutions with \(w>1\), by [Schinzel and Tijdeman, Corollary 2](https://matwbn.icm.edu.pl/ksiazki/aa/aa31/aa3129.pdf#page=1). Hence \(q=(p+1)/(2a^j)\asymp_a p\). Write \(q^f+1=2a^c p^u\), with \(p\) primitive at order \(2f\). If \(f\) is odd, \(q+1=2a^k\). The equation \(8a^{k+j}=a^m+3+4a^j\) bounds \(k\) by its \(a\)-valuation, contrary to \(q\to\infty\). If \(f\) is even, it must be a power of two, since any smaller layer would have fixed primitive support. With \(c>0\), \(\operatorname{ord}_a(q)=2f\) bounds \(f\). With \(c=0\), the Størmer–Ljunggren bound gives \(u\le2\) eventually, so \(q\asymp_a p\) also bounds \(f\). But \(p\mid q^f+1\) now implies \(p\mid (2a^j)^f+1\), impossible with bounded \(f,j\).
+
+### The fixed row has two recipients at the same primitive order
+
+Again \(m=N\). Both recipients are repeated and satisfy \(p,q\equiv1\bmod 2m\). Label \(p^e\) as the supplier of the high simple prime \(r\). Then \(e\) is odd, and \(q^f\) must supply \(p\). Write the equations
+\[
+a^m+1=2p^\alpha q^\beta,\quad
+p^e+1=2a^b q^j r,\quad
+q^f+1=2a^c p^k,\quad r+1=2^h a^d q^\ell ,
+\tag{4}
+\]
+where \(\alpha,\beta,k\ge1\), \(k+\alpha\le e\), and \(\beta+j+\ell\le f\). The lack of \(p\) in \(r+1\) follows from reciprocity.
+
+In fact \(r\) cannot divide \(p+1\). If it did, we would have \(p+1=2a^s q^u r\). Reduction after division by 2 modulo \(m\) gives \(r\equiv a^{-s}\bmod m\). Since \(r\equiv3\bmod4\), this forces \(a\equiv3\bmod4\) and \(s\) odd. But then \(v_2(r+1)=v_2(a^s+1)=v_2(a+1)\) for all sufficiently large \(m=2^t\), bounding the total cost. Therefore write \(p+1=Hq^u\), where \(H=2a^s\).
+
+For an odd exponent \(f\), the primitive recipient \(p\) is absent from \(q+1\), so \(q+1=2a^z\). The congruence \(q\equiv1\bmod 2m\) gives \(a^z\equiv1\bmod m\). For fixed odd \(a\), any positive \(z\) satisfying this congruence is at least a constant multiple of \(m\) for large \(m\), by dyadic LTE. Thus \(\log q\gg_a m\). If \(u>0\) then \(p\ge q\). If \(u=0\), the equation \(p+1=2a^s\) and the same congruence give \(\log p\gg_a m\) as well. In either case,
+\[
+\frac{2H^\alpha(q+1)^{\alpha u+\beta}}{a^m}
+=(1+a^{-m})(1+1/p)^\alpha (1+1/q)^{\alpha u+\beta}.
+\]
+The log is positive and exponentially small in \(m\), with coefficients polynomial in \(m\) on the fixed bases \(2,a\). The polynomial coefficient bound follows from (4) and \(p+1=Hq^u\), which bound \(\alpha,\beta,u,s,z\) individually by \(O_a(m)\). This contradicts Matveev.
+
+Now \(f\) is even. A smaller cyclotomic layer of \(q^f+1\) would have fixed primitive support, so \(f\) is a power of two. If \(c>0\), the order \(2f\) at \(a\) bounds \(f\) and (4) gives \(k=O_a(m)\). If \(c=0\), Størmer–Ljunggren gives \(k\le2\) eventually and (4) gives \(f=O_a(m)\). Thus \(f,k=O_a(m)\) in both cases.
+
+Set \(C=2a^c\), \(S=\alpha u+\beta\), and \(L=f-ku\). The bound \(q^f=Cp^k-1\ge p^k\) together with \(p+1=Hq^u\ge2q^u\) forces \(L>0\). There is an exact elimination of \(q\):
+\[
+\left(\frac{2H^\alpha}{a^m}\right)^{L}(CH^k)^{S}
+=(1+a^{-m})^{L}(1+1/p)^{\alpha f+k\beta}
+ (1-1/(Cp^k))^{-S}.
+\tag{5}
+\]
+Indeed \(q^L=CH^k(1-1/(Cp^k))/(1+1/p)^k\) and
+\((2H^\alpha/a^m)q^S=(1+a^{-m})(1+1/p)^\alpha\).
+All three factors on the right of (5) are greater than one. Its log is \(O_a(m^2/p)\), since \(a^m>p\), \(k\ge1\), and the exponents on the right are \(O_a(m^2)\). The left side uses only the fixed bases \(2,a\), with coefficients polynomial in \(m\). Matveev gives \(\log p=O_a(\log m)\).
+
+If \(u=0\), then \(p+1=2a^s\) with \(s>0\) and the order mod \(m\) gives \(\log p\gg_a m\), a contradiction. Otherwise \(q<p\), so \(\log q=O_a(\log m)\). Since \(q\ge2m+1\), (4) now bounds \(f\) when \(c=0\), using \(k\le2\). We already have bounded \(f\) when \(c>0\).
+
+Finally put \(A=2a^b q^j\) in the donor equation. If \(b>0\), write \(d_0=\operatorname{ord}_a(p)/2\). It is bounded in terms of \(a\), and odd LTE gives \(a^b\le(p^{d_0}+1)e\). The same polynomial-in-\(p\) bound holds for \(b=0\). Since \(j\le f=O_a(1)\), it follows that \(A\le m^{O_a(1)} e\). Eliminating \(r\) from (4) gives
+\[
+p^e+A+1=2^{h+1}a^{b+d}q^{j+\ell}.
+\]
+Compare the right side to \(p^e\), using the bases \(2,a,p,q\), coefficients \(O(e\log p)\), and a positive form at most \((A+1)/p^e\). Matveev yields
+\[
+e\log p\ll_a \log m+\log e+
+\log p\log q\, (1+\log e+\log\log p).
+\]
+Thus \(e=O_a(\log m(1+\log\log m))\). The first equation of (4), with \(\alpha\le e\), \(\beta\le f\), and \(p,q\) at most polynomial in \(m\), bounds \(m\log a\) by \(O_a((\log m)^2(1+\log\log m))\), a contradiction. This exhausts the three-repeated case.
