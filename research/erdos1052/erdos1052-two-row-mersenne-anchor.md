@@ -1,10 +1,10 @@
 # The only two-row Mersenne anchor is 27, 7
 
-The [bounded two-row analysis](erdos1052-bounded-denominator-finiteness.md#when-the-bounded-pair-contains-a-simple-row) reduces a downstream pair with one simple row and no return to the equations
+The [bounded two-row analysis](erdos1052-bounded-denominator-finiteness.md#classifying-the-bounded-two-row-part) reduces a downstream pair with one simple row and no return to the equations
 $$
 p=2^c-1,\qquad q=2^d-1,\qquad p^e+1=(p+1)q,
 $$
-where $p,q$ are prime and $e\ge3$ is odd. The unique pair is $(p^e,q)=(27,7)$. Together with the return case this leaves just $(9,5)$ and $(27,7)$ as possible shapes when the two-row downstream set contains a simple row. This classifies an isolated pair of successor equations. It does not assert that a full unitary perfect number realises each pair.
+where $p,q$ are prime and $e\ge3$ is odd. The unique pair is $(p^e,q)=(27,7)$. Together with the return case and the reciprocal repeated-row exclusion, this leaves $(9,5)$ and $(27,7)$ as the only possible closed downstream pairs containing a repeated row. This classifies an isolated pair of successor equations. It does not assert that a full unitary perfect number realises each pair.
 
 ## Congruence sieve
 
