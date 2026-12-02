@@ -288,3 +288,16 @@ Thus \(q^f\) supplies \(z\). The row at \(p\) is the non-donor, so \(p^e+1=Aq^v\
 = a^{c-s} p^k z^{g-u_0}\le a^m p^{e-1}f=O(p^e f).
 \]
 This would make \(q^{f-2}=O_a(f)\), impossible for growing \(q\) and \(f\ge3\). All even-exponent cases at width four are now excluded.
+
+
+## The first primitive layer at an odd prime-power exponent
+
+Suppose an unbounded four-row family has \(m=\ell^k\) for an odd prime \(\ell\), and the fixed row has exactly \(k\) distinct recipients. This covers the prime-square exponent with two or three repeated rows, where two recipients are necessary and at most two are available. It also covers a prime exponent with one recipient and a prime-cube exponent with three recipients.
+
+Since \(\ell\to\infty\), we have \(\ell>a+1\), so \(\ell\nmid a^{\ell^k}+1\) by Fermat's congruence. The quotients
+\[
+F_i=\frac{a^{\ell^i}+1}{a^{\ell^{i-1}}+1},\qquad 1\le i\le k,
+\]
+are pairwise coprime. A common prime of layers \(i<j\) divides \(a^{\ell^{j-1}}+1\), and substitution of \(-1\) in the geometric sum for \(F_j\) would force that prime to divide \(\ell\). Each quotient has its own primitive recipient at order \(2\ell^i\), so exactly \(k\) recipients means \(F_i=P_i^{\gamma_i}\) for distinct primes \(P_i\). All \(\gamma_i\) are odd by the square case of Nagell–Ljunggren at negative argument \(-a^{\ell^{i-1}}\). As \(P_i^{\gamma_i}\equiv1\bmod a\), none of these recipients can return a factor \(a\), since its order modulo \(a\) is odd.
+
+Moreover \(\gamma_1=1\). A higher power in \(F_1\) would be a Nagell–Ljunggren solution at argument \(-a\), where \(a\in\{3,7,31,127\}\). Bennett and Levin's Proposition 1 gives \(|-a|\ge10^4\) outside the four listed solutions, none of which has an argument in \(\{-3,-7,-31,-127\}\). Thus the first recipient is the prime \((a^\ell+1)/(a+1)\), supplied with valuation one. [Bennett and Levin, Proposition 1](https://secure.math.ubc.ca/~bennett/BeLe-Mona-2015.pdf#page=2)
