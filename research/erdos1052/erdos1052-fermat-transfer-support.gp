@@ -189,15 +189,31 @@ minimum_transfer(constraints) = {
   best
 };
 
+proper_proth_count(stage, pairs) = {
+  my(roots = Set(concat(apply(pair -> [pair[1][1], pair[2][1]], pairs))), count = 0, p, n);
+  for(i = 1, #roots,
+    p = roots[i];
+    n = valuation(p-1, 2);
+    if((p-1)/2^n < 2^n && logint(p, 2) < 2^stage, count++);
+  );
+  count
+};
+
 verify() = {
   my(supports = [[5], [3,5], [3,5,7]], counts = [0,0,0], disjoint = List());
   my(stage, constraints, count = 0, previous = 1, packing, floor, floor11, largest = [0,0]);
+  my(proth, proth_stages = 0, multiple_proth = List());
   for(row = 1, #witnesses,
     stage = witnesses[row][1];
     if(stage <= previous, error("stages are not strictly increasing", stage));
     previous = stage;
     constraints = apply(pair -> verify_witness(stage, pair), witnesses[row][2]);
     count += #constraints;
+    if(stage >= 4,
+      proth = proper_proth_count(stage, witnesses[row][2]);
+      if(proth > 0, proth_stages++);
+      if(proth > 1, listput(multiple_proth, [stage, proth]));
+    );
     floor = minimum_transfer(constraints);
     if(stage == 11, floor11 = floor);
     if(floor > largest[2], largest = [stage, floor]);
@@ -215,11 +231,15 @@ verify() = {
   if(#witnesses != 126 || count != 198 || counts != [116,53,32] || #disjoint != 17,
     error("unexpected witness coverage", #witnesses, count, counts, #disjoint));
   if(floor11 != 1785, error("unexpected transfer bound at stage 11", floor11));
+  if(proth_stages != 113 || Vec(multiple_proth) != [[12,3],[30,2],[36,2],[52,2],[251,2],[284,2],[287,3]],
+    error("unexpected Proth coverage", proth_stages, multiple_proth));
   print("Certified ", count, " collisions at ", #witnesses, " Fermat stages.");
   print("Excluded stages for support contained in {5}, {3,5}, {3,5,7}: ", counts);
   print("Stages requiring at least two distinct transfer primes: ", Vec(disjoint));
   print("Minimum transfer at stage 11: ", floor11);
   print("Stage with largest certified minimum transfer: ", largest);
+  print("Stages with a proper Proth divisor: ", proth_stages);
+  print("Stages with multiple proper Proth divisors: ", Vec(multiple_proth));
 };
 
 verify();

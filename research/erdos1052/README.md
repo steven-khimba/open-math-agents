@@ -80,6 +80,7 @@ The [2 December handoff](handoff-2026-12-02-general-transfer.md) records the str
 - For arbitrary fixed prime transfer, the [three-arm reduction](erdos1052-three-unary-prime-charges.md) leaves only two weighted pairs after removing the fixed arm rooted at 3 or 5.
 - The [two pure limits](erdos1052-prime-transfer-two-pure-limits.md) reduce those pairs to two effectively bounded Mersenne terminals and give explicit forbidden mantissa intervals.
 - The [high-phase low-cost prefix bound](erdos1052-high-phase-low-cost-prefix.md) forces the seed tree supplying 3 to contain at least \(\log_2(v_2(a)+1)-O_D(1)\) reachable low-cost rows, with arbitrary branching.
+- The [accumulated-cost cut and cubic complement bound](erdos1052-high-phase-neutral-trees.md) identify when a truncated seed root equals one. At \(a=2^t\), any nonempty collection of pure stars leaves a complementary seed factor greater than \(64a^3\).
 - The [Fermat-stage transfer constraints](erdos1052-fermat-transfer-support.md) give 198 certified successor collisions across 126 dyadic phases. At 17 of those phases any transfer needs at least two distinct prime divisors.
 - The [high-phase charge bound](erdos1052-high-phase-charged-arms.md) limits how close internal multipliers supported on a fixed prime can lie to a root of large dyadic phase. It applies without a bound on the number of seed arms.
 - The [long unit suffix bound](erdos1052-prime-power-pair-unit-suffix.md) controls two pure roots in prime-power layers and forces congruences on a growing odd index.
