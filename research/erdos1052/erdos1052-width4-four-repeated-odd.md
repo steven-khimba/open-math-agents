@@ -1,6 +1,8 @@
 # Odd fixed exponents with four repeated rows at width four
 
-In an unbounded four-row sequence with all rows repeated, the fixed exponent is odd by the [even-phase exclusions](erdos1052-width4-even-fixed-exponent.md), and \(a\in\{3,7,31,127\}\) is the sole fixed base. Write \(C=a+1=2^\lambda\). All four row values grow, \(m\to\infty\) in the fixed row \(a^m\), and every moving repeated row must supply a moving base. The following exclusions leave exactly one high moving row, at a Mersenne prime \(z\). The fixed exponent \(m\) is prime and the fixed row supplies \(z\) and the low moving row that also supplies \(z\). A high row has dyadic cost greater than one.
+There are only finitely many binary transfers at residual width four with all four rows repeated. Together with the [two-repeated](erdos1052-width4-two-repeated-odd.md) and [three-repeated](erdos1052-width4-three-repeated-odd.md) exclusions, this bounds the transfer at residual width four. A four-row unbounded family with just one repeated base was already excluded by the [single fixed base theorem](erdos1052-width4-single-limit-base.md#two-fixed-repeated-bases-cannot-persist), because its repeated bases would all be fixed.
+
+In a hypothetical unbounded sequence with all rows repeated, the fixed exponent is odd by the [even-phase exclusions](erdos1052-width4-even-fixed-exponent.md), and \(a\in\{3,7,31,127\}\) is the sole fixed base. Write \(C=a+1=2^\lambda\). All four row values grow, \(m\to\infty\) in the fixed row \(a^m\), and every moving repeated row must supply a moving base. A high row has dyadic cost greater than one.
 
 ## Directed cycles with all moving exponents odd
 
@@ -118,3 +120,62 @@ The transfer is \(D\ge a^{m-c}\) because only \(q\) can supply \(a\). As \(D=O_a
 3C2^h\equiv 3C-1\bmod a^s.
 \]
 This is already impossible for \(a=3\). Otherwise \(a\nmid3C(3C-1)\). [Yu's estimate](https://matwbn.icm.edu.pl/ksiazki/aa/aa89/aa8944.pdf#page=3) on the fixed bases \(2,3C/(3C-1)\) gives \(s=O_a(1+\log h)=O_a(1+\log m)\). So \(p\) is polynomial in \(m\), while \(z=(a^m+1)/(Cp)\) is exponential. But \(C p 2^h=a^m+Cp+1\), and Yu at the two bases \(a,-1/(Cp+1)\), with the latter of height \(O_a(1+\log m)\), bounds \(h=O_a((1+\log m)^2)\). This contradicts \(z+1=2^h\) growing exponentially in \(m\).
+
+## The final configuration
+
+We now have
+\[
+a^m+1=C p^\alpha z^\gamma,\qquad
+p^e+1=2q^j z^{g-\gamma},\qquad
+q^f+1=2a^c p^k,\qquad
+z^g+1=(z+1)q^w,\quad z+1=2^h ,
+\tag{4}
+\]
+where \(\alpha,\gamma,k,w\ge1\), \(e,g\ge3\) are odd, and \(p,q\) are the two cost-one moving rows. The only possible supplier of \(a\) among them is \(q^f\). The valuation balance gives \(D\ge a^{m-c}\); the dyadic cost gives \(D<4C(z+1)\). Also \(p+1=2B^i\) with \(i\ge1\), where \(B\) is exactly one of \(q,z\). Both cannot occur at order two because a moving prime must occur at order \(2e\).
+
+### The high prime cannot be polynomial in the fixed exponent
+
+Suppose \(j\ge1\) and \(z\) is polynomial in \(m\). Then \(D=O_a(z)\) is polynomial, so \(c=m-O_a(1+\log m)\). In particular \(c>0\). If \(f\) is even, it must be a power of two: any smaller primitive layer of \(q^f+1\) would have fixed support, since \(p\) is primitive at order \(2f\). Thus \(2f=\operatorname{ord}_a(q)\) and \(f\) is bounded in terms of \(a\). Equation (4) makes \(q\) exponential in \(m\). If \(f\) is odd, the primitive order at \(p\) gives \(q+1=2a^s\). Each proper divisor \(d_0>1\) of \(f\) would require a primitive prime \(a\) at order \(2d_0\), since \(p\) is primitive at order \(2f\). Thus composite \(f\) is bounded, and \(v_a(f)=O_a(1)\) also for prime \(f\). LTE gives \(c=s+v_a(f)\), again making \(q\) exponential in \(m\).
+
+By (4), \(j,w\ge1\) now make both \(p^e\) and \(z^g\) exponential in \(m\); so are \(q^f\) and \(a^m\). But the exact abundance identity gives
+\[
+4C(z+1)-D
+=D\bigl((1+a^{-m})(1+p^{-e})(1+q^{-f})(1+z^{-g})-1\bigr).
+\]
+The right side tends to zero because \(D\) is polynomial in \(m\). The left side is a positive integer, a contradiction.
+
+### The donor baseline contains the high prime
+
+If \(p+1=2z^i\), then \(q\) must be primitive at order \(2e\) and hence \(j\ge1\). Comparing fixed powers gives the exact equality
+\[
+\frac{C 2^\alpha(z+1)^{i\alpha+\gamma}}{a^m}
+=(1+a^{-m})(1+1/p)^\alpha(1+1/z)^{i\alpha+\gamma}.
+\]
+Its positive log is \(O_a(m^{O_a(1)}/z)\) since \(p\ge z\). Its coefficients on the fixed bases \(2,a\) are polynomial in \(m\): in particular \(i\log z=\log((p+1)/2)\) and \(p^\alpha z^\gamma=(a^m+1)/C\). Hence \(z\) is polynomial in \(m\) by Matveev, which was just excluded.
+
+### The donor baseline contains the non-donor
+
+Suppose \(p+1=2q^i\). The preceding odd non-donor argument excludes odd \(f\). For even \(f\), a smaller cyclotomic layer of \(q^f+1\) would have fixed primitive support, so \(f\) is a power of two. If \(c=0\), Størmer–Ljunggren gives \(k\le2\) and \(q^f+1=2p^k\); the identity \(q^{f-ik}=2^{k+1}(p/(p+1))^k-q^{-ik}\) is impossible for growing \(q\). Thus \(c>0\) and \(f\) is bounded by the order at \(a\). Also \(1\le i\le j<f\) and \(k=O_a(1)\): the bound on \(k\) follows from \(p=2q^i-1\ge q\) and \(p^k<q^f+1\).
+
+Put \(L=f-ik\). Since \(q^f\ge p^k\) and \(p+1=2q^i\), \(L>0\); otherwise \(p+1\ge2p\). Eliminating \(q\) gives
+\[
+p^L=2^{f+i}a^{ci}\bigl(1-(2a^c p^k)^{-1}\bigr)^i(1+1/p)^{-f}.
+\]
+Using this in the fixed successor yields
+\[
+\frac{C^L 2^{(f+i)\alpha} a^{ci\alpha}(z+1)^{\gamma L}}{a^{m L}}
+=(1+a^{-m})^L (1+1/z)^{\gamma L}
+ (1+1/p)^{f\alpha}\bigl(1-(2a^c p^k)^{-1}\bigr)^{-i\alpha}.
+\]
+The log is positive and \(O_a(m^{O_a(1)}/\min(p,z))\). The left side uses only the fixed bases \(2,a\) with coefficients polynomial in \(m\). Hence either \(p\) or \(z\) is polynomial in \(m\) by Matveev. Since \(j\ge i\ge1\), the latter case is already excluded.
+
+If \(p\) is polynomial in \(m\), so is \(q\), and bounded \(f\) makes \(c=O_a(1+\log m)\) by (4). It follows from \(a^{m-c}\le D<4C(z+1)\) that \(z\) is exponential in \(m\). The same inequality and \(a^m+1=C p^\alpha z^\gamma\) give \(p^\alpha z^{\gamma-1}=O_a(a^c)\), polynomial in \(m\). Thus \(\gamma=1\) and \(p^\alpha\) is polynomial in \(m\). From \(z+1=2^h\) we get
+\[
+C p^\alpha 2^h=a^m+C p^\alpha+1 .
+\]
+[Yu's estimate](https://matwbn.icm.edu.pl/ksiazki/aa/aa89/aa8944.pdf#page=3) at \(a,-1/(C p^\alpha+1)\) gives \(h=O_a((1+\log m)^2)\), contradicting that \(z\) is exponential in \(m\). This exhausts the final configuration.
+
+
+## Consequence for bounded width
+
+The [classification at width at most three](erdos1052-at-most-three-residual-rows.md) and the transfer bound here imply that any sequence with unbounded binary transfer eventually has at least five residual rows. For width at most four, the [fixed-transfer enumeration](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite) then gives a finite set of possible residual tuples. A tuple does not determine the simple binary forest or the exponent of two. Finiteness of complete numbers within a fixed transfer still has the open [binary-forest escape cases](erdos1052-fixed-transfer-dichotomy.md#the-escape-dichotomy).
