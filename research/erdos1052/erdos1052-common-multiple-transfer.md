@@ -114,4 +114,4 @@ print(check([5, 7, 11, 13], [5, 11, 19, 43, 683, 2731], 11 * 683))
 print(check([5, 9], [3, 5, 11, 19], 3**4))
 ```
 
-The associated [Lean file](erdos1052-common-multiple-transfer.lean) checks the seed least-common-multiple divisibility, the finite-product comparison and the factor $(3/2)^{|B|}$ in (3) over the rationals. The graph-to-product step in (2) is the written argument above.
+The associated [Lean file](erdos1052-common-multiple-transfer.lean) formalises the complete projection bound for `Erdos1052.IsUnitaryPerfect`, including reachability through simple successors, the selected transfer's divisibility into full binary transfer, and the factor $(3/2)^{|B|}$. The theorem `binaryTransfer_ge_commonMultiple` applies the bound to the least common multiple of a finite collection of seeds. The proof uses the merged successor product identity and odd-row count from reduction R1. The odd-support identities in [R22.H1](https://github.com/lefttosolve2/open-math-agents/pull/181008) give related graph bookkeeping.
