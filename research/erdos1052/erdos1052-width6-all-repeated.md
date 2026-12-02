@@ -183,4 +183,10 @@ $$
 Here $g$ is an odd prime, $w,v>0$, $H$ is a fixed power of 3, and $J=3$ if $g=3$ and $3\mid z+1$, while $J=1$ otherwise. Indeed $v_p((z^g+1)/(z+1))=v_p(g)$ by odd lifting, and the same formula at 3 gives its asserted contribution. Both recipients' exponents strictly exceed the amounts $w+[g=p]$ and $v$ supplied to them by $z$ alone.
 
 
-If $g=p$, the primitive order gives $r\equiv1\pmod p$, so $r$ cannot supply $p$. In this case the low supplier of $p$ must be the donor $q$.
+The case $g=p$ is also impossible. The primitive order would give $r\equiv1\pmod p$, so $r$ could supply neither $p$ nor $z$. Its sole growing recipient would be $q$, giving $r^f+1=2q^k$ with $k\le2$ as above. The low supplier of $p$ must then be $q$. Moreover $r^v=(z^p+1)/((z+1)Jp)\gg z^{p-2}$, so $q/z\to\infty$ and $q>D=O(z)$. If $\ell\ge3$ is the exponent at $q$, its remaining $\ell-k$ copies must come from $p$. Thus the equation at $p$ is
+$$
+p^e+1=2F_p q^{\ell-k}r^m.
+$$
+Since $q^\ell\equiv-1\pmod p$ and $r\equiv1\pmod p$, this gives $q^k\equiv-2F_p\pmod p$.
+
+But $r$ cannot divide $q+1$ by its sole-recipient equation, so $q+1=2G p^i z^j$ with $G$ a bounded power of 3. Since $z\equiv-1\pmod p$, the residue of $q$ modulo $p$ is represented by $-1$ if $i>0$ and by $2G(-1)^j-1$ if $i=0$. These belong to a fixed finite set of odd integers. Since $k\le2$ and $F_p$ is bounded, $q^k\equiv-2F_p\pmod p$ makes $p$ divide a bounded nonzero odd integer, a contradiction. Thus the remaining nonsmooth exponent satisfies $g\ne p$.
