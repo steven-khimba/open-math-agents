@@ -1437,4 +1437,17 @@ for f in range(3,171,2):
 assert fork == [(5,11,191,2,6)]
 ~~~
 
-The exactly-one-direct chain with both exponents odd is therefore excluded. For the fork with both exponents odd, the remaining receiver is non-Mersenne.
+The exactly-one-direct chain with both exponents odd is therefore excluded. The [non-Mersenne receiver argument](erdos1052-width8-nonmersenne-odd-fork.md) completes the fork case with both exponents odd.
+
+## The remaining chain has an odd donor and an even receiver
+
+Let $a^e\to b^f\to s\to t$ be the remaining chain. If $e$ were even then $b\mid a^e+1$ would give $b\equiv1\pmod4$. An odd $f$ with just one odd recipient requires $b+1$ to be a power of two, since a primitive divisor of $b^{2f}-1$ lies outside the baseline. This gives $b\equiv3\pmod4$ and excludes that orientation.
+
+In the other orientation, $a$ is Mersenne, $e$ is an odd prime, and $b^h=(a^e+1)/(a+1)$ with $\operatorname{ord}_b(a)=2e$. The exponent $h$ is odd by [the same Nagell–Ljunggren restriction](#a-common-bound-on-the-mersenne-receiver). In particular $b\ne3$. Since $f$ is even, $b^f+1=2s$ and $s\equiv1\pmod4$, and $b\nmid s+1$ since $2(s+1)\equiv3\pmod b$. Thus
+\[
+b^f+3=4ta^\alpha,\qquad t+1=2^d a^\gamma b^\delta,
+\qquad \alpha+\gamma>0.
+\]
+The base $a=3$ would force $\alpha=0$ and $t\equiv1\pmod3$, hence $\gamma=0$, a contradiction. So $a\ge7$. If $\delta>0$, then $4a^\alpha\equiv-3\pmod b$. Raising to $e$ gives $b\mid 4^e\pm3^e$. This forces $h\ge3$: at $h=1$ and $e\ge5$, the quotient $b$ exceeds $6\cdot7^{e-2}>4^e+3^e$. At $e=3$ the same comparison holds for Mersenne $a\ge31$, and the remaining $a=7$ gives $b=43$, which divides neither $4^3+3^3$ nor $4^3-3^3$. Thus a return to the even receiver requires a higher power in the donor's successor.
+
+In fact $\alpha>0$. If $\alpha=0$ then $b^f+7=2^{d+2}a^\gamma b^\delta$ with $\gamma>0$. A positive $\delta$ would force $b=7$, and the [Mersenne receiver calculation](#a-common-bound-on-the-mersenne-receiver) gives $a=3$ using just the donor's equation. Otherwise $\delta=0$. If $f=2$ then $h=1$ by the column capacity and oddness of $h$. This gives $b\equiv1\pmod a$, contradicting $a\mid b^f+7$. The exponent $f$ is a power of two, since any odd divisor of $f$ greater than one would give a proper even divisor of $b^f+1=2s$ exceeding two. At $f\ge4$ reduce $b^f+7$ modulo 16 to get $d=1$, so $b^f+7=8a^\gamma$. If $\gamma=e$, the donor equation gives $b^h(8(a+1)-b^{f-h})=15$. This is impossible since $b\ne3,5$ by the primitive order. If $\gamma<e$, then $b^{f-h}<8(a+1)/a<11$ and $f-h\ge1$, so $b=7$, already excluded. Therefore the first child returns to $a$. Also $h=1$ would give $b\equiv1\pmod a$, contradicting $a\mid b^f+3$. By the same Nagell–Ljunggren restriction as above, the surviving donor has $a\ge10^4$.
