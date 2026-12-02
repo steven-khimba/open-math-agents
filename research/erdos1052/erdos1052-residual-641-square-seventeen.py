@@ -123,11 +123,14 @@ def visible_row_bounds(starts, last, occupied, incoming, exponent_floors, baseli
 def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_exponent'],
            relaxed_row=None, known_successor=None, anonymous_row=None, discrete_relaxation=False,
            *, anonymous_minimum_prime=1, relaxed_return_floors=None,
-           visible_one_mod_eight_floor=None, visible_parity=False, anonymous_prime_filter=None):
+           visible_one_mod_eight_floor=None, visible_parity=False, anonymous_prime_filter=None,
+           additional_relaxed_rows=None, required_visible_floor=None):
     assert relaxed_row is not None or (known_successor is None and anonymous_row is None)
     assert not discrete_relaxation or (relaxed_row is not None and anonymous_row is None)
     assert anonymous_row is not None or anonymous_minimum_prime == 1
     assert anonymous_row is not None or anonymous_prime_filter is None
+    additional_relaxed_rows = additional_relaxed_rows or {}
+    assert not additional_relaxed_rows or (relaxed_row is not None and not discrete_relaxation)
     if relaxed_return_floors is not None:
         assert relaxed_row is not None and anonymous_row is None
         minimum_total, first_return, second_return = relaxed_return_floors
@@ -137,6 +140,7 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
     if visible_parity:
         assert relaxed_row is None or relaxed_row[0] % 8 == 1
         assert anonymous_row is None or anonymous_row[1] % 8 == 0
+        assert all(p % 8 == 1 for p in additional_relaxed_rows)
         odd_numerator, remainder = divmod(target.numerator, 2**(19 - len(fixed)))
         assert remainder == 0 and odd_numerator % 2 == target.denominator % 2 == 1
         target_odd_parity = odd_numerator * target.denominator % 4 == 3
@@ -151,14 +155,17 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
         prime, minimum_exponent = relaxed_row
         assert prime not in fixed
         ratio = ABUNDANCE(prime**minimum_exponent)
+        assert not additional_relaxed_rows.keys() & (fixed.keys() | {prime})
+        ratio *= prod(ABUNDANCE(p**e) for p, e in additional_relaxed_rows.items())
         if anonymous_row is not None:
             minimum_value, _ = anonymous_row
-            assert all(not eligible_anonymous_base(p) for p in supplied.keys() - fixed.keys() - {prime})
+            assert all(not eligible_anonymous_base(p) for p in
+                       (supplied.keys() - fixed.keys() - {prime}) | additional_relaxed_rows.keys())
             assert all(p**e < minimum_value or not eligible_anonymous_base(p)
                        for p, e in fixed.items())
             ratio *= ABUNDANCE(minimum_value)
         target /= ratio
-        fixed = fixed | {prime: float('inf')}
+        fixed = fixed | {p: float('inf') for p in additional_relaxed_rows.keys() | {prime}}
     visits = largest_limit = 0
 
     def visit(remaining, width, last, occupied, incoming, chosen, numerator_primes, denominator_primes,
@@ -166,11 +173,15 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
         nonlocal visits, largest_limit
         visits += 1
         missing_returns = (minimum_total - incoming[relaxed_row[0]] if relaxed_return_floors is not None else 0)
+        # A nonzero callback result requires one remaining visible row of at
+        # least that value. A nonzero result with no remaining row rejects.
+        extra_floor = (required_visible_floor(anonymous_prime, incoming, width)
+                       if required_visible_floor is not None else 0)
         missing_baseline = visible_one_mod_eight_floor is not None and not one_mod_eight_seen
         missing_parity = visible_parity and sum(value % 8 == 5 for value in chosen) % 2 != target_odd_parity
         if missing_baseline + missing_parity > width:
             return
-        if width == 0 and missing_returns > 0:
+        if width == 0 and (missing_returns > 0 or extra_floor):
             return
         if discrete_relaxation:
             upper = remaining * ratio
@@ -234,6 +245,8 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
             bound = max(ONE_SIMPLE['next_limit'](remaining, width, last, pattern)
                         for pattern in patterns if len(pattern) <= width)
             limit = min(limit, bound)
+        if extra_floor:
+            limit = min(limit, ONE_SIMPLE['next_limit'](remaining, width, last, (extra_floor,)))
         if limit <= last:
             return
         possible_recipients = (mandatory.keys() | occupied.keys()) - saturated

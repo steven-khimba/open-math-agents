@@ -48,15 +48,19 @@ def terminal_tail(w):
     return finite_tail + beyond_test_limit + 2 * (full - inside_cube)
 
 
-def mask_intervals(w, cap):
-    groups = ((3, 5, 19, 607, 19423), (7, 223), (7933,) if w == 15391 else (7933, 63463), (8191, 16381))
+def small_groups(w):
+    return ((3, 5, 19, 607, 19423), (7, 223), (7933,) if w == 15391 else (7933, 63463), (8191, 16381))
+
+
+def mask_intervals(w, cap, error=LAYER_ERROR):
+    groups = small_groups(w)
     intervals = []
     for mask in range(1 << len(groups)):
         selected = [group for index, group in enumerate(groups) if mask >> index & 1]
         known = prod(Fraction(p + 1, p) for group in selected for p in group)
         higher_paths = prod(Fraction(group[-1], group[-1] - 1) for group in selected)
-        without_tail = (1 + LAYER_ERROR) * known * higher_paths
-        intervals.append(((1 - LAYER_ERROR) * known, without_tail * cap, without_tail))
+        without_tail = (1 + error) * known * higher_paths
+        intervals.append(((1 - error) * known, without_tail * cap, without_tail))
     return intervals
 
 
@@ -93,7 +97,7 @@ def screen_mantissas(w, cap):
     return ordinary, initial
 
 
-def joint_layer_bounds(ordinary, initial, cap, max_layers):
+def joint_layer_bounds(ordinary, initial, cap, max_layers, fallback=UNTIL_CHARGE):
     free = ordinary[0]
     cap_count = 0
     if free:
@@ -111,7 +115,7 @@ def joint_layer_bounds(ordinary, initial, cap, max_layers):
             for index in range(start, len(free)):
                 cost, abundance = free[index]
                 if abundance <= capacity:
-                    best = max(best, UNTIL_CHARGE - cost + free_savings(remaining - 1, index, capacity / abundance))
+                    best = max(best, fallback - cost + free_savings(remaining - 1, index, capacity / abundance))
         return best
 
     @cache
@@ -123,20 +127,20 @@ def joint_layer_bounds(ordinary, initial, cap, max_layers):
                     continue
                 for cost, need in ordinary[mask]:
                     if need <= capacity:
-                        best = max(best, UNTIL_CHARGE - cost + ordinary_savings(
+                        best = max(best, fallback - cost + ordinary_savings(
                             remaining - 1, used | mask, mask + 1, capacity / need))
         return best
 
     def largest_saving(layers):
-        # If the initial layer costs at least 65, relax its group and tail requirements.
+        # If the initial layer reaches the fallback cost, relax its group and tail requirements.
         best = ordinary_savings(layers - 1, 0, 1, cap)
         for mask, choices in enumerate(initial):
             for cost, need in choices:
                 if need <= cap:
-                    best = max(best, UNTIL_CHARGE - cost + ordinary_savings(layers - 1, mask, 1, cap / need))
+                    best = max(best, fallback - cost + ordinary_savings(layers - 1, mask, 1, cap / need))
         return best
 
-    exact = tuple(UNTIL_CHARGE * layers - largest_saving(layers) for layers in range(1, max_layers + 1))
+    exact = tuple(fallback * layers - largest_saving(layers) for layers in range(1, max_layers + 1))
     # Saving layers use either one of at most four groups or one free-tail slot.
     defect = largest_saving(cap_count + 5)
     return exact, defect

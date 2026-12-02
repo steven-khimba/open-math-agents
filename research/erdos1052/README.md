@@ -1,5 +1,7 @@
 # Erdős 1052 research checkpoint
 
+For the paused research state and replay commands, see the [2 December handoff](handoff-2026-12-02-pause.md).
+
 These are partial results on the finiteness of unitary perfect numbers.
 The [problem remains open](https://lefttosolve.com/p/Erdos1052.erdos_1052).
 
@@ -31,6 +33,7 @@ The [2 December handoff](handoff-2026-12-02-general-transfer.md) records the str
 - In the six-candidate branch with exceptional prime 167,772,161, the [three-cut replay and order sieve](erdos1052-six-candidate-three-cuts.md) bound the transfer counts, force the exponent of 3967 to be at least 67, and narrow the simple-prime abundance to within \(2^{-798}\) of 2.
 - In the same branch, the [source-phase replay](erdos1052-six-candidate-source-phases.md) excludes binary-index divisors and raises the required exponent divisibilities at 17029 and 18121 to \(2^{17}\) and \(2^{22}\).
 - The [binary layer budget](erdos1052-six-candidate-layer-budget.md) makes every layer spend transfer in that branch and bounds their joint supply using disjoint small groups and a shared terminal tail.
+- The [repeated-layer budget](erdos1052-six-candidate-repeat-layer-budget.md) prices the outside deficits across all three repeated origins and combines them with the binary layer constraints.
 - The [forest bounds](erdos1052-terminal-prime-bounds.md#a-strict-abundance-gap-for-pure-forests) give a strict gap below 2 for the abundance of pure successor forests. Combined with the [full-ledger sieve](erdos1052-receiving-columns.md#repeated-primes-below-a-power-of-the-logarithm), this bounds the least repeated odd prime by $(\log(3+a))^C$ for an absolute $C$ and large dyadic exponent $a$. The preceding [rough-terminal sieve](erdos1052-rough-terminal-sieve.md) gave $\exp(O(\sqrt{\log a}))$. The sieve also gives a lower bound on the reciprocal mass of repeated bases below this scale. A [scale-dependent estimate](erdos1052-rough-terminal-sieve.md#sifting-at-the-scale-of-each-terminal) forces a fixed upper bound on the least repeated prime in any family of bounded reciprocal mass. In fact, the [even-exponent repeated bases alone](erdos1052-rough-terminal-sieve.md#the-reciprocal-mass-must-come-from-even-exponents) must carry a growing reciprocal sum if the least repeated prime escapes. The same obstruction holds for repeated exponents divisible by [any fixed power of two](erdos1052-rough-terminal-sieve.md#arbitrarily-high-divisibility-of-the-repeated-exponents).
 - The [sieve using incoming valuations](erdos1052-exponent-capacity-sieve.md) forces a growing reciprocal sum even among repeated primes whose exponents exceed a growing power of their bases. It also gives uniform abundance tails when such exponents have bounded reciprocal mass.
 - The [donor height bound](erdos1052-donor-height.md) adds a logarithmic factor to the required size of suppliers feeding a repeated prime. The [order-weighted valuation bound](erdos1052-two-adic-cut.md#where-the-valuation-from-a-large-exponent-can-go) shows where those repeated powers in turn must send their log valuation.
