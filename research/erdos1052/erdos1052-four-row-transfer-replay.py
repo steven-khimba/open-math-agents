@@ -119,6 +119,20 @@ def verify_binary_65341():
         print(f'Transfer 65341: {label} exponent search exhausted {states:,} states.')
 
 
+def composite_band(first, last):
+    hits = []
+    states = primes = 0
+    for transfer in range(first, last + 1, 2):
+        if FACTOR(transfer) == {transfer: 1}:
+            primes += 1  # The prime-transfer theorem covers these bands.
+            continue
+        rows, count = residuals(transfer, tighten=True)
+        states += count
+        if rows:
+            hits.append((transfer, rows))
+    return hits, states, primes
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Run without Python optimisation')
@@ -132,30 +146,17 @@ def main():
     assert tuple(hits) == EXPECTED, hits
     assert states == 544_420, states
 
-    extension = []
-    extension_states = 0
-    for transfer in range(4097, 32770, 2):
-        if FACTOR(transfer) == {transfer: 1}:
-            continue  # These primes are already covered by the prime-transfer theorem.
-        rows, count = residuals(transfer, tighten=True)
-        extension_states += count
-        if rows:
-            extension.append((transfer, rows))
+    extension, extension_states, _ = composite_band(4097, 32769)
     assert extension == [(7203, [(11, 27, 191, 16807)])], extension
     assert extension_states == 1_621_894, extension_states
 
-    final_band = []
-    final_states = final_primes = 0
-    for transfer in range(32771, 65538, 2):
-        if FACTOR(transfer) == {transfer: 1}:
-            final_primes += 1
-            continue
-        rows, count = residuals(transfer, tighten=True)
-        final_states += count
-        if rows:
-            final_band.append((transfer, rows))
-    assert final_band == [(65341, [(361, 8191, 16381, 32761)])], final_band
-    assert final_states == 812_929 and final_primes == 3_031
+    third_band, third_states, third_primes = composite_band(32771, 65537)
+    assert third_band == [(65341, [(361, 8191, 16381, 32761)])], third_band
+    assert third_states == 812_929 and third_primes == 3_031
+
+    final_band, final_states, final_primes = composite_band(65539, 131073)
+    assert not final_band, final_band
+    assert final_states == 1_728_915 and final_primes == 5_708
 
     residual = (79, 157, 313, 625)
     simple = HELPERS['binary_group'](18, 125, {5, 79, 157, 313})
@@ -166,7 +167,8 @@ def main():
     assert (2**18 + 1) * prod(row + 1 for row in odd_rows) == 2 * n
     print(f'{len(hits)} four-row ledgers at D<=4095 in {states:,} states')
     print(f'Only D=7203 adds a ledger through 32769 among composite transfers ({extension_states:,} states)')
-    print(f'Only D=65341 adds a ledger through 65537 among composite transfers ({final_states:,} states)')
+    print(f'Only D=65341 adds a ledger through 65537 among composite transfers ({third_states:,} states)')
+    print(f'No additional ledgers through 131073 among composite transfers ({final_states:,} states)')
     print('Wall ledger and complete seed verified')
     verify_binary_65341()
 
