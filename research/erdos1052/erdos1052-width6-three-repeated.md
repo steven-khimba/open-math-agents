@@ -100,4 +100,38 @@ $$ 0<m\le \frac{s+1}{2^d r}+O(2^d/p)\le \frac12+o(1), $$
 
 where $2^d\le T^{O(1)}$ and $d\ge1$. This contradicts integrality and excludes the odd least growing repeated exponent.
 
-The remaining cases have zero or one high repeated row and an even exponent at the least growing repeated base. When there is no high repeated row, the growing simple row must have unbounded cost because otherwise the total residual cost bounds transfer. Its repeated supplier then has odd exponent. These restrictions leave width six open. The arguments above use ordinary mathematics and are not formalised in Lean here.
+## The high repeated row cannot supply only the simple row
+
+Suppose the unique high repeated row $h^e$ supplies $s$ as its only growing recipient. The least-base result gives at least one even exponent among the other repeated rows. Both other exponents cannot be even, because neither would supply the high base $h\equiv3\pmod4$ and the contracted graph is strongly connected. Thus write $a^g$ for the even row and $q^f$ for the odd low row. The odd low row supplies both $a$ and $h$, because it needs two growing recipients and cannot supply $s$. The even row cannot supply $h$ or $s$, so it only supplies $q$. Its successor also cannot contain 3. Thus
+
+$$ a^g+1=2q^j,\qquad q^f+1=2F_q a^v h^w,\qquad j,v,w\ge1. $$
+
+The odd singleton result gives $h+1$ supported on $2,3$, and $s=(h^e+1)/(2^{v_2(h^e+1)}F_h)\gg h^2$. Replace $h$ by $h+1$ in the form in (1). All four physical rows exceed $\exp(T^\epsilon)$ eventually by (1) at each repeated base and the bound on $s$. Consequently the form on $2,3$ is exponentially small in $T^\epsilon$, up to a polynomial factor in $T$, and must vanish by Matveev. Therefore
+
+$$ \Delta\log(1+1/h)=\sum_x u_{h,x}\log(1+1/x). $$
+
+The repeated rows $h^e$ and $q^f$ have sizes at least $h^3$ and $2ah-1$ respectively, and $s\gg h^2$. Their total weighted contribution is $o(1/h)$ because $a,h>\exp(T^\epsilon)$ and the coefficients grow polynomially in $T$. The remaining term gives $h/T^{O(1)}\le a^g\le hT^{O(1)}$.
+
+The base $a$ cannot divide $q+1$, since reducing $a^g+1=2q^j$ modulo $a$ would give $1\equiv 2(-1)^j\pmod a$, impossible for growing $a$. Because $f$ is odd, $q+1$ divides $q^f+1$. Its odd part grows since $q$ is low, so $q+1=2\cdot3^k h^u$ for a fixed $k$ and $u\ge1$. In particular $q>h$ eventually. If $j\ge2$, then $q^2\le(a^g+1)/2\ll hT^{O(1)}$, which implies $q<h$ eventually. It follows that $j=1$. The upper bound on $a^g$ now gives $q\ll hT^{O(1)}$, so $u=1$.
+
+The resulting equation is $a^g+B=4\cdot3^k(h+1)$ with $B=3+4\cdot3^k>0$ fixed. Set $y=a^{g/2}$ and work in $\mathbf Q(\sqrt{-B})$. The algebraic integers $y+\sqrt{-B}$ and $-y+\sqrt{-B}$ have product $-(y^2+B)$, supported over 2 and 3. Dividing both by $2\sqrt{-B}$ gives two units outside a fixed set of places whose sum is one. The [Evertse–Schlickewei–Schmidt unit equation theorem](https://annals.math.princeton.edu/2002/155-3/p04) gives finitely many pairs, hence finitely many $y$, contradicting the growth of $a$.
+
+## A terminal simple row dividing the successor of its supplier's base
+
+Suppose all three repeated rows are low. Then $s$ has unbounded cost, and its supplier $a^e$ has odd exponent. Assume $s$ supplies no growing base, $s\mid a+1$, and $a^e$ has exactly one other growing recipient $q$. Write $b^g$ for the third repeated row. Under these assumptions the exponents at $q,b$ are both even, and the only repeated supply edges are $a\to q$, $q\to a$, $q\to b$, and $b\to q$.
+
+A primitive divisor of $a^{2e}-1$ must be $q$, since $s\mid a+1$ and the only fixed odd prime is 3. Thus $q\nmid a+1$ and $a+1=2\cdot3^k s$. The same primitive-divisor argument for the divisors of $e$ makes $e$ prime. The quotient $(a^e+1)/(a+1)$ has growing prime support $q$ alone. Hence the physical row at $q$ is $\gg a^{e-1}$, since it receives the entire power of $q$ in that quotient.
+
+Write $s+1=2^d3^l$ and $B=1+2\cdot3^k$. Then $a+B=2\cdot3^k(s+1)$ is supported on $2,3$. In (1) at $a$, shift from $a$ to $a+B$. All four physical rows exceed $\exp(T^\epsilon)$ eventually by the repeated-base bounds and $s\asymp a$, so the resulting form on $2,3$ vanishes by Matveev. The valuation at 2 gives $b_a=\Delta(d+1)$, where $b_a$ is the coefficient in (1). The group at $a$ alone contributes $u_s(d+1)$ to $b_a$ and the two other groups have positive contributions, so $u_s<\Delta$. Using
+
+$$ \log((a+B)/a)=\log(1+1/s)+\log(1+1/a) $$
+
+in the exact shifted identity shows that the three repeated-row logarithms in (1) supply at least $\Delta\log(1+1/a)$. The terms at $a^e$ and at the row on $q$ are $O(T^3/a^2)$. It follows that $b^g\ll aT^3$.
+
+If $b$ supplies both $a$ and $q$, then $b^g\ge2aq-1$, contrary to this bound. If it only supplies $a$, it has even exponent since an odd low row needs two recipients. Its equation would be $b^g+1=2a^j$ with $j\ge1$, so $j=1$ by the bound. Then $b^g+3+4\cdot3^k=4\cdot3^k(s+1)$ is a square plus a fixed constant supported on $2,3$, excluded by the preceding unit equation argument. Thus $b$ only supplies $q$, is even, and obeys $b^g+1=2q^j$. Strong connectivity then forces $q$ to supply both $a$ and $b$.
+
+If $q$ had odd exponent, its low cost and $b\nmid q+1$ would give $q+1=2\cdot3^{j_0} a^u$ with fixed $j_0\ge0$ and $u\ge1$. Here $b\nmid q+1$ follows by reducing $b^g+1=2q^j$ modulo $b$, which would otherwise give $1\equiv 2(-1)^j\pmod b$. Since $q\ll aT^3$ we have $u=1$, and hence $q>a$, so also $j=1$. The resulting $b^g+3=4\cdot3^{j_0}a$ would give $b^g+3+4\cdot3^{j_0}B=4\cdot3^{j_0}(a+B)$, another impossible square plus a fixed constant. This proves that $q$ is even.
+
+There is a further restriction on the exterior product in this topology. The even rows send no factor 3. The valuation of $a^e+1$ at 3 is $k+\eta$ with $\eta\in\{0,1\}$, by lifting the exponent and primality of $e$. Here $\eta=1$ implies $e=3$ and $k\ge1$. The 3-adic valuation of the shifted identity gives $u_s(k+l+\eta)=\Delta(k+l)$. Since $u_s<\Delta$, it follows that either $k=l=\eta=0$ or $e=3$, $k\ge1$ and $\eta=1$. The second alternative sends at least two copies of 3 out of the growing part. It cannot occur at the anchor $(9,5)$, where the return from 5 has already supplied one of the two copies needed at 3.
+
+The surviving cases have zero or one high repeated row and an even exponent at the least growing repeated base. These restrictions leave width six open. The arguments above use ordinary mathematics and are not formalised in Lean here.

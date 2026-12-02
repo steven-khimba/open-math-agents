@@ -116,3 +116,32 @@ Also $d+2=O(T)<p$ eventually. Writing $h=\operatorname{ord}_p(2)\mid d+2$, odd-p
 ## Bounded $e$ is impossible with one return
 
 If $e$ were bounded, pass to a subsequence with $e,v$ fixed. For $v\ge2$, both grandchildren are $\gg p^2$ by $s+1=2^cp^v$ and $t=(kp^v-3)/4$. For $v=1$, the descent gives $c\gg_e\log p$, so $s\gg p^{1+\delta_e}$ for some fixed $\delta_e>0$. Also $c\le\log_2p+O_e(1)$ by the preceding cost identity, and $4st=p^e+3$ yields $t\gg_e p^{e-2}$. Here $e\ge4$. Thus in either case the least physical group row is at least $p^{1+\delta}$ for some fixed $\delta>0$ and all sufficiently large $p$. The growing group is closed under odd transfer and has just one repeated base. The rational dyadic coefficient $(c+d+2)/(e-v)$ has bounded reduced denominator. The [restricted-denominator approximation at one base](erdos1052-bounded-denominator-finiteness.md#a-dyadic-approximation-at-one-base) rules this out. It follows that $e=2^a\to\infty$ in any surviving one-return family, and that $c\ge a$ tends to infinity too. The argument leaves unbounded $e$ with indirect binary supply open.
+
+## Exact return multiplicity and the cofactor at the first binary order
+
+In the one-return case put $h=\operatorname{ord}_p(2)$ and $K=(2^h-1)/p^v$. Then, along any surviving family,
+$$
+v=v_p(2^{p-1}-1),\qquad
+v\ll\log(2e),\qquad
+\log(2K)\gg \frac{v\log p}{\log(2e)}.
+$$
+In particular the odd cofactor already grows at the first exponent $h$ with $2^h\equiv1\pmod p$. This also excludes a growing family of Mersenne primes $p$ as returning bases.
+
+First, the identities $k=2^{c+2}t-p^{e-v}$ and $p^v k=4t+3$ give
+$$s k=p^{e-v}+3\cdot2^c.$$
+Reducing modulo $p$ gives $k\equiv-3\cdot2^c\pmod p$. Thus $p\nmid k$ and $v=v_p(2^{d+2}-1)$. Since $h\mid d+2<p$ and $h\mid p-1$, LTE gives the first equality and shows $K$ is an odd positive integer coprime to $p$.
+
+Write $C=c+d+2$ and $D=e-v$. The rows $s,t$ are at least $(p^v-3)/4$, and $q,p^e$ are larger than this lower bound as well. Thus $0<\log A=C\log2-D\log p\ll p^{-v}$. With $p$ last in [Matveev's weighted coefficient bound](erdos1052-terminal-component-determinant.md), the parameter $\max(1,D,C\log2/\log p)$ is $O(e)$. The bound on this nonzero form gives $v\log p\ll\log p\log(2e)$.
+
+Now put $W=Kp^v=2^h-1$ and form
+$$\Lambda=v\log A-D\log(1+1/W)=(vC-Dh)\log2+D\log K.$$
+We have $|\Lambda|\ll e/p^v$. If $K>1$, its oddness shows that $\Lambda\ne0$. Taking $K$ last in Matveev gives weighted parameter $O(e)$ because $|vC-Dh|\log2\le D\log K+1$ for large $p$. Hence $-\log|\Lambda|\ll\log(2K)\log(2e)$. Since $e$ is polylogarithmic in $p$, comparison gives the claimed cofactor bound.
+
+If $K=1$, then $p^v+1=2^h$ forces $v=1$. An even $v$ gives $p^v+1\equiv2\pmod8$, and for odd $v>1$ the quotient $(p^v+1)/(p+1)$ is an odd integer greater than one. With $v=1$ the quantity $\Lambda$ is an integer multiple of $\log2$. But $0<\log A\ll1/p$ and $D\log(1+1/p)\sim D/p$ with $D\to\infty$. Hence $-\log2<\Lambda<0$ eventually, a contradiction.
+
+One more size bound follows by removing the returning row. Since $v\ll\log(2e)$ and $c\ll a+\log p$, we have $\log s\ll (v+1)\log p=o(e\log p)$. Therefore $4st=p^e+3$ implies $\log t\sim e\log p$. The remaining positive log-abundance is
+$$
+0<(d+2)\log2+\log s-e\log p
+=\log(1+1/t)+\log(1+1/q)+\log(1+p^{-e})\ll1/t.
+$$
+With $p$ last the coefficient parameter is $O(e)$, so Matveev gives $\log t\ll(\log s)(\log p)\log(2e)$. Thus $e\ll (v+1)\log p\log(2e)\ll\log p(\log\log p)^2$. These bounds still allow unbounded $p,e$.

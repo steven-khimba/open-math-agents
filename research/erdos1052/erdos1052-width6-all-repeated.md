@@ -102,7 +102,7 @@ $$
 $$
 The cubic coefficient exceeds $1/3$ by at least the reciprocal of a fixed power of $\log z$, since $\lambda<1$ and $\lambda=u_x/\Delta$ has a denominator bounded by such a power. If $B>0$, the full recipient contributes $Bz^{-2}+Bz^{-3}+O(z^{-4})$. If $B=0$, all other terms contribute positively and can be dropped for this comparison. In either case the normalised sum exceeds $\log(1+1/z)$, contradicting $L=0$.
 
-Consequently one donor supplies the full exponent at $z$, and $z$ sends to both non-donors. If $z+1$ has a growing prime factor, exactly one of the two non-donors divides it, since the other must supply a primitive prime at order $2g$. Each divisor $d>1$ of $g$ needs a primitive prime at order $2d$ by Bang–Zsigmondy. Neither 3 nor the baseline factor of $z+1$ can be such a prime. Thus $g$ is prime in this branch. If instead $z+1$ has fixed prime support, the remaining case has $g=3$ and $L=0$.
+Consequently one donor supplies the full exponent at $z$, and $z$ sends to both non-donors. If $z+1$ has a growing prime factor, exactly one of the two non-donors divides it, since the other must be a primitive prime at order $2g$. Each divisor $d>1$ of $g$ needs a primitive prime at order $2d$ by Bang–Zsigmondy. Neither 3 nor the baseline factor of $z+1$ can be such a prime. Thus $g$ is prime in this branch. If instead $z+1$ has fixed prime support, the remaining case has $g=3$ and $L=0$.
 
 ### Excluding the smooth cubic
 
@@ -116,7 +116,7 @@ The two receiving bases divide $z^2-z+1\equiv3\pmod4$, so at least one is $3\bmo
 
 The smooth cubic therefore requires two receiving bases of opposite residue classes modulo four, with the $3\bmod4$ recipient having even exponent.
 
-The donor must also send to both receiving bases. Suppose it sends only to $z$ and one other base $s$, and call the other recipient of $z$ by $r$. The odd part of $q+1$ can contain at most one of $s,z$, since the top primitive prime needs a recipient outside that baseline. It must contain at least one, since $F_q=1$ and the cost is one. If $q+1=2s^j$, then $z$ is the only possible primitive prime at every order $2d$ for each divisor $d>1$ of the exponent $\ell$ at $q$. Thus $\ell$ is prime. Lifting the exponent gives
+The donor is low with odd exponent, so it needs a growing recipient other than $z$ by the sole-recipient argument. We show that it must send to both receiving bases. Suppose it sends only to $z$ and one other base $s$, and call the other recipient of $z$ by $r$. The odd part of $q+1$ can contain at most one of $s,z$, since the top primitive prime needs a recipient outside that baseline. It must contain at least one, since $F_q=1$ and the cost is one. If $q+1=2s^j$, then $z$ is the only possible primitive prime at every order $2d$ for each divisor $d>1$ of the exponent $\ell$ at $q$. Thus $\ell$ is prime. Lifting the exponent gives
 $$
 \frac{q^\ell+1}{q+1}=s^{v_s(\ell)} z^3.
 $$
