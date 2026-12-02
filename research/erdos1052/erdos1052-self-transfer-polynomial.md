@@ -220,6 +220,15 @@ in its own group must tend to infinity. An upper bound
 on that number would already rule out unbounded exponent
 at that origin.
 
+The same expansion bounds the binary exponent when the
+binary group has at most \(N_0\) simple rows, fixed repeated
+support and a nontrivial direct transfer \(A_0\mid 2^a+1\).
+Every monomial is divisible by the odd integer \(A_0>1\).
+A minimal vanishing subsum containing \(-2^a\) must also
+contain \(-1\), since otherwise \(A_0\mid2^a\). The same
+signed S-unit argument now has \(2^a\) among its term
+magnitudes, so \(a\) is bounded without a dyadic cost cap.
+
 ## Cost above the first return on each branch
 
 Use the notation of the whole simple forest of \(p^E\).
