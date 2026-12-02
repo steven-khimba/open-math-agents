@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay capacity profiles and pure-cycle residues with exact integers."""
+"""Replay capacity profiles, pure-cycle residues and size cuts."""
 
 from fractions import Fraction
 from itertools import accumulate, combinations
@@ -90,8 +90,46 @@ def check_cycle(groups, expected_input, expected_profile, expected_least):
     print(f"Origins {origins}: retained bottlenecks {expected_profile}, least signed representative {least}")
 
 
+def check_size_cuts(powers, expected):
+    rows = {p**e: (p, e) for p, e in powers}
+    assert len({p for p, _ in powers}) == len(rows) == len(powers)
+    external = {}
+    for row, (base, exponent) in rows.items():
+        supplied = prod(receiving_factor(source + 1, base) for source in rows)
+        external[row], remainder = divmod(row, supplied)
+        assert remainder == 0
+        if exponent == 1:
+            assert external[row] == 1
+    spans = [max((Fraction(target, source) for target, (base, exponent) in rows.items()
+                  if target > source and exponent > 1 and (source + 1) % base == 0), default=Fraction(1))
+             for source in rows]
+    ascending = sum(span > 1 for span in spans)
+    for cutoff in sorted(rows):
+        tail = [row for row in rows if row >= cutoff]
+        cross = prod(receiving_factor(source + 1, rows[target][0])
+                     for target in tail for source in rows if source < cutoff)
+        incoming = prod(external[row] for row in tail) * cross
+        abundance_numerator = incoming * Fraction(prod(row + 1 for row in tail), prod(tail))
+        assert abundance_numerator.denominator == 1
+        modulus = prod((row + 1) & -(row + 1) for row in tail)
+        assert abundance_numerator % modulus == 0
+        delta = (-incoming) % modulus
+        assert delta > 0 and abundance_numerator - incoming >= delta
+        assert cutoff * delta < len(tail) * (incoming + delta)
+        if cutoff in expected:
+            assert cross == expected[cutoff]
+    coarse_base = 2 * len(rows) * prod(external.values())
+    assert max(rows) < coarse_base ** (2**ascending)
+    assert max(rows) <= (coarse_base * prod(spans)) ** 2
+    print(f"Rows {tuple(sorted(rows))}: size cuts checked, {ascending} ascending suppliers")
+
+
 if __name__ == "__main__":
     check_cycle(((25, 7, {25: (13,), 13: ()}), (49, 5, {49: ()})), 7, [1, 1, 7], 1)
     check_cycle(((3**9, 19, {3**9: (7, 37), 7: (), 37: ()}),
                  (19**4, 3, {19**4: (17, 3833), 17: (), 3833: (71,), 71: ()})),
                 3249, [1, 1, 19, 27, 243, 361], 7)
+    check_size_cuts(((5, 2), (7, 2), (13, 1)), {25: 7, 49: 7})
+    check_size_cuts(((3, 9), (19, 4), (7, 1), (17, 1), (37, 1), (71, 1), (3833, 1)),
+                    {3**9: 3**7 * 19, 19**4: 19**2})
+    check_size_cuts(((5, 4), (79, 1), (157, 1), (313, 1)), {625: 5})
