@@ -219,3 +219,9 @@ The residual has abundance \(128/125\) and total cost seven. The binary forest h
 ## The residual at \(T=625,\ a=22\)
 
 The binary phase argument already leaves only \(a=22\). The exact closure of \(2^{22}+1=5\cdot397\cdot2113\) has simple rows \(397,199,2113,7,151,19\), and the seed and successors supply four copies of 5. The residual must have abundance \(1024/625\) and total cost ten. Its rows and successors cannot contain those six binary simple primes. One row would have value \(625/399\), which is not an integer. The ordered residual search checks widths two through ten in \(1,2,2,5,9,11,14,11,4\) states, respectively, and finds no tuple. Thus transfer 625 is impossible.
+
+## Complete exclusion at transfer 3125
+
+The [split-layer argument](erdos1052-three-five-split-layer-prices.md#the-allocation-test) rules out \(v_2(a)=1\) at transfer \(5^5\). In every other phase the binary forest supplies simple 3. For odd \(a\) the seed supplies it directly. For \(s=v_2(a)\ge2\), the Fermat divisor \(2^{2^s}+1\) is 2 modulo 3 and is coprime to 5. One of its simple prime factors is 2 modulo 3, and its successor supplies 3.
+
+The residual abundance must be \(4096/3125\), with total dyadic cost twelve and a power of 5 at least \(5^5\). No residual row or successor can use the filled simple valuation at 3. One row would require the nonintegral prime-power value \(3125/971\). For widths two through twelve, the [exact ordered enumeration](erdos1052-four-row-transfer-replay.py) visits 1, 2, 3, 8, 36, 378, 1,362, 10,479, 454, 21 and 10 states and finds no tuple. This completes the exclusion of \(5^5\) without bounding the numbers of binary roots, forks or terminals.

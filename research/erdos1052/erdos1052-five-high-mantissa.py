@@ -10,22 +10,109 @@ from subprocess import run
 
 DIRECTORY = Path(__file__).parent
 UPPER = Fraction(3, 2)
+ODD_INDEX_FLOOR = 1500
 PREFIX = frozenset((7, 13, 19, 31, 37, 61, 73, 79, 103, 127, 157, 199))
 OCCUPIED = {7: 13, 13: 103, 19: 37, 37: 73, 31: 61, 79: 157}
 BLOCKS = ((7, 13, 103), (19, 37, 73), (31, 61), (79, 157, 313),
           (127,), (199, 397), (499,))
 ODD_SEED_PATHS = {
-    7: (43, 11),
-    13: (2731, 683),
-    19: (174763, 43691),
-    31: (715827883, 59),
-    37: (25781083, 920753),
-    43: (2932031007403, 83),
-    61: (768614336404564651, 2833, 109, 11),
-    67: (7327657, 281833, 41),
-    73: (1753, 877, 439, 11),
-    79: (201487636602438195784363, 43, 11),
-    97: (971,),
+    199: (267823007376498379256993682056860433753700498963798805883563, 197002597249, 43, 11),
+    211: (4643,),
+    223: (219256122131,),
+    229: (18754643,),
+    241: (2411,),
+    271: (1627, 11),
+    277: (25792643401363, 113),
+    283: (1699, 17),
+    307: (1249678499,),
+    313: ((2**313 + 1) // 3, 64067),
+    331: (5297,),
+    337: (21569,),
+    349: (131282633,),
+    367: (2203, 29),
+    373: (60427, 15107),
+    379: (15012732261073, 47),
+    397: (13499,),
+    409: (176596029450915408652219208387,),
+    421: (4211,),
+    433: (2837017, 71),
+    439: (3740281, 20551, 367, 23),
+    457: (6885357560205319573060633896800918448254904729193, 1451),
+    463: (2356759188941953, 1178379594470977, 3752801256277, 41),
+    487: (227020551154913939039124941009,),
+    499: (163673,),
+    523: (36667531, 11),
+    541: (86561,),
+    547: (1533926272849, 150517, 17),
+    571: (9137,),
+    577: (75011,),
+    601: (9293424294571360217,),
+    607: (115331,),
+    613: (6288254243965628477636023561015424303471232712386461634292714267317577, 531343, 11),
+    619: (1257388159910804265763446600825278256318012249697661907431303034629811311740864601663325811, 23),
+    631: (8309009,),
+    643: (1081756861144651, 11),
+    661: (206233, 14731, 29),
+    673: (1330725593,),
+    691: (4668478921, 83),
+    709: (340321, 263),
+    727: (11633,),
+    733: (396485324677401403, 4797953),
+    739: (int('288534865660447167909164404407283520257203518493429633640189248928053859330390037119187966'
+              '86235529452064890963892721977418465424189886004146566303318012830021642207860784345884513482497'),
+          4788307, 41),
+    751: (274867, 11),
+    757: (417817067,),
+    769: (36913, 18457, 11),
+    787: (942827,),
+    811: (7102927740195899,),
+    823: (316033, 158017, 11287, 17),
+    829: (131147801,),
+    853: (2465171,),
+    859: (4045891, 2027),
+    877: (29819,),
+    883: (294923,),
+    907: (292694927386576695497498001026561,),
+    919: (14968673,),
+    937: (1431737,),
+    967: (440953, 47),
+    991: (3060209,),
+    997: (614153,),
+    1009: (962587, 11),
+    1021: (10211,),
+    1033: (24651922299337, 586153, 89),
+    1039: (155851, 47),
+    1051: (26015176530521,),
+    1063: (114584129081,),
+    1069: (7681945177, 7573, 541, 271, 17),
+    1087: (121398914459,),
+    1093: (306041,),
+    1117: (70533063399945787, 1619),
+    1123: (26664334916566271989490176818526188623612993733773073764132624439822811,),
+    1129: (5297035427,),
+    1153: (27673, 101),
+    1171: (25763,),
+    1201: (1924003, 481001),
+    1213: (1809697712203883,),
+    1231: (5680156935617,),
+    1237: (19793,),
+    1249: (42467,),
+    1279: (706009, 17),
+    1291: (28403,),
+    1297: (155752053019, 1973),
+    1303: (53204563686868873577,),
+    1321: (102725010187, 6007, 751, 47),
+    1327: (7963, 11),
+    1381: (14147533469161, 7073766734581, 709, 71),
+    1399: (33577, 163, 41),
+    1423: (112804057, 113),
+    1429: (1548733385688649, 6113),
+    1447: (1238047460871066723939449,),
+    1453: (52447489, 3347),
+    1459: (3538966647017366178930789720372963502043,),
+    1471: (87238974742151728369, 47),
+    1483: (31994243,),
+    1489: (12344417513,),
 }
 
 # Each seed prime is coefficient * 2**power + 1 in the Fermat Search catalogue.
@@ -127,7 +214,7 @@ def verify_forced_forest():
         center = 3 * mantissa / 4
         assert center / (1 + Fraction(1, 1 << 16)) > lower
         assert center / ((1 + Fraction(1, 1 << 64)) * (1 + Fraction(1, root_floor))) > lower
-    return data[4:]
+    return data[3:]
 
 
 def verify_fermat_paths():
@@ -195,22 +282,74 @@ def one_charge_terminal_bound(cutoff, remaining):
     return bound
 
 
-def verify_odd_layer_budget(next_rows, root_tail):
-    admissible = [q for q in range(7, 103, 6) if all(q % d for d in range(2, isqrt(q) + 1))]
+def exclude_charged_extensions(start, lower, upper, terminal_bound, next_rows, root_tail, omitted=()):
+    pending = [start]
+    visited = 0
+    while pending:
+        last, abundance, roots, remaining = pending.pop()
+        visited += 1
+        assert abundance < lower, (last, abundance, roots, remaining)
+        candidates = extension_rows(last, abundance, roots, lower, upper,
+                                    lambda limit: terminal_bound(limit, remaining), next_rows, root_tail)
+        for p, children, _ in candidates:
+            spent = charge(p)
+            new_abundance = abundance * Fraction(p + 1, p)
+            if p not in omitted and spent <= remaining and new_abundance < upper:
+                new_roots = tuple(sorted((set(roots) - set(children)) | {p}))
+                pending.append((p, new_abundance, new_roots, remaining - spent))
+    return visited
+
+
+def verify_odd_seed_paths():
+    prior = run_path(str(DIRECTORY / 'erdos1052-low-three-five-binary-phases.py'))
+    prior['verify_odd_five']()
+    admissible = [q for q in range(199, ODD_INDEX_FLOOR, 6) if prior['prime'](q)]
     assert list(ODD_SEED_PATHS) == admissible
     verify_primes(p for path in ODD_SEED_PATHS.values() for p in path)
     for q, path in ODD_SEED_PATHS.items():
         assert all(p > 5 for p in path)
-        assert pow(2, q, path[0]) == path[0] - 1 and path[-1] % 3 == 2
+        assert pow(2, q, path[0]) == path[0] - 1
         assert all((p + 1) % child == 0 for p, child in zip(path, path[1:]))
-    print('Every prime factor of an odd binary exponent is at least 103.')
+        last = path[-1]
+        part = (last + 1) // 5**charge(last)
+        part //= part & -part
+        assert last % 3 == 2 or part % 3 == 2
+    print(f'No prime below {ODD_INDEX_FLOOR} can divide an odd binary exponent with transfer supported on 5.')
 
+
+def possible_layer_scales(lo, hi, transfer):
+    scale = Fraction(5**transfer)
+    while scale * lo >= UPPER:
+        scale /= 2
+    scales = []
+    while scale * hi >= 1:
+        scales.append(scale)
+        scale /= 2
+    return scales
+
+
+def verify_odd_layer_budget(terminal_tail, next_rows, root_tail):
     assert frozenset(p for block in BLOCKS for p in block) == PREFIX | {313, 397, 499}
     assert all((p + 1) % child == 0 for block in BLOCKS for child, p in zip(block, block[1:]))
     error = Fraction(1, 1 << 102)
     positive = (Fraction(2, 3), Fraction(2, 3) / (1 - error))
     negative = (Fraction(3, 2) * (1 - error), UPPER)
     nonsquarefree = (1 - error, 1 / (1 - error))
+    assert [possible_layer_scales(*positive, h) for h in range(1, 5)] == [[], [Fraction(25, 16)], [Fraction(125, 64)], []]
+    assert [possible_layer_scales(*negative, h) for h in range(1, 5)] == [[], [Fraction(25, 32)], [Fraction(125, 128)], []]
+    assert [possible_layer_scales(*nonsquarefree, h) for h in range(1, 4)] == [[Fraction(5, 4)], [], []]
+
+    # The other global small prices are covered by the gaps in the low-transfer replay.
+    centre = Fraction(25, 24)
+    assert centre / (1 - error) < centre + Fraction(1, 1 << 60)
+    assert exclude_charged_extensions(
+        (3, Fraction(1), (), 2), centre, centre + Fraction(1, 1 << 60),
+        lambda cutoff, _: terminal_tail(cutoff, True), next_rows, root_tail,
+    ) == 1525
+    assert Fraction(375, 256) * error < Fraction(1, 1 << 50)
+    assert Fraction(75, 64) * error < Fraction(1, 1 << 40)
+    assert Fraction(5, 4) * error / (1 - error) < Fraction(1, 1 << 40)
+
     assert [block_assignments(*positive, h) for h in range(1, 5)] == [[]] * 4
     assert [block_assignments(*negative, h) for h in range(1, 5)] == [[], [], [(15, Fraction(125, 128))], []]
     assert [block_assignments(*nonsquarefree, h) for h in range(1, 7)] == [[(1, Fraction(5, 4))]] + [[]] * 5
@@ -227,21 +366,9 @@ def verify_odd_layer_budget(next_rows, root_tail):
     assert sum(charge(p) for block in BLOCKS[:4] for p in block) == 2
     upper = Fraction(375, 256)
     lower = upper * (1 - error)
-    pending = [(313, weight, available, 1)]
-    visited = 0
-    while pending:
-        last, abundance, roots, remaining = pending.pop()
-        visited += 1
-        assert abundance < lower, (last, abundance, roots, remaining)
-        candidates = extension_rows(last, abundance, roots, lower, upper,
-                                    lambda limit: one_charge_terminal_bound(limit, remaining), next_rows, root_tail)
-        for p, children, _ in candidates:
-            spent = charge(p)
-            new_abundance = abundance * Fraction(p + 1, p)
-            if p not in (397, 499) and spent <= remaining and new_abundance < upper:
-                new_roots = tuple(sorted((set(roots) - set(children)) | {p}))
-                pending.append((p, new_abundance, new_roots, remaining - spent))
-    assert visited == 12316
+    assert exclude_charged_extensions(
+        (313, weight, available, 1), lower, upper, one_charge_terminal_bound, next_rows, root_tail, omitted=(397, 499),
+    ) == 12316
     print('Every noninitial squarefree layer spends at least 5, and every nonsquarefree layer at least 7.')
 
 
@@ -281,7 +408,8 @@ def verify_abundance_example():
 if __name__ == '__main__':
     if not __debug__:
         raise RuntimeError('Run without Python optimization.')
-    rows, tail = verify_forced_forest()
+    terminal, rows, tail = verify_forced_forest()
     verify_fermat_paths()
-    verify_odd_layer_budget(rows, tail)
+    verify_odd_seed_paths()
+    verify_odd_layer_budget(terminal, rows, tail)
     verify_abundance_example()

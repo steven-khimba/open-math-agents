@@ -141,6 +141,13 @@ def verify_six_twenty_five(directory, split):
     print('Transfer 625 has no residual completion at a=22.')
 
 
+def verify_fifth_power_of_five(directory):
+    # The split-layer check has already excluded a = 2m with m odd.
+    # In every other phase the binary forest fills the simple valuation at 3.
+    verify_residual_widths(directory, 5**5, (3,), (1, 2, 3, 8, 36, 378, 1362, 10479, 454, 21, 10), [])
+    print('Transfer 3125 is impossible in every phase.')
+
+
 def verify_twenty_five_and_wall(directory, split, complete):
     helpers = run_path(str(directory / 'erdos1052-pure-forest-gap.py'))
     verify_gap = run_path(str(directory / 'erdos1052-semiprime-three-intervals.py'))['verify_gap']
@@ -332,5 +339,6 @@ if __name__ == '__main__':
     verify_three(directory)
     verify_global_five(split)
     verify_six_twenty_five(directory, split)
+    verify_fifth_power_of_five(directory)
     verify_twenty_seven(directory, args.deep)
     verify_twenty_five_and_wall(directory, split, args.complete_five)

@@ -159,6 +159,36 @@ primes congruent to \(3\bmod8\) is
 \]
 The nonsquarefree layers \(c=3^j\) just proved supply the last term.
 
+### A transfer budget for all odd binary exponents
+
+Let \(a>1\) be odd and write \(D=D_0D_1\), where \(D_0\) is the part of \(2^a+1\) supported on repeated primes and \(D_1\) comes from simple rows in the binary forest. Use \(\Omega_{-}\) and \(\omega_{-}\) to count prime factors congruent to 2 modulo 3 with and without multiplicity. For a residue \(j\) modulo 24, use \(\Omega_j\) and \(\omega_j\) for the corresponding counts. Then
+
+\[
+ 2^{\omega(a)}-1-\mathbf1_{3\mid a}+\Omega_-(a)
+ \;\le\; \Omega_-(D)+v_3(D_1)+\Omega_{19}(D_0)
+ +\min\{\omega_-(a),\,\omega_{11}(D_0)+v_3(D_1)\}.
+\]
+
+**One unit per squarefree layer.** For every squarefree \(d\mid a\) other than 1 and 3, the layer \(F_d=\Phi_{2d}(2)=\Phi_d(-2)\) is 3 modulo 8, by the Möbius product. Its factors are 1 or 3 modulo 8, since a seed prime has order for 2 with dyadic valuation one. The layer has no 3, since \(\Phi_d(-2)\equiv\Phi_d(1)\pmod3\) and \(\Phi_d(1)\) is 1 unless \(d\) is a prime power, when it is the underlying prime. Choose a factor \(p\equiv3\pmod8\). If repeated, it gives a direct unit at a prime congruent to 11 or 19 modulo 24. If simple and \(p\equiv2\pmod3\), it supplies 3. This 3 must be repeated, since the initial seed already supplies it. If simple and \(p\equiv1\pmod3\), then \((p+1)/4\equiv2\pmod3\). Some prime child is 2 modulo 3. A repeated child gives an indirect unit at that child. A simple child supplies repeated 3. Each unit belongs to the layer, which includes the descendants of its simple seed primes.
+
+**One unit per negative prime-power layer.** If \(\ell\equiv2\pmod3\) is prime and \(\ell^j\mid a\), then \(F_{\ell^j}\equiv\ell\pmod3\) by the same evaluation. Choose a factor \(q\equiv2\pmod3\). If repeated, count its direct unit. If simple, count its supply to repeated 3. These layers have no imprimitive factor, since that could only be \(\ell\) with order two, which is impossible for \(\ell\ne3\). Their chosen seed primes are distinct. When \(3\nmid D\), this also gives \(\omega_-(D_0)\ge\Omega_-(a)\).
+
+**Overlap.** Distinct layers partition the direct factor multiplicities of the seed, and their simple descendants are disjoint by capacity one at simple primes. A unit counted by both arguments comes from a prime index \(d=\ell\equiv2\pmod3\). It is either a direct unit at an 11-modulo-24 prime or an indirect unit at 3. The former primes are distinct across these indices. The number of shared units is at most the minimum in the displayed bound. Counting the union of the units proves the inequality.
+
+### Exponent primes outside the transfer's seed orders
+
+Form a set \(S\) from 3 and all prime divisors of \(p\operatorname{ord}_p(2)\) for primes \(p\mid D_0\) congruent to 3 modulo 8. If \(r=\omega(a)\) and \(u\) of those \(r\) primes lie outside \(S\), then
+
+\[
+ \Omega_-(D_1)+v_3(D_1)\;\ge\;2^r-2^{r-u}.
+\]
+
+An odd prime dividing \(\Phi_{2d}(2)\) either has order \(2d\) or is imprimitive, with \(2d=\operatorname{ord}_p(2)p^j\). A squarefree \(d\) containing a prime outside \(S\) can therefore have no directly repeated seed prime 3 modulo 8. It must pay the indirect unit from the preceding proof. There are \(2^r-2^{r-u}\) such squarefree divisors. For example, an exponent prime larger than 3 and every transfer prime requires at least \(2^{r-1}\) indirect units in the two specified classes.
+
+If the transfer is coprime to 3 and has no prime divisor congruent to 2 modulo 3, every prime \(\ell\mid a\) must come from a direct repeated prime \(p\equiv19\pmod{24}\) with \(\operatorname{ord}_p(2)=2\ell\). Apply the squarefree argument at \(d=\ell\), where imprimitive factors are impossible. In particular, if the transfer is supported on \(\{7,13,43\}\), the only eligible direct prime is 43 of order 14. Any odd \(a>1\) in this family must be a power of 7. These restrictions are independent of the transfer exponents and the shapes of the forests.
+
+In this example, \(49\mid a\) would force the simple seed prime \(4363953127297\), whose successor supplies \(19^2\). Since 19 is outside the allowed support, its simple capacity is one. Thus \(a=7\). Its seed is \(3\cdot43\), with 43 repeated and 3 an isolated simple root, so \(D=43\). The residual has cost six and abundance \(64/43\). It contains a power of 43 of exponent at least two, and every residual prime power is 1 modulo 3 because the binary seed has filled 3. The other at most five residual rows are distinct and are bounded below in increasing order by 7, 13, 19, 25 and 31. These values and \(43^2\) give an upper abundance bound below \(64/43\). Hence this mixed support has no odd binary exponent greater than one.
+
 ## A budget across all origins
 
 Choose any collection of layers at binary or repeated odd

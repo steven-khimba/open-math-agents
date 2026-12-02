@@ -4,7 +4,7 @@ Let \(a=v_2(n)\), \(s=v_2(a)\), and let \(D=5^e>1\) be the total transfer from t
 
 - If \(W\ge1999/1000\) and either \(a\ge16\) is odd or \(s\ge11\), the normalised forest through 300 consists of exactly \(7,13,19,31,37,61,73,79,103,127,157,199\). This forces six supplier edges and excludes 37 additional Fermat stages for every odd part of \(a\).
 - If \(W\ge39999/20000\) and either \(a\ge16\) is odd or \(s\ge14\), the normalised forest also contains \(313,397,499\).
-- For odd \(a\), every prime factor of \(a\) is at least 103. If \(W\ge39999/20000\), and \(r=\omega(a)\), \(m=\tau(a)-2^r\), then
+- For odd \(a\), no prime below 1,500 can divide \(a\). For \(r=\omega(a)\) and \(m=\tau(a)-2^r\), the charge budget at every mantissa is \(e\ge4\cdot2^r-3+4m\). If \(W\ge39999/20000\), then
   \[
   e\ge 5(2^r-1)+7m.
   \]
@@ -32,7 +32,11 @@ The six occupied supplies are \(103\to13\to7\), \(73\to37\to19\), \(61\to31\) an
 
 ## The odd exponent and its cyclotomic layers
 
-The seed contains exactly one 3, so odd \(a\) is coprime to 3 by LTE. For any prime \(q\mid a\), the integer \((2^q+1)/3\) is \(q\pmod3\). If \(q\equiv2\pmod3\), it contains a prime \(2\pmod3\), which would supply 3 again. No factor of the odd seed is 5. Thus every prime dividing \(a\) is 1 modulo 6. The replay verifies one path to an additional 3 for each of the eleven possible primes \(q<103\). For example, \(7\mid a\) forces \(43\to11\to3\). Also \(a=1\) yields only 3 as a simple seed and cannot supply \(5^e\).
+The seed contains exactly one 3, so odd \(a\) is coprime to 3 by LTE. For any prime \(q\mid a\), the integer \((2^q+1)/3\) is \(q\pmod3\). If \(q\equiv2\pmod3\), it contains a prime \(2\pmod3\), which would supply 3 again. No factor of the odd seed is 5. Thus every prime dividing \(a\) is 1 modulo 6. The [earlier replay](erdos1052-low-three-five-binary-phases.md#odd-exponents-at-powers-of-five) excludes primes below 199. The new replay extends it to every prime below 1,500, using seed factors from the [Cunningham tables](https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt). It verifies primality and all successor divisibilities independently of the tables. Also \(a=1\) yields only 3 as a simple seed and cannot supply \(5^e\).
+
+For index 1123 the verified seed factor is \(p=26664334916566271989490176818526188623612993733773073764132624439822811\). Its successor has \(v_2(p+1)=2\), \(v_5(p+1)=0\), and \((p+1)/4\equiv2\pmod3\). The quotient must contain a prime \(2\pmod3\), necessarily outside the transfer support. Its successor supplies 3 a second time. This test needs no factorisation of \((p+1)/4\).
+
+The certified paths ending at a prime \(2\pmod3\) also give constraints for arbitrary odd transfers coprime to 3. If \(q\mid a\), at least one prime on its path must divide \(D\), since otherwise the entire path would be simple and supply 3 again. Disjoint paths force distinct transfer primes. For example, each of the exponent divisors 211, 223, 229 and 241 forces a particular seed prime into \(D\), respectively 4643, 219256122131, 18754643 and 2411. If all four divide \(a\), then all four seed primes divide \(D\).
 
 There are at least two simple seed roots other than 3. Otherwise the only such root would be \(p=(2^a+1)/3\equiv3\pmod8\). Its dyadic cost is two. Because every child of \(p\) is 1 modulo 3, reducing \(p+1\) modulo 3 forces it to spend an odd number of charges at 5. But \(p+1=4(2^{a-2}+1)/3\), which is coprime to 5 when \(a\) is odd.
 
@@ -42,13 +46,15 @@ For each divisor \(d>1\) of \(a\), partition the roots and descendants by the [c
  g_d=\sum_{c\mid d}\mu(d/c)\log(1+2^{-c}).
 \]
 
-The initial layer supplies isolated 3, so \(\sum_{d>1}h_d=e\). [Every noninitial layer spends return](erdos1052-pure-prime-square.md#every-noninitial-layer-at-k1-spends-transfer). For squarefree \(d\), the term at 1 is \((-1)^{\omega(d)}\log(3/2)\). The remaining sum has the opposite sign, by dominance of its first term. In either case the absolute sum of the terms with \(c>1\) is less than \(\epsilon=2^{-102}\), by the geometric series over odd indices from 103. It follows that the correction \(e^{-g_d}\) lies in the following intervals.
+The initial layer supplies isolated 3, so \(\sum_{d>1}h_d=e\). [Every noninitial layer spends return](erdos1052-pure-prime-square.md#every-noninitial-layer-at-k1-spends-transfer). For squarefree \(d\), the term at 1 is \((-1)^{\omega(d)}\log(3/2)\). The remaining sum has the opposite sign, by dominance of its first term. The absolute sum of the terms with \(c>1\) is less than \(\epsilon=2^{-102}\), even using the geometric series over odd indices from 103. This gives the following correction intervals.
 
 | Layer | Correction interval |
 | --- | --- |
 | Squarefree, even number of primes | \([2/3,(2/3)/(1-\epsilon)]\) |
 | Squarefree, odd number of primes | \([(3/2)(1-\epsilon),3/2)\) |
 | Nonsquarefree | \([1-\epsilon,1/(1-\epsilon)]\) |
+
+Each layer has abundance in \([1,3/2)\) at every mantissa. Among positive squarefree layers with at most two charges, the only permitted dyadic scale would put the abundance in \([25/24,25/24+2^{-60})\). The bounded-return search excludes that interval in 1,525 states. Among negative squarefree layers with at most four charges, the only options are two or three charges at abundances just below \(75/64\) or \(375/256\), respectively. Both lie in the [earlier exact gaps](erdos1052-low-three-five-binary-phases.md#complete-classification-at-transfers-25-and-125). A nonsquarefree layer with at most three charges would require exactly one, with abundance close to \(5/4\), also in a verified gap from that replay. These give minimum charges of three, five and four, respectively, and sum to \(4\cdot2^r-3+4m\).
 
 In the tighter mantissa range, each of the seven mandatory blocks stays together in one layer because its vertices are joined by supplier edges.
 

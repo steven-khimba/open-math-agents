@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Replay the exact two-adic valuations of cyclotomic successor layers."""
 
+from fractions import Fraction
 from functools import cache
+from math import prod
+from pathlib import Path
+from runpy import run_path
 
 
 def v2(value):
@@ -87,6 +91,28 @@ def check_examples():
         assert layer % 3 == prime % 3
 
 
+def check_odd_binary_residues():
+    for index in range(3, 512, 2):
+        terms, _, radical = mobius_layer(index)
+        numerator = prod(2**divisor + 1 for divisor, sign in terms if sign > 0)
+        denominator = prod(2**divisor + 1 for divisor, sign in terms if sign < 0)
+        layer, remainder = divmod(numerator, denominator)
+        assert remainder == 0
+        assert layer % 3 == (radical if len(terms) == 2 else 1) % 3
+        if index == radical:
+            assert layer % 8 == 3
+    assert pow(2, 7, 43) == 42 and pow(2, 2, 43) != 1
+    assert [p for p in (7, 13, 43) if p % 24 == 19] == [43]
+    prior = run_path(str(Path(__file__).with_name('erdos1052-low-three-five-binary-phases.py')))
+    seed = 4363953127297
+    assert prior['prime'](seed) and pow(2, 49, seed) == seed - 1 and (seed + 1) % 19**2 == 0
+    assert 2**7 + 1 == 3 * 43 and 3 + 1 == 4
+    upper = prod(Fraction(w + 1, w) for w in (7, 13, 19, 25, 31, 43**2))
+    assert upper < Fraction(64, 43)
+    print('Verified the odd binary layer residues and the mixed support exclusion.')
+
+
 if __name__ == "__main__":
     check_formulae()
     check_examples()
+    check_odd_binary_residues()
