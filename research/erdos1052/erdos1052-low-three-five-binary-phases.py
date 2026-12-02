@@ -120,6 +120,27 @@ def verify_global_five(split):
     print(f'Powers of five excluded in every binary phase: {sorted(low - {1, 4})}.')
 
 
+def verify_residual_widths(directory, transfer, binary_rows, expected_counts, survivors):
+    residuals = run_path(str(directory / 'erdos1052-four-row-transfer-replay.py'))['residuals']
+    cost = transfer.bit_length()
+    assert len(expected_counts) == cost - 1
+    assert transfer % (2**cost - transfer) != 0  # One row has a nonintegral value.
+    for width, count in zip(range(2, cost + 1), expected_counts):
+        rows, states = residuals(transfer, tighten=True, width=width, forbidden=set(binary_rows))
+        assert states == count and rows == [values for values in survivors if len(values) == width]
+
+
+def verify_six_twenty_five(directory, split):
+    rows = {
+        397: (1, 0, (199,)), 199: (3, 2, ()),
+        2113: (1, 0, (7, 151)), 7: (3, 0, ()),
+        151: (3, 0, (19,)), 19: (2, 1, ()),
+    }
+    assert split['transfer_exponent'](11, 1, (397, 2113), rows) == 4
+    verify_residual_widths(directory, 625, rows, (1, 2, 2, 5, 9, 11, 14, 11, 4), [])
+    print('Transfer 625 has no residual completion at a=22.')
+
+
 def verify_twenty_five_and_wall(directory, split, complete):
     helpers = run_path(str(directory / 'erdos1052-pure-forest-gap.py'))
     verify_gap = run_path(str(directory / 'erdos1052-semiprime-three-intervals.py'))['verify_gap']
@@ -167,12 +188,7 @@ def verify_twenty_five_and_wall(directory, split, complete):
     assert (11 + 1) % 3 == 0
 
     # At a=18, replay every possible residual width and verify the resulting number.
-    residuals = run_path(str(directory / 'erdos1052-four-row-transfer-replay.py'))['residuals']
-    expected = (1, 5, 37, 123, 910, 1543)
-    for width, count in zip(range(2, 8), expected):
-        survivors, states = residuals(125, tighten=True, width=width, forbidden=set(rows))
-        assert states == count and survivors == ([(79, 157, 313, 625)] if width == 4 else [])
-    assert 125 % 3 != 0  # One row would require the integer value 125/3.
+    verify_residual_widths(directory, 125, rows, (1, 5, 37, 123, 910, 1543), [(79, 157, 313, 625)])
     powers = (2**18, *rows, 79, 157, 313, 625)
     assert all(prime(base) for base in (*rows, 2, 5, 79, 157, 313))
     assert prod(value + 1 for value in powers) == 2 * prod(powers)
@@ -315,5 +331,6 @@ if __name__ == '__main__':
     verify_odd_five()
     verify_three(directory)
     verify_global_five(split)
+    verify_six_twenty_five(directory, split)
     verify_twenty_seven(directory, args.deep)
     verify_twenty_five_and_wall(directory, split, args.complete_five)

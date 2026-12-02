@@ -9,7 +9,7 @@ checks the finite arithmetic and abundance certificates below.
 - The transfers \(5^7,5^{10},5^{13},5^{16},5^{19},5^{22},5^{25},5^{28}\)
   are impossible in all binary phases. At \(T=5^4\), the binary
   exponent must be \(22\). At \(T=5\), it must be 2 or 6.
-- Transfer \(25\) is impossible. Transfer \(125\) gives only Wall's known
+- Transfers \(25\) and \(625\) are impossible. Transfer \(125\) gives only Wall's known
   unitary perfect number at \(a=18\). The classification allows arbitrary
   residual cores and binary forests.
 - At any \(T=5^u\) with odd \(a\), every prime divisor of \(a\)
@@ -215,3 +215,7 @@ The seed is \(25\cdot41\), with simple group \(41\to\{3,7\}\). The residual has 
 ### The residual at \(T=125,\ a=18\)
 
 The residual has abundance \(128/125\) and total cost seven. The binary forest has already filled the valuations at \(3,7,11,13,19,37,109\), so all these bases are forbidden in residual rows and their successors. A one-row residual would have the nonintegral value \(125/3\). For widths two through seven, the [ordered residual enumeration](erdos1052-four-row-transfer-range.md#exact-residual-enumeration) with these forbidden bases visits \(1,5,37,123,910,1543\) states respectively. The unique tuple is \((79,157,313,625)\) at width four. Exact multiplication of all prime powers and their successors recovers Wall's \(146361946186458562560000\).
+
+## The residual at \(T=625,\ a=22\)
+
+The binary phase argument already leaves only \(a=22\). The exact closure of \(2^{22}+1=5\cdot397\cdot2113\) has simple rows \(397,199,2113,7,151,19\), and the seed and successors supply four copies of 5. The residual must have abundance \(1024/625\) and total cost ten. Its rows and successors cannot contain those six binary simple primes. One row would have value \(625/399\), which is not an integer. The ordered residual search checks widths two through ten in \(1,2,2,5,9,11,14,11,4\) states, respectively, and finds no tuple. Thus transfer 625 is impossible.
