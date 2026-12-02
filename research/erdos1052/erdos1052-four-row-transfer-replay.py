@@ -1,4 +1,4 @@
-"""Ordered four-row residual enumeration for an odd transfer."""
+"""Ordered residual enumeration for an odd transfer, defaulting to four rows."""
 
 from fractions import Fraction
 from math import gcd, prod
@@ -14,16 +14,19 @@ SMALL_DIVISORS = HELPERS['divisors_through_sqrt']
 TWOS = HELPERS['twos']
 
 
-def residuals(transfer, *, tighten=False):
+def residuals(transfer, *, tighten=False, width=4, forbidden=frozenset()):
     solutions = []
     state_count = 0
     expected_cost = transfer.bit_length()
     supplied = FACTOR(transfer)
 
+    def avoids_binary_group(value, base):
+        return base not in forbidden and all((value + 1) % p for p in forbidden)
+
     def visit(target, left, cost_left, picked, occupied, missing, denominator_support):
         nonlocal state_count
         state_count += 1
-        if cost_left < left or target <= 1:
+        if cost_left < left or target <= 1 or forbidden & denominator_support:
             return
         lower = picked[-1] if picked else 1
         must_include = missing | denominator_support
@@ -45,6 +48,8 @@ def residuals(transfer, *, tighten=False):
                     continue
                 px, py = BASE_OF(x), BASE_OF(y)
                 if px is None or py is None or {px, py} & occupied:
+                    continue
+                if not avoids_binary_group(x, px) or not avoids_binary_group(y, py):
                     continue
                 if px in supplied and x < px**max(2, supplied[px]):
                     continue
@@ -78,6 +83,8 @@ def residuals(transfer, *, tighten=False):
             base = BASE_OF(value)
             if base is None or base in occupied or (len(must_include) == left and base not in must_include):
                 continue
+            if not avoids_binary_group(value, base):
+                continue
             if base in supplied and value < base**max(2, supplied[base]):
                 continue
             remaining = target * Fraction(value, value + 1)
@@ -87,7 +94,7 @@ def residuals(transfer, *, tighten=False):
                   occupied | {base}, missing - {base}, remaining_support)
 
     supplied_bases = set(supplied)
-    visit(Fraction(1 << expected_cost, transfer), 4, expected_cost, (), set(),
+    visit(Fraction(1 << expected_cost, transfer), width, expected_cost, (), set(),
           supplied_bases, supplied_bases)
     return sorted(set(solutions)), state_count
 

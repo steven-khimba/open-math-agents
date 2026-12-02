@@ -63,3 +63,28 @@ F_9=4^6-4^3+1=4033=37\cdot109.
 The prime \(109\) must be repeated, since its simple successor would supply the already supplied simple \(5\). Likewise either \(37\) is repeated, or it supplies \(19\) and that prime must be repeated, since \(19+1=20\). Thus this layer pays at least two units, instead of the single unit already counted for it. In all cases there are at least \(\Omega(m)\) units in \(D\).
 
 Equations (1) and (4) restrict a bounded-transfer escape to incomparable exponents with uniformly bounded odd factor count. They still permit moving charged seed roots and unrestricted simple descendants.
+
+## A separate budget for transfer primes that are two modulo three
+
+Assume \(a\) is odd and \(3\nmid D\). Let \(E=\sum_{r\mid D,\ r\equiv2\bmod3}v_r(D)\). The seed supplies simple \(3\) and no other binary simple row can be \(2\bmod3\), since that row would supply another copy of \(3\). Also \(3\nmid a\), by LTE and the capacity at simple 3. For each noninitial index \(d\mid a\), let
+\[
+ \epsilon_d=\sum_{r\mid D,\ r\equiv19\bmod24} v_r(F_d)\pmod2.
+\]
+The layer \(d\) spends at least one unit of \(E\) whenever either of the following holds:
+
+- \(d=\ell^j\) for a prime \(\ell\equiv2\bmod3\);
+- \(\epsilon_d\ne\mu(d)^2\).
+
+For the first test, write \(F_d=\prod_{c\mid d}((2^c+1)/3)^{\mu(d/c)}\); the factors of 3 cancel because \(d>1\). For odd \(c\mid a\), \((2^c+1)/3\equiv c\bmod3\), by expanding \((-1+3)^c\bmod9\). The integer product \(\prod_{c\mid d}c^{\mu(d/c)}\) equals \(\ell\) if \(d=\ell^j\), and one otherwise, by comparing prime valuations. Hence \(F_d\equiv2\bmod3\) exactly in the first case. As all its simple seed primes are \(1\bmod3\), at least one direct repeated factor then spends a unit of \(E\).
+
+For the second test, the original signed product gives \(F_d\equiv3^{\mu(d)}\bmod8\), since only \(c=1\) contributes. Every seed prime is \(1\) or \(3\bmod8\), by the quadratic character of 2 and the fact that its order has dyadic part 2. A seed factor \(3\bmod8\) is either a neutral direct factor counted in \(\epsilon_d\), a direct factor \(11\bmod24\) which spends from \(E\), or a simple root. In the last case its dyadic cost is two. Its successor is \(2\bmod3\), so its odd output includes a repeated factor \(2\bmod3\), as the simple children are all \(1\bmod3\). Thus a mismatch with \(\epsilon_d\) spends from \(E\) at the root itself or directly in the seed.
+
+The layers are disjoint, so the count of indices in the union of the two tests is at most \(E\). If both tests apply at an index and the layer has no direct repeated factor \(11\bmod24\), then it spends at least two units: the first requires a direct factor \(17\bmod24\), which contributes no parity change modulo 8, and the second still requires an additional unit.
+
+Write \(r=\omega(a)\). If \(N\) transfer primes \(19\bmod24\) have squarefree half-order \(h=\operatorname{ord}_p(2)/2\) coprime to 6, then \(2^r-1\le E+2N\). Indeed, each such prime can contribute to at most two squarefree indices, \(h\) and \(hp\), by the direct valuation formula above. If no such neutral primes exist, the bound sharpens to
+\[
+ E\ge 2^r-1+\sum_{\ell\mid a,\ \ell\equiv2\bmod3}\bigl(v_\ell(a)-1\bigr).
+\]
+In particular, at powers of five there are no direct odd seed factors, and every prime divisor of \(a\) is \(1\bmod6\).
+
+For arbitrary fixed \(D\), choose \(B\ge\max_{p\mid D}p\). If \(s\) of the \(r\) distinct prime divisors of \(a\) exceed \(B\), none of the \(2^{r-s}(2^s-1)\) squarefree indices containing one of those primes can have a direct repeated factor. Each therefore spends from \(E\). The prime-power test also shows that all these large primes are \(1\bmod6\). With \(E=1\), any odd exponent having a prime divisor above \(B\) is consequently a power of one prime \(\ell\equiv1\bmod6\). Its first prime-index layer has exactly one simple seed root \(3\bmod8\), and that root spends the unique residue-two unit. These bounds allow arbitrary branching and terminal counts.

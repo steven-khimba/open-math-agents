@@ -5,6 +5,8 @@ from fractions import Fraction
 from math import isqrt, prod
 from pathlib import Path
 from runpy import run_path
+from subprocess import run
+from tempfile import TemporaryDirectory
 
 
 PRIME_CERTIFICATES = {
@@ -116,6 +118,78 @@ def verify_global_five(split):
     low = {u for u in blocked if split['mantissa'](5**u) <= Fraction(4, 3)}
     assert low == {1, 4, 7, 10, 13, 16, 19, 22, 25, 28}
     print(f'Powers of five excluded in every binary phase: {sorted(low - {1, 4})}.')
+
+
+def verify_twenty_five_and_wall(directory, split, complete):
+    helpers = run_path(str(directory / 'erdos1052-pure-forest-gap.py'))
+    verify_gap = run_path(str(directory / 'erdos1052-semiprime-three-intervals.py'))['verify_gap']
+    for center, copies, bits, expected in (
+        (Fraction(75, 64), 2, 40, 1804),
+        (Fraction(375, 256), 3, 50, 52534),
+    ):
+        radius = Fraction(1, 1 << bits)
+        states, _ = verify_gap(center - radius, center, helpers['next_vertices'],
+                               helpers['could_be_prime'], base=5, budget=copies, omit_three=True)
+        assert states == expected
+        assert center - center / (1 + Fraction(1, 2**199)) < radius
+        print(f'{copies} copies of 5: odd-phase gap at {center}, {states:,} states.')
+
+    center = Fraction(5, 4)
+    for lower, upper in ((center - Fraction(1, 2**40), center),
+                         (center, center + Fraction(1, 2**33))):
+        states, _ = verify_gap(lower, upper, helpers['next_vertices'], helpers['could_be_prime'],
+                               base=5, budget=1, omit_three=True)
+        assert states == 547
+    assert center * Fraction(3, 2**42) < Fraction(1, 2**40)
+    assert center / (2**36 - 1) < Fraction(1, 2**33)
+    assert all(not prime(index) or index % 8 not in (1, 3) for index in range(74, 83))
+
+    # At transfer 125, the first power of index 9 is allowed and the next is not.
+    rows = {
+        13: (1, 0, (7,)), 7: (3, 0, ()),
+        37: (1, 0, (19,)), 19: (2, 1, ()),
+        109: (1, 1, (11,)), 11: (2, 0, (3,)), 3: (2, 0, ()),
+    }
+    assert split['transfer_exponent'](9, 1, (13, 37, 109), rows) == 3
+    split['seed_prime'](27, 279073)
+    split['forced_children'](279073, 139537)
+    split['forced_children'](139537, 7)
+
+    # At high dyadic part, the gap bounds the seed parent of 3 independently of the odd index.
+    parent_limit = 3 * 2**49
+    assert Fraction(375, 256) * (Fraction(1, 2**64) + Fraction(1, parent_limit)) < Fraction(1, 2**50)
+    assert parent_limit < 2**51
+
+    # At a=10, the residual excludes 3, 7 and 41 and includes a repeated 5.
+    assert (2**10 + 1, 41 + 1, 3 + 1, 7 + 1) == (25 * 41, 2 * 3 * 7, 4, 8)
+    for powers in ((25, 11, 13), (25, 13, 17, 29, 37), (25, 19, 13, 17)):
+        assert prod(Fraction(value + 1, value) for value in powers) < Fraction(32, 25)
+    assert (11 + 1) % 3 == 0
+
+    # At a=18, replay every possible residual width and verify the resulting number.
+    residuals = run_path(str(directory / 'erdos1052-four-row-transfer-replay.py'))['residuals']
+    expected = (1, 5, 37, 123, 910, 1543)
+    for width, count in zip(range(2, 8), expected):
+        survivors, states = residuals(125, tighten=True, width=width, forbidden=set(rows))
+        assert states == count and survivors == ([(79, 157, 313, 625)] if width == 4 else [])
+    assert 125 % 3 != 0  # One row would require the integer value 125/3.
+    powers = (2**18, *rows, 79, 157, 313, 625)
+    assert all(prime(base) for base in (*rows, 2, 5, 79, 157, 313))
+    assert prod(value + 1 for value in powers) == 2 * prod(powers)
+    assert prod(powers) == 146361946186458562560000
+
+    if complete:
+        replay = run(['gp', '-fq', str(directory / 'erdos1052-transfer243-pratt-sieve.gp')],
+                     capture_output=True, text=True, check=True)
+        assert not replay.stderr.strip(), replay.stderr
+        assert 'Certified 37 Fermat stages for transfers supported on 5.' in replay.stdout
+        print(replay.stdout.strip())
+        with TemporaryDirectory() as work:
+            binary = Path(work) / 'parent-sieve'
+            source = directory / 'erdos1052-fermat-five-parent-sieve.cpp'
+            run(['c++', '-O3', '-std=c++20', source, '-o', binary], check=True)
+            run([binary], check=True)
+        print('Transfer 25 is impossible. Transfer 125 gives only Wall\'s known number.')
 
 
 def verify_twenty_seven(directory, deep):
@@ -232,6 +306,7 @@ if __name__ == '__main__':
     directory = Path(__file__).parent
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--deep', action='store_true', help='replay the large three-return gap')
+    parser.add_argument('--complete-five', action='store_true', help='also replay the Fermat parent sieve')
     args = parser.parse_args()
     split = run_path(str(directory / 'erdos1052-three-five-split-layer-prices.py'))
     split['verify_prices']()
@@ -241,3 +316,4 @@ if __name__ == '__main__':
     verify_three(directory)
     verify_global_five(split)
     verify_twenty_seven(directory, args.deep)
+    verify_twenty_five_and_wall(directory, split, args.complete_five)

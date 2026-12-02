@@ -109,5 +109,27 @@ verify_odd() = {
   print("Certified 32 odd-prime exponents through 251.");
 };
 
+verify_five_fermat() = {
+  my(coverage = vector(48), s, p, nodes, threes, fives);
+  my(early = [[2,17],[3,257],[4,65537],[5,641],[6,274177]]);
+  my(parent_sieve = [20,24,33,34,35,41,44,45,46,47]);
+  my(candidates = concat(early, rows));
+  for(row = 1, #candidates,
+    [s, p] = candidates[row];
+    if(s > 48, next);
+    if(Mod(2,p)^(2^s) != -1, error("not a Fermat divisor", s));
+    nodes = odd_pratt(p);
+    threes = sum(i = 1, #nodes, nodes[i] == 3);
+    fives = sum(i = 1, #nodes, nodes[i] == 5);
+    \\ Truncating the recursion at 5 deletes exactly one 3 per occurrence of 5.
+    if(threes-fives < 2, error("no simple-3 collision", s));
+    coverage[s]++;
+  );
+  for(i = 1, #parent_sieve, coverage[parent_sieve[i]]++);
+  for(s = 2, 48, if(coverage[s] != 1, error("uncovered or duplicate stage",s)));
+  print("Certified 37 Fermat stages for transfers supported on 5. Ten stages use the parent sieve.");
+};
+
 verify_fermat();
 verify_odd();
+verify_five_fermat();
