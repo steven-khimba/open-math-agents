@@ -25,20 +25,20 @@ STATE_LIMIT = 20_000
 
 
 @cache
-def divisors(value):
+def divisors(value, factor_budget=factor_counts):
     result = [1]
-    for prime, exponent in factor_counts(value).items():
+    for prime, exponent in factor_budget(value).items():
         result = [d * prime**e for e in range(exponent + 1) for d in result]
     return tuple(sorted(result))
 
 
-def tail_bound(excluded):
+def tail_bound(excluded, factor_budget=factor_counts):
     @cache
     def deficit(power, budget):
         end = max(power + 16, 31)
         boundary = (1 << power) - 1
-        total = Fraction(4 + 2 * sum(factor_counts(budget).values()), 1 << end)
-        for odd in divisors(budget):
+        total = Fraction(4 + 2 * sum(factor_budget(budget).values()), 1 << end)
+        for odd in divisors(budget, factor_budget):
             successor = odd << max(1, (boundary // odd).bit_length())
             while successor < 1 << end:
                 prime = successor - 1
@@ -59,13 +59,14 @@ def phase_exponent(k, lower):
     return k * (((lower + k - 1) // k) | 1)
 
 
-def search_phase(product, exponent, budget, excluded, k, least_a, *, state_limit=STATE_LIMIT):
+def search_phase(product, exponent, budget, excluded, k, least_a, *, state_limit=STATE_LIMIT,
+                 factor_budget=factor_counts, required_parents=(), initial_cutoff=3):
     # product = fixed_factor * unspent_transfer * product_of_visible_roots.
     # The ratio 2**exponent/product equals the prefix abundance divided by
     # the limiting abundance of this layer.
     if product <= 1 << exponent:
         return 'GAP', 0
-    terminal_deficit = tail_bound(excluded)
+    terminal_deficit = tail_bound(excluded, factor_budget)
     stack = [(product, exponent, budget, ())]
     visited = 0
     while stack:
@@ -75,7 +76,11 @@ def search_phase(product, exponent, budget, excluded, k, least_a, *, state_limit
             return 'LIMIT', visited
         dyadic = 1 << exponent
         gap = product - dyadic
-        if gap == 1 and exponent == phase_exponent(k, max(least_a, exponent)):
+        last = roots[-1] if roots else initial_cutoff
+        pending_parents = [parent for child, parent in required_parents if child in roots]
+        if any(parent <= last for parent in pending_parents):
+            continue
+        if not pending_parents and gap == 1 and exponent == phase_exponent(k, max(least_a, exponent)):
             return 'HIT', visited
 
         # A nonempty continuation increases the cost by at least one.
@@ -83,7 +88,7 @@ def search_phase(product, exponent, budget, excluded, k, least_a, *, state_limit
         first_a = phase_exponent(k, max(least_a, exponent + 1))
         distance = min(32, first_a - exponent)
         deficit = Fraction((gap << distance) - 1, product << distance)
-        cutoff = max(roots[-1] if roots else 3, dyadic // gap)
+        cutoff = max(last, dyadic // gap)
         power = (cutoff + 1).bit_length()
         if power > HORIZON_BITS:
             return 'LIMIT', visited
@@ -97,7 +102,7 @@ def search_phase(product, exponent, budget, excluded, k, least_a, *, state_limit
         horizon = (1 << power) - 2
         for children_product, children in bounded_children(roots, (horizon + 1) // 2):
             other_roots = tuple(root for root in roots if root not in children)
-            for charge in divisors(budget):
+            for charge in divisors(budget, factor_budget):
                 odd = children_product * charge
                 if odd > (horizon + 1) // 2:
                     break
@@ -109,7 +114,8 @@ def search_phase(product, exponent, budget, excluded, k, least_a, *, state_limit
                 assert remainder == 0
                 while successor <= horizon + 1:
                     prime = successor - 1
-                    if prime not in excluded and could_be_prime(prime):
+                    if (prime not in excluded and could_be_prime(prime)
+                            and all((child in children) == (parent == prime) for child, parent in required_parents)):
                         assert (gap << cost) > factor
                         stack.append(((product << cost) - factor, exponent + cost,
                                       budget // charge, (*other_roots, prime)))
