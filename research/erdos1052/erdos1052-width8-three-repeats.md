@@ -2,6 +2,8 @@
 
 Consider a fixed closed part $S$ of a hypothetical unbounded-transfer sequence, with three repeated rows and one simple row. The cases below concern a width-eight limit with exactly four fixed rows. They use the [deletion of growing-base supply paths](erdos1052-width6-transfer-bound.md#the-binary-forest-after-deleting-the-large-base-supply-paths). The retained simple binary forest approaches $W=2/A_S$ from below, spending at most the deficit at each fixed repeated base. With $C_S$ the sum of the four fixed costs and $D_S$ the product of those deficits, closed cancellation gives $D_S A_S=2^{C_S}$ and $W=D_S/2^{C_S-1}$. These identities concern the input into $S$, which can include factors from growing residual rows.
 
+A surviving fixed set is strongly connected after contracting the simple row into its repeated origin. At most one repeated row can have dyadic cost at least two, by the high-row calculations and the [final saturation argument](#the-saturation-congruence-excludes-two-high-repeated-rows).
+
 ## The repeated graph must be strongly connected
 
 Contract the simple row into its repeated supplier's group when the supplier lies in $S$. If it does not, every successor of a repeated row in $S$ targets another repeated row in $S$, since the simple capacity has already been filled from outside. Consider the graph on the three fixed repeated origins and their attached simple rows. A proper terminal strongly connected component cannot exist, as follows.
@@ -277,6 +279,61 @@ $$ a^j c^w=\frac{b^g+1}{2^z}>\frac{b^{g-1}}2,\qquad
  c^w<(64b)^{1/2}, $$
 
 where the second inequality uses $w<f$ and $c^{2f-1}<64b$. Thus $a^j>b^{g-3/2}/16>a^{k(2g-3)}$, using $c\ge10^4$. The congruence $H_g(b)=a^j c^w\equiv1\pmod4$ gives $g\equiv1\pmod4$, so $g\ge5$. It follows that $e\ge j+k>8k$. As $\operatorname{ord}_c(-3)\mid k$ and $e\le c+1$, the exact order table above rules out all Mersenne $c$ between $10^4$ and $10^{13}$. Thus $c>10^{13}$ and, since $b>c$, the least-base bound forces $a$ to be the least repeated base with $a\le10^{13}$.
+
+## The saturation congruence excludes two high repeated rows
+
+The preceding graph calculation leaves two high repeated rows only when the third repeated row is even. In both of its remaining topologies, write $a^e$ for the even row and $b^g,c^f$ for the high rows, with $b>c$. The preceding capacity calculations force $b$ to be filled entirely by the simple row, and $c$ to be singleton with pure-power output into $a$. In the two-singleton topology take $w=0$ below and relabel the high exponents from the earlier equations. In the branching topology the exclusion of $a\mid b+1$ ensures $b>c$ also for non-Mersenne $b$. Thus in both cases
+
+$$ a^e+3=4b^g c^v,\qquad
+ b^g+1=2^z a^j c^w,\qquad c^f+1=(c+1)a^k, $$
+
+where $j,k,v>0$, $w\ge0$, $v+w\le f$, $v$ and $f$ are odd, and $c\ge10^4$, $f\ge5$ by the Bennett–Levin bound. We have $g\ge3$ and $z=v_2(b+1)$.
+
+Reducing the first equation modulo $a^j$ using the second gives $a^j\mid4c^v+3$. The third equation gives $c^f\equiv-1\pmod{a^k}$. Raising the two congruences to $f$ and $v$, respectively, gives
+
+$$ a^{\min(j,k)}\mid 4^f-3^f. $$
+
+If $j\ge k$, then $a^k=H_f(c)>c^{f-2}>4^f$, which is impossible. Thus $j<k$ and $a^j<4^f$.
+
+On the other hand set $D=D_S$. The integer $2^{C_S}-D=D(A_S-1)$ is positive, and
+
+$$ D<4\cdot2^z(c+1)\le4(b+1)(c+1)<16bc,\qquad
+ A_S=(1+3/a^e)(1+1/b^g)(1+1/c^f). $$
+
+The contributions from the first two factors satisfy
+
+$$ 2D(3/a^e+1/b^g)<\frac{32}{b}\left(1+\frac1c\right)<\frac12, $$
+
+because $b>c\ge10^4$, $b^g\ge b^3$ and $a^e=4b^g c^v-3\ge3b^g c$. As $A_S<2$, we have $A_S-1\le2(3/a^e+1/b^g+1/c^f)$. Therefore $D>c^f/4$, yielding $b>c^{f-1}/64$ from the upper bound on $D$. Now
+
+$$ a^j=\frac{b^g+1}{2^z c^w}>
+ \frac{b^{g-1}}{2c^w}>
+ \frac{c^{(f-1)(g-2)}}{2\cdot64^{g-1}}>4^f. $$
+
+The middle comparison uses $w\le f-1$. The last holds at $g=3,f=5,c=10^4$ and strengthens as any of $g,f,c$ increases. This contradicts the saturation congruence. Hence the fixed set has at most one high repeated row.
+
+The congruence argument only needs the indicated local supplies. At arbitrary width let an even repeated row $a^e$ supply only one simple child $s=(a^e+1)/2$. Suppose $s+1=2^d b^g Q$ with $b^g$ a repeated row whose entire demand is filled by $s$. If $b^g+1$ supplies $a^j$, then $a^j\mid2^{d+1}Q+3$ by reducing $a^e+3=2^{d+1}b^gQ$ modulo $a^j$. When $Q=c^v$ and the other repeated row has odd exponent $f$ and sends $a^k$, with $v$ odd, the same comparison gives $a^{\min(j,k)}\mid2^{(d+1)f}-3^f$. Additional rows elsewhere do not affect that local congruence.
+
+## A singleton high row with two even rows and a singleton simple donor
+
+Suppose there is one high repeated row $c^f$ and both other repeated exponents are even. Assume $c^f$ has only one recipient and the simple row's repeated origin also has only one recipient. The high row cannot supply the simple row: neither even row could supply $c$ and the high row's direct child could not return to $c$ by reciprocity. This would contradict strong connectivity of the contracted repeated graph. So the simple row is supplied by an even row $a^e$, with $a^e+1=2s$. The remaining even row $b^g$ only supplies $a$ because it cannot supply $c$ and $s$ is already supplied. Thus $b^g+1=2a^j$ for $j>0$, and $j\le e$. The singleton high row has Mersenne base $c=2^d-1$. The simple row has cost one, as its prime divides an even power plus one. Thus $C_S=d+3$, and the finite transfer screen gives $C_S\ge16$, so $c\ge8191$. In this case $D_S<8(c+1)<9c$.
+
+If the high row supplies $b$, its alternating quotient is at least $c^2/2$, which gives $b^g>c^2/2$ by capacity. Then $a^e>c^2/4$ since $b$ supplies $a$. Combining the even row with its simple child gives $A_S=(1+3/a^e)(1+1/b^g)(1+1/c^f)$. Therefore
+
+$$ D_S(A_S-1)\le2D_S(3/a^e+1/b^g+1/c^f)<\frac{253}{c}<1, $$
+
+which contradicts positive integrality.
+
+So the high row must supply $a$, with $H_f(c)=a^k$ for an odd $k$ and $a^e\ge a^k>c^2/2$. If the deficit at $c$ were positive, $D_S/c$ would be an odd integer. But $b^g\ge9$ gives $A_S\le(10/9)(1+6/c^2)(1+1/c^3)<8/7$, so the balance forces $7<D_S/c<9$. Thus $c$ has no deficit and is filled by $s$, which must also supply $b$ by strong connectivity. Further $a\ne3$, because $c$ can only have a primitive recipient at $a$, of order $2f$. Hence $s$ cannot supply $a$, since $s+1=(a^e+3)/2$. We now have $a^e+3=4c^f b^w$, with $w>0$.
+
+The exponent $k$ cannot be one: $a=H_f(c)\equiv1\pmod c$ would contradict $a^e\equiv-3\pmod c$. Thus $k\ge3$ is odd and $e\ge j+k\ge4$. Also $e$ is a power of two by Bang–Zsigmondy, since $a$ has only one recipient. Reducing $a^e+3=4c^f b^w$ modulo 16 now gives $b\equiv3\pmod4$ and $w$ odd. Because $c>3$ is Mersenne, $H_f(c)\equiv1\pmod3$, forcing $a\equiv1\pmod3$. It follows that $b\ne3$ from $b^g+1=2a^j$.
+
+The integer gap and $D_S<9c$ give
+
+$$ 1\le2D_S(3/a^e+1/b^g+1/c^f)
+ <\frac{18c}{b^g}+\frac{108}{c}+\frac{18}{c^2}, $$
+
+so $b^g<36c$ and $a^j=(b^g+1)/2<19c<a^k$. Thus $j<k$. The saturated high row gives $4b^w\equiv-3\pmod{a^k}$, since $c^f\equiv-1\pmod{a^k}$. Raising to the even exponent $g$ and using $b^g\equiv-1\pmod{a^j}$ with odd $w$ gives $a^j\mid4^g+3^g$. But $(b^g+1)/2>4^g+3^g$ for $b\ge7$ and even $g$, except when $b=7,g=2$. In that case $a^j=25$ forces $a=5$, which contradicts $a\equiv1\pmod3$. This excludes the stated singleton topology.
 
 ## Transfers of bit length at most twelve
 

@@ -858,3 +858,444 @@ The donor satisfies $a^e+1=2b^h$, where $e$ is a power of two and $b\equiv1\pmod
 Exactly one simple child $s$ divides $b+1$: at least one does because $b$ is low, and both cannot because of the primitive prime required at the top layer. Hence $b+1=2s$ and $t=(b^f+1)/(b+1)\equiv1\pmod4$. Thus $s$ is high, and since $s<b$, its equation is $s+1=2^c a^u$ with $c\ge11$. If $u>0$, then $b\equiv-3\pmod a$. The equation at $a$ gives $2(-3)^h\equiv1\pmod a$, forcing $(a,h)=(7,1)$ or $(17,2)$. In the first case $7^e+7=2^{c+2}7^u$, hence $u=1$ and $c=1$ by taking valuations at 7 and 2. In the second, $e=2$ and $b^2=145$. Thus $u=0$, so $b=2^{c+1}-3$ and $c$ is prime.
 
 If $h=1$, then $a^e+7=2^{c+2}$. Ramanujan–Nagell with $c\ge11$ gives $a=181,e=2,b=16381$. But $t\equiv1\pmod b$, so the low child $t$ can only send to $a$, giving $t+1=2a^w$ with $w\le2$. This contradicts $t=(b^f+1)/(b+1)>b^2/2>2a^2$. If $h=2$, then $e=2$ and $a^2-2b^2=-1$ with $b=2^{c+1}-3$ and $c$ prime. The Pell calculation above excludes $c\ge11$.
+
+## Exactly one direct edge and an even chain at the receiving origin
+
+Let $a\to b$ be the only direct edge between the repeated rows. Suppose both exponents are even and both simple rows lie below $b$, in a chain $b^f\to s\to t$. Write
+$$
+a^e+1=2b^h,\qquad b^f+1=2s,\qquad
+s+1=2t a^\alpha b^\beta,\qquad t+1=2^d a^\gamma b^\delta .
+$$
+Here $b\equiv1\pmod4$ and $s$ is low, so only $t$ can be high and the small-cost exclusion gives $d\ge11$. The sole recipients at both repeats force $e,f$ to be powers of two by the distinct primitive layers. By [Cohn's classification](https://doi.org/10.1017/S0017089500031207), $h\le2$, with the sole exception $(a,e,b,h)=(239,2,13,4)$. If $h=2$, then $e=2$ by the quartic equation $X^4+1=2Y^2$. [Quartic reduction](https://publikacio.uni-eszterhazy.hu/3296/1/AMI_47_from211to218.pdf#page=5)
+
+Substitution gives $b^f+3=4t a^\alpha b^\beta$, so $\beta>0$ would force $b=3$. Hence $\beta=0$. In the exceptional Cohn case, $\alpha>0$ would give $13^f\equiv-3\pmod{239}$ with $f$ even, impossible since $-3$ is a nonsquare modulo 239. Thus $\alpha=0$, so $t+1=(13^f+7)/4$. At $f=2$ its cost is two, and at $f\ge4$ reduction modulo 16 gives cost one. This excludes the exception.
+
+### The case where the two summands have a small even part
+
+The full chain equation is
+$$
+(b^f-1)+4(a^\alpha+1)=b^f+4a^\alpha+3
+=2^{d+2}a^{\alpha+\gamma}b^\delta.
+$$
+If $\alpha$ is even (including zero) or $a\equiv1\pmod4$, the second term on the left has valuation three at 2. Hence the first term must also have valuation three. Since $b\equiv1\pmod4$, lifting gives $f=2$ and $v_2(b-1)=2$.
+
+If $\alpha>0$ then $a\mid b^2+3$. For $h=1$, this gives $a=13$ because $b\equiv1/2\pmod a$. In fact $v_a(b^2+3)=1$, since $4(b^2+3)=a^{2e}+2a^e+13$ and $e\ge2$. Thus $\alpha=1$ and
+$$
+t+1=\frac{a^{2e}+2a^e+221}{16a}.
+$$
+At $e=2$ the valuation at 2 of the numerator is six. At every power of two $e\ge4$, write $w=13^e-1$, so $16\mid w$. The numerator is $224+4w+w^2$, of valuation five. In both cases $d<11$. If $h=2$, then $e=2$ and $2(b^2+3)=a^2+7$ gives $a=7,b=5,\alpha=1$. This gives $t=1$, impossible.
+
+If $\alpha=0$, then $t+1=(b^2+7)/4$. Hence $\delta=0$, since otherwise $b\mid7$, and $\gamma>0$ is needed for the return path to $a$. If $h=2$, the identity $2(b^2+7)=a^2+15$ gives $a=3$ or 5, both yielding a nonsquare $b^2$. If $h=1$, then $4(b^2+7)=a^{2e}+2a^e+29$ gives $a=29$. At $e=2$ the numerator has valuation seven. At $e\ge4$ write $w=29^e-1$, with $16\mid w$; the numerator is $32+4w+w^2$, of valuation five. Again $d<11$.
+
+### The remaining high-congruence case
+
+Thus $\alpha$ is odd and $a\equiv3\pmod4$. Put $A=v_2(a+1)$, $E=v_2(e)$ and $F=v_2(f)$. The second term $4(a^\alpha+1)$ has valuation $A+2$. From $2(b^h-1)=a^e-1$, the first term $b^f-1$ has valuation $A+E+F-1$ if $h=1$, and $A+F-1$ if $h=2$ (then $e=2$).
+
+Equality of these valuations with $h=1$ requires $\{e,f\}=\{2,4\}$. Since $\alpha>0$, reducing $b^f+3$ modulo $a$ would give $a\mid3\cdot2^f+1$. For $f=2$ this gives $a=13$, incompatible with $a\equiv3\pmod4$. For $f=4$ it gives $a=7,e=2,b=25$, not a prime. With $h=2$, equality requires $f=8$, and the reduction gives $a\mid3\cdot2^4+1$, so $a=7,b=5$. Here $v_7(5^8+3)=2$, inconsistent with $\alpha$ odd and $\alpha\le e=2$.
+
+Thus the valuations are unequal and $d\le A$. In particular $a\ge2047$, and $b\ge a/\sqrt2$ because $b^h=(a^e+1)/2$ with $h\le2$ and $e\ge2$. Define $P=e-\alpha-\gamma$, $Q=f-h-\delta$, and $D_S=a^P b^Q$. The integer $K=2^{d+3}-D_S$ is positive. Rearrangement of the chain equation gives
+$$
+K=\frac{2^{d+2}}{b^h}+
+  \frac{a^P(4a^\alpha+3)}{b^{h+\delta}}.
+$$
+If $\gamma+\delta>0$, then $P+\alpha=e-\gamma$ and $2^d\le a+1$ give
+$$
+0<K\le \frac{8(a+1)}{a^2}+\frac{14}{a^\gamma b^\delta}<1,
+$$
+a contradiction. If $\gamma=\delta=0$, substitute $a^e=2b^h-1$ to get
+$$
+K=8+\frac{2^{d+2}-4+3a^P}{b^h}.
+$$
+The correction is positive and is bounded above by $8(a+1)/a^2+6/a<1$ since $P=e-\alpha\le e-1$. This is incompatible with integral $K$.
+
+~~~python
+def v2(n):
+    return (n & -n).bit_length() - 1
+
+assert pow(-3,119,239) == 238
+assert v2((13**2 + 7)//4) == 2
+assert v2(13**4 + 2*13**2 + 221) == 6
+assert v2(29**4 + 2*29**2 + 29) == 7
+assert (5**8 + 3) % 7**2 == 0 and (5**8 + 3) % 7**3 != 0
+~~~
+
+Thus an even chain cannot realise the one-direct-edge configuration when both repeated exponents are even.
+
+## Exactly one direct edge, split odd exponents, and a low donor
+
+Let $a\to b$ be the only direct edge, and let the two repeated rows have their separate direct simple children $s,t$. Suppose both exponents are odd and the donor at $a$ is low. The row at $b$ has sole recipient $t$, so $b=2^m-1$ is Mersenne. Its high cost forbids the child returning to $b$, and the return path must be $b\to t\to a$. Thus
+$$
+a^e+1=2s b^h,\qquad
+t=\frac{b^f+1}{b+1},\qquad t+1=2^j a^u,\qquad u,h>0.
+$$
+If $b\nmid a+1$, then $a+1=2s$ and $(a^e+1)/(a+1)=b^h$. Since $a\equiv1\pmod4$ and $b\equiv3\pmod4$, this makes $h$ even, contrary to the square case of Nagell–Ljunggren at negative argument.
+
+Hence $b\mid a+1$. The baseline cannot also contain $s$, since the top primitive prime is outside it. Thus $a=2b^r-1$ with $r\ge1$, and $b$ is the least repeated base, so $b\le10^{13}$. The distinct primitive layers force $e$ prime because $s$ is the only recipient outside the baseline. Lifting gives
+$$
+\frac{a^e+1}{a+1}=b^{v_b(e)}s .
+$$
+
+### High simple child
+
+If $s\equiv3\pmod4$, the quotient is $1\bmod4$, so $e=b$ and $v_b(e)=1$. The child cannot return to $a$ by reciprocity. Also its primitive order for base $a$ is $2b$, hence $s\equiv1\pmod b$ and it cannot supply $b$. Thus $s=2^i-1$ is terminal. The expansion at $a=-1+2b^r$ gives
+$$
+b s=\sum_{k=0}^{b-1}(1-2b^r)^k\equiv b\pmod{b^{r+1}}.
+$$
+Consequently $2^{i-1}\equiv1\pmod{b^r}$, and the order is $mb^{r-1}$ by lifting from $2^m-1=b$. In particular $i-1\ge mb^{r-1}$. On the other hand $s<a^{b-1}/b$ gives $i-1<(b-1)(1+rm)$. For $r\ge3$ this upper bound is below $mb^{r-1}$, both for $b=3,m=2$ and for $b\ge7,m\ge3$. Thus $r\le2$.
+
+The identity is now $a^b+2b^{r+1}+1=2^{i+1}b^{r+1}$. The exact valuation check below, for $m=2$ or odd $m\le43$ and $r=1,2$, leaves only $b=3,r=1,a=5$. In this case $t+1=(3^f+5)/4$ cannot supply 5, a contradiction.
+
+### Low simple child
+
+If $s\equiv1\pmod4$, then the quotient identity forces $v_b(e)=0$, so $s=(a^e+1)/(a+1)$. Now $s+1\equiv2\pmod a$, so $s+1=2b^\beta$ with $\beta>0$. Also $s+1>2b^r$, since $e\ge3$, so $\beta>r$. Reduction of the alternating sum modulo $b^r$ gives $s\equiv e\pmod{b^r}$, hence $b^r\mid e+1$. We have
+$$
+a^e+a+2=4b^{r+\beta}.
+$$
+The positive form $4b^{r+\beta}a^{-e}-1=(a+2)a^{-e}$ has coefficient bound $2e(r+1)\le2e^2$, by the size of the right side and $b^r\le e+1$. Its logarithmic heights are $\log2,\log b,\log a$, with $\log b<30$. Matveev gives
+$$
+e<2+4.5\cdot10^{12}(1+\log(2e^2)),
+$$
+so $e<2^{50}$ by comparison at that point and monotonicity of the right side divided by $e$ thereafter. Thus $b^r\le2^{50}+1$.
+
+Let $N$ be least with $b^N\ge2^{100}$. If $\beta\ge N$, then $(-a)^e\equiv a+2\pmod{b^{r+N}}$. Each next digit of the exponent in base $b$ is determined, because $(-a)^{b^k}\equiv1-2b^{r+k}\pmod{b^{r+k+1}}$ for every $k\ge0$. This last congruence follows by induction from the binomial theorem and uses only that $b$ is odd. Over the 99 candidate pairs $(m,r)$, the least exponent residue exceeds $2^{50}$. If $\beta<N$, then $s+1<2^{101}$, whereas $s>a^{e-1}/2$ with $a\ge5$, so $e<80$. The exact check is empty.
+
+~~~python
+indices = [2, *range(3,44,2)]
+high_survivors = []
+for m in indices:
+    b = (1 << m)-1
+    for r in (1, 2):
+        a = 2*b**r-1
+        modulus = 1 << 256
+        residue = (pow(a,b,modulus) + 2*b**(r+1) + 1) % modulus
+        assert residue != 0
+        valuation = (residue & -residue).bit_length()-1
+        lower = b*(a.bit_length()-1) - (r+1)*b.bit_length()
+        if valuation >= lower:
+            high_survivors.append((b,r))
+assert high_survivors == [(3,1)]
+
+large_residues = []
+for m in indices:
+    b = (1 << m)-1
+    power, N = b, 1
+    while power < 1 << 100:
+        power *= b
+        N += 1
+    r = 1
+    while b**r <= (1 << 50)+1:
+        a = 2*b**r-1
+        target = a+2
+        e0 = 0
+        for k in range(N):
+            scale = b**(r+k)
+            modulus = b*scale
+            old = pow(-a,e0,modulus)
+            assert (target-old)%scale == 0
+            coefficient = (pow(-a,b**k,modulus)-1)//scale % b
+            digit = ((target-old)//scale*pow(coefficient,-1,b)) % b
+            e0 += digit*b**k
+            assert pow(-a,e0,modulus) == target % modulus
+        large_residues.append(e0)
+
+        for e in range(3,80,2):
+            s = (a**e+1)//(a+1)
+            odd = (s+1)//2
+            while odd % b == 0:
+                odd //= b
+            assert odd != 1
+        r += 1
+assert len(large_residues) == 99
+assert min(large_residues) == 7178979843564162746649677
+assert min(large_residues) > 2**50
+~~~
+
+Thus in the remaining split odd-exponent configuration the direct donor must itself be high.
+
+## Exactly one direct edge, split odd exponents, and a high donor
+
+In the remaining split case both repeated origins are odd and high. Keep $a\to b$, with respective children $s,t$ and the path $b\to t\to a$. Reciprocity forbids either child returning to its direct parent. Thus
+$$
+a^e+1=2^c s b^h,\qquad s+1=2^i b^\beta,\qquad
+b^f+b+2=2^{m+j}a^u,\qquad b=2^m-1 ,
+$$
+where $h,u>0$, $h+\beta\le f$, $u\le e$, and $f$ is prime. At $a$ the possible odd factors of $a+1$ are $b,s$, and both cannot occur because the top primitive prime needs a recipient outside the baseline. We treat the baselines supported on $b$, supported on $s$, and purely dyadic.
+
+### Quantitative bounds for the split equations
+
+Suppose first $b<a$, so $m\le43$ by the least-base bound. Choose a smooth comparison value $\widetilde a$ as follows.
+
+| Baseline at $a$ | $\widetilde a$ | Size parameter $X$ |
+| --- | --- | --- |
+| $a+1=2^c b^r$ | $a+1$ | $a$ |
+| $a+1=2^c s$ | $2^c(s+1)$ | $s$ |
+| $a+1=2^c$ | $a+1$ | $a$ |
+
+The middle case has the additional restriction $c<m$. Indeed the quotient at $a$ is $b^h$, where $h$ is odd by the square case at negative argument and $e\le(b-1)/2$ by the primitive order at $b$. If $c\ge m$, then the quotient modulo $2^m$ gives $e\equiv-1\pmod{2^m}$, impossible. In all three rows $\widetilde a=2^k b^l$, $\log(\widetilde a/a)<2/X$, and $\log a\le\log X+30$. Also $b^f>ba$ by the downstream equation and $u>0$, and $u<f$ since $a>b$. Thus the positive logarithm
+$$
+\log(2^{m+j+ku} b^{lu-f})
+=\log(1+(b+2)/b^f)+u\log(\widetilde a/a)
+<2(f+1)/X
+$$
+has integer coefficients bounded by $3fm$: $\widetilde a<2a$ and $(b+1)2^j a^u<2b^f$. If $X\ge2(f+1)$, the corresponding multiplicative form is less than $4(f+1)/X$. The two-argument Matveev estimate on $2,b$, or the elementary bound if $X$ is smaller, gives
+$$
+\log X<3.1\cdot10^{10}(1+\log(3fm)).
+$$
+The three-argument estimate on $(b+1)2^j a^u b^{-f}-1=(b+2)b^{-f}$, with coefficient bound $2fm$, gives $f<2+1.5\cdot10^{11}\log a(1+\log(3fm))$. Together these imply $f<2^{90}$ by testing at that threshold and using decrease of the logarithmic bound divided by $f$ thereafter. The fixed ratio $\log b/\log2$ has a rational approximant with denominator between $2^{99}$ and $2^{104}$ and error below the inverse square of its denominator, as verified below. Since $|lu-f|\le3fm<2^{98}$, the nonzero normalised form has magnitude greater than $2^{-105}$ (also true if $lu-f=0$). Its upper bound therefore gives $X<2^{256}$.
+
+Suppose next $a<b$. The baseline cannot use $b$. If it uses $s$, then $s<a<b$ and $s$ cannot supply $b$, so $s=2^i-1$ is terminal and $a=2^c(2^i-1)-1\le10^{13}$. Otherwise $a$ is Mersenne and has the same upper bound. These give the finite least-base candidates in the replay below.
+
+Write $L=1+\log(86e)$. In the baseline-simple case $\Phi_e(a)=b^h$, so $e<3+fm$. In the Mersenne case
+$$
+2^{c+i}b^{h+\beta}a^{-e}-1=(2^c b^h+1)a^{-e}<2/s .
+$$
+The coefficient bound is $86e$, since $2^{c+i}b^{h+\beta}<2a^e$. Matveev bounds $\log s$ by $\log2+1.5\cdot10^{11}\log2\log a\log b\,L$. Using $h\le f$ in the equation at $a$ consequently gives
+$$
+e<4+fm+1.5\cdot10^{11}mL .
+$$
+As in the no-direct case, the two forms at $b$ give
+$$
+f<2+4.5\cdot10^{12}(1+\log(2fm)),\qquad
+m<\log_2 f+3\cdot10^{10}(1+\log\max(mf,e)).
+$$
+If $m\ge2^{60}$, the bounds at $a$ and $b$ imply $f<m/2$ and $e<m^2$, which contradict the last bound. Thus $m<2^{60}$, $f<2^{50}$ and $e<2^{112}$ by those same bounds. The two-log form at $b$ has
+$$
+0<1-2^{m+j-mf}a^u<f2^{-m}.
+$$
+The rational approximants to $\log a/\log2$ with denominator between $2^{113}$ and $2^{132}$ give $m<256$. Then the three-argument bounds give $f<2^{49}$, $e<2^{59}$, and the same approximation with denominator between $2^{60}$ and $2^{80}$ gives $m<160$. Both rational denominator tests are included below. These estimates use only the monotonicity of the stated upper bounds divided by the exponent. The approximation step uses $|u\,\log a/\log2+k|>1/(2B)$ when $0<u<B/2$ and the approximant with denominator $B$ has error below $1/B^2$. The form has smaller magnitude if $m$ reaches the proposed cutoff.
+
+### Baseline supported on the other repeat
+
+If $a+1=2^c b^r$ with $r>0$, then $b<a$ and $a<2^{256}$ by the bound just proved. The only possible primitive prime outside the baseline is $s$, so $e$ is prime and $\Phi_e(a)=b^{v_b(e)}s$. If $e=b$, the primitive order at $s$ gives $s\equiv1\pmod b$, so $s$ is terminal. Thus $a^b+(a+1)b+1$ is a power of two times $b^{r+1}$. The exact valuation and size tests below exclude this.
+
+If $e\ne b$, then
+$$
+a^e+a+2=2^{c+i}b^{r+\beta}.
+$$
+The positive form with ratio $a^{-e}$ has coefficient bound $512e$ and heights $\log2,\log b,\log a$. Its value is $(a+2)/a^e$, so Matveev gives $e<2^{60}$. If $i\ge128$ or $b^\beta\ge2^{128}$, respectively, use the congruence $(-a)^e\equiv a+2$ modulo $2^{c+128}$ or modulo $b^{r+N}$, where $N$ is least with $b^N\ge2^{128}$. The base $-a$ is one modulo $2^c$ or $b^r$, with exact valuation of its difference from one, so one exponent digit lifts at each step. The replay shows both residues exceed the bound on $e$. Otherwise $a^e<2^{512}$ and $a\ge11$, so the finite direct check suffices.
+
+### Baseline supported on the simple child
+
+Here $\Phi_e(a)=b^h$ and $h$ is odd. If $b<a$, then $\Phi_e(a)>b$ and hence $h\ge3$. The primitive order gives $2e\mid b-1$, so $a^{b-1}\equiv1\pmod{b^3}$ is necessary. For each permissible $b$, the bounds $c<m$ and $s+1=2^i b^\beta$, $s<2^{256}$ give a finite list; none passes this congruence and the necessary primality filters.
+
+If $a<b$, then the donor belongs to the thirty least-base candidates below, and $b$ has Mersenne index below 160. For $h\ge3$ the same congruence excludes all pairs. For $h=1$, exact enumeration of the small $e$ directly tests $\Phi_e(a)=b$; the bound on $b$ gives $e<160$. There is no pair.
+
+### Pure dyadic baseline
+
+Both bases are Mersenne. Whichever is the least, the bounds above put their indices at most 256. At each pair, the order of $a$ modulo $b$ has dyadic valuation one and its odd part divides $e$. This odd part is greater than one because $b$ does not divide $a+1$. The at most two available nonbaseline primes imply that $e$ is prime or a prime square. The factorisation of $b-1$ therefore gives a short exact exponent list. The eighteen candidates have $e\le961$; the corresponding $s$ values never have $s+1$ supported on 2 and $b$, except the invalid $s=1$.
+
+### Exact replay for the high split case
+
+The logarithm intervals use $\log x=2\sum_{k\ge0}z^{2k+1}/(2k+1)$ with $z=(x-1)/(x+1)$ and a geometric upper bound on the positive tail. The Mersenne list uses Lucas–Lehmer. All membership tests on other candidate primes are necessary tests only; composite false positives cannot invalidate the exclusion. Run from the research directory.
+
+~~~python
+from fractions import Fraction
+from math import gcd, isqrt, prod
+from runpy import run_path
+
+could = run_path("erdos1052-pure-forest-gap.py")["could_be_prime"]
+
+def is_prime(n):
+    if n < 2:
+        return False
+    if n % 2 == 0:
+        return n == 2
+    return all(n % d for d in range(3,isqrt(n)+1,2))
+
+def lucas_lehmer(m):
+    if m == 2:
+        return True
+    b = (1 << m)-1
+    value = 4
+    for _ in range(m-2):
+        value = (value*value-2) % b
+    return value == 0
+
+def log_bounds(z):
+    term, lo = z, Fraction(0)
+    for k in range(180):
+        lo += 2*term/(2*k+1)
+        term *= z*z
+    return lo, lo + 2*term/(361*(1-z*z))
+
+log2_lo, log2_hi = log_bounds(Fraction(1,3))
+
+def approximation(a, min_bits, max_bits):
+    k = a.bit_length()-1
+    a_lo,a_hi = log_bounds(Fraction(a-2**k,a+2**k))
+    lo,hi = k+a_lo/log2_hi,k+a_hi/log2_lo
+    value = lo
+    previous_n,n,previous_d,d = 0,1,1,0
+    while d <= 1 << min_bits:
+        q = value.numerator//value.denominator
+        previous_n,n = n,q*n+previous_n
+        previous_d,d = d,q*d+previous_d
+        value = 1/(value-q)
+    assert d < 1 << max_bits and gcd(n,d) == 1
+    assert max(abs(lo-Fraction(n,d)),abs(hi-Fraction(n,d))) < Fraction(1,d*d)
+
+def v2(n):
+    return (n & -n).bit_length()-1
+
+def lift(a, base, R):
+    # Solve (-a)^e = a+2 in the subgroup 1 mod base^R,
+    # to exponent modulus at least 2^128.
+    power = 1
+    residue = 0
+    while power < 1 << 128:
+        scale = power*base**R
+        modulus = base*scale
+        old = pow(-a,residue,modulus)
+        difference = (a+2-old) % modulus
+        assert difference % scale == 0
+        coefficient = (pow(-a,power,modulus)-1)//scale
+        assert gcd(coefficient,base) == 1
+        digit = (difference//scale * pow(coefficient,-1,base)) % base
+        residue += digit*power
+        assert pow(-a,residue,modulus) == (a+2)%modulus
+        power *= base
+    return residue
+
+ms = [m for m in range(2,257) if is_prime(m) and lucas_lehmer(m)]
+assert ms == [2,3,5,7,13,17,19,31,61,89,107,127]
+sm = [m for m in ms if m <= 43]
+least_baseline = set()
+for i in sm:
+    s = (1 << i)-1
+    c = 2
+    while (a := (s << c)-1) <= 10**13:
+        if could(a):
+            least_baseline.add(a)
+        c += 1
+assert len(least_baseline) == 30
+for a in least_baseline | {(1 << m)-1 for m in sm}:
+    approximation(a,113,132)
+    approximation(a,60,80)
+for m in sm:
+    approximation((1 << m)-1,99,104)
+
+checked = 0
+for m in sm:
+    b = (1 << m)-1
+    r = 1
+    while 4*b**r <= 1 << 256:
+        c = 2
+        while (baseline := (1 << c)*b**r) <= 1 << 256:
+            a = baseline-1
+            if could(a):
+                checked += 1
+
+                # e=b, and the primitive child is terminal Mersenne.
+                modulus = 1 << (c+1024)
+                residue = (pow(a,b,modulus)+baseline*b+1) % modulus
+                lower = b*(a.bit_length()-1) - (r+1)*b.bit_length()
+                if not residue or v2(residue) >= lower:
+                    assert b < 100
+                    s = (a**b+1)//(baseline*b)
+                    assert s & (s+1)
+
+                # e != b. Either a large lift or the small-exponent range.
+                assert lift(a,2,c) > 2**60
+                assert lift(a,b,r) > 2**60
+                for e in range(3,259,2):
+                    if e == b:
+                        continue
+                    value = (a**e+1)//baseline+1
+                    i = v2(value)
+                    if i >= 128:
+                        continue
+                    odd = value >> i
+                    while odd % b == 0:
+                        odd //= b
+                    assert odd != 1
+            c += 1
+        r += 1
+assert checked == 1048
+
+# Baseline simple, a least: high powers fail the Wieferich condition,
+# and the prime quotient case has no Mersenne solution.
+for a in least_baseline:
+    for m in ms:
+        b = (1 << m)-1
+        if a < b:
+            assert pow(a,b-1,b**3) != 1
+    for e in range(3,161,2):
+        quotient = (a**e+1)//(a+1)
+        if quotient >= 1 << 160:
+            break
+        assert quotient & (quotient+1) or not could(quotient)
+
+# Baseline simple, b least.
+checked = 0
+for m in sm:
+    b = (1 << m)-1
+    for i in range(1,257):
+        power = 1
+        while power << i <= 1 << 256:
+            s = (power << i)-1
+            if s >= 3 and could(s):
+                for c in range(2,m):
+                    a = (s << c)-1
+                    if a > b:
+                        checked += 1
+                        assert pow(a,b-1,b**3) != 1 or not could(a)
+            power *= b
+assert checked == 3524
+
+# Pure dyadic baseline: exact factor support of b-1 at the possible bases.
+factors = {
+    2: (2,),
+    3: (2,3),
+    5: (2,3,5),
+    7: (2,3,3,7),
+    13: (2,3,3,5,7,13),
+    17: (2,3,5,17,257),
+    19: (2,3,3,3,7,19,73),
+    31: (2,3,3,7,11,31,151,331),
+    61: (2,3,3,5,5,7,11,13,31,41,61,151,331,1321),
+    89: (2,3,5,17,23,89,353,397,683,2113,2931542417),
+    107: (2,3,107,6361,69431,20394401,28059810762433),
+    127: (2,3,3,3,7,7,19,43,73,127,337,5419,92737,649657,77158673929),
+}
+assert set(factors) == set(ms)
+assert all(is_prime(p) for p in {p for fs in factors.values() for p in fs})
+for m, fs in factors.items():
+    assert prod(fs) == (1 << m)-2
+
+checked = 0
+for c in ms:
+    a = (1 << c)-1
+    for m in ms:
+        if m == c or min(c,m) > 43:
+            continue
+        b = (1 << m)-1
+        order = b-1
+        fs = set(factors[m])
+        for p in fs:
+            while order % p == 0 and pow(a,order//p,b) == 1:
+                order //= p
+        if order % 4 != 2:
+            continue
+        k = order//2
+        if k in fs and k % 2:
+            exponents = [k,k*k]
+        elif isqrt(k)**2 == k and isqrt(k) in fs and isqrt(k) % 2:
+            exponents = [k]
+        else:
+            exponents = []
+        for e in exponents:
+            assert e <= 961
+            checked += 1
+            s = (a**e+1)//(a+1)
+            while s % b == 0:
+                s //= b
+            if s <= 1:
+                continue
+            odd = (s+1) >> v2(s+1)
+            while odd % b == 0:
+                odd //= b
+            assert odd != 1
+assert checked == 18
+~~~
+
+Together with the low-donor and even-receiver exclusions, this rules out every exactly-one-direct split configuration.
