@@ -1,10 +1,10 @@
-# Exactly four residual rows at transfers through 262145
+# Exactly four residual rows at transfers through 524289
 
-Under the [compressed-supplier decomposition](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite), Wall's known number \(146361946186458562560000\) is the only unitary perfect number with exactly four odd residual rows and binary transfer \(D\le262145\). The range includes every transfer of bit length at most eighteen. Since \(D\le2^a+1\), it covers all binary exponents \(a\le18\), including Wall's number at \(a=18\).
+Under the [compressed-supplier decomposition](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite), Wall's known number \(146361946186458562560000\) is the only unitary perfect number with exactly four odd residual rows and binary transfer \(D\le524289\). The range includes every transfer of bit length at most nineteen. Since \(D\le2^a+1\), it covers all binary exponents \(a\le19\), including Wall's number at \(a=18\).
 
 ## Exact residual enumeration
 
-The residual rows have distinct odd prime bases, total dyadic cost \(b=\operatorname{bitlength}(D)\), and abundance \(2^b/D\). Each \(p\mid D\) is a repeated residual base of exponent at least \(\max(2,v_p(D))\). The [replay](erdos1052-four-row-transfer-replay.py) visits 544,420 states through 4095, then 1,621,894, 812,929, 1,728,915 and 3,345,112 for composite transfers in the extensions through 32769, 65537, 131073 and 262145 respectively. The last band includes 54,787 composite transfers and yields no additional rows. The [prime-transfer exclusion](erdos1052-prime-transfer-exact.md) covers the primes in the extensions, including the 10,749 in the last band. The resulting list satisfies the necessary residual conditions.
+The residual rows have distinct odd prime bases, total dyadic cost \(b=\operatorname{bitlength}(D)\), and abundance \(2^b/D\). Each \(p\mid D\) is a repeated residual base of exponent at least \(\max(2,v_p(D))\). The [replay](erdos1052-four-row-transfer-replay.py) visits 544,420 states through 4095, then 1,621,894, 812,929, 1,728,915, 3,345,112 and 6,164,146 for composite transfers in the extensions through 32769, 65537, 131073, 262145 and 524289 respectively. The last band includes 110,682 composite transfers and yields no additional residual tuples. The [prime-transfer exclusion](erdos1052-prime-transfer-exact.md) covers the primes in the extensions, including the 20,390 in the last band. The endpoint \(524289=3\cdot174763\) is composite. The resulting list satisfies the necessary residual conditions.
 
 | \(D\) | Residual rows | Further check |
 | ---: | --- | --- |
@@ -33,6 +33,8 @@ The bound on \(x\) also holds when \(x\le k\). After choosing the first two rows
 \]
 
 Both factors are positive and the smaller is at most \(\sqrt{NM}\). Exact enumeration of the divisors of \(NM\) in that range gives all possible last pairs. Every prime dividing the denominator of a remaining target must be a base of one of the remaining rows. A denominator prime already used rules the prefix out. The calculation checks all remaining candidates for exact dyadic cost, distinct bases, and the mandatory powers from \(D\). The replay also closes the seed at \(a=18\) for \(D=125\) and verifies the product identity for Wall's number. In the extension the same ordered bound is also applied to the \(k-h\) optional rows after dividing the target by the maximum combined abundance of the \(h\) mandatory bases. The maximum uses the minimum allowed prime power at each mandatory base, so it only relaxes the target for the optional rows. If no optional row remains, the next row is generated directly as a power of one of the mandatory bases.
+
+After choosing a row \(x\), the remaining target is multiplied by \(x/(x+1)\). Its new denominator can only have prime factors from the previous denominator and \(x+1\). Its numerator can only have prime factors from 2 and the row bases already chosen. The replay uses these supports for exact divisor enumeration and avoids refactoring large products.
 
 ## Transfer 65341
 

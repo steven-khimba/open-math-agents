@@ -20,21 +20,20 @@ def residuals(transfer, *, tighten=False):
     expected_cost = transfer.bit_length()
     supplied = FACTOR(transfer)
 
-    def visit(target, left, cost_left, picked, occupied, missing):
+    def visit(target, left, cost_left, picked, occupied, missing, denominator_support):
         nonlocal state_count
         state_count += 1
         if cost_left < left or target <= 1:
             return
         lower = picked[-1] if picked else 1
-        denominator_support = FACTOR(target.denominator)
-        must_include = missing | denominator_support.keys()
-        if occupied & denominator_support.keys() or len(must_include) > left:
+        must_include = missing | denominator_support
+        if occupied & denominator_support or len(must_include) > left:
             return
         if left == 2:
             n, m = target.as_integer_ratio()
             delta = n - m
             product = n * m
-            bases = FACTOR(n).keys() | denominator_support.keys()
+            bases = {2} | occupied | denominator_support
             for divisor in SMALL_DIVISORS(product, bases):
                 x, x_rem = divmod(divisor + m, delta)
                 y, y_rem = divmod(product // divisor + m, delta)
@@ -81,10 +80,15 @@ def residuals(transfer, *, tighten=False):
                 continue
             if base in supplied and value < base**max(2, supplied[base]):
                 continue
-            visit(target * Fraction(value, value + 1), left - 1, cost_left - cost,
-                  (*picked, value), occupied | {base}, missing - {base})
+            remaining = target * Fraction(value, value + 1)
+            candidates = denominator_support | FACTOR(value + 1).keys()
+            remaining_support = {p for p in candidates if remaining.denominator % p == 0}
+            visit(remaining, left - 1, cost_left - cost, (*picked, value),
+                  occupied | {base}, missing - {base}, remaining_support)
 
-    visit(Fraction(1 << expected_cost, transfer), 4, expected_cost, (), set(), set(supplied))
+    supplied_bases = set(supplied)
+    visit(Fraction(1 << expected_cost, transfer), 4, expected_cost, (), set(),
+          supplied_bases, supplied_bases)
     return sorted(set(solutions)), state_count
 
 
@@ -145,22 +149,32 @@ def main():
             hits.append((transfer, rows))
     assert tuple(hits) == EXPECTED, hits
     assert states == 544_420, states
+    print(f'{len(hits)} four-row ledgers at D<=4095 in {states:,} states')
 
     extension, extension_states, _ = composite_band(4097, 32769)
     assert extension == [(7203, [(11, 27, 191, 16807)])], extension
     assert extension_states == 1_621_894, extension_states
+    print(f'Only D=7203 adds a ledger through 32769 among composite transfers ({extension_states:,} states)')
 
     third_band, third_states, third_primes = composite_band(32771, 65537)
     assert third_band == [(65341, [(361, 8191, 16381, 32761)])], third_band
     assert third_states == 812_929 and third_primes == 3_031
+    print(f'Only D=65341 adds a ledger through 65537 among composite transfers ({third_states:,} states)')
 
     fourth_band, fourth_states, fourth_primes = composite_band(65539, 131073)
     assert not fourth_band, fourth_band
     assert fourth_states == 1_728_915 and fourth_primes == 5_708
+    print(f'No additional ledgers through 131073 among composite transfers ({fourth_states:,} states)')
 
-    final_band, final_states, final_primes = composite_band(131075, 262145)
+    fifth_band, fifth_states, fifth_primes = composite_band(131075, 262145)
+    assert not fifth_band, fifth_band
+    assert fifth_states == 3_345_112 and fifth_primes == 10_749
+    print(f'No additional ledgers through 262145 among composite transfers ({fifth_states:,} states)')
+
+    final_band, final_states, final_primes = composite_band(262147, 524289)
     assert not final_band, final_band
-    assert final_states == 3_345_112 and final_primes == 10_749
+    assert final_states == 6_164_146 and final_primes == 20_390
+    print(f'No additional ledgers through 524289 among composite transfers ({final_states:,} states)')
 
     residual = (79, 157, 313, 625)
     simple = HELPERS['binary_group'](18, 125, {5, 79, 157, 313})
@@ -169,11 +183,6 @@ def main():
     n = 2**18 * prod(odd_rows)
     assert n == 146361946186458562560000
     assert (2**18 + 1) * prod(row + 1 for row in odd_rows) == 2 * n
-    print(f'{len(hits)} four-row ledgers at D<=4095 in {states:,} states')
-    print(f'Only D=7203 adds a ledger through 32769 among composite transfers ({extension_states:,} states)')
-    print(f'Only D=65341 adds a ledger through 65537 among composite transfers ({third_states:,} states)')
-    print(f'No additional ledgers through 131073 among composite transfers ({fourth_states:,} states)')
-    print(f'No additional ledgers through 262145 among composite transfers ({final_states:,} states)')
     print('Wall ledger and complete seed verified')
     verify_binary_65341()
 
