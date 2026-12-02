@@ -1,5 +1,15 @@
 # Erdős 1052 research checkpoint
 
+## Five experiments on the transfer problem
+
+1. [Two-prime models and exact valuations](erdos1052-finite-precision-transfer.md) separates modular tests at fixed precision from the exact copies needed by each prime.
+2. [Competing suppliers above 155383](erdos1052-17029-ancestor-horizon.md) traces the forced ancestors in the case with repeated base 17029.
+3. [Reverse donor screen](erdos1052-seven-reverse-screen.md) tests the residual seven-row source and compares its pruning with an exhaustive six-row result.
+4. [Substitutions from the known examples](erdos1052-substitution-chains.md) enumerates equal-abundance refinements. A [one-row binary lift](erdos1052-one-row-binary-lift.md) gives a separate bound on the length of one class of chains.
+5. [Downstream denominator sieve](erdos1052-six-candidate-denominator-sieve.md) tests small reduced denominators against the simple rows reachable from a repeated origin.
+
+The [bounded-denominator theorem](erdos1052-bounded-denominator-finiteness.md) gives a qualitative finiteness result for terminal components of arbitrary width when their least base has bounded inverse-row denominator and the eligible simple rows lie in a fixed finite set. The [direct-supply ledger](erdos1052-six-candidate-direct-supply.md) identifies the single possible direct arrow between repeated rows in the six-candidate branch and counts its contribution exactly.
+
 The [2 December handoff](handoff-2026-12-02-pause.md) records the first checkpoint and replay commands. Further results from the resumed work are below.
 
 - The [component determinant bound](erdos1052-terminal-component-determinant.md) reduces a downstream transfer calculation to two logarithms and bounds the smallest physical row in terms of a reduced determinant denominator.
