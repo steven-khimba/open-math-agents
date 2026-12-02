@@ -286,6 +286,56 @@ incoming edge. Thus at least \(\Omega_-(m)-\omega_-(m)+1\)
 distinct receiving columns require an extra odd supplier in
 that case. The suppliers themselves need not be distinct.
 
-The [modular replay](erdos1052-layer-strata.py) checks examples
-and tests the valuation formulae over a finite grid. The
-arguments above have no exponent or support cutoff.
+## Two required recipients at dyadic part two
+
+Let \(a=2m\) with \(m\) odd. Keep the notation \(D=D_0D_1\), and set
+\[
+ B=\sum_{\ell\mid m,\;\ell\equiv5,7\bmod8} v_\ell(m),
+ \qquad K=2B-v_5(m).
+\]
+There are at least \(K\) distinct seed primes other than 5 congruent to 2 modulo 3. Consequently
+\[
+ K\;\le\; \omega_-(D_0/5^{v_5(D_0)})+v_3(D_1)
+                 +\mathbf1_{3\nmid D}-\mathbf1_{5\nmid D}.
+\]
+The distinct-prime count applies even if some of these seed primes are simple. For comparison with the total number of transfer factors, one also has
+\[
+ \Omega(D)\;\ge\;\tau(m)+B-\mathbf1_{3\mid m}-\mathbf1_{3\nmid D}.
+\]
+
+Use the [signed cyclotomic factors](erdos1052-pure-prime-square.md#the-split-seed-excludes-all-other-pure-negative-layers-at-k2), with \(S_c^\sigma=2^c+\sigma2^{(c+1)/2}+1\). Let \(\chi_4\) and \(\chi_8\) be the characters modulo 4 and 8 corresponding to \(-1\) and 2. Then
+\[
+ S_c^{\sigma\chi_8(d/c)}\equiv-\sigma\chi_4(d)\, (\chi_4\chi_8)(d/c)\pmod3.
+\]
+In the Möbius product for \(d>1\) the constant factors cancel. The product of \(t^{\mu(t)}\) over \(t\mid d\) is the underlying prime \(\ell\) for a prime power \(d=\ell^j\) and 1 otherwise. Thus both halves are \((\chi_4\chi_8)(\ell)\) modulo 3 in a prime-power layer and 1 modulo 3 in every other noninitial layer. The character is negative precisely at \(\ell\equiv5,7\pmod8\).
+
+Choose a prime congruent to 2 modulo 3 with odd multiplicity in each negative half. The only possible imprimitive factor of a prime-power layer at this phase is 5, in the layers \(d=5^j\), since the index prime would have to have order four. By LTE, exactly one half contains one copy of 5 at each such layer. Choose 5 in those halves and discard its \(v_5(m)\) occurrences from the distinct-prime count. The other witnesses have exact orders \(4d\), and the two halves of one layer are coprime. A repeated witness goes into the direct part \(D_0\). A simple witness supplies 3. The latter supplies either count against \(v_3(D_1)\) or fill the possible sole simple copy of 3. A simple 5 spends one of those supplies already at the initial factor. This proves the first inequality.
+
+For the second inequality, each of the \(B\) selected prime-power layers spends at least two transfer units, with one possible exception of one unit lower if it supplies simple 3. This count includes a direct 5 in a higher power-of-five layer, where 5 is necessarily repeated. Every other layer spends at least one unit apart from the following exceptions for pure layers. The [negative-layer gap](erdos1052-pure-prime-square.md#pure-negative-squarefree-layers-at-k2) and the signed split leave only index 3 as a possible pure negative layer. A pure positive layer has abundance at least \(8/5\), so the [pure no-3 cap](erdos1052-semiprime-shapes.md) forces it to contain simple 3. The pure positive exception and a missing unit in a selected prime-power layer therefore share a single allowance, and that allowance applies only when \(3\nmid D\). Summing over the layers gives the bound.
+
+When \(D\) is coprime to 15, every one of the \(2B\) witnesses is repeated and has even exponent in \(n\), since 5 has already supplied simple 3. If a witness \(p\) does not divide \(m\), LTE gives its entire seed valuation in its own layer. This valuation is odd by selection. Such a column needs an extra supply from outside the seed. The least prime of \(m\) is never a witness, since a witness of a layer \(\ell^j\) exceeds \(4\ell^j\). Hence, for \(m>1\), at least \(\max(0,2B-\omega(m)+1)\) distinct repeated columns require extra supply.
+
+In the same coprime case with \(B>0\), multiplying these distinct lower bounds gives
+\[
+ D_0>4^{2B}\prod_{\ell\mid m,\;\ell\equiv5,7\bmod8}
+                   \ell^{v_\ell(m)(v_\ell(m)+1)}.
+\]
+This bounds the size of the selected part of \(m\) by \(\sqrt{D_0}/4^B\), and the logarithmic cost grows quadratically with each prime exponent.
+
+There is a magnitude bound even when the transfer exponents are unbounded. Assume \(3\nmid D\), and let \(M\) be the least common multiple of the prime powers \(d=\ell^j\) with \(\ell\equiv5,7\pmod8\) for which a prime \(p\mid D_0\) satisfies \(p\equiv2\pmod3\) and \(\operatorname{ord}_p(2)=4d\). The least common multiple of an empty set is 1. Then
+\[
+ \prod_{\ell\mid m,\;\ell\equiv5,7\bmod8}\ell^{v_\ell(m)}\;\mid\;5M.
+\]
+For \(\ell\ne5\), the top layer \(d=\ell^{v_\ell(m)}\) has two primitive witnesses, and at least one must be repeated. For \(\ell=5\), only one primitive witness is guaranteed per layer. At most one such layer may use simple 3 instead, so when \(v_5(m)\ge2\) at least one of the last two layers supplies a repeated primitive witness. If \(5\nmid D\), then \(5\nmid m\) by LTE and the bound strengthens to divisibility by \(M\). A fixed set of transfer primes therefore gives a fixed bound on the part of \(m\) supported on primes congruent to 5 or 7 modulo 8, independently of their exponents in \(D\).
+
+### Complete exclusion of transfer 3277
+
+At \(d=7\) the halves are 29 and 113. If \(D\) is coprime to 15, then \(7\mid m\) requires both primes to divide \(D\). If \(D\) is also semiprime, the divisor bound forces \(m=7\): when \(3\nmid m\) it gives \(\tau(m)\le2\), and when \(3\mid m\) the four divisors \(1,3,7,21\) already violate it.
+
+In fact \(D=29\cdot113=3277\) is impossible at every binary exponent. Both primes have order 28 for 2, so neither can divide a Fermat seed factor \(2^{2^s}+1\). At even \(a\) this factor is 2 modulo 3 and supplies a simple prime 2 modulo 3, which supplies simple 3. At odd \(a\) the seed supplies simple 3 directly. Thus no residual row or successor can use 3.
+
+The residual cost is twelve and the abundance is \(4096/3277\). Each residual row is 1 modulo 3, so its abundance factor is 2 modulo 3. The total abundance is 1 modulo 3, so the residual width is even. The [ordered replay](erdos1052-four-row-transfer-replay.py) visits 1, 2, 63, 9,786, 110,443 and 94 states at widths two, four, six, eight, ten and twelve respectively, with no completion.
+
+More generally, if \(D>1\) is supported on \(\{29,113\}\) and every prime factor of \(m\) is 5 or 7 modulo 8, the magnitude bound gives \(m\mid7\). At \(m=1\) the entire binary forest is \(5\to3\), with no transfer. At \(m=7\) the two negative seed primes must both be repeated, so the binary forest again consists only of \(5\to3\), and the direct transfer is exactly 3277. The exclusion therefore covers this whole family at \(a=2m\).
+
+The [modular replay](erdos1052-layer-strata.py) checks the finite arithmetic, including signed residues, order certificates and the residual enumeration. The transfer inequalities have no exponent or support cutoff.

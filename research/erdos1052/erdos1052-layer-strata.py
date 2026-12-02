@@ -3,7 +3,7 @@
 
 from fractions import Fraction
 from functools import cache
-from math import prod
+from math import gcd, prod
 from pathlib import Path
 from runpy import run_path
 
@@ -112,7 +112,50 @@ def check_odd_binary_residues():
     print('Verified the odd binary layer residues and the mixed support exclusion.')
 
 
+def signed_binary_factor(index, terms, sign):
+    factors = []
+    for divisor, mobius in terms:
+        character = 1 if (index // divisor) % 8 in (1, 7) else -1
+        seed = (1 << divisor) + sign * character * (1 << ((divisor + 1) // 2)) + 1
+        factors.append(Fraction(seed)**mobius)
+    layer = prod(factors)
+    assert layer.denominator == 1
+    return layer.numerator
+
+
+def check_even_binary_residues():
+    for index in range(3, 512, 2):
+        terms, _, radical = mobius_layer(index)
+        halves = [signed_binary_factor(index, terms, sign) for sign in (-1, 1)]
+        layer = prod(Fraction((1 << (2 * divisor)) + 1)**mobius for divisor, mobius in terms)
+        assert prod(halves) == layer and gcd(*halves) == 1
+        negative = len(terms) == 2 and radical % 8 in (5, 7)
+        assert [half % 3 for half in halves] == [2 if negative else 1] * 2
+        if radical == 5:
+            assert sorted(gcd(half, 25) for half in halves) == [1, 5]
+    print('Verified the two signed layer residues for all odd indices from 3 through 511.')
+
+
+def check_transfer_3277():
+    directory = Path(__file__).parent
+    prior = run_path(str(directory / 'erdos1052-low-three-five-binary-phases.py'))
+    factors = (29, 113)
+    assert (2**14 + 1) == 5 * prod(factors)
+    assert all(prior['prime'](p) and pow(2, 14, p) == p - 1 and pow(2, 4, p) != 1 for p in factors)
+    assert sorted(signed_binary_factor(7, mobius_layer(7)[0], sign) for sign in (-1, 1)) == list(factors)
+
+    transfer = prod(factors)
+    assert transfer == 3277 and transfer.bit_length() == 12
+    assert transfer % 3 == 2**12 % 3 == 1
+    residuals = run_path(str(directory / 'erdos1052-four-row-transfer-replay.py'))['residuals']
+    for width, count in zip(range(2, 13, 2), (1, 2, 63, 9786, 110443, 94), strict=True):
+        assert residuals(transfer, tighten=True, width=width, forbidden={3}) == ([], count)
+    print('Transfer 3277 has no residual completion in any binary phase.')
+
+
 if __name__ == "__main__":
     check_formulae()
     check_examples()
     check_odd_binary_residues()
+    check_even_binary_residues()
+    check_transfer_3277()
