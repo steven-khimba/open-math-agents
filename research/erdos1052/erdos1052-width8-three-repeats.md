@@ -43,7 +43,7 @@ Its valuation at 2 is $j$, because $v$ is odd. After dividing by $X$, reduction 
 
 The [third-order calculation](erdos1052-2adic-return.md#a-third-order-2-adic-restriction-on-f) therefore applies with source index $i$ and target index $j$. Together with the preceding bound on $v$ it gives $j\ge J_i=(i-1)(2^{2i-1}+2)$. The [specialised Bugeaud–Laurent estimate](erdos1052-repeated-mersenne-exclusion.md#the-explicit-bugeaudlaurent-bound) applies to $(-a)^e-(a+2)$, whose valuation is $i+j$. Its two bases are multiplicatively independent since $\gcd(a,a+2)=1$. Using $e<j2^{i-1}$, as in that estimate, gives
 
-$$ i+j <110,i(i+1)\max\{10,\log j+i\}^2. $$
+$$ i+j <110\,i(i+1)\max\{10,\log j+i\}^2. $$
 
 For $i\ge13$, the logarithmic term exceeds 10 at $j=J_i$. The function $j/(\log j+i)^2$ is increasing there and $\log J_i<3i$. But
 
