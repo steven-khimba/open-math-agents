@@ -2,6 +2,8 @@
 
 [Binary transfer is bounded through five residual rows](erdos1052-width5-transfer-bound.md). At any fixed width, unbounded transfer needs at least four growing rows and at least two bounded rows downstream of the least repeated base. This leaves exactly four growing rows in any unbounded-transfer family at width six, after passing to a subsequence. The proofs use logarithmic forms, exact valuation balance and an imaginary quadratic unit equation. Lean formalisation remains open.
 
+At width six, [all-repeated growing rows](erdos1052-width6-all-repeated.md) need at least two low-cost rows, and [the even-exponent asymmetric fork](erdos1052-width6-even-tree.md) is excluded. A [single simple chain](erdos1052-terminal-cost-simple-chain.md) cannot follow a growing repeated origin with odd exponent, whatever the fixed chain length. At bounded transfer and arbitrary width, the [cutoff inequality](erdos1052-unrestricted-width-cut.md) forces almost all binary dyadic cost onto large simple rows as the binary exponent grows.
+
 Four reproducible checks complement this argument. The [two-row exchange search](erdos1052-two-row-exchanges.md) recovers only the exchange between 60 and 90 among pairs from the five known examples. The [seven-row reverse screen](erdos1052-seven-reverse-screen.md) excludes 14,034 of 80,414 candidate products in its stated window. In the fixed-base branches, the [16651 check](erdos1052-16651-singleton-tail.md) rules out singleton denominators through 298 and the [17029 check](erdos1052-17029-compatible-intervals.md) forces 4194271 as the supplier of 131071.
 
 ## Five experiments on the transfer problem
