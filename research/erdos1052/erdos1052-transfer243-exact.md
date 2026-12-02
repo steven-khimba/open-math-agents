@@ -1,13 +1,18 @@
 # Exact seed completion at binary transfer 243
 
-Every odd exponent \(a=v_2(n)\) is excluded at binary transfer
-\(243\), regardless of the residual core. The previous
-[shape theorem](erdos1052-transfer243-exponent-shapes.md) excludes
-odd composite exponents. At an odd prime exponent \(a>80\), one
+Binary transfer \(243\) is impossible at every binary exponent
+\(a=v_2(n)\), regardless of the residual core. This includes
+\(3^7\to547\to137\to23\), the remaining transfer-243 case in the
+four-row residual enumeration.
+
+The [shape theorem](erdos1052-transfer243-exponent-shapes.md) and
+[layer exclusions](erdos1052-transfer243-localisation.md) leave odd
+prime exponents and powers of two. At an odd prime \(a>80\), one
 copy of 3 occurs directly in \(2^a+1\), so the simple rows return
 only four copies. The [exact search](erdos1052-transfer243-exact.cpp)
-exhausts even the relaxed problem that permits at most four
-row returns and does not enforce the shape of the exponent.
+exhausts the relaxation with at most four row returns. Its abundance
+margin bounds the power-of-two phase; a second exact search using
+the Fermat root conditions then exhausts that phase as well.
 
 ## The integer state
 
@@ -84,23 +89,80 @@ that horizon. GMP handles the exact products and comparisons. A
 state limit, horizon limit or exact relaxed completion ends the
 program unsuccessfully. Only an exhausted stack gives an exclusion.
 
+## The abundance margin and the Fermat case
+
+The same exhausted four-copy search gives an ordinary abundance
+gap. At each prefix, let \(t\) be the relative-gain upper bound for
+the discarded horizon. It satisfies \(t<(2G-1)/(2x)<G/x\).
+A forest taking an omitted continuation has abundance at most
+\(A/(1-t)\). Its absolute deficit below \(W\) is therefore at least
+
+\[
+ W-\frac{A}{1-t}=\frac{W(G/x-t)}{1-t}\ge G/x-t.
+\]
+
+A forest ending at the prefix itself also obeys this bound. The
+verifier keeps an integer \(b\) with \(2^{-b}\le G/x-t\) at every
+prefix. Any forest below \(W\) either ends at a visited prefix or
+first leaves the explored tree at a discarded horizon, so exhaustion
+proves that its deficit is at least \(2^{-b}\). With four copies
+the result is \(b=73\), without residual-core omissions.
+
+If \(a=2^s\), the seed \(2^a+1\) is 2 modulo 3 and coprime to 3.
+It has a simple prime divisor \(p\equiv2\pmod3\), whose row returns
+at least one copy of 3. Delete this seed root, retaining all other
+simple rows. The remaining forest returns at most four copies and
+has abundance
+
+\[
+ A'=\frac{W}{(1+2^{-a})(1+1/p)}.
+\]
+
+When \(a\ge80\), a root \(p\ge2^{74}\) would give
+\(W-A'<W(2^{-a}+1/p)\le W(2^{-80}+2^{-74})<2^{-73}\),
+contradicting the four-copy gap. Thus at least one charged seed
+root is below \(2^{74}\). Every prime divisor of a Fermat seed
+with \(s\ge2\) has order \(2^{s+1}\) for 2 and is \(1\bmod 2^{s+2}\)
+by quadratic reciprocity. Therefore \(s\le71\). The earlier
+[seed certificates](erdos1052-transfer243-localisation.md#further-exact-seed-exclusions)
+also exclude all stages through 19 and 26 further stages in this
+range.
+
+The `fermat` search spends up to five copies. Once all five are
+spent, a genuine continuation must keep a charged seed root among
+its visible roots, since every later row has successor prime to 3.
+The verifier tests the surviving root candidates by modular squaring
+across the allowed stages, using the bound \(p<2^{74}\). If spending
+the last copies would leave no candidate among the unchanged roots,
+the new row itself must be a qualifying seed root. It must then have
+cost one since a Fermat seed root is 1 modulo 4. These tests are
+necessary conditions and allow pseudoprime candidates.
+
 ## Replay
 
 The [finite Pratt certificate](erdos1052-pratt-transfer.md#direct-supplier-checks-for-the-three-survivors)
-covers every \(a\le80\). The exact search tests \(G=1\) at every
-prefix with \(e\ge81\), including when charge remains. In `general`
-mode only the repeated prime 3 is excluded from the simple forest.
-The `core` mode additionally excludes the already occupied simple
-rows 23, 137 and 547 in \(3^7\to547\to137\to23\).
+covers every \(a\le80\), and the [seed witness replay](erdos1052-transfer243-pratt-sieve.gp)
+covers the other omitted stages at or below 71. The four-copy run tests
+\(G=1\) at every prefix with \(e\ge81\), including when charge
+remains. The `fermat` run tests the remaining power-of-two exponents
+with the five-copy budget. In `general` mode only the repeated prime
+3 is excluded from the simple forest. The optional `core` mode
+additionally excludes the already occupied simple rows 23, 137 and
+547 in \(3^7\to547\to137\to23\).
 
 ```sh
+python3 erdos1052-pratt-transfer-replay.py
+python3 erdos1052-transfer243-exponent-shapes.py
+python3 erdos1052-transfer243-localisation.py --deep --pratt
 c++ -O3 -std=c++20 erdos1052-transfer243-exact.cpp \
   $(pkg-config --cflags --libs gmpxx) -o /tmp/transfer243-exact
 /tmp/transfer243-exact general 4
+/tmp/transfer243-exact general fermat
 ```
 
 ```text
-Exhausted 12655557 states, horizon 2^72 - 2, maximum expanded roots 11
+Exhausted 12655557 states, horizon 2^72 - 2, maximum expanded roots 11, maximum prefix exponent 417, abundance gap at least 2^-73
+Exhausted 12856895 states, horizon 2^72 - 2, maximum expanded roots 11, maximum prefix exponent 417
 ```
 
 The earlier fixed-width abundance intervals can contain relaxed

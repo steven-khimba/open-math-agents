@@ -173,13 +173,14 @@ The same replay verifies seed divisors for the 32 odd primes from 83
 through 251. At each index their combined 3-weight exceeds five, so
 the odd-prime branch can start at 257. Both checks are finite.
 
-The two remaining full-budget targets are the gaps at \(243/128\)
-with budgets four and five. The search at width \(2^{-60}\) reaches
-relaxed forests for both budgets even with 23, 137 and 547 omitted.
+The interval search below \(243/128\) at width \(2^{-60}\) reaches
+relaxed forests with four or five copies even with 23, 137 and 547
+omitted.
 These searches enforce abundance and the successor rules, and the
 exact binary seed equation is a separate constraint. The
 [exact seed search](erdos1052-transfer243-exact.md) uses that
-constraint to close the odd-prime phase.
+constraint to close the odd-prime and Fermat phases and hence the
+whole transfer.
 
 ```sh
 python3 erdos1052-transfer243-localisation.py --deep --pratt

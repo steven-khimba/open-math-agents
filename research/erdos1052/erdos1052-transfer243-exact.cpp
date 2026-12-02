@@ -26,6 +26,12 @@ constexpr std::array<unsigned, 7> prime_bases{2, 3, 5, 7, 11, 13, 17};
 constexpr int precision = 32;
 constexpr int max_power = 94;
 constexpr unsigned long long max_states = 200'000'000;
+constexpr int first_fermat_stage = 20;
+constexpr int last_fermat_stage = 71;
+constexpr Wide charged_root_ceiling = Wide(1) << 74;
+constexpr std::array<int, 26> excluded_later_stages{
+    21, 22, 23, 25, 26, 27, 28, 29, 30, 31, 32, 36, 37, 38, 39, 40,
+    42, 43, 48, 52, 55, 58, 61, 62, 63, 64};
 static_assert(sizeof(unsigned long) >= sizeof(Word));
 
 int bit_length(Wide value) {
@@ -121,7 +127,8 @@ int first_cost(Wide threshold, Wide odd) {
 
 class Search {
 public:
-    explicit Search(bool omit_residual) : omit_residual_(omit_residual) {}
+    Search(bool omit_residual, bool fermat_only)
+        : omit_residual_(omit_residual), fermat_only_(fermat_only) {}
 
     bool run(int budget) {
         stack_.push_back({{}, Integer(243), 7, budget});
@@ -130,12 +137,18 @@ public:
             stack_.pop_back();
             if (++visited_ > max_states) throw std::runtime_error("state limit reached");
             if (visited_ % 5'000'000 == 0) std::cerr << "Visited " << visited_ << " states\n";
+            if (fermat_only_ && prefix.unspent == 0 && !has_charged_fermat_root(prefix)) continue;
+            max_exponent_ = std::max(max_exponent_, prefix.exponent);
 
             const Integer dyadic = Integer(1) << prefix.exponent;
             const Integer& product = prefix.product_with_unspent_transfer;
             const Integer gap = product - dyadic;
             if (gap <= 0) throw std::logic_error("prefix exceeds its abundance ceiling");
-            if (gap == 1 && prefix.exponent >= 81) {
+            const auto exponent = static_cast<unsigned>(prefix.exponent);
+            const bool possible_exponent = !fermat_only_ ||
+                (exponent >= (1U << first_fermat_stage) && std::has_single_bit(exponent) &&
+                 prefix.unspent == 0);
+            if (gap == 1 && exponent >= 81 && possible_exponent) {
                 std::cout << "Exact relaxed completion at exponent " << prefix.exponent
                           << " after " << visited_ << " states\n";
                 return false;
@@ -157,7 +170,10 @@ public:
             visit_child_sets(prefix, gap, cutoff, power, 0, 1, other_roots);
         }
         std::cout << "Exhausted " << visited_ << " states, horizon 2^" << max_horizon_power_
-                  << " - 2, maximum expanded roots " << max_roots_ << '\n';
+                  << " - 2, maximum expanded roots " << max_roots_
+                  << ", maximum prefix exponent " << max_exponent_;
+        if (!fermat_only_) std::cout << ", abundance gap at least 2^-" << gap_bits_;
+        std::cout << '\n';
         return true;
     }
 
@@ -172,6 +188,31 @@ private:
         const bool passes = passes_prime_filter(value);
         if (prime_cache_.size() < 2'000'000) prime_cache_.emplace(value, passes);
         return passes;
+    }
+
+    // Every Fermat seed in scope has a prime divisor 2 modulo 3. After
+    // all five returns are spent, no future simple row can be such a
+    // charged divisor. One of the current roots must still qualify.
+    bool charged_fermat_root(Wide value, int exponent) const {
+        if (value >= charged_root_ceiling || value % 3 != 2 ||
+            (value - 1) % (Wide(1) << (first_fermat_stage + 2)) != 0) return false;
+        const Integer modulus = to_integer(value);
+        Integer residue = 2;
+        for (int stage = 0; stage <= last_fermat_stage; ++stage) {
+            if (residue == modulus - 1) {
+                return stage >= first_fermat_stage && exponent <= (Integer(1) << stage) &&
+                       !std::binary_search(excluded_later_stages.begin(), excluded_later_stages.end(), stage);
+            }
+            if (residue == 1) return false;
+            residue = (residue * residue) % modulus;
+        }
+        return false;
+    }
+
+    bool has_charged_fermat_root(const Prefix& prefix) const {
+        return std::any_of(prefix.roots.begin(), prefix.roots.end(), [&](Wide root) {
+            return charged_fermat_root(root, prefix.exponent);
+        });
     }
 
     // Upper-bound the terminal contribution above 2^power - 2, in units
@@ -210,16 +251,37 @@ private:
         const auto tail = static_cast<unsigned long>(terminal_bound(power - 1, prefix.unspent));
         const Integer scale = Integer(1) << (power - 1 + precision);
         const Integer boundary = to_integer(cutoff + 1);
-        if ((twice_roots * scale + tail * boundary) * denominator < numerator * scale * boundary) {
+        const Integer cutoff_denominator = scale * boundary;
+        const Integer cutoff_numerator = twice_roots * scale + tail * boundary;
+        if (cutoff_numerator * denominator < numerator * cutoff_denominator) {
+            if (!fermat_only_) record_margin(prefix, gap, cutoff_numerator, cutoff_denominator);
             return 0;
         }
         for (; power <= max_power; ++power) {
             const auto upper = (twice_roots << precision) + terminal_bound(power, prefix.unspent);
             if (static_cast<unsigned long>(upper) * denominator < (numerator << (power + precision))) {
+                if (!fermat_only_) {
+                    record_margin(prefix, gap, Integer(static_cast<unsigned long>(upper)),
+                                  Integer(1) << (power + precision));
+                }
                 return power;
             }
         }
         throw std::runtime_error("no certified horizon within the supported range");
+    }
+
+    void record_margin(const Prefix& prefix, const Integer& gap,
+                       const Integer& tail_numerator, const Integer& tail_denominator) {
+        const Integer& product = prefix.product_with_unspent_transfer;
+        // If a continuation has relative gain at most t, its absolute
+        // deficit below 243/128 is at least gap/product - t.
+        const Integer denominator = product * tail_denominator;
+        const Integer numerator = gap * tail_denominator - product * tail_numerator;
+        if (numerator <= 0) throw std::logic_error("pruning did not preserve an abundance margin");
+        if ((numerator << gap_bits_) >= denominator) return;
+        const auto difference = mpz_sizeinbase(denominator.get_mpz_t(), 2) -
+                                mpz_sizeinbase(numerator.get_mpz_t(), 2);
+        gap_bits_ = difference + ((numerator << difference) < denominator);
     }
 
     void visit_child_sets(const Prefix& prefix, const Integer& gap, Wide cutoff, int power,
@@ -248,8 +310,17 @@ private:
             Wide successor = odd << cost;
             if (successor > max_successor) continue;
 
+            const bool needs_new_charged_root = fermat_only_ && charge == prefix.unspent &&
+                std::none_of(other_roots.begin(), other_roots.end(), [&](Wide root) {
+                    return charged_fermat_root(root, prefix.exponent);
+                });
+            // A Fermat seed root is 1 modulo 4a, so its row cost is one.
+            if (needs_new_charged_root && (charge == 0 || cost != 1 ||
+                !charged_fermat_root(successor - 1, prefix.exponent))) continue;
+            const Wide last_successor = needs_new_charged_root ? successor : max_successor;
+
             const Integer factor = prefix.product_with_unspent_transfer / to_integer(odd);
-            for (; successor <= max_successor; successor <<= 1, ++cost) {
+            for (; successor <= last_successor; successor <<= 1, ++cost) {
                 const Wide value = successor - 1;
                 if (!allowed(value) || !could_be_prime(value)) continue;
                 if ((gap << cost) <= factor) throw std::logic_error("row violates the exact cutoff");
@@ -265,11 +336,14 @@ private:
     }
 
     bool omit_residual_;
+    bool fermat_only_;
     std::array<std::array<Word, 6>, max_power + 1> terminal_cache_{};
     std::unordered_map<Wide, bool, WideHash> prime_cache_;
     std::vector<Prefix> stack_;
     unsigned long long visited_ = 0;
     int max_horizon_power_ = 0;
+    int max_exponent_ = 0;
+    unsigned long gap_bits_ = 0;
     std::size_t max_roots_ = 0;
 };
 
@@ -277,14 +351,16 @@ private:
 
 int main(int argc, char** argv) {
     if (argc != 3 || (std::string_view(argv[1]) != "core" && std::string_view(argv[1]) != "general") ||
-        (std::string_view(argv[2]) != "4" && std::string_view(argv[2]) != "5")) {
-        std::cerr << "Usage: transfer243-exact (core|general) (4|5)\n";
+        (std::string_view(argv[2]) != "4" && std::string_view(argv[2]) != "5" &&
+         std::string_view(argv[2]) != "fermat")) {
+        std::cerr << "Usage: transfer243-exact (core|general) (4|5|fermat)\n";
         return 2;
     }
     const bool omit_residual = std::string_view(argv[1]) == "core";
-    const int budget = argv[2][0] - '0';
+    const bool fermat_only = std::string_view(argv[2]) == "fermat";
+    const int budget = fermat_only ? 5 : argv[2][0] - '0';
     try {
-        Search search(omit_residual);
+        Search search(omit_residual, fermat_only);
         return search.run(budget) ? 0 : 1;
     } catch (const std::exception& failure) {
         std::cerr << "Incomplete: " << failure.what() << '\n';
