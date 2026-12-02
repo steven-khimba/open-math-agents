@@ -38,6 +38,14 @@ For the plus sign, the odd successor of $p_1=2x+3$ is $2^{b-1}+1$. If there is n
 
 The initial factor five, when simple, supplies an additional terminal in a component disjoint from both signed factors. If three is repeated then five itself is terminal, and otherwise its simple child three is terminal. This proves the claimed total.
 
+## The Wieferich budget
+
+For a general fixed $D$, the argument applies separately to either signed half whenever that half's repeated output is supported on non-Wieferich primes. The only other denominator prime in the proof is five, which is non-Wieferich. More precisely, a half with just one terminal must have a pure block at which the largest denominator prime $q$ has $v_q(d)<v_q(2^{\operatorname{ord}_q(2)}-1)$: otherwise the same translation obstruction bounds every pure block. Such a $q$ is a Wieferich prime in the repeated output of that half. If $w(D)$ counts Wieferich factors of the binary transfer with multiplicity, at most $\min(2,w(D))$ signed halves can have just one terminal. The transfers of the two halves spend disjoint valuation units. Thus the binary terminal count is at least
+\[
+ 4-\min(2,w(D))+\mathbf1_{5\nmid D}
+\]
+at sufficiently large prime $\ell$.
+
 ## Many incomparable children from the raw successor
 
 There is a separate size bound which does not require the non-Wieferich hypothesis. Suppose the raw signed factor is prime and $\ell$ tends to infinity at fixed $D$. Its odd successor is $\Phi_3(2^b)$ in the plus sign and $\Phi_6(2^b)$ in the minus sign. In the plus case write $b=b_0 n$ with $b_0=3^{v_3(b)}$. In the minus case take $b_0=2^{v_2(b)}3^{v_3(b)}$. The cyclotomic factorisations of $(2^{3b}-1)/(2^b-1)$ and $(2^{3b}+1)/(2^b+1)$ give orders $3b_0d$ and $6b_0d$ respectively, for each divisor $d\mid n$.
