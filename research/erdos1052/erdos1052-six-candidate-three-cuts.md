@@ -59,3 +59,21 @@ At a displayed bound of 85 the search exhausted every triple of total at most 84
 ```sh
 python3 research/erdos1052/erdos1052-six-candidate-three-cuts.py
 ```
+
+## The exponent of 3967 and the simple-prime product
+
+Let \(e=v_{3967}(n)\). For each odd divisor \(d\mid e\), every prime factor of \(3967^d+1\) divides \(3967^e+1\). A prime outside \(\{3967,167772161\}\cup\{15391,15619,16651,17029,17839,18121\}\) must then occur with exponent one. Its odd successor factors are forced in turn. The search stops each path at a potentially repeated prime and rejects a forbidden simple prime, a conflict with one of the forced suppliers above, or two copies supplied to the same simple prime. The branch forbids simple primes congruent to \(2\pmod 3\) apart from 5.
+
+For \(d=7\), the factor \(3896401840682879646343\) forces 1973, which is forbidden below 2224. For \(d=37\), the factor \(62572089065958942262920177891293549530354225993\) forces 13, also forbidden below 2224. The [replay](erdos1052-six-candidate-3967-orders.py) checks 11 such factor witnesses with PARI/GP and finds 822 further forbidden divisors by scanning primes up to one million for orders \(2d\) with odd \(d\le20000\). Combining these witnesses with the prior exclusions rules out every prime divisor of \(e\) below 67. Hence \(e\ge67\), and \(e\) must be prime if \(e<4489\).
+
+Write \(A=\prod_{q\text{ odd},\ v_q(n)=1}(1+1/q)\). Since \(3967^{67}>2^{800}\), the correction from \(3967\) is smaller than \(1+2^{-800}\). The binary correction and those from the other two repeated primes are each smaller than \(1+2^{-810}\), using \(a\ge2^{23}\), \(v_z(n)\ge128\), and \(v_w(n)\ge512\). The exact inequality \((2-2^{-798})(1+2^{-800})(1+2^{-810})^3<2\) and the unitary perfect identity give
+
+\[
+  2-2^{-798}<A<2.
+\]
+
+This gives a target for a bound on the abundance of forests satisfying the exact supply counts.
+
+```sh
+python3 research/erdos1052/erdos1052-six-candidate-3967-orders.py
+```
