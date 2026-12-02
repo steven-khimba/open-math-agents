@@ -1,6 +1,11 @@
 # Erdős 1052 research checkpoint
 
-For the paused research state and replay commands, see the [2 December handoff](handoff-2026-12-02-pause.md).
+The [2 December handoff](handoff-2026-12-02-pause.md) records the first checkpoint and replay commands. Further results from the resumed work are below.
+
+- The [component determinant bound](erdos1052-terminal-component-determinant.md) reduces a downstream transfer calculation to two logarithms and bounds the smallest physical row in terms of a reduced determinant denominator.
+- The [composite-block construction](erdos1052-composite-block-obstruction.md) attains the exponential size-cut growth with exact prime valuations and gap one at every cutoff. The construction identifies where the prime-power hypothesis matters.
+- The fixed-167772161 replays give [large cofactors at low-transfer binary roots](erdos1052-six-candidate-binary-seed-cofactors.md), [tighter path ceilings](erdos1052-six-candidate-capping-paths.md), and [exact receiving-column bounds and a limit of that relaxation](erdos1052-six-candidate-exact-column-match.md).
+- The [proper-source replay](erdos1052-fermat-five-proper-five.md) uses exact abundance and incoming valuations in the separate (13, 29) residual.
 
 These are partial results on the finiteness of unitary perfect numbers.
 The [problem remains open](https://lefttosolve.com/p/Erdos1052.erdos_1052).
