@@ -209,6 +209,10 @@ def check_deeper_smaller_mark():
     difference = source // 3 - result.signed
     assert valuation(difference, 3) == 4
     assert difference % (3**4 * 5) == 0
+    boundary, _ = check_simultaneous(source, 3, rows, (root,),
+                                      {root: {3: 4, 5: 1}, 263: {3: 1, 11: 1}})
+    outside = source // (3 * root)
+    assert boundary[frozenset({5, 11})] - boundary[frozenset({5})] == -810 * outside
     print("5^19: a first site supplying 3^4 keeps modulus 81 despite the smaller deeper mark")
 
 
@@ -286,6 +290,51 @@ def check_simultaneous(source, direct, rows, roots, marked):
                     assert gcd(*restricted) == gcd(*slice_terms)
                     assert difference % (outside * gcd(*restricted)) == 0
                 assert difference % moduli[smaller] == 0
+
+    faces[frozenset()] = source // direct
+    for still_zero, after in faces.items():
+        blocked = {row for row, selection in marked.items() if still_zero.intersection(selection)}
+        for initially_zero, before in faces.items():
+            if not still_zero < initially_zero:
+                continue
+            toggled = initially_zero - still_zero
+            switches = [prod(q**height for q, height in selection.items() if q in toggled)
+                        for row, selection in marked.items()
+                        if not paths[row] & blocked and toggled.intersection(selection)]
+            if not switches:
+                assert before == after
+            else:
+                assert abs(after) - abs(before) >= outside * prod(switches)
+                assert abs(after) - outside >= (min(switches) - 1) * (abs(before) + outside)
+
+    first_marked = [row for row in marked if not (paths[row] - {row}) & marked.keys()]
+    all_boundaries_equal = len(set(boundaries.values())) == 1
+    all_first_sites_full = all(set(marked[row]) == set(all_targets) for row in first_marked)
+    assert all_boundaries_equal == all_first_sites_full
+
+    support_sums = {}
+    for value, support in terms:
+        support_sums[support] = support_sums.get(support, 0) + value
+    all_targets = frozenset(all_targets)
+    for zeroed in faces:
+        allowed = all_targets - zeroed
+        if not allowed:
+            continue
+        blocked = {row for row, selection in marked.items() if zeroed.intersection(selection)}
+        reachable = [selection for row, selection in marked.items() if not paths[row] & blocked]
+        if frozenset().union(*reachable) != allowed:
+            continue
+        minimums = sorted(min(q**selection[q] - 1 for selection in reachable if q in selection)
+                          for q in allowed)
+        if sum(Fraction(2**i, minimum) for i, minimum in enumerate(minimums)) <= 1:
+            assert support_sums[allowed] != 0
+    nonzero_supports = {support for support, value in support_sums.items() if support and value}
+    first_supports = {frozenset(marked[row]) for row in first_marked}
+    minimal_nonzero = {support for support in nonzero_supports
+                       if not any(other < support for other in nonzero_supports)}
+    minimal_first = {support for support in first_supports
+                     if not any(other < support for other in first_supports)}
+    assert minimal_nonzero == minimal_first
     return boundaries, moduli
 
 
