@@ -2,7 +2,7 @@
 """Check residue, frontier and input identities on exact local cycles."""
 
 from fractions import Fraction
-from itertools import combinations
+from itertools import combinations, product
 from math import gcd, isqrt, prod
 from typing import NamedTuple
 
@@ -212,6 +212,100 @@ def check_deeper_smaller_mark():
     print("5^19: a first site supplying 3^4 keeps modulus 81 despite the smaller deeper mark")
 
 
+def check_simultaneous(source, direct, rows, roots, marked):
+    parents = {child: row for row, children in rows.items() for child in children}
+    multipliers = {row: (row + 1) // prod(children) for row, children in rows.items()}
+    assert all(multipliers[row] * prod(children) == row + 1 for row, children in rows.items())
+    outside = source // (direct * prod(roots))
+    assert outside * direct * prod(roots) == source
+
+    def path(row):
+        ancestors = {row}
+        while row in parents:
+            row = parents[row]
+            ancestors.add(row)
+        return ancestors
+
+    def multiply_terms(factors):
+        return [(prod(value for value, _ in terms), frozenset().union(*(seen for _, seen in terms)))
+                for terms in product(*factors)]
+
+    def expand(row):
+        root_term = [(multipliers[row], frozenset(marked.get(row, {})))]
+        factors = [root_term, *(expand(child) for child in rows[row])]
+        return [(-1, frozenset()), *multiply_terms(factors)]
+
+    paths = {row: path(row) for row in rows}
+    def path_products(targets, allowed_rows):
+        choices = [[row for row in allowed_rows if q in marked.get(row, {})] for q in targets]
+        return [prod(multipliers[row] for row in set.union(*(paths[v] for v in group)))
+                for group in product(*choices)]
+
+    terms = multiply_terms(expand(root) for root in roots)
+    assert outside * sum(value for value, _ in terms) == source // direct
+    all_targets = sorted({q for selection in marked.values() for q in selection})
+    faces = {}
+    face_bounds = {}
+    boundaries = {}
+    moduli = {}
+    for count in range(1, len(all_targets) + 1):
+        for targets in combinations(all_targets, count):
+            target_set = frozenset(targets)
+            active = {row: prod(q**height for q, height in selection.items() if q in target_set)
+                      for row, selection in marked.items() if target_set.intersection(selection)}
+            faces[target_set] = check_selection(source, direct, rows, roots, active).signed
+            assert faces[target_set] == outside * sum(value for value, seen in terms if not seen & target_set)
+            first = {row for row in active if not (paths[row] - {row}) & active.keys()}
+            upper_product = prod(multipliers[row] for row in rows if not paths[row] & first)
+            face_bounds[target_set] = outside * 2**len(first) * upper_product
+            assert abs(faces[target_set]) <= face_bounds[target_set]
+
+            covered = [value for value, seen in terms if target_set <= seen]
+            modulus = gcd(*path_products(target_set, rows))
+            assert modulus == gcd(*covered)
+            boundary = sum((-1)**(len(face) + 1) * value for face, value in faces.items() if face <= target_set)
+            assert boundary == source // direct - outside * sum(covered)
+            assert valuation(boundary, 2) == valuation(source, 2)
+            assert (source // direct - boundary) % (outside * modulus) == 0
+            assert abs(boundary) <= sum(bound for face, bound in face_bounds.items() if face <= target_set)
+            boundaries[target_set] = boundary
+            moduli[target_set] = outside * modulus
+
+            if count == 1:
+                continue
+            for added in targets:
+                smaller = target_set - {added}
+                slice_terms = [value for value, seen in terms if smaller <= seen and added not in seen]
+                difference = boundary - boundaries[smaller]
+                assert difference == outside * sum(slice_terms)
+                forbidden = {row for row, selection in marked.items() if added in selection}
+                avoiding_rows = [row for row in rows if not paths[row] & forbidden]
+                restricted = path_products(smaller, avoiding_rows)
+                assert bool(slice_terms) == bool(restricted)
+                if slice_terms:
+                    assert gcd(*restricted) == gcd(*slice_terms)
+                    assert difference % (outside * gcd(*restricted)) == 0
+                assert difference % moduli[smaller] == 0
+    return boundaries, moduli
+
+
+def check_face_examples():
+    source = 31**2 + 1
+    assert source == 2 * 13 * 37
+    assert 13 + 1 == 2 * 7 and 37 + 1 == 2 * 19
+    boundary, modulus = check_simultaneous(source, 1, {13: (), 37: ()}, (13, 37),
+                                           {13: {7: 1}, 37: {19: 1}})
+    assert (boundary[frozenset({7, 19})], modulus[frozenset({7, 19})]) == (-102, 1064)
+    assert boundary[frozenset({7, 19})] - boundary[frozenset({7})] == -28
+    source = 3**10 + 1
+    boundary, modulus = check_simultaneous(source, 1, {1181: (197,), 197: ()}, (1181,),
+                                           {1181: {3: 1}, 197: {3: 2, 11: 1}})
+    assert (boundary[frozenset({3, 11})], modulus[frozenset({3, 11})]) == (-350, 59400)
+    assert valuation(modulus[frozenset({3, 11})], 3) == 3
+    assert boundary[frozenset({3, 11})] == boundary[frozenset({11})]
+    print("31^2 and 3^10: joint face residues, path moduli and changes of target set verified")
+
+
 def count_candidates(base, receiver, minimum, limit, max_residual, nested):
     modulus = receiver**minimum
     odd_exponent_two_part = 2 ** valuation(base + 1, 2)
@@ -238,6 +332,7 @@ if __name__ == "__main__":
                 {17: (), 3833: (71,), 71: ()}, (17, 3833), 3**2 * 19**2)
     check_mixed_cycle()
     check_deeper_smaller_mark()
+    check_face_examples()
     for base, receiver, minimum in ((5, 7, 6), (19, 3, 10), (3, 19, 4)):
         count = count_candidates(base, receiver, minimum, 100_000, 100, 1)
         print(f"{base} to {receiver}, minimum {minimum}: {count} of 100,000 pass the residue test")
