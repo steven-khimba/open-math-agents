@@ -1,0 +1,154 @@
+# A fixed width-eight set with three repeated rows and one simple row
+
+Consider a fixed closed part $S$ of a hypothetical unbounded-transfer sequence, with three repeated rows and one simple row. The cases below concern a width-eight limit with exactly four fixed rows. They use the [deletion of growing-base supply paths](erdos1052-width6-transfer-bound.md#the-binary-forest-after-deleting-the-large-base-supply-paths). The retained simple binary forest approaches $W=2/A_S$ from below, spending at most the deficit at each fixed repeated base. With $C_S$ the sum of the four fixed costs and $D_S$ the product of those deficits, closed cancellation gives $D_S A_S=2^{C_S}$ and $W=D_S/2^{C_S-1}$. These identities concern the input into $S$, which can include factors from growing residual rows.
+
+## The repeated graph must be strongly connected
+
+Contract the simple row into its repeated supplier's group when the supplier lies in $S$. If it does not, every successor of a repeated row in $S$ targets another repeated row in $S$, since the simple capacity has already been filled from outside. Consider the graph on the three fixed repeated origins and their attached simple rows. A proper terminal strongly connected component cannot exist, as follows.
+
+With a single repeated origin and no simple row, closed output would have to be a power of two, impossible for an odd repeated prime power. With two repeated origins and no simple row, both arrows must occur. [Reciprocity](erdos1052-k3-all-repeated-exclusion.md) forces both costs to equal one, so the [closed mutual-pair calculation](erdos1052-bounded-denominator-finiteness.md#classifying-the-bounded-two-row-part) makes the pair impossible.
+
+With one repeated and one simple row, the same classification gives $(9,5)$ or $(27,7)$. The two outside repeats $p^e,q^f$ cannot supply the already saturated simple prime in the pair. Each must supply the other repeated base, since an even exponent cannot supply 3 and an odd exponent at least three has a primitive prime of order greater than two in its successor, which cannot be 3. Thus there are reciprocal edges, both rows have cost one, and their equations are
+
+$$ p^e+1=2\cdot3^u q^h,\qquad q^f+1=2\cdot3^v p^k, \qquad h\le f,\ k\le e. $$
+
+Here $u+v\le1$ at $(9,5)$ and $u+v\le3$ at $(27,7)$. If one exponent is odd, its row has just one possible primitive recipient other than 3. [Bang–Zsigmondy](https://zenodo.org/records/2131326) applied at order $2t$ for each divisor $t>1$ of that exponent makes the exponent prime. The primitive recipient does not divide the base plus one. Thus an odd row with cost one has base $2\cdot3^a-1$ with $1\le a\le u+v$.
+
+At $(9,5)$ the only possibility for an odd row would have base 5, which is already occupied. Both exterior factors must then be one, and the two repeats would form an impossible closed mutual pair. At $(27,7)$ the odd-exponent bases belong to $\{5,17,53\}$. If $h=f$, substitute the second equation in the first to get $p^k\mid 2\cdot3^u+1$. For even $e$ we have $u=0$, so $p$ would equal the occupied base 3. For odd $e$, the values of $p$ just found and $u\le3$ leave only $p=5,u=3,k=1$. Then $v=0$ and $q^f+1=10$, again giving the occupied base 3. The same argument excludes $k=e$.
+
+With both receiving inequalities strict, multiplication gives $pq\le4\cdot3^{u+v}\le108$. Both exponents cannot be even, because then $u=v=0$. If only $e$ is odd, the possibilities are $p=5$ with $q\in\{11,13,17,19\}$, or $p=17,q=5$. The even row $q$ has one recipient, so Bang–Zsigmondy forces $\operatorname{ord}_p(q)=2f$. For $p=5$, this requires $f=2$ and $q\equiv\pm2\pmod5$, leaving $13,17$, whose squares plus one are $170,290$, neither twice a power of 5. For $p=17,q=5$, the order is 16, so $f=8$, and $5^8+1=2\cdot17\cdot11489$ is not twice a power of 17. If both exponents are odd, the only eligible pair of bases is $5,17$, but $\operatorname{ord}_{17}(5)=16$ would force the exponent at 5 to be even. Thus the closed pair cannot occur in either anchor.
+
+With two repeated rows and one simple row in the component, the [local classification of two-repeat triples](erdos1052-width7-fixed-triple.md#two-repeated-rows-and-a-low-simple-row) gives either $(13,25,49)$ or $(7,9,125)$.
+
+- For $(13,25,49)$ only one copy of 7 is available, so the extra repeated row $a^j$ must satisfy $a^j+1=2^c\cdot7$. Its exponent is odd, and the primitive order $2j\mid6$ gives $j=3$. The alternating quotient $a^2-a+1=7$ then gives $a=3$. The whole fixed set $(13,25,27,49)$ has $D_S=27$. The [gap at $27/16$](erdos1052-width6-transfer-bound.md#two-exact-gap-searches) applies with the fixed bases 3 and 7 omitted, allowing up to three copies of 3.
+- For $(7,9,125)$ only two copies of 5 remain available. Thus $a^j+1=2^c5^h$, $h\in\{1,2\}$. The primitive order gives $2j\mid4$, hence $j=2$ and $c=1$. The two possibilities $a=3,7$ are occupied. This excludes the last proper terminal component.
+
+Consequently the contracted repeated graph is strongly connected. Also the simple row is supplied from within $S$. Otherwise the three repeated rows are themselves closed, and we can insert the extra fixed simple row into the retained binary forest. It has no simple child in the original binary forest because those simple rows have their unique suppliers within the binary group. The resulting limit is twice the reciprocal abundance of the repeated triple, with repeated output bounded by that triple's deficits. The [fixed three-repeat gap calculation](erdos1052-width7-fixed-triple.md#three-repeated-rows) excludes this forest. In particular a surviving four-row fixed set is the entire downstream closure of every repeated origin in it.
+
+## A singleton edge between Mersenne bases
+
+Suppose a repeated row $a^e$ at a Mersenne base has odd exponent and only one odd recipient, which has Mersenne base $b$. Then $a^e=27$ and $b=7$. The argument uses only the local equation of this row.
+
+Write $a=2^i-1$, $b=2^j-1$ and $H_e(a)=(a^e+1)/(a+1)=b^v$. Bang–Zsigmondy gives $e$ prime and $\operatorname{ord}_b(a)=2e$. The square classification quoted in [Bennett–Levin, Proposition 1](https://arxiv.org/pdf/1312.4037) precludes even $v$, since the equation with base $-a$ has no square solution. For odd $v>1$, the same proposition gives a prime divisor of $-a$ congruent to one modulo $v$. The exceptional negative base $-19$ is not relevant. Thus $v\mid a-1$, with the same divisibility for $v=1$, and
+
+$$ v\le 2^{i-1}-1. $$
+
+If $j\le i$, reduction of the alternating sum modulo $2^j$ gives $e\equiv\pm1\pmod{2^j}$, forcing $e\ge b$ and contradicting $2e\mid b-1$. Thus $j>i$, so $e\equiv-1\pmod{2^i}$ and $e\ge2^i-1$. If $i=2$, the bound on $v$ gives $v=1$ and the [local Mersenne quotient equation at 3](erdos1052-two-row-mersenne-anchor.md) gives $e=3,b=7$. Take $i\ge3$ below.
+
+Since $H_e(a)>2^{(i-1)e-i}$ and $b^v<2^{jv}$, we first get $j>2i-2-1/(2^{i-1}-1)$. The index $j>i$ is odd, so $j\ge2i-1$. Put $X=2^i$ and $e=-1+Xu$. We have
+
+$$ H_e(a)+1=e+1-\binom e2 X+\binom e3 X^2-\cdots. $$
+
+Its valuation at 2 is $j$, because $v$ is odd. After dividing by $X$, reduction modulo $X/2$ gives $u-1\equiv0\pmod{X/2}$. Indeed $\binom e2\equiv1\pmod{X/2}$. Thus $e\equiv X-1\pmod{X^2/2}$. If $e=X-1$, the quotient by $X$ has valuation $i-1$: its first two terms are $1-\binom{X-1}{2}=3X/2-X^2/2$, and the subsequent terms are multiples of $X$. This would give $j=2i-1$. On the other hand $e=a$ and $2e\mid b-1$ imply $a\mid2^{j-1}-1$, so $i\mid j-1$. This contradicts $j=2i-1$ for odd $i\ge3$. Consequently $e\ge X-1+X^2/2$. The size estimate now gives $j> (i-1)2^i-1\ge3i-2$.
+
+The [third-order calculation](erdos1052-2adic-return.md#a-third-order-2-adic-restriction-on-f) therefore applies with source index $i$ and target index $j$. Together with the preceding bound on $v$ it gives $j\ge J_i=(i-1)(2^{2i-1}+2)$. The [specialised Bugeaud–Laurent estimate](erdos1052-repeated-mersenne-exclusion.md#the-explicit-bugeaudlaurent-bound) applies to $(-a)^e-(a+2)$, whose valuation is $i+j$. Its two bases are multiplicatively independent since $\gcd(a,a+2)=1$. Using $e<j2^{i-1}$, as in that estimate, gives
+
+$$ i+j <110,i(i+1)\max\{10,\log j+i\}^2. $$
+
+For $i\ge13$, the logarithmic term exceeds 10 at $j=J_i$. The function $j/(\log j+i)^2$ is increasing there and $\log J_i<3i$. But
+
+$$ \frac{J_i}{(\log J_i+i)^2}>\frac{(i-1)2^{2i-1}}{16i^2}>110i(i+1). $$
+
+The last comparison holds at $i=13$ and its left-to-right ratio increases thereafter. This contradicts the estimate. The remaining Mersenne indices are $3,5,7$. For any of these, $j\ge10^8$ would already contradict the same increasing-function estimate at $j=10^8$, using $\log(10^8)<24$. Hence $j<10^8$ and $e<10^{10}$. Also $j\ge J_i>40$, so $(-a)^e\equiv a+2\pmod{2^{i+40}}$. The base $-a$ has order $2^{40}$ at this modulus by lifting the exponent. The following exact lifts give the unique exponent classes, all with least representative larger than $10^{10}$.
+
+~~~python
+expected = {3: 1016512645479, 5: 937891520031, 7: 836725366911}
+for i, residue in expected.items():
+    a = (1 << i) - 1
+    exponent = 0
+    for k in range(1, 41):
+        modulus = 1 << (i + k)
+        if pow(-a, exponent, modulus) != (a + 2) % modulus:
+            exponent += 1 << (k - 1)
+        assert pow(-a, exponent, modulus) == (a + 2) % modulus
+    assert exponent == residue and exponent > 10**10
+~~~
+
+## Restrictions when several repeated rows are high
+
+Call a row high when its cost is at least two. A high repeated row has base $3\bmod4$ and odd exponent. A high repeated row with just one odd recipient has a Mersenne base, by Bang–Zsigmondy since the recipient cannot divide the base plus one. An odd repeated row of cost one has at least two odd recipients for the same reason. Write $A$ for the repeated origin of the simple row $s$ and $B,C$ for the other repeated origins.
+
+Suppose all three repeated rows are high. If $B,C$ each supply only $A$, then $A$ only supplies $s$ by reciprocity. Both supply edges into the Mersenne base of $A$ would have to be $27\to7$ by the singleton result, impossible with distinct bases. If $B,C$ each have one recipient but $B$ supplies $C$, then $C$ only supplies $A$. The singleton result gives $B=27$ and makes 7 the base of $C$. The row $A$ cannot be singleton because the edge from 7 to another Mersenne base is impossible. Its recipients are therefore $s$ and 3. Its base $a$ satisfies $a\equiv-1\pmod3$ because its exponent is odd. The alternating quotient at the row on 7 is $a^v$ for an odd $v$, yet $H_f(7)\equiv1\pmod3$ for odd $f$, a contradiction.
+
+It remains that one origin, say $B$, sends to both other repeated bases. Reciprocity forces $C$ to supply only $A$ and $A$ to supply only $s$. The singleton edge $C\to A$ then gives $C=27$ and makes 7 the base of $A$. The row at the base $b$ of $B$ supplies both 3 and 7. Every primitive divisor of its successor must be 7, so its exponent is 3 with primitive order 6 at 7. Thus $b+1=U=2^c3^a$ and $H_3(b)=3\cdot7^v$, with $a\in\{1,2\}$ since 3 can receive at most three copies and the quotient already supplies one. Modulo 4 the high base $b$ gives $H_3(b)\equiv3$, so $v=2\ell$. Substitution gives
+
+$$ 7^{2\ell}-1=2^c3^a(2^c3^{a-1}-1). $$
+
+The valuation at 2 gives $c=4+v_2(\ell)$. Also $7^\ell<b+1\le144\ell$, so $\ell\le3$. For $\ell=1,3$ the two possibilities for $b$ are 47 and 143, giving $H_3(b)=2163,20307$, whereas $3\cdot7^{2\ell}$ is 147 or 352947. For $\ell=2$ the possible $b$ are 95 and 287, giving $H_3(b)=8931,82083$ instead of 7203. This excludes three high repeated rows.
+
+Suppose exactly two repeated rows are high and the third is odd and low. If the odd low row supplies $s$, it must send to a high base as well, but cannot send to both or neither high row could send back. Thus the high row it supplies can only send to the other high row, which can only send to the low row. As before the singleton edge is $27\to7$, the low base sends to 3, and the alternating quotient at the row on 7 gives the same contradiction modulo 3.
+
+If one of the high rows supplies $s$, the odd low origin sends to both high bases. Then the other high row only supplies the high origin of $s$, which only supplies $s$. The singleton edge again gives $27\to7$, so the odd low row has recipients 3 and 7. Its exponent is 3 by primitive order, and its base $b$ satisfies $b+1=2\cdot3^a$ for $a\in\{1,2\}$, by the capacity at 3. The possible bases are 5 and 17. The latter fails because $H_3(17)=273$ has an extra factor of 13. Thus the low row is $5^3$, and strongly connected supply requires $s$ to send to 5. But $s=H_f(7)\equiv-1\pmod5$ would give $2^f\equiv1\pmod5$, impossible for odd $f$. Consequently a surviving case with two high repeated rows has a single even repeated row.
+
+That even row necessarily supplies only the simple row $s$, since it cannot supply either high base. Write it as $a^e$, so $a^e+1=2s$, $s\equiv1\pmod4$, and $e$ is a power of two by Bang–Zsigmondy. The simple row supplies at least one high base by strong connectivity. Every high base $p$ receiving from $s$ is distinct from 3, since $3\mid s+1$ would force $a=3$. It satisfies $p\equiv1\pmod3$ because $p\mid a^e+3$ and $e$ is even, so $-3$ is a square modulo $p$.
+
+If both high rows have only one recipient and one supplies the other, the singleton result would give $27\to7$. Then the only possible supplier of the base 3 is $s$, which would force $a=3$. Thus if both high rows are singleton they both supply $a$, and both receive from $s$. If a high row branches, the other only supplies $a$, while the branching row has to receive from $s$. In both cases $a$ is non-Mersenne. Otherwise an edge from a singleton high row to $a$ would force its source to be 3. In the first case that source receives from $s$, already ruled out. In the second case the branching high row supplying 3 would be $-1\pmod3$, though its receipt from $s$ forces $1\pmod3$. Also $a\ne3$, since a singleton high row could not have 3 as its primitive recipient. Thus $s$ does not return to $a$, since $s+1=(a^e+3)/2$.
+
+When both high rows are singleton, write them as $b^f,c^g$, with $H_f(b)=a^j$ and $H_g(c)=a^k$. Write $s+1=2b^u c^v$, with $u,v>0$. The exponents $j,k$ are odd. If $j=1$, reducing $H_f(b)=a$ modulo $b$ gives $a\equiv1$, whereas $b\mid a^e+3$ gives $a^e\equiv-3$, impossible. The same applies to $k$. Thus $j,k\ge3$, and $e\ge j+k$ gives $e\ge8$ because $e$ is a power of two. The [Bennett–Levin bound](https://arxiv.org/pdf/1312.4037) also gives $b,c\ge10^4$, and reducing $H_f(b)=a^j$ modulo 3 gives $a\equiv1\pmod3$.
+
+Now $a^e+3=4b^u c^v$ gives $u+v$ even by reduction modulo 16. Thus the deficits $f-u$ and $g-v$ have the same parity, and $e-j-k$ is even. The exact balance gives
+
+$$ D_S=\frac{4(b+1)(c+1)}{A_S},\qquad 1<A_S<2. $$
+
+If both high deficits are positive, the upper bound forces both to equal one and the deficit at $a$ to be zero. Indeed $D_S/(bc)<4(1+1/b)(1+1/c)<5$, whereas increasing either high deficit beyond one introduces a factor at least $10^4$, and a positive even deficit at $a$ introduces at least $a^2$. But then $D_S=bc$, contrary to the displayed lower bound. If both high deficits are zero, substituting $b^f+1=(b+1)a^j$ and $c^g+1=(c+1)a^k$ into $a^e+3=4b^f c^g$ gives $3\equiv4\pmod a$. Therefore exactly one high deficit is zero and the other is even. In particular $D_S$ is a square.
+
+Relabel so $u=f$. Then $v$ is odd, and reducing $a^e+3=4b^f c^v$ modulo $a$ gives $c^v\equiv-3/4\pmod a$, since $b^f\equiv-1$. The other singleton equation gives $c^g\equiv-1\pmod a$, with $g$ odd. Taking quadratic characters and using $a\equiv1\pmod3$ yields $(-1/a)=(-3/a)=1$, so $a\equiv1\pmod4$.
+
+## Transfers of bit length at most twelve
+
+The [complete four-row enumeration through 4095](erdos1052-four-row-transfer-range.md#exact-residual-enumeration) applies to $D_S$ since it uses only the closed abundance equation, distinct bases, the sum of costs and capacities at primes dividing $D_S$. Filtering that list for precisely three repeated rows leaves $D_S=13,15,27$.
+
+| $D_S$ | Fixed rows | Limiting forest exclusion |
+| ---: | --- | --- |
+| 13 | $(9,17,25,169)$ | Budget one copy of 13, omit $3,5,13,17$. The interval $[13/8-2^{-30},13/8)$ is excluded by the replay below. |
+| 15 | $(41,49,81,125)$ | The [transfer-15 forest gap](erdos1052-transfer15-exclusion.md) omits 3 and 5, with a copy of each allowed. |
+| 27 | $(13,25,27,49)$ | The [gap at $27/16$](erdos1052-width6-transfer-bound.md#two-exact-gap-searches) omits 3 and 7, with three copies of 3 allowed. |
+
+The D=13 replay uses the same uncapped forest generator and verifier as the width-seven gap. Run from the research directory.
+
+~~~python
+from fractions import Fraction
+from runpy import run_path
+
+pure = run_path('erdos1052-pure-forest-gap.py')
+verify_gap = run_path('erdos1052-semiprime-three-intervals.py')['verify_gap']
+omitted = {3, 5, 13, 17}
+
+def next_vertices(roots, cutoff, horizon):
+    for prime, children in pure['next_vertices'](roots, cutoff, horizon):
+        if prime not in omitted:
+            yield prime, children
+
+def could_be_prime(prime):
+    return prime not in omitted and pure['could_be_prime'](prime)
+
+upper = Fraction(13, 8)
+assert verify_gap(
+    upper - Fraction(1, 2**30), upper, next_vertices, could_be_prime,
+    base=13, budget=1, omit_three=True,
+) == (3, 52)
+~~~
+
+## Extending the transfer range
+
+The same four-row replay covers composite transfers through 524289, with only two additional ledgers through that range. Both have two repeated rows, so no composite $D_S\le524289$ contributes to this case. Replaying the local enumeration on the 5,234 prime transfers from 4097 through 61439 visits 5,731,266 states and gives no ledger with exactly three repeated rows. In particular every transfer with bit length at most fifteen is excluded.
+
+~~~python
+from runpy import run_path
+
+replay = run_path('erdos1052-four-row-transfer-replay.py')
+factor = replay['FACTOR']
+prime_power_base = replay['BASE_OF']
+residuals = replay['residuals']
+primes = states = 0
+for transfer in range(4097, 61440, 2):
+    if factor(transfer) != {transfer: 1}:
+        continue
+    rows, examined = residuals(transfer, tighten=True)
+    primes += 1
+    states += examined
+    assert all(sum(x == prime_power_base(x) for x in row) != 1 for row in rows)
+assert (primes, states) == (5234, 5731266)
+~~~
+
+Larger prime transfers still require local enumeration or separate limiting arguments. An exclusion that uses the original exact binary seed equation does not suffice for the deleted forest.
