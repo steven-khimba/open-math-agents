@@ -78,9 +78,10 @@ by the replay, which omits the already occupied simple primes
 At \(k=4,8\) the initial layer spends exactly two copies, leaving
 three. Here \(m=1\) falls short of five copies. If \(\tau(m)=4\), the
 three noninitial layers would each spend one copy. Any layer spending
-one copy has abundance at least \(24/17\), since
-\(e^{g_d}\le1+2^{-k}\le17/16\) and \(\lvert g_d\rvert\le1/8\)
-force the normalisation \(A_d=(3/2)e^{-g_d}\). Two such layers
+one copy has abundance at least \(24/17\), since the
+[Möbius product bound](erdos1052-compressed-suppliers.md#the-budget-of-a-layer)
+gives \(e^{g_d}\le1+2^{-k}\le17/16\), which with \(\lvert g_d\rvert\le1/8\) forces
+the normalisation \(A_d=(3/2)e^{-g_d}\). Two such layers
 already exceed the total \(243/128\). The budget also rules out
 \(\tau(m)>4\). If \(\tau(m)=3\), then \(m=\ell^2\) and
 \(h_{\ell^2}\) must be 1 or 2. At \(\ell\ge11\) its reduced exponent
@@ -136,9 +137,10 @@ one-sided gap below \((3/2)(1+2^{-\ell})\), omitting the simple
 primes already used by the prime-index layer. This rules out every
 odd composite exponent.
 
-The shapes leave both the growing prime-index layers and the
-power-of-two exponent branch to resolve. No Lean proof of these
-restrictions or of the remaining branches is claimed.
+The [next certificate](erdos1052-transfer243-localisation.md)
+tests the remaining shapes by bounding charged rows and by sharper
+layer abundance gaps. These restrictions have an exact arithmetic
+replay and remain to be formalised in Lean.
 
 ```sh
 python3 erdos1052-transfer243-exponent-shapes.py
