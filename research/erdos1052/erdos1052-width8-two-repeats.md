@@ -383,3 +383,229 @@ $$
 \frac4q+\frac{2(1+1/p)}q+\frac1{q^2}<1
 $$
 because $p\ge5$ and $q\ge7$. This contradicts the strictly positive integer on the left. Therefore with reciprocal direct supply and separate direct children, only the exponent pattern with even $e$ and odd $f$ remains.
+
+### The smaller exponent is even and the larger is odd
+
+In the remaining split case suppose the exponent $e$ at $p$ is even and $f$ at $q$ is odd. The simple child $s$ of $p$ is low, so only the child $t$ of $q$ can have high cost. By the small-cost exclusion, $d=v_2(t+1)\ge11$. Write the reciprocal equations as
+$$
+p^e+1=2s q^h,\qquad s+1=2p^\alpha q^\beta,\qquad
+q^f+1=2t p^v,\qquad t+1=2^d p^u ,
+$$
+where $h,v>0$. The last equation has no factor of $q$ by reciprocity with the high child.
+
+First suppose $p\mid q+1$. Then $t$ is primitive at order $2f$, since $p$ lies in the baseline. Bang–Zsigmondy also makes $f$ prime because $t$ is the only available primitive prime for every nontrivial divisor of $f$. As $t$ is primitive, $q+1=2p^j$ with $j\ge1$. Lifting gives
+$$
+\frac{q^f+1}{q+1}=p^{v_p(f)}t.
+$$
+Since $q\equiv1\pmod4$ and $t\equiv3\pmod4$, this forces $p\equiv3\pmod4$ and $f=p$. Reducing the first equation modulo $p$ when $q\equiv-1$ now restricts $p$ to 3 or 7. Indeed $s\equiv-1$ if $\alpha>0$, and $s\equiv1$ or $-3$ if $\alpha=0$, so $2s(-1)^h-1$ is one of $1,-3,5,-7$.
+
+The primitive order $2p$ gives $t\equiv1\pmod p$, so $u=0$ and $t+1=2^d$. At $q=-1+2p^j$ the alternating quotient satisfies
+$$
+\frac{q^p+1}{q+1}=\sum_{k=0}^{p-1}(1-2p^j)^k\equiv p\pmod{p^{j+1}}.
+$$
+Thus $t\equiv1\pmod{p^j}$ and $\operatorname{ord}_{p^j}(2)\mid d-1$. These orders are $2\cdot3^{j-1}$ for $p=3$ and $3\cdot7^{j-1}$ for $p=7$, by odd lifting from $2^2-1=3$ and $2^3-1=7$. On the other hand $t+1<q^{p-1}+1$ gives $d<3+4j$ for $p=3$ and $d<7+17j$ for $p=7$. Since $d\ge11$, these bounds force $j\le2$. At $(p,j)=(3,1),(3,2),(7,1),(7,2)$ the values of $t+1$ are respectively $8,92,640292,117781755800$. None is a power of two of exponent at least 11.
+
+It follows that $p\nmid q+1$. Thus $q+1=2t$ and $p^v=(q^f+1)/(q+1)$. Now $p$ is primitive at order $2f$, so $p\ge7$ and $q\ge11$. Also $q+3=2^{d+1}p^u$. Write the exact fixed input product as $D_S=p^P q^Q$ with $P,Q\ge0$. Since the total cost is $d+3$, we have $2^{d+2}<D_S<2^{d+3}$. If $u>0$ then $q>D_S$, so $Q=0$. If $u=0$, then $D_S<4(q+3)$, and $Q>0$ would force $Q=1$ and $P=0$: both $q^2$ and $pq$ exceed $4(q+3)$. In this case $h+\beta=f-1$ and $e=\alpha+v$. But
+$$
+p^e+1=4p^\alpha q^{f-1}-2q^h
+\ge2p^\alpha q^{f-1}>2p^{\alpha+v}=2p^e ,
+$$
+where $q^{f-1}=p^v+(p^v-1)/q>p^v$. Thus $Q=0$ in all cases.
+
+Now $h+\beta=f$, and with $K=P+u=e-\alpha-v$ the equations yield the positive integer
+$$
+4(q+1)-p^K=\frac{2q^h+4p^\alpha+1}{p^{\alpha+v}}.
+$$
+If $\beta\ge1$ and $\alpha\ge1$, the right side is at most $2(1+1/q)/p+4/p+1/p^2<1$. If $\alpha=0$ and $\beta\ge2$, it is at most $2(1+1/q)/q+5/p<1$. If $\alpha=0$ and $\beta=1$, it lies strictly between 2 and 3, since $q^{f-1}/p^v\in(1,1+1/q)$ and $2/q+5/p<1$. All these cases are impossible for an integer. Therefore $\beta=0$ and $h=f$. Then $s+1=2p^\alpha$ with $\alpha>0$, and $q^f\equiv-1\pmod p$. Reducing $p^e+1=2s q^f$ modulo $p$ gives $1\equiv2$, a contradiction.
+
+Thus the two repeated origins cannot directly supply each other while each has a different direct simple child.
+
+## Reciprocal direct supply and an odd fork at one repeated origin
+
+Write $a^e$ for the repeated row supplying both simple children $s,t$, and $b^f$ for the other repeated row. Suppose the repeated rows directly supply each other. Both have cost one, and their equations take the form
+$$
+a^e+1=2b^v st,\qquad b^f+1=2a^u,\qquad u,v>0.
+$$
+Since $b^f$ has just one recipient and is low, $f$ is even. Factoring $b^f+1$ at the divisors of the odd part of $f$ shows that $f$ is a power of two, since each divisor requires its own primitive prime. The equation for $b$ makes $a\equiv1\pmod4$. Cohn's classification of $X^2+1=2Y^u$ gives $u\le2$ except when $b^{f/2}=239$, $a=13$ and $u=4$. That exception gives $f=2$ and $b=239\equiv3\pmod4$. If $e$ is even it cannot supply $b$, and if $e$ is odd then $a+1=2\cdot7$, making one child $s=7$. Since $s+1=8$, it is terminal. The quotient $(13^e+1)/14$ must then contain $239$. But $13^4\equiv (239^2+1)/2\equiv1/2\pmod{239}$ and direct squaring gives $\operatorname{ord}_{239}(13)=238$, hence $119\mid e$. The primitive layers at the three divisors $7,17,119$ alone require three nonbaseline recipients, while only $239$ and the other child are available. Thus the exceptional case is impossible. For $f\ge4$, the quartic equation $X^4+1=2Y^2$ excludes $u=2$. [Cohn's classification](https://doi.org/10.1017/S0017089500031207) · [Quartic reduction](https://publikacio.uni-eszterhazy.hu/3296/1/AMI_47_from211to218.pdf#page=5)
+
+If $e$ is even both simple children are low, which was already excluded. Hence $e$ is odd. Suppose first that $b>3$. The prime $b$ cannot divide $a+1$, since reduction of the equation at $b$ would give $1\equiv2(-1)^u\pmod b$. If both simple children divide $a+1$, then $(a^e+1)/(a+1)=b^v$. The square case at negative argument forces $v$ odd, so $v<f$. If $f\ge4$ then $u=1$, and $b^v<b^f=2a-1<(a^e+1)/(a+1)$. If $f=2$, then $v=1$ and $b<\sqrt2\,a<(a^e+1)/(a+1)$. Both are impossible.
+
+Thus exactly one simple child, say $s$, divides $a+1$ and $a+1=2s$. Since $s<a$ and $t$ already has its supplier, $s+1=2^c b^\beta$. If $\beta>0$, then $a\equiv-3\pmod b$, so $b\mid2(-3)^u-1$. The possibilities are $(b,u)=(7,1),(17,2)$. The second gives $f=2$ and $a^2=145$. In the first,
+$$
+7^f+7=2^{c+2}7^\beta .
+$$
+Valuation at 7 gives $\beta=1$, and valuation at 2 in $7^{f-1}+1$ gives $c=1$ and $f=2$, hence $a=25$. Thus $s=2^c-1$ is terminal and $a=2^{c+1}-3$, where $c$ is prime.
+
+If $u=1$, then $b^f+7=2^{c+2}$. The [Ramanujan–Nagell theorem](https://projecteuclid.org/journals/arkiv-for-matematik/volume-4/issue-2-3/The-Diophantine-equation-x272n/10.1007/BF02592006.pdf#page=1) and $b>3$ give $f=2$ and $b\in\{5,11,181\}$. Since $2a\equiv1\pmod b$, the order of $a$ modulo $b$ equals the order of 2. At 5 and 181 these orders are divisible by 4, impossible because $b\mid a^e+1$ and $e$ is odd. At 11 the order is 10, so $5\mid e$. The only nonbaseline primes for the primitive layers are $b,t$, so $e=5$ or $25$. Both give $v=1$ and $v_2(t+1)=2$ in $t=(61^e+1)/(62\cdot11)$. Here $s=31$ has cost five, so the total cost is nine, already excluded.
+
+If $u=2$, then $f=2$ and $b^2-2a^2=-1$ with $a=2^{c+1}-3$. For odd $c$, the quadratic-residue checks at $5,17,257,6700417$ successively force $c\equiv1\pmod{4},\pmod8,\pmod{16},\pmod{64}$. In particular $c\ge65$ because $c$ is prime. These remaining exponents are excluded by a short real logarithm comparison.
+
+Let $\eta=1+\sqrt2$. Positive solutions of $b^2-2a^2=-1$ have $b+a\sqrt2=\eta^n$ with odd $n>0$: multiplying by $3-2\sqrt2$ reduces a positive solution to a smaller one until $(b,a)=(1,1)$. In fact, for $a\ge3$ one has $4/3<b/a<3/2$, so both new coordinates are positive and the coordinate at $\sqrt2$ decreases; $a=2$ does not solve the equation. Then
+$$
+\eta^n+\eta^{-n}=2\sqrt2(2^{c+1}-3),\qquad
+\Lambda=2^{2c+5}\eta^{-2n}-1>0 .
+$$
+Since $\eta^n>2^c$ for $c\ge65$, this gives $\Lambda<40\cdot2^{-c}$. Also $n<c+3$, so the exponent bound $3c$ applies. In degree two, the two-argument Matveev constant multiplied by the heights $2\log2,\log\eta$ is less than $10^{10}$. It follows that
+$$
+c\log2<\log40+10^{10}(1+\log(3c)),
+$$
+hence $c<2^{42}$ and $2n<2^{44}$.
+
+The rational $113597707693115/89337747313058$ approximates $\xi=\log\eta/\log2$ with absolute error less than the inverse square of its denominator $B$. The denominator satisfies $2^{46}<B<2^{47}$ and the numerator is coprime to it. Thus $|(2c+5)-2n\xi|>1/(2B)>2^{-48}$, since $0<2n<B/2$. This contradicts the upper bound $\log(1+\Lambda)/\log2<60\cdot2^{-c}$ for $c\ge65$. The residue and approximation checks follow below. Thus $c=2$ in the Pell case, so $(a,b,s)=(5,7,3)$. The order of 5 modulo 7 is six, whence $3\mid e$ and the same two-prime argument gives $e=3$ or 9. At $e=3$ the second child would duplicate $s=3$. At $e=9$ the second child has cost only three, giving total cost seven. This completes the odd fork with $b>3$.
+
+~~~python
+from fractions import Fraction
+from math import gcd, isqrt
+
+for prime, prior, following in ((5,2,4), (17,4,8), (257,8,16), (6700417,16,64)):
+    assert all(prime % d for d in range(2, isqrt(prime) + 1))
+    assert pow(2, following, prime) == 1
+    assert [
+        c for c in range(1, following, prior)
+        if pow((2*(pow(2,c+1,prime)-3)**2-1) % prime, (prime-1)//2, prime) != prime-1
+    ] == [1]
+
+def logarithm_bounds(z):
+    term, lo = z, Fraction(0)
+    for k in range(64):
+        lo += 2*term/(2*k+1)
+        term *= z*z
+    return lo, lo + 2*term/(129*(1-z*z))
+
+scale = 10**100
+lower_z = Fraction(isqrt(2*scale**2), scale) - 1
+upper_z = lower_z + Fraction(1, scale)
+log2_lo, log2_hi = logarithm_bounds(Fraction(1, 3))
+lower_xi = logarithm_bounds(lower_z)[0] / log2_hi
+upper_xi = logarithm_bounds(upper_z)[1] / log2_lo
+A, B = 113597707693115, 89337747313058
+assert gcd(A,B) == 1 and 2**46 < B < 2**47
+assert max(abs(lower_xi-Fraction(A,B)), abs(upper_xi-Fraction(A,B))) < Fraction(1,B*B)
+
+for a,b,e,expected_cost in ((61,11,5,2), (61,11,25,2), (5,7,3,2), (5,7,9,3)):
+    quotient = (a**e+1)//(a+1)
+    while quotient % b == 0:
+        quotient //= b
+    successor = quotient + 1
+    assert (successor & -successor).bit_length() - 1 == expected_cost
+~~~
+
+### The odd fork with sole-recipient base three
+
+For $b=3$ we have $a=(3^f+1)/2$: the only remaining value $u=2$ would have $f=2$ and $a^2=5$. Here the baseline $a+1=(3^f+3)/2$ contains exactly one copy of 3. It cannot contain both simple children, because then no primitive prime would be available for the top layer of $a^e+1$.
+
+If the baseline contains one child $s$, then $a+1=6s$ and $s=(3^{f-1}+1)/4$. Since $s<a$ and $3\nmid s+1=(3^{f-1}+5)/4$, the child $s$ is terminal. At $f=2$ it is not prime. For $f\ge8$, the power-of-two condition on $f$ gives $3^{f-1}+5\equiv16\pmod{32}$ with $3^{f-1}+5>16$, so $s+1$ is not a power of two. This leaves $f=4$, $a=41$ and $s=7$. The other child $t$ is the only nonbaseline recipient and $e$ is prime by the distinct primitive layers. The small-cost exclusion gives $v_2(t+1)\ge9$ because the other three rows have total cost five. At $e=3$ one has $t=547$ and its cost is two. At any other odd prime $e$, odd lifting gives
+$$
+41^e+43=42(t+1).
+$$
+The left side is four modulo 16, so $t+1$ has cost one. This is again impossible.
+
+If neither child divides the baseline, then $a+1=6$ and $a=5,f=2$. There are at most two nonbaseline recipients for the primitive layers, so $e$ is prime or a prime square. If $3\mid e$, the possibilities $e=3,9$ fail respectively because the successor has only one simple prime or because $3^3\mid5^9+1$ exceeds the capacity at 3. Thus
+$$
+st=\frac{5^e+1}{6},\qquad 3\nmid e.
+$$
+This product is one modulo four. Some child is high by the small-cost exclusion, so both children are $3\bmod4$, and neither can supply 5 by reciprocity. They can supply at most one copy of 3 between them. Write
+$$
+s+1=A2^c,\qquad t+1=B2^d,\qquad AB\in\{1,3\},\qquad 2\le c\le d .
+$$
+The product gives $v_2(st-1)\ge c$, whereas
+$$
+st-1=\frac{5(5^{e-1}-1)}6,\qquad
+v_2(st-1)=1+v_2(e-1).
+$$
+Thus $s<6e$. The positive form
+$$
+6Bs\,2^d 5^{-e}-1=(6s+1)5^{-e}
+$$
+has arguments $6Bs,2,5$, the first below $108e$, and coefficients bounded by $4e$. The three-argument rational Matveev estimate gives
+$$
+e\log5<\log(37e)+1.5\cdot10^{11}(1+\log(4e))\log(108e)\log2\log5 .
+$$
+The right side is smaller than the left at $e=2^{64}$ and its ratio to $e$ decreases thereafter. Hence $e<2^{64}$ and $c\le64$.
+
+For $d\ge128$, one has $5^e\equiv -1-6s\pmod{2^{128}}$. The even exponent $e-1$ is lifted after dividing by 5. All 126 possible pairs $(c,A)$ give residues above $2^{64}$. If $d<128$, then $5^e+1=6st<18\cdot2^{191}$ implies $e<87$, and direct checking gives no pair of children.
+
+~~~python
+modulus = 1 << 128
+residues = []
+for c in range(2, 65):
+    for A in (1, 3):
+        target = (1-6*A*(1 << c)*pow(5,-1,modulus)) % modulus
+        assert target % 8 == 1
+        e_minus_one = 0
+        for bit in range(1, 126):
+            step = 1 << (bit+3)
+            if pow(5,e_minus_one,step) != target % step:
+                e_minus_one += 1 << bit
+            assert pow(5,e_minus_one,step) == target % step
+        residues.append(e_minus_one)
+assert len(residues) == 126
+assert min(residues) == 111375393920286812946319125843542016
+assert min(residues) > 2**64
+
+for e in range(3, 87, 2):
+    if e % 3 == 0:
+        continue
+    product = (5**e+1)//6
+    for c in range(2, 65):
+        for A in (1, 3):
+            s = (A << c)-1
+            t, remainder = divmod(product,s)
+            if remainder or t == s:
+                continue
+            d = ((t+1) & -(t+1)).bit_length()-1
+            assert not (c <= d < 128 and A*((t+1) >> d) in (1,3))
+~~~
+
+This excludes all odd forks with reciprocal direct supply. An even fork already has four low costs and is excluded by the small fixed input bounds.
+
+## Reciprocal direct supply and an odd chain at one repeated origin
+
+Keep the reciprocal direct supply, but suppose the simple rows make a chain $a^e\to s\to t$ with $e$ odd. Then
+$$
+a^e+1=2s b^v,\qquad b^f+1=2a^u.
+$$
+As in the fork, $f$ is an even power of two, $u\le2$, and $u=1$ for $f\ge4$. For the exceptional Cohn case $(b,f,a,u)=(239,2,13,4)$, the baseline $a+1=14$ forces $s=7$, which cannot supply a simple child. We may therefore omit this exception.
+
+If $b>3$, it cannot divide $a+1$ by reducing the equation at $b$. Thus $a+1=2s$, and the quotient $(a^e+1)/(a+1)=b^v$ makes $v$ odd by the square case at negative argument. In particular $v<f$. If $f\ge4$ then $u=1$ and $b^v<2a$, while if $f=2$ then $v=1$ and $b<\sqrt2\,a$. In either case this is below the quotient at $a$.
+
+If $b=3$ then $u=1$ and the baseline $a+1=(3^f+3)/2$ contains exactly one copy of 3. If it also contains $s$, the quotient has no nonbaseline prime and cannot have a primitive divisor, a contradiction. Otherwise $a+1=6$, hence $(a,b,f)=(5,3,2)$. The only recipient outside the baseline is $s$, so $e$ is prime by the distinct primitive layers. At $e=3$ the child $s=7$ cannot have a simple child. Otherwise $3\nmid e$, and
+$$
+s=\frac{5^e+1}{6}\equiv1\pmod4,\qquad s\equiv1\pmod5.
+$$
+Thus $s$ has cost one and cannot return to 5. We have
+$$
+s+1=2\cdot3^\beta t,\qquad t+1=2^d5^\gamma3^\delta,\qquad\beta+\delta\le1
+$$
+since $5^e+1$ supplies one of the two copies of 3. Substitution gives
+$$
+5^e+C=2^{d+2}5^\gamma3^{1+\beta+\delta},\qquad C\in\{19,43\},
+$$
+where $C=7+12\cdot3^\beta$. Since neither $C$ is divisible by 5, $\gamma=0$.
+
+For $d<128$ the last equation gives $e<60$ and the finite check below has no solution. For $d\ge128$ the positive form $2^{d+2}3^{1+\beta+\delta}5^{-e}-1=C5^{-e}$ has coefficient bound $4e$ and heights $\log2,\log3,\log5$. The degree-one Matveev estimate gives $e<2^{64}$. On the other hand $5^e\equiv-C\pmod{2^{128}}$, and each of the two even exponent residues of $e-1$ after division by 5 exceeds $2^{64}$.
+
+~~~python
+modulus = 1 << 128
+residues = []
+for constant in (19, 43):
+    for e in range(5, 60, 2):
+        value = 5**e + constant
+        exponent = (value & -value).bit_length() - 1
+        assert value >> exponent not in (3, 9)
+
+    target = -constant*pow(5,-1,modulus) % modulus
+    assert target % 8 == 1
+    e_minus_one = 0
+    for bit in range(1, 126):
+        step = 1 << (bit+3)
+        if pow(5,e_minus_one,step) != target % step:
+            e_minus_one += 1 << bit
+        assert pow(5,e_minus_one,step) == target % step
+    residues.append(e_minus_one)
+assert residues == [20409528576881799739185713615723019158,
+                    40132715696734151353519281097970199868]
+assert min(residues) > 2**64
+~~~
+
+Thus an odd chain at one repeated origin is impossible under reciprocal direct supply.

@@ -94,6 +94,63 @@ If both high deficits are positive, the upper bound forces both to equal one and
 
 Relabel so $u=f$. Then $v$ is odd, and reducing $a^e+3=4b^f c^v$ modulo $a$ gives $c^v\equiv-3/4\pmod a$, since $b^f\equiv-1$. The other singleton equation gives $c^g\equiv-1\pmod a$, with $g$ odd. Taking quadratic characters and using $a\equiv1\pmod3$ yields $(-1/a)=(-3/a)=1$, so $a\equiv1\pmod4$.
 
+In fact $b>c$, so the larger high base is fully supplied. Otherwise write $b=2^i-1$, $c=2^j-1$ with $i<j$. The total cost is $i+j+2\le2j$, since the two Mersenne indices are distinct odd primes. The positive even deficit at $c$ gives $D_S\ge c^2$. A higher deficit at $c$ or a positive even deficit at $a$ would give $D_S>(c+1)^2\ge2^{C_S}$, so $D_S=c^2$. As the bit length of $c^2$ is $2j$, necessarily $C_S=2j$ and $i=j-2$, giving $c=4b+3$. The claimed abundance would be $A_S=(1+1/c)^2$. However all four physical rows exceed $3c$: this holds for $b^f\ge b^3$ and $c^g\ge c^3$, and then for $a^e=4b^f c^v-3$ and $s=(a^e+1)/2$. Therefore $A_S\le(1+1/(3c))^4<(1+1/c)^2$, a contradiction.
+
+The even donor also has positive deficit. If its deficit were zero, then $D_S=c^{g-v}$. Combining the abundance factors of $a^e$ and $s=(a^e+1)/2$ gives
+
+$$ A_S=(1+3/a^e)(1+1/b^f)(1+1/c^g). $$
+
+In particular $D_S/c^g=c^{-v}\le1/c$, $D_S/b^f<16/b$ since $D_S<4(b+1)(c+1)$ and $b>c$, and $3/a^e\le1/b^f$ since $a^e=4b^f c^v-3$. The positive integer $2^{C_S}-D_S=D_S(A_S-1)$ would be at most $2(32/b+1/c)<1$, using $A_S<2$ to bound the product difference. Hence the even donor and the smaller high base both have positive even deficits.
+
+Since $C_S$ is even and $D_S$ is square, the difference $2^{C_S}-D_S$ between these two squares is at least $2\sqrt{D_S}$. From the product factors just written this gives
+
+$$ 1\le\sqrt{D_S}(2/b^f+1/c^g). $$
+
+The first summand is less than $8/b^2<1/2$ because $\sqrt{D_S}<4\sqrt{bc}<4b$. Consequently $c^g<8\sqrt{bc}$ and $b>c^{2g-1}/64>(c/64)a^{2k}$. The last comparison uses $a^k=H_g(c)<c^{g-1}$. As $c>10^4$, we now have $a^j=H_f(b)>b^{f-1}/2>a^{2k(f-1)}$. Also $f\ge5$ by Bennett–Levin since $j>1$. Thus $e\ge j+k>9k$.
+
+Write $m=v_2(a-1)\ge2$, $e=2^t$, and $c=2^J-1$, with the index of $b$ strictly larger than $J$. Both $f$ and $v$ are odd. Hence $v_2(b^f c^v-1)=J$, and $a^e-1=4(b^f c^v-1)$ gives $m+t-2=J$ by lifting the exponent. Thus $e\le c+1$. Moreover $a^e\equiv-3\pmod c$ and $a^k=H_g(c)\equiv1\pmod c$ give $\operatorname{ord}_c(-3)\mid k$. It follows that $9\operatorname{ord}_c(-3)<c+1$.
+
+This forces $c>10^{13}$. The only Mersenne primes between $10^4$ and $10^{13}$ are $131071,524287,2147483647$, as in the [bounded Mersenne-base enumeration](erdos1052-width7-mersenne-chain.md). The respective orders of $-3$ are $65535,262143,357913941$, all too large. For an exact check, each listed power gives one and dividing its exponent by any of the listed prime factors gives a different residue.
+
+~~~python
+orders = (
+    (131071, 65535, {3: 1, 5: 1, 17: 1, 257: 1}),
+    (524287, 262143, {3: 3, 7: 1, 19: 1, 73: 1}),
+    (2147483647, 357913941, {3: 1, 7: 1, 11: 1, 31: 1, 151: 1, 331: 1}),
+)
+from math import prod
+
+for prime, order, factors in orders:
+    assert prod(p**e for p, e in factors.items()) == order
+    assert pow(-3, order, prime) == 1
+    assert all(pow(-3, order // p, prime) != 1 for p in factors)
+    assert 9 * order >= prime + 1
+~~~
+
+By the [least repeated base bound](erdos1052-terminal-prime-bounds.md#a-bound-for-the-least-repeated-prime-for-any-bounded-count), the least repeated base at width eight is at most $10^{13}$. Therefore the even donor $a$ is the least repeated base in this square-transfer case.
+
+## The branching case has even exponent at least eight
+
+Suppose the high row at $b$ supplies both $a$ and $c$, and the high row at $c$ supplies only $a$. Write the necessary equations as
+
+$$
+ a^e+3=4b^u c^v,\qquad
+ b^g+1=2^z a^j c^w,\qquad
+ H_f(c)=a^k,
+$$
+
+where $u,j,w,k>0$, $v\ge0$, $u\le g$, $v+w\le f$ and $j+k\le e$. The row at $s$ must supply $b$ by strong connectivity, giving $u>0$.
+
+If $k=1$, then $a=H_f(c)\equiv1\pmod c$. Hence $c\nmid a^e+3$ and $v=0$. Reducing the first equation modulo $c$ now gives $b^u\equiv1$, whereas the second shows $b^g\equiv-1$ with $g$ odd. Thus $u$ is even. This is impossible because $a^e+3=4b^u$ would give
+
+$$ (2b^{u/2}-a^{e/2})(2b^{u/2}+a^{e/2})=3, $$
+
+and the only positive factor pair forces $a=1$. So $k\ge3$ is odd by the square classification for the alternating quotient. Also $c\ge10^4$ by [Bennett–Levin, Proposition 1](https://arxiv.org/pdf/1312.4037). The capacity $j+k\le e$ gives $e\ge4$.
+
+In fact $v>0$. If $v=0$, reducing $a^e+3=4b^u$ modulo 16 gives $b^u\equiv1\pmod4$ because $4\mid e$. The high base $b\equiv3\pmod4$ forces $u$ even, giving the same contradiction. If $e=4$, then $k=3$ by the capacity. The conditions $v>0$ and $H_f(c)=a^3$ give $a^4\equiv-3\pmod c$ and $a^3\equiv1\pmod c$, hence $a\equiv-3\pmod c$ and $c\mid28$, contradicting $c\ge10^4$. Thus $e\ge8$.
+
+Both high rows therefore receive from $s$, so both bases are $1\bmod3$. It follows from $H_f(c)=a^k$ that $a\equiv1\pmod3$. Modulo 16 the first equation gives $u+v$ even. If both were even, $a^e+3$ would again be four times a square, which the same factorisation excludes. Thus $u$ and $v$ are both odd.
+
 ## Transfers of bit length at most twelve
 
 The [complete four-row enumeration through 4095](erdos1052-four-row-transfer-range.md#exact-residual-enumeration) applies to $D_S$ since it uses only the closed abundance equation, distinct bases, the sum of costs and capacities at primes dividing $D_S$. Filtering that list for precisely three repeated rows leaves $D_S=13,15,27$.
