@@ -41,8 +41,21 @@ def verify_abundance_gaps():
         print(f"Pure forest omitting 3 and 5: gap at {center}, radius 2^-{precision}, {count} states.")
 
 
+def verify_twice_prime_small_factor():
+    verify_gap = run_path(str(DIRECTORY / "erdos1052-pure-prime-layer-gap.py"))["verify_gap"]
+    lower, upper = Fraction(1245, 1000), Fraction(1252, 1000)
+    count, horizon = verify_gap(lower, upper, omit_three=True)
+
+    # For x >= 1024, both T values lie in [1 - 1/x, 1 + 3/(2*x)].
+    error = Fraction(1, 1024)
+    assert lower < Fraction(5, 4) / (1 + 3 * error / 2)
+    assert Fraction(5, 4) / (1 - error) < upper < Fraction(4, 3)
+    print(f"Both small signed factors fall in the no-3 gap: {count} states, horizon {horizon}.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without Python optimisation.")
     verify_normalized_profiles()
     verify_abundance_gaps()
+    verify_twice_prime_small_factor()

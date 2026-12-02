@@ -1,6 +1,6 @@
 # A single moving charged seed root forces a prime odd index
 
-Fix the binary transfer \(D>1\). Consider a sequence of putative unitary perfect numbers with binary exponent \(a\to\infty\), on which exactly one charged simple seed root tends to infinity and all other charged simple seed roots are fixed. Here a seed root is charged when its full simple descendant tree supplies some repeated prime, even if the root's own successor has no repeated factor. After passing to a subsequence, either \(a\) is a power of two or \(a=k\ell\) for one fixed power of two \(k\) and a growing odd prime \(\ell\). The statement places no bound on terminals or on branching.
+Fix the binary transfer \(D>1\). Consider a sequence of putative unitary perfect numbers with binary exponent \(a\to\infty\), on which exactly one charged simple seed root tends to infinity and all other charged simple seed roots are fixed. Here a seed root is charged when its full simple descendant tree supplies some repeated prime, even if the root's own successor has no repeated factor. After passing to a subsequence, either \(a\) is a power of two or \(a=k\ell\) for one fixed power of two \(k\ne2\) and a growing odd prime \(\ell\). The statement places no bound on terminals or on branching.
 
 ## Localization outside the fixed layers
 
@@ -46,3 +46,27 @@ Any pure forest with this normalization has every vertex \(>x\) for large \(x\):
 In the distinct layer \(d=\ell\) at \(k=2\), the two normalized Sophie Germain factors are \((2/5)T_\ell^+\) and \(2T_\ell^-\), since \(\chi(\ell)=1\). Only one side can carry transfer, because there is exactly one growing charged root and both sign factors have only primitive roots at order \(4\ell\) for large prime \(\ell\). Indeed, a prime factor of \(F_\ell=(4^\ell+1)/5\) that is not primitive would have to be \(5\), which occurs only when \(\ell=5\) by LTE.
 
 If the minus side were pure, its dyadic numerator would be \(2\) and its abundance \(1/T_\ell^-\). Its normalized log is also \(1+O(x^{-2})\), so the same argument forces terminal \(2x-1\) again, in a disjoint layer. If the plus side were pure, its dyadic numerator would be \(1/2\), so its abundance tends to \(5/4\). Together with the pure mixed-layer abundance tending to \(13/8\), this makes the total binary abundance eventually exceed two, since \((5/4)(13/8)=65/32>2\). Both alternatives are impossible. Thus \(s=1\) in the fixed-\(k\) case.
+
+## Both signed factors need transfer at twice a growing prime
+
+Suppose \(a=2\ell\), for \(\ell\) an odd prime. Put \(B=(\ell-1)/2\) and \(x=2^B\). The signs in the seed layer \(F_\ell=(4^\ell+1)/5\), normalized by \(2^{\ell-1}\), give
+\[
+ H_{\rm small}=\frac25 T_\ell^{\chi(\ell)},\qquad
+ H_{\rm large}=2T_\ell^{-\chi(\ell)},\qquad
+ T_\ell^\pm=1\pm x^{-1}+(2x^2)^{-1}.
+\]
+For \(\ell\ne5\), every prime dividing \(F_\ell\) has order \(4\ell\) for \(2\), since the only possible order-four prime is \(5\), which cancels by LTE. For sufficiently large \(\ell\) none can belong to the fixed support of \(D\), so every seed factor here is simple. The two signs then induce disjoint subforests. If either is pure, its abundance is a dyadic numerator divided by the corresponding \(H\), by cancellation of internal simple primes. Its abundance is at least one and at most the abundance \(W\) of the entire binary group. The [group identity](erdos1052-compressed-suppliers.md#fixing-the-binary-transfer-makes-the-other-groups-finite) gives \(W=D/2^{\lfloor\log_2D\rfloor}<2\).
+
+For the small sign, large \(x\) forces the dyadic numerator to be \(1/2\). The resulting abundance \(5/(4T_\ell^{\chi(\ell)})\) approaches \(5/4\), and is in \([1245/1000,1252/1000)\) for \(x\ge1024\). It is below \(4/3\), so the forest would omit \(3\). The [certified pure no-3 gap](erdos1052-pure-prime-square.md#pure-negative-squarefree-layers-at-k2) for this full interval excludes the small sign being pure.
+
+For the large sign, if \(\chi(\ell)=-1\) its numerator is at least \(4\) and its abundance is at least \(2/T_\ell^+\). This tends to two, contradicting fixed \(W<2\). The case \(\chi(\ell)=1\) gives numerator \(2\) and abundance \(A=1/T_\ell^-\). Every vertex then exceeds \(x\), since \(A<1+1/(x-1)\). Also \(x\log A\ge1-1/(2x)\) by \(-\log(1-y)\ge y\) with \(y=1/x-1/(2x^2)\). As in the mixed-layer argument, the terminal path bounds give \(x\log A\le2x/[3(x-1)]\) if \(B\) is odd, and \(x\log A\le x/[3(x-1)]\) if \(B\) is even and terminal \(M=2x-1\) is absent. Thus \(B\) is even and \(M\) occurs.
+
+The large seed factor is exactly \(S_\ell^-=2x^2-2x+1\). Its pure forest has total cost \(2B+1\) because its abundance equals \(2^\ell/S_\ell^-\). Every terminal costs at least \(B+1\), so there is exactly one terminal and the forest is a single chain. From the terminal to the root, the remaining cost is \(B\) and each parent has the form \(2^c p-1\) for its child \(p\) and cost \(c\). The endpoint forces
+\[
+ 2^B M-S_\ell^- = x-1=\sum_{j=0}^{B-1}2^j.
+\]
+The accumulated subtractions are distinct powers of two at the suffix sums of the chain costs, including the empty suffix. The binary expansion forces every cost above the terminal to be one. Thus the chain contains \(p_i=2^{i+1}(x-1)+1\) for \(0\le i\le B\).
+
+For \(B>2\), the primality of both \(\ell=2B+1\) and \(M=2^{B+1}-1\) prevents \(B\) being a power of two. Indeed if \(B=2^j\), then \(\ell=2^{j+1}+1\) prime forces \(j+1\) to be a power of two, so \(j\) is odd. This makes \(B+1\) a multiple of \(3\) greater than \(3\), making \(M\) composite. Put \(b=2^{v_2(B)}\); the odd quotient \(B/b\) is at least three. Any prime \(r\mid 2^b+1\) has \(x\equiv-1\pmod r\). At \(i=2b-2\), which is at most \(B\), this gives \(p_i\equiv1-2^{2b}=0\pmod r\). But \(p_i\ge M>2^b+1\ge r\), so that chain vertex is composite. This excludes the large pure sign.
+
+Consequently, for fixed \(D\) and all sufficiently large prime \(\ell\), the layer \(F_\ell\) needs a charged seed root in each sign. Both roots are at least \(4\ell+1\) by their orders. This eliminates \(k=2\) from the single-moving-root theorem. The twice-prime case with two or more moving charged roots remains possible under these arguments.
