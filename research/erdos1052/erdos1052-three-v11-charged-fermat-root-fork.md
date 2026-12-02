@@ -23,6 +23,12 @@ For a row with exactly one simple child, that child is obtained by dividing the 
 
 If the table says cost $C$ and copies $J$, every visited row through the failing row is at least $q/(2^C3^J)$, since each step adds one before dividing. Hence the contradiction applies whenever $q>2^{85+C}3^J$. This bound is weaker than $q>9\cdot2^{96}$ in every line. For $t\ge98$ the inequality $q\ge2^{t+2}+1$ gives the latter automatically. An earlier row cannot be terminal: its size exceeds $2^{85}$, its exact dyadic cost is at most four, and its successor with the dyadic part removed is therefore larger than $3^2$. If no row forked earlier, reaching the failing row would spend at least three copies above $2^{85}$. This proves the claimed fork. In the two one-step lines the only place to fork before failure is the seed root itself.
 
+## Sharper height thresholds
+
+The [sharper charge cutoffs](erdos1052-three-v11-sharper-charge-cutoffs.md) give the same total cap of two copies above $H=3\cdot2^{81}$, with exactly one charged seed root in every surviving stage $t\ge63$. The unary argument applies with this lower cutoff. In a row of the table with cumulative cost $C$ and cumulative charge $J$, a fork must occur before the failing row if $q>H\,2^C3^J$. The largest threshold is $27\cdot2^{92}$, so the first-six-rows conclusion applies in all surviving stages $t\ge95$, where $q\ge2^{t+2}+1$. The immediate-fork conditions improve to $q>27\cdot2^{82}$ for $q\equiv8\pmod {27}$ and $q>9\cdot2^{82}$ for $q\equiv20\pmod {27}$.
+
+In the class $q\equiv8\pmod {27}$, the root itself uses both copies permitted above $H$. Its simple children have product $(q+1)/18\equiv-1\pmod3$, so at least one of them supplies a copy of $3$ and lies at or below $H$.
+
 ## Exact replay
 
 ~~~sh
@@ -55,5 +61,10 @@ for residue, answer in expected.items():
         raise AssertionError(residue)
     assert (step, 13 - bits, 3 - copies_left) == answer
     print(residue, *answer)
+H = 3 * 2**81
+thresholds = {residue: H * 2**cost * 3**copies
+              for residue, (_, cost, copies) in expected.items()}
+assert max(thresholds.values()) == 27 * 2**92 < 2**97 + 1
+assert thresholds[8] == 27 * 2**82 and thresholds[20] == 9 * 2**82
 PY
 ~~~

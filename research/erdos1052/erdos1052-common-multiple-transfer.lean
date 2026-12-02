@@ -314,6 +314,211 @@ private theorem binary_row_mem {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n) :
   have hsum := hn.1
   simp [hn1, Erdos1052.properUnitaryDivisors] at hsum
 
+/-- All simple odd rows downstream of the binary seed. -/
+noncomputable def binaryRows (n : ℕ) : Finset ℕ :=
+  selectedRows n (1 + 2 ^ n.factorization 2) (n.primeFactors.erase 2)
+
+/-- The valuation of two contributed by the simple rows downstream of the seed. -/
+noncomputable def binaryCost (n : ℕ) : ℕ :=
+  ∑ p ∈ binaryRows n, (1 + p).factorization 2
+
+private theorem binaryRows_simple {n p : ℕ} (hp : p ∈ binaryRows n) :
+    p ∈ n.primeFactors.erase 2 ∧ n.factorization p = 1 :=
+  (mem_selectedRows.mp hp).mem_and_simple
+
+private theorem binarySupply_factorization_two {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n) :
+    (selectedSupply n (1 + 2 ^ n.factorization 2) (n.primeFactors.erase 2)).factorization 2 =
+      binaryCost n := by
+  have ha := Nat.prime_two.factorization_pos_of_dvd hn.2.ne'
+    (Nat.dvd_of_mem_primeFactors (binary_row_mem hn))
+  have hseed : (1 + 2 ^ n.factorization 2).factorization 2 = 0 := by
+    apply Nat.factorization_eq_zero_of_not_dvd
+    simpa only [add_comm] using ((by decide : Even (2 : ℕ)).pow_of_ne_zero ha.ne').add_one.not_two_dvd_nat
+  unfold selectedSupply binaryCost binaryRows
+  rw [Nat.factorization_mul (by simp) (Finset.prod_ne_zero_iff.mpr fun p _ => by omega),
+    Finsupp.add_apply, hseed, zero_add, Nat.factorization_prod_apply fun p _ => by omega]
+
+/-- Cancelling all simple receiving primes gives the exact binary cost–transfer product. -/
+theorem binary_transfer_product {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n) :
+    (2 ^ binaryCost n * binaryTransfer n) * (∏ p ∈ binaryRows n, p) =
+      (1 + 2 ^ n.factorization 2) * (∏ p ∈ binaryRows n, (1 + p)) := by
+  let seed := 1 + 2 ^ n.factorization 2
+  let vertices := n.primeFactors.erase 2
+  let supply := selectedSupply n seed vertices
+  have hpv : ∀ p ∈ vertices, p.Prime ∧ p ≠ 2 := fun _ h =>
+    ⟨Nat.prime_of_mem_primeFactors (Finset.mem_erase.mp h).2, (Finset.mem_erase.mp h).1⟩
+  have h2 := binary_row_mem hn
+  have hnSupply : supply ∣ 2 * n := selectedSupply_dvd hn h2 dvd_rfl hpv
+  have hs0 : supply ≠ 0 := selectedSupply_ne_zero (show seed ≠ 0 by simp [seed])
+  have hsub : supply.primeFactors ⊆ n.primeFactors := by
+    intro p hp
+    have hprime := Nat.prime_of_mem_primeFactors hp
+    rcases hprime.dvd_mul.mp ((Nat.dvd_of_mem_primeFactors hp).trans hnSupply) with h | h
+    · have hp2 := (Nat.prime_dvd_prime_iff_eq hprime Nat.prime_two).mp h
+      simpa only [hp2] using h2
+    · exact Nat.mem_primeFactors.mpr ⟨hprime, h, hn.2.ne'⟩
+  have hQ : supply = 2 ^ supply.factorization 2 * primePart vertices supply := by
+    calc
+      supply = ∏ p ∈ supply.primeFactors, p ^ supply.factorization p :=
+        Nat.prod_primeFactors_pow_factorization hs0
+      _ = ∏ p ∈ n.primeFactors, p ^ supply.factorization p := by
+        apply Finset.prod_subset hsub
+        intro p _ hp
+        have hf := Finsupp.notMem_support_iff.mp (Nat.support_factorization supply ▸ hp)
+        simp [hf]
+      _ = 2 ^ supply.factorization 2 * primePart vertices supply :=
+        (Finset.mul_prod_erase n.primeFactors _ h2).symm
+  have hsplit : primePart vertices supply =
+      (∏ p ∈ binaryRows n, p) * binaryTransfer n :=
+    selectedSupply_part_eq hn h2 dvd_rfl hpv
+  have hcost : supply.factorization 2 = binaryCost n := binarySupply_factorization_two hn
+  change _ = supply
+  rw [hQ, hcost, hsplit]
+  ac_rfl
+
+theorem binaryCost_le {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n) :
+    binaryCost n ≤ n.factorization 2 + 1 := by
+  let seed := 1 + 2 ^ n.factorization 2
+  let vertices := n.primeFactors.erase 2
+  have hpv : ∀ p ∈ vertices, p.Prime ∧ p ≠ 2 := fun _ h =>
+    ⟨Nat.prime_of_mem_primeFactors (Finset.mem_erase.mp h).2, (Finset.mem_erase.mp h).1⟩
+  have hdvd := selectedSupply_dvd (seed := seed) hn (binary_row_mem hn) dvd_rfl hpv
+  have hs0 := selectedSupply_ne_zero (n := n) (vertices := vertices) (show seed ≠ 0 by simp [seed])
+  have hle := (Nat.factorization_le_iff_dvd hs0 (Nat.mul_ne_zero (by decide) hn.2.ne')).2 hdvd 2
+  rw [binarySupply_factorization_two hn, Nat.factorization_mul (by decide : 2 ≠ 0) hn.2.ne',
+    Finsupp.add_apply, Nat.prime_two.factorization, Finsupp.single_eq_same, add_comm] at hle
+  exact hle
+
+/-- The binary cost and transfer place their product between consecutive powers of two.
+The upper endpoint is strict whenever there is a repeated odd row. -/
+theorem binary_transfer_window {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n) :
+    let a := n.factorization 2
+    let mass := 2 ^ binaryCost n * binaryTransfer n
+    2 ^ a < mass ∧ mass ≤ 2 ^ (a + 1) ∧
+      ((∃ p ∈ n.primeFactors, p ≠ 2 ∧ 2 ≤ n.factorization p) → mass < 2 ^ (a + 1)) := by
+  classical
+  let a := n.factorization 2
+  let mass := 2 ^ binaryCost n * binaryTransfer n
+  let active := binaryRows n
+  let group := insert 2 active
+  let rest := n.primeFactors \ group
+  let denominator := ∏ p ∈ active, p
+  let row := fun p : ℕ => p ^ n.factorization p
+  let other := ∏ p ∈ rest, row p
+  let otherSuccessors := ∏ p ∈ rest, (1 + row p)
+  have h2 := binary_row_mem hn
+  have hno2 : 2 ∉ active := fun h => (Finset.mem_erase.mp (binaryRows_simple h).1).1 rfl
+  have hsub : group ⊆ n.primeFactors := by
+    intro p hp
+    rcases Finset.mem_insert.mp hp with rfl | hp
+    · exact h2
+    · exact (Finset.mem_erase.mp (binaryRows_simple hp).1).2
+  have hpos : ∀ p ∈ n.primeFactors, 0 < p := fun _ h => (Nat.prime_of_mem_primeFactors h).pos
+  have hden : 0 < denominator := Finset.prod_pos fun p hp => hpos p (hsub (Finset.mem_insert_of_mem hp))
+  have hother : 0 < other := Finset.prod_pos fun p hp =>
+    pow_pos (hpos p (Finset.mem_sdiff.mp hp).1) _
+  have hrows : (∏ p ∈ active, row p) = denominator := by
+    exact Finset.prod_congr rfl fun p hp => by simp [row, (binaryRows_simple hp).2]
+  have hsuccessors : (∏ p ∈ active, (1 + row p)) = ∏ p ∈ active, (1 + p) := by
+    exact Finset.prod_congr rfl fun p hp => by simp [row, (binaryRows_simple hp).2]
+  have hpow : n = other * (2 ^ a * denominator) := by
+    calc
+      n = ∏ p ∈ n.primeFactors, row p := Nat.prod_primeFactors_pow_factorization hn.2.ne'
+      _ = other * ∏ p ∈ group, row p := (Finset.prod_sdiff hsub).symm
+      _ = _ := by
+        change other * (∏ p ∈ insert 2 active, row p) = _
+        rw [Finset.prod_insert hno2, hrows]
+  have hsuccessorProd : 2 * n = otherSuccessors * (mass * denominator) := by
+    calc
+      2 * n = ∏ p ∈ n.primeFactors, (1 + row p) := (prod_eq_two_mul hn).symm
+      _ = otherSuccessors * ∏ p ∈ group, (1 + row p) := (Finset.prod_sdiff hsub).symm
+      _ = _ := by
+        change otherSuccessors * (∏ p ∈ insert 2 active, (1 + row p)) = _
+        rw [Finset.prod_insert hno2, hsuccessors]
+        exact congrArg (otherSuccessors * ·) (binary_transfer_product hn).symm
+  have hbalance : otherSuccessors * (mass * denominator) = other * (2 ^ (a + 1) * denominator) := by
+    rw [← hsuccessorProd, hpow, pow_succ]
+    ac_rfl
+  have hmassPos : 0 < mass := by
+    have hposTransfer : 0 < binaryTransfer n :=
+      primePart_pos fun _ hp => Nat.prime_of_mem_primeFactors
+        ((Finset.mem_erase.mp (Finset.mem_filter.mp hp).1).2)
+    exact Nat.mul_pos (by positivity) hposTransfer
+  have hlo : 2 ^ a < mass := by
+    apply (mul_lt_mul_iff_of_pos_right hden).mp
+    calc
+      2 ^ a * denominator < (1 + 2 ^ a) * denominator :=
+        (mul_lt_mul_iff_of_pos_right hden).mpr (by omega)
+      _ ≤ (1 + 2 ^ a) * ∏ p ∈ active, (1 + p) :=
+        Nat.mul_le_mul_left _ (Finset.prod_le_prod' fun p _ => by omega)
+      _ = mass * denominator := (binary_transfer_product hn).symm
+  have hle : other ≤ otherSuccessors := Finset.prod_le_prod' fun p _ => by omega
+  have hup : mass ≤ 2 ^ (a + 1) := by
+    have h := (Nat.mul_le_mul_right (mass * denominator) hle).trans_eq hbalance
+    exact (mul_le_mul_iff_of_pos_right hden).mp ((mul_le_mul_iff_of_pos_left hother).mp h)
+  refine ⟨hlo, hup, fun hrep => ?_⟩
+  have hrest : rest.Nonempty := by
+    obtain ⟨p, hpn, hp2, hpRep⟩ := hrep
+    refine ⟨p, Finset.mem_sdiff.mpr ⟨hpn, ?_⟩⟩
+    intro hh
+    rcases Finset.mem_insert.mp hh with h | h
+    · exact hp2 h
+    · have := (binaryRows_simple h).2
+      omega
+  have hlt : other < otherSuccessors := Finset.prod_lt_prod_of_nonempty
+    (fun p hp => pow_pos (hpos p (Finset.mem_sdiff.mp hp).1) _) (fun p _ => by omega) hrest
+  have h := ((mul_lt_mul_iff_of_pos_right (Nat.mul_pos hmassPos hden)).mpr hlt).trans_eq hbalance
+  exact (mul_lt_mul_iff_of_pos_right hden).mp ((mul_lt_mul_iff_of_pos_left hother).mp h)
+
+/-- The binary cost and the ceiling binary logarithm of transfer add to the total dyadic budget. -/
+theorem binaryCost_add_clog_transfer {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n) :
+    binaryCost n + Nat.clog 2 (binaryTransfer n) = n.factorization 2 + 1 := by
+  let C := binaryCost n
+  let D := binaryTransfer n
+  let a := n.factorization 2
+  obtain ⟨hl, hu, _⟩ := binary_transfer_window hn
+  change 2 ^ a < 2 ^ C * D at hl
+  change 2 ^ C * D ≤ 2 ^ (a + 1) at hu
+  have hC : C ≤ a + 1 := binaryCost_le hn
+  have hupper : Nat.clog 2 D ≤ a + 1 - C := by
+    have hsplit : 2 ^ C * 2 ^ (a + 1 - C) = 2 ^ (a + 1) := by
+      rw [← pow_add, show C + (a + 1 - C) = a + 1 by omega]
+    rw [← hsplit] at hu
+    exact Nat.clog_le_of_le_pow ((mul_le_mul_iff_of_pos_left (pow_pos (by decide : 0 < (2 : ℕ)) C)).mp hu)
+  have hlower : a + 1 - C ≤ Nat.clog 2 D := by
+    by_cases hCa : C ≤ a
+    · have hsplit : 2 ^ C * 2 ^ (a - C) = 2 ^ a := by
+        rw [← pow_add, show C + (a - C) = a by omega]
+      rw [← hsplit] at hl
+      have hlt : 2 ^ (a - C) < D :=
+        (mul_lt_mul_iff_of_pos_left (pow_pos (by decide : 0 < (2 : ℕ)) C)).mp hl
+      have := (Nat.lt_clog_iff_pow_lt (by decide : 1 < (2 : ℕ))).mpr hlt
+      omega
+    · omega
+  change C + Nat.clog 2 D = a + 1
+  omega
+
+/-- Binary transfer is trivial exactly when the odd part is squarefree. -/
+theorem binaryTransfer_eq_one_iff {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n) :
+    binaryTransfer n = 1 ↔ ∀ p ∈ n.primeFactors, p ≠ 2 → n.factorization p ≤ 1 := by
+  constructor
+  · intro hD p hp hp2
+    by_contra hle
+    have hc := binaryCost_add_clog_transfer hn
+    rw [hD, Nat.clog_one_right, add_zero] at hc
+    have hs := (binary_transfer_window hn).2.2 ⟨p, hp, hp2, by omega⟩
+    rw [hD, mul_one, hc] at hs
+    exact lt_irrefl _ hs
+  · intro h
+    have hempty : ((n.primeFactors.erase 2).filter (fun p => 2 ≤ n.factorization p)) = ∅ := by
+      apply Finset.eq_empty_iff_forall_notMem.mpr
+      intro p hp
+      obtain ⟨hpv, hrep⟩ := Finset.mem_filter.mp hp
+      obtain ⟨hp2, hpn⟩ := Finset.mem_erase.mp hpv
+      have := h p hpn hp2
+      omega
+    simp [binaryTransfer, selectedTransfer, primePart, hempty]
+
 /-- Any set of certified odd vertices gives a lower bound for full binary transfer,
 including a penalty for the rows that cannot be reached as simple rows. -/
 theorem binaryTransfer_ge_projection {n seed : ℕ} {vertices : Finset ℕ}
@@ -428,3 +633,8 @@ end Erdos1052.CommonMultipleTransfer
 #print axioms Erdos1052.CommonMultipleTransfer.binaryTransfer_ge_projection
 #print axioms Erdos1052.CommonMultipleTransfer.binaryTransfer_ge_commonMultiple
 #print axioms Erdos1052.CommonMultipleTransfer.seed_collision_dvd_binaryTransfer
+#print axioms Erdos1052.CommonMultipleTransfer.binary_transfer_product
+#print axioms Erdos1052.CommonMultipleTransfer.binaryCost_le
+#print axioms Erdos1052.CommonMultipleTransfer.binary_transfer_window
+#print axioms Erdos1052.CommonMultipleTransfer.binaryCost_add_clog_transfer
+#print axioms Erdos1052.CommonMultipleTransfer.binaryTransfer_eq_one_iff
