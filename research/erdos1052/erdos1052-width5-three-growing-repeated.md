@@ -49,3 +49,5 @@ $$
 $$
 
 Since $e\ge3$, all three physical row values exceed a fixed positive multiple of $p^2$. This supplies $X\ge cp^2$ for the smooth-successor contradiction, completing the cases. The [largest residual row](erdos1052-residual-width-transfer.md#the-largest-residual-row) is repeated, so the two cases left by this argument have exactly one or exactly two growing simple rows.
+
+The [transfer bound through five residual rows](erdos1052-width5-transfer-bound.md) combines the cases.
