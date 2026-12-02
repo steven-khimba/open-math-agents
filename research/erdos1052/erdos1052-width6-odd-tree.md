@@ -81,3 +81,35 @@ $$(1-y)(1-(e-1)y)(1-z)=(1-y-y/U)^e+(y/U)^e.$$
 Expanding at $y=0$ gives
 $$e y/U=\bigl({e\choose2}-(e-1)+o(1)\bigr)y^2+O(y/U^2).$$
 Consequently $Q_1/U\to (e-1)(e-2)/(2e)>0$. This ratio, a fixed rational times a power of two, must become constant. Thus $p=U(Q_1-1)-1$ is a fixed polynomial in $Q_1$ over the rationals. Since $Q_2=Q_1/(e-1)$, the unbounded integer $Q_2-1$ divides $\Phi_e(p)$, where $\Phi_e(X)=(X^e+1)/(X+1)$ denotes the alternating polynomial. Clearing fixed coefficient denominators and reducing modulo $Q_2-1$ now forces $\Phi_e(p(e-1))=0$, with $p(e-1)$ the value of the fixed polynomial at $Q_1=e-1$. The alternating polynomial is positive on the real line for odd $e$, including value $e$ at $-1$. This contradiction excludes the last no-return star.
+
+## Two direct children with one grandchild
+
+Write $P=p+1$, let $q,r$ be the direct children, and let $t$ be the child of $q$. The row equations are
+$$p^e+1=2^a Fqr,\qquad q+1=A_1 t p^u,\qquad r+1=A_2 p^v,\qquad t+1=A_3 p^w.$$
+Each $A_i$ is a power of two times a fixed odd factor. At most one of $q,r$ divides $P$: if both did, $(p^e+1)/P$ would divide the fixed $F$. When one divides $P$, write $P=Uq$ or $P=Ur$, with $U=2^aK$, $K\mid F$, and set $H=F/K$. The alternating quotient $\Phi=(p^e+1)/P$ is then $H$ times the other direct child, which consequently is $\gg p^{e-1}$. As before $\Phi\equiv1\pmod p$ and $\Phi\equiv e\pmod {2^a}$.
+
+The following use of the fixed-support logarithmic argument also applies if a leaf returns. Write $d=e-u-v-w\ge1$ and let $M$ have fixed prime support. In the applications below, $M/P$ is a product of specified abundances of simple rows (possibly the empty product). We claim $2^C F_*=M^d$ whenever the resulting coefficients permit the following removals. Otherwise the logarithm of the ratio is a nonzero fixed-support form, and its right side is a sum of the four physical log abundances, minus $d\log(1+1/p)$ and $d\log(M/P)$. Remove the terms of nonzero coefficient at simple primes in increasing order as in the no-return star. At any removal the largest removed prime is absent from fixed support and cannot divide the successor of a smaller removed prime: each such successor is even and is strictly less than twice the larger prime. Thus its denominator gives a nonzero coefficient in the remaining form. Its own successor is coprime to this same prime. Induction as in the star shows that either every removed log height is at most a fixed power of $\log T$ or $\log p$ itself already has such a bound. After all relevant simple rows have been removed the remainder is $O(e/p)$, giving the contradiction. A returning leaf introduces $\log p$ when its abundance is expanded. In the one application involving a return we stop before that removal, since that leaf is at least $2p-1$ and its abundance term is already $O(1/p)$. All uses below satisfy these sign and support conditions.
+
+**If $q\mid P$.** Both $q$ and $t$ are smaller than $p$, and their even successors cannot return a copy of $p$. Also $Hr=\Phi\equiv1\pmod p$ precludes a return from $r$. Now $M=UA_1(t+1)=P A(q)A(t)$ has fixed support. The logarithmic argument with $d=e$ gives
+$$\log A(p^e)+\log A(r)=e\log(1+1/p)+(e-1)(\log A(q)+\log A(t)).$$
+Since $r=\Phi/H\gg p^{e-1}$, the left side is $O(p^{-2})$, and the right side is at least $e\log(1+1/p)$. This excludes the case.
+
+**If $r\mid P$.** Here $r<p$ and cannot return, and $Hq=\Phi\equiv1\pmod p$ rules out a return from $q$. Reduction modulo the smaller of the dyadic parts of $U$ and $A_1$ gives $e\equiv-H$: indeed $q\equiv-1$ there and $Hq\equiv e$. Hence at least one of $U,A_1$ is $O(e+H)$. If $t$ returns then $H(q+1)\equiv H+1\equiv-HA_1\pmod p$. This is impossible when $A_1=O(e+H)$, because $0<HA_1+H+1<p$ eventually. If $U=O(e+H)$, the smooth shift $M=U(r+1)=p+1+U$ gives
+$$\log A\le (U+1/2)/p+O_F((1+U)^2/p^2)<d\log(1+(1+U)/p).$$
+Here $t\ge2p-1$, $q\gg p^{e-1}$, and $1/r=U/P$. The smooth-shift comparison excludes this return.
+
+Now all three returns are zero and $M=P A(r)$, so $M^e=2^CF_*$ by the logarithmic argument. If $A_1=O(e+H)$ then $q,t\gg p^{e-1}/(1+e)$ and the equality would imply
+$$\log A(p^e)+\log A(q)+\log A(t)=e\log(1+1/p)+(e-1)\log A(r),$$
+which is impossible by size. Otherwise $U=O(e+H)$. Put $B=1+U$ and $\alpha_x=M/(x+1)$ for $x=q,r,t$. Cancelling the group abundance gives
+$$\prod_{x=q,r,t}(1-\alpha_x/M)=(1-B/M)^e+M^{-e}.$$
+Each $\alpha_x\le eB$, and AM-GM and Bernoulli give $\sum_x\alpha_x<eB$, exactly as in the no-return star. Expansion then gives $\sum_x\alpha_x=eB+O((1+eB)^2/M)$. Since $\alpha_r=U$ and $\alpha_q=O(1/p)$, the quantity $eB-U-\alpha_t$ is positive and tends to zero. But $eB-U$ is an integer and $\alpha_t=M/(t+1)$ is a fixed rational times an integral power of two. This violates the dyadic gap observation.
+
+**If neither child divides $P$.** Here $P=2^a K$ has fixed odd part and $a\to\infty$. The root is high, so neither direct child can return by reciprocity. Only $t$ might return. For $M=P$, the logarithmic argument gives $P^d=2^CF_*$ with $d=e-w$. If $w>0$ the two rows $q,t$ exceed $2p-2$, so only the term at the pure leaf $r$ could require removal before reaching the contradiction. Cancellation gives
+$$\prod_{x=q,r,t}\frac{x}{x+1}=(1-1/P)^d(1+p^{-e}).$$
+Put $\alpha=P/(r+1)$, a fixed rational times a power of two. If $w=0$, the product at $q,t$ telescopes to $q/[A_1(t+1)]=1-(1+1/A_1)/(t+1)$. Thus the left side is $(1-\alpha/P)(1-\beta/P)$ with $\beta=P/(t+1)+P/[A_1(t+1)]$, a sum of two positive dyadic terms with fixed rational multipliers. Each of $\alpha,\beta$ is at most $e$. Since $d=e\ge3$, AM-GM and Bernoulli force $\alpha+\beta<e$. Expansion gives $e-\alpha-\beta=O(e^2/P)$, contradicting the dyadic gap.
+
+If $w\ge1$, put $b=1/A_3$, $c=1/(A_1A_3)$. Telescoping now gives $qt/[(q+1)(t+1)]=1-(b+c)/p^w$. For $w=1$, multiplying the cancelled identity by $1-1/P$ yields
+$$(1-\alpha/P)(1-(1+b+c)/P)=(1-1/P)^{d+1}(1+p^{-e}).$$
+Since $d+1=e\ge3$, the same argument gives $0<d-\alpha-b-c=O(e^2/P)$, again contradicting the dyadic gap. Finally if $w\ge2$, the terminal correction $(b+c)/p^w$ is $O(p^{-2})$. Positivity and Bernoulli give $\alpha<d$: otherwise even the first factor is at most $1-d/P\le(1-1/P)^d$. Expansion then gives $d-\alpha=O((1+e)^2/P)$, contradicting the gap for a single dyadic term.
+
+This excludes the asymmetric fork. Together with the star, the fork below a single direct child and the [single-chain argument](erdos1052-terminal-cost-simple-chain.md#odd-repeated-exponent-at-any-fixed-chain-length), this excludes every width-six limit with one growing odd-exponent repeated prime power and three growing simple rows. The cases with other repeated supports remain separate.

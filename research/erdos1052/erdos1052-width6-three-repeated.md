@@ -1,0 +1,79 @@
+# Width six with three growing repeated rows and one growing simple row
+
+Suppose binary transfer tends to infinity at residual width six. The [width-five transfer bound](erdos1052-width5-transfer-bound.md) gives a subsequence with exactly two fixed rows and four growing rows. Suppose three of the growing rows are repeated and one is simple. Then at most one growing repeated row has dyadic cost at least two. If the least growing repeated base $p$ has odd exponent, its row has high cost, $p+1$ is supported on $2,3$, and the simple row and the binary forest each supply exactly one growing prime copy. The two recipients differ, and the binary recipient differs from $p$.
+
+The assertions concern a sequence of unbounded transfer. After each finite choice of a supply graph or of fixed exterior factors, we work on a subsequence on which the choice is constant. The arguments also apply to any remaining infinite subsequence with the indicated topology.
+
+## The closed growing groups
+
+The fixed rows are the [closed pair $(9,5)$ or $(27,7)$](erdos1052-bounded-denominator-finiteness.md#classifying-the-bounded-two-row-part). The fixed simple row has its full supply from its fixed origin. Accordingly each factor delivered from a growing row to the fixed rows is a power of 3, bounded by the fixed demand at 3. The four physical rows have growing bases by the width-five reduction. They receive no factors from the fixed rows once their bases are large.
+
+The growing simple row $s$ has a unique supplier among the repeated origins, denoted $A$. Contract $s$ into its supplier's group to obtain the graph on the three growing repeated origins. This graph is strongly connected. Indeed, any proper terminal strongly connected component of this graph would have one or two repeated origins and at most one simple row. The total odd input into such a component from outside is an integer $D_U$, the product of the growing repeated bases to their residual deficits inside the component. Multiplication and cancellation of all internal supplies give
+
+$$ D_U\prod_{x\in U}(1+1/x)=2^{C_U}F_U, $$
+
+where $C_U$ sums the physical costs in the component, and $F_U$ is its bounded exterior factor. In particular $D_U<2^{C_U}F_U$. A component with one repeated row and no simple row is impossible, since $p^e+1\le (p+1)F_U$. With one repeated and one simple row, the [single-chain exclusions](erdos1052-terminal-cost-simple-chain.md) apply for both parities. With two repeated rows and no simple row, both arrows must occur. [Reciprocity](erdos1052-k3-all-repeated-exclusion.md) forces both costs to equal one. This bounds the positive odd integer $D_U$ whereas the left-hand abundance tends to one, so after fixing $D_U$ the identity equates it in the limit to the even integer $2^{C_U}F_U$. With two repeated rows and one simple row, the [one-simple-row argument at width five](erdos1052-width5-one-simple.md) applies using $D_U$ in place of its total binary transfer. In its low-repeated case the input exponents are still the internal deficits and their product is bounded by $2^{C_U}F_U$. If all costs stay bounded the same limit parity argument applies. Thus no proper terminal component exists.
+
+Write $T=\log(2\max_x x)$, with the maximum over the four growing physical rows. The [valuation-matrix identity and ordered logarithm estimate](erdos1052-width5-one-simple.md#a-high-repeated-row-is-impossible), applied to all three growing groups, give for every growing repeated base $p$
+
+$$ b_p\log 2+h_p\log 3-\Delta\log p
+   =\sum_x u_{p,x}\log(1+1/x),\qquad
+ T\le (C\log p\log(2T))^8. \tag{1} $$
+
+Here $\Delta>0$ is the determinant of the three-group valuation matrix, the $u_{p,x}$ are positive adjugate entries with the same weight for both rows of the group of $A$, and $b_p=\sum_x u_{p,x}c_x$, with $c_x=v_2(x+1)$. The coefficient $h_p$ sums the similarly weighted exterior valuations at 3. All coefficients are $O(T^3)$. For the estimate on $T$, add the fixed logarithm $\log3$ to the [ordered-prefix proof](erdos1052-bounded-denominator-finiteness.md#fixed-physical-width-and-one-fixed-repeated-base). At each step the remainder is positive and at most $4\max_x u_{p,x}/x$ for the least remaining physical row $x$. Applying Matveev successively to the four rows gives the eighth power. In particular there is a fixed $\epsilon>0$ such that every growing repeated base exceeds $\exp(T^\epsilon)$ eventually.
+
+We use [Matveev's logarithm bound](https://www.mathnet.ru/eng/im314) in two forms. A nonzero form in $\log2,\log3$ with coefficients of size $T^{O(1)}$ has absolute value at least $T^{-C_1}$ for some fixed $C_1$. With an additional logarithm of a positive rational of height $O(\log(2T))$, the lower bound is $\exp(-C_2(\log(2T))^2)$. When $p+1$ is supported on $2,3$ and the least physical row $X$ satisfies $X/(p\log p)\to\infty$, (1) gives a contradiction. Indeed $b_p<3\Delta\log p$ by (1) and $\sum_x u_{p,x}\log(1+1/x)<b_p/X$. Replacing $p$ by $p+1$ in the form makes it strictly negative with absolute value at most $\Delta/p$. Its arguments now have fixed prime support and its expanded coefficients are polynomial in $T$, whereas $p>\exp(T^\epsilon)$.
+
+## Two odd singleton rows cannot supply one another
+
+Here a singleton repeated row has exactly one growing recipient. An odd singleton $p^e$ with $e\ge3$ has $p+1$ supported on $2,3$. In fact a primitive divisor of $p^{2e}-1$ has order $2e$, divides $p^e+1$, and is neither 2 nor 3. It must be the one growing recipient $q$, so $q\nmid p+1$. The argument uses [Bang–Zsigmondy](https://zenodo.org/records/2131326), with no exceptional case for odd $p$ and $2e\ge6$. For each divisor $m>1$ of $e$, the same argument gives a primitive divisor of order $2m$ dividing $p^e+1$, again necessarily $q$. Distinct $m$ would give different orders at $q$, so $e$ is prime. In particular a singleton with odd exponent has cost at least two eventually since the odd part of $p+1$ is bounded.
+
+Suppose both $p^e$ and $q^f$ are odd singleton repeated rows and $p^e$ supplies $q$. For a fixed power $K$ of 3 and $j\ge1$,
+
+$$ Kq^j=\frac{p^e+1}{p+1}. $$
+
+Both $p+1$ and $q+1$ are supported on $2,3$ with bounded odd parts. Write $c_p=v_2(p+1)$ and $c_q=v_2(q+1)$. Reducing the alternating quotient modulo $2^{\min(c_p,c_q)}$ gives $e\equiv K(-1)^j$. The modulus exceeds $e+K$ eventually by (1), so $e=K$ and $j$ is even. Since $e$ is prime, $K=e=3$. The form
+
+$$ \log\frac{K(q+1)^j}{(p+1)^2}
+  =j\log(1+1/q)+\log\frac{p^3+1}{(p+1)^3} $$
+
+is supported on $2,3$ and is $O(T/\min(p,q))$. By (1) and Matveev it vanishes eventually. Taking the valuation at 3 now gives $jv_3(q+1)=2v_3(p+1)-1$, impossible for even $j$.
+
+## At most one repeated row has high cost
+
+Call a row high when its cost is at least two. A high repeated row has odd exponent and base $3\bmod4$. An even exponent cannot supply a high base, and a high row and any other row cannot supply each other by reciprocity. Every growing repeated row has some growing recipient because $2^{v_2(p^e+1)}\le p+1$ and its exterior factor is bounded. An odd repeated row of cost one has at least two growing recipients by the singleton result. The two repeated origins other than $A$ cannot supply $s$.
+
+If all three repeated origins are high, write $B,C$ for the other two. If $B,C$ are both singleton and either supplies the other, there is a forbidden edge between odd singletons. Otherwise both supply $A$, which can then only supply $s$, giving the same contradiction. If $B$ has two growing recipients, they are $A,C$. Then $C$ only supplies $A$, and $A$ can only supply $s$. This is again a forbidden edge between odd singletons. The case where $C$ has two recipients is symmetric.
+
+Suppose exactly two repeated origins are high. If $A$ is one of them, the low repeated origin cannot have an even exponent because it would have no growing recipient. The low origin then supplies both high bases. Accordingly the high origin other than $A$ only supplies $A$, and $A$ only supplies $s$. If $A$ has low cost and odd exponent, it must supply at least one of the two high bases besides $s$. It cannot supply both, because neither high row could then supply $A$ or $s$ and they cannot supply each other reciprocally. Thus $A$ supplies one high row $B$, which only supplies the other high row $C$, which only supplies $A$. Both cases contain a forbidden edge between odd singleton repeated rows.
+
+Finally let $A=a^{e_A}$ have even exponent, with both $B,C$ high. The only possible growing recipient of $A$ is $s$, and its even exponent precludes an exterior factor of 3. Thus $s=(a^{e_A}+1)/2$. If both high rows are singleton, the forbidden edge forces both to supply $A$. Take $p$ to be their smaller base. The row at $p$ supplies a power of $a$ of size at least $(p^e+1)/((p+1)F_p)\gg p^2$, where $F_p$ is the exterior factor of that physical row. Accordingly $a^{e_A}\gg p^2$, $s\gg p^2$, and the other high row is at least $p^2$. Apply the comparison for smooth $p+1$ after (1). If one high row branches, it supplies $a$ and the other high base $p$, which can only supply $a$. The same lower bounds hold for $a^{e_A}$ and $s$, while the branching row has size at least $2ap-1$. By (1) at $a$ we have $a/\log p\to\infty$. This still gives $X/(p\log p)\to\infty$ at the singleton $p$, so the comparison excludes the final case.
+
+## The least growing repeated base when its exponent is odd
+
+Let $p$ be the least growing repeated base, and suppose its exponent $e$ is odd. Since $p+1\mid p^e+1$, any growing odd prime factor of $p+1$ must be $s$. If $s$ divides $p+1$, it occurs only once, and $p+1=Us$ with $U=2^{c_p^{\rm row}}3^k$, where $c_p^{\rm row}$ is the cost of the physical row $p^e$. The inequality $s<p$ means $s$ cannot supply any growing repeated base. Thus $s+1=2^d3^l$, and $p+U+1=U(s+1)$ has fixed prime support. In this case $p=A$ and the weight $u_s$ of $s$ in (1) equals the weight $u_A$ of its origin. Below write $b=b_p$, $h=h_p$ and $u_x=u_{p,x}$.
+
+Choose a sufficiently large fixed $L$ so a nonzero form in $\log2,\log3$ of the sizes below cannot be $O(T^3/T^L)$. If $s\le T^L$, subtract the exact term $u_s\log(1+1/s)$ from (1) and replace $p$ by $p+1$ in the form. What remains equals the sum over repeated physical rows minus $\Delta\log(1+1/p)$. It is strictly negative since those rows are at least $p^2$ and the weights are $O(T^3)$, while $p>\exp(T^\epsilon)$. Its absolute value is at most $\Delta/p$. The logarithms on the left are supported on $2,3,s$, whose additional argument has height $O(\log(2T))$. This contradicts Matveev.
+
+If $s>T^L$, replace $p$ by $p+U+1$ in the full form instead. Since $(U+1)/p=O(1/s)$, this gives a form supported on $2,3$ of size $O(T^3/s)$, so it vanishes. The valuation at 2 then gives $b=\Delta(c_p^{\rm row}+d)$. Since $b$ includes the cost $(c_p^{\rm row}+d)u_s$ of the group of $p$, and the other two groups have positive weights and costs, $u_s<\Delta$. On the other hand
+
+$$ \log\frac{p+U+1}{p}=\log(1+1/s)+\log(1+1/p). $$
+
+The exact vanishing identity in (1) therefore requires the two terms on the right, with weight $\Delta$, to be the sum of the simple term of weight $u_s<\Delta$ and the repeated terms. The repeated terms are $O(T^3/p^2)$, whereas the unmatched term $\Delta\log(1+1/p)$ is at least $1/(p+1)$. This is impossible.
+
+Consequently $p+1$ is supported on $2,3$, with bounded odd part. The growing row $p^e$ is high eventually. For $s\le T^L$, the same subtraction of the exact simple logarithm and shift to $p+1$ give a strictly negative form, now on $2,3,(s+1)/s$. The additional rational still has height $O(\log(2T))$. For $s>T^L$, replacing $p$ with $p+1$ gives a form on $2,3$ of size $O(T^3(1/p+1/s))$, so it vanishes. In particular
+
+$$ \Delta\log(1+1/p)=u_s\log(1+1/s)+R,\qquad
+ 0<R=O(T^3/p^2). \tag{2} $$
+
+Let $U=p+1$, $V=s+1$, and $\phi(t)=-\log(1-t)$. The identity in (2) and the polynomial coefficient bounds give $U/T^{O(1)}\le V\le U T^{O(1)}$. Indeed $R=o(\Delta/U)$ and $\phi(1/V)$ lies between $1/V$ and $2/V$. Suppose $s$ supplied no growing base, so $V=2^d3^l$. The ratio $V/U$ would be a power of 2 times a fixed power of 3, so its numerator and denominator in lowest terms would be $T^{O(1)}$. Expanding both logarithms in (2) to first order and multiplying by $U$ gives
+
+$$ |\Delta-u_sU/V|=O(T^{O(1)}/U). $$
+
+The expression inside absolute values is rational with denominator at most $T^{O(1)}$ and $U>\exp(T^\epsilon)$. It is zero eventually. Since $\phi(t)/t$ is strictly increasing on $(0,1)$, the positivity in (2) and $\Delta/U=u_s/V$ force $V>U$. The set of possible ratios $V/U$ is contained in $\{2^i3^j:i\in\mathbf Z, |j|\le3\}$. Ratios above one are bounded below by $1+\eta$ for a fixed $\eta>0$. Also $d\ge c_p^{\rm row}-O(1)$ as $V>U$ and both odd parts are bounded. Hence $u_sd=\Delta(V/U)d>\Delta c_p^{\rm row}$ eventually. This contradicts $b_p=\Delta c_p^{\rm row}$ from the vanishing form, because $b_p$ includes the cost $u_sd$. This proves that $s$ supplies another growing base whenever the least repeated exponent is odd.
+
+In fact $s$ supplies exactly one copy of a growing base $q$. Each growing base is at least $p$, and $V\le U T^{O(1)}<p^2$. Thus $s+1=2^d3^l q$ and $2^d\le T^{O(1)}$. For the set $G$ of all growing rows, $C_G=c_p^{\rm row}+d+2$ since only $p^e$ is high among the repeated rows. The local balance yields $D_G<2^{C_G}F_G\ll p T^{O(1)}<p^2$ since $F_G$ is bounded. The input from outside the four growing rows is binary supply, because the fixed pair sends none. Every prime divisor of $D_G$ is at least $p$. Also $D_G>1$ eventually by the balance since $P=\prod_x(1+1/x)$ tends to one and $2^{C_G}F_G\ge2$. Hence $D_G=r$ for a single growing repeated base $r$.
+
+If $r=p$, the column sums of the three-group matrix $M$ are one at $p$ and zero elsewhere. Therefore the row of $M^{-1}$ at $p$ consists entirely of ones, so $b_p=\Delta C_G>\Delta c_p^{\rm row}$. This contradicts the vanishing form. If $r=q$, the positive integer $2^{C_G}F_G-r=r(P-1)$ would be $r/s+O(r/p^2)$ as all three repeated values are at least $p^2$. Now $r/s\le (s+1)/(2s)$, while $r/p^2=O(T^{O(1)}/p)$ tends to zero. This also gives a contradiction. Thus $r\ne p,q$.
+
+The remaining cases have zero or one high repeated row. When there is no high repeated row, the growing simple row must have unbounded cost because otherwise the total residual cost bounds transfer. Its repeated supplier then has odd exponent, whereas the least growing repeated base has even exponent by the preceding argument. These restrictions leave width six open. The arguments above use ordinary mathematics and are not formalised in Lean here.
