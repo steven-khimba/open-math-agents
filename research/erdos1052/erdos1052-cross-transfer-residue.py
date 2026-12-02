@@ -3,7 +3,20 @@
 
 from fractions import Fraction
 from itertools import combinations
-from math import isqrt, prod
+from math import gcd, isqrt, prod
+from typing import NamedTuple
+
+
+class ResidueCheck(NamedTuple):
+    signed: int
+    least: int
+    stronger_least: int
+    modulus: int
+    nested: int
+    charge: Fraction
+    branch_product: Fraction
+    remaining: Fraction
+    abundance: Fraction
 
 
 def valuation(value, prime):
@@ -28,9 +41,10 @@ def least_constant(residue, modulus, two_part):
     return min(representative, modulus * parity_modulus - representative)
 
 
-def check_selection(source, receiver, rows, roots, selected):
+def check_selection(source, direct, rows, roots, selected):
     leading = {}
     constant = {}
+    multipliers = {}
     retained_children = {}
 
     def retain(row):
@@ -38,10 +52,11 @@ def check_selection(source, receiver, rows, roots, selected):
         if not (children or row in selected):
             return False
         retained_children[row] = children
-        factor = receiver ** selected.get(row, 0) * prod(children)
+        factor = selected.get(row, 1) * prod(children)
         multiplier, remainder = divmod(row + 1, factor)
         assert remainder == 0 and multiplier % 2 == 0
         assert multiplier * factor - 1 == row
+        multipliers[row] = multiplier
         leading[row] = multiplier * prod(leading[child] for child in children)
         constant[row] = -1
         if row not in selected:
@@ -50,41 +65,56 @@ def check_selection(source, receiver, rows, roots, selected):
 
     retained_roots = [root for root in roots if retain(root)]
     private = []
+    first = []
+    paths = []
 
-    def find_frontier(row, private_root):
+    def find_frontier(row, private_root, path_product):
+        path_product *= multipliers[row]
         if row in selected:
             private.append(leading[private_root])
+            first.append(row)
+            paths.append(path_product * selected[row])
             return
         children = retained_children[row]
         for child in children:
-            find_frontier(child, child if len(children) > 1 else private_root)
+            find_frontier(child, child if len(children) > 1 else private_root, path_product)
 
     for root in retained_roots:
-        find_frontier(root, root)
+        find_frontier(root, root, 1)
 
-    outside, remainder = divmod(source, prod(retained_roots))
+    outside, remainder = divmod(source, direct * prod(retained_roots))
     assert remainder == 0
-    direct = valuation(source, receiver)
-    assert valuation(outside, receiver) == direct
-    signed_constant = outside // receiver**direct * prod(
-        constant[root] for root in retained_roots
-    )
-    source_modulus = receiver ** min(selected.values())
-    assert (source // receiver**direct - signed_constant) % source_modulus == 0
-    assert valuation(signed_constant, 2) == valuation(source, 2)
-    leading_product = prod(leading[root] for root in retained_roots)
     constant_product = prod(constant[root] for root in retained_roots)
+    signed_constant = outside * constant_product
+    source_modulus = gcd(*(selected[row] for row in first)) or 1
+    stronger_modulus = outside * (gcd(*paths) or 1)
+    normalised = source // direct
+    two_part = 2 ** valuation(source, 2)
+    assert (normalised - signed_constant) % stronger_modulus == 0
+    assert stronger_modulus % source_modulus == 0
+    assert 2 ** valuation(signed_constant, 2) == two_part
+    leading_product = prod(leading[root] for root in retained_roots)
     nested = len(selected) - len(private)
-    # This squared product bound implies the exponential factor in (1).
-    assert Fraction(constant_product, leading_product) ** 2 <= (
-        Fraction(1, 4**nested) * prod(Fraction(a - 1, a) for a in private)
-    )
-    residual = Fraction(source, receiver ** (direct + sum(selected.values())))
-    least = least_constant(source // receiver**direct % source_modulus,
-                           source_modulus, 2 ** valuation(source, 2))
-    assert 0 < least <= abs(signed_constant)
-    assert 2**nested * abs(signed_constant) < 2 * residual
-    return signed_constant, least
+    subtree_product = prod(leading[row] for row in first)
+    multiplier_charge = Fraction(subtree_product, 2**len(first))
+    assert multiplier_charge >= 2**nested
+    branch_product = prod((Fraction(a - 1, a) for a in private), start=Fraction(1))
+    assert (Fraction(constant_product, leading_product) * multiplier_charge) ** 2 <= branch_product
+    remaining = Fraction(normalised, prod(selected.values()))
+    abundance = prod(Fraction(row + 1, row) for row in retained_children)
+    assert outside * leading_product == remaining * abundance
+    least = least_constant(normalised % source_modulus, source_modulus, two_part)
+    if stronger_modulus % (2 * two_part) == 0:
+        residue = normalised % stronger_modulus
+        stronger_least = min(residue, stronger_modulus - residue)
+    else:
+        odd_part = stronger_modulus // 2 ** valuation(stronger_modulus, 2)
+        stronger_least = least_constant(normalised % odd_part, odd_part, two_part)
+    assert 0 < least <= stronger_least <= abs(signed_constant)
+    charge = multiplier_charge * stronger_least
+    assert charge**2 <= (remaining * abundance)**2 * branch_product
+    return ResidueCheck(signed_constant, least, stronger_least, stronger_modulus,
+                        nested, charge, branch_product, remaining, abundance)
 
 
 def check_group(base, exponent, receiver, rows, roots):
@@ -98,8 +128,10 @@ def check_group(base, exponent, receiver, rows, roots):
     for count in range(1, len(supply_sites) + 1):
         for selection in combinations(supply_sites, count):
             selected = {row: supplies[row] for row in selection}
-            signed, least = check_selection(source, receiver, rows, roots, selected)
-            print(f"{base}^{exponent} to {receiver}, selected {selected}: c={signed}, least={least}")
+            factors = {row: receiver**height for row, height in selected.items()}
+            result = check_selection(source, receiver ** valuation(source, receiver), rows, roots, factors)
+            assert 2**result.nested * abs(result.signed) < 2 * result.remaining
+            print(f"{base}^{exponent} to {receiver}, selected {selected}: c={result.signed}, least={result.least}")
     transfer = valuation(source, receiver) + sum(supplies.values())
     cost = valuation(source, 2) + sum(valuation(row + 1, 2) for row in rows)
     abundance = Fraction(source, source - 1) * prod(Fraction(row + 1, row) for row in rows)
@@ -126,6 +158,60 @@ def check_cycle(p, e, p_rows, p_roots, q, f, q_rows, q_roots, expected_input):
     print(f"{p}^{e} and {q}^{f}: incoming {incoming}, gap {gap}")
 
 
+def check_mixed_cycle():
+    first_source = 3**10 + 1
+    second_source = 11**4 + 1
+    assert first_source == 2 * 25 * 1181
+    assert 1181 + 1 == 2 * 3 * 197 and 197 + 1 == 2 * 9 * 11
+    assert second_source == 2 * 7321
+    assert 7321 + 1 == 2 * 7 * 523 and 7 + 1 == 8
+    assert 523 + 1 == 4 * 131 and 131 + 1 == 4 * 3 * 11
+    first_rows = {1181: (197,), 197: ()}
+    second_rows = {7321: (7, 523), 7: (), 523: (131,), 131: ()}
+    assert all(is_prime(row) for row in first_rows | second_rows)
+    first_factors = {1181: 3, 197: 9 * 11}
+    second_factors = {131: 3 * 11}
+    first = check_selection(first_source, 1, first_rows, (1181,), first_factors)
+    second = check_selection(second_source, 1, second_rows, (7321,), second_factors)
+    assert (first.signed, first.modulus, first.stronger_least) == (-50, 300, 50)
+    assert (second.signed, second.modulus, second.stronger_least) == (-142, 14784, 142)
+    assert first.least >= 3 - 1 and second.least >= 11 - 1
+    incoming = 3**6 * 11**2
+    odd_outgoing = 25
+    cost = sum(valuation(value, 2) for value in (
+        first_source, second_source, *(row + 1 for row in first_rows | second_rows)
+    ))
+    omitted_abundance = Fraction(8, 7)
+    assert first.remaining * second.remaining == (
+        incoming * Fraction(first_source, first_source - 1)
+        * Fraction(second_source, second_source - 1)
+    )
+    budget = Fraction(2**cost * odd_outgoing, 1) / omitted_abundance
+    assert first.remaining * first.abundance * second.remaining * second.abundance == budget
+    assert (first.charge * second.charge)**2 <= budget**2 * first.branch_product * second.branch_product
+    assert budget.denominator == 1 and incoming < budget <= 2**cost * odd_outgoing
+    assert budget < 2 * incoming
+
+    pruned = check_selection(first_source, 1, first_rows, (1181,), {1181: 3, 197: 9})
+    assert pruned.remaining == 11 * first.remaining
+    assert pruned.charge == 11 * first.charge
+    assert pruned.remaining * pruned.abundance * second.remaining * second.abundance == 11 * budget
+    print(f"3^10 and 11^4: incoming {incoming}, outgoing {odd_outgoing}, residue charges {first.charge} and {second.charge}")
+
+
+def check_deeper_smaller_mark():
+    source = 5**19 + 1
+    root = 213029
+    rows = {root: (263,), 263: ()}
+    assert source == 2 * 3 * 761 * 19609 * root
+    assert root + 1 == 2 * 3**4 * 5 * 263 and 263 + 1 == 8 * 3 * 11
+    result = check_selection(source, 3, rows, (root,), {root: 3**4 * 5, 263: 3 * 11})
+    difference = source // 3 - result.signed
+    assert valuation(difference, 3) == 4
+    assert difference % (3**4 * 5) == 0
+    print("5^19: a first site supplying 3^4 keeps modulus 81 despite the smaller deeper mark")
+
+
 def count_candidates(base, receiver, minimum, limit, max_residual, nested):
     modulus = receiver**minimum
     odd_exponent_two_part = 2 ** valuation(base + 1, 2)
@@ -150,6 +236,8 @@ if __name__ == "__main__":
     check_cycle(5, 2, {13: ()}, (13,), 7, 2, {}, (), 7)
     check_cycle(3, 9, {7: (), 37: ()}, (7, 37), 19, 4,
                 {17: (), 3833: (71,), 71: ()}, (17, 3833), 3**2 * 19**2)
+    check_mixed_cycle()
+    check_deeper_smaller_mark()
     for base, receiver, minimum in ((5, 7, 6), (19, 3, 10), (3, 19, 4)):
         count = count_candidates(base, receiver, minimum, 100_000, 100, 1)
         print(f"{base} to {receiver}, minimum {minimum}: {count} of 100,000 pass the residue test")
