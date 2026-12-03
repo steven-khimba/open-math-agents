@@ -1,0 +1,26 @@
+ordinal=19 proved nodes=219933
+ordinal=55 proved nodes=195469
+ordinal=88 proved nodes=116940
+ordinal=94 proved nodes=161022
+ordinal=412 proved nodes=180810
+nodes=1000000 split=431 deepest=50 max_bits=70
+ordinal=430 proved nodes=230267
+ordinal=433 proved nodes=148718
+ordinal=436 proved nodes=223197
+ordinal=439 proved nodes=74789
+ordinal=508 proved nodes=90555
+ordinal=511 proved nodes=168816
+nodes=2000000 split=584 deepest=50 max_bits=70
+ordinal=583 proved nodes=206613
+ordinal=892 proved nodes=87732
+ordinal=1063 proved nodes=162675
+ordinal=1105 proved nodes=143035
+ordinal=1126 proved nodes=151383
+ordinal=1423 proved nodes=178005
+ordinal=2056 proved nodes=197797
+nodes=3000000 split=2228 deepest=53 max_bits=70
+ordinal=2227 proved nodes=68354
+ordinal=2245 proved nodes=214659
+ordinal=3025 proved nodes=85342
+ordinal=3049 proved nodes=59973
+ordinal=3052 proved nodes=83829

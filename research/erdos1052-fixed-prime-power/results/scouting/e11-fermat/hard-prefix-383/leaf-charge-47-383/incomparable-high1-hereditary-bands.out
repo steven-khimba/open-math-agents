@@ -1,0 +1,6 @@
+2056 257 0 0 proved nodes=7705 splits=0 max_bits=46
+2092 523 0 0 proved nodes=111 splits=0 max_bits=14
+2206 1103 0 0 proved nodes=17433 splits=0 max_bits=48
+3046 1523 0 0 proved nodes=43889 splits=0 max_bits=54
+3322 11 151 0 proved nodes=17 splits=0 max_bits=8
+4096 0 0 2 incomplete: node limit nodes=750001 splits=0 max_bits=67

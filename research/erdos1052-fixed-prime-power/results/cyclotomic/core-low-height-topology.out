@@ -1,0 +1,7 @@
+17 9 modulus 11 odd seed residue 2 last forced event depth 8 exceptional roots checked [5121] denied odd-cofactor divisor 5
+17 10 modulus 11 odd seed residue 5 last forced event depth 8 exceptional roots checked [] denied odd-cofactor divisor 5
+23 11 modulus 13 odd seed residue 5 last forced event depth 10 exceptional roots checked [12289, 24577] denied odd-cofactor divisor 3
+41 20 modulus 11 odd seed residue 2 last forced event depth 8 exceptional roots checked [] denied odd-cofactor divisor 5
+41 20 modulus 13 odd seed residue 2 last forced event depth 10 exceptional roots checked [] denied odd-cofactor divisor 3
+41 20 modulus 19 odd seed residue 3 last forced event depth 16 exceptional roots checked [] denied odd-cofactor divisor 3
+41 height 20 core charge at most 2 forces a fork by depth 13

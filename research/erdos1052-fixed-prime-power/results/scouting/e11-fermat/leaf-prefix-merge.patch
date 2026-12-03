@@ -1,0 +1,83 @@
+--- leaf-prefix-events-check.cpp
++++ leaf-prefix-merge-check.cpp
+@@ -31,6 +31,9 @@
+ bool forcedFermat = false;
+ unsigned leafCount = 0;
+ unsigned earlyNonpure = 0;
++unsigned merges = 0;
++Integer mergeLoss;
++Integer mergeCutoff;
+ std::vector<Integer> prescribed;
+ std::vector<unsigned> prescribedCharges;
+ std::vector<Ratio> prescribedCaps;
+@@ -296,13 +299,16 @@
+                     if (!consumed[i]) remaining.push_back(slots[i]);
+                 remaining.push_back(p);
+                 selected.push_back(p);
++                bool merge = offset != 0 && std::count(consumed.begin(), consumed.end(), true) >= 2;
+                 bool nonpure = forcedFermat && p <= fermatForkCeiling && offset != 0
+-                    && (qspend != 0 || std::count(consumed.begin(), consumed.end(), true) >= 2);
++                    && (qspend != 0 || merge);
+                 bool oldFifthAllowed = largeFifthAllowed;
+                 if (newLeaf && leafCount == 3) largeFifthAllowed = p == 31;
+                 if (newLeaf) ++leafCount;
+                 if (nonpure) ++earlyNonpure;
++                if (merge) ++merges;
+                 bool verdict = branch(qslots - qspend, remaining, nextLo, nextHi, p + 1, depth + 1);
++                if (merge) --merges;
+                 if (newLeaf) --leafCount;
+                 if (nonpure) --earlyNonpure;
+                 largeFifthAllowed = oldFifthAllowed;
+@@ -340,7 +346,8 @@
+         Ratio r = exactRho();
+         if (r > 2) return true;
+         if (r > gapThreshold) {
+-            bool complete = !forcedFermat || (qslots == 0 && leafCount >= 6 && earlyNonpure);
++            bool complete = !forcedFermat || (qslots == 0 && leafCount >= 6 && earlyNonpure
++                                              && (!mergeLoss || merges));
+             if (complete) {
+                 std::cout << "near gap rho=" << r << " selected=";
+                 for (auto &p : selected) std::cout << p << " ";
+@@ -363,6 +370,18 @@
+             || (cutoff > fermatForkCeiling && !earlyNonpure)) return true;
+         if (cutoff >= fermatChargeCeiling && qslots) return true;
+     }
++    if (mergeLoss && !merges && cutoff >= mergeCutoff) {
++        Integer L = cutoff - 1;
++        Integer mass = ceilDivision(scale * (qslots + 2), L);
++        Integer bound = ceilDivision(mass * mass, scale);
++        if (!slots.empty()) bound += ceilDivision(mass, slots.front() - 1);
++        for (size_t i = 0; slots.size() > 1 && i < slots.size() && bound < mergeLoss; ++i) {
++            const Integer &other = slots[i == 0 ? 1 : 0];
++            Integer pairDenominator = 2 * slots[i] * other - 2;
++            bound += ceilDivision(scale, std::max(L, pairDenominator));
++        }
++        if (bound < mergeLoss) return true;
++    }
+     Integer leafCutoff = cutoff;
+     unsigned leafBudget = qslots;
+     if (!prescribed.empty() && leafCount-2 < prescribed.size()) {
+@@ -444,7 +463,7 @@
+         forbidden = {3, 5, 7, 11, 13, 23, 31, 131, 389, 2851, 101917};
+         initialRatio = Ratio(8388608, 4782969);
+     } else return 2;
+-    if (forcedFermat && argc == 11) {
++    if (forcedFermat && (argc == 11 || argc == 12)) {
+         for (int i = 7; i < 11; ++i) {
+             Integer p(argv[i]);
+             if (p <= 19 || (!prescribed.empty() && p <= prescribed.back())) return 2;
+@@ -457,6 +476,14 @@
+             }
+             prescribedCharges.push_back(charge);
+         }
++        if (argc == 12) {
++            unsigned bits = std::stoul(argv[11]);
++            if (bits != 60 && bits != 67 && bits != 76 && bits != 84) return 2;
++            Ratio loss = (Ratio(6, Integer(5) << bits) - Ratio(1, Integer(1) << 94)) / Ratio(6561, 4096);
++            loss.canonicalize();
++            mergeLoss = scale * loss.get_num() / loss.get_den();
++            mergeCutoff = Integer(1) << (bits - 8);
++        }
+     }
+     if (!forcedFermat && argc > 7) {
+         if (e != 11 || argc < 10) return 2;

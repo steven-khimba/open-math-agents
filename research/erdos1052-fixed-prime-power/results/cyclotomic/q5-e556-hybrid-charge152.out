@@ -1,0 +1,3 @@
+small t: residue 1637 modulo 6672, ceiling 152587890625, exact checks 3, exhausted
+large t, small k: residue 57 modulo 6672, ceiling 152587890625, exact checks 1778, exhausted
+large t, small k: residue 5006 modulo 6672, ceiling 152587890625, exact checks 1761, exhausted

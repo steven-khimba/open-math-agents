@@ -1,0 +1,48 @@
+--- a/fixed.cpp
++++ b/fixed.cpp
+@@ -54,6 +54,7 @@
+ Integer secondChargedFloor;
+ std::vector<Integer> requiredInternal;
+ Integer requiredFirstCharge;
++std::vector<Integer> secondChargedMenu;
+ std::vector<unsigned> reachableOptionalCharge;
+ unsigned leafCount = 0;
+ unsigned earlyNonpure = 0;
+@@ -412,7 +413,8 @@
+         if (chargedNonleaf && selectedPositiveNonleaves == 1 && !chargeDeletionAllows(firstPositiveLabel, p)) break;
+         bool allowedChargeLabel = !chargedNonleaf || (selectedPositiveNonleaves == 0
+             ? (!requiredFirstCharge || p == requiredFirstCharge)
+-            : p >= secondChargedFloor);
++            : p >= secondChargedFloor && (secondChargedMenu.empty()
++                || std::binary_search(secondChargedMenu.begin(), secondChargedMenu.end(), p)));
+         if (allowedRank && allowedShape && allowedChargeLabel && std::find(forbidden.begin(), forbidden.end(), p) == forbidden.end()
+             && possiblePrime(p)) {
+             Integer nextLo = lo + lo / p;
+@@ -561,6 +563,11 @@
+         const Integer &firstLeaf = prescribed[leafCount - 2];
+         if (!earliestMandatory || firstLeaf < earliestMandatory)
+             earliestMandatory = firstLeaf;
++    }
++    if (chargedNonleafCeiling && selectedPositiveNonleaves < 2) {
++        Integer withSecondCharge = withMandatory;
++        withSecondCharge += withSecondCharge / (chargedNonleafCeiling-1);
++        if (withSecondCharge >= twiceScale) return true;
+     }
+     if (earliestMandatory) {
+         if (withMandatory >= twiceScale) return true;
+@@ -678,6 +685,15 @@
+         if (requiredInternal.empty()) return 2;
+         requiredFirstCharge = requiredInternal.back();
+     }
++    if (const char *path = std::getenv("E11_SECOND_CHARGED_MENU")) {
++        std::ifstream input(path);
++        Integer label;
++        while (input >> label) {
++            if (label < 20 || (!secondChargedMenu.empty() && label <= secondChargedMenu.back())) return 2;
++            secondChargedMenu.push_back(label);
++        }
++        if (!input.eof() || secondChargedMenu.empty()) return 2;
++    }
+     if (const char *bits = std::getenv("E11_SECOND_CHARGED_MIN_BITS")) {
+         const unsigned width = std::stoul(bits);
+         if (!requiredChargeShape || !width || width > 92) return 2;

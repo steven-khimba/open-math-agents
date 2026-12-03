@@ -1,0 +1,8 @@
+8191 786431 2 incomplete: node limit nodes=750001 splits=0 max_bits=70
+8191 51539607551 2 incomplete: node limit nodes=750001 splits=0 max_bits=69
+8191 824633720831 2 incomplete: node limit nodes=750001 splits=0 max_bits=72
+8191 26388279066623 2 incomplete: node limit nodes=750001 splits=0 max_bits=69
+131071 786431 0 proved nodes=692365 splits=0 max_bits=64
+131071 51539607551 0 proved nodes=555721 splits=0 max_bits=70
+131071 824633720831 0 proved nodes=547077 splits=0 max_bits=62
+131071 26388279066623 0 proved nodes=537333 splits=0 max_bits=68

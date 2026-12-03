@@ -1,0 +1,11 @@
+A fifth (0,500] tuples 13 checkpoints 2070 states 127861 endpoints 0
+A fifth (500,5000] tuples 5 checkpoints 270 states 7016 endpoints 0
+A fifth (5000,10000] tuples 19 checkpoints 1003 states 250957 endpoints 0
+A fifth (10000,2147483647] tuples 51 checkpoints 789 states 180809 endpoints 0
+A sixth 10616831 tuples 6 checkpoints 52 states 782 endpoints 0
+A sixth 18874367 tuples 52 checkpoints 1366 states 125510 endpoints 0
+A sixth 169869311 tuples 6 checkpoints 52 states 795 endpoints 0
+C sixth 786431 tuples 77 checkpoints 1938 states 454938 endpoints 0
+C sixth 10616831 tuples 6 checkpoints 16 states 3337 endpoints 0
+C sixth 18874367 tuples 44 checkpoints 551 states 111219 endpoints 0
+C sixth 169869311 tuples 6 checkpoints 16 states 3059 endpoints 0

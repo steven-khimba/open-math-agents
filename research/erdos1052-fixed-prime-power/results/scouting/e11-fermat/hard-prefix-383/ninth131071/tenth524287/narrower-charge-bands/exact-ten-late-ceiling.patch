@@ -1,0 +1,53 @@
+--- a/exact-ten.cpp
++++ b/exact-ten.cpp
+@@ -51,6 +51,17 @@
+ Integer firstPositiveLabel;
+ Integer deletionGapNumerator;
+ Integer chargedNonleafCeiling;
++Integer lateChargedNonleafCeiling;
++
++struct ScopedChargeCeiling {
++    Integer original;
++    ScopedChargeCeiling() : original(chargedNonleafCeiling) {
++        chargedNonleafCeiling = lateChargedNonleafCeiling;
++    }
++    ~ScopedChargeCeiling() {
++        chargedNonleafCeiling.swap(original);
++    }
++};
+ std::vector<unsigned> reachableOptionalCharge;
+ unsigned leafCount = 0;
+ unsigned earlyNonpure = 0;
+@@ -565,8 +576,16 @@
+ bool searchBranch(unsigned qslots, const std::vector<Integer> &slots,
+                   const Integer &lo, const Integer &hi, const Integer &start, unsigned depth) {
+     Integer cutoff = start;
+-    if (++nodes > nodeLimit) throw std::runtime_error("node limit");
+     unsigned shapeDepth = scopeDepth ? scopeDepth : splitDepth;
++    if (lateChargedNonleafCeiling && depth >= shapeDepth
++        && chargedNonleafCeiling > lateChargedNonleafCeiling) {
++        for (auto it = selected.rbegin(); it != selected.rend() && *it >= lateChargedNonleafCeiling; ++it) {
++            if (mpz_fdiv_ui(it->get_mpz_t(), 3) == 2) return true;
++        }
++        ScopedChargeCeiling scopedCeiling;
++        return searchBranch(qslots, slots, lo, hi, start, depth);
++    }
++    if (++nodes > nodeLimit) throw std::runtime_error("node limit");
+     if (requiredChargeShape && depth >= shapeDepth && selectedChargeShape && selectedChargeShape != requiredChargeShape)
+         return true;
+     if (nodes % 1000000 == 0) {
+@@ -804,6 +823,14 @@
+         initialCutoff = 20;
+         leafCount = 2;
+         cap3 = 5;
++    }
++    if (const char *bits = std::getenv("E11_LATE_CHARGED_MAX_BITS")) {
++        unsigned width = std::stoul(bits);
++        if (width < 10 || width > 92 || requiredChargeShape != 2 || !splitDepth) return 2;
++        lateChargedNonleafCeiling = Integer(1) << width;
++        if (lateChargedNonleafCeiling >= chargedNonleafCeiling) return 2;
++        for (size_t i = 0; i < prescribed.size(); ++i)
++            if (prescribedCharges[i] && prescribed[i] >= lateChargedNonleafCeiling) return 2;
+     }
+     const Integer denom = Integer(1) << gapExponent;
+     gapThreshold = Ratio(2 * denom - 1, denom);

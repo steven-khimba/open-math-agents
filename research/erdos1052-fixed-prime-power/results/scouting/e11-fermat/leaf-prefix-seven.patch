@@ -1,0 +1,31 @@
+--- leaf-prefix-mandatory-check.cpp
++++ leaf-prefix-seven-check.cpp
+@@ -42,7 +42,7 @@
+     return reserve;
+ }
+ bool largeFifthAllowed = false;
+-const Integer fermatChargeCeiling = Integer(1) << 95;
++const Integer fermatChargeCeiling = Integer(1) << 92;
+ const Integer fermatForkCeiling = Integer(1) << 64;
+ 
+ Integer ceilDivision(const Integer &a, const Integer &b) {
+@@ -340,7 +340,7 @@
+         Ratio r = exactRho();
+         if (r > 2) return true;
+         if (r > gapThreshold) {
+-            bool complete = !forcedFermat || (qslots == 0 && leafCount >= 6 && earlyNonpure);
++            bool complete = !forcedFermat || (qslots == 0 && leafCount >= 2 + prescribed.size() && leafCount >= 6 && earlyNonpure);
+             if (complete) {
+                 std::cout << "near gap rho=" << r << " selected=";
+                 for (auto &p : selected) std::cout << p << " ";
+@@ -452,8 +452,8 @@
+         forbidden = {3, 5, 7, 11, 13, 23, 31, 131, 389, 2851, 101917};
+         initialRatio = Ratio(8388608, 4782969);
+     } else return 2;
+-    if (forcedFermat && argc == 11) {
+-        for (int i = 7; i < 11; ++i) {
++    if (forcedFermat && (argc == 11 || argc == 12)) {
++        for (int i = 7; i < argc; ++i) {
+             Integer p(argv[i]);
+             if (p <= 19 || (!prescribed.empty() && p <= prescribed.back())) return 2;
+             prescribed.push_back(p);

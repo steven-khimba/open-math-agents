@@ -1,0 +1,15 @@
+precision 256, core 11, eligible [5, 7, 13, 17, 19, 31, 61, 89, 107, 127], floor log2 minimum 240
+precision 256, core 13, eligible [5, 7, 13, 17, 19, 31, 61, 89, 107, 127], floor log2 minimum 240
+precision 256, core 19, eligible [7, 13, 17, 19, 31, 61, 89, 107, 127], floor log2 minimum 240
+precision 512, core 11, eligible [5, 7, 13, 17, 19, 31, 61, 89, 107, 127], floor log2 minimum 445
+precision 512, core 13, eligible [5, 7, 13, 17, 19, 31, 61, 89, 107, 127], floor log2 minimum 445
+precision 512, core 19, eligible [7, 13, 17, 19, 31, 61, 89, 107, 127], floor log2 minimum 445
+precision 1024, core 11, eligible [5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607], floor log2 minimum 521
+precision 1024, core 13, eligible [5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607], floor log2 minimum 521
+precision 1024, core 19, eligible [7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607], floor log2 minimum 521
+precision 2048, core 11, eligible [5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, 1279], floor log2 minimum 1279
+precision 2048, core 13, eligible [5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, 1279], floor log2 minimum 1279
+precision 2048, core 19, eligible [7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, 1279], floor log2 minimum 1279
+precision 4096, core 11, eligible [5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, 1279, 2203, 2281, 3217], floor log2 minimum 2203
+precision 4096, core 13, eligible [5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, 1279, 2203, 2281, 3217], floor log2 minimum 2203
+precision 4096, core 19, eligible [7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, 1279, 2203, 2281, 3217], floor log2 minimum 2203

@@ -1,0 +1,12 @@
+(127, 12703, 31249, 131071, 262111) 6 states, unresolved 0
+(127, 12703, 131071, 204793, 262111) 2 states, unresolved 0
+(127, 12703, 31249, 131071, 524221) 6 states, unresolved 0
+(127, 12703, 102397, 131071, 524221) 1 states, unresolved 0
+(127, 12703, 131071, 204793, 524221) 2 states, unresolved 0
+(127, 12703, 31249, 131071, 1048447) 1 states, unresolved 0
+(127, 12703, 131071, 204793, 1048447) 1 states, unresolved 0
+(127, 8191, 12703, 62497) 2 states, unresolved 0
+(127, 8191, 12703, 131071, 204793) 1 states, unresolved 0
+(127, 397, 16381, 62497, 131071, 524287) 1 states, unresolved 0
+(127, 397, 16381, 62497, 131071, 1048573) 1 states, unresolved 0
+Excluded eleven cuts with three low charged labels and seven charged labels in all.

@@ -1,0 +1,5 @@
+first-seven prefix excluded: 23 31 127 383 6143
+23 31 47 127 383
+23 31 47 127 8191
+23 31 127 383 8191
+3 first-seven cases across 2 first-six prefixes

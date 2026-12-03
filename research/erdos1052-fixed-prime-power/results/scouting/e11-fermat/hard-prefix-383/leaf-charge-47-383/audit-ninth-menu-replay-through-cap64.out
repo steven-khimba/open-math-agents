@@ -1,0 +1,7 @@
+Exact projected eighth-leaf gap: 5/5 rows at bit 62
+Late first-neutral menu: 15/25 complete pairs
+First additional neutral leaf: 8191 131071
+All terminal pairs in ledger: 19/25
+Structural pairs remaining: 6
+If p=786431 and n=8191, then M17 or M19 is also a leaf
+If n=8191, then q<2^66 for p: 51539607551 26388279066623

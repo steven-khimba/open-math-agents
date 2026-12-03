@@ -1,0 +1,67 @@
+--- leaf-prefix-neutral-check.cpp
++++ leaf-prefix-shared-parent-check.cpp
+@@ -83,6 +83,53 @@
+     return result;
+ }
+ 
++// A parent below 16L of an open label r>=11 cannot include a future ordinary child.
++void parentPathSubsets(const std::vector<Integer> &slots, const Integer &cutoff,
++                       const Integer &horizon, const Integer &odd, unsigned offset,
++                       std::vector<unsigned> &children, std::vector<Integer> &denominators) {
++    if (!children.empty()) {
++        Integer p = 2 * odd - 1;
++        if (p < cutoff) {
++            unsigned a = mpz_sizeinbase(Integer(cutoff + 1).get_mpz_t(), 2);
++            unsigned b = mpz_sizeinbase(Integer(p + 1).get_mpz_t(), 2);
++            if (a > b) p = ((p + 1) << (a - b)) - 1;
++            while (p < cutoff) p = 2 * p + 1;
++        }
++        Integer limit = 0;
++        for (auto index : children) limit = std::max(limit, denominators[index]);
++        const auto count = static_cast<unsigned long>(children.size());
++        limit = ceilDivision(limit, Integer(count)) + 1;
++        if (limit > horizon) limit = horizon;
++        for (; p < limit; p = 2*p + 1) {
++            if (std::find(forbidden.begin(), forbidden.end(), p) != forbidden.end() || !possiblePrime(p)) continue;
++            Integer factor = count*(p-1);
++            for (auto index : children) if (factor < denominators[index]) denominators[index] = factor;
++            break;
++        }
++    }
++    for (unsigned i = offset; i < slots.size(); ++i) {
++        Integer next = odd * slots[i];
++        if (2 * next - 1 >= horizon) break;
++        children.push_back(i);
++        parentPathSubsets(slots, cutoff, horizon, next, i+1, children, denominators);
++        children.pop_back();
++    }
++}
++
++Integer jointParentBound(Integer bound, const std::vector<Integer> &slots, const Integer &cutoff, unsigned qslots) {
++    const Integer horizon = 16 * cutoff;
++    std::vector<Integer> denominators;
++    denominators.reserve(slots.size());
++    for (const auto &root : slots) denominators.push_back(nextable(root, horizon)-1);
++    std::vector<unsigned> children;
++    Integer odd = 1;
++    for (unsigned j = 0; j <= qslots && 2*odd-1 < horizon; ++j) {
++        parentPathSubsets(slots, cutoff, horizon, odd, 0, children, denominators);
++        odd *= 3;
++    }
++    for (const auto &d : denominators) bound += ceilDivision(2*bound, d);
++    return bound;
++}
+ Ratio classicBound(const Integer &p) {
+     Ratio ratio(p + 1, p - 1);
+     ratio.canonicalize();
+@@ -280,8 +327,10 @@
+         for (unsigned i = leafCount-2; i < prescribed.size(); ++i)
+             bound = multiplyUpper(bound, prescribedCaps[i]);
+     }
++    Integer leafBound = bound;
+     for (const auto &r : slots) bound = capChain(bound, nextable(r, cutoff));
+     if (bound <= nodeThreshold) return true;
++    if (forcedFermat && cutoff >= 128 && jointParentBound(leafBound, slots, cutoff, leafBudget) <= nodeThreshold) return true;
+     if (cutoff > maxSearch) throw std::runtime_error("search value limit");
+     Integer end = 2 * cutoff;
+     Integer odd = 1;

@@ -1,0 +1,17 @@
+Excluded (127, 397) using scaled omitted log upper 280104741063662455828 below lower 301013263494126264494
+(127, 397) 30 options 1 nodes 0 survivors common []
+(127, 397, 4999) 27 options 15488 nodes 3004 survivors common [79, 127, 157, 199, 313, 397, 4999]
+(127, 397, 5119) 30 options 16555 nodes 2454 survivors common [79, 127, 157, 199, 313, 397, 5119]
+(127, 397, 8191) 34 options 219828 nodes 12949 survivors common [79, 127, 157, 199, 313, 397, 8191]
+(397, 10159) 24 options 16617 nodes 1194 survivors common [79, 127, 157, 199, 313, 397, 10159, 31249]
+(397, 8191, 10159) 20 options 3457 nodes 538 survivors common [79, 127, 157, 199, 313, 397, 8191, 10159]
+(127, 12703) 25 options 22627 nodes 1067 survivors common [79, 127, 157, 199, 313, 397, 12703, 20479, 31249]
+(127, 8191, 12703) 25 options 14977 nodes 1910 survivors common [79, 127, 157, 199, 313, 397, 8191, 12703]
+(10159, 12703) 20 options 3308 nodes 514 survivors common [79, 127, 157, 199, 313, 397, 10159, 12703]
+(127, 397, 12799) 31 options 72836 nodes 2269 survivors common [79, 127, 157, 199, 313, 397, 12799, 20479, 31249]
+(127, 397, 8191, 12799) 31 options 58489 nodes 5743 survivors common [79, 127, 157, 199, 313, 397, 8191, 12799]
+(397, 10159, 12799) 25 options 13706 nodes 1759 survivors common [79, 127, 157, 199, 313, 397, 10159, 12799]
+(127, 12703, 12799) 26 options 38607 nodes 3955 survivors common [79, 127, 157, 199, 313, 397, 12703, 12799]
+(127, 397, 16381) 31 options 41625 nodes 5046 survivors common [79, 127, 157, 199, 313, 397, 8191, 16381]
+At most 2 charged labels through 1048576 survivors {}
+At most 3 charged labels through 1048576 survivors {(127, 8191, 12703): 9, (127, 397, 16381): 2}

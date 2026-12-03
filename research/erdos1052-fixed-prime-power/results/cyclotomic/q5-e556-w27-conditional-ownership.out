@@ -1,0 +1,7 @@
+(16,11): regular packet must contain 37 and at least one of 127,199
+(19,8) without regular 37: regular 127/199, core 61, special 43
+(19,8) with core 127/199: regular 37 and special 43
+(19,8) with regular 37 and special 43: 127/199 cannot be binary
+(19,8) without special 43/109: special 127/199/499, incompatible with the core catalog
+(19,8) with special 109: one of 127/199; if only one, also 499; without 127, also 1249
+(16,11): special packet has no other ordinary labels at most 2251

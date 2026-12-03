@@ -1,0 +1,35 @@
+Start cutoff 4000 checkpoints 30943 rows 0 30943
+Checkpoint 0 nodes 0 unfinished 0
+Unresolved row 169 fixed 11 31 47 8191 131071 524287 open 8191 618470403071 6459622424503 13240795332607 8584985682378751 13510760227404287 remaining charge 0 gain 60376477041723852012479244283199418658042301288546541584561761909796241408/50256983175918487641159264682907160710815153755822990806573306477288999497
+Unresolved row 169 fixed 11 31 47 8191 131071 524287 open 6459622424503 8796067856383 13240795332607 8584985682378751 18012199486226431 60798114503491583 remaining charge 0 gain 8497233734595338956201726380446071697653887514014058265955427480197967343487581971021824/7073041584494743375803159620882887452928232775321364050594648832028504854124448757743689
+Checkpoint 1000 nodes 2099229 unfinished 2
+Checkpoint 2000 nodes 2561525 unfinished 2
+Checkpoint 3000 nodes 2935556 unfinished 2
+Checkpoint 4000 nodes 3177371 unfinished 2
+Checkpoint 5000 nodes 3324462 unfinished 2
+Checkpoint 6000 nodes 3514988 unfinished 2
+Checkpoint 7000 nodes 3602753 unfinished 2
+Checkpoint 8000 nodes 4060830 unfinished 2
+Checkpoint 9000 nodes 4345253 unfinished 2
+Checkpoint 10000 nodes 4366257 unfinished 2
+Checkpoint 11000 nodes 4440597 unfinished 2
+Checkpoint 12000 nodes 4447980 unfinished 2
+Checkpoint 13000 nodes 4474566 unfinished 2
+Checkpoint 14000 nodes 4514351 unfinished 2
+Checkpoint 15000 nodes 4545385 unfinished 2
+Checkpoint 16000 nodes 4683790 unfinished 2
+Checkpoint 17000 nodes 4733700 unfinished 2
+Checkpoint 18000 nodes 4915242 unfinished 2
+Checkpoint 19000 nodes 5025706 unfinished 2
+Checkpoint 20000 nodes 5171327 unfinished 2
+Checkpoint 21000 nodes 5240352 unfinished 2
+Checkpoint 22000 nodes 5249325 unfinished 2
+Checkpoint 23000 nodes 5257597 unfinished 2
+Checkpoint 24000 nodes 5260654 unfinished 2
+Checkpoint 25000 nodes 5263152 unfinished 2
+Checkpoint 26000 nodes 5272901 unfinished 2
+Checkpoint 27000 nodes 5286405 unfinished 2
+Checkpoint 28000 nodes 5348347 unfinished 2
+Checkpoint 29000 nodes 5361314 unfinished 2
+Checkpoint 30000 nodes 5365164 unfinished 2
+Cutoff 1120000000000000000 gap bits 60 rows 0 30943 nodes 5368483 unfinished 2

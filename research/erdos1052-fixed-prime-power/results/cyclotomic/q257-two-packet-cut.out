@@ -1,0 +1,3 @@
+Cutoff 2^18: 1212872 nodes; sole relaxed lane [44]
+Cutoff 2^20: 42785 nodes; u=44 excluded
+All 180 odd-valuation effective charge lanes excluded.

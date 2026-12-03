@@ -1,0 +1,6 @@
+charge 6; cutoff 2^31-1; refinement 61
+J  bounded-start subsets  depth  stack-width
+2 30060 64 35
+7 28466 62 27
+12 392 50 23
+totals/maxima 58918 64 35

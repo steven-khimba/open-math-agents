@@ -1,0 +1,7 @@
+23 31 47 191 6143 8191 0 proved nodes=904299 splits=0 max_bits=71
+23 31 47 191 8191 131071 0 proved nodes=1916736 splits=0 max_bits=68
+23 31 47 383 1151 8191 0 proved nodes=493175 splits=0 max_bits=60
+23 31 71 127 6143 8191 0 proved nodes=2059323 splits=0 max_bits=66
+23 31 127 8191 73727 131071 0 proved nodes=482611 splits=0 max_bits=60
+31 47 127 383 1151 8191 0 proved nodes=527505 splits=0 max_bits=64
+31 47 127 383 131071 524287 0 proved nodes=500193 splits=0 max_bits=60

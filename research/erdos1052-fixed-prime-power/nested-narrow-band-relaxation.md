@@ -1,0 +1,4 @@
+
+## A genuinely branching exact canopy
+
+The [branched replay](branched_narrow_band_replay.py) joins two disjoint arms of lengths 58 and 38 beneath one prime root \(P=2q_Lq_R-1\). Their endpoints are the Mersenne primes 127 and 8191. Every one of the 96 original one-copy targets is a distinct prime in \([10^6,2\cdot10^6)\). All ordinary labels, including the 630-digit branching root, have exact quadratic order certificates. No outside odd factor occurs in any ordinary shift, and the band receives more than 94 percent of log root capacity. The replay verifies that taking all targets as squares creates no back-supply into the ordinary canopy. Thus the same one-supported-defect completion works with exact incoming valuations for both real branches, and only the final boundary remains unmatched.

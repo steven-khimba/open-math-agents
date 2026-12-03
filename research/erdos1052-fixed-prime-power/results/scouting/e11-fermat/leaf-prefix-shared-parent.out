@@ -1,0 +1,54 @@
+23 31 47 53 0 proved nodes=522646 splits=0 max_bits=67
+23 31 47 71 2 incomplete: node limit nodes=800001 splits=0 max_bits=66
+23 31 47 127 2 incomplete: node limit nodes=800001 splits=0 max_bits=64
+23 31 47 191 2 incomplete: node limit nodes=800001 splits=0 max_bits=66
+23 31 47 383 2 incomplete: node limit nodes=800001 splits=0 max_bits=70
+23 31 47 1151 0 proved nodes=341486 splits=0 max_bits=63
+23 31 47 6143 2 incomplete: node limit nodes=800001 splits=0 max_bits=62
+23 31 47 8191 2 incomplete: node limit nodes=800001 splits=0 max_bits=62
+23 31 47 131071 0 proved nodes=388557 splits=0 max_bits=56
+23 31 47 524287 0 proved nodes=128007 splits=0 max_bits=53
+23 31 47 2147483647 0 proved nodes=66227 splits=0 max_bits=45
+23 31 53 127 2 incomplete: node limit nodes=800001 splits=0 max_bits=63
+23 31 53 8191 0 proved nodes=97308 splits=0 max_bits=52
+23 31 71 127 2 incomplete: node limit nodes=800001 splits=0 max_bits=65
+23 31 71 191 0 proved nodes=226747 splits=0 max_bits=56
+23 31 71 383 0 proved nodes=552117 splits=0 max_bits=64
+23 31 71 8191 0 proved nodes=35111 splits=0 max_bits=51
+23 31 107 127 0 proved nodes=81900 splits=0 max_bits=62
+23 31 107 8191 0 proved nodes=30636 splits=0 max_bits=53
+23 31 127 191 2 incomplete: node limit nodes=800001 splits=0 max_bits=74
+23 31 127 383 2 incomplete: node limit nodes=800001 splits=0 max_bits=70
+23 31 127 431 0 proved nodes=63610 splits=0 max_bits=60
+23 31 127 863 0 proved nodes=86078 splits=0 max_bits=58
+23 31 127 1151 2 incomplete: node limit nodes=800001 splits=0 max_bits=67
+23 31 127 6143 2 incomplete: node limit nodes=800001 splits=0 max_bits=61
+23 31 127 6911 0 proved nodes=36624 splits=0 max_bits=49
+23 31 127 8191 2 incomplete: node limit nodes=800001 splits=0 max_bits=65
+23 31 127 73727 0 proved nodes=41349 splits=0 max_bits=46
+23 31 127 131071 0 proved nodes=717525 splits=0 max_bits=68
+23 31 127 524287 0 proved nodes=186549 splits=0 max_bits=53
+23 31 127 2147483647 0 proved nodes=65272 splits=0 max_bits=43
+23 31 191 383 2 incomplete: node limit nodes=800001 splits=0 max_bits=70
+23 31 191 6143 0 proved nodes=479421 splits=0 max_bits=65
+23 31 191 8191 0 proved nodes=554753 splits=0 max_bits=70
+23 31 191 131071 0 proved nodes=51012 splits=0 max_bits=50
+23 31 383 1151 0 proved nodes=186501 splits=0 max_bits=60
+23 31 383 6143 2 incomplete: node limit nodes=800001 splits=0 max_bits=69
+23 31 383 8191 2 incomplete: node limit nodes=800001 splits=0 max_bits=63
+23 31 383 131071 0 proved nodes=261905 splits=0 max_bits=55
+23 31 383 524287 0 proved nodes=75992 splits=0 max_bits=57
+23 31 6143 8191 0 proved nodes=158002 splits=0 max_bits=60
+23 31 8191 131071 0 proved nodes=158582 splits=0 max_bits=64
+23 31 8191 524287 0 proved nodes=37958 splits=0 max_bits=50
+23 47 127 191 0 proved nodes=149054 splits=0 max_bits=62
+23 47 127 383 0 proved nodes=45358 splits=0 max_bits=54
+31 47 53 127 0 proved nodes=724373 splits=0 max_bits=75
+31 47 71 127 2 incomplete: node limit nodes=800001 splits=0 max_bits=66
+31 47 71 383 0 proved nodes=755082 splits=0 max_bits=65
+31 47 71 8191 0 proved nodes=111426 splits=0 max_bits=65
+31 47 127 191 2 incomplete: node limit nodes=800001 splits=0 max_bits=67
+31 47 127 383 2 incomplete: node limit nodes=800001 splits=0 max_bits=64
+31 47 127 6143 0 proved nodes=70574 splits=0 max_bits=55
+31 47 127 8191 0 proved nodes=56959 splits=0 max_bits=58
+31 71 127 191 0 proved nodes=190627 splits=0 max_bits=64

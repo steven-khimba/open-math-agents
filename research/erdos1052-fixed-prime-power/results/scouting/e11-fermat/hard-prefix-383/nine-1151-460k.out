@@ -1,0 +1,14 @@
+6143 8191 2 incomplete: node limit nodes=460001 splits=0 max_bits=67
+6143 131071 0 proved nodes=104560 splits=0 max_bits=62
+6143 524287 0 proved nodes=30402 splits=0 max_bits=52
+6143 2147483647 0 proved nodes=9502 splits=0 max_bits=44
+6143 2305843009213693951 0 proved nodes=9239 splits=0 max_bits=45
+8191 131071 2 incomplete: node limit nodes=460001 splits=0 max_bits=64
+8191 524287 2 incomplete: node limit nodes=460001 splits=0 max_bits=62
+8191 786431 0 proved nodes=13332 splits=0 max_bits=52
+8191 2147483647 0 proved nodes=172583 splits=0 max_bits=52
+8191 51539607551 0 proved nodes=10510 splits=0 max_bits=41
+8191 824633720831 0 proved nodes=10499 splits=0 max_bits=44
+8191 26388279066623 0 proved nodes=10499 splits=0 max_bits=47
+8191 108086391056891903 0 proved nodes=10506 splits=0 max_bits=47
+8191 2305843009213693951 0 proved nodes=169421 splits=0 max_bits=50

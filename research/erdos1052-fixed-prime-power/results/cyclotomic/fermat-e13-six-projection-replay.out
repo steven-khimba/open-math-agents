@@ -1,0 +1,8 @@
+start cutoff 18014398509481984 checkpoints 15 groups 6
+(11, 23, 31, 191, 8191, 108086391056891903) checkpoints 1 nodes 1 unfinished 0
+(11, 31, 47, 71, 6143, 108086391056891903) checkpoints 2 nodes 2 unfinished 0
+(11, 31, 47, 71, 524287, 108086391056891903) checkpoints 3 nodes 3 unfinished 0
+(11, 31, 47, 383, 8191, 108086391056891903) checkpoints 2 nodes 2 unfinished 0
+(11, 31, 47, 383, 131071, 108086391056891903) checkpoints 6 nodes 6 unfinished 0
+(11, 31, 47, 8191, 131071, 108086391056891903) checkpoints 1 nodes 1 unfinished 0
+Cutoff 1120000000000000000 gap bits 80 nodes 15 unfinished 0

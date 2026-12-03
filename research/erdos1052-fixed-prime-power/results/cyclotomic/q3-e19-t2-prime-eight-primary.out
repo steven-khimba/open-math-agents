@@ -1,0 +1,161 @@
+covered groups 2747 tuples 25822 nodes 99896399
+unvisited 0 remaining caps [478, 519]
+cap tuple count 81
+eight-tight-71-127-lo.out 608 6234 8827344
+eight-tight-71-127-middle.out 351 2874 2310553
+eight-tight-71-127-middle2.out 373 3245 822410
+eight-tight-71-127-hi.out 1370 12156 4788820
+eight-71-127-heavy-10.out 1 33 4876732
+eight-71-127-heavy-111.out 1 36 2653092
+eight-71-127-heavy-114.out 1 33 1401152
+eight-71-127-heavy-1171.out 1 29 304980
+eight-71-127-heavy-118.out 1 29 227356
+eight-71-127-heavy-1202.out 1 33 470003
+eight-71-127-heavy-14.out 1 29 894176
+eight-71-127-heavy-1452.out 1 45 2835306
+eight-71-127-heavy-1457.out 1 40 521468
+eight-71-127-heavy-152.out 1 45 3919352
+eight-71-127-heavy-1521.out 1 40 379048
+eight-71-127-heavy-157.out 1 40 828915
+eight-71-127-heavy-1833.out 1 43 1654757
+eight-71-127-heavy-221.out 1 40 407946
+eight-71-127-heavy-3.out 1 24 370960
+eight-71-127-heavy-399.out 1 22 737477
+eight-71-127-heavy-426.out 1 22 242588
+eight-71-127-heavy-445.out 1 23 663197
+eight-71-127-heavy-447.out 1 29 2613397
+eight-71-127-heavy-450.out 1 26 895012
+eight-71-127-heavy-481.out 1 33 6552393
+eight-71-127-heavy-485.out 1 29 1793178
+eight-71-127-heavy-490.out 1 24 304500
+eight-71-127-heavy-5.out 1 31 4188062
+eight-71-127-heavy-500-fast.out 1 14 301509
+eight-71-127-heavy-501-fast.out 1 22 292102
+eight-71-127-heavy-516-fast.out 1 22 491046
+eight-71-127-heavy-518-fast.out 1 27 1360029
+eight-71-127-heavy-521.out 1 25 427256
+eight-71-127-heavy-524.out 1 40 8039706
+eight-71-127-heavy-525.out 1 28 515064
+eight-71-127-heavy-531.out 1 33 1188746
+eight-71-127-heavy-536.out 1 21 314297
+eight-71-127-heavy-537.out 1 20 313937
+eight-71-127-heavy-541.out 1 17 314105
+eight-71-127-heavy-545.out 1 15 314042
+eight-71-127-heavy-546.out 1 18 1166103
+eight-71-127-heavy-588.out 1 40 3706949
+eight-71-127-heavy-595.out 1 33 420526
+eight-71-127-heavy-610.out 1 18 411303
+eight-71-127-heavy-652.out 1 33 455016
+eight-71-127-heavy-667.out 1 18 443178
+eight-71-127-heavy-7-split.out 1 36 22199949
+eight-71-127-heavy-80.out 1 29 506192
+eight-71-127-heavy-801.out 1 26 231170
+Partial group 478 closed option indices: [0, 1, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+Partial group 478 open option indices: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+Partial group 478 open eighth leaves: [131071, 165887, 294911, 442367, 524287, 786431, 10616831, 18874367, 169869311, 2147483647, 7247757311, 10871635967, 51539607551, 824633720831, 3710851743743, 7421703487487, 26388279066623, 79164837199871]
+eight-prefix-gap80-478.out last line: complete 1 nodes 3806265
+eight-annulus-478-middle.out last line: complete 6 nodes 6456525
+eight-71-127-fixed-478-low.out last line: closed fixed 478 1 leaf 73727 nodes 286800
+eight-71-127-heavy-519-fast.out last line: ongoing
+New completion: group 478 indices [8,20) closed in a shared replay, 4304801 nodes.
+Updated unresolved options in group 478: indices [2,8), six leaves.
+Updated total unresolved exactly-eight tuples: at most 51 across groups 478 and 519.
+New completion: group 478 indices 3, 4 and 5 closed in 236314 nodes total.
+Updated unresolved group 478 indices: 2, 6, 7.
+Updated total unresolved exactly-eight tuples: at most 48 across groups 478 and 519.
+Group 519 prefix bit-80 replay closed in 5346976 nodes; indices [34,45) have negligible omitted gain.
+Group 519 closed option indices: [0, 1, 2, 3, 9, 12, 15, 20, 22, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+Group 519 open option indices: [4, 5, 6, 7, 8, 10, 11, 13, 14, 16, 17, 18, 19, 21, 23, 26]
+Updated unresolved exactly-eight tuples: at most 19 across groups 478 and 519.
+New completion: group 478 index 7 closed in 1315059 nodes.
+Updated group 478 unresolved options: index 2 (131071), index 6 (524287), each individually capped at 15000000.
+Updated branch: 42082 of 42100 tight exact-eight tuples excluded, 18 remain across groups 478 and 519.
+New completion: group 519 direct group of 14 middle options closed in 7140053 nodes (13 newly covered).
+Updated group 519 unresolved options: indices [4,7). Index 4 (524287) capped at 15000000.
+Updated branch: 42095 of 42100 tight exact-eight tuples excluded, 5 remain across groups 478 and 519.
+New completion: group 519 indices 5 and 6 closed in 2350742 nodes.
+Final unresolved group 519 index 4, leaf 524287, capped at 15000000.
+Updated branch: 42097 of 42100 tight exact-eight tuples excluded, 3 remain.
+Residuals (group,index,leaf): (478,2,131071), (478,6,524287), (519,4,524287).
+New completion: group 478 index 2 (131071) closed in 23055556 nodes.
+Residuals (group,index,leaf): (478,6,524287), (519,4,524287).
+In both residuals, possible least nonleaves are 211,281,283 only; range [317,1532) closed.
+Updated branch: 42098 of 42100 tight exact-eight tuples excluded, 2 remain.
+New completion: group 478 index 6 (524287) closed in 18124647 nodes.
+Group 478 is wholly excluded; its independent successful replay stages total 57667012 nodes.
+Only one exact-eight tuple remains after pruning 42099 of 42100: (47,53,71,127,383,8191,131071,524287).
+Final fixed tuple: least nonleaf must be 211; [281,317) closed in 6175965 nodes and [317,1532) in 454 nodes.
+Under least nonleaf 211, second candidates are 281,283,421,563,751,761,1277,1523,1531,2297,2531.
+Final tuple: second nonleaf must be 421 after 211; each of the ten other second choices closed.
+After prefix (211,421), third slices [563,751), [761,1277), and [1277,5052) close in 2764777, 892472, and 351728 nodes.
+The only surviving prefix of nonleaves is (211,421,751). Its isolated replay remained open at this checkpoint.
+The only surviving fourth nonleaves after (211,421,751) are 1523 and 1531; all other 12 fourth choices close.
+Fourth 761 closed in 796557 nodes; 1277 closed in 33037; all fourth choices >=2297 closed individually.
+The only surviving five-nonleaf prefixes are (211,421,751,1523,1531) and (211,421,751,1531,3061).
+Above those respective fifth choices, the exact slices close in 1264153 and 169862 nodes.
+New completion: fourth nonleaf 1531 closes in 12036354 nodes.
+The sole surviving five-nonleaf prefix is (211,421,751,1523,1531).
+Sixth choices >=16381 close in 354077 nodes. Only 9011,9137,10103,10223 remain as sixth nonleaves.
+first nonleaf disjoint list 2 replays 6176419 nodes
+second nonleaf disjoint list 10 replays 4186477 nodes
+third nonleaf disjoint list 3 replays 4008977 nodes
+fourth nonleaf disjoint list 13 replays 12866902 nodes
+fifth nonleaf disjoint list 1 replays 1264153 nodes
+sixth nonleaf disjoint list 3 replays 2524394 nodes
+Final group 519 index 4 completely closed in 31027322 nodes.
+Final group 519 all 45 options closed; successful proof stages count 49104354 nodes.
+Final exact-eight menu residual: empty.
+covered groups 2749 tuples 25903 nodes 206667765
+unvisited 0 remaining caps []
+cap tuple count 0
+eight-tight-71-127-lo.out 608 6234 8827344
+eight-tight-71-127-middle.out 351 2874 2310553
+eight-tight-71-127-middle2.out 373 3245 822410
+eight-tight-71-127-hi.out 1370 12156 4788820
+eight-71-127-heavy-10.out 1 33 4876732
+eight-71-127-heavy-111.out 1 36 2653092
+eight-71-127-heavy-114.out 1 33 1401152
+eight-71-127-heavy-1171.out 1 29 304980
+eight-71-127-heavy-118.out 1 29 227356
+eight-71-127-heavy-1202.out 1 33 470003
+eight-71-127-heavy-14.out 1 29 894176
+eight-71-127-heavy-1452.out 1 45 2835306
+eight-71-127-heavy-1457.out 1 40 521468
+eight-71-127-heavy-152.out 1 45 3919352
+eight-71-127-heavy-1521.out 1 40 379048
+eight-71-127-heavy-157.out 1 40 828915
+eight-71-127-heavy-1833.out 1 43 1654757
+eight-71-127-heavy-221.out 1 40 407946
+eight-71-127-heavy-3.out 1 24 370960
+eight-71-127-heavy-399.out 1 22 737477
+eight-71-127-heavy-426.out 1 22 242588
+eight-71-127-heavy-445.out 1 23 663197
+eight-71-127-heavy-447.out 1 29 2613397
+eight-71-127-heavy-450.out 1 26 895012
+eight-71-127-heavy-478-split.out 1 36 57667012
+eight-71-127-heavy-481.out 1 33 6552393
+eight-71-127-heavy-485.out 1 29 1793178
+eight-71-127-heavy-490.out 1 24 304500
+eight-71-127-heavy-5.out 1 31 4188062
+eight-71-127-heavy-500-fast.out 1 14 301509
+eight-71-127-heavy-501-fast.out 1 22 292102
+eight-71-127-heavy-516-fast.out 1 22 491046
+eight-71-127-heavy-518-fast.out 1 27 1360029
+eight-71-127-heavy-519-split.out 1 45 49104354
+eight-71-127-heavy-521.out 1 25 427256
+eight-71-127-heavy-524.out 1 40 8039706
+eight-71-127-heavy-525.out 1 28 515064
+eight-71-127-heavy-531.out 1 33 1188746
+eight-71-127-heavy-536.out 1 21 314297
+eight-71-127-heavy-537.out 1 20 313937
+eight-71-127-heavy-541.out 1 17 314105
+eight-71-127-heavy-545.out 1 15 314042
+eight-71-127-heavy-546.out 1 18 1166103
+eight-71-127-heavy-588.out 1 40 3706949
+eight-71-127-heavy-595.out 1 33 420526
+eight-71-127-heavy-610.out 1 18 411303
+eight-71-127-heavy-652.out 1 33 455016
+eight-71-127-heavy-667.out 1 18 443178
+eight-71-127-heavy-7-split.out 1 36 22199949
+eight-71-127-heavy-80.out 1 29 506192
+eight-71-127-heavy-801.out 1 26 231170

@@ -1,0 +1,67 @@
+--- leaf-prefix-shared-parent-check.cpp
++++ leaf-prefix-matching-parent-check.cpp
+@@ -130,6 +130,56 @@
+     for (const auto &d : denominators) bound += ceilDivision(2*bound, d);
+     return bound;
+ }
++void firstParentGroups(const std::vector<Integer> &slots, const Integer &cutoff,
++                       const Integer &horizon, const Integer &odd, unsigned offset,
++                       unsigned chosen, std::vector<Integer> &earliest) {
++    if (chosen) {
++        Integer p = 2*odd-1;
++        if (p < cutoff) {
++            unsigned a = mpz_sizeinbase(Integer(cutoff + 1).get_mpz_t(), 2);
++            unsigned b = mpz_sizeinbase(Integer(p + 1).get_mpz_t(), 2);
++            if (a > b) p = ((p + 1) << (a - b)) - 1;
++            while (p < cutoff) p = 2*p+1;
++        }
++        Integer limit = earliest[chosen] == 0 ? horizon : earliest[chosen];
++        for (; p < limit; p = 2*p+1) {
++            if (std::find(forbidden.begin(), forbidden.end(), p) != forbidden.end() || !possiblePrime(p)) continue;
++            earliest[chosen] = p;
++            break;
++        }
++    }
++    for (unsigned i = offset; i < slots.size(); ++i) {
++        Integer next = odd * slots[i];
++        if (2*next-1 >= horizon) break;
++        firstParentGroups(slots, cutoff, horizon, next, i+1, chosen | (1u<<i), earliest);
++    }
++}
++
++Integer matchingParentBound(const Integer &bound, const std::vector<Integer> &slots, const Integer &cutoff, unsigned qslots) {
++    const Integer horizon = 16*cutoff;
++    unsigned n = 1u << slots.size();
++    std::vector<Integer> earliest(n);
++    for (unsigned i = 0; i < slots.size(); ++i) earliest[1u<<i] = nextable(slots[i], horizon);
++    Integer odd = 1;
++    for (unsigned j = 0; j <= qslots && 2*odd-1 < horizon; ++j) {
++        firstParentGroups(slots, cutoff, horizon, odd, 0, 0, earliest);
++        odd *= 3;
++    }
++    std::vector<std::vector<unsigned>> byLeast(slots.size());
++    for (unsigned mask = 1; mask < n; ++mask) {
++        if (earliest[mask] != 0) byLeast[__builtin_ctz(mask)].push_back(mask);
++    }
++    std::vector<Integer> dp(n);
++    dp[0] = bound;
++    for (unsigned mask = 1; mask < n; ++mask) {
++        for (auto group : byLeast[__builtin_ctz(mask)]) {
++            if ((group & mask) != group) continue;
++            Integer total = capChain(dp[mask ^ group], earliest[group]);
++            if (dp[mask] < total) dp[mask] = total;
++        }
++    }
++    return dp.back();
++}
+ Ratio classicBound(const Integer &p) {
+     Ratio ratio(p + 1, p - 1);
+     ratio.canonicalize();
+@@ -331,6 +381,7 @@
+     for (const auto &r : slots) bound = capChain(bound, nextable(r, cutoff));
+     if (bound <= nodeThreshold) return true;
+     if (forcedFermat && cutoff >= 128 && jointParentBound(leafBound, slots, cutoff, leafBudget) <= nodeThreshold) return true;
++    if (forcedFermat && leafBudget == 0 && cutoff >= 128 && slots.size() <= 7 && matchingParentBound(leafBound, slots, cutoff, leafBudget) <= nodeThreshold) return true;
+     if (cutoff > maxSearch) throw std::runtime_error("search value limit");
+     Integer end = 2 * cutoff;
+     Integer odd = 1;

@@ -1,0 +1,12 @@
+786431 524287 0 proved nodes=384143 splits=0 max_bits=72
+786431 2147483647 0 proved nodes=90108 splits=0 max_bits=57
+786431 2305843009213693951 0 proved nodes=81911 splits=0 max_bits=63
+51539607551 131071 2 incomplete: node limit nodes=2300001 splits=0 max_bits=70
+51539607551 524287 0 proved nodes=354309 splits=0 max_bits=64
+51539607551 2147483647 0 proved nodes=75936 splits=0 max_bits=53
+824633720831 524287 0 proved nodes=336788 splits=0 max_bits=67
+824633720831 2147483647 0 proved nodes=74283 splits=0 max_bits=53
+824633720831 2305843009213693951 0 proved nodes=68108 splits=0 max_bits=64
+26388279066623 131071 0 proved nodes=2248461 splits=0 max_bits=73
+26388279066623 524287 0 proved nodes=319567 splits=0 max_bits=65
+26388279066623 2147483647 0 proved nodes=72904 splits=0 max_bits=56

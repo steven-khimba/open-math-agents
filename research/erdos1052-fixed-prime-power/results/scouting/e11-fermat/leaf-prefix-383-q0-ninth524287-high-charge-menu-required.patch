@@ -1,0 +1,29 @@
+--- project-cap4-menu.cpp
++++ project-cap4-menu-required59.cpp
+@@ -58,7 +58,7 @@
+     return reserve;
+ }
+ bool largeFifthAllowed = false;
+-const Integer fermatChargeCeiling = Integer(1) << 92;
++const Integer fermatChargeCeiling = Integer(1) << 59;
+ const Integer fermatForkCeiling = Integer(1) << 64;
+ 
+ Integer ceilDivision(const Integer &a, const Integer &b) {
+@@ -469,8 +469,7 @@
+         if (r > 2) return true;
+         if (r > gapThreshold) {
+             bool complete = !forcedFermat || (leafCount >= 2 + prescribed.size() && leafCount >= 6);
+-            if (complete) {
+-                if (!currentChargedLabel) throw std::runtime_error("unexpected free-charge shadow");
++            if (complete && currentChargedLabel) {
+                 foundChargedLabels.insert(currentChargedLabel);
+                 std::cout << "menu " << currentChargedLabel << " rho=" << r << "\n" << std::flush;
+                 return true;
+@@ -490,6 +489,7 @@
+         firstAdmissible = std::max(firstAdmissible, std::min(prescribed[leafCount - 2], nonMandatoryFirst));
+     }
+     if (firstAdmissible > cutoff) cutoff = firstAdmissible;
++    if (cutoff >= fermatChargeCeiling && !currentChargedLabel) return true;
+     if (forcedFermat) {
+         if ((cutoff > 31 && leafCount < 3)
+             || (cutoff > 71 && leafCount < 4)

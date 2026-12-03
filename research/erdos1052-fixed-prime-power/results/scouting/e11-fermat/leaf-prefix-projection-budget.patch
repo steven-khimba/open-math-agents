@@ -1,0 +1,62 @@
+--- leaf-prefix-projection-check.cpp
++++ leaf-prefix-projection-budget-check.cpp
+@@ -180,6 +180,39 @@
+     }
+     return dp.back();
+ }
++
++Integer budgetMatchingBound(const std::vector<Integer> &leaves, const std::vector<Integer> &slots,
++                            const Integer &cutoff, unsigned budget) {
++    const Integer horizon = 16 * cutoff;
++    unsigned n = 1u << slots.size();
++    std::vector<std::vector<Integer>> earliest(budget + 1, std::vector<Integer>(n));
++    for (unsigned i = 0; i < slots.size(); ++i)
++        earliest[0][1u << i] = nextable(slots[i], horizon);
++    Integer odd = 1;
++    for (unsigned j = 0; j <= budget && 2 * odd - 1 < horizon; ++j) {
++        firstParentGroups(slots, cutoff, horizon, odd, 0, 0, earliest[j]);
++        odd *= 3;
++    }
++    std::vector<std::vector<std::pair<unsigned, unsigned>>> groups(slots.size());
++    for (unsigned mask = 1; mask < n; ++mask) {
++        for (unsigned j = 0; j <= budget; ++j) {
++            if (earliest[j][mask] != 0)
++                groups[__builtin_ctz(mask)].emplace_back(mask, j);
++        }
++    }
++    std::vector<std::vector<Integer>> dp(n, std::vector<Integer>(budget + 1));
++    dp[0] = leaves;
++    for (unsigned mask = 1; mask < n; ++mask) {
++        for (const auto &[group, cost] : groups[__builtin_ctz(mask)]) {
++            if ((group & mask) != group) continue;
++            for (unsigned j = cost; j <= budget; ++j) {
++                Integer candidate = capChain(dp[mask ^ group][j - cost], earliest[cost][group]);
++                if (dp[mask][j] < candidate) dp[mask][j] = candidate;
++            }
++        }
++    }
++    return dp.back().back();
++}
+ Ratio classicBound(const Integer &p) {
+     Ratio ratio(p + 1, p - 1);
+     ratio.canonicalize();
+@@ -390,6 +423,10 @@
+     if (bound <= nodeThreshold) return true;
+     if (forcedFermat && cutoff >= 128 && jointParentBound(leafBound, slots, cutoff, leafBudget) <= nodeThreshold) return true;
+     if (forcedFermat && leafBudget == 0 && cutoff >= 128 && slots.size() <= 7 && matchingParentBound(leafBound, slots, cutoff, leafBudget) <= nodeThreshold) return true;
++    if (forcedFermat && leafBudget != 0 && cutoff >= 128 && slots.size() <= 7) {
++        std::vector<Integer> leaves(leafBudget + 1, leafBound);
++        if (budgetMatchingBound(leaves, slots, cutoff, leafBudget) <= nodeThreshold) return true;
++    }
+     if (cutoff > maxSearch) throw std::runtime_error("search value limit");
+     Integer end = 2 * cutoff;
+     bool reachesLastEvent = false;
+@@ -452,7 +489,7 @@
+         forbidden = {3, 5, 7, 11, 13, 23, 31, 131, 389, 2851, 101917};
+         initialRatio = Ratio(8388608, 4782969);
+     } else return 2;
+-    if (forcedFermat && (argc == 11 || argc == 12)) {
++    if (forcedFermat && (argc >= 11 && argc <= 32)) {
+         for (int i = 7; i < argc; ++i) {
+             Integer p(argv[i]);
+             if (p <= 19 || (!prescribed.empty() && p <= prescribed.back())) return 2;

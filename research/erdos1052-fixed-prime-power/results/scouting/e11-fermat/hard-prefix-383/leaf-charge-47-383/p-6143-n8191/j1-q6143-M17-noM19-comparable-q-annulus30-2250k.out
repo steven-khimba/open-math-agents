@@ -1,0 +1,2 @@
+nodes=1000000 split=0 deepest=77 max_bits=79
+proved nodes=1453655 splits=0 max_bits=79

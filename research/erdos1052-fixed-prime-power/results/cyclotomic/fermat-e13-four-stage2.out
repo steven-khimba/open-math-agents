@@ -1,0 +1,5 @@
+start cutoff 100000 checkpoints 24499 groups 3
+(11, 23, 47, 524287) checkpoints 73 nodes 1282 unfinished 0
+(11, 31, 47, 53) checkpoints 1265 nodes 5261 unfinished 0
+(11, 31, 47, 524287) checkpoints 213 nodes 2763 unfinished 0
+Cutoff 100000000000000000 gap bits 50 nodes 9306 unfinished 0

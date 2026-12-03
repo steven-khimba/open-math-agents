@@ -1,0 +1,5 @@
+No M17 or M19: all cases excluded
+M19 without M17: all cases excluded, including the unary q<2^32 menu
+M17 without M19: incomparable unary q<2^34 remains
+M17 and M19: q<2^40 without M31, q<2^40 with M31
+M17 and M19: all comparable cases and all incomparable arities >=3 are excluded

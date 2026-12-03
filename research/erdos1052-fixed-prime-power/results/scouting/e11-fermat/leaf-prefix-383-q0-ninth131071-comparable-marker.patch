@@ -1,0 +1,40 @@
+--- a/checker.cpp
++++ b/checker.cpp
+@@ -507,6 +507,28 @@
+     nodeLimit = outerLimit;
+     if (verdict && logOrdinals) std::cerr << "ordinal=" << ordinal << " proved nodes=" << nodes-before << "\n";
+     return verdict;
++}
++
++// For the comparable case the marked component must be consumed
++// at the second charge, either directly or after a neutral first parent.
++bool comparableMarkerCanReachCharge(const Integer &cutoff) {
++    if (!selectedPositiveNonleaves)
++        return 6*cutoff-1 < chargedNonleafCeiling;
++    const auto &marker = firstPositiveComponent;
++    if (6*marker-1 >= chargedNonleafCeiling) return false;
++    Integer firstNeutral = firstParentLowerBound(marker, cutoff, 0, true);
++    if (6*firstNeutral-1 < chargedNonleafCeiling) return true;
++    Integer stride = 6 * marker;
++    Integer multiplier = ceilDivision(cutoff+1, stride);
++    unsigned tested = 0;
++    for (;;) {
++        Integer candidate = stride * multiplier - 1;
++        if (candidate >= chargedNonleafCeiling) return false;
++        if (!mpz_divisible_ui_p(multiplier.get_mpz_t(), 3)) {
++            if (++tested > 4 || possiblePrime(candidate)) return true;
++        }
++        ++multiplier;
++    }
+ }
+ 
+ bool searchBranch(unsigned qslots, const std::vector<Integer> &slots,
+@@ -551,6 +573,8 @@
+     if (firstAdmissible > cutoff) cutoff = firstAdmissible;
+     if (chargedNonleafCeiling && selectedPositiveNonleaves < 2) {
+         if (cutoff >= chargedNonleafCeiling) return true;
++        if (requiredChargeShape == 1 && depth >= shapeDepth
++            && !comparableMarkerCanReachCharge(cutoff)) return true;
+         Integer mandatoryGain = lo;
+         for (size_t i = leafCount-2; i < prescribed.size(); ++i)
+             mandatoryGain += mandatoryGain / prescribed[i];

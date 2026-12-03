@@ -1,0 +1,7 @@
+direct 0 0 2900000 proved nodes=2741807 splits=76116 max_bits=73
+direct 1 0 2900000 incomplete: node limit nodes=2900001 splits=28014 max_bits=70
+direct 2 0 2900000 incomplete: node limit nodes=2900001 splits=64951 max_bits=70
+direct 3 0 2900000 incomplete: node limit nodes=2900001 splits=59836 max_bits=69
+marker 1 1 3600000 conditional proved nodes=1118507 splits=76116 max_bits=64
+marker 2 1 3600000 conditional proved nodes=544489 splits=76116 max_bits=63
+marker 3 1 3600000 conditional proved nodes=1059664 splits=76116 max_bits=71

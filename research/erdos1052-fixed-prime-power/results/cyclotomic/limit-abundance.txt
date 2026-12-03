@@ -1,0 +1,75 @@
+Exact abundance of a subsequential supplier forest
+
+Take the finite witnesses and specialized balance from
+lean-finite/PrimeForestLimit.lean. Fix q,e and write
+T_q=2/(1+q^-e). If the set of admissible a is infinite, take
+witnesses with a strictly increasing. Use limit_prime_forest
+to obtain a subsequence and a stabilized set of ordinary primes T.
+Its closure, uniqueness of ordinary suppliers, and finite q-budget
+are those of the finite witnesses. The product over T is exactly T_q
+and T has infinitely many members.
+
+Uniform estimate across witness supports
+
+Orient edges upward, from an ordinary divisor p of r+1 to its
+supplier r. The upward parent is unique when it exists, and
+r+1 has at least one factor 2, so r−1≥2(p−1). Every prime is above
+some leaf: follow strictly decreasing ordinary divisors until there
+are none. A leaf has p+1=2^k q^j. Leaves with j>0 number at most e,
+by the total q-budget. Leaves with j=0 are Mersenne primes 2^k−1.
+Upward chains from these leaves cover the support. Merges may be
+counted repeatedly, giving an upper bound because all factors are
+greater than one.
+
+For a chain beginning at r, the sum of reciprocals is at most
+2/(r−1), by geometric growth of p−1. Fix a dyadic threshold
+Y=2^k with k≥2. There are at most k Mersenne leaves at most Y.
+There are at most e q-bearing leaves in total. For each of these
+at most k+e starting chains, the part above Y, if any, has reciprocal
+sum at most 2/(Y−1). The other starting chains have Mersenne leaves
+2^j−1>Y, so j≥k+1 and their total is at most
+  Σ_(j≥k+1) 2/(2^j−2)
+  ≤ [Σ_(j≥k+1) 2^(1−j)]/(1−1/Y)
+  = 2/(Y−1).
+Thus the log of the abundance from ordinary primes above Y is at most
+  η_k = 2(k+e+1)/(2^k−1),
+using log(1+1/p)≤1/p. This triangular estimate is uniform over all
+finite witnesses, and tends to zero as k tends to infinity.
+
+Pass to the limit
+
+For every fixed Y, stabilized membership identifies the finite
+products through Y in all sufficiently late witnesses with the
+product through Y in T. Since a tends to infinity, witness
+abundances tend to T_q by the exact equation. Thus the product
+through Y in T lies in [T_q exp(−η_k), T_q] for Y=2^k.
+These intervals force the limiting abundance of T to be T_q.
+If T were finite, its product would be T_q and all sufficiently
+late witnesses would contain T. Their abundance is strictly
+less than T_q because of the finite factor 1+2^-a. This is
+impossible. In particular compactness cannot fail through all
+mass escaping to arbitrarily large prime vertices.
+
+Restriction on the shape of the limit forest
+
+If T has finitely many Mersenne leaves, its total number of leaves
+is finite, because at most e leaves carry q-charge. Its components
+are covered by finitely many upward chains. Two such chains, after
+they meet, share the rest of their path, since the supplier is
+unique. Therefore there are finitely many merge vertices and
+T is the disjoint union of a finite prefix and finitely many
+pure infinite tails. To see the jumps are pure in each tail,
+include in the prefix the finitely many q-charging primes
+and every merge. Above the prefix a parent has just its previous
+prime as an odd factor and satisfies p_(n+1)+1=2^b_n p_n.
+
+At least two of these infinite tails are necessary. If there were
+exactly one, its abundance limit would be rational after dividing
+the rational T_q by the finite prefix product. In a pure ray its
+prefix products telescope to K·2^B_n/p_n with fixed rational
+K>0. The theorem prime_ray_no_rational_abundance in
+PrimeRayDeficit.lean excludes convergence to any rational number
+after clearing denominators. Thus any unbounded family of witnesses
+forces either infinitely many Mersenne leaves in the limit, or
+at least two infinite pure prime tails. This leaves both alternatives
+open and supplies a target for further prime-ray or sieve arguments.

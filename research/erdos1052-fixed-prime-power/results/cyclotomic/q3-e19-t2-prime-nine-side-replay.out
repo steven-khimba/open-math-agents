@@ -1,0 +1,41 @@
+Exact-nine compiled side replays, bit126.
+Input SHA-256 for 47,53,71,107: 8c29bc99767e3313b05de71d035fd2162adada9e4b1ab07fb17d369f9994e7a3
+Input SHA-256 for 47,53,107,127: 47b30145e0ff43f93fe94d08a0d575073c2727125c4f3f9ca97edb44087f43c5
+71-107 groups 4481 tuples 15127 closed groups 4481 closed tuples 15127 nodes 8174830
+unvisited 0 caps remaining []
+unresolved options 0
+nine-class-71-107-0-900.out 895 3920 1886203
+nine-class-71-107-900-4481.out 3579 11083 3050932
+nine-heavy-71-107-1369.out 1 14 371957
+nine-heavy-71-107-177.out 1 15 477700
+nine-heavy-71-107-178.out 1 14 157311
+nine-heavy-71-107-193.out 1 20 510923
+nine-heavy-71-107-1980.out 1 18 860394
+nine-heavy-71-107-428.out 1 20 326757
+nine-heavy-71-107-597.out 1 23 532653
+107-127 groups 1620 tuples 6629 closed groups 1620 closed tuples 6629 nodes 42239532
+unvisited 0 caps remaining []
+unresolved options 0
+nine-class-107-127-0-400.out 389 1841 2751193
+nine-class-107-127-400-1620.out 1219 4570 947381
+nine-heavy-107-127-104.out 1 23 729056
+nine-heavy-107-127-13.out 1 15 464378
+nine-heavy-107-127-1359.out 1 14 325523
+nine-heavy-107-127-28-split.out 1 22 9533028
+nine-heavy-107-127-30.out 1 20 1605926
+nine-heavy-107-127-32.out 1 18 231304
+nine-heavy-107-127-393.out 1 20 460427
+nine-heavy-107-127-58-split.out 1 26 21572099
+nine-heavy-107-127-61.out 1 23 2319269
+nine-heavy-107-127-64.out 1 20 437830
+nine-heavy-107-127-73.out 1 11 431059
+nine-heavy-107-127-78.out 1 6 431059
+Group 58 successful subreplays, covered leaf indices [0,26).
+nine-107-127-gap80-58.out 1 2272143
+nine-annulus-107-127-58.out 8 938938
+nine-fixed-107-127-58-0-2.out 2 29407
+nine-fixed-107-127-58-2.out 1 11544301
+nine-fixed-107-127-58-3-9.out 6 3829410
+nine-fixed-107-127-58-11.out 1 341386
+nine-fixed-107-127-58-14.out 1 2616514
+Combined: 6101 groups, 21756 tuples, 50414362 successful nodes, no residual caps or window hits.

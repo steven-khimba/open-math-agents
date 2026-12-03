@@ -1,0 +1,72 @@
+--- eight-tight.cpp
++++ eight-open-matching.cpp
+@@ -6,6 +6,7 @@
+ #include <iostream>
+ #include <stdexcept>
+ #include <string>
++#include <tuple>
+ #include <vector>
+ #include <unordered_map>
+ 
+@@ -249,6 +250,51 @@
+     }
+     return dp.back().back();
+ }
++Integer openMatchingBound(const Integer &leafBound, const std::vector<Integer> &slots,
++                          const Integer &cutoff, unsigned budget) {
++    const unsigned size = 1u << slots.size();
++    std::vector<Integer> mixed;
++    mixed.reserve(slots.size());
++    for (const auto &root : slots) mixed.push_back(2 * root * cutoff - 1);
++
++    std::vector<Integer> products(size, 1);
++    std::vector<std::vector<std::tuple<unsigned, unsigned, Integer>>> options(slots.size());
++    for (unsigned mask = 1; mask < size; ++mask) {
++        unsigned slot = __builtin_ctz(mask);
++        products[mask] = products[mask & (mask - 1)] * slots[slot];
++        const Integer &limit = mixed[slot];
++        Integer odd = products[mask];
++        for (unsigned cost = 0; cost <= budget && 2 * odd - 1 < limit; ++cost, odd *= 3) {
++            Integer p = 2 * odd - 1;
++            unsigned lowBits = mpz_sizeinbase(Integer(cutoff + 1).get_mpz_t(), 2);
++            unsigned bits = mpz_sizeinbase(Integer(p + 1).get_mpz_t(), 2);
++            if (lowBits > bits) p = ((p + 1) << (lowBits - bits)) - 1;
++            if (p < cutoff) p = 2 * p + 1;
++            for (; p < limit; p = 2 * p + 1) {
++                if (!possiblePrime(p) || std::find(forbidden.begin(), forbidden.end(), p) != forbidden.end()) continue;
++                options[slot].emplace_back(mask, cost, p);
++                break;
++            }
++        }
++    }
++
++    std::vector<std::vector<Integer>> dp(size, std::vector<Integer>(budget + 1, leafBound));
++    for (unsigned mask = 1; mask < size; ++mask) {
++        unsigned slot = __builtin_ctz(mask);
++        for (unsigned avail = 0; avail <= budget; ++avail) {
++            Integer best = capChain(dp[mask & (mask - 1)][avail], mixed[slot]);
++            for (const auto &[group, cost, p] : options[slot]) {
++                if ((group & mask) != group || cost > avail) continue;
++                const Integer &before = dp[mask ^ group][avail - cost];
++                Integer gain = screenedPathCap(before, p, mixed[slot], budget > cost);
++                if (best < gain) best = gain;
++            }
++            dp[mask][avail] = best;
++        }
++    }
++    return dp.back().back();
++}
++
+ Ratio classicBound(const Integer &p) {
+     Ratio ratio(p + 1, p - 1);
+     ratio.canonicalize();
+@@ -480,6 +526,9 @@
+         }
+         if (budgetMatchingBound(leaves, slots, cutoff, nonleafBudget) <= nodeThreshold) return true;
+     }
++    if (forcedFermat && fixedOptionalCharge && cutoff >= (Integer(1) << 19)
++        && slots.size() <= 7 && openMatchingBound(leafBound, slots, cutoff, nonleafBudget) <= nodeThreshold)
++        return true;
+     if (cutoff > maxSearch) throw std::runtime_error("search value limit");
+     Integer end = 2 * cutoff;
+     bool reachesLastEvent = false;

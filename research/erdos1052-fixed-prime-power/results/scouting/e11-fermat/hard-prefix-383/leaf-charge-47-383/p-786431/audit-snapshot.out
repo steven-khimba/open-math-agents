@@ -1,0 +1,6 @@
+p=786431, n=8191: second neutral M19 excluded in both shapes
+Second neutral M17: comparable case excluded
+Remaining incomparable q<2^30 must be unary
+Third neutral M19 is compulsory
+Unary menu by least atom: {11: 904, 19: 620, 23: 183, 31: 130, 47: 29, 127: 8, 383: 35, 8191: 6, 131071: 4, 524287: 4}
+p=786431, n=8191: ALL CASES EXCLUDED

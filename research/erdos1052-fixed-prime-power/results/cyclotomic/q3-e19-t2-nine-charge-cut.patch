@@ -1,0 +1,47 @@
+--- charge.cpp
++++ charge.cpp
+@@ -17,7 +17,7 @@
+ struct Move {Z p; unsigned charge; unsigned mask;};
+ const R target(9034497,8388608);
+ R lane=target;
+-R low=lane-R(1,Z(1)<<126);
++R low=lane-R(1,Z(1)<<CHARGE_BITS);
+ const std::set<Z> core{5,7,11,13,17,23,31,131,389,2851,101917};
+ std::set<Z> forbidden;
+ std::unordered_map<unsigned long,bool> small_primes;
+@@ -176,7 +176,7 @@
+ }
+ #endif
+ 
+-void visit(const std::vector<Z>& active,const Z& last,unsigned budget,const R& gain,const Z& leaf) {
++void visit(const std::vector<Z>& active,const Z& last,unsigned budget,const R& gain,const Z& leaf,unsigned charge_left=MAX_NONLEAF_CHARGE) {
+     if(++nodes>max_nodes)throw std::runtime_error("cap");
+     if(gain>=lane)return;
+     if(gain>=low) {
+@@ -221,7 +221,7 @@
+         }
+         Z factor=previous*active[i];
+         products[mask]=factor;
+-        for(unsigned j=0;j<=budget && 2*factor<=top+1;++j,factor*=3) {
++        for(unsigned j=0;j<=std::min(budget,charge_left) && 2*factor<=top+1;++j,factor*=3) {
+             const Z approx=(first+1)/factor;
+             const unsigned exponent=std::max(1U,static_cast<unsigned>(mpz_sizeinbase(approx.get_mpz_t(),2)-1));
+             for(Z p=(factor<<exponent)-1;p<=top;p=2*p+1) if(p>=first && p!=leaf && could_prime(p) && !forbidden.count(p)) {
+@@ -264,7 +264,7 @@
+             auto next=active;
+             next.push_back(option->p);
+             std::sort(next.begin(),next.end());
+-            visit(next,option->p,budget-option->charge,gain*ratio(option->p+1,option->p),option->p);
++            visit(next,option->p,budget-option->charge,gain*ratio(option->p+1,option->p),option->p,charge_left);
+         }
+     }
+     std::sort(moves.begin(),moves.end(),[](auto& a,auto& b){return a.p<b.p;});
+@@ -307,7 +307,7 @@
+         for(unsigned i=0;i<active.size();++i) if(!(move.mask&(1U<<i)))next.push_back(active[i]);
+         next.push_back(move.p);
+         std::sort(next.begin(),next.end());
+-        visit(next,move.p,budget-move.charge,gain*ratio(move.p+1,move.p),leaf);
++        visit(next,move.p,budget-move.charge,gain*ratio(move.p+1,move.p),leaf,charge_left-move.charge);
+     }
+ }
+ int main(int argc,char** argv) {

@@ -1,0 +1,10 @@
+106 normalized slopes through 31
+extra sieve (): 3 newly excluded, 103 surviving
+  excluded: 3/1, 5/3, 11/1
+extra sieve (5,): 94 newly excluded, 9 surviving
+extra sieve (5, 7): 6 newly excluded, 3 surviving
+extra sieve (5, 7, 11): 1 newly excluded, 2 surviving
+  slope 31/1: branching component sizes [140, 160]
+    after sieve 31: []
+  slope 31/15: branching component sizes [96, 77, 64]
+    after sieve 13: []

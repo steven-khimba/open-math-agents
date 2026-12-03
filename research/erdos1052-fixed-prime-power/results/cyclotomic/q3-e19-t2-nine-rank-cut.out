@@ -1,0 +1,57 @@
+input SHA-256 7be5545d6e1b205454d7e653ca4580a50baa98c95b2431e42af54625bce711dd
+original groups 4620 4624 4629 4687 5129 5136 5230
+nonleaves 8 window bits 48
+closed 0 leaves 14 nodes 9664
+closed 1 leaves 13 nodes 8254
+closed 2 leaves 3 nodes 7032
+closed 3 leaves 4 nodes 3557
+closed 4 leaves 14 nodes 8537
+closed 5 leaves 11 nodes 7097
+closed 6 leaves 11 nodes 7275
+complete 7 nodes 51416
+nonleaves 8 window bits 40 groups 3 through 6
+closed 3 leaves 4 nodes 3557
+closed 4 leaves 14 nodes 8537
+closed 5 leaves 11 nodes 7097
+closed 6 leaves 11 nodes 7275
+nonleaves 11 window bits 55
+closed 0 leaves 14 nodes 184865
+closed 1 leaves 13 nodes 129642
+closed 2 leaves 3 nodes 76381
+closed 3 leaves 4 nodes 36148
+closed 4 leaves 14 nodes 143258
+closed 5 leaves 11 nodes 75289
+closed 6 leaves 11 nodes 87095
+complete 7 nodes 732678
+nonleaves 13 window bits 64
+closed 0 leaves 14 nodes 869863
+closed 1 leaves 13 nodes 517191
+closed 2 leaves 3 nodes 236768
+closed 3 leaves 4 nodes 130632
+closed 4 leaves 14 nodes 632001
+closed 5 leaves 11 nodes 244502
+closed 6 leaves 11 nodes 287390
+complete 7 nodes 2918347
+nonleaf charge 1 window bits 55 groups 1 through 6
+closed 1 leaves 13 nodes 159713
+closed 2 leaves 3 nodes 19588
+closed 3 leaves 4 nodes 4633
+closed 4 leaves 14 nodes 50213
+closed 5 leaves 11 nodes 4558
+closed 6 leaves 11 nodes 4737
+nonleaf charge 1 window bits 75 group 0
+closed 0 leaves 14 nodes 609522
+complete 1 nodes 609522
+nonleaf charge 2 window bits 55 groups 2 and 5
+closed 2 leaves 3 nodes 146127
+closed 5 leaves 11 nodes 39804
+nonleaf charge 2 window bits 59 group 3
+closed 3 leaves 4 nodes 75611
+complete 1 nodes 75611
+nonleaf charge 2 window bits 60 group 4
+closed 4 leaves 14 nodes 616545
+nonleaf charge 2 window bits 70 group 6
+closed 6 leaves 11 nodes 40309
+nonleaf charge 3 window bits 60 group 2
+closed 2 leaves 3 nodes 800767
+complete 1 nodes 800767

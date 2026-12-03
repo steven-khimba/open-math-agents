@@ -1,0 +1,34 @@
+--- leaf-prefix-matching-parent-check.cpp
++++ leaf-prefix-events-check.cpp
+@@ -384,6 +384,22 @@
+     if (forcedFermat && leafBudget == 0 && cutoff >= 128 && slots.size() <= 7 && matchingParentBound(leafBound, slots, cutoff, leafBudget) <= nodeThreshold) return true;
+     if (cutoff > maxSearch) throw std::runtime_error("search value limit");
+     Integer end = 2 * cutoff;
++    bool reachesLastEvent = false;
++    if (forcedFermat) {
++        Integer last = maxSearch + 1;
++        if (hi < nodeThreshold) {
++            Integer reciprocal = 2 * (static_cast<unsigned long>(slots.size()) + qslots + 2) * nodeThreshold;
++            Integer limit = 1 + reciprocal / (nodeThreshold-hi);
++            last = std::min(last, limit);
++        }
++        if (!prescribed.empty() && leafCount-2 < prescribed.size())
++            last = std::min(last, prescribed[leafCount-2]);
++        if (last < cutoff) return true;
++        if (last <= maxSearch && last + 1 <= 16*cutoff) {
++            end = last + 1;
++            reachesLastEvent = true;
++        }
++    }
+     Integer odd = 1;
+     std::vector<bool> consumed(slots.size());
+     for (unsigned spend = 0; spend <= qslots; ++spend) {
+@@ -391,7 +407,7 @@
+             return false;
+         odd *= 3;
+     }
+-    return branch(qslots, slots, lo, hi, end, depth + 1);
++    return reachesLastEvent || branch(qslots, slots, lo, hi, end, depth + 1);
+ }
+ 
+ int main(int argc, char **argv) {

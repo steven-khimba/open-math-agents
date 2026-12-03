@@ -1,0 +1,17 @@
+--- leaf-prefix-events-check.cpp
++++ leaf-prefix-mandatory-check.cpp
+@@ -353,6 +353,14 @@
+     // If even the lower rounded abundance would exceed 2 after multiplication,
+     // a candidate cannot be the least new member of an admissible configuration.
+     Integer firstAdmissible = ceilDivision(lo, twiceScale - lo);
++    if (!prescribed.empty() && leafCount - 2 < prescribed.size()) {
++        Integer withMandatory = lo;
++        for (size_t i = leafCount - 2; i < prescribed.size(); ++i)
++            withMandatory += withMandatory / prescribed[i];
++        if (withMandatory >= twiceScale) return true;
++        Integer nonMandatoryFirst = ceilDivision(withMandatory, twiceScale - withMandatory);
++        firstAdmissible = std::max(firstAdmissible, std::min(prescribed[leafCount - 2], nonMandatoryFirst));
++    }
+     if (firstAdmissible > cutoff) cutoff = firstAdmissible;
+     if (forcedFermat) {
+         if ((cutoff > 31 && leafCount < 3)

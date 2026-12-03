@@ -1,0 +1,19 @@
+--- eight-required-charge-floor.cpp
++++ charge-floor-exact-nine.cpp
+@@ -403,6 +403,7 @@
+         if (newLeaf && leafCount-2 < prescribed.size()) {
+             allowedRank = allowedRank && p == prescribed[leafCount-2];
+         }
++        if (optionalLeaf) allowedRank = false;
+         bool allowedShape = !requiredChargeShape || !chargedNonleaf || selectedPositiveNonleaves != 1
+                             || depth < shapeDepth || shape == requiredChargeShape;
+         if (chargedNonleaf && !selectedPositiveNonleaves && !chargeDeletionAllows(p, p)) break;
+@@ -583,7 +584,7 @@
+     if (index >= tailCaps.size()) throw std::runtime_error("tail cache boundary");
+     if (fixedOptionalCharge && (optionalReserve > leafBudget || !(reachableOptionalCharge[index] & (1u << optionalReserve)))) return true;
+     unsigned nonleafBudget = fixedOptionalCharge ? leafBudget-optionalReserve : leafBudget;
+-    Integer bound = ceilDivision(hi * tailCaps[index][fixedOptionalCharge ? optionalReserve : leafBudget], scale);
++    Integer bound = hi;
+     if (!prescribed.empty()) {
+         for (unsigned i = leafCount-2; i < prescribed.size(); ++i)
+             bound = multiplyUpper(bound, prescribedCaps[i]);

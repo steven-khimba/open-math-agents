@@ -1,0 +1,4 @@
+0 incomplete: node limit nodes=3800001 splits=7693 max_bits=71
+1 incomplete: node limit nodes=3800001 splits=6350 max_bits=74
+2 incomplete: node limit nodes=3800001 splits=11251 max_bits=79
+3 incomplete: node limit nodes=3800001 splits=6056 max_bits=72

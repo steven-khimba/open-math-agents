@@ -1,0 +1,19 @@
+Input SHA256 bdbee5994452a101b8d15719b32353005ff62b14c538b63a18aa5100677c097f
+0 1800 completed 1788 nodes 5969933
+1800 3600 completed 1800 nodes 779993
+3600 5400 completed 1800 nodes 1770218
+5400 7272 completed 1872 nodes 251647
+Capped groups: 6 173 329 332 375 649 654 664 670 714 724 730
+6 7 completed 1 nodes 183782
+173 174 completed 1 nodes 572306
+329 330 completed 1 nodes 1706231
+332 333 completed 1 nodes 366831
+375 376 completed 1 nodes 309324
+649 650 completed 1 nodes 1726327
+654 655 completed 1 nodes 302341
+664 665 completed 1 nodes 293298
+670 671 completed 1 nodes 293298
+714 715 completed 1 nodes 273759
+724 725 completed 1 nodes 271819
+730 731 completed 1 nodes 271819
+All 7272 groups and 27724 tuples closed in 15342926 completed nodes

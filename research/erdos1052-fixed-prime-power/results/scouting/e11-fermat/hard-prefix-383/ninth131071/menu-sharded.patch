@@ -1,0 +1,30 @@
+--- menu.cpp
++++ menu.cpp
+@@ -58,7 +58,7 @@
+     return reserve;
+ }
+ bool largeFifthAllowed = false;
+-const Integer fermatChargeCeiling = Integer(1) << 59;
++const Integer fermatChargeCeiling = Integer(1) << 71;
+ const Integer fermatForkCeiling = Integer(1) << 64;
+ 
+ Integer ceilDivision(const Integer &a, const Integer &b) {
+@@ -456,7 +456,8 @@
+                   const Integer &lo, const Integer &hi, const Integer &start, unsigned depth) {
+     Integer cutoff = start;
+     if (++nodes > nodeLimit) throw std::runtime_error("node limit");
+-    if (currentChargedLabel && foundChargedLabels.count(currentChargedLabel)) return true;
++    if ((!splitDepth || depth >= splitDepth) && currentChargedLabel
++        && foundChargedLabels.count(currentChargedLabel)) return true;
+     if (nodes % 1000000 == 0) {
+         std::cerr << "nodes=" << nodes << " split=" << splitIndex << " deepest=" << deepest
+                   << " max_bits=" << maxBits << "\n";
+@@ -650,7 +651,7 @@
+         initialSlots = {11, 19};
+         initialCutoff = 20;
+         leafCount = 2;
+-        cap3 = 4;
++        cap3 = std::getenv("E11_PROJECTION_CAP") ? std::stoul(std::getenv("E11_PROJECTION_CAP")) : 4;
+     }
+     const Integer denom = Integer(1) << gapExponent;
+     gapThreshold = Ratio(2 * denom - 1, denom);

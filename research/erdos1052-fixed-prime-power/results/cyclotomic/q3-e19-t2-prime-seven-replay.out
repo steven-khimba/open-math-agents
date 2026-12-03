@@ -1,0 +1,22 @@
+Mode     First four       Group range     Tuples      Nodes       Window hits
+Python   47,53,71,107     all wider       1809          983148    0
+Python   47,53,71,191     wider closed     4224         1007523    0
+Python   47,53,71,191     wider [7,8)        38          813086    0
+Python   47,53,71,383     all wider        802           35000    0
+Python   47,53,107,127    wider closed     1158          181119    0
+Python   47,53,107,127    wider [0,1)        37          921079    0
+Python   47,53,71,127     [0,46) closed     374         1469384    0
+Python   47,53,71,127     [100,426) closed 1806         2103951    0
+GMP      47,53,71,127     [0,1)              30         4125393    0
+GMP      47,53,71,127     [7,8)              24          873709    0
+GMP      47,53,71,127     [9,10)             33         1725129    0
+GMP      47,53,71,127     [44,45)            21          796356    0
+GMP      47,53,71,127     [46,47)            24         7467601    0
+GMP      47,53,71,127     [47,48)            14           67023    0
+GMP joint 47,53,71,127    [48,49)            33        13991535    0
+GMP      47,53,71,127     [49,100)          365         4845399    0
+GMP      47,53,71,127     [181,182)           33         1106806    0
+GMP      47,53,71,127     [230,231)           30         1027610    0
+Primary prefix total: 426 groups, 2787 tuples, 39599896 nodes.
+All five prefixes: 43540851 completed nodes.
+Exact-seven menu: 5034 tuples; all covered by the displayed replays.

@@ -1,0 +1,20 @@
+--- fixed.cpp
++++ fixed.cpp
+@@ -68,7 +68,7 @@
+     return reserve;
+ }
+ bool largeFifthAllowed = false;
+-const Integer fermatChargeCeiling = Integer(1) << 92;
++const Integer fermatChargeCeiling = Integer(1) << 95;
+ const Integer fermatForkCeiling = Integer(1) << 64;
+ 
+ Integer ceilDivision(const Integer &a, const Integer &b) {
+@@ -664,7 +664,7 @@
+             return 2;
+     }
+     if (const char *labels = std::getenv("E11_REQUIRED_CHARGED_SUBTREE")) {
+-        if (requiredChargeShape != 2) return 2;
++        if (!requiredChargeShape) return 2;
+         std::string list(labels);
+         size_t begin = 0;
+         while (begin < list.size()) {

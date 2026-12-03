@@ -1,0 +1,8 @@
+131071 1 2 incomplete: node limit nodes=3600001 splits=0 max_bits=72
+131071 2 2 incomplete: node limit nodes=3600001 splits=0 max_bits=77
+524287 1 0 proved nodes=2207538 splits=0 max_bits=69
+524287 2 2 incomplete: node limit nodes=3600001 splits=0 max_bits=71
+2147483647 1 0 proved nodes=583652 splits=0 max_bits=57
+2147483647 2 0 proved nodes=2618444 splits=0 max_bits=65
+2305843009213693951 1 0 proved nodes=548085 splits=0 max_bits=54
+2305843009213693951 2 0 proved nodes=2446444 splits=0 max_bits=62

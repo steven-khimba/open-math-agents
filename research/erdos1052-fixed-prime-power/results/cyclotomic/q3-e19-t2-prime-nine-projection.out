@@ -1,0 +1,29 @@
+Four-leaf menu ((47, 53, 71, 107), (47, 53, 71, 127), (47, 53, 71, 191))
+Projected leaf menu [4, 9, 10, 11, 111]
+Projected leaf menu [5, 10, 13, 21, 127, 1145]
+Projected leaf menu [5, 13, 20, 28, 139, 1162, 6817]
+Projected leaf menu [6, 15, 26, 48, 177, 1194, 7622, 71236, 296601]
+Nine-leaf suffix and charge exclusions {6: 8364, 4: 130, 5: 39, 'charge': 85221}
+Four-leaf menu ((47, 53, 71, 107), (47, 53, 71, 127), (47, 53, 71, 191))
+Projected leaf menu [4, 9, 10, 11, 111]
+Projected leaf menu [5, 10, 13, 21, 127, 1145]
+Projected leaf menu [5, 13, 20, 28, 139, 1162, 6817]
+Projected leaf menu [6, 15, 23, 39, 159, 1178, 6826, 66276]
+Exhausted (47, 53, 107, 127, 383, 1151, 6143, 8191) 130 nodes, 0 window hits
+Eight-leaf projection 47882 tuples across 5034 first-seven prefixes
+Counts by first four {(47, 53, 71, 107): 6086, (47, 53, 71, 127): 29283, (47, 53, 71, 191): 9781, (47, 53, 71, 383): 619, (47, 53, 107, 127): 2113}
+Final-leaf top band excluded independently (143556623544770914273611162510277214207, 170141183460469231731687303715884105727)
+Suffix window exclusions {4: 53, 5: 21, 6: 56, 7: 5652}
+Tighter eight-leaf projection 42100 tuples {(47, 53, 71, 107): 5282, (47, 53, 71, 127): 25903, (47, 53, 71, 191): 8538, (47, 53, 71, 383): 511, (47, 53, 107, 127): 1866}
+Largest admissible eighth leaf 71778311772385457136805581255138607103
+Four-leaf menu ((47, 53, 71, 107), (47, 53, 71, 127), (47, 53, 71, 191))
+Projected leaf menu [4, 9, 10, 11, 111]
+Projected leaf menu [5, 10, 13, 21, 127, 1145]
+Projected leaf menu [5, 13, 20, 28, 139, 1162, 6817]
+Projected leaf menu [6, 15, 23, 39, 159, 1178, 6826, 66276]
+Exhausted (47, 53, 107, 127, 383, 1151, 6143, 8191) 130 nodes, 0 window hits
+Eight-leaf projection 47882 tuples across 5034 first-seven prefixes
+Counts by first four {(47, 53, 71, 107): 6086, (47, 53, 71, 127): 29283, (47, 53, 71, 191): 9781, (47, 53, 71, 383): 619, (47, 53, 107, 127): 2113}
+High ninth-leaf classification 45603 removed by wider eight envelope 618 seven-leaf prefixes for the reserved-charge replay
+Remaining exact-nine projection 155608 tuples {(47, 53, 71, 107): 15127, (47, 53, 71, 127): 106128, (47, 53, 71, 191): 27724, (47, 53, 107, 127): 6629}
+Maximum labels by rank (47, 53, 107, 191, 824633720831, 79164837199871, 2305843009213693951, 5841333965851681082096808370372607, 71778311772385457136805581255138607103)

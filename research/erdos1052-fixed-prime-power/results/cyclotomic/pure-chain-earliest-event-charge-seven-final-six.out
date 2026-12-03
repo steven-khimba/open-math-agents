@@ -1,0 +1,10 @@
+cutoff bits 95 screened starts 203 charge cap 7
+J  closed  nodes  ray-splits  stack  precision-bits  separation-bits
+10 False 65000001 36145612 60 73 1518
+-19 False 65000001 36150754 59 69 1482
+-7 True 61872648 34392031 60 77 1479
+5 True 52345365 29122820 60 70 1498
+17 True 42232820 23507434 61 72 1447
+-12 True 28690033 15942010 65 77 1450
+Excluded [-7, 5, 17, -12] from 6 targets.
+Closed nodes 185140866 common separation bits 1498

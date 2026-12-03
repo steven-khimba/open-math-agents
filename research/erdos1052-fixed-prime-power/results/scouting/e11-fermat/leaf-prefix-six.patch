@@ -1,0 +1,38 @@
+--- leaf-prefix-mandatory-check.cpp
++++ leaf-prefix-six-check.cpp
+@@ -285,6 +285,7 @@
+         if (newLeaf && leafCount-2 < prescribed.size()) {
+             allowedRank = allowedRank && p == prescribed[leafCount-2];
+         }
++        if (newLeaf && leafCount >= 6) allowedRank = false;
+         if (allowedRank && std::find(forbidden.begin(), forbidden.end(), p) == forbidden.end()
+             && possiblePrime(p)) {
+             Integer nextLo = lo + lo / p;
+@@ -340,7 +341,7 @@
+         Ratio r = exactRho();
+         if (r > 2) return true;
+         if (r > gapThreshold) {
+-            bool complete = !forcedFermat || (qslots == 0 && leafCount >= 6 && earlyNonpure);
++            bool complete = !forcedFermat || (leafCount == 6);
+             if (complete) {
+                 std::cout << "near gap rho=" << r << " selected=";
+                 for (auto &p : selected) std::cout << p << " ";
+@@ -368,8 +369,7 @@
+             || (cutoff > 191 && leafCount == 4 && !largeFifthAllowed)
+             || (cutoff > (Integer(1) << 43) && leafCount < 5)
+             || (cutoff > (Integer(1) << 57) && leafCount < 6)
+-            || (cutoff > fermatForkCeiling && !earlyNonpure)) return true;
+-        if (cutoff >= fermatChargeCeiling && qslots) return true;
++           ) return true;
+     }
+     Integer leafCutoff = cutoff;
+     unsigned leafBudget = qslots;
+@@ -380,7 +380,7 @@
+     }
+     const size_t index = std::lower_bound(boundaries.begin(), boundaries.end(), leafCutoff) - boundaries.begin();
+     if (index >= tailCaps.size()) throw std::runtime_error("tail cache boundary");
+-    Integer bound = ceilDivision(hi * tailCaps[index][leafBudget], scale);
++    Integer bound = hi;
+     if (!prescribed.empty()) {
+         for (unsigned i = leafCount-2; i < prescribed.size(); ++i)
+             bound = multiplyUpper(bound, prescribedCaps[i]);

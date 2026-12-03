@@ -1,0 +1,6 @@
+q=17: a=4 excluded; for remaining witnesses the internal supplier is 5 or 11.
+257 internal supplier must be 5
+353 internal supplier must be 5
+401 internal supplier must be 5
+449 internal supplier must be 5
+q >= 500: integral bound forces the internal supplier to be 5.

@@ -1,0 +1,504 @@
+#include <gmpxx.h>
+#include <algorithm>
+#include <chrono>
+#include <cstdlib>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+#include <unordered_map>
+
+using Integer = mpz_class;
+using Ratio = mpq_class;
+
+constexpr unsigned precision = 160;
+const Integer scale = Integer(1) << precision;
+const Integer twiceScale = 2 * scale;
+const Integer maxSearch = Integer(1) << 118;
+std::vector<std::pair<Integer, unsigned>> pureCandidates;
+std::vector<Integer> mersenneCandidates;
+std::vector<Integer> boundaries;
+std::vector<std::vector<Integer>> tailCaps;
+std::vector<Integer> forbidden;
+std::vector<Integer> selected;
+Ratio initialRatio, gapThreshold;
+Integer nodeThreshold;
+unsigned cap3, gapExponent;
+uint64_t nodes = 0, nodeLimit = 0;
+uint64_t splitIndex = 0, splitCount = 1, splitTask = 0;
+unsigned splitDepth = 0;
+unsigned deepest = 0, maxBits = 0;
+bool forcedFermat = false;
+unsigned leafCount = 0;
+unsigned earlyNonpure = 0;
+std::vector<Integer> prescribed;
+std::vector<unsigned> prescribedCharges;
+std::vector<Ratio> prescribedCaps;
+
+unsigned outstandingCharge() {
+    unsigned reserve = 0;
+    for (unsigned i = leafCount-2; i < prescribedCharges.size(); ++i)
+        reserve += prescribedCharges[i];
+    return reserve;
+}
+bool largeFifthAllowed = false;
+const Integer fermatChargeCeiling = Integer(1) << 92;
+const Integer fermatForkCeiling = Integer(1) << 64;
+
+Integer ceilDivision(const Integer &a, const Integer &b) {
+    Integer result;
+    mpz_cdiv_q(result.get_mpz_t(), a.get_mpz_t(), b.get_mpz_t());
+    return result;
+}
+
+Integer nextable(const Integer &r, const Integer &low) {
+    Integer step = 2 * r;
+    Integer p = ceilDivision(low + 1, step) * step - 1;
+    const unsigned shortPrimes[] = {3, 5, 7, 11, 13, 17, 19, 23, 29, 31};
+    while (true) {
+        bool survives = true;
+        for (auto k : shortPrimes) {
+            if (p > k && mpz_divisible_ui_p(p.get_mpz_t(), k)) {
+                survives = false;
+                break;
+            }
+        }
+        if (survives) return p;
+        p += step;
+    }
+}
+
+Integer capChain(const Integer &weight, const Integer &p) {
+    return weight + ceilDivision(2 * weight, p - 1);
+}
+
+bool possiblePrime(const Integer &p) {
+    static std::unordered_map<unsigned long, bool> memo;
+    if (!p.fits_ulong_p()) return mpz_probab_prime_p(p.get_mpz_t(), 10) != 0;
+    auto u = p.get_ui();
+    auto hit = memo.find(u);
+    if (hit != memo.end()) return hit->second;
+    bool result = mpz_probab_prime_p(p.get_mpz_t(), 10) != 0;
+    if (memo.size() < 2000000) memo.emplace(u, result);
+    return result;
+}
+
+// A parent below 16L of an open label r>=11 cannot include a future ordinary child.
+void parentPathSubsets(const std::vector<Integer> &slots, const Integer &cutoff,
+                       const Integer &horizon, const Integer &odd, unsigned offset,
+                       std::vector<unsigned> &children, std::vector<Integer> &denominators) {
+    if (!children.empty()) {
+        Integer p = 2 * odd - 1;
+        if (p < cutoff) {
+            unsigned a = mpz_sizeinbase(Integer(cutoff + 1).get_mpz_t(), 2);
+            unsigned b = mpz_sizeinbase(Integer(p + 1).get_mpz_t(), 2);
+            if (a > b) p = ((p + 1) << (a - b)) - 1;
+            while (p < cutoff) p = 2 * p + 1;
+        }
+        Integer limit = 0;
+        for (auto index : children) limit = std::max(limit, denominators[index]);
+        const auto count = static_cast<unsigned long>(children.size());
+        limit = ceilDivision(limit, Integer(count)) + 1;
+        if (limit > horizon) limit = horizon;
+        for (; p < limit; p = 2*p + 1) {
+            if (std::find(forbidden.begin(), forbidden.end(), p) != forbidden.end() || !possiblePrime(p)) continue;
+            Integer factor = count*(p-1);
+            for (auto index : children) if (factor < denominators[index]) denominators[index] = factor;
+            break;
+        }
+    }
+    for (unsigned i = offset; i < slots.size(); ++i) {
+        Integer next = odd * slots[i];
+        if (2 * next - 1 >= horizon) break;
+        children.push_back(i);
+        parentPathSubsets(slots, cutoff, horizon, next, i+1, children, denominators);
+        children.pop_back();
+    }
+}
+
+Integer jointParentBound(Integer bound, const std::vector<Integer> &slots, const Integer &cutoff, unsigned qslots) {
+    const Integer horizon = 16 * cutoff;
+    std::vector<Integer> denominators;
+    denominators.reserve(slots.size());
+    for (const auto &root : slots) denominators.push_back(nextable(root, horizon)-1);
+    std::vector<unsigned> children;
+    Integer odd = 1;
+    for (unsigned j = 0; j <= qslots && 2*odd-1 < horizon; ++j) {
+        parentPathSubsets(slots, cutoff, horizon, odd, 0, children, denominators);
+        odd *= 3;
+    }
+    for (const auto &d : denominators) bound += ceilDivision(2*bound, d);
+    return bound;
+}
+void firstParentGroups(const std::vector<Integer> &slots, const Integer &cutoff,
+                       const Integer &horizon, const Integer &odd, unsigned offset,
+                       unsigned chosen, std::vector<Integer> &earliest) {
+    if (chosen) {
+        Integer p = 2*odd-1;
+        if (p < cutoff) {
+            unsigned a = mpz_sizeinbase(Integer(cutoff + 1).get_mpz_t(), 2);
+            unsigned b = mpz_sizeinbase(Integer(p + 1).get_mpz_t(), 2);
+            if (a > b) p = ((p + 1) << (a - b)) - 1;
+            while (p < cutoff) p = 2*p+1;
+        }
+        Integer limit = earliest[chosen] == 0 ? horizon : earliest[chosen];
+        for (; p < limit; p = 2*p+1) {
+            if (std::find(forbidden.begin(), forbidden.end(), p) != forbidden.end() || !possiblePrime(p)) continue;
+            earliest[chosen] = p;
+            break;
+        }
+    }
+    for (unsigned i = offset; i < slots.size(); ++i) {
+        Integer next = odd * slots[i];
+        if (2*next-1 >= horizon) break;
+        firstParentGroups(slots, cutoff, horizon, next, i+1, chosen | (1u<<i), earliest);
+    }
+}
+
+Integer matchingParentBound(const Integer &bound, const std::vector<Integer> &slots, const Integer &cutoff, unsigned qslots) {
+    const Integer horizon = 16*cutoff;
+    unsigned n = 1u << slots.size();
+    std::vector<Integer> earliest(n);
+    for (unsigned i = 0; i < slots.size(); ++i) earliest[1u<<i] = nextable(slots[i], horizon);
+    Integer odd = 1;
+    for (unsigned j = 0; j <= qslots && 2*odd-1 < horizon; ++j) {
+        firstParentGroups(slots, cutoff, horizon, odd, 0, 0, earliest);
+        odd *= 3;
+    }
+    std::vector<std::vector<unsigned>> byLeast(slots.size());
+    for (unsigned mask = 1; mask < n; ++mask) {
+        if (earliest[mask] != 0) byLeast[__builtin_ctz(mask)].push_back(mask);
+    }
+    std::vector<Integer> dp(n);
+    dp[0] = bound;
+    for (unsigned mask = 1; mask < n; ++mask) {
+        for (auto group : byLeast[__builtin_ctz(mask)]) {
+            if ((group & mask) != group) continue;
+            Integer total = capChain(dp[mask ^ group], earliest[group]);
+            if (dp[mask] < total) dp[mask] = total;
+        }
+    }
+    return dp.back();
+}
+Ratio classicBound(const Integer &p) {
+    Ratio ratio(p + 1, p - 1);
+    ratio.canonicalize();
+    return ratio;
+}
+
+Ratio terminalChainBound(const Integer &p, unsigned depth) {
+    if (depth == 0) return classicBound(p);
+    Integer first = nextable(p, 2 * p - 1);
+    Ratio lower = terminalChainBound(first, depth - 1);
+    Ratio higher = classicBound(first + 2 * p);
+    return Ratio(p + 1, p) * std::max(lower, higher);
+}
+
+Integer multiplyUpper(const Integer &bound, const Ratio &ratio) {
+    return ceilDivision(bound * ratio.get_num(), ratio.get_den());
+}
+
+void setupCandidates() {
+    for (unsigned e = 2; e < 128; ++e) {
+        Integer p = (Integer(1) << e) - 1;
+        if (std::find(forbidden.begin(), forbidden.end(), p) == forbidden.end() && possiblePrime(p)) {
+            mersenneCandidates.push_back(p);
+            boundaries.push_back(p);
+        }
+    }
+    Integer qpow = 1;
+    for (unsigned w = 1; w <= cap3; ++w) {
+        qpow *= 3;
+        for (unsigned b = 1; b < 128; ++b) {
+            Integer p = (qpow << b) - 1;
+            if (std::find(forbidden.begin(), forbidden.end(), p) == forbidden.end() && possiblePrime(p)) {
+                pureCandidates.emplace_back(p, w);
+                boundaries.push_back(p);
+            }
+        }
+    }
+    std::vector<Ratio> mersCaps;
+    for (const auto &p : mersenneCandidates) mersCaps.push_back(terminalChainBound(p, 4));
+    std::vector<Ratio> pureCaps;
+    for (const auto &[p, w] : pureCandidates) pureCaps.push_back(terminalChainBound(p, 4));
+    std::sort(boundaries.begin(), boundaries.end());
+    boundaries.erase(std::unique(boundaries.begin(), boundaries.end()), boundaries.end());
+    boundaries.push_back(Integer(1) << 140);
+    for (const auto &cutoff : boundaries) {
+        // For b>=128 a pure-3 candidate p is larger than 2^127. At most cap3 fit.
+        std::vector<Integer> row(cap3 + 1, scale);
+        for (unsigned w = 1; w <= cap3; ++w)
+            row[w] = capChain(row[w - 1], Integer(1) << 127);
+        for (unsigned i = 0; i < pureCandidates.size(); ++i) {
+            const auto &[p, w] = pureCandidates[i];
+            if (p < cutoff) continue;
+            for (unsigned b = cap3; b >= w; --b) {
+                Integer alt = multiplyUpper(row[b - w], pureCaps[i]);
+                if (alt > row[b]) row[b] = alt;
+            }
+        }
+        for (auto &v : row) {
+            for (unsigned i = 0; i < mersenneCandidates.size(); ++i)
+                if (mersenneCandidates[i] >= cutoff) v = multiplyUpper(v, mersCaps[i]);
+            // Mersenne starts with exponent at least 128 have reciprocal log mass
+            // at most sum 2^(2-e)=2^-125, and thus weight at most 1+2^-124.
+            v += ceilDivision(v, Integer(1) << 124);
+        }
+        tailCaps.push_back(std::move(row));
+    }
+}
+
+Ratio exactRho() {
+    Ratio ratio = initialRatio;
+    for (const auto &p : selected) {
+        ratio *= Ratio(p + 1, p);
+    }
+    ratio.canonicalize();
+    return ratio;
+}
+
+bool branch(unsigned qslots, const std::vector<Integer> &slots,
+            const Integer &lo, const Integer &hi, const Integer &start, unsigned depth);
+
+bool possibleNext(unsigned qslots, const std::vector<Integer> &slots,
+                  const Integer &lo, const Integer &hi, const Integer &cutoff,
+                  const Integer &end, unsigned depth, unsigned qspend, unsigned offset,
+                  const Integer &odd, std::vector<bool> &consumed) {
+    Integer p = 2 * odd - 1;
+    if (p >= end) return true;
+    if (!prescribed.empty() && offset && qspend > qslots-outstandingCharge()) return true;
+    if (p < cutoff) {
+        unsigned a = mpz_sizeinbase(Integer(cutoff + 1).get_mpz_t(), 2);
+        unsigned b = mpz_sizeinbase(Integer(p + 1).get_mpz_t(), 2);
+        if (a > b) p = ((p + 1) << (a - b)) - 1;
+        while (p < cutoff) p = 2 * p + 1;
+    }
+    while (p < end) {
+        if (forcedFermat && qspend && p >= fermatChargeCeiling) break;
+        bool newLeaf = forcedFermat && offset == 0;
+        bool allowedRank = true;
+        if (newLeaf) {
+            if (leafCount == 2) allowedRank = p == 23 || p == 31;
+            if (leafCount == 3) allowedRank = p == 31 || p == 47 || p == 53 || p == 71;
+            if (leafCount == 4 && !largeFifthAllowed) allowedRank = p <= 191;
+        }
+        if (newLeaf && leafCount-2 < prescribed.size()) {
+            allowedRank = allowedRank && p == prescribed[leafCount-2];
+        }
+        if (allowedRank && std::find(forbidden.begin(), forbidden.end(), p) == forbidden.end()
+            && possiblePrime(p)) {
+            Integer nextLo = lo + lo / p;
+            if (nextLo <= twiceScale) {
+                Integer nextHi = hi + ceilDivision(hi, p);
+                std::vector<Integer> remaining;
+                remaining.reserve(slots.size() + 1);
+                for (unsigned i = 0; i < slots.size(); ++i)
+                    if (!consumed[i]) remaining.push_back(slots[i]);
+                remaining.push_back(p);
+                selected.push_back(p);
+                bool nonpure = forcedFermat && p <= fermatForkCeiling && offset != 0
+                    && (qspend != 0 || std::count(consumed.begin(), consumed.end(), true) >= 2);
+                bool oldFifthAllowed = largeFifthAllowed;
+                if (newLeaf && leafCount == 3) largeFifthAllowed = p == 31;
+                if (newLeaf) ++leafCount;
+                if (nonpure) ++earlyNonpure;
+                bool verdict = branch(qslots - qspend, remaining, nextLo, nextHi, p + 1, depth + 1);
+                if (newLeaf) --leafCount;
+                if (nonpure) --earlyNonpure;
+                largeFifthAllowed = oldFifthAllowed;
+                if (!verdict)
+                    return false;
+                selected.pop_back();
+            }
+        }
+        p = 2 * p + 1;
+    }
+    for (unsigned i = offset; i < slots.size(); ++i) {
+        Integer nextOdd = odd * slots[i];
+        if (2 * nextOdd - 1 >= end) break;
+        consumed[i] = true;
+        if (!possibleNext(qslots, slots, lo, hi, cutoff, end, depth, qspend, i + 1, nextOdd, consumed))
+            return false;
+        consumed[i] = false;
+    }
+    return true;
+}
+
+bool branch(unsigned qslots, const std::vector<Integer> &slots,
+            const Integer &lo, const Integer &hi, const Integer &start, unsigned depth) {
+    if (splitDepth && depth == splitDepth && splitIndex++ % splitCount != splitTask) return true;
+    Integer cutoff = start;
+    if (++nodes > nodeLimit) throw std::runtime_error("node limit");
+    if (nodes % 1000000 == 0) {
+        std::cerr << "nodes=" << nodes << " split=" << splitIndex << " deepest=" << deepest
+                  << " max_bits=" << maxBits << "\n";
+    }
+    deepest = std::max(deepest, depth);
+    maxBits = std::max(maxBits, (unsigned)mpz_sizeinbase(cutoff.get_mpz_t(), 2));
+    if (lo > twiceScale) return true;
+    if (hi > nodeThreshold) {
+        Ratio r = exactRho();
+        if (r > 2) return true;
+        if (r > gapThreshold) {
+            bool complete = !forcedFermat || (qslots == 0 && leafCount >= 2 + prescribed.size() && leafCount >= 6 && earlyNonpure);
+            if (complete) {
+                std::cout << "near gap rho=" << r << " selected=";
+                for (auto &p : selected) std::cout << p << " ";
+                std::cout << "\n";
+                return false;
+            }
+            if (r == 2) return true;
+        }
+    }
+    // If even the lower rounded abundance would exceed 2 after multiplication,
+    // a candidate cannot be the least new member of an admissible configuration.
+    Integer firstAdmissible = ceilDivision(lo, twiceScale - lo);
+    if (!prescribed.empty() && leafCount - 2 < prescribed.size()) {
+        Integer withMandatory = lo;
+        for (size_t i = leafCount - 2; i < prescribed.size(); ++i)
+            withMandatory += withMandatory / prescribed[i];
+        if (withMandatory >= twiceScale) return true;
+        Integer nonMandatoryFirst = ceilDivision(withMandatory, twiceScale - withMandatory);
+        firstAdmissible = std::max(firstAdmissible, std::min(prescribed[leafCount - 2], nonMandatoryFirst));
+    }
+    if (firstAdmissible > cutoff) cutoff = firstAdmissible;
+    if (forcedFermat) {
+        if ((cutoff > 31 && leafCount < 3)
+            || (cutoff > 71 && leafCount < 4)
+            || (cutoff > 191 && leafCount == 4 && !largeFifthAllowed)
+            || (cutoff > (Integer(1) << 43) && leafCount < 5)
+            || (cutoff > (Integer(1) << 57) && leafCount < 6)
+            || (cutoff > fermatForkCeiling && !earlyNonpure)) return true;
+        if (cutoff >= fermatChargeCeiling && qslots) return true;
+    }
+    Integer leafCutoff = cutoff;
+    unsigned leafBudget = qslots;
+    if (!prescribed.empty() && leafCount-2 < prescribed.size()) {
+        if (cutoff > prescribed[leafCount-2] || outstandingCharge() > qslots) return true;
+        leafBudget -= outstandingCharge();
+        leafCutoff = std::max(cutoff, Integer(prescribed.back()+1));
+    }
+    const size_t index = std::lower_bound(boundaries.begin(), boundaries.end(), leafCutoff) - boundaries.begin();
+    if (index >= tailCaps.size()) throw std::runtime_error("tail cache boundary");
+    Integer bound = ceilDivision(hi * tailCaps[index][leafBudget], scale);
+    if (!prescribed.empty()) {
+        for (unsigned i = leafCount-2; i < prescribed.size(); ++i)
+            bound = multiplyUpper(bound, prescribedCaps[i]);
+    }
+    Integer leafBound = bound;
+    for (const auto &r : slots) bound = capChain(bound, nextable(r, cutoff));
+    if (bound <= nodeThreshold) return true;
+    if (forcedFermat && cutoff >= 128 && jointParentBound(leafBound, slots, cutoff, leafBudget) <= nodeThreshold) return true;
+    if (forcedFermat && leafBudget == 0 && cutoff >= 128 && slots.size() <= 7 && matchingParentBound(leafBound, slots, cutoff, leafBudget) <= nodeThreshold) return true;
+    if (cutoff > maxSearch) throw std::runtime_error("search value limit");
+    Integer end = 2 * cutoff;
+    bool reachesLastEvent = false;
+    if (forcedFermat) {
+        Integer last = maxSearch + 1;
+        if (hi < nodeThreshold) {
+            Integer reciprocal = 2 * (static_cast<unsigned long>(slots.size()) + qslots + 2) * nodeThreshold;
+            Integer limit = 1 + reciprocal / (nodeThreshold-hi);
+            last = std::min(last, limit);
+        }
+        if (!prescribed.empty() && leafCount-2 < prescribed.size())
+            last = std::min(last, prescribed[leafCount-2]);
+        if (last < cutoff) return true;
+        if (last <= maxSearch && last + 1 <= 16*cutoff) {
+            end = last + 1;
+            reachesLastEvent = true;
+        }
+    }
+    Integer odd = 1;
+    std::vector<bool> consumed(slots.size());
+    for (unsigned spend = 0; spend <= qslots; ++spend) {
+        if (!possibleNext(qslots, slots, lo, hi, cutoff, end, depth, spend, 0, odd, consumed))
+            return false;
+        odd *= 3;
+    }
+    return reachesLastEvent || branch(qslots, slots, lo, hi, end, depth + 1);
+}
+
+int main(int argc, char **argv) {
+    forcedFermat = argc > 1 && std::string(argv[1]) == "e11-fermat";
+    unsigned e = forcedFermat ? 11 : argc > 1 ? std::stoul(argv[1]) : 5;
+    gapExponent = argc > 2 ? std::stoul(argv[2]) : 90;
+    nodeLimit = argc > 3 ? std::stoull(argv[3]) : 10000000;
+    splitDepth = argc > 4 ? std::stoul(argv[4]) : 0;
+    splitCount = argc > 5 ? std::stoull(argv[5]) : 1;
+    splitTask = argc > 6 ? std::stoull(argv[6]) : 0;
+    if (gapExponent >= precision || splitCount == 0 || splitTask >= splitCount) return 2;
+    if (e == 4) {
+        cap3 = 3;
+        forbidden = {3, 7, 41};
+        initialRatio = Ratio(32, 27);
+    } else if (e == 5) {
+        cap3 = 5;
+        forbidden = {3, 31, 61};
+        initialRatio = Ratio(256, 243);
+    } else if (e == 7) {
+        cap3 = 5;
+        forbidden = {3, 23, 137, 547};
+        initialRatio = Ratio(256, 243);
+    } else if (e == 11) {
+        cap3 = 8;
+        forbidden = {3, 7, 17, 67, 83, 331, 661};
+        initialRatio = Ratio(8192, 6561);
+    } else if (e == 13) {
+        cap3 = 9;
+        forbidden = {3, 5, 7, 13, 17, 19, 103, 617, 398581};
+        initialRatio = Ratio(32768, 19683);
+    } else if (e == 19) {
+        cap3 = 14;
+        forbidden = {3, 5, 7, 11, 13, 23, 31, 131, 389, 2851, 101917};
+        initialRatio = Ratio(8388608, 4782969);
+    } else return 2;
+    if (forcedFermat && (argc >= 11 && argc <= 32)) {
+        for (int i = 7; i < argc; ++i) {
+            Integer p(argv[i]);
+            if (p <= 19 || (!prescribed.empty() && p <= prescribed.back())) return 2;
+            prescribed.push_back(p);
+            Integer shift = p+1;
+            unsigned charge = 0;
+            while (mpz_divisible_ui_p(shift.get_mpz_t(), 3)) {
+                shift /= 3;
+                ++charge;
+            }
+            prescribedCharges.push_back(charge);
+        }
+    }
+    if (!forcedFermat && argc > 7) {
+        if (e != 11 || argc < 10) return 2;
+        cap3 = std::stoul(argv[7]);
+        initialRatio = Ratio(2 * Integer(argv[9]), Integer(argv[8]));
+        initialRatio.canonicalize();
+        for (int i = 10; i < argc; ++i) forbidden.emplace_back(argv[i]);
+    }
+    std::vector<Integer> initialSlots;
+    Integer initialCutoff = 3;
+    if (forcedFermat) {
+        if (argc > 7 && prescribed.empty()) return 2;
+        initialRatio *= Ratio(6,5) * Ratio(12,11) * Ratio(20,19);
+        initialRatio.canonicalize();
+        forbidden.insert(forbidden.end(), {5, 11, 19});
+        initialSlots = {11, 19};
+        initialCutoff = 20;
+        leafCount = 2;
+        cap3 = 5;
+    }
+    const Integer denom = Integer(1) << gapExponent;
+    gapThreshold = Ratio(2 * denom - 1, denom);
+    nodeThreshold = twiceScale - (Integer(1) << (precision - gapExponent));
+    setupCandidates();
+    for (const auto &p : prescribed) prescribedCaps.push_back(terminalChainBound(p, 4));
+    try {
+        bool verdict = branch(cap3, initialSlots, initialRatio.get_num() * scale / initialRatio.get_den(),
+                              ceilDivision(initialRatio.get_num() * scale, initialRatio.get_den()), initialCutoff, 0);
+        std::cout << (verdict ? "proved " : "witness ") << "nodes=" << nodes << " splits=" << splitIndex
+                  << " max_bits=" << maxBits << "\n";
+        return verdict ? 0 : 1;
+    } catch (const std::exception &ex) {
+        std::cout << "incomplete: " << ex.what() << " nodes=" << nodes
+                  << " splits=" << splitIndex << " max_bits=" << maxBits << "\n";
+        return 2;
+    }
+}

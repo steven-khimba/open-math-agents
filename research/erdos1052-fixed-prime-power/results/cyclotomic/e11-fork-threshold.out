@@ -1,0 +1,4 @@
+Leaf labels at most 2^57; supplier label at most 2^64
+Low neutral candidates: 6 low path coefficient: 31/2
+Omitted log gain < (56/100) * 2^-59
+Required log gain > (74/100) * 2^-59

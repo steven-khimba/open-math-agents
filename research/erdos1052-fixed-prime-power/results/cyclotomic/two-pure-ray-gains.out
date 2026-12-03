@@ -1,0 +1,22 @@
+J  pairs  max-depth  max-width
+ 1      6          9          4
+ 2    292         12          4
+ 3      3          3          1
+ 4   2331         22         12
+ 5      1          1          1
+ 6     13          7          3
+ 7   1117         18          6
+ 8      7          7          2
+ 9   1729         21         12
+10      1          1          1
+11     61         11          4
+12  11058         20          7
+13     33         11          4
+14    107         11          4
+15      3          2          1
+16    303         13          7
+17      1          1          1
+18     11          6          3
+19   1668         18          8
+Excluded 18,745 starting pairs by depth 22; widest layer 12.
+Bounds: first start 295, second start 29549, rational-shadow depth 10.

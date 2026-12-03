@@ -1,0 +1,17 @@
+23 31 47 71 gap 60 leaf bits 57 supplier bits 65
+23 31 71 127 gap 60 leaf bits 57 supplier bits 65
+23 31 47 8191 gap 60 leaf bits 57 supplier bits 65
+23 31 127 191 gap 60 leaf bits 57 supplier bits 65
+23 31 47 191 gap 67 leaf bits 67 supplier bits 72
+23 31 127 1151 gap 60 leaf bits 57 supplier bits 65
+23 31 191 383 gap 67 leaf bits 67 supplier bits 72
+31 47 71 127 gap 60 leaf bits 57 supplier bits 65
+23 31 383 8191 gap 67 leaf bits 67 supplier bits 72
+31 47 127 191 gap 67 leaf bits 67 supplier bits 72
+23 31 47 383 gap 76 leaf bits 68 supplier bits 81
+31 47 127 383 gap 76 leaf bits 75 supplier bits 81
+23 31 127 6143 gap 76 leaf bits 75 supplier bits 81
+23 31 127 8191 gap 76 leaf bits 75 supplier bits 81
+23 31 47 127 gap 84 leaf bits 78 supplier bits 89
+23 31 127 383 gap 84 leaf bits 78 supplier bits 89
+compulsory-merge certificates: 16 of 16

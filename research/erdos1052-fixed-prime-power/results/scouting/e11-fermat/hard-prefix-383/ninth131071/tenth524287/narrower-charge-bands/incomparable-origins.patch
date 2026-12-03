@@ -1,0 +1,90 @@
+--- a/direct.cpp
++++ b/direct.cpp
+@@ -277,9 +277,11 @@
+ 
+ Ratio terminalChainBound(const Integer &p, unsigned depth) {
+     if (depth == 0) return classicBound(p);
+-    Integer first = nextable(p, 2 * p - 1);
++    unsigned budget = chargedNonleafCeiling && p >= chargedNonleafCeiling ? 0 : cap3;
++    Integer first = firstParentLowerBound(p, 2 * p - 1, budget, true);
+     Ratio lower = terminalChainBound(first, depth - 1);
+-    Ratio higher = classicBound(first + 2 * p);
++    Integer second = firstParentLowerBound(p, first+2*p, budget, true);
++    Ratio higher = classicBound(second);
+     return Ratio(p + 1, p) * std::max(lower, higher);
+ }
+ 
+@@ -507,6 +509,64 @@
+     nodeLimit = outerLimit;
+     if (verdict && logOrdinals) std::cerr << "ordinal=" << ordinal << " proved nodes=" << nodes-before << "\n";
+     return verdict;
++}
++
++// Every not-yet-selected charged nonleaf has a distinct current outer
++// component or a distinct future leaf below it, since the charges are incomparable.
++Integer earliestChargedExtension(const Integer &root, const Integer &cutoff,
++                                 const Integer &ceiling) {
++    Integer stride = 6 * root;
++    Integer multiplier = ceilDivision(cutoff+1, stride);
++    Integer direct = stride * multiplier - 1;
++    Integer neutral = firstParentLowerBound(root, cutoff, 0, true);
++    Integer indirect = 6*neutral-1;
++    Integer limit = std::min(indirect, ceiling);
++    unsigned screened = 0;
++    for (; direct < limit; direct += stride, ++multiplier) {
++        if (mpz_divisible_ui_p(multiplier.get_mpz_t(), 3)) continue;
++        if (++screened > 4 || possiblePrime(direct)) return direct;
++    }
++    return limit;
++}
++
++bool incomparableOriginsCanReachCharges(const std::vector<Integer> &slots,
++                                         const Integer &cutoff) {
++    Integer earliest = chargedNonleafCeiling;
++    Integer nextEarliest = chargedNonleafCeiling;
++    auto offer = [&](const Integer &candidate) {
++        if (candidate < earliest) {
++            nextEarliest = earliest;
++            earliest = candidate;
++        } else if (candidate < nextEarliest) {
++            nextEarliest = candidate;
++        }
++    };
++    auto feasible = [&]() {
++        if (selectedPositiveNonleaves)
++            return earliest < chargedNonleafCeiling && chargeDeletionAllows(firstPositiveLabel, earliest);
++        return nextEarliest < chargedNonleafCeiling && chargeDeletionAllows(earliest, nextEarliest);
++    };
++    auto nextLeaf = prescribed.begin() + std::min<size_t>(leafCount-2, prescribed.size());
++    const auto unselected = prescribed.end()-nextLeaf;
++    for (unsigned j = 0; j < 2; ++j) {
++        if (j < unselected) {
++            offer(6*std::max(cutoff, nextLeaf[j])-1);
++        } else {
++            Integer leafCutoff = prescribed.empty() ? cutoff : std::max(cutoff, Integer(prescribed.back()+1));
++            auto candidate = std::lower_bound(mersenneCandidates.begin(), mersenneCandidates.end(), leafCutoff);
++            unsigned skip = j-unselected;
++            if (static_cast<size_t>(mersenneCandidates.end()-candidate) > skip)
++                offer(6*candidate[skip]-1);
++        }
++    }
++    if (feasible()) return true;
++    for (const auto &root : slots) {
++        if (selectedPositiveNonleaves && root == firstPositiveComponent) continue;
++        const auto &limit = selectedPositiveNonleaves ? earliest : nextEarliest;
++        offer(earliestChargedExtension(root, cutoff, limit));
++        if (feasible()) return true;
++    }
++    return false;
+ }
+ 
+ bool searchBranch(unsigned qslots, const std::vector<Integer> &slots,
+@@ -551,6 +611,8 @@
+     if (firstAdmissible > cutoff) cutoff = firstAdmissible;
+     if (chargedNonleafCeiling && selectedPositiveNonleaves < 2) {
+         if (cutoff >= chargedNonleafCeiling) return true;
++        if (requiredChargeShape == 2 && depth >= shapeDepth
++            && !incomparableOriginsCanReachCharges(slots, cutoff)) return true;
+         Integer mandatoryGain = lo;
+         for (size_t i = leafCount-2; i < prescribed.size(); ++i)
+             mandatoryGain += mandatoryGain / prescribed[i];

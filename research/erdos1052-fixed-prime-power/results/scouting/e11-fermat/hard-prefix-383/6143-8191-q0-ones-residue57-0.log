@@ -1,0 +1,16 @@
+ordinal=36 proved nodes=332042
+ordinal=69 deferred nodes=500001
+nodes=1000000 split=73 deepest=54 max_bits=72
+ordinal=72 deferred nodes=500001
+ordinal=108 proved nodes=162748
+ordinal=438 proved nodes=361619
+ordinal=450 proved nodes=76955
+nodes=2000000 split=583 deepest=60 max_bits=80
+ordinal=582 proved nodes=244149
+ordinal=597 proved nodes=92121
+ordinal=1059 deferred nodes=500001
+nodes=3000000 split=1063 deepest=60 max_bits=80
+ordinal=1062 proved nodes=267016
+ordinal=1596 proved nodes=76974
+ordinal=1614 proved nodes=128426
+ordinal=1857 proved nodes=89873

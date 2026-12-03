@@ -1,0 +1,6 @@
+Core 19 max leaf < 428 tuples 4
+(17, 47, 53, 71) nodes 12992 unfinished 0
+(17, 47, 53, 107) nodes 1539 unfinished 0
+(17, 47, 53, 127) nodes 12199 unfinished 0
+(17, 47, 53, 191) nodes 656 unfinished 0
+Cutoff 100000000000000 gap bits 41 nodes 27386 unfinished 0

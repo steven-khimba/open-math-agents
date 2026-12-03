@@ -1,0 +1,20 @@
+regular packet 1 0 106 0
+regular packet 1 1 212 0
+regular packet 1 1 171 0
+regular packet 4 4 40 0
+regular packet 4 3 39 0
+26: a=2*ell, binary 7/19, core supplier 11; either core 31 without 43/109 or core 43 without 31
+regular packet 7 7 40 0
+regular packet 7 6 40 0
+core 31: adjusted pair (10,16), binary 127/199, compatible unions [138, 130]
+26 core 3 [3, 31] [7, 19, 43, 79, 109, 127, 199] 78575 15086 0 0
+250 57432 0
+500 301204 0
+750 381410 0
+1000 428810 0
+1250 1023742 0
+1500 1165649 0
+1750 1307711 0
+2000 1447158 0
+2250 1495823 0
+total 2462 1522053 0

@@ -1,0 +1,10 @@
+Exact-nine path projection: 296601 initial tuples, 202847 after charge and smaller-forest windows.
+Broader eight-envelope cutoff removes 45603, leaving 157244.
+Highest band leaves: all remaining 618 tuples have p8=143556623544770914273611162510277214207 and p9=170141183460469231731687303715884105727.
+Retained seven, bit125 and charge reserve 3, groups [0,310): 310 closed, 279484 nodes.
+Retained seven, bit125 and charge reserve 3, groups [310,618): 308 closed, 76111 nodes.
+All 618 highest-band tuples excluded, with no numerical hits or caps.
+First four 47,53,71,383, all 1018 exact-nine tuples: 403 groups closed, 226905 nodes, no hits or caps.
+The two completed classes are disjoint. Remaining exact-nine projection: 155608 tuples.
+Retained-seven input SHA-256 75444f3d99fbc2843a96ca944481ee65df30d90be8aa3a5534e9845b629d4e15
+Class 383 input SHA-256 9e4431daa459d3cd318df9194be6edad71a374eb29b67a8fc0e6532b4fac9e56

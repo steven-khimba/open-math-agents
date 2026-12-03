@@ -1,0 +1,16 @@
+Input SHA256 b72c4d8ee2b625cc494e5e1b6debe5499439763e2ff7b307f8c75ef2a45252e4
+Initial 0 2800 observed through 2800 closed 2724 nodes 17408582
+Initial 2800 5600 observed through 5450 closed 2522 nodes 17384329
+Initial 5600 8400 observed through 8400 closed 2770 nodes 13597736
+Initial 8400 11200 observed through 11200 closed 2798 nodes 2739901
+Initial 11200 14000 observed through 14000 closed 2789 nodes 6533866
+Initial 14000 16800 observed through 16800 closed 2787 nodes 5282979
+Initial 16800 19600 observed through 19600 closed 2800 nodes 4460336
+Initial 19600 22258 observed through 22258 closed 2658 nodes 2009939
+Closed 21951 groups 102682 tuples 114071148 completed nodes
+Seen active or unresolved capped groups 157
+Groups still unvisited in the initial pass 150
+Live checkpoint; unfinished groups are not exclusions.
+Updated live coverage:
+Closed 22126 groups 103905 tuples 127620055 completed nodes
+Unresolved visited groups 132 unvisited groups 0

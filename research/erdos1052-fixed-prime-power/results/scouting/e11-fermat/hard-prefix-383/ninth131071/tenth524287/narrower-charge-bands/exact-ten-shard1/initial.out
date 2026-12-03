@@ -1,0 +1,4 @@
+nodes=1000000 split=3954 deepest=45 max_bits=65
+nodes=2000000 split=6290 deepest=47 max_bits=66
+nodes=3000000 split=8130 deepest=51 max_bits=68
+incomplete: node limit nodes=3400001 splits=10138 max_bits=68

@@ -1,0 +1,43 @@
+summary 23 baseline 36112 envelope 31406
+summary 31 baseline 28073 envelope 26379
+summary 47 baseline 166 envelope 50
+p2-47
+Cutoff 3000000000000000000 gap bits 82 rows 0 34 nodes 1865 unfinished 0
+Cutoff 3000000000000000000 gap bits 82 rows 0 34 nodes 1865 unfinished 0
+p2-23-p3-127
+Cutoff 3000000000000000000 gap bits 82 rows 0 57 nodes 36614 unfinished 0
+p2-31-p3-127
+Cutoff 3000000000000000000 gap bits 82 rows 0 88 nodes 44325 unfinished 0
+p2-23-p3-107
+Cutoff 3000000000000000000 gap bits 82 rows 0 108 nodes 16015 unfinished 0
+p2-31-p3-107
+Cutoff 3000000000000000000 gap bits 82 rows 0 336 nodes 862939 unfinished 0
+p2-23-p3-71
+Cutoff 3000000000000000000 gap bits 82 rows 0 997 nodes 1130281 unfinished 0
+p2-31-p3-71
+Cutoff 3000000000000000000 gap bits 82 rows 0 902 nodes 4752071 unfinished 18
+p2-23-p3-53
+Cutoff 3000000000000000000 gap bits 82 rows 0 572 nodes 593316 unfinished 0
+p2-31-p3-53
+Cutoff 3000000000000000000 gap bits 82 rows 0 2007 nodes 2543244 unfinished 0
+tested 18 closed 18 nodes 48 largest required floor 1380444174217710345768 tested charged suppliers 27
+Start cutoff 1 checkpoints 1 rows 0 1
+Checkpoint 0 nodes 0 unfinished 0
+Cutoff 10000000000 gap bits 25 rows 0 1 nodes 646 unfinished 0
+Start cutoff 1 checkpoints 1 rows 0 1
+Checkpoint 0 nodes 0 unfinished 0
+Unresolved row 0 fixed 11 31 47 open 13487 50712511 127860223 remaining charge 0 gain 105059972107298930688/87451231563674816111
+Unresolved row 0 fixed 11 31 47 open 373987 528383 27659263 remaining charge 0 gain 6566248256706183168/5465701960389943523
+Unresolved row 0 fixed 11 31 47 open 27011 33816511 191481343 remaining charge 0 gain 210119944214597861376/174902462970425768003
+Cutoff 10000000000 gap bits 27 rows 0 1 nodes 1200 unfinished 3
+Start cutoff 1 checkpoints 1 rows 0 1
+Checkpoint 0 nodes 0 unfinished 0
+Unresolved row 0 fixed 11 23 47 open 6007 9007087 12627401 remaining charge 0 gain 820781032088272896/683212749041058209
+Unresolved row 0 fixed 11 31 47 open 13487 50712511 127860223 remaining charge 0 gain 105059972107298930688/87451231563674816111
+Unresolved row 0 fixed 11 31 47 open 373987 528383 27659263 remaining charge 0 gain 6566248256706183168/5465701960389943523
+Unresolved row 0 fixed 11 31 47 open 27011 33816511 191481343 remaining charge 0 gain 210119944214597861376/174902462970425768003
+Unresolved row 0 fixed 11 31 47 open 27011 373987 33816511 remaining charge 0 gain 410390516044136448/341606374773131927
+Cutoff 1073741824 gap bits 27 rows 0 1 nodes 1199 unfinished 5
+Start cutoff 1073741824 checkpoints 4 rows 0 4
+Checkpoint 0 nodes 0 unfinished 0
+Cutoff 3000000000000000000 gap bits 82 rows 0 4 nodes 7 unfinished 0

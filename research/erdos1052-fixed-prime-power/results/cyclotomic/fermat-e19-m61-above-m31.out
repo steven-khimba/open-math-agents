@@ -1,0 +1,6 @@
+Start cutoff 4000 checkpoints 3261 rows 0 3261
+Checkpoint 0 nodes 0 unfinished 0
+Checkpoint 1000 nodes 259668 unfinished 0
+Checkpoint 2000 nodes 332160 unfinished 0
+Checkpoint 3000 nodes 571961 unfinished 0
+Cutoff 3000000000000000000 gap bits 120 rows 0 3261 nodes 591380 unfinished 0

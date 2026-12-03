@@ -1,0 +1,5 @@
+factor 1: excluded 11,009 pairs by depth 25, width 15; first≤103, second≤70859, shadow depth≤10.
+factor 7: excluded 25,309 pairs by depth 23, width 10; first≤175, second≤51841, shadow depth≤7.
+factor 11: excluded 16,613 pairs by depth 26, width 9; first≤232, second≤13455, shadow depth≤7.
+factor 13: excluded 34,825 pairs by depth 24, width 13; first≤278, second≤131221, shadow depth≤10.
+factor 17: excluded 35,448 pairs by depth 22, width 13; first≤470, second≤66396, shadow depth≤11.

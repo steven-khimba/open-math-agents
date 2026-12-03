@@ -1,0 +1,14 @@
+regular packet 1 0 106 0
+regular packet 1 1 212 0
+regular packet 1 1 171 0
+regular packet 4 4 40 0
+regular packet 4 3 39 0
+26: a=2*ell, binary 7/19, core supplier 11; either core 31 without 43/109 or core 43 without 31
+regular packet 7 7 40 0
+regular packet 7 6 40 0
+regular packet 13 13 40 0
+regular packet 13 12 40 0
+regular packet 16 16 40 0
+regular packet 16 15 40 0
+No (13,13) pair; in (10,16), 7 belongs to the charge-10 packet
+core 31: adjusted pair (10,16), binary 127/199, compatible unions [138, 130]

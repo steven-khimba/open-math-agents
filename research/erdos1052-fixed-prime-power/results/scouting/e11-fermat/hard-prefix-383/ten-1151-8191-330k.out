@@ -1,0 +1,17 @@
+524287 786431 0 proved nodes=38682 splits=0 max_bits=54
+524287 2147483647 2 incomplete: node limit nodes=330001 splits=0 max_bits=62
+524287 51539607551 0 proved nodes=28535 splits=0 max_bits=49
+524287 824633720831 0 proved nodes=28529 splits=0 max_bits=54
+524287 26388279066623 0 proved nodes=28452 splits=0 max_bits=55
+524287 108086391056891903 0 proved nodes=28426 splits=0 max_bits=48
+524287 2305843009213693951 2 incomplete: node limit nodes=330001 splits=0 max_bits=56
+524287 55340232221128654847 0 proved nodes=28427 splits=0 max_bits=48
+131071 524287 2 incomplete: node limit nodes=330001 splits=0 max_bits=64
+131071 786431 0 proved nodes=43698 splits=0 max_bits=54
+131071 2147483647 2 incomplete: node limit nodes=330001 splits=0 max_bits=64
+131071 51539607551 0 proved nodes=26802 splits=0 max_bits=46
+131071 824633720831 0 proved nodes=26586 splits=0 max_bits=46
+131071 26388279066623 0 proved nodes=26620 splits=0 max_bits=51
+131071 108086391056891903 0 proved nodes=26594 splits=0 max_bits=47
+131071 2305843009213693951 2 incomplete: node limit nodes=330001 splits=0 max_bits=57
+131071 55340232221128654847 0 proved nodes=26599 splits=0 max_bits=47

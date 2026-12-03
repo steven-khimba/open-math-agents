@@ -1,0 +1,8 @@
+core 19 cutoff 2097152 vertices 2915
+charge capacity 6 nodes 3751 prefixes 2010
+charge capacity 7 nodes 14687 prefixes 7699
+F prefixes supporting a disjoint pair 1798
+Q prefixes supporting a disjoint pair 1265
+F continued 1798 nodes 7374 kept 8 capped 0
+Q continued 1265 nodes 4323 kept 4 capped 0
+comparisons 32 least common primes [(17, 16), (127, 2), (383, 14)] disjoint pairs 0

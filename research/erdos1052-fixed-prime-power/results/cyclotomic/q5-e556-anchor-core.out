@@ -1,0 +1,4 @@
+charge, mode, mandatory leaves, forbidden labels, cut states, cuts, tail states, completions
+18 positive [19, 31] [7, 79] 32309 2091 131296 0
+20 positive [7, 19, 31] [79] 24165 861 45628 0
+20 core 3 [3] [7, 19, 79] 76835 7153 750672 0

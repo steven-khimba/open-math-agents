@@ -1,0 +1,11 @@
+--- menu.cpp
++++ menu.cpp
+@@ -58,7 +58,7 @@
+     return reserve;
+ }
+ bool largeFifthAllowed = false;
+-const Integer fermatChargeCeiling = Integer(1) << 71;
++const Integer fermatChargeCeiling = Integer(1) << 64;
+ const Integer fermatForkCeiling = Integer(1) << 64;
+ 
+ Integer ceilDivision(const Integer &a, const Integer &b) {

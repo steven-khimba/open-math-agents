@@ -1,0 +1,4 @@
+0 0 proved nodes=605211 splits=13618 max_bits=65
+2 0 proved nodes=985608 splits=13618 max_bits=66
+4 2 incomplete: node limit nodes=1250001 splits=11557 max_bits=69
+6 0 proved nodes=805010 splits=13618 max_bits=64

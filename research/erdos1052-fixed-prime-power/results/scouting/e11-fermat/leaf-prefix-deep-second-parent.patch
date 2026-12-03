@@ -1,0 +1,47 @@
+--- leaf-prefix-deep-check.cpp
++++ leaf-prefix-deep-second-parent-check.cpp
+@@ -83,6 +83,15 @@
+     return result;
+ }
+ 
++Integer neutralPathCap(Integer bound, const Integer &p) {
++    // Any other ordinary child is at least 11; 5 already has supplier 19.
++    Integer first = 2 * p - 1;
++    const Integer mixed = 22 * p - 1;
++    while (first < mixed && !possiblePrime(first)) first = 2 * first + 1;
++    bound += ceilDivision(bound, p);
++    return capChain(bound, std::min(first, mixed));
++}
++
+ // A parent below 16L of an open label r>=11 cannot include a future ordinary child.
+ void parentPathSubsets(const std::vector<Integer> &slots, const Integer &cutoff,
+                        const Integer &horizon, const Integer &odd, unsigned offset,
+@@ -159,7 +168,12 @@
+     const Integer horizon = 16*cutoff;
+     unsigned n = 1u << slots.size();
+     std::vector<Integer> earliest(n);
+-    for (unsigned i = 0; i < slots.size(); ++i) earliest[1u<<i] = nextable(slots[i], horizon);
++    std::vector<Integer> large;
++    large.reserve(slots.size());
++    for (unsigned i = 0; i < slots.size(); ++i) {
++        large.push_back(nextable(slots[i], horizon));
++        earliest[1u << i] = large.back();
++    }
+     Integer odd = 1;
+     for (unsigned j = 0; j <= qslots && 2*odd-1 < horizon; ++j) {
+         firstParentGroups(slots, cutoff, horizon, odd, 0, 0, earliest);
+@@ -174,7 +188,13 @@
+     for (unsigned mask = 1; mask < n; ++mask) {
+         for (auto group : byLeast[__builtin_ctz(mask)]) {
+             if ((group & mask) != group) continue;
+-            Integer total = capChain(dp[mask ^ group], earliest[group]);
++            Integer total = earliest[group] < horizon && qslots == 0
++                ? neutralPathCap(dp[mask ^ group], earliest[group])
++                : capChain(dp[mask ^ group], earliest[group]);
++            if ((group & (group - 1)) == 0 && earliest[group] < horizon && qslots == 0) {
++                Integer fallback = capChain(dp[mask ^ group], large[__builtin_ctz(group)]);
++                if (total < fallback) total = fallback;
++            }
+             if (dp[mask] < total) dp[mask] = total;
+         }
+     }

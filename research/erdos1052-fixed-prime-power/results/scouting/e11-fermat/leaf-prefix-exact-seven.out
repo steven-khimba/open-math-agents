@@ -1,0 +1,29 @@
+23 31 47 71 127 49 0 proved nodes=46026 splits=0 max_bits=49
+23 31 47 127 191 55 0 proved nodes=129569 splits=0 max_bits=48
+23 31 47 127 383 60 2 incomplete: node limit nodes=400001 splits=0 max_bits=57
+23 31 47 127 1151 55 0 proved nodes=22411 splits=0 max_bits=43
+23 31 47 127 6143 55 0 proved nodes=234229 splits=0 max_bits=52
+23 31 47 127 8191 60 2 incomplete: node limit nodes=400001 splits=0 max_bits=55
+23 31 47 127 131071 60 2 incomplete: node limit nodes=400001 splits=0 max_bits=53
+23 31 47 127 524287 60 2 incomplete: node limit nodes=400001 splits=0 max_bits=53
+23 31 47 191 383 55 0 proved nodes=73534 splits=0 max_bits=45
+23 31 47 191 6143 55 0 proved nodes=10237 splits=0 max_bits=39
+23 31 47 191 8191 55 0 proved nodes=152605 splits=0 max_bits=46
+23 31 47 383 1151 55 0 proved nodes=6099 splits=0 max_bits=44
+23 31 47 383 6143 55 0 proved nodes=89554 splits=0 max_bits=47
+23 31 47 383 8191 60 2 incomplete: node limit nodes=400001 splits=0 max_bits=53
+23 31 47 383 131071 60 2 incomplete: node limit nodes=400001 splits=0 max_bits=56
+23 31 47 383 524287 60 2 incomplete: node limit nodes=400001 splits=0 max_bits=54
+23 31 71 127 191 55 0 proved nodes=12428 splits=0 max_bits=42
+23 31 71 127 383 55 0 proved nodes=78132 splits=0 max_bits=45
+23 31 71 127 6143 55 0 proved nodes=19919 splits=0 max_bits=43
+23 31 71 127 8191 55 0 proved nodes=228567 splits=0 max_bits=47
+23 31 71 127 131071 55 0 proved nodes=85811 splits=0 max_bits=47
+23 31 127 8191 73727 55 0 proved nodes=28013 splits=0 max_bits=43
+23 31 127 8191 131071 60 2 incomplete: node limit nodes=400001 splits=0 max_bits=58
+23 31 127 8191 524287 60 2 incomplete: node limit nodes=400001 splits=0 max_bits=65
+23 31 127 8191 2147483647 60 2 incomplete: node limit nodes=400001 splits=0 max_bits=52
+31 47 127 383 1151 55 0 proved nodes=2593 splits=0 max_bits=41
+31 47 127 383 6143 55 0 proved nodes=30208 splits=0 max_bits=47
+31 47 127 383 8191 55 0 proved nodes=303792 splits=0 max_bits=52
+31 47 127 383 131071 55 0 proved nodes=100021 splits=0 max_bits=51

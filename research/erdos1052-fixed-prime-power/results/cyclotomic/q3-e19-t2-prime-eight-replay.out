@@ -1,0 +1,13 @@
+First four         Input   Group coverage    Closed groups    Closed nodes
+47,53,71,383       wider   [0,108)                    108          100333
+47,53,107,127      wider   except 5                   231         3314374
+47,53,107,127      tight   5                            1         4570780
+47,53,71,107       tight   except 75,288              779         2064564
+47,53,71,107       tight   75                           1          511055
+47,53,71,107       tight   288                          1          766678
+47,53,71,191       tight   except 48,79,83           1118         2887940
+47,53,71,191       tight   48                           1          724225
+47,53,71,191       tight   79                           1         1610876
+47,53,71,191       tight   83                           1          361318
+All displayed rows closed with zero gain-window hits.
+Completed tight classes: 16197 tuples, 16912143 successful nodes.

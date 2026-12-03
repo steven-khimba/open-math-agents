@@ -1,0 +1,8 @@
+Four-leaf menu ((47, 53, 71, 107), (47, 53, 71, 127), (47, 53, 71, 191))
+Projected leaf menu [4, 9, 10, 11, 111]
+Projected leaf menu [5, 10, 13, 21, 127, 1145]
+Projected leaf menu [5, 13, 20, 28, 139, 1162, 6817]
+Projected leaf menu [6, 15, 23, 39, 159, 1178, 6826, 66276]
+Exhausted (47, 53, 107, 127, 383, 1151, 6143, 8191) 130 nodes, 0 window hits
+Eight-leaf projection 47882 tuples across 5034 first-seven prefixes
+Counts by first four {(47, 53, 71, 107): 6086, (47, 53, 71, 127): 29283, (47, 53, 71, 191): 9781, (47, 53, 71, 383): 619, (47, 53, 107, 127): 2113}

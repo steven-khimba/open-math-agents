@@ -1,0 +1,30 @@
+--- eight-charge-deletion-capped.cpp
++++ eight-required-charge-floor.cpp
+@@ -549,8 +549,16 @@
+         firstAdmissible = std::max(firstAdmissible, std::min(prescribed[leafCount - 2], nonMandatoryFirst));
+     }
+     if (firstAdmissible > cutoff) cutoff = firstAdmissible;
+-    if (chargedNonleafCeiling && selectedPositiveNonleaves < 2 && cutoff >= chargedNonleafCeiling)
+-        return true;
++    if (chargedNonleafCeiling && selectedPositiveNonleaves < 2) {
++        if (cutoff >= chargedNonleafCeiling) return true;
++        Integer mandatoryGain = lo;
++        for (size_t i = leafCount-2; i < prescribed.size(); ++i)
++            mandatoryGain += mandatoryGain / prescribed[i];
++        const Integer maxChargedPrime = chargedNonleafCeiling - 1;
++        for (unsigned i = selectedPositiveNonleaves; i < 2; ++i)
++            mandatoryGain += mandatoryGain / maxChargedPrime;
++        if (mandatoryGain >= twiceScale) return true;
++    }
+     if (deletionGapNumerator && selectedPositiveNonleaves < 2) {
+         const auto &first = selectedPositiveNonleaves ? firstPositiveLabel : cutoff;
+         if (!chargeDeletionAllows(first, cutoff)) return true;
+@@ -596,7 +604,7 @@
+         if (budgetMatchingBound(leaves, slots, cutoff, nonleafBudget, screen) <= nodeThreshold) return true;
+     }
+     if (cutoff > maxSearch) throw std::runtime_error("search value limit");
+-    Integer end = 2 * cutoff;
++    Integer end = (forcedFermat && leafCount >= 2 + prescribed.size() ? 4 : 2) * cutoff;
+     bool reachesLastEvent = false;
+     if (forcedFermat) {
+         Integer last = maxSearch + 1;

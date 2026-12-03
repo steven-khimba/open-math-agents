@@ -1,0 +1,12 @@
+sign -1, valuation 153, t bound 426496119976003, residue 21 mod 1112, exact square checks 389964, none square
+sign -1, valuation 154, t bound 1525878906250, residue 757 mod 1112, exact square checks 1349, none square
+sign -1, valuation 155, t bound 5459150335, residue 653 mod 1112, exact square checks 6, none square
+sign -1, valuation 156, t bound 19531250, residue 293 mod 1112, exact square checks 0, none square
+sign -1, valuation 157, t bound 69877, residue 501 mod 1112, exact square checks 0, none square
+sign -1, valuation 158, t bound 250, residue 109 mod 1112, exact square checks 0, none square
+sign 1, valuation 153, t bound 426496119976003, residue 553 mod 1112, exact square checks 390300, none square
+sign 1, valuation 154, t bound 1525878906249, residue 289 mod 1112, exact square checks 1455, none square
+sign 1, valuation 155, t bound 5459150335, residue 145 mod 1112, exact square checks 2, none square
+sign 1, valuation 156, t bound 19531249, residue 673 mod 1112, exact square checks 0, none square
+sign 1, valuation 157, t bound 69877, residue 961 mod 1112, exact square checks 0, none square
+sign 1, valuation 158, t bound 249, residue 1017 mod 1112, exact square checks 0, none square

@@ -1,0 +1,3 @@
+Leaf root charges (138, 276, 414, 552) all coprime to the primitive factor
+Neutral leaf exponents [3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127, 521, 607, 1279]
+Coprimality checks by shape {'pair': 118469, 'chain root charge': 7011, 'chain middle charge': 13919, 'chain leaf charge': 272115, 'fork root charge': 124, 'fork leaf charge': 13926}

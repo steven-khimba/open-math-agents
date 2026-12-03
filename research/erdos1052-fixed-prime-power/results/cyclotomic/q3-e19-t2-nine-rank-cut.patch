@@ -1,0 +1,59 @@
+--- count.cpp
++++ count.cpp
+@@ -17,7 +17,7 @@
+ struct Move {Z p; unsigned charge; unsigned mask;};
+ const R target(9034497,8388608);
+ R lane=target;
+-R low=lane-R(1,Z(1)<<126);
++R low=lane-R(1,Z(1)<<COUNT_BITS);
+ const std::set<Z> core{5,7,11,13,17,23,31,131,389,2851,101917};
+ std::set<Z> forbidden;
+ std::unordered_map<unsigned long,bool> small_primes;
+@@ -176,7 +176,7 @@
+ }
+ #endif
+ 
+-void visit(const std::vector<Z>& active,const Z& last,unsigned budget,const R& gain,const Z& leaf) {
++void visit(const std::vector<Z>& active,const Z& last,unsigned budget,const R& gain,const Z& leaf,unsigned remaining=MAX_NONLEAVES) {
+     if(++nodes>max_nodes)throw std::runtime_error("cap");
+     if(gain>=lane)return;
+     if(gain>=low) {
+@@ -186,7 +186,10 @@
+         throw std::runtime_error(message.str());
+     }
+     const bool missing=leaf==0;
+-    const Z top=floor(1+2*static_cast<unsigned>(active.size()+missing)*lane/(low-gain));
++    if(!remaining && !missing)return;
++    const Z path_top=floor(1+2*static_cast<unsigned>(active.size()+missing)*lane/(low-gain));
++    const Z count_top=floor((remaining+missing)*lane/(low-gain));
++    const Z top=std::min(path_top,count_top);
+     const Z first=std::max(Z(last+1),Z(floor(gain/(lane-gain))+1));
+     if(top<first)return;
+     R leaf_cap=1;
+@@ -211,7 +214,7 @@
+     const Z largest_factor=(top+1)/2;
+     const Z too_large=largest_factor+1;
+     products[0]=1;
+-    for(unsigned mask=1;mask<masks;++mask) {
++    for(unsigned mask=1;remaining && mask<masks;++mask) {
+         const unsigned lsb=mask&-mask;
+         const unsigned i=__builtin_ctz(lsb);
+         const auto& previous=products[mask^lsb];
+@@ -264,7 +267,7 @@
+             auto next=active;
+             next.push_back(option->p);
+             std::sort(next.begin(),next.end());
+-            visit(next,option->p,budget-option->charge,gain*ratio(option->p+1,option->p),option->p);
++            visit(next,option->p,budget-option->charge,gain*ratio(option->p+1,option->p),option->p,remaining);
+         }
+     }
+     std::sort(moves.begin(),moves.end(),[](auto& a,auto& b){return a.p<b.p;});
+@@ -307,7 +310,7 @@
+         for(unsigned i=0;i<active.size();++i) if(!(move.mask&(1U<<i)))next.push_back(active[i]);
+         next.push_back(move.p);
+         std::sort(next.begin(),next.end());
+-        visit(next,move.p,budget-move.charge,gain*ratio(move.p+1,move.p),leaf);
++        visit(next,move.p,budget-move.charge,gain*ratio(move.p+1,move.p),leaf,remaining-1);
+     }
+ }
+ int main(int argc,char** argv) {

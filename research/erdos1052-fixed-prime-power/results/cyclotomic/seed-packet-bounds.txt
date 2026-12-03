@@ -1,0 +1,421 @@
+Cyclotomic restrictions on the exponent in Erdős 1052 H2
+
+Let q be an odd prime, e positive, and a ≥ 5. Suppose a finite set S of
+distinct odd primes, excluding q, satisfies
+
+  (2^a+1)(q^e+1) ∏_{p∈S}(p+1) = 2^(a+1) q^e ∏_{p∈S}p.
+
+Write a = 2^t m with m odd. Let τ count positive divisors, ω count
+distinct prime factors, and Ω count prime factors with multiplicity.
+
+The bounds below apply to every such witness.
+
+  1. 2^ω(m) ≤ e+2.
+  2. If a is odd, τ(a) ≤ e+2 and Ω(a) ≤ e. If q=3, Ω(a) ≤ e−1.
+  3. If a is even and m=∏ℓ_i^h_i, then τ(m)−∏h_i ≤ e+1,
+     or ≤ e when x=2^(2^t)>q^e. For m with at least two distinct
+     prime factors this gives Ω(m)≤e, or Ω(m)≤e−1 when x>q^e.
+  4. For each fixed t≥1, all prime exponents of m are bounded in
+     terms of e and t, even if m is a prime power. Explicit constants
+     are given below.
+  5. For all t, v₃(a) ≤ e+1. If t≥2, v₃(a) ≤ e.
+  6. If t is odd, Ω(m) ≤ 2(e+1). If t≥3 is odd, Ω(m) ≤ 2e.
+
+These are restrictions on exponent shapes. They leave the sizes of
+the prime factors of m, and in general t itself, unbounded.
+
+Factor the binary seed
+
+Put x=2^(2^t), and for each d dividing m set F_d=Φ_(2d)(x). The standard
+factorization of x^m+1, for m odd, gives ∏_{d|m}F_d=2^a+1.
+
+Every p∈S has exactly one supply on the left of the original balance:
+one F_d, the core factor q^e+1, or one shift r+1. In the last case
+r≥2p−1>p. Repeatedly following the unique supplier therefore reaches
+one of the seed factors or the core factor. This partitions S into
+S_d, one set for each F_d, and S_C for the core. All ordinary divisors
+of p+1 lie in p's own set. Unique supply gives
+
+  F_d ∏_{p∈S_d}(p+1) = 2^B_d q^J_d ∏_{p∈S_d}p,
+
+with a similar identity for the core. The nonnegative integers J_d
+sum to at most e. Call a factor uncharged if J_d=0. Write
+ρ_d=∏_{p∈S_d}(1+1/p). The original balance implies
+
+  (1+2^-a)(1+q^-e) ρ_C ∏_{d|m}ρ_d = 2.
+
+Thus ∏ρ_d<2 and each ρ_d≥1. For an uncharged factor, an additional
+fact is that every ordinary shift in its set has all its odd factors
+inside that set, since none can be q.
+
+Compare F_d to its dyadic leading term
+
+Let r=rad(d), A=2^t d/r, and u=2^-A ≤1/2. Möbius inversion of the
+cyclotomic product gives
+
+  U=F_d/x^φ(d) = ∏_{s|r}(1+u^s)^μ(r/s).
+
+Choose W=U when ω(d) is even and W=1/U when ω(d) is odd. Its leading
+factor is 1+u. Its other numerator factors have even positive support
+size, while the denominator factors have odd support size.
+
+For any nonnegative y_i with sum less than one,
+∏(1+y_i) ≤ 1/(1−∑y_i), by ∏(1−y_i)≥1−∑y_i. Therefore
+
+  W ≥ (1+u)(1−u³/(1−u²)) = 1+u−u³/(1−u) > 1.
+
+The inequality uses that nonleading exponents are odd and at least 3.
+It is strict in the lower bound above 1 since u≤1/2.
+
+Also W≤1+u. If the numerator has a nonleading factor, write p for the
+smallest prime dividing r. All nonleading numerator exponents are at
+least 5p, while there is a denominator factor 1+u^p. Their numerator
+product is at most (1−u^(5p)/(1−u))^-1 ≤ 1+u^p. The last inequality
+follows from 2u^(5p) ≤ u^p/(1+u^p) for u≤1/2 and p≥3. If there are
+no nonleading numerator factors the upper bound is immediate.
+
+An uncharged even-support factor has ρ_d=2^B_d/F_d and F_d strictly
+above the dyadic x^φ(d). Hence ρ_d≥2/(1+u). For odd a this is ≥4/3,
+so at most two such factors can be uncharged. For even a it is ≥8/5,
+so at most one can be uncharged. In either case it must be charged
+if 2^A>q^e, since (1+q^-e)ρ_d would otherwise exceed 2.
+
+An uncharged odd-support factor has F_d below, but more than half of,
+x^φ(d). Since 1≤ρ_d<2, the only possible power of two in F_dρ_d is
+x^φ(d), so ρ_d=W≤1+u. The lower bound on W just proved is strict
+when A=1 and needed at 5/4, because only finitely many denominator
+exponents occur.
+
+Bound the uncharged odd-support factors
+
+Every p∈S_d has 1+1/p≤ρ_d≤1+u, so p≥2^A, and since p is odd,
+p>2^A. Each ordinary prime belongs to an increasing supplier chain
+from a prime with no ordinary children. In an uncharged factor this
+starter is a Mersenne prime. The next prime in a chain is ≥2p−1.
+Consequently the product along a chain starting at r is at most
+(r+1)/(r−1), by comparing to r_i=(r−1)2^i+1 and telescoping.
+Counting a shared segment more than once only increases the bound.
+Hence 1−1/ρ_d is at most the sum of 2/(r−1) over those starters.
+
+A Mersenne prime r=2^k−1 has prime exponent k. For k≥5,
+2/(r−1) ≤ (9/4)2^-k. If A is odd and at least 3, the first possible
+k is A+2. The sum over these odd k is at most 3u/4.
+But the lower bound on W gives
+
+  1−1/ρ_d ≥ [u−u³/(1−u)]/(1+u) ≥ (55/63)u        (u≤1/8).
+
+Thus no such factor can be uncharged.
+
+If A is even, A≥2. Unless 2^(A+1)−1 occurs in S_d, the first possible
+odd k is A+3, giving a sum at most 3u/8. The same lower bound gives
+1−1/ρ_d ≥ (11/15)u for u≤1/4. Thus a neutral odd-support factor at
+even A requires the specific Mersenne prime 2^(A+1)−1. It follows
+that A+1 must be prime, and only one factor at that A can be neutral.
+
+For A=1 with a odd, the prime 3 is unavailable in every odd-support
+factor. It either belongs to the d=1 factor (F_1=3) or is q. Without
+the Mersenne starter 7, all starters have k≥5, and the sum over their
+odd exponents is at most 3/32. This contradicts ρ_d>5/4. Therefore
+a neutral odd-support factor at A=1 requires 7. Only one such factor
+is possible. Together with two uncharged even-support factors it
+would give product strictly above (5/4)(4/3)^2>2. An odd a therefore
+has at most two uncharged factors in total, yielding τ(a)≤e+2.
+For even a, the squarefree d all share A=2^t, so among them at most
+one odd-support and one even-support factor are uncharged. This
+proves 2^ω(m)≤e+2.
+
+More generally, all values of d/rad(d) divide ∏ℓ_i^(h_i−1), which
+has ∏h_i divisors. Each fixes an A and hence allows at most one
+uncharged odd-support factor. There is at most one uncharged
+even-support factor, or none if x>q^e. Counting the charged factors
+proves the first bounds in item 3. If there are at least two ℓ_i,
+then ∏(1+h_i)−∏h_i includes the empty term 1 and every singleton
+term h_i. Thus the difference is at least 1+Ω(m), as claimed.
+
+Count the prime-power factors
+
+For d=ℓ^j, put Y=2^(2^t ℓ^(j−1)). The cyclotomic factor is
+
+  F_d=(Y^ℓ+1)/(Y+1).
+
+If neutral, its gain is exactly (1+1/Y)/(1+1/Y^ℓ). For odd a and
+j≥2, A=ℓ^(j−1) is odd and ≥3, which is already impossible.
+For odd a and j=1, ℓ=3 gives F_3=3. If q≠3 this duplicates the 3 from
+F_1. If q=3 it contributes a positive charge. For ℓ≥5 the neutral
+gain is at least 16/11. Since 3 is unavailable, the chain product is
+at most (4/3)(16/15)(64/63)(256/255)=1048576/722925<16/11.
+Here the factors 7,31,127 are counted separately and the tail log
+mass for odd Mersenne exponents k≥11 is at most 1/256
+(also valid when summing all integers k≥11). Therefore every
+prime-power factor for odd a charges, proving Ω(a)≤e. If q=3, F_1
+itself charges, proving Ω(a)≤e−1.
+
+For t fixed and positive, take a prime s dividing 2^t+1. If ℓ≠s,
+then each j>1 with j≡1 mod (s−1) makes 2^t ℓ^(j−1)+1 composite,
+by Fermat's little theorem. Such a factor cannot be neutral. Thus
+h=v_ℓ(m) satisfies h≤(e+1)(s−1). For ℓ=s choose a prime s' dividing
+2^t s+1. It differs from s. Each j>2 with j≡2 mod (s'−1) makes
+2^t s^(j−1)+1 composite, giving h≤1+(e+1)(s'−1). This proves item 4.
+
+For ℓ=3 and even A≥4, if neutral, every
+vertex is >Y, and the minimum is Mersenne ≥2Y−1. The factor
+F=Y²−Y+1 is less than (2Y−1)², so it is itself a prime in the set.
+Writing p_i=1+2^i(Y−1), this forces the entire descending chain
+p_A=F,p_(A−1),…,p_1, each by the same squared lower bound and
+p_(i+1)+1=2p_i. Let A=u*d where u is a power of 2 and d is odd.
+If 3 divides A, then d≥3, so i=2u−1 lies in [1,A].
+Modulo N=2^u+1, 2^A=−1 and 2^(i+1)=1, so N divides p_i.
+Also 1<N<p_i, contradicting primality. If 3 does not divide A,
+then A=2^t. At A=4 the chain contains p_3=121. For odd t≥3,
+3 divides A+1, so 7 properly divides p_1=2^(A+1)−1. For even t≥4,
+A≡4 mod 12, so 2^A≡3 mod 13 and 13 properly divides p_5.
+Odd A≥3 was already covered.
+Thus the 3-power factors can be neutral only for A=1 or A=2, with
+at most one such exponent j for a given t. If t≥2 there are none.
+This proves item 5.
+
+Finally, when t is odd and ℓ≠3, each odd j yields A≡2 mod 3,
+so A+1 is composite except at A=2. At least ceil(h/2) factors
+for ℓ with multiplicity h are therefore charged, counting A=2
+as a possible exception. The ℓ=3 argument gives the same count
+with this convention. Since at most one neutral factor with A=2
+can occur, ∑_ℓ ceil(v_ℓ(m)/2)≤e+1. If t≥3, then A=2 is
+unavailable and the bound is e. This proves item 6.
+
+Exclusion of odd a for q≥7 and e≥2
+
+For odd a the prime 3 is supplied by F_1=3. Thus
+it is in S, its component is the singleton {3}, and every other
+ordinary prime is 1 mod 3. No shift or core factor can supply 3
+again. In the rest of the forest every increasing ordinary edge
+from p to r has r+1=Mp, where either M=2 or M≥8. Indeed, if M is
+a power of 2 then it has odd exponent by reduction modulo 3.
+Otherwise M is even and contains an odd factor at least 7.
+
+Cover these components by upward chains from leaves as above. A
+Mersenne leaf 7 contributes at most 64/51. If its next vertex is
+13, the one after that is at least 103 because 25 is composite.
+The bound is (8/7)(14/13)(104/102)=64/51. If 13 is absent, any
+next vertex is at least 55, giving the smaller bound (8/7)(56/54).
+A Mersenne leaf 31 similarly contributes at most 256/243, using
+61 and then at least 487 because 121 is composite. If 61 is absent,
+the alternative bound is (32/31)(248/246). A Mersenne leaf 127
+contributes at most (128/127)(1016/1014)=512/507, since 253 is
+composite. The remaining Mersenne leaves contribute at most 256/255
+by the same tail bound as above. Hence the total contribution of
+Mersenne starts other than 3 is at most C=2147483648/1602229005.
+
+Every other leaf is r=2^k q^j−1 for k,j≥1. For each fixed j,
+the congruence r≡1 mod 3 fixes the parity of k. Since
+2/(r−1) ≤ [2q/(q−1)] 2^-k q^-j and the sum of 2^-k over
+one parity is at most 2/3, these chains have aggregate product
+at most (1−D_q)^(-1) where D_q=4q/[3(q−1)²]. Here we sum
+over every potential start, which enlarges the bound independently
+of the q budget.
+
+If q≥17, a=5 is impossible because its seed 33 forces the ordinary
+prime 11 and 11+1 supplies the second 3. For a≥7 the remaining
+normalized product is at most
+  (129/128)(1+1/17²) C / (1−D_17) < 3/2.
+The right side is the required product after removing 3's gain 4/3.
+For q=13 the same test for a≥7 works with D_13−1/12=1/27,
+since the candidate 25 is composite. The a=5 collision still works.
+For q=11, odd j requires even k and even j requires odd k.
+Summing separately, and discarding the composite candidate 175,
+gives the sharper reciprocal-chain excess bound
+  [22/10] [11/(3·120)+2/(3·120)]−2/174 = 3547/52200.
+Even using 33/32 for the seed gain (a=5), the remaining product
+is strictly below 3/2. For q=7 the leaf 7 cannot occur, so replace
+C by C·51/64. With D_7=7/27 the bound at a≥7 is again below 3/2,
+and at a=5 the same collision occurs. This treats every q≥7.
+
+For q=5 and e=2 the odd exponents, if any, are prime. The core
+forces the chain {7,13}, with the core gain giving
+(26/25)(14/13)(8/7)=32/25. Together with 3, the remaining
+gain is at most 75/64. Each prime-power factor F_{l^j} charges
+by the odd-a argument, and 3 cannot divide a because that would
+duplicate the 3 in the seed. For a prime l≥5 dividing a,
+the gain of F_l is 3·5^J·2^(B−l)/(1+2^-l). Charge J=1 would
+give at least (15/8)/(1+1/32)>75/64. Hence each distinct prime
+divisor spends both units. All further prime-power factors are
+charged too, so Ω(a)≤1.
+
+Uniform multiplicity, including unbounded t
+
+For a neutral odd-support factor with A even and Y=2^A≥4,
+every ordinary prime is 1 mod 3. Indeed, 3 is smaller than the
+least possible prime in the factor's forest. A shift that supplies 3
+would contradict closure or charge q. Thus on an upward chain the
+multiplier M in r+1=Mp is 2 or at least 8. This holds for a pure
+power of two by parity modulo 3, and for a mixed multiplier since
+every extra odd factor is at least 7.
+
+First, there is no neutral odd-support factor with A≡6 mod 10.
+Its required Mersenne start r=2Y−1 cannot have first parent 4Y−3,
+which is divisible by 11 since 2^A≡9 mod 11 and Y≥64. Its chain
+has reciprocal sum at most 1/(2Y−1)+1/(8Y−5), using geometric
+growth of p−1 starting at the next possible vertex 8r−1.
+Other Mersenne starts have exponents k≥A+3, odd, and their chain
+reciprocal sums total at most
+  [1/(3Y)]/[1−1/(4Y)],
+by summing 2/(2^k−2). After multiplying by Y, the total bound
+is at most 64/127+64/507+256/765 <31/32. The product gain minus 1
+is therefore at most ((31/32)u)/(1−(31/32)u)<(63/64)u for u=1/Y.
+But W−1≥u−u³/(1−u)>(63/64)u. This is a contradiction.
+
+There is also no neutral odd-support factor with A=4. Its two
+possible Mersenne exponents below 13 are 5 and 7 (the exponent 11
+gives 2047=23·89). The 31 chain encounters 61 or jumps to at least
+247. After 61, the first possibility 121 is composite, so it
+encounters 487 or jumps to at least 1951. After 487, the first
+possibility 973=7·139 is composite, so it jumps to at least 3895.
+All mixed multipliers in this forest are at least 62, since all its
+ordinary primes are at least 31, so they respect these lower bounds.
+The chain product is at most
+  (32/31)(62/61)(488/487)(3896/3894)=2048/1947.
+Skipping either displayed vertex gives a smaller product by the
+same tail bound. For 127 the first two pure possibilities 253 and
+1015 are composite. Its next prime is at least 4063, giving
+  (128/127)(4064/4062)=2048/2031.
+For the remaining Mersenne starts, the sum of chain reciprocal
+sums is at most 8/(3·8190), giving product at most 12285/12281.
+The product of these three bounds is strictly less than the required
+(17/16)(1−(1/16)^3/(1−(1/16)^2))=256/241.
+
+Finally, an A=2 prime-power factor with ℓ≥5 is charged. Its gain
+would otherwise be at least (5/4)/(1+4^-5)=1280/1025 and at most
+5/4. The Mersenne start 7 is mandatory. With no 13 its first
+parent is at least 97, since 55 is composite and a mixed multiplier
+is at least 14. Even allowing 31, 127 and all later Mersenne starts,
+the gain is then below 1280/1025, by the product of
+  (8/7)(98/96), 256/243, 512/507, and 12285/12281.
+The latter three use the chain and geometric bounds above.
+If 13 is present, 31 is forbidden since (16/13)(32/31)>5/4.
+If the chain omits 103, its next vertex after 13 is at least 493:
+the next pure candidate 415 is composite, and an extra ordinary
+factor is at least 19 (7 is already supplied by 13).
+Even with 127 and all higher starts the bound
+  (16/13)(494/492)(512/507)(12285/12281)
+is below 1280/1025. Thus 103 is present, and now 127 is forbidden
+since (16/13)(104/103)(128/127)>5/4. The next vertex after 103
+is at least 823 since 205 is composite. Allowing all higher starts
+still gives at most (16/13)(104/103)(824/822)(12285/12281),
+again strictly below 1280/1025.
+
+Consequently Ω(m)≤2e for every even a. By item 3 it suffices to
+consider m=ℓ^h. For even t and ℓ≠5, odd j gives
+A=2^t ℓ^(j−1)≡±1 mod 5. The +1 case gives A≡6 mod 10,
+and the −1 case makes A+1 composite except at A=4, which was
+just ruled out. For ℓ=5 and even t, the same reasoning applies
+at j=1, and all even j give a composite A+1 divisible by 3.
+For odd t and ℓ≠3, every odd j is charged by the proof of item 6,
+including the former A=2 exception. For ℓ=3, item 5 gives
+h≤e+1≤2e. Thus the bound holds, independent of t.
+
+Charges when t grows
+
+For t≥2, every squarefree odd-support factor is charged, since
+its A=2^t. If t is odd, A+1 is composite by the mod-3 test.
+If t is even, A≡±1 mod 5 and the preceding tests apply. If also
+x>q^e, all even-support factors are charged. Consequently
+2^ω(m)≤e in this range. For even t and 5∤m, every factor with
+d/rad(d) a square is charged, since for odd support this gives
+A≡±1 mod 5, and for even support x>q^e already suffices.
+Counting the permissible exponents 0,1,3,5,... at each prime
+gives ∏(1+ceil(h_i/2))≤e. In particular with e=2 and these
+hypotheses, m is 1, an odd prime, or the square of an odd prime.
+
+For q≥7, the exponent t≥2 is pinned to a Fermat factor
+
+Assume t≥3 and either q does not divide X+1 or q≡1 mod 3,
+where X=2^(2^t). Since X+1 is 2 mod 3 and q cannot account for
+this residue under either assumption, X+1 has an ordinary prime
+divisor s≡2 mod 3. Its shift supplies 3 and unique supply makes
+it the only ordinary 2 mod 3 prime. The chain 3,s ends there
+because s is supplied by the seed. The other members of the
+forest can still be covered from their own leaves, stopping
+before s if their paths also reach it.
+
+For t=3 and t=4, X+1 is prime (257 and 65537, respectively),
+so s is at least 257. For t≥5, ord_s(2)=2^(t+1) implies that
+s is at least 65. In all cases a≥8 and s≥65. Along a chain
+from any of the small Mersenne starts in the odd-a proof,
+the multiplier 6 could only yield s, but 6p−1 is not 1 mod 16
+for p in {7,13,31,61,103,127}. The refined 7 cap is
+C_7=(16/13)(104/103)(824/822): if the chain reaches 103, its
+next vertex is at least 823 because 205 is composite. If the
+chain reaches 13 but omits 103, the next vertex is at least
+181, using a multiplier of at least 14 for any mixed step other
+than the excluded multiplier 6. This gives the smaller bound
+(16/13)(182/180). If the chain omits 13, use (8/7)(56/54).
+As 2047 is composite, the Mersenne tail starts at exponent 13.
+The resulting cap is C'=2348810240/1771669341.
+
+Use the same charged-leaf sums as in the odd-a proof. For q≥19
+bound by D_19, and for q=17 split j odd and even to get the
+sharper bound [34/16][17/(3·288)+2/(3·288)]. For 13,11,7 use
+respectively 1/27, 3547/52200, and 7/27. For 7 remove the
+Mersenne contribution C_7 because q is excluded from S.
+With each applicable pair (C',D), the product
+  (4/3)(66/65)(257/256)(1+1/q²)·C'/(1−D)
+is less than 2 (using q=19 throughout the range q≥19).
+This contradicts the normalized equation. Hence for t≥3,
+q divides X+1 and ord_q(2)=2^(t+1).
+
+When t=2, X+1=17 and q=17 is compulsory, since an ordinary
+17 has two factors of 3 in its shift. Consequently every
+witness with q≥7 has t=1 or t≥2 equal to v₂(ord_q(2))−1 with
+ord_q(2) a power of 2. This gives at most two values of t
+for each such q. Moreover for q≡1 mod 3 the same argument
+always applies, so only t=1 is possible.
+
+If q≡2 mod 3, q≥11 and e is odd, no exponent a is admissible.
+The core factor supplies ordinary 3, so 3 is isolated and every
+other ordinary prime is 1 mod 3. Apply the Mersenne and paid-leaf
+bounds from the odd-a argument to the remaining forest. For q=11
+that argument already used the bound 33/32 valid for every a≥5.
+For q=17 use the parity-split paid-leaf bound from the even
+argument. For all q≥23 use D_23 and the 33/32 seed bound.
+Each resulting product after removing the isolated 3 is strictly
+less than 3/2. This excludes every q in the stated class.
+
+For e=2 the odd part is 1 once t is sufficiently large
+
+Assume q≥5, X=2^(2^t)≥q² and 2^(t+1)>q−1. The last condition
+excludes q from the binary seed by the order of 2. If m>1,
+the charge count 2^ω(m)≤2 implies m=l^h. The positive F_1 and
+negative F_l each charge exactly one unit, and the core is neutral.
+
+F_1=X+1 is 2 mod 3 and contains an ordinary prime 2 mod 3.
+Its ordinary shift forces 3 into the F_1 forest, so F_l's forest
+contains only primes 1 mod 3. Let R=q/2^floor(log₂q).
+The gains of F_1 and F_l must both use this normalized dyadic
+multiple of q. Their seed sizes relative to the dyadic leading
+terms lie between 1/(1+1/X) and 1+1/X. As X>2q, a different
+dyadic multiple would give a gain outside [1,2). Hence F_1's
+gain is R/(1+1/X)≥4/3, and F_l's gain is strictly greater than R.
+In particular R>4/3 and q=5 is excluded.
+
+For the F_l forest, at most one non-Mersenne leaf can occur,
+spending the single charge. Its chain is bounded by 1+1/(q−1),
+since the leaf is at least 2q−1. The Mersenne chains are bounded
+in total by B=6679429120/5013362101<4/3. The cap for 7 is 64/51
+as above. For 31 the cap is 2048/1947, using the 31,61,487
+prefix from the A=4 proof. In this forest additional mixed
+multipliers can start at 14, but the omitted-487 branch
+gives a next prime at least 853, which still results in a
+smaller cap. For 127 the first two pure possibilities 253 and
+1015 are composite, so its next prime is at least 14·127−1,
+giving 112/111. Larger Mersenne starts contribute at most
+12285/12281 as above.
+
+For q≥1323 the resulting gain B(1+1/(q−1))<4/3 excludes the
+packet. The exact trial-division census e2-large-t-check.py
+checks all smaller primes with 4/3<R≤B(1+1/(q−1)). The
+candidates are 11,43,683, and the only neutral core forest
+belongs to q=11, with ordinary primes 31 and 61. Remove the
+31 chain from the bound for F_l because ordinary supply is
+unique. The possible q-charged leaf is at least 43 because
+it is 1 mod 3 and its shift is divisible by 22. In this case
+the resulting gain cap is 10250240/7724749<4/3. This yields
+a contradiction in all cases. Therefore m=1 in this range.

@@ -1,0 +1,104 @@
+--- eight-charge-deletion-capped.cpp
++++ eight-fixed-charge.cpp
+@@ -51,6 +51,9 @@
+ Integer firstPositiveLabel;
+ Integer deletionGapNumerator;
+ Integer chargedNonleafCeiling;
++Integer secondChargedFloor;
++std::vector<Integer> requiredInternal;
++Integer requiredFirstCharge;
+ std::vector<unsigned> reachableOptionalCharge;
+ unsigned leafCount = 0;
+ unsigned earlyNonpure = 0;
+@@ -407,7 +410,10 @@
+                             || depth < shapeDepth || shape == requiredChargeShape;
+         if (chargedNonleaf && !selectedPositiveNonleaves && !chargeDeletionAllows(p, p)) break;
+         if (chargedNonleaf && selectedPositiveNonleaves == 1 && !chargeDeletionAllows(firstPositiveLabel, p)) break;
+-        if (allowedRank && allowedShape && std::find(forbidden.begin(), forbidden.end(), p) == forbidden.end()
++        bool allowedChargeLabel = !chargedNonleaf || (selectedPositiveNonleaves == 0
++            ? (!requiredFirstCharge || p == requiredFirstCharge)
++            : p >= secondChargedFloor);
++        if (allowedRank && allowedShape && allowedChargeLabel && std::find(forbidden.begin(), forbidden.end(), p) == forbidden.end()
+             && possiblePrime(p)) {
+             Integer nextLo = lo + lo / p;
+             if (nextLo <= twiceScale) {
+@@ -523,11 +529,19 @@
+     deepest = std::max(deepest, depth);
+     maxBits = std::max(maxBits, (unsigned)mpz_sizeinbase(cutoff.get_mpz_t(), 2));
+     if (lo > twiceScale) return true;
++    Integer earliestMandatory;
++    Integer withInternal = lo;
++    for (const auto &label : requiredInternal) {
++        if (std::binary_search(selected.begin(), selected.end(), label)) continue;
++        if (label < cutoff) return true;
++        if (!earliestMandatory) earliestMandatory = label;
++        withInternal += withInternal / label;
++    }
+     if (hi > nodeThreshold) {
+         Ratio r = exactRho();
+         if (r > 2) return true;
+         if (r > gapThreshold) {
+-            bool complete = !forcedFermat || (qslots == 0 && optionalReserve == 0 && leafCount >= 2 + prescribed.size() && leafCount >= 6 && earlyNonpure);
++            bool complete = !forcedFermat || (qslots == 0 && optionalReserve == 0 && leafCount >= 2 + prescribed.size() && leafCount >= 6 && earlyNonpure && !earliestMandatory);
+             if (complete) {
+                 std::cout << "near gap rho=" << r << " selected=";
+                 for (auto &p : selected) std::cout << p << " ";
+@@ -540,13 +554,18 @@
+     // If even the lower rounded abundance would exceed 2 after multiplication,
+     // a candidate cannot be the least new member of an admissible configuration.
+     Integer firstAdmissible = ceilDivision(lo, twiceScale - lo);
++    Integer withMandatory = withInternal;
+     if (!prescribed.empty() && leafCount - 2 < prescribed.size()) {
+-        Integer withMandatory = lo;
+         for (size_t i = leafCount - 2; i < prescribed.size(); ++i)
+             withMandatory += withMandatory / prescribed[i];
++        const Integer &firstLeaf = prescribed[leafCount - 2];
++        if (!earliestMandatory || firstLeaf < earliestMandatory)
++            earliestMandatory = firstLeaf;
++    }
++    if (earliestMandatory) {
+         if (withMandatory >= twiceScale) return true;
+         Integer nonMandatoryFirst = ceilDivision(withMandatory, twiceScale - withMandatory);
+-        firstAdmissible = std::max(firstAdmissible, std::min(prescribed[leafCount - 2], nonMandatoryFirst));
++        firstAdmissible = std::max(firstAdmissible, std::min(earliestMandatory, nonMandatoryFirst));
+     }
+     if (firstAdmissible > cutoff) cutoff = firstAdmissible;
+     if (chargedNonleafCeiling && selectedPositiveNonleaves < 2 && cutoff >= chargedNonleafCeiling)
+@@ -605,8 +624,8 @@
+             Integer limit = 1 + reciprocal / (nodeThreshold-hi);
+             last = std::min(last, limit);
+         }
+-        if (!prescribed.empty() && leafCount-2 < prescribed.size())
+-            last = std::min(last, prescribed[leafCount-2]);
++        if (earliestMandatory)
++            last = std::min(last, earliestMandatory);
+         if (last < cutoff) return true;
+         if (last <= maxSearch && last + 1 <= 16*cutoff) {
+             end = last + 1;
+@@ -643,6 +662,26 @@
+         requiredChargeShape = std::stoul(shape);
+         if (requiredChargeShape < 1 || requiredChargeShape > 2 || !fixedOptionalCharge || optionalReserve || nonleafPositiveKind != 1)
+             return 2;
++    }
++    if (const char *labels = std::getenv("E11_REQUIRED_CHARGED_SUBTREE")) {
++        if (requiredChargeShape != 2) return 2;
++        std::string list(labels);
++        size_t begin = 0;
++        while (begin < list.size()) {
++            size_t end = list.find(',', begin);
++            Integer label(list.substr(begin, end - begin));
++            if (label < 20 || (!requiredInternal.empty() && label <= requiredInternal.back())) return 2;
++            requiredInternal.push_back(label);
++            if (end == std::string::npos) break;
++            begin = end+1;
++        }
++        if (requiredInternal.empty()) return 2;
++        requiredFirstCharge = requiredInternal.back();
++    }
++    if (const char *bits = std::getenv("E11_SECOND_CHARGED_MIN_BITS")) {
++        const unsigned width = std::stoul(bits);
++        if (!requiredChargeShape || !width || width > 92) return 2;
++        secondChargedFloor = Integer(1) << width;
+     }
+     if (const char *bits = std::getenv("E11_CHARGE_DELETION_BITS")) {
+         const unsigned width = std::stoul(bits);

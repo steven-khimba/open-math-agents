@@ -1,0 +1,100 @@
+--- prescribed.cpp
++++ prescribed.cpp
+@@ -31,6 +31,16 @@
+ bool forcedFermat = false;
+ unsigned leafCount = 0;
+ unsigned earlyNonpure = 0;
++std::vector<Integer> prescribed;
++std::vector<unsigned> prescribedCharges;
++std::vector<Ratio> prescribedCaps;
++
++unsigned outstandingCharge() {
++    unsigned reserve = 0;
++    for (unsigned i = leafCount-2; i < prescribedCharges.size(); ++i)
++        reserve += prescribedCharges[i];
++    return reserve;
++}
+ bool largeFifthAllowed = false;
+ const Integer fermatChargeCeiling = Integer(1) << 95;
+ const Integer fermatForkCeiling = Integer(1) << 64;
+@@ -159,6 +169,7 @@
+                   const Integer &odd, std::vector<bool> &consumed) {
+     Integer p = 2 * odd - 1;
+     if (p >= end) return true;
++    if (!prescribed.empty() && offset && qspend > qslots-outstandingCharge()) return true;
+     if (p < cutoff) {
+         unsigned a = mpz_sizeinbase(Integer(cutoff + 1).get_mpz_t(), 2);
+         unsigned b = mpz_sizeinbase(Integer(p + 1).get_mpz_t(), 2);
+@@ -173,6 +184,9 @@
+             if (leafCount == 2) allowedRank = p == 23 || p == 31;
+             if (leafCount == 3) allowedRank = p == 31 || p == 47 || p == 53 || p == 71;
+             if (leafCount == 4 && !largeFifthAllowed) allowedRank = p <= 191;
++        }
++        if (newLeaf && leafCount-2 < prescribed.size()) {
++            allowedRank = allowedRank && p == prescribed[leafCount-2];
+         }
+         if (allowedRank && std::find(forbidden.begin(), forbidden.end(), p) == forbidden.end()
+             && possiblePrime(p)) {
+@@ -252,9 +266,20 @@
+             || (cutoff > fermatForkCeiling && !earlyNonpure)) return true;
+         if (cutoff >= fermatChargeCeiling && qslots) return true;
+     }
+-    size_t index = std::lower_bound(boundaries.begin(), boundaries.end(), cutoff) - boundaries.begin();
++    Integer leafCutoff = cutoff;
++    unsigned leafBudget = qslots;
++    if (!prescribed.empty() && leafCount-2 < prescribed.size()) {
++        if (cutoff > prescribed[leafCount-2] || outstandingCharge() > qslots) return true;
++        leafBudget -= outstandingCharge();
++        leafCutoff = std::max(cutoff, Integer(prescribed.back()+1));
++    }
++    const size_t index = std::lower_bound(boundaries.begin(), boundaries.end(), leafCutoff) - boundaries.begin();
+     if (index >= tailCaps.size()) throw std::runtime_error("tail cache boundary");
+-    Integer bound = ceilDivision(hi * tailCaps[index][qslots], scale);
++    Integer bound = ceilDivision(hi * tailCaps[index][leafBudget], scale);
++    if (!prescribed.empty()) {
++        for (unsigned i = leafCount-2; i < prescribed.size(); ++i)
++            bound = multiplyUpper(bound, prescribedCaps[i]);
++    }
+     for (const auto &r : slots) bound = capChain(bound, nextable(r, cutoff));
+     if (bound <= nodeThreshold) return true;
+     if (cutoff > maxSearch) throw std::runtime_error("search value limit");
+@@ -303,7 +328,21 @@
+         forbidden = {3, 5, 7, 11, 13, 23, 31, 131, 389, 2851, 101917};
+         initialRatio = Ratio(8388608, 4782969);
+     } else return 2;
+-    if (argc > 7) {
++    if (forcedFermat && argc == 11) {
++        for (int i = 7; i < 11; ++i) {
++            Integer p(argv[i]);
++            if (p <= 19 || (!prescribed.empty() && p <= prescribed.back())) return 2;
++            prescribed.push_back(p);
++            Integer shift = p+1;
++            unsigned charge = 0;
++            while (mpz_divisible_ui_p(shift.get_mpz_t(), 3)) {
++                shift /= 3;
++                ++charge;
++            }
++            prescribedCharges.push_back(charge);
++        }
++    }
++    if (!forcedFermat && argc > 7) {
+         if (e != 11 || argc < 10) return 2;
+         cap3 = std::stoul(argv[7]);
+         initialRatio = Ratio(2 * Integer(argv[9]), Integer(argv[8]));
+@@ -313,7 +352,7 @@
+     std::vector<Integer> initialSlots;
+     Integer initialCutoff = 3;
+     if (forcedFermat) {
+-        if (argc > 7) return 2;
++        if (argc > 7 && prescribed.empty()) return 2;
+         initialRatio *= Ratio(6,5) * Ratio(12,11) * Ratio(20,19);
+         initialRatio.canonicalize();
+         forbidden.insert(forbidden.end(), {5, 11, 19});
+@@ -326,6 +365,7 @@
+     gapThreshold = Ratio(2 * denom - 1, denom);
+     nodeThreshold = twiceScale - (Integer(1) << (precision - gapExponent));
+     setupCandidates();
++    for (const auto &p : prescribed) prescribedCaps.push_back(terminalChainBound(p, 4));
+     try {
+         bool verdict = branch(cap3, initialSlots, initialRatio.get_num() * scale / initialRatio.get_den(),
+                               ceilDivision(initialRatio.get_num() * scale, initialRatio.get_den()), initialCutoff, 0);

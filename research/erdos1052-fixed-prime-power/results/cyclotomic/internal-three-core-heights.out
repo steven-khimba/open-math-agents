@@ -1,0 +1,57 @@
+17 1 5 negative terminal 5
+17 2 41761 repeated ordinary supply 5 (41761, 19, 5) (41761, 157, 79, 5)
+17 3 18913 repeated ordinary supply 7 (18913, 7) (18913, 7)
+17 4 257 negative terminal 257
+17 5 1409 negative terminal 1409
+17 6 769 repeated ordinary supply 3 (769, 5, 3) (769, 11, 3)
+17 7 3329 negative terminal 3329
+17 12 4169729 negative terminal 4169729
+17 13 65537 negative terminal 65537
+257 1 5 negative terminal 5
+257 2 17 negative terminal 17
+257 3 193 repeated ordinary supply 7 (193, 97, 7) (193, 97, 7)
+257 4 97 repeated ordinary supply 7 (97, 7) (97, 7)
+257 5 65537 negative terminal 65537
+257 6 769 forbidden supplier of 3 11 (769, 11)
+257 7 7681 forbidden supplier of 3 23 (7681, 23)
+257 8 25601 negative terminal 25601
+257 9 40961 negative terminal 40961
+257 11 114689 negative terminal 114689
+257 12 319489 forbidden supplier of 3 11 (319489, 43, 11)
+257 13 124665857 negative terminal 124665857
+257 14 163841 negative terminal 163841
+257 15 11272193 negative terminal 11272193
+257 16 786433 forbidden supplier of 3 11 (786433, 11)
+257 17 409993217 negative terminal 409993217
+257 18 26214401 negative terminal 26214401
+257 20 715128833 negative terminal 715128833
+353 1 5 negative terminal 5
+353 3 12738353 negative terminal 12738353
+353 5 193 repeated ordinary supply 7 (193, 97, 7) (193, 97, 7)
+353 7 257 negative terminal 257
+353 8 3081217 repeated ordinary supply 7 (3081217, 7) (3081217, 7)
+353 11 54796289 negative terminal 54796289
+353 14 65537 negative terminal 65537
+401 1 41 negative terminal 41
+401 2 137 negative terminal 137
+401 3 17 negative terminal 17
+401 4 4129 forbidden supplier of 3 59 (4129, 59)
+401 5 2737066433 negative terminal 2737066433
+401 6 257 negative terminal 257
+401 9 15361 forbidden supplier of 3 23 (15361, 7681, 23)
+401 10 61441 repeated ordinary supply 31 (61441, 31) (61441, 991, 31)
+401 11 54878209 forbidden supplier of 3 17 (54878209, 17)
+401 15 65537 negative terminal 65537
+401 18 23068673 negative terminal 23068673
+449 1 100801 repeated ordinary supply 7 (100801, 13, 7) (100801, 3877, 7)
+449 3 17 negative terminal 17
+449 5 1217 negative terminal 1217
+449 6 769 forbidden supplier of 3 11 (769, 11)
+449 7 257 negative terminal 257
+449 9 60054529 forbidden supplier of 3 89 (60054529, 89)
+449 12 188417 negative terminal 188417
+449 13 163841 negative terminal 163841
+449 14 1179649 repeated ordinary supply 5 (1179649, 5) (1179649, 5)
+449 15 65537 negative terminal 65537
+449 17 786433 forbidden supplier of 3 11 (786433, 11)
+56 exact core-height obstructions

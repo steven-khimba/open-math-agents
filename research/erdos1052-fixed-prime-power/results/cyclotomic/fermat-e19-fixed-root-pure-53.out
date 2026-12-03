@@ -1,0 +1,7 @@
+cutoff bits 95 screened starts 203 charge cap 13
+forbidden labels [5, 7, 11, 13, 23, 31, 47, 131, 389, 2851, 101917]
+required roots and charges ((17, 2), (53, 3))
+J  closed  nodes  ray-splits  stack  precision-bits  separation-bits
+4782969/4194304 True 123571 69039 37 53 57
+Excluded ['4782969/4194304'] from 1 targets.
+Closed nodes 123571 common separation bits 57

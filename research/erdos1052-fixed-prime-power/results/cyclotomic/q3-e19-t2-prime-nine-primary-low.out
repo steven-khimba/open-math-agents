@@ -1,0 +1,599 @@
+Group 112 annulus 12 of 21 eventual coverage 21
+Group 113 annulus 8 of 33 eventual coverage 27
+Group 1160 annulus 19 of 33 eventual coverage 32
+Group 1164 annulus 19 of 29 eventual coverage 29
+Group 117 annulus 8 of 29 eventual coverage 24
+Group 122 annulus 13 of 24 eventual coverage 24
+Group 1227 annulus 20 of 29 eventual coverage 29
+Group 132 annulus 12 of 14 eventual coverage 14
+Group 138 annulus 7 of 8 eventual coverage 8
+Group 1669 annulus 28 of 40 eventual coverage 40
+Group 180 annulus 8 of 29 eventual coverage 29
+Group 39 annulus 15 of 22 eventual coverage 22
+Group 68 annulus 14 of 29 eventual coverage 23
+Group 71 annulus 13 of 26 eventual coverage 26
+Group 854 annulus 18 of 26 eventual coverage 26
+Disjoint nonleaf slices 113 18 closed 17 first moves in 9495291 nodes
+Disjoint nonleaf slices 113 24 closed 17 first moves in 9495216 nodes
+Disjoint nonleaf slices 113 28 closed 17 first moves in 9495216 nodes
+Disjoint nonleaf slices 113 3 closed 17 first moves in 56093102 nodes
+Disjoint nonleaf slices 113 4 closed 17 first moves in 3127298 nodes
+Disjoint nonleaf slices 113 8 closed 17 first moves in 9707843 nodes
+Disjoint nonleaf slices 1160 3 closed 12 first moves in 5963565 nodes
+Disjoint nonleaf slices 117 0 closed 17 first moves in 2135350 nodes
+Disjoint nonleaf slices 117 14 closed 17 first moves in 8169848 nodes
+Disjoint nonleaf slices 117 20 closed 17 first moves in 8169864 nodes
+Disjoint nonleaf slices 117 24 closed 17 first moves in 8169864 nodes
+Disjoint nonleaf slices 117 4 closed 17 first moves in 8350188 nodes
+Disjoint nonleaf slices 68 17 closed 17 first moves in 2932808 nodes
+Disjoint nonleaf slices 68 2 closed 17 first moves in 12610803 nodes
+Disjoint nonleaf slices 68 22 closed 17 first moves in 2932804 nodes
+Disjoint nonleaf slices 68 26 closed 17 first moves in 2932804 nodes
+Disjoint nonleaf slices 68 5 closed 17 first moves in 11868839 nodes
+Disjoint nonleaf slices 68 8 closed 17 first moves in 2954845 nodes
+Initial low cap groups 76
+Low range closed groups 2800 of 2800
+Low range closed tuples 16455 of 16455
+Completed proof nodes 295777266
+Input SHA256 b72c4d8ee2b625cc494e5e1b6debe5499439763e2ff7b307f8c75ef2a45252e4
+Completed replay manifest. Numerical runner arguments are encoded in paths; main note specifies caps.
+Whole group rechecks:
+heavy-127-115.out closed 115 leaves 19 nodes 364186
+heavy-127-1169.out closed 1169 leaves 24 nodes 270876
+heavy-127-1179.out closed 1179 leaves 14 nodes 268262
+heavy-127-118.out closed 118 leaves 22 nodes 573482
+heavy-127-1185.out closed 1185 leaves 8 nodes 268262
+heavy-127-1232.out closed 1232 leaves 24 nodes 214734
+heavy-127-1242.out closed 1242 leaves 14 nodes 210865
+heavy-127-1248.out closed 1248 leaves 8 nodes 210865
+heavy-127-125.out closed 125 leaves 18 nodes 328217
+heavy-127-126.out closed 126 leaves 17 nodes 327653
+heavy-127-129.out closed 129 leaves 14 nodes 327454
+heavy-127-1292.out closed 1292 leaves 24 nodes 180811
+heavy-127-1302.out closed 1302 leaves 14 nodes 178982
+heavy-127-1308.out closed 1308 leaves 8 nodes 178982
+heavy-127-131.out closed 131 leaves 12 nodes 327432
+heavy-127-133.out closed 133 leaves 10 nodes 327432
+heavy-127-136.out closed 136 leaves 7 nodes 327432
+heavy-127-139.out closed 139 leaves 5 nodes 327432
+heavy-127-141.out closed 141 leaves 3 nodes 327432
+heavy-127-142.out closed 142 leaves 4 nodes 217142
+heavy-127-1476.out closed 1476 leaves 20 nodes 324899
+heavy-127-157.out closed 157 leaves 20 nodes 362099
+heavy-127-1640.out closed 1640 leaves 26 nodes 316101
+heavy-127-1670.out closed 1670 leaves 28 nodes 215468
+heavy-127-1676.out closed 1676 leaves 33 nodes 620188
+heavy-127-1691.out closed 1691 leaves 18 nodes 601636
+heavy-127-1700.out closed 1700 leaves 9 nodes 601636
+heavy-127-1764.out closed 1764 leaves 28 nodes 204346
+heavy-127-1770.out closed 1770 leaves 33 nodes 585979
+heavy-127-178.out closed 178 leaves 19 nodes 301426
+heavy-127-1785.out closed 1785 leaves 18 nodes 573605
+heavy-127-1794.out closed 1794 leaves 9 nodes 573605
+heavy-127-181.out closed 181 leaves 22 nodes 312813
+heavy-127-185.out closed 185 leaves 24 nodes 755641
+heavy-127-1885.out closed 1885 leaves 18 nodes 201170
+heavy-127-1894.out closed 1894 leaves 9 nodes 201170
+heavy-127-195.out closed 195 leaves 14 nodes 732194
+heavy-127-201.out closed 201 leaves 8 nodes 732194
+heavy-127-2034.out closed 2034 leaves 9 nodes 201280
+heavy-127-241.out closed 241 leaves 22 nodes 248324
+heavy-127-2411.out closed 2411 leaves 33 nodes 278568
+heavy-127-2426.out closed 2426 leaves 18 nodes 272856
+heavy-127-2435.out closed 2435 leaves 9 nodes 272856
+heavy-127-245.out closed 245 leaves 24 nodes 630671
+heavy-127-255.out closed 255 leaves 14 nodes 618796
+heavy-127-261.out closed 261 leaves 8 nodes 618796
+heavy-127-316.out closed 316 leaves 14 nodes 215785
+heavy-127-322.out closed 322 leaves 8 nodes 215785
+heavy-127-423.out closed 423 leaves 8 nodes 214640
+heavy-127-434.out closed 434 leaves 15 nodes 203878
+heavy-127-450.out closed 450 leaves 20 nodes 382124
+heavy-127-676.out closed 676 leaves 20 nodes 216450
+heavy-127-74.out closed 74 leaves 23 nodes 729029
+heavy-127-77.out closed 77 leaves 20 nodes 197666
+heavy-127-824.out closed 824 leaves 22 nodes 634044
+heavy-127-826.out closed 826 leaves 20 nodes 199583
+heavy-127-857.out closed 857 leaves 23 nodes 215304
+heavy-127-86.out closed 86 leaves 11 nodes 197246
+heavy-127-91.out closed 91 leaves 6 nodes 197246
+compare-nine-continue-1.out closed 1 leaves 15 nodes 714200
+compare-nine-continue-41.out closed 41 leaves 20 nodes 407082
+Annulus closed 112 9,10,11,12,13,14,15,16,17,18,19,20
+Annulus closed 113 20,21,23,26,29,30,31,32
+Annulus closed 1160 0,5,7,9,10,13,14,19,20,21,22,23,25,26,27,29,30,31,32
+Annulus closed 1164 1,3,5,6,9,10,13,15,16,17,18,19,21,22,23,25,26,27,28
+Annulus closed 117 16,17,19,22,25,26,27,28
+Annulus closed 122 8,10,11,12,13,14,16,17,18,20,21,22,23
+Annulus closed 1227 1,3,5,6,9,10,12,13,15,16,17,18,19,21,22,23,25,26,27,28
+Annulus closed 132 0,1,2,3,4,6,7,8,10,11,12,13
+Annulus closed 138 0,1,2,4,5,6,7
+Annulus closed 1669 1,4,5,7,9,10,13,14,15,17,19,20,22,23,24,25,26,27,28,29,31,32,33,35,36,37,38,39
+Annulus closed 180 16,17,19,22,25,26,27,28
+Annulus closed 39 5,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+Annulus closed 68 0,12,13,15,16,18,19,20,21,23,24,25,27,28
+Annulus closed 71 6,9,10,13,15,16,17,18,20,21,22,24,25
+Annulus closed 854 1,6,9,10,12,13,14,15,16,17,18,19,20,21,22,23,24,25
+Narrowed indices 112 0,1,2,3,4,5,6,7,8
+Narrowed indices 113 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,22,24,25,27,28
+Narrowed indices 1160 1,2,3,4,6,8,11,12,15,16,17,18,24,28
+Narrowed indices 1164 0,2,4,7,8,11,12,14,20,24
+Narrowed indices 117 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,20,21,23,24
+Narrowed indices 122 0,1,2,3,4,5,6,7,9,15,19
+Narrowed indices 1227 0,2,4,7,8,11,14,20,24
+Narrowed indices 132 5,9
+Narrowed indices 138 3
+Narrowed indices 1669 0,2,3,6,8,11,12,16,18,21,30,34
+Narrowed indices 180 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,18,20,21,23,24
+Narrowed indices 39 0,1,2,3,4,6,7
+Narrowed indices 68 1,2,3,4,5,6,7,8,9,10,11,14,17,22,26
+Narrowed indices 71 0,1,2,3,4,5,7,8,11,12,14,19,23
+Narrowed indices 854 0,2,3,4,5,7,8,11
+root-narrow-112.out closed 0 leaves 9 nodes 1365797
+root-narrow-1164.out closed 0 leaves 10 nodes 1417492
+root-narrow-122.out closed 0 leaves 11 nodes 1655934
+root-narrow-1227.out closed 0 leaves 9 nodes 1701511
+root-narrow-132.out closed 0 leaves 2 nodes 1603164
+root-narrow-138.out closed 0 leaves 1 nodes 1603164
+root-narrow-1669.out closed 0 leaves 12 nodes 4846455
+root-narrow-180.out closed 0 leaves 21 nodes 6707551
+root-narrow-39.out closed 0 leaves 7 nodes 1548153
+root-narrow-71.out closed 0 leaves 13 nodes 4287577
+root-narrow-854.out closed 0 leaves 8 nodes 1332414
+root-fixed-113-0.out closed fixed 0 0 leaf 165887 nodes 17203
+root-fixed-113-1.out closed fixed 0 1 leaf 294911 nodes 472912
+root-fixed-113-10.out closed fixed 0 10 leaf 10871635967 nodes 2433
+root-fixed-113-11.out closed fixed 0 11 leaf 51539607551 nodes 1763195
+root-fixed-113-12.out closed fixed 0 12 leaf 824633720831 nodes 1757562
+root-fixed-113-13.out closed fixed 0 13 leaf 3710851743743 nodes 35840
+root-fixed-113-14.out closed fixed 0 14 leaf 7421703487487 nodes 35821
+root-fixed-113-15.out closed fixed 0 15 leaf 26388279066623 nodes 1755674
+root-fixed-113-16.out closed fixed 0 16 leaf 79164837199871 nodes 281893
+root-fixed-113-17.out closed fixed 0 17 leaf 108086391056891903 nodes 1754970
+root-fixed-113-19.out closed fixed 0 19 leaf 55340232221128654847 nodes 1754993
+root-fixed-113-2.out closed fixed 0 2 leaf 442367 nodes 50902
+root-fixed-113-22.out closed fixed 0 20 leaf 226673591177742970257407 nodes 1754993
+root-fixed-113-25.out closed fixed 0 22 leaf 59421121885698253195157962751 nodes 1754993
+root-fixed-113-27.out closed fixed 0 23 leaf 30423614405477505635920876929023 nodes 1754993
+root-fixed-113-5.out closed fixed 0 5 leaf 10616831 nodes 2477
+root-fixed-113-6.out closed fixed 0 6 leaf 18874367 nodes 538546
+root-fixed-113-7.out closed fixed 0 7 leaf 169869311 nodes 3043
+root-fixed-113-9.out closed fixed 0 9 leaf 7247757311 nodes 36069
+root-fixed-1160-1.out closed fixed 0 0 leaf 294911 nodes 21814
+root-fixed-1160-11.out closed fixed 0 6 leaf 51539607551 nodes 199916
+root-fixed-1160-12.out closed fixed 0 7 leaf 824633720831 nodes 199846
+root-fixed-1160-15.out closed fixed 0 8 leaf 26388279066623 nodes 200023
+root-fixed-1160-16.out closed fixed 0 9 leaf 79164837199871 nodes 20223
+root-fixed-1160-17.out closed fixed 0 10 leaf 108086391056891903 nodes 200130
+root-fixed-1160-18.out closed fixed 0 11 leaf 2305843009213693951 nodes 1479676
+root-fixed-1160-2.out closed fixed 0 1 leaf 442367 nodes 1058
+root-fixed-1160-24.out closed fixed 0 12 leaf 618970019642690137449562111 nodes 1479675
+root-fixed-1160-28.out closed fixed 0 13 leaf 162259276829213363391578010288127 nodes 1479675
+root-fixed-1160-4.out closed fixed 0 3 leaf 786431 nodes 243880
+root-fixed-1160-6.out closed fixed 0 4 leaf 18874367 nodes 34921
+root-fixed-1160-8.out closed fixed 0 5 leaf 2147483647 nodes 1511054
+root-fixed-117-1.out closed fixed 0 1 leaf 10616831 nodes 1632
+root-fixed-117-10.out closed fixed 0 10 leaf 7421703487487 nodes 25548
+root-fixed-117-11.out closed fixed 0 11 leaf 26388279066623 nodes 1462099
+root-fixed-117-12.out closed fixed 0 12 leaf 79164837199871 nodes 221312
+root-fixed-117-13.out closed fixed 0 13 leaf 108086391056891903 nodes 1461615
+root-fixed-117-15.out closed fixed 0 15 leaf 55340232221128654847 nodes 1461611
+root-fixed-117-18.out closed fixed 0 16 leaf 226673591177742970257407 nodes 1461611
+root-fixed-117-2.out closed fixed 0 2 leaf 18874367 nodes 379127
+root-fixed-117-21.out closed fixed 0 18 leaf 59421121885698253195157962751 nodes 1461611
+root-fixed-117-23.out closed fixed 0 19 leaf 30423614405477505635920876929023 nodes 1461611
+root-fixed-117-3.out closed fixed 0 3 leaf 169869311 nodes 1847
+root-fixed-117-5.out closed fixed 0 5 leaf 7247757311 nodes 25567
+root-fixed-117-6.out closed fixed 0 6 leaf 10871635967 nodes 1670
+root-fixed-117-7.out closed fixed 0 7 leaf 51539607551 nodes 1466047
+root-fixed-117-8.out closed fixed 0 8 leaf 824633720831 nodes 1463391
+root-fixed-117-9.out closed fixed 0 9 leaf 3710851743743 nodes 25548
+root-fixed-68-1.out closed fixed 0 0 leaf 73727 nodes 20549
+root-fixed-68-10.out closed fixed 0 9 leaf 51539607551 nodes 394478
+root-fixed-68-11.out closed fixed 0 10 leaf 824633720831 nodes 394070
+root-fixed-68-14.out closed fixed 0 11 leaf 26388279066623 nodes 394193
+root-fixed-68-3.out closed fixed 0 2 leaf 294911 nodes 57446
+root-fixed-68-4.out closed fixed 0 3 leaf 442367 nodes 3144
+root-fixed-68-6.out closed fixed 0 5 leaf 786431 nodes 518913
+root-fixed-68-7.out closed fixed 0 6 leaf 18874367 nodes 59427
+root-fixed-68-9.out closed fixed 0 8 leaf 7247757311 nodes 2114
+root-first-slice-113-18-1523-3834.out closed fixed 0 18 leaf 2305843009213693951 nodes 195
+root-first-slice-113-18-281-283.out closed fixed 0 18 leaf 2305843009213693951 nodes 626634
+root-first-slice-113-18-317-563.out closed fixed 0 18 leaf 2305843009213693951 nodes 802979
+root-first-slice-113-18-563-953.out closed fixed 0 18 leaf 2305843009213693951 nodes 1494820
+root-first-slice-113-18-953-1523.out closed fixed 0 18 leaf 2305843009213693951 nodes 220
+root-first-slice-113-24-1523-3834.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 195
+root-first-slice-113-24-281-283.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 626633
+root-first-slice-113-24-317-563.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 802978
+root-first-slice-113-24-563-953.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 1494821
+root-first-slice-113-24-953-1523.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 220
+root-first-slice-113-28-1523-3834.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 195
+root-first-slice-113-28-281-283.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 626633
+root-first-slice-113-28-317-563.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 802978
+root-first-slice-113-28-563-953.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 1494821
+root-first-slice-113-28-953-1523.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 220
+root-first-slice-113-3-1523-3834.out closed fixed 0 3 leaf 524287 nodes 195
+root-first-slice-113-3-281-283.out closed fixed 0 3 leaf 524287 nodes 2223578
+root-first-slice-113-3-317-563.out closed fixed 0 3 leaf 524287 nodes 2932581
+root-first-slice-113-3-953-1523.out closed fixed 0 3 leaf 524287 nodes 220
+root-first-slice-113-4-1523-3834.out closed fixed 0 4 leaf 786431 nodes 141
+root-first-slice-113-4-281-283.out closed fixed 0 4 leaf 786431 nodes 110663
+root-first-slice-113-4-283-317.out closed fixed 0 4 leaf 786431 nodes 2703168
+root-first-slice-113-4-317-563.out closed fixed 0 4 leaf 786431 nodes 115814
+root-first-slice-113-4-563-953.out closed fixed 0 4 leaf 786431 nodes 197410
+root-first-slice-113-4-953-1523.out closed fixed 0 4 leaf 786431 nodes 102
+root-first-slice-113-8-1523-3834.out closed fixed 0 8 leaf 2147483647 nodes 195
+root-first-slice-113-8-281-283.out closed fixed 0 8 leaf 2147483647 nodes 629054
+root-first-slice-113-8-317-563.out closed fixed 0 8 leaf 2147483647 nodes 806730
+root-first-slice-113-8-563-953.out closed fixed 0 8 leaf 2147483647 nodes 1508302
+root-first-slice-113-8-953-1523.out closed fixed 0 8 leaf 2147483647 nodes 220
+root-first-slice-1160-3-1277-2544.out closed fixed 0 2 leaf 524287 nodes 8
+root-first-slice-1160-3-211-281.out closed fixed 0 2 leaf 524287 nodes 3055857
+root-first-slice-1160-3-281-283.out closed fixed 0 2 leaf 524287 nodes 947761
+root-first-slice-1160-3-283-317.out closed fixed 0 2 leaf 524287 nodes 1957805
+root-first-slice-1160-3-317-761.out closed fixed 0 2 leaf 524287 nodes 2124
+root-first-slice-1160-3-761-1277.out closed fixed 0 2 leaf 524287 nodes 10
+root-first-slice-117-0-1523-3834.out closed fixed 0 0 leaf 786431 nodes 141
+root-first-slice-117-0-281-283.out closed fixed 0 0 leaf 786431 nodes 76350
+root-first-slice-117-0-283-317.out closed fixed 0 0 leaf 786431 nodes 1756181
+root-first-slice-117-0-317-563.out closed fixed 0 0 leaf 786431 nodes 154081
+root-first-slice-117-0-563-953.out closed fixed 0 0 leaf 786431 nodes 148495
+root-first-slice-117-0-953-1523.out closed fixed 0 0 leaf 786431 nodes 102
+root-first-slice-117-14-1523-3834.out closed fixed 0 14 leaf 2305843009213693951 nodes 195
+root-first-slice-117-14-281-283.out closed fixed 0 14 leaf 2305843009213693951 nodes 522145
+root-first-slice-117-14-317-563.out closed fixed 0 14 leaf 2305843009213693951 nodes 998827
+root-first-slice-117-14-563-953.out closed fixed 0 14 leaf 2305843009213693951 nodes 1246563
+root-first-slice-117-14-953-1523.out closed fixed 0 14 leaf 2305843009213693951 nodes 220
+root-first-slice-117-20-1523-3834.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 195
+root-first-slice-117-20-281-283.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 522145
+root-first-slice-117-20-317-563.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 998825
+root-first-slice-117-20-563-953.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 1246562
+root-first-slice-117-20-953-1523.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 220
+root-first-slice-117-24-1523-3834.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 195
+root-first-slice-117-24-281-283.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 522145
+root-first-slice-117-24-317-563.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 998825
+root-first-slice-117-24-563-953.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 1246562
+root-first-slice-117-24-953-1523.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 220
+root-first-slice-117-4-1523-3834.out closed fixed 0 4 leaf 2147483647 nodes 195
+root-first-slice-117-4-281-283.out closed fixed 0 4 leaf 2147483647 nodes 520243
+root-first-slice-117-4-317-563.out closed fixed 0 4 leaf 2147483647 nodes 1003905
+root-first-slice-117-4-563-953.out closed fixed 0 4 leaf 2147483647 nodes 1256167
+root-first-slice-117-4-953-1523.out closed fixed 0 4 leaf 2147483647 nodes 220
+root-first-slice-68-17-1523-3834.out closed fixed 0 12 leaf 2305843009213693951 nodes 168
+root-first-slice-68-17-281-283.out closed fixed 0 12 leaf 2305843009213693951 nodes 229960
+root-first-slice-68-17-283-317.out closed fixed 0 12 leaf 2305843009213693951 nodes 1632757
+root-first-slice-68-17-317-563.out closed fixed 0 12 leaf 2305843009213693951 nodes 506988
+root-first-slice-68-17-563-953.out closed fixed 0 12 leaf 2305843009213693951 nodes 562830
+root-first-slice-68-17-953-1523.out closed fixed 0 12 leaf 2305843009213693951 nodes 105
+root-first-slice-68-2-1523-3834.out closed fixed 0 1 leaf 131071 nodes 168
+root-first-slice-68-2-281-283.out closed fixed 0 1 leaf 131071 nodes 688738
+root-first-slice-68-2-317-563.out closed fixed 0 1 leaf 131071 nodes 1714576
+root-first-slice-68-2-563-953.out closed fixed 0 1 leaf 131071 nodes 1703072
+root-first-slice-68-2-953-1523.out closed fixed 0 1 leaf 131071 nodes 106
+root-first-slice-68-22-1523-3834.out closed fixed 0 13 leaf 618970019642690137449562111 nodes 168
+root-first-slice-68-22-281-283.out closed fixed 0 13 leaf 618970019642690137449562111 nodes 229960
+root-first-slice-68-22-283-317.out closed fixed 0 13 leaf 618970019642690137449562111 nodes 1632753
+root-first-slice-68-22-317-563.out closed fixed 0 13 leaf 618970019642690137449562111 nodes 506988
+root-first-slice-68-22-563-953.out closed fixed 0 13 leaf 618970019642690137449562111 nodes 562830
+root-first-slice-68-22-953-1523.out closed fixed 0 13 leaf 618970019642690137449562111 nodes 105
+root-first-slice-68-26-1523-3834.out closed fixed 0 14 leaf 162259276829213363391578010288127 nodes 168
+root-first-slice-68-26-281-283.out closed fixed 0 14 leaf 162259276829213363391578010288127 nodes 229960
+root-first-slice-68-26-283-317.out closed fixed 0 14 leaf 162259276829213363391578010288127 nodes 1632753
+root-first-slice-68-26-317-563.out closed fixed 0 14 leaf 162259276829213363391578010288127 nodes 506988
+root-first-slice-68-26-563-953.out closed fixed 0 14 leaf 162259276829213363391578010288127 nodes 562830
+root-first-slice-68-26-953-1523.out closed fixed 0 14 leaf 162259276829213363391578010288127 nodes 105
+root-first-slice-68-5-1523-3834.out closed fixed 0 4 leaf 524287 nodes 168
+root-first-slice-68-5-281-283.out closed fixed 0 4 leaf 524287 nodes 661115
+root-first-slice-68-5-317-563.out closed fixed 0 4 leaf 524287 nodes 1587987
+root-first-slice-68-5-563-953.out closed fixed 0 4 leaf 524287 nodes 1757137
+root-first-slice-68-5-953-1523.out closed fixed 0 4 leaf 524287 nodes 105
+root-first-slice-68-8-1523-3834.out closed fixed 0 7 leaf 2147483647 nodes 168
+root-first-slice-68-8-281-283.out closed fixed 0 7 leaf 2147483647 nodes 230384
+root-first-slice-68-8-283-317.out closed fixed 0 7 leaf 2147483647 nodes 1645353
+root-first-slice-68-8-317-563.out closed fixed 0 7 leaf 2147483647 nodes 510287
+root-first-slice-68-8-563-953.out closed fixed 0 7 leaf 2147483647 nodes 568548
+root-first-slice-68-8-953-1523.out closed fixed 0 7 leaf 2147483647 nodes 105
+root-second-slice-113-18-283-10151-15264.out closed fixed 0 18 leaf 2305843009213693951 nodes 9
+root-second-slice-113-18-283-1523-1531.out closed fixed 0 18 leaf 2305843009213693951 nodes 1163902
+root-second-slice-113-18-283-1907-3391.out closed fixed 0 18 leaf 2305843009213693951 nodes 306535
+root-second-slice-113-18-283-3391-10151.out closed fixed 0 18 leaf 2305843009213693951 nodes 220
+root-second-slice-113-18-283-953-1523.out closed fixed 0 18 leaf 2305843009213693951 nodes 57654
+root-second-slice-113-24-283-10151-15264.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 9
+root-second-slice-113-24-283-1523-1531.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 1163902
+root-second-slice-113-24-283-1907-3391.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 306535
+root-second-slice-113-24-283-3391-10151.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 220
+root-second-slice-113-24-283-953-1523.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 57654
+root-second-slice-113-28-283-10151-15264.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 9
+root-second-slice-113-28-283-1523-1531.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 1163902
+root-second-slice-113-28-283-1907-3391.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 306535
+root-second-slice-113-28-283-3391-10151.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 220
+root-second-slice-113-28-283-953-1523.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 57654
+root-second-slice-113-3-283-10151-15264.out closed fixed 0 3 leaf 524287 nodes 9
+root-second-slice-113-3-283-1907-3391.out closed fixed 0 3 leaf 524287 nodes 1315422
+root-second-slice-113-3-283-3391-10151.out closed fixed 0 3 leaf 524287 nodes 222
+root-second-slice-113-3-283-953-1523.out closed fixed 0 3 leaf 524287 nodes 248902
+root-second-slice-113-3-563-1277-1531.out closed fixed 0 3 leaf 524287 nodes 2032859
+root-second-slice-113-3-563-1531-2543.out closed fixed 0 3 leaf 524287 nodes 8379
+root-second-slice-113-3-563-2543-4583.out closed fixed 0 3 leaf 524287 nodes 14
+root-second-slice-113-3-563-4583-5088.out closed fixed 0 3 leaf 524287 nodes 4
+root-second-slice-113-3-563-761-953.out closed fixed 0 3 leaf 524287 nodes 1397532
+root-second-slice-113-3-563-953-1277.out closed fixed 0 3 leaf 524287 nodes 8259
+root-second-slice-113-3-751-1277-1531.out closed fixed 0 3 leaf 524287 nodes 352385
+root-second-slice-113-3-751-1531-2861.out closed fixed 0 3 leaf 524287 nodes 322
+root-second-slice-113-3-751-2861-5087.out closed fixed 0 3 leaf 524287 nodes 13
+root-second-slice-113-3-751-5087-5088.out closed fixed 0 3 leaf 524287 nodes 3
+root-second-slice-113-3-751-761-953.out closed fixed 0 3 leaf 524287 nodes 2422851
+root-second-slice-113-3-751-953-1277.out closed fixed 0 3 leaf 524287 nodes 44848
+root-second-slice-113-3-761-1277-1531.out closed fixed 0 3 leaf 524287 nodes 97
+root-second-slice-113-3-761-1531-2297.out closed fixed 0 3 leaf 524287 nodes 98
+root-second-slice-113-3-761-2297-3407.out closed fixed 0 3 leaf 524287 nodes 23
+root-second-slice-113-3-761-3407-5087.out closed fixed 0 3 leaf 524287 nodes 5
+root-second-slice-113-3-761-5087-5088.out closed fixed 0 3 leaf 524287 nodes 3
+root-second-slice-113-3-761-953-1277.out closed fixed 0 3 leaf 524287 nodes 42
+root-second-slice-113-8-283-10151-15264.out closed fixed 0 8 leaf 2147483647 nodes 9
+root-second-slice-113-8-283-1523-1531.out closed fixed 0 8 leaf 2147483647 nodes 1189435
+root-second-slice-113-8-283-1907-3391.out closed fixed 0 8 leaf 2147483647 nodes 316271
+root-second-slice-113-8-283-3391-10151.out closed fixed 0 8 leaf 2147483647 nodes 220
+root-second-slice-113-8-283-953-1523.out closed fixed 0 8 leaf 2147483647 nodes 58436
+root-second-slice-117-14-283-10151-15264.out closed fixed 0 14 leaf 2305843009213693951 nodes 9
+root-second-slice-117-14-283-1523-1531.out closed fixed 0 14 leaf 2305843009213693951 nodes 1201544
+root-second-slice-117-14-283-1907-3391.out closed fixed 0 14 leaf 2305843009213693951 nodes 255154
+root-second-slice-117-14-283-3391-10151.out closed fixed 0 14 leaf 2305843009213693951 nodes 215
+root-second-slice-117-14-283-953-1523.out closed fixed 0 14 leaf 2305843009213693951 nodes 30101
+root-second-slice-117-20-283-10151-15264.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 9
+root-second-slice-117-20-283-1523-1531.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 1201544
+root-second-slice-117-20-283-1907-3391.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 255154
+root-second-slice-117-20-283-3391-10151.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 215
+root-second-slice-117-20-283-953-1523.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 30101
+root-second-slice-117-24-283-10151-15264.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 9
+root-second-slice-117-24-283-1523-1531.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 1201544
+root-second-slice-117-24-283-1907-3391.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 255154
+root-second-slice-117-24-283-3391-10151.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 215
+root-second-slice-117-24-283-953-1523.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 30101
+root-second-slice-117-4-283-10151-15264.out closed fixed 0 4 leaf 2147483647 nodes 9
+root-second-slice-117-4-283-1523-1531.out closed fixed 0 4 leaf 2147483647 nodes 1243150
+root-second-slice-117-4-283-1907-3391.out closed fixed 0 4 leaf 2147483647 nodes 255047
+root-second-slice-117-4-283-3391-10151.out closed fixed 0 4 leaf 2147483647 nodes 215
+root-second-slice-117-4-283-953-1523.out closed fixed 0 4 leaf 2147483647 nodes 30275
+root-second-slice-68-2-283-10313-18288.out closed fixed 0 1 leaf 131071 nodes 10
+root-second-slice-68-2-283-1523-1531.out closed fixed 0 1 leaf 131071 nodes 797545
+root-second-slice-68-2-283-1697-2297.out closed fixed 0 1 leaf 131071 nodes 438411
+root-second-slice-68-2-283-2297-4583.out closed fixed 0 1 leaf 131071 nodes 1006231
+root-second-slice-68-2-283-4583-10313.out closed fixed 0 1 leaf 131071 nodes 91
+root-second-slice-68-5-283-10313-18288.out closed fixed 0 4 leaf 524287 nodes 10
+root-second-slice-68-5-283-1523-1531.out closed fixed 0 4 leaf 524287 nodes 1092431
+root-second-slice-68-5-283-1697-2297.out closed fixed 0 4 leaf 524287 nodes 297133
+root-second-slice-68-5-283-2297-4583.out closed fixed 0 4 leaf 524287 nodes 531479
+root-second-slice-68-5-283-4583-10313.out closed fixed 0 4 leaf 524287 nodes 88
+root-third-slice-113-18-283-1531-10151-15227.out closed fixed 0 18 leaf 2305843009213693951 nodes 211
+root-third-slice-113-18-283-1531-15227-36672.out closed fixed 0 18 leaf 2305843009213693951 nodes 118
+root-third-slice-113-18-283-1531-2543-2861.out closed fixed 0 18 leaf 2305843009213693951 nodes 366704
+root-third-slice-113-18-283-1531-2861-3061.out closed fixed 0 18 leaf 2305843009213693951 nodes 7855
+root-third-slice-113-18-283-1531-4583-10151.out closed fixed 0 18 leaf 2305843009213693951 nodes 125435
+root-third-slice-113-18-283-1697-10151-13751.out closed fixed 0 18 leaf 2305843009213693951 nodes 92
+root-third-slice-113-18-283-1697-13751-27432.out closed fixed 0 18 leaf 2305843009213693951 nodes 50
+root-third-slice-113-18-283-1697-1907-2297.out closed fixed 0 18 leaf 2305843009213693951 nodes 3937
+root-third-slice-113-18-283-1697-2297-2543.out closed fixed 0 18 leaf 2305843009213693951 nodes 17722
+root-third-slice-113-18-283-1697-2543-3391.out closed fixed 0 18 leaf 2305843009213693951 nodes 4151
+root-third-slice-113-18-283-1697-3391-10151.out closed fixed 0 18 leaf 2305843009213693951 nodes 310064
+root-third-slice-113-24-283-1531-10151-15227.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 211
+root-third-slice-113-24-283-1531-15227-36672.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 118
+root-third-slice-113-24-283-1531-2543-2861.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 366702
+root-third-slice-113-24-283-1531-2861-3061.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 7855
+root-third-slice-113-24-283-1531-4583-10151.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 125435
+root-third-slice-113-24-283-1697-10151-13751.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 92
+root-third-slice-113-24-283-1697-13751-27432.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 50
+root-third-slice-113-24-283-1697-1907-2297.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 3937
+root-third-slice-113-24-283-1697-2297-2543.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 17722
+root-third-slice-113-24-283-1697-2543-3391.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 4151
+root-third-slice-113-24-283-1697-3391-10151.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 310065
+root-third-slice-113-28-283-1531-10151-15227.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 211
+root-third-slice-113-28-283-1531-15227-36672.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 118
+root-third-slice-113-28-283-1531-2543-2861.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 366702
+root-third-slice-113-28-283-1531-2861-3061.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 7855
+root-third-slice-113-28-283-1531-4583-10151.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 125435
+root-third-slice-113-28-283-1697-10151-13751.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 92
+root-third-slice-113-28-283-1697-13751-27432.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 50
+root-third-slice-113-28-283-1697-1907-2297.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 3937
+root-third-slice-113-28-283-1697-2297-2543.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 17722
+root-third-slice-113-28-283-1697-2543-3391.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 4151
+root-third-slice-113-28-283-1697-3391-10151.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 310065
+root-third-slice-113-3-283-1523-13751-36768.out closed fixed 0 3 leaf 524287 nodes 56
+root-third-slice-113-3-283-1523-2297-2543.out closed fixed 0 3 leaf 524287 nodes 38945
+root-third-slice-113-3-283-1523-2543-2861.out closed fixed 0 3 leaf 524287 nodes 162035
+root-third-slice-113-3-283-1523-4583-9137.out closed fixed 0 3 leaf 524287 nodes 1154610
+root-third-slice-113-3-283-1523-9137-13751.out closed fixed 0 3 leaf 524287 nodes 114
+root-third-slice-113-3-283-1531-10151-15227.out closed fixed 0 3 leaf 524287 nodes 213
+root-third-slice-113-3-283-1531-15227-36672.out closed fixed 0 3 leaf 524287 nodes 119
+root-third-slice-113-3-283-1531-2543-2861.out closed fixed 0 3 leaf 524287 nodes 1606089
+root-third-slice-113-3-283-1531-2861-3061.out closed fixed 0 3 leaf 524287 nodes 25670
+root-third-slice-113-3-283-1531-4583-10151.out closed fixed 0 3 leaf 524287 nodes 408388
+root-third-slice-113-3-283-1697-10181-15263.out closed fixed 0 3 leaf 524287 nodes 96
+root-third-slice-113-3-283-1697-15263-27432.out closed fixed 0 3 leaf 524287 nodes 41
+root-third-slice-113-3-283-1697-2297-2543.out closed fixed 0 3 leaf 524287 nodes 68773
+root-third-slice-113-3-283-1697-2543-2861.out closed fixed 0 3 leaf 524287 nodes 14329
+root-third-slice-113-3-283-1697-2861-4583.out closed fixed 0 3 leaf 524287 nodes 1970724
+root-third-slice-113-3-283-1697-4583-10181.out closed fixed 0 3 leaf 524287 nodes 9571
+root-third-slice-113-8-283-1531-10151-15227.out closed fixed 0 8 leaf 2147483647 nodes 211
+root-third-slice-113-8-283-1531-15227-36672.out closed fixed 0 8 leaf 2147483647 nodes 118
+root-third-slice-113-8-283-1531-2543-2861.out closed fixed 0 8 leaf 2147483647 nodes 369680
+root-third-slice-113-8-283-1531-2861-3061.out closed fixed 0 8 leaf 2147483647 nodes 7824
+root-third-slice-113-8-283-1531-4583-10151.out closed fixed 0 8 leaf 2147483647 nodes 125135
+root-third-slice-113-8-283-1697-10151-13751.out closed fixed 0 8 leaf 2147483647 nodes 92
+root-third-slice-113-8-283-1697-13751-27432.out closed fixed 0 8 leaf 2147483647 nodes 50
+root-third-slice-113-8-283-1697-1907-2297.out closed fixed 0 8 leaf 2147483647 nodes 3709
+root-third-slice-113-8-283-1697-2297-2543.out closed fixed 0 8 leaf 2147483647 nodes 17754
+root-third-slice-113-8-283-1697-2543-3391.out closed fixed 0 8 leaf 2147483647 nodes 4226
+root-third-slice-113-8-283-1697-3391-10151.out closed fixed 0 8 leaf 2147483647 nodes 311318
+root-third-slice-117-14-283-1531-10151-15227.out closed fixed 0 14 leaf 2305843009213693951 nodes 200
+root-third-slice-117-14-283-1531-15227-36672.out closed fixed 0 14 leaf 2305843009213693951 nodes 117
+root-third-slice-117-14-283-1531-2543-2861.out closed fixed 0 14 leaf 2305843009213693951 nodes 285807
+root-third-slice-117-14-283-1531-2861-3061.out closed fixed 0 14 leaf 2305843009213693951 nodes 8226
+root-third-slice-117-14-283-1531-3061-4583.out closed fixed 0 14 leaf 2305843009213693951 nodes 3230126
+root-third-slice-117-14-283-1531-4583-10151.out closed fixed 0 14 leaf 2305843009213693951 nodes 133002
+root-third-slice-117-14-283-1697-10151-13751.out closed fixed 0 14 leaf 2305843009213693951 nodes 91
+root-third-slice-117-14-283-1697-13751-27432.out closed fixed 0 14 leaf 2305843009213693951 nodes 50
+root-third-slice-117-14-283-1697-1907-2297.out closed fixed 0 14 leaf 2305843009213693951 nodes 16678
+root-third-slice-117-14-283-1697-2297-2543.out closed fixed 0 14 leaf 2305843009213693951 nodes 16383
+root-third-slice-117-14-283-1697-2543-3391.out closed fixed 0 14 leaf 2305843009213693951 nodes 2932
+root-third-slice-117-14-283-1697-3391-10151.out closed fixed 0 14 leaf 2305843009213693951 nodes 221263
+root-third-slice-117-20-283-1531-10151-15227.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 200
+root-third-slice-117-20-283-1531-15227-36672.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 117
+root-third-slice-117-20-283-1531-2543-2861.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 285807
+root-third-slice-117-20-283-1531-2861-3061.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 8226
+root-third-slice-117-20-283-1531-3061-4583.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 3230145
+root-third-slice-117-20-283-1531-4583-10151.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 133002
+root-third-slice-117-20-283-1697-10151-13751.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 91
+root-third-slice-117-20-283-1697-13751-27432.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 50
+root-third-slice-117-20-283-1697-1907-2297.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 16678
+root-third-slice-117-20-283-1697-2297-2543.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 16383
+root-third-slice-117-20-283-1697-2543-3391.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 2932
+root-third-slice-117-20-283-1697-3391-10151.out closed fixed 0 17 leaf 618970019642690137449562111 nodes 221263
+root-third-slice-117-24-283-1531-10151-15227.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 200
+root-third-slice-117-24-283-1531-15227-36672.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 117
+root-third-slice-117-24-283-1531-2543-2861.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 285807
+root-third-slice-117-24-283-1531-2861-3061.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 8226
+root-third-slice-117-24-283-1531-3061-4583.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 3230145
+root-third-slice-117-24-283-1531-4583-10151.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 133002
+root-third-slice-117-24-283-1697-10151-13751.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 91
+root-third-slice-117-24-283-1697-13751-27432.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 50
+root-third-slice-117-24-283-1697-1907-2297.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 16678
+root-third-slice-117-24-283-1697-2297-2543.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 16383
+root-third-slice-117-24-283-1697-2543-3391.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 2932
+root-third-slice-117-24-283-1697-3391-10151.out closed fixed 0 20 leaf 162259276829213363391578010288127 nodes 221263
+root-third-slice-117-4-283-1531-10151-15227.out closed fixed 0 4 leaf 2147483647 nodes 200
+root-third-slice-117-4-283-1531-15227-36672.out closed fixed 0 4 leaf 2147483647 nodes 117
+root-third-slice-117-4-283-1531-2543-2861.out closed fixed 0 4 leaf 2147483647 nodes 286919
+root-third-slice-117-4-283-1531-2861-3061.out closed fixed 0 4 leaf 2147483647 nodes 8546
+root-third-slice-117-4-283-1531-3061-4583.out closed fixed 0 4 leaf 2147483647 nodes 3342527
+root-third-slice-117-4-283-1531-4583-10151.out closed fixed 0 4 leaf 2147483647 nodes 142776
+root-third-slice-117-4-283-1697-10151-13751.out closed fixed 0 4 leaf 2147483647 nodes 91
+root-third-slice-117-4-283-1697-13751-27432.out closed fixed 0 4 leaf 2147483647 nodes 50
+root-third-slice-117-4-283-1697-1907-2297.out closed fixed 0 4 leaf 2147483647 nodes 16390
+root-third-slice-117-4-283-1697-2297-2543.out closed fixed 0 4 leaf 2147483647 nodes 16581
+root-third-slice-117-4-283-1697-2543-3391.out closed fixed 0 4 leaf 2147483647 nodes 2938
+root-third-slice-117-4-283-1697-3391-10151.out closed fixed 0 4 leaf 2147483647 nodes 223627
+root-third-slice-68-2-283-1531-13567-18287.out closed fixed 0 1 leaf 131071 nodes 8174
+root-third-slice-68-2-283-1531-18287-53862.out closed fixed 0 1 leaf 131071 nodes 153
+root-third-slice-68-2-283-1531-4583-5087.out closed fixed 0 1 leaf 131071 nodes 1110740
+root-third-slice-68-2-283-1531-5087-6857.out closed fixed 0 1 leaf 131071 nodes 1309975
+root-third-slice-68-2-283-1531-6857-13567.out closed fixed 0 1 leaf 131071 nodes 1872
+root-third-slice-68-5-283-1531-13567-18287.out closed fixed 0 4 leaf 524287 nodes 15101
+root-third-slice-68-5-283-1531-18287-53862.out closed fixed 0 4 leaf 524287 nodes 148
+root-third-slice-68-5-283-1531-4583-5087.out closed fixed 0 4 leaf 524287 nodes 807874
+root-third-slice-68-5-283-1531-5087-6857.out closed fixed 0 4 leaf 524287 nodes 937129
+root-third-slice-68-5-283-1531-6857-13567.out closed fixed 0 4 leaf 524287 nodes 2608
+root-fourth-slice-113-18-283-1531-3061-10151-10313.out closed fixed 0 18 leaf 2305843009213693951 nodes 553
+root-fourth-slice-113-18-283-1531-3061-10313-11447.out closed fixed 0 18 leaf 2305843009213693951 nodes 107
+root-fourth-slice-113-18-283-1531-3061-11447-13751.out closed fixed 0 18 leaf 2305843009213693951 nodes 189976
+root-fourth-slice-113-18-283-1531-3061-13751-18047.out closed fixed 0 18 leaf 2305843009213693951 nodes 56367
+root-fourth-slice-113-18-283-1531-3061-18047-30941.out closed fixed 0 18 leaf 2305843009213693951 nodes 2055
+root-fourth-slice-113-18-283-1531-3061-30941-121158.out closed fixed 0 18 leaf 2305843009213693951 nodes 61
+root-fourth-slice-113-18-283-1531-3391-10313-18047.out closed fixed 0 18 leaf 2305843009213693951 nodes 215842
+root-fourth-slice-113-18-283-1531-3391-18047-27431.out closed fixed 0 18 leaf 2305843009213693951 nodes 88147
+root-fourth-slice-113-18-283-1531-3391-27431-107442.out closed fixed 0 18 leaf 2305843009213693951 nodes 54
+root-fourth-slice-113-18-283-1531-3391-6781-6791.out closed fixed 0 18 leaf 2305843009213693951 nodes 3589285
+root-fourth-slice-113-18-283-1531-3391-6791-6857.out closed fixed 0 18 leaf 2305843009213693951 nodes 47633
+root-fourth-slice-113-18-283-1531-3391-6857-10313.out closed fixed 0 18 leaf 2305843009213693951 nodes 15704
+root-fourth-slice-113-24-283-1531-3061-10151-10313.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 553
+root-fourth-slice-113-24-283-1531-3061-10313-11447.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 107
+root-fourth-slice-113-24-283-1531-3061-11447-13751.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 189975
+root-fourth-slice-113-24-283-1531-3061-13751-18047.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 56367
+root-fourth-slice-113-24-283-1531-3061-18047-30941.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 2055
+root-fourth-slice-113-24-283-1531-3061-30941-121158.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 61
+root-fourth-slice-113-24-283-1531-3391-10313-18047.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 215842
+root-fourth-slice-113-24-283-1531-3391-18047-27431.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 88147
+root-fourth-slice-113-24-283-1531-3391-27431-107442.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 54
+root-fourth-slice-113-24-283-1531-3391-6781-6791.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 3589213
+root-fourth-slice-113-24-283-1531-3391-6791-6857.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 47633
+root-fourth-slice-113-24-283-1531-3391-6857-10313.out closed fixed 0 21 leaf 618970019642690137449562111 nodes 15704
+root-fourth-slice-113-28-283-1531-3061-10151-10313.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 553
+root-fourth-slice-113-28-283-1531-3061-10313-11447.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 107
+root-fourth-slice-113-28-283-1531-3061-11447-13751.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 189975
+root-fourth-slice-113-28-283-1531-3061-13751-18047.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 56367
+root-fourth-slice-113-28-283-1531-3061-18047-30941.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 2055
+root-fourth-slice-113-28-283-1531-3061-30941-121158.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 61
+root-fourth-slice-113-28-283-1531-3391-10313-18047.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 215842
+root-fourth-slice-113-28-283-1531-3391-18047-27431.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 88147
+root-fourth-slice-113-28-283-1531-3391-27431-107442.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 54
+root-fourth-slice-113-28-283-1531-3391-6781-6791.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 3589213
+root-fourth-slice-113-28-283-1531-3391-6791-6857.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 47633
+root-fourth-slice-113-28-283-1531-3391-6857-10313.out closed fixed 0 24 leaf 162259276829213363391578010288127 nodes 15704
+root-fourth-slice-113-3-283-1523-2861-11443-16381.out closed fixed 0 3 leaf 524287 nodes 623
+root-fourth-slice-113-3-283-1523-2861-16381-98047.out closed fixed 0 3 leaf 524287 nodes 7
+root-fourth-slice-113-3-283-1523-2861-98047-98048.out closed fixed 0 3 leaf 524287 nodes 5
+root-fourth-slice-113-3-283-1523-3391-10313-20627.out closed fixed 0 3 leaf 524287 nodes 98413
+root-fourth-slice-113-3-283-1523-3391-20627-36767.out closed fixed 0 3 leaf 524287 nodes 178
+root-fourth-slice-113-3-283-1523-3391-36767-108288.out closed fixed 0 3 leaf 524287 nodes 14
+root-fourth-slice-113-3-283-1523-3391-6791-9137.out closed fixed 0 3 leaf 524287 nodes 69191
+root-fourth-slice-113-3-283-1523-3391-9137-10313.out closed fixed 0 3 leaf 524287 nodes 455872
+root-fourth-slice-113-3-283-1531-3061-10151-10313.out closed fixed 0 3 leaf 524287 nodes 1513
+root-fourth-slice-113-3-283-1531-3061-10313-11447.out closed fixed 0 3 leaf 524287 nodes 231
+root-fourth-slice-113-3-283-1531-3061-11447-13751.out closed fixed 0 3 leaf 524287 nodes 634735
+root-fourth-slice-113-3-283-1531-3061-13751-18047.out closed fixed 0 3 leaf 524287 nodes 285861
+root-fourth-slice-113-3-283-1531-3061-18047-30941.out closed fixed 0 3 leaf 524287 nodes 4922
+root-fourth-slice-113-3-283-1531-3061-30941-134514.out closed fixed 0 3 leaf 524287 nodes 62
+root-fourth-slice-113-3-283-1531-3391-10313-18047.out closed fixed 0 3 leaf 524287 nodes 936457
+root-fourth-slice-113-3-283-1531-3391-18047-27431.out closed fixed 0 3 leaf 524287 nodes 279718
+root-fourth-slice-113-3-283-1531-3391-27431-108288.out closed fixed 0 3 leaf 524287 nodes 63
+root-fourth-slice-113-3-283-1531-3391-6791-6857.out closed fixed 0 3 leaf 524287 nodes 329323
+root-fourth-slice-113-3-283-1531-3391-6857-10313.out closed fixed 0 3 leaf 524287 nodes 56573
+root-fourth-slice-113-8-283-1531-3061-10151-10313.out closed fixed 0 8 leaf 2147483647 nodes 572
+root-fourth-slice-113-8-283-1531-3061-10313-11447.out closed fixed 0 8 leaf 2147483647 nodes 107
+root-fourth-slice-113-8-283-1531-3061-11447-13751.out closed fixed 0 8 leaf 2147483647 nodes 194689
+root-fourth-slice-113-8-283-1531-3061-13751-18047.out closed fixed 0 8 leaf 2147483647 nodes 56169
+root-fourth-slice-113-8-283-1531-3061-18047-30941.out closed fixed 0 8 leaf 2147483647 nodes 2021
+root-fourth-slice-113-8-283-1531-3061-30941-121158.out closed fixed 0 8 leaf 2147483647 nodes 61
+root-fourth-slice-113-8-283-1531-3391-10313-18047.out closed fixed 0 8 leaf 2147483647 nodes 219072
+root-fourth-slice-113-8-283-1531-3391-18047-27431.out closed fixed 0 8 leaf 2147483647 nodes 89197
+root-fourth-slice-113-8-283-1531-3391-27431-107442.out closed fixed 0 8 leaf 2147483647 nodes 54
+root-fourth-slice-113-8-283-1531-3391-6791-6857.out closed fixed 0 8 leaf 2147483647 nodes 47836
+root-fourth-slice-113-8-283-1531-3391-6857-10313.out closed fixed 0 8 leaf 2147483647 nodes 15802
+root-fourth-slice-68-2-283-1531-3391-288767-319223.out closed fixed 0 1 leaf 131071 nodes 47362
+root-fourth-slice-68-2-283-1531-3391-319223-330047.out closed fixed 0 1 leaf 131071 nodes 5991
+root-fourth-slice-68-2-283-1531-3391-330047-388111.out closed fixed 0 1 leaf 131071 nodes 1321
+root-fourth-slice-68-2-283-1531-3391-388111-582167.out closed fixed 0 1 leaf 131071 nodes 2530797
+root-fourth-slice-68-2-283-1531-3391-582167-780287.out closed fixed 0 1 leaf 131071 nodes 894331
+root-fourth-slice-68-2-283-1531-3391-780287-4681728.out closed fixed 0 1 leaf 131071 nodes 351139
+root-fourth-slice-68-5-283-1531-3391-108287-110573.out closed fixed 0 4 leaf 524287 nodes 4520
+root-fourth-slice-68-5-283-1531-3391-110573-144383.out closed fixed 0 4 leaf 524287 nodes 1866
+root-fourth-slice-68-5-283-1531-3391-144383-195967.out closed fixed 0 4 leaf 524287 nodes 465505
+root-fourth-slice-68-5-283-1531-3391-195967-216211.out closed fixed 0 4 leaf 524287 nodes 1216623
+root-fourth-slice-68-5-283-1531-3391-216211-330047.out closed fixed 0 4 leaf 524287 nodes 1916695
+root-fourth-slice-68-5-283-1531-3391-330047-1915344.out closed fixed 0 4 leaf 524287 nodes 573117
+root-fifth-slice-113-3-283-1523-3391-6781-1048573-1320192.out closed fixed 0 3 leaf 524287 nodes 11
+root-fifth-slice-113-3-283-1523-3391-6781-108287-216211.out closed fixed 0 3 leaf 524287 nodes 903140
+root-fifth-slice-113-3-283-1523-3391-6781-216211-288767.out closed fixed 0 3 leaf 524287 nodes 2652103
+root-fifth-slice-113-3-283-1523-3391-6781-288767-433151.out closed fixed 0 3 leaf 524287 nodes 1795
+root-fifth-slice-113-3-283-1523-3391-6781-433151-1048573.out closed fixed 0 3 leaf 524287 nodes 649
+root-fifth-slice-113-3-283-1523-3391-6781-81371-82241.out closed fixed 0 3 leaf 524287 nodes 114511
+root-fifth-slice-113-3-283-1523-3391-6781-82241-82727.out closed fixed 0 3 leaf 524287 nodes 543
+root-fifth-slice-113-3-283-1523-3391-6781-82727-108287.out closed fixed 0 3 leaf 524287 nodes 279569
+root-fifth-slice-113-3-283-1531-3391-6781-319223-646937.out closed fixed 0 3 leaf 524287 nodes 1782
+root-fifth-slice-113-3-283-1531-3391-6781-646937-1048574.out closed fixed 0 3 leaf 524287 nodes 17
+root-fifth-slice-113-3-283-1531-3391-6781-71881-81371.out closed fixed 0 3 leaf 524287 nodes 318039
+root-fifth-slice-113-3-283-1531-3391-6781-81371-91691.out closed fixed 0 3 leaf 524287 nodes 2087289
+root-fifth-slice-113-3-283-1531-3391-6781-91691-108287.out closed fixed 0 3 leaf 524287 nodes 67872
+root-fifth-slice-113-8-283-1531-3391-6781-107441-195071.out closed fixed 0 8 leaf 2147483647 nodes 1156596
+root-fifth-slice-113-8-283-1531-3391-6781-195071-216211.out closed fixed 0 8 leaf 2147483647 nodes 1637921
+root-fifth-slice-113-8-283-1531-3391-6781-216211-288767.out closed fixed 0 8 leaf 2147483647 nodes 475374
+root-fifth-slice-113-8-283-1531-3391-6781-288767-589751.out closed fixed 0 8 leaf 2147483647 nodes 666
+root-fifth-slice-113-8-283-1531-3391-6781-53861-71881.out closed fixed 0 8 leaf 2147483647 nodes 3928
+root-fifth-slice-113-8-283-1531-3391-6781-589751-880128.out closed fixed 0 8 leaf 2147483647 nodes 14
+root-fifth-slice-113-8-283-1531-3391-6781-71881-81371.out closed fixed 0 8 leaf 2147483647 nodes 87531
+root-fifth-slice-113-8-283-1531-3391-6781-81371-107441.out closed fixed 0 8 leaf 2147483647 nodes 371244
+root-fifth-single-113-3-283-1531-3391-6781-108287-108288.out closed fixed 0 3 leaf 524287 nodes 332290
+root-fifth-single-113-3-283-1531-3391-6781-144383-144384.out closed fixed 0 3 leaf 524287 nodes 5291483
+root-fifth-single-113-3-283-1531-3391-6781-183383-183384.out closed fixed 0 3 leaf 524287 nodes 6205
+root-fifth-single-113-3-283-1531-3391-6781-195071-195072.out closed fixed 0 3 leaf 524287 nodes 1989309
+root-fifth-single-113-3-283-1531-3391-6781-195967-195968.out closed fixed 0 3 leaf 524287 nodes 8316323
+root-fifth-single-113-3-283-1531-3391-6781-196583-196584.out closed fixed 0 3 leaf 524287 nodes 2331630
+root-fifth-single-113-3-283-1531-3391-6781-214883-214884.out closed fixed 0 3 leaf 524287 nodes 49858
+root-fifth-single-113-3-283-1531-3391-6781-215447-215448.out closed fixed 0 3 leaf 524287 nodes 140516
+root-fifth-single-113-3-283-1531-3391-6781-216211-216212.out closed fixed 0 3 leaf 524287 nodes 1676980
+root-fifth-single-113-3-283-1531-3391-6781-216991-216992.out closed fixed 0 3 leaf 524287 nodes 7866626
+root-fifth-single-113-3-283-1531-3391-6781-239417-239418.out closed fixed 0 3 leaf 524287 nodes 681
+root-fifth-single-113-3-283-1531-3391-6781-243647-243648.out closed fixed 0 3 leaf 524287 nodes 457
+root-fifth-single-113-3-283-1531-3391-6781-248021-248022.out closed fixed 0 3 leaf 524287 nodes 275
+root-fifth-single-113-3-283-1531-3391-6781-262111-262112.out closed fixed 0 3 leaf 524287 nodes 59635
+root-fifth-single-113-3-283-1531-3391-6781-288767-288768.out closed fixed 0 3 leaf 524287 nodes 1114

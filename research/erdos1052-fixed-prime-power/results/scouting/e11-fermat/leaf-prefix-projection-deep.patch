@@ -1,0 +1,11 @@
+--- leaf-prefix-projection-check.cpp
++++ leaf-prefix-projection-deep-check.cpp
+@@ -452,7 +452,7 @@
+         forbidden = {3, 5, 7, 11, 13, 23, 31, 131, 389, 2851, 101917};
+         initialRatio = Ratio(8388608, 4782969);
+     } else return 2;
+-    if (forcedFermat && (argc == 11 || argc == 12)) {
++    if (forcedFermat && (argc >= 11 && argc <= 32)) {
+         for (int i = 7; i < argc; ++i) {
+             Integer p(argv[i]);
+             if (p <= 19 || (!prescribed.empty() && p <= prescribed.back())) return 2;

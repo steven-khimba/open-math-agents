@@ -1,0 +1,13 @@
+Exact upper gain: 43620761600/22170238407
+Exact lower gain: 24313984/12319809
+All uniform high-height constants verified.
+Refined neutral cap gives the uniform bound from q=37.
+Exponential charge bounds verified, including effective charge 2^229 at q=257.
+7 excluded up to effective charge 180 exact starting labels 63 charged count bound 685
+11 excluded up to effective charge 180 exact starting labels 28 charged count bound 802
+13 excluded up to effective charge 180 exact starting labels 28 charged count bound 846
+17 excluded up to effective charge 180 exact starting labels 20 charged count bound 915
+19 excluded up to effective charge 180 exact starting labels 29 charged count bound 944
+23 excluded up to effective charge 180 exact starting labels 14 charged count bound 994
+29 excluded up to effective charge 180 exact starting labels 11 charged count bound 1054
+31 excluded up to effective charge 180 exact starting labels 10 charged count bound 1071

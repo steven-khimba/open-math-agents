@@ -1,0 +1,68 @@
+{"prefix":[23,31,47,191,383,6143],"bits":60,"cap":1200000,"mode":"projection-deep","status":0,"output":"proved nodes=13451 splits=0 max_bits=49"}
+{"prefix":[23,31,47,191,383,131071],"bits":60,"cap":1200000,"mode":"projection-deep","status":0,"output":"proved nodes=176730 splits=0 max_bits=60"}
+{"prefix":[23,31,47,191,383,8191],"bits":60,"cap":1200000,"mode":"projection-deep","status":0,"output":"proved nodes=407785 splits=0 max_bits=52"}
+{"prefix":[23,31,47,191,383,131071],"bits":95,"cap":4000000,"mode":"eight","status":0,"output":"proved nodes=910463 splits=0 max_bits=60"}
+{"prefix":[23,31,47,191,383,8191],"bits":95,"cap":4000000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=4000001 splits=0 max_bits=74"}
+{"prefix":[23,31,47,191,383,6143],"bits":95,"cap":4000000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=4000001 splits=0 max_bits=79"}
+{"prefix":[23,31,47,191,383,6143,8191],"bits":65,"cap":1200000,"mode":"projection-deep","status":0,"output":"proved nodes=99005 splits=0 max_bits=57"}
+{"prefix":[23,31,47,191,383,8191,524287],"bits":65,"cap":1200000,"mode":"projection-deep","status":0,"output":"proved nodes=1167445 splits=0 max_bits=64"}
+{"prefix":[23,31,47,191,383,6143,8191],"bits":95,"cap":1600000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=1600001 splits=0 max_bits=71"}
+{"prefix":[23,31,47,191,383,8191,131071],"bits":95,"cap":1600000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=1600001 splits=0 max_bits=69"}
+{"prefix":[23,31,47,191,383,8191,524287],"bits":95,"cap":1600000,"mode":"eight","status":0,"output":"proved nodes=1520171 splits=0 max_bits=65"}
+{"prefix":[23,31,47,191,383,8191,131071],"bits":75,"cap":1200000,"mode":"projection-deep","status":2,"output":"incomplete: node limit nodes=1200001 splits=0 max_bits=69"}
+{"prefix":[23,31,47,191,383,6143,8191,131071],"bits":72,"cap":1600000,"mode":"projection-deep","status":0,"output":"proved nodes=422566 splits=0 max_bits=63"}
+{"prefix":[23,31,47,191,383,8191,131071],"bits":70,"cap":4000000,"mode":"projection-budget","status":0,"output":"proved nodes=1412289 splits=0 max_bits=69"}
+{"prefix":[23,31,47,191,383,6143,8191,131071],"bits":117,"cap":3200000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=3200001 splits=0 max_bits=79"}
+{"prefix":[23,31,47,191,383,8191,131071],"bits":117,"cap":4500000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=4500001 splits=0 max_bits=74"}
+{"prefix":[23,31,47,191,383,6143,8191,131071,524287],"bits":76,"cap":4200000,"mode":"projection-budget","status":0,"output":"proved nodes=1843106 splits=0 max_bits=74"}
+{"prefix":[23,31,47,191,383,6143,8191,131071,524287],"bits":117,"cap":4000000,"mode":"eight","status":0,"output":"proved nodes=2951759 splits=0 max_bits=79"}
+{"prefix":[23,31,47,191,383,8191,131071,524287],"bits":117,"cap":4000000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=4000001 splits=0 max_bits=74"}
+{"prefix":[23,31,47,191,383,8191,131071,524287],"bits":76,"cap":4200000,"mode":"projection-budget","status":2,"output":"incomplete: node limit nodes=4200001 splits=0 max_bits=68"}
+{"prefix":[23,31,47,191,383,6143,2147483647],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=13674 splits=0 max_bits=45"}
+{"prefix":[23,31,47,191,383,6143,2305843009213693951],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=13432 splits=0 max_bits=49"}
+{"prefix":[23,31,47,191,383,6143,524287],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=38569 splits=0 max_bits=51"}
+{"prefix":[23,31,47,191,383,131071,786431],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=8808 splits=0 max_bits=46"}
+{"prefix":[23,31,47,191,383,6143,131071],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=163887 splits=0 max_bits=62"}
+{"prefix":[23,31,47,191,383,131071,51539607551],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=7162 splits=0 max_bits=46"}
+{"prefix":[23,31,47,191,383,131071,824633720831],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=7155 splits=0 max_bits=45"}
+{"prefix":[23,31,47,191,383,131071,26388279066623],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=7153 splits=0 max_bits=42"}
+{"prefix":[23,31,47,191,383,131071,108086391056891903],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=7170 splits=0 max_bits=42"}
+{"prefix":[23,31,47,191,383,131071,2147483647],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=182319 splits=0 max_bits=51"}
+{"prefix":[23,31,47,191,383,131071,2305843009213693951],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=176109 splits=0 max_bits=60"}
+{"prefix":[23,31,47,191,383,6143,8191],"bits":95,"cap":450000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=450001 splits=0 max_bits=65"}
+{"prefix":[23,31,47,191,383,8191,786431],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=21758 splits=0 max_bits=50"}
+{"prefix":[23,31,47,191,383,131071,524287],"bits":95,"cap":450000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=450001 splits=0 max_bits=58"}
+{"prefix":[23,31,47,191,383,8191,51539607551],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=17849 splits=0 max_bits=45"}
+{"prefix":[23,31,47,191,383,8191,824633720831],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=17884 splits=0 max_bits=46"}
+{"prefix":[23,31,47,191,383,8191,26388279066623],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=17863 splits=0 max_bits=50"}
+{"prefix":[23,31,47,191,383,8191,108086391056891903],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=17895 splits=0 max_bits=47"}
+{"prefix":[23,31,47,191,383,8191,131071],"bits":95,"cap":450000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=450001 splits=0 max_bits=63"}
+{"prefix":[23,31,47,191,383,8191,524287],"bits":95,"cap":450000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=450001 splits=0 max_bits=65"}
+{"prefix":[23,31,47,191,383,8191,2147483647],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=416677 splits=0 max_bits=59"}
+{"prefix":[23,31,47,191,383,8191,2305843009213693951],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=406956 splits=0 max_bits=52"}
+{"prefix":[23,31,47,191,383,6143,8191,2305843009213693951],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=98726 splits=0 max_bits=60"}
+{"prefix":[23,31,47,191,383,6143,8191,2147483647],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=103022 splits=0 max_bits=55"}
+{"prefix":[23,31,47,191,383,8191,524287,786431],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=62990 splits=0 max_bits=65"}
+{"prefix":[23,31,47,191,383,8191,524287,51539607551],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=44757 splits=0 max_bits=54"}
+{"prefix":[23,31,47,191,383,8191,524287,824633720831],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=44931 splits=0 max_bits=52"}
+{"prefix":[23,31,47,191,383,8191,524287,26388279066623],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=45028 splits=0 max_bits=51"}
+{"prefix":[23,31,47,191,383,8191,524287,108086391056891903],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=45010 splits=0 max_bits=54"}
+{"prefix":[23,31,47,191,383,6143,8191,524287],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=449745 splits=0 max_bits=67"}
+{"prefix":[23,31,47,191,383,6143,8191,131071],"bits":95,"cap":450000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=450001 splits=0 max_bits=66"}
+{"prefix":[23,31,47,191,383,8191,524287,55340232221128654847],"bits":95,"cap":450000,"mode":"eight","status":0,"output":"proved nodes=45014 splits=0 max_bits=54"}
+{"prefix":[23,31,47,191,383,8191,524287,2147483647],"bits":95,"cap":450000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=450001 splits=0 max_bits=62"}
+{"prefix":[23,31,47,191,383,8191,524287,2305843009213693951],"bits":95,"cap":450000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=450001 splits=0 max_bits=62"}
+{"prefix":[23,31,47,191,383,6143,8191,131071,2305843009213693951],"bits":117,"cap":700000,"mode":"eight","status":0,"output":"proved nodes=421744 splits=0 max_bits=62"}
+{"prefix":[23,31,47,191,383,6143,8191,131071,2147483647],"bits":117,"cap":700000,"mode":"eight","status":0,"output":"proved nodes=454871 splits=0 max_bits=72"}
+{"prefix":[23,31,47,191,383,8191,131071,786431],"bits":117,"cap":700000,"mode":"eight","status":0,"output":"proved nodes=103338 splits=0 max_bits=58"}
+{"prefix":[23,31,47,191,383,8191,131071,51539607551],"bits":117,"cap":700000,"mode":"eight","status":0,"output":"proved nodes=56927 splits=0 max_bits=53"}
+{"prefix":[23,31,47,191,383,8191,131071,824633720831],"bits":117,"cap":700000,"mode":"eight","status":0,"output":"proved nodes=57002 splits=0 max_bits=54"}
+{"prefix":[23,31,47,191,383,6143,8191,131071,524287],"bits":117,"cap":700000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=700001 splits=0 max_bits=71"}
+{"prefix":[23,31,47,191,383,8191,131071,26388279066623],"bits":117,"cap":700000,"mode":"eight","status":0,"output":"proved nodes=56578 splits=0 max_bits=53"}
+{"prefix":[23,31,47,191,383,8191,131071,524287],"bits":117,"cap":700000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=700001 splits=0 max_bits=69"}
+{"prefix":[23,31,47,191,383,8191,131071,108086391056891903],"bits":117,"cap":700000,"mode":"eight","status":0,"output":"proved nodes=56572 splits=0 max_bits=53"}
+{"prefix":[23,31,47,191,383,8191,131071,55340232221128654847],"bits":117,"cap":700000,"mode":"eight","status":0,"output":"proved nodes=56592 splits=0 max_bits=53"}
+{"prefix":[23,31,47,191,383,8191,131071,2147483647],"bits":117,"cap":700000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=700001 splits=0 max_bits=67"}
+{"prefix":[23,31,47,191,383,8191,131071,2305843009213693951],"bits":117,"cap":700000,"mode":"eight","status":2,"output":"incomplete: node limit nodes=700001 splits=0 max_bits=74"}
+{"prefix":[23,31,47,191,383,8191,131071,2305843009213693951],"bits":117,"cap":4500000,"mode":"erdos-e11-deep-second-parent","status":0,"output":"proved nodes=1201745 splits=0 max_bits=74"}
+{"prefix":[23,31,47,191,383,8191,131071,2147483647],"bits":117,"cap":4500000,"mode":"erdos-e11-deep-second-parent","status":0,"output":"proved nodes=1345022 splits=0 max_bits=74"}

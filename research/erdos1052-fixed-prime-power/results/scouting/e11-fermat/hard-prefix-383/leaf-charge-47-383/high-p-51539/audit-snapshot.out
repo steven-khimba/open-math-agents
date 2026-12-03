@@ -1,0 +1,6 @@
+p=51539607551, n=8191: incomparable, q<2^24
+All arities at least 2 excluded
+Second neutral M19 and M31 excluded; M17 remains
+Third neutral M19 is compulsory
+Unary menu by least atom: {11: 154, 19: 139, 23: 43, 31: 49, 47: 15, 127: 5, 383: 14, 8191: 4, 524287: 2}
+p=51539607551, n=8191: ALL CASES EXCLUDED
