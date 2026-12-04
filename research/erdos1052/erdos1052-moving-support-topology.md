@@ -90,3 +90,5 @@ On the other hand (2) gives \(-\log|\Lambda|\ge U-\log(8K+2)>U/2\), since \(U\ge
 The argument controls moving prime support and many long constant-multiplier runs in the stated parameter ranges. It leaves open the dominant-transfer case with large support heights or too many distinct compressed nodes.
 
 For bounded \(r\) and logarithmic receiver heights bounded by a fixed power of \(\log a\), (1) forces \(K+1\gg\log a/\log\log a\). If \(K\ge\log a\) this already holds. Otherwise \(\log G=O(\log\log a)\) and taking logarithms in (1) proves the claim. Conversely, when \(K,r\) are bounded, (1) forces some recipient to have \(\log q\ge a^c\) for an effective \(c>0\) depending on the bounds on \(K,r\), once \(a\) is sufficiently large.
+
+The [exact replay](erdos1052-moving-support-topology-replay.py) checks compression, transfer accounting and rational approximation inequalities on the five known unitary perfect numbers and two synthetic successor forests. It exercises all four approximation cases at multiple cut heights.
