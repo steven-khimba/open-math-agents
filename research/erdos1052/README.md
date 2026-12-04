@@ -50,6 +50,8 @@ The [Pratt-closure multiplicity bound](erdos1052-pratt-transfer-multiplicity.md)
 The [Pratt replenishment bound](erdos1052-pratt-replenishment.md) charges virtual overlap with the actual binary forest to outstanding repeated valuations. It also bounds the total cost of high-order residual branches that do not replenish repeated bases.
 The [large primitive-factor bound](erdos1052-stewart-layer-mass.md) uses Stewart’s valuation theorem to charge almost the entire mass of a large eligible cyclotomic layer to distinct simple branches.
 
+The [complete-layer exclusion](erdos1052-exact-prime-power-layers.md) uses the uniform abundance gap for closed squarefree configurations. At a prime-power index, an exact allocation of complete layers must transfer the initial Fermat layer once the dyadic part is at least 64.
+
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 
 The [small split-transfer replay](erdos1052-small-split-transfer.md) admits arbitrary nonsplit prime powers. For genuinely split transfer from 3 through 211 the only solutions are 90 and Wall's number. The replay has dedicated arguments for transfer 25 and 125.
