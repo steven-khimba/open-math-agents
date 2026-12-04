@@ -113,6 +113,85 @@ at least $L_0^2\log(2+L_0)$ by the usual bound on the $j$th prime.
 The charge count and weighted inequality remain valid if every prime
 of order $h_{p,d}$ in each selected layer is used in place of one.
 
+## All primitive layers with a shared Mersenne budget
+
+For any positive integer $n$ write $\Omega_o(n)$ for the number of its
+odd prime factors counted with multiplicity. Applying it to the
+residual cut gives the exact identity
+$$
+\Omega_o(U)-\Omega(E)
+ =M_G-\sum_{q\in G:\ \Omega_o(q+1)>0}(\Omega_o(q+1)-1),
+$$
+where $M_G$ counts the Mersenne primes in the simple residual set $G$.
+A corresponding binary cut identity is
+$$
+\Omega_o(2^a+1)-\Omega(D)
+ =M_F-\sum_{q\in F:\ \Omega_o(q+1)>0}(\Omega_o(q+1)-1).
+$$
+Each Mersenne terminal $q=2^k-1$ pays $k$ dyadic units, and its index
+$k$ is prime. These indices are distinct in $G$ and $F$ jointly
+because those simple sets are disjoint. Thus $M_G$ is at most the
+largest integer $m$ for which the first $m$ primes sum to at most
+$b-\sum_{p\in R}v_2(p^{e_p}+1)$. Likewise $M_F+M_G$ is bounded
+using the total odd-row dyadic cost $a+1$ minus those same repeated
+costs. In particular $M_G=O(\sqrt{b/\log(2+b)})$.
+
+For every repeated row and every $d\mid m_p$, the corresponding
+index $2^{s_p+1}d$ gives a distinct odd primitive factor of
+$p^{e_p}+1$ within that row, with the sole exception of index
+two when $p+1$ is a power of two. Across rows the factors count
+with multiplicity in $\Omega_o(U)$, so an upper threshold on
+the repeated bases is unnecessary here. Every repeated row
+has at least one odd factor in its successor: if $e_p$ is even
+then $v_2(p^{e_p}+1)=1$, while if it is odd then
+$(p^{e_p}+1)/(p+1)$ is odd and greater than one. Therefore
+$$
+\sum_{p\in R}
+\max\!\left(1,\tau(m_p)-[e_p\text{ odd and }p\text{ Mersenne}]\right)
+ \le \Omega(E)+M_G.
+$$
+This forces large outstanding replenishment when the total
+number of mandatory odd layers substantially exceeds the
+Mersenne budget. A single exponent with few odd divisors can
+still carry arbitrarily large logarithmic mass at the level
+of this bound.
+
+## Thinness when a fixed prime is omitted
+
+Fix an odd prime $q$ and let $\mathcal P_q$ be the primes whose
+plus-Pratt trees avoid $q$, counting the root. Then
+$|\mathcal P_q\cap[1,X]|\ll_q X/\log^2 X$.
+For the first sieve, remove $0$ modulo all primes, and also $-1$
+modulo odd primes $r\equiv-1\pmod q$. Such $r$ cannot belong to
+$\mathcal P_q$. The Mertens estimate in arithmetic progressions
+makes the resulting density product of order
+$(\log X)^{-1-1/(q-1)}$. This first bound implies
+$\sum_{r\in\mathcal P_q}1/r<\infty$. A second sieve additionally
+removes $-1$ modulo all odd primes $r\notin\mathcal P_q$. Its
+density product is of order $1/\log^2 X$, as the missing second
+residues contribute a convergent product.
+
+For the details of each sieve, take $R=X^{1/10}$ and sieve at primes
+at most $z=R^\varepsilon$ for a fixed sufficiently small positive
+$\varepsilon$. Account separately for the at-most-$z$ small primes.
+If $\omega(r)$ is the number of removed residues modulo $r$, the
+[Selberg denominator](https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/)
+is $\sum_{d\le R}h(d)$ over squarefree products of the sieving
+primes, with $h(r)=\omega(r)/(r-\omega(r))$. Normalise the full
+product $\prod_{r\le z}(1+h(r))$ as a probability distribution.
+Then the expectation of $\log d$ is
+$\sum_{r\le z}\omega(r)\log(r)/r=O(\log z)$. Markov gives at
+least half the total product in the sum up to $R$ when $\varepsilon$
+is sufficiently small. The CRT errors are at most $2^{\omega_0(d)}$,
+where $\omega_0(d)$ is the number of prime divisors. The Selberg error
+factors $\tau_3(d)$ give an error $O(R^8)$ using the crude bound
+$\tau_3(d)2^{\omega_0(d)}\le d^3$ for squarefree $d$.
+
+If $q\in F$ and $W_q(E')=0$, all selected non-baseline primitive
+roots in the residual cut belong to $\mathcal P_q$. In increasing
+order their $j$th element is $\gg_q j\log^2(2+j)$. This restricts
+their height, but by itself does not control $b$.
+
 ## Replay
 
 Run `python3 erdos1052-pratt-replenishment.py`. It checks the

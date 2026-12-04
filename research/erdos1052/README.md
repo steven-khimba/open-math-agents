@@ -27,14 +27,19 @@ The [five-simple replay at exponent 18](erdos1052-four-simple-phase.md#five-simp
 The [weighted prime-pair sieve](erdos1052-terminal-prime-pair-sieve.md) excludes closed sets of at most \(2t+1\) high rows at every \(t\ge4\). The [Aurifeuillean seed split](erdos1052-aurifeuillean-seed-layers.md) gives two full-order seed primes per odd divisor layer outside three small indices and bounds how their high rows can distribute the resulting payments.
 The [closed unary-cycle bound](erdos1052-closed-unary-high-cycles.md) forces exponentially many rows in an unbranched high component, and classifies cost-one cycles whose payments have multiplicity one.
 The [linear omitted-payment bound](erdos1052-phase-minimum-cycle-linear.md) handles branching high cycles with minimum dyadic phase on the chosen edges. It forces at least a constant number of omitted bits per row when the cycle length is at most a constant times the high cutoff.
+The [logarithmic-form cycle bound](erdos1052-matveev-reset-cycle.md) bounds length even with downward phase changes and saturated segments when branch count and external funding support are small.
 The [binary-weight transfer bound](erdos1052-odd-index-binary-weight.md) handles repeated high rows by counting the valuations paid into them. The [closed-component equality replays](erdos1052-equality-large-cutoff.md) extend the finite depth exclusions and bound how many repeated bases any surviving equality component must contain.
 The [normalised odd-index budget](erdos1052-odd-index-normalised-budget.md) uses the Subspace Theorem to force descent or an exact affine return below a nearly quadratic transfer budget at fixed odd prime-power index.
 The [affine-return bridge](erdos1052-affine-return-bridge.md) isolates the unique crossing row and gives a descent or a short list of first repeated recipients for the returning prime.
+The [polynomial bridge exclusion](erdos1052-affine-bridge-polynomial.md) rules out squared and cubed return primes as the unique bridge in the subquadratic regime, with descent when the return can be replaced by a single simple row.
 The [quadratic repayment bound](erdos1052-indirect-repayment-quadratic.md) extends the direct-child estimate to one selected return along each of arbitrarily long disjoint simple paths.
 The [resultant bound for shared roots](erdos1052-same-root-repayment.md) permits several selected returns through the same simple root, and charges their common valuation scales even when the number of returns grows.
 The [support-gap bound](erdos1052-return-support-gap.md) treats unclustered repayments, with a quadratic exponent bound for one chain and a polynomial bound for fixed total leaf width.
+The [arbitrary-width fork bound](erdos1052-star-return-quadratic.md) uses shifted divisibility to handle a single fork with any number of returning paths.
+The [square-repayment exclusion](erdos1052-square-repayment.md) classifies repayment of a square through its own simple descendants and also gives an outside-valuation lower bound for odd exponents.
 The [Pratt-closure multiplicity bound](erdos1052-pratt-transfer-multiplicity.md) separates the radical of the actual transfer from its repeated-prime multiplicity, with an exact factor for the omitted successors.
 The [Pratt replenishment bound](erdos1052-pratt-replenishment.md) charges virtual overlap with the actual binary forest to outstanding repeated valuations. It also bounds the total cost of high-order residual branches that do not replenish repeated bases.
+The [large primitive-factor bound](erdos1052-stewart-layer-mass.md) uses Stewart’s valuation theorem to charge almost the entire mass of a large eligible cyclotomic layer to distinct simple branches.
 
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 

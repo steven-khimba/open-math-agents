@@ -116,6 +116,22 @@ for a, exponents in EXAMPLES:
         transfer = {r: output[r] for r in repeated}
         assert weight_factored(direct_output) == weight_factored(transfer) + Counter(descendants)
 
+    simple_excess = {
+        group: sum(1 - sum(e for q,e in factor(p+1).items() if q != 2) for p in group)
+        for group in (frozenset(F), frozenset(G))
+    }
+    assert sum(e for p,e in U.items() if p != 2) - sum(outstanding.values()) == simple_excess[frozenset(G)]
+    assert sum(e for p,e in seed.items() if p != 2) - sum(binary.values()) == simple_excess[frozenset(F)]
+    mandatory_layers = 0
+    for p in repeated:
+        e = exponents[p]
+        odd_part = e // (e & -e)
+        divisor_count = sum(odd_part % d == 0 for d in range(1, odd_part + 1))
+        mersenne = set(factor(p+1)) == {2}
+        mandatory_layers += max(1, divisor_count - (e % 2 == 1 and mersenne))
+    residual_terminals = [p for p in G if set(factor(p+1)) == {2}]
+    assert mandatory_layers <= sum(outstanding.values()) + len(residual_terminals)
+
     residual_cost = sum(factor(p**exponents[p]+1).get(2,0) for p in repeated | G)
     repeated_cost = sum(factor(p**exponents[p]+1).get(2,0) for p in repeated)
     assert residual_cost == (D-1).bit_length()

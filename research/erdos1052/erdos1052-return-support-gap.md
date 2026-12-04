@@ -85,3 +85,18 @@ It follows from \(p^{h_0}-1\ge(2/3)p^{h_0}\) that
 If all retained roots are marked, then \(F(0)=\pm1\), and the factor \(2^{L_0}\) can be removed.
 
 For the local \(547\to137\to23\) fixture in the [resultant note](erdos1052-same-root-repayment.md), \(p=3\), \(e=7\), \(C=4\), and \(F(X)=64X^2-8X-5\). The successive prefix integers are \(-21\) and \(-117\), both nonzero and divisible by \(3\) and \(3^2\), respectively.
+
+## Cutting after an arbitrary ancestor-closed prefix
+
+Let \(V\) be an ancestor-closed proper prefix of the retained forest. Replace each first omitted subtree by the constant \(-1\), giving a polynomial \(F_V\). Let \(A_V,H_V\) be the multiplier product and selected valuation sum within \(V\), and \(L_V\) the leaf count of the truncated forest with its new constant leaves. Let \(d\) be the minimum accumulated marked valuation along a root path through a first omitted vertex. Each changed term has degree at least \(d\). Indeed, the change at its cut vertex contains that vertex's monomial factor, and propagating it toward the root introduces the monomial factors at every ancestor. Hence \(CF_V(p)-1\) is odd, nonzero and divisible by \(p^d\), where \(d\le H\le e\).
+
+The coefficient bound gives \(\lVert F_V\rVert_1\le 2^{L_V}A_V\), and the degree is at most \(H_V\). For \(d\ge1\) the same comparison therefore yields
+\[
+ b>d-H_V+\log_p(A/A_V)-L_V\log_p2-\log_p3.
+\]
+On a chain, cut immediately before the \(i\)th of \(r\) marked sites. Then \(d-H_V=h_i\), \(L_V=1\), and \(A/A_V\ge2^{r-i+1}\). Summing over the cuts gives
+\[
+ e-b<r(b+\log_p6)-(\log_p2)\frac{r(r+1)}2
+       \le \frac{(b+\log_p6)^2}{2\log_p 2}.
+\]
+This bound for a single chain allows any number of selected valuations and any spacing between them.
