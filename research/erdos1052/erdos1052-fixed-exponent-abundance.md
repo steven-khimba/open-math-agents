@@ -8,6 +8,22 @@ largest component, or its supplier overlap.
 Together with the existing repeated-$65537$ exclusion
 and the substitution below, it also excludes $a=16$.
 
+The same replay proves that $3$ is simple whenever
+$a=18,20,22$, and that $5$ is present at $a=20$.
+When $a=18$ and $5$ is repeated, it gives exactly
+Wall's number, $146361946186458562560000$.
+Since $5$ divides the binary seed at $a=18$, any
+further solution there must have $5$ simple. The replay
+then forces $7$ and $13$ simple as well, so the four
+smallest odd rows are $3,5,7,13$. Indeed $11$ cannot
+be simple because $11+1$ would give 3 a second supplier
+after $5+1$. The seed $2^{18}+1=5\cdot13\cdot37\cdot109$
+also forces the base $109$. Its exponent is even
+because $109\equiv-1\pmod5$, and an exponent $2\bmod4$
+would pay 13 again since $109^2\equiv-1\pmod{13}$.
+Consequently the remaining branch has a positive
+exponent divisible by four at $109$.
+
 The historical baseline is Subbarao's classification
 for $a\le10$ as reported in
 [Wall's fifth-number paper](https://doi.org/10.4153/CMB-1975-021-9).
@@ -36,19 +52,30 @@ that denominator. Each prime $q$ still in the
 denominator requires a remaining row of base $q$ and
 exponent at least $v_q(\operatorname{den}\rho)$.
 
-For any proposed lower endpoint $L$ for the remaining
-rows, take for each required base its first eligible
-power $q^e\ge L$. The best abundance at each possible
-cost is attained either by this power or by the next
-one, $q^{e+1}$. In fact, for even exponents or
-$q\equiv1\pmod4$ the cost is one. For odd exponents
-at $q\equiv3\pmod4$ it is $v_2(q+1)$.
+If a chosen or absent base $p$ also does not divide
+the residual numerator, no future successor may be
+divisible by $p$. For any proposed lower endpoint
+$L$, take for each required base the smallest
+eligible power of each exponent parity at least
+$L$. Eligibility includes avoidance of the saturated
+primes at most 13, a condition periodic modulo the
+least common multiple of 2 and their decremented
+values. Within a parity class the dyadic cost is
+constant. It is one for even exponents or for
+$q\equiv1\pmod4$, and $v_2(q+1)$ otherwise.
+
 Retain the largest compulsory abundance at each total
-cost. If this leaves $k$ spare units, allow the
-additional rows to be $L,L+2,\ldots,L+2(k-1)$
-regardless of primality or compulsory bases. Their
-product therefore bounds the contributions of all
-possible additional rows.
+cost. For optional rows, exclude all chosen, absent
+and required bases, discard successors divisible by
+any saturated base, and discard integers that fail a
+small prime-power sieve. Group the remaining integers
+by their residue modulo four. Charge one unit to
+rows $1\bmod4$ and at least two to rows $3\bmod4$.
+For each allocation of the spare budget, the smallest
+remaining integers in the two classes give an upper
+bound. This bound permits some composite rows and
+multiple powers of the same base, which only enlarge
+it.
 
 The resulting upper bound is nonincreasing with $L$:
 each compulsory parity class can only lose eligible
@@ -64,6 +91,13 @@ remaining budget, only their powers can be next.
 All comparisons are rational. Each factorisation
 is checked by recomposition and by SymPy's
 [deterministic primality test below $2^{64}$](https://docs.sympy.org/latest/modules/ntheory.html#sympy.ntheory.primetest.isprime).
+
+Run the smaller range with the default command. Use
+`--stratified` for the additional cases at exponents
+18, 20 and 22. In these cases an absent base is
+excluded from the outset, the fixed row 3 is charged
+at its actual cost when simple, and a required repeated
+base is assigned its minimum exponent two until chosen.
 
 ## The simple row at exponent 16
 
