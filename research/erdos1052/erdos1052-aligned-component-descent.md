@@ -209,3 +209,71 @@ proper aligned descent. It retains only the odd row 3,
 whose original supplier is the removed row 11. The
 outgoing factor 3 replaces the entire seed on the
 retained side.
+
+## Deterministic descent at a specified exponent
+
+For arbitrary $b<a$, a kept set is uniquely determined
+if it exists. First require that every prime of $S_b$
+is an odd base of $N$. Start with those full rows of
+$N$ and follow every odd successor edge, taking the
+entire directed reachability set $K_b$. Then $2^bM$
+is a descent precisely when the rows in $K_b$ with the
+new seed satisfy the odd valuation balance. No search
+over choices of rows is needed.
+
+Indeed a putative descent must include the seed bases
+and be closed under all outgoing edges. Conversely,
+every odd row of a unitary perfect number is reachable
+from its own seed: otherwise its unreachable rows have
+no incoming odd payment from outside that set, and
+their abundance is a positive dyadic power multiplied
+by their odd output to the rest. It is then at least 2,
+which is impossible for a subset of the odd rows.
+Apply this to $2^bM$ to conclude that its kept set is
+exactly $K_b$. Testing that set by the odd valuations
+suffices by the preceding abundance argument. The
+condition on the seed's prime support can also be
+tested without factoring $S_b$, by repeatedly taking
+its greatest common divisor with the product of the
+original odd rows and dividing out the common factor.
+
+There is also a small exact set of possible exponents
+to test. Except for $b=3$, $2^b+1$ has a prime of
+base-2 order $2b$ by
+[Bang--Zsigmondy](https://zenodo.org/records/2131326)
+applied to $2^{2b}-1$. The cases $b=1$ and $b=2$ can also be read directly from the seeds
+3 and 5, which have orders 2 and 4. Thus it suffices to
+test $b=3$ and the half-orders of 2 at original odd
+bases with even order, keeping only $1\le b<a$.
+This gives at most one extra candidate beyond the
+number of odd bases; it does not depend on enumerating
+every integer below $a$. Odd valuation checks still
+apply even when a primitive seed prime is present.
+
+The reachability rule also restricts intersections of
+two distinct descents. Let $B,C$ be their odd row sets
+and $W=B\cap C$, and denote their seeds by $S_b,S_c$.
+At a prime $q$ of $W$, let $h_q$ be the original seed
+valuation plus the incoming valuation from rows outside
+$B\cup C$. The total odd input needed by $W$ at $q$
+after its internal payments is
+$$
+ v_q(S_b)+v_q(S_c)-h_q,
+ \qquad 0\le h_q\le\min(v_q(S_b),v_q(S_c)).
+$$
+To check the formula, the seed of the $B$ descent
+replaces exactly $h_q$ and the payments from
+$C\setminus B$. The seed of the $C$ descent replaces
+exactly $h_q$ and the payments from $B\setminus C$.
+In particular, if the two seeds are coprime, $h_q=0$
+on $W$ and a shared row cannot receive payments from
+both exclusive parts. In all cases a nonempty
+intersection must contain an odd row based at a prime
+from at least one of the two new seeds. Otherwise the
+formula gives no external input anywhere in $W$, which
+is impossible by the abundance bound.
+
+The [exact descent replay](erdos1052-aligned-component-descent.py)
+checks the reachability rule and its order-based candidate
+list against exhaustive subset enumeration on all five
+known examples.
