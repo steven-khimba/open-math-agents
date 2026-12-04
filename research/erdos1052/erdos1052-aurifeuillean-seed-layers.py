@@ -1,6 +1,6 @@
 """Exact small-index check for the two primitive Gaussian seed factors."""
 
-from math import prod
+from math import gcd, prod
 
 
 def largest_prime_factor(n):
@@ -41,5 +41,28 @@ def check_small_indices():
     print("Both primitive factors verified for the 125 odd indices from 7 to 255.")
 
 
+def check_signed_receivers():
+    for prime in (7, 11, 13, 17, 19, 23, 29, 31, 37, 41):
+        sign_twist = 1 if prime % 8 in (1, 7) else -1
+        for depth in (1, 2, 3):
+            lower_index = prime**(depth - 1)
+            lower = 2**((lower_index - 1) // 2)
+            upper = 2**((prime * lower_index - 1) // 2)
+            shared = 2*lower*lower + 1 if prime % 8 in (5, 7) else 1
+            outputs = []
+            for sign in (-1, 1):
+                numerator = 2*upper*upper + 2*sign*upper + 1
+                denominator = 2*lower*lower + 2*sign*sign_twist*lower + 1
+                layer, remainder = divmod(numerator, denominator)
+                assert remainder == 0 and layer % 4 == 1
+                output = (layer + 1) // 2
+                assert output % shared == 0 and gcd(output // shared, shared) == 1
+                assert output > shared
+                outputs.append(output)
+            assert gcd(*outputs) == shared
+    print("Verified 30 signed receiver pairs.")
+
+
 if __name__ == "__main__":
     check_small_indices()
+    check_signed_receivers()

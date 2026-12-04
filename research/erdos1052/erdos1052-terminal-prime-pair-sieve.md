@@ -136,3 +136,45 @@ The exact cut forces \(M\log A(K)>1-1/(2M)\).
 These contradict one another for \(t\ge23\),
 as \(z\le2t+1\). The elementary finite harmonic bound
 already covers \(4\le t\le22\).
+
+## The equality case requires an unseeded prime input
+
+For a closed high set with \(z=2t+2\), the same
+abundance bounds give \(M\log A(K)<1-1/(4M)\).
+For \(t\ge23\), use \(11.475/12+z/(4M)\).
+For \(4\le t\le22\), use \(H_z/12+z/(4M)\).
+Hence \(2^z-J<4M-1\). Because the gap is positive
+and is \(-1\) modulo \(2M\), the gap is exactly
+\(2M-1\), giving
+\[
+J=4M^2-2M+1=\Phi_6(2^{t+1}).
+\]
+Since \(J<(2M+1)^2\) and all receiving bases are
+high, this value is one prime.
+
+Write \(n=t+1\). If a prime \(\ell\ge5\) divides \(n\)
+then \(\Phi_6(2^{n/\ell})\) is a proper factor of \(J\).
+If \(n\) is odd, \(3\mid J\). If \(n=2m\) for odd
+\(m>1\), set \(y=2^{(m-1)/2}\) and use
+\[
+16y^8-4y^4+1=
+(4y^4-4y^3+2y^2-2y+1)
+(4y^4+4y^3+2y^2+2y+1).
+\]
+Both factors exceed one. Thus \(n=2^i3^j\) with
+\(i\ge2\) is necessary. For such \(n\),
+\(\Phi_6(2^n)=\Phi_{6n}(2)\).
+If this is prime, it exceeds \(6n\), so its
+order for 2 is \(6n\) by the cyclotomic
+order criterion. The dyadic valuation of that
+order is \(i+1<t+1\). Hence \(J\) is not a seed
+prime when \(M\mid a\), and its unique incoming
+valuation unit must come from an odd row outside
+the closed set.
+
+The finite replay also checks \(H_z/12+z/(4M)<
+1/2-1/(4M)\) for \(z=2t+2\) and \(4\le t\le112\).
+The exact cut would require a larger abundance,
+since its gap is at least \(2M-1\). Therefore
+the equality size is excluded throughout that
+finite range.

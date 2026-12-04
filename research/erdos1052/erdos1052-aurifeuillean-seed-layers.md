@@ -12,7 +12,9 @@ prime factor of \(m\). Full order here means order
 exactly \(4m\). The prime-power pair in the
 [upstream Lean reduction](https://github.com/lefttosolve2/open-math-agents/pull/88071)
 is a special case. For historical context, see
-[Schinzel on primitive prime factors](https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/on-primitive-prime-factors-of-anbn/FF4F8CB4D5BEDD2854151670559F36C6).
+[Schinzel on primitive prime factors](https://doi.org/10.1017/S0305004100040561).
+Schinzel’s theorem already gives exactly these three exceptions.
+The Gaussian derivation tracks the valuations for the cuts below.
 
 ## Exact primitive mass in each half
 
@@ -130,3 +132,88 @@ Taking logarithms therefore gives
 unless that half has a full-order prime larger than
 \(m^C\). For fixed \(\ell\) and growing \(j\) the
 coefficient \(1/2\) improves to 1.
+
+## Exact common receivers in an odd prime-power layer
+
+Here \(m=\ell^j\) denotes the layer index, with \(\ell>5\)
+prime and \(j\ge1\). Put \(n=\ell^{j-1}\), \(z=2^{(n-1)/2}\),
+\(w=2z^2\), \(b=(\ell-1)/2\), \(y=zw^b\), and
+\(\chi=(2/\ell)\). Use \(A_s(x)=2x^2+2sx+1\)
+for \(s=\pm1\). The signed cyclotomic factors are
+\[
+G_s=\frac{A_s(y)}{A_{s\chi}(z)}.
+\]
+Indeed these are the two Gaussian norm quotients
+between successive prime-power layers. The raw sign
+changes by \(\chi\) since the sign of the real part
+of \((1+i)^n\) is \((2/n)\) at odd \(n\).
+Both \(G_s\) are 1 modulo 4. Their odd successors
+\(U_s=(G_s+1)/2\) obey
+\[
+\gcd(U_+,U_-)=
+\begin{cases}
+1, &\ell\equiv1,3\bmod8,\\
+2^n+1, &\ell\equiv5,7\bmod8.
+\end{cases}
+\]
+In the second case removing \(2^n+1\) from both sides
+also removes every prime it contains from the two
+residual factors.
+
+To prove the gcd formula, an odd common divisor of
+the successors divides their two numerators
+\[
+N_s=w^\ell+w+2+2sz(w^b+\chi).
+\]
+Subtracting these numerators gives \(w^b\equiv-\chi\).
+Their sum then gives \(w\equiv-1\), since
+\(w^\ell=w(w^b)^2\equiv w\) under \(w^b\equiv-\chi\)
+and \(\ell=2b+1\). Compatibility is exactly
+\((-1)^b=-\chi\), the two shared phases above.
+Conversely when the phases agree, \(g=w+1\) divides
+both numerators, and both denominators are coprime
+to \(g\) because they are \(2s\chi z\bmod g\).
+
+For a prime \(q\mid g\), extra valuation can occur
+only if \(q\mid3\ell^2+2\ell+3\). Indeed, divide \(N_s\)
+by \(w+1\) and reduce modulo \(q\). This gives
+\(\ell+1+s\chi(\ell-1)z\); if zero, square and use
+\(z^2\equiv-1/2\). The base-two order modulo \(q\)
+is \(2\ell^i\) for \(0\le i\le j-1\). If \(i=0\),
+then \(q=3\) and \(3\nmid3\ell^2+2\ell+3\).
+If \(i\ge2\), even twice \(q\) exceeds that even
+coefficient. If \(i=1\), the even quotient of the
+coefficient by \(q\) is 3 modulo \(\ell\) and is less
+than \(2\ell+3\), hence equals \(\ell+3\). But the
+coefficient is 24 modulo \(\ell+3\), and no prime
+\(\ell>5\) has \(\ell+3\mid24\). Thus every shared
+valuation is paid exactly once per signed successor
+at the multiplicity in \(g\).
+
+Whenever the two signed factors are entire prime-power
+rows in a unitary perfect number, this describes
+their common receivers exactly. In the shared phases,
+all prime factors of \(g\) must be repeated nonseed
+receivers. They are nonseed because \(2^n\equiv-1\)
+at each and the actual binary exponent is twice an
+odd multiple of \(n\). There are at least \(j\) of
+them by [Bang–Zsigmondy](https://zenodo.org/records/2131326),
+using orders \(2,2\ell,\ldots,2\ell^{j-1}\).
+
+In particular, at binary exponent \(a=2m\) with
+\(\ell^h\mid m\), \(\ell\equiv5,7\bmod8\) and \(\ell>5\),
+a unitary perfect number with at most \(R\) repeated
+odd bases has at least \(3h-2R\) simple seed bases
+across the \(h\) layers of orders \(4\ell^j\).
+Each layer has at least two distinct prime bases.
+If a layer has exactly two and both are simple, its
+two signed factors are those two simple rows. Here
+there is no imprimitive norm factor because
+\(\operatorname{ord}_{\ell}(2)\ne4\) for \(\ell>5\).
+If there are \(c\) such layers, their deepest layer
+forces at least \(c\) distinct nonseed repeats.
+Writing \(R_s\) for the repeated seed bases among
+the tracked layers gives \(c+R_s\le R\).
+There are at most \(R_s\) further two-base layers,
+so their total distinct seed bases number at least
+\(3h-c-R_s\). Discounting \(R_s\) yields the claim.

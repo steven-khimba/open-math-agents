@@ -58,3 +58,9 @@ total_upper = Fraction(4163 + 3428 + 3847 + 36 + 1, 1000)
 assert 3 * (Fraction(3142, 1000)**2 / 9 - 1) < Fraction(291, 1000)
 assert total_upper / 12 + Fraction(47, 4*2**23) < 1 - Fraction(1, 2**24)
 print(initial_bound / scale, float(mid_bound), float(selberg_main), float(selberg_error))
+
+for t in range(4, 113):
+    M = 2**t
+    z = 2*t+2
+    harmonic = sum(Fraction(1,i) for i in range(1,z+1))
+    assert harmonic/12 + Fraction(z+1, 4*M) < Fraction(1,2)
