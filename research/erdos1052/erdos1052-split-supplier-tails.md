@@ -113,3 +113,68 @@ The limiting matrix can still lose unweighted input, including
 the exact binary row and dyadic budget. The tail and donor
 bounds leave open both growing split-prime mass and arbitrarily
 large binary exponent with a bounded donor.
+
+## Indirect receivers in the binary group
+
+Use genuine split primes, including split payments in the
+binary seed. Let $D$ be the total transfer out of the binary
+group and $I$ consist only of split primes paid by an odd
+row of that group. Thus $I$ can omit arbitrarily many prime
+factors of $D$ supplied only by the binary row. Put
+$W=D/2^{\lfloor\log_2D\rfloor}$ and
+$A=W/(1+2^{-a})$, the odd abundance of the binary group.
+Write $G=2-2^{-37}$ for the exact full-primary cap above.
+
+For $I\ne\varnothing$, set $R=\min I$ and
+$Z_I=\prod_{q\in I}q/(q-1)$. Then
+$$
+ 1-\frac GA
+ \le 2(Z_I-1)+\frac{\lfloor\log_2(2R)\rfloor+2}{R}.
+ \tag{4}
+$$
+If $I$ is empty then $A\le G$. This is the
+[terminal deletion argument for simple rows](erdos1052-charged-path-multiplicity.md#a-bound-using-only-the-two-receiving-supports)
+with full primaries and the actual indirect support.
+
+Mark the odd rows of the binary group that pay a prime
+in $I$, and delete them and all their odd ancestors.
+The kept forest is closed under full odd children and
+every odd successor factor is paid internally in full.
+Its abundance is therefore at most $G$. No row has to
+be deleted on account of a split prime paid only by
+the binary seed.
+
+The deleted forest is a union of paths from marked
+rows with no marked descendant. These rows are
+incomparable. Choose a distinct terminal descendant $t$
+of each starting row $p$, counting $t=p$ when $p$ itself
+is a terminal. The path beginning at $p$ has reciprocal
+abundance at least $(p-1)/(p+1)$, by the growth bound
+$y\ge2x-1$ for any parent $y$ of $x$. Its deficit is
+therefore at most $\min(1/R,2/(t+1))$, since
+$p+1\ge2R$ and $t\le p$. The deficit on the union of paths
+is at most their sum, allowing common ancestors to be
+counted more than once in this upper bound.
+
+Each terminal successor is even, with all its odd
+factors in $I$. Summing $2/(t+1)$ over the possible
+successors with a nontrivial odd part gives at most
+$2(Z_I-1)$ by geometric series. The other successors
+are distinct powers of two. Summing
+$\min(1/R,2^{1-j})$ over $j\ge1$ gives at most
+$(\lfloor\log_2(2R)\rfloor+2)/R$. This proves (4),
+without a count of rows or transfer valuations.
+
+For example, consider $a\ge40$ and $W\ge2-2^{-40}$.
+Then $A>2-3\cdot2^{-40}$ and $1-G/A>2^{-39}$.
+If $R\ge2^{52}$, the last term of (4) is less than
+$2^{-41}$. Thus $Z_I-1>2^{-41}$ and
+$$
+ \sum_{q\in I}\frac{1}{q-1}\ \,\ge\log Z_I>2^{-42}.
+$$
+In this mantissa range, either an indirect receiver
+is below $2^{52}$ or the indirect support carries this
+positive reciprocal mass. In particular a sequence
+with bounded $|I|$ and all its indirect receivers
+tending to infinity cannot enter the range, even if
+the seed pays arbitrarily many other split primes.
