@@ -97,7 +97,15 @@ def main():
     assert 3**7 + 1 == 4 * 547 and 547 + 1 == 4 * 137 and (137 + 1) % 3 == 0
     assert 3**9 + 1 == 4 * 7 * 19 * 37 and (37 + 1) % 19 == 0
     assert all(primary_factor(p) == (p, 1) for p in (7, 19, 31, 37, 61, 137, 547))
-    intervals = excluded_intervals(Fraction(10000, 9999))
+    assert 17 + 1 == 2 * 9 and 9 + 1 == 2 * 5 and (5 + 1) % 3 == 0
+    assert 17**2 + 1 == 2 * 5 * 29 and (29 + 1) % 5 == 0
+    assert 17**3 + 1 == 2 * 27 * 7 * 13 and (13 + 1) % 7 == 0
+    assert all(primary_factor(p) == (p, 1) for p in (5, 7, 13, 17, 29))
+    inflation = Fraction(10000, 9999)
+    assert Fraction(23, 22) * NO_ROW_3_CAP < Fraction(512, 257)
+    assert Fraction(4, 3) * Fraction(34, 33) * Fraction(1382, 1000) * Fraction(23, 22) < Fraction(512, 257)
+    assert Fraction(32, 17)**2 > 2
+    intervals = excluded_intervals(inflation)
     length = sum((end - start for start, end in intervals), Fraction(0))
     assert len(intervals) == 69 and length == Fraction(175074662237, 295215475500)
     print(f"Verified {sum(len(bounds) for _, _, bounds in FIXED_CASES)} full-primary gaps in {visited} states.")

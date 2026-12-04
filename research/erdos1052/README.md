@@ -8,7 +8,7 @@ At sufficiently large dyadic part, the [full-primary residue screen](erdos1052-s
 
 The [small split-transfer replay](erdos1052-small-split-transfer.md) admits arbitrary nonsplit prime powers. For genuinely split transfer from 3 through 113 the only solution is 90, including a separate exclusion for transfer 25 with residual rows 7, 13 and 25.
 
-The [full-primary mantissa gaps](erdos1052-full-primary-split-intervals.md) bound the dyadic part at fixed genuinely split transfer for 69 explicit mantissa intervals and a small charge-inflation factor. Their union has length 59.30% of the mantissa range and permits arbitrary nonsplit prime powers.
+The [full-primary mantissa gaps](erdos1052-full-primary-split-intervals.md) bound the dyadic part at fixed genuinely split transfer for 69 explicit mantissa intervals and a small charge-inflation factor. Their union has length 59.30% of the mantissa range and permits arbitrary nonsplit prime powers. For fixed prime transfers in those intervals the odd part is bounded as well, giving finiteness at each such transfer.
 
 The [large prime-index exclusion](erdos1052-three-chain-prime-index-exclusion.md) shows that in the three-chain class every sufficiently large binary exponent must be a power of two with a prime Fermat seed. It closes the remaining four prime-index phases by signed factorization and finite first-payment replays.
 
