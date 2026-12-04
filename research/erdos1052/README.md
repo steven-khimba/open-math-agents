@@ -28,6 +28,9 @@ The [weighted prime-pair sieve](erdos1052-terminal-prime-pair-sieve.md) excludes
 The [closed unary-cycle bound](erdos1052-closed-unary-high-cycles.md) forces exponentially many rows in an unbranched high component, and classifies cost-one cycles whose payments have multiplicity one.
 The [binary-weight transfer bound](erdos1052-odd-index-binary-weight.md) handles repeated high rows by counting the valuations paid into them. The [closed-component equality replays](erdos1052-equality-large-cutoff.md) extend the finite depth exclusions and bound how many repeated bases any surviving equality component must contain.
 The [normalised odd-index budget](erdos1052-odd-index-normalised-budget.md) uses the Subspace Theorem to force descent or an exact affine return below a nearly quadratic transfer budget at fixed odd prime-power index.
+The [affine-return bridge](erdos1052-affine-return-bridge.md) isolates the unique crossing row and gives a descent or a short list of first repeated recipients for the returning prime.
+The [quadratic repayment bound](erdos1052-indirect-repayment-quadratic.md) extends the direct-child estimate to one selected return along each of arbitrarily long disjoint simple paths.
+The [Pratt-closure multiplicity bound](erdos1052-pratt-transfer-multiplicity.md) separates the radical of the actual transfer from its repeated-prime multiplicity, with an exact factor for the omitted successors.
 
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 
