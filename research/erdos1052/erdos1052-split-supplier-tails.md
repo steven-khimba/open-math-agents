@@ -1,0 +1,115 @@
+# Abundance tails controlled by split suppliers
+
+Let $N$ be unitary perfect, $a=v_2(N)$, and let $T$ consist of
+the odd primes paid by at least two distinct primary rows $x+1$,
+including the binary row. A prime paid by a single row can have
+an arbitrarily large exponent. The following bounds depend on
+$T$, with no bound on the number of repeated odd primes.
+
+Write $P_s(T)=\prod_{r\in T}(1-r^{-s})^{-1}$. For $0<s<1$,
+the full odd primary rows satisfy
+$$
+ \sum_{x\text{ odd primary}} (x+1)^{-s}
+ \le K_s(T):=
+ \left(1+\frac{2^s}{(1-2^{-s})(2^s-1)}\right)P_s(T).    \tag{1}
+$$
+Consequently their log abundance above $X\ge3$ is at most
+$2(X+1)^{s-1}K_s(T)$. The number of rows through $X$ is at
+most $(X+1)^s K_s(T)$.
+
+## The path cover
+
+Remove the rows whose bases lie in $T$. For every remaining
+row $x$, choose one receiving prime $p\notin T$ dividing
+$x+1$ if one exists. Its entire primary $y=p^{v_p(N)}$
+divides $x+1$: the receiver has only one supplier. In
+particular $x\ge2y-1$. No two choices can use the same
+receiver. Thus the chosen links give vertex-disjoint paths
+of odd primaries ending at distinct rows $t$ with
+$t+1=2^k d$, where $k\ge1$ and $d$ is supported on $T$.
+Rows with no chosen links are included as paths of length one.
+
+Upward from a terminal $t$, the row at distance $j$ is at
+least $2^j(t-1)+1$. Since $t\ge3$, its weight $(x+1)^{-s}$
+is at most $2^{s-js}(t+1)^{-s}$. Sum over distances and then
+over the geometric series for all possible terminal successors.
+This gives the term with the geometric prefactor in (1).
+Each removed row has weight at most $r^{-2s}$ for its base
+$r\in T$. The sum of those weights is bounded by the terms
+for $r^2$ in the Euler product $P_s(T)$. For $x>X$ use
+$\log(1+1/x)\le1/x\le2(x+1)^{s-1}(x+1)^{-s}$.
+
+The bound localises at any $Y\ge3$. Use $T\cap[3,Y]$ for
+the terminal series and the removed rows with bases at most
+$Y$. The paths whose terminal successors involve a split prime
+above $Y$ have $t+1>2Y$. Each such path contributes log
+abundance at most $4/(t+1)$, and each removed row with base
+above $Y$ contributes at most $1/Y^2$. The disjoint paths and
+removed rows number at most $a+1$, since each uses at least
+one unit of the total dyadic cost $a+1$. Thus the
+bound for the log tail is still valid with the replacement
+$$
+ K_s(T)\longmapsto K_s(T\cap[3,Y]),
+ \qquad \text{and an added error at most }\frac{2(a+1)}{Y}.
+                                                               \tag{2}
+$$
+
+## A bounded donor or escaping split-prime mass
+
+Use the full-primary pure gap from
+[V-sion-V's exact replay, note #1216084](https://lefttosolve.com/api/desk/board?problem=Erdos1052.erdos_1052&since=1216083).
+The replay bounds a finite odd-primary forest with full payments,
+distinct receivers and all odd successor factors internal by
+$2-2^{-37}$ whenever its abundance is below $2$. Its proof
+allows independent roots, so it applies to a prefix that does
+not include the actual suppliers of those roots.
+An independent local run using exact primality and rational
+arithmetic exhausted the last interval at $2^{39}$.
+
+If no odd primary $x\le X$ supplies a split base, the prefix
+through $X$ has these properties. Each odd factor of an
+inspected successor accounts for the receiving exponent in
+full. The receiving row is strictly smaller than the supplier
+and thus also in the prefix. The prefix abundance is less than
+$2$, as it is bounded by the full odd abundance.
+
+For $a\ge40$ the log abundance missing from that prefix
+is at least $2^{-39}$. Indeed,
+$$
+\log\frac{2}{(2-2^{-37})(1+2^{-a})}
+\ge 2^{-38}-2^{-a}>2^{-39}.
+$$
+Combining this with (1), and using
+$\log P_s(T)\le(1-3^{-s})^{-1}\sum_{r\in T}r^{-s}$, gives
+$$
+ \sum_{r\in T} r^{-s}
+ \ge (1-3^{-s})(1-s)\log(X+1)-O_s(1).                 \tag{3}
+$$
+For example, the constant in $O_s(1)$ can be taken as
+$(1-3^{-s})\log(2^{40}K_s(\varnothing))$. By (2), a version
+with the sum restricted to $r\le Y$ holds when
+$Y\ge 2^{42}(a+1)$, with $2^{41}$ replacing $2^{40}$ in
+that constant. Therefore an unbounded sequence of $a$ with
+bounded split-prime $s$-moment through $2^{42}(a+1)$ has,
+along a subsequence, a fixed odd row supplying a fixed split
+prime in every member. This works in particular for bounded
+split count, even with arbitrarily many nonsplit repeated bases.
+
+## Discounted valuation limits
+
+Under the full, untruncated moment hypothesis, (1) also makes
+the matrices $v_q(x+1)/(x+1)$ uniformly summable in the two
+indices $x,q$. The norm of one row is at most
+$\log_2(x+1)/(x+1)$. The entire tail above $X$ is bounded
+by $K_s(T)\sup_{u\ge X+1}u^{s-1}\log_2 u$, which vanishes
+uniformly. The binary row has norm $O(a2^{-a})$. Passing
+to a subsequence stabilising the support at every fixed row
+gives convergence in $\ell^1$, with the limiting odd abundance
+equal to $2$ when $a\to\infty$. This extends the weighted
+ledger argument in [the exponent-capacity sieve](erdos1052-exponent-capacity-sieve.md#compactness-of-the-discounted-valuation-matrix)
+under a separate hypothesis on genuine split receivers.
+
+The limiting matrix can still lose unweighted input, including
+the exact binary row and dyadic budget. The tail and donor
+bounds leave open both growing split-prime mass and arbitrarily
+large binary exponent with a bounded donor.
