@@ -324,6 +324,25 @@ shape survives at growing $k$.
 
 ## The prime Fermat seed
 
+At fixed prime transfer and sufficiently large dyadic part $k$,
+a prime initial Fermat factor $p=2^k+1$ already forces $m=1$.
+Write $x=2^k$. Its corrected input is $(x+1)^e$, where
+$e=1+v_p(m)\le23$. If pure, its abundance would be at least
+$2/(1+x^{-1})^{23}$, eventually above the fixed mantissa.
+Thus the initial layer spends the sole transfer unit. If $m>1$,
+the high-phase shape above forces $m=p^u$, as $p$ is the only
+candidate overlap prime in $2^k+1$.
+
+The first $p$-layer loses one copy of $p$ and gains none. Its
+input is $(x^p+1)/(x+1)^2$, so if pure its abundance is exactly
+$(1+x^{-1})^2/(1+x^{-p})$. Each terminal exceeds $x/2-1$,
+whose abundance would already exceed the whole layer's.
+The Mersenne value $x-1$ cannot be prime because $k$ is even.
+All terminal exponents are then odd and at least $k+1$, giving
+total relative path deficit at most $4/(3x)$. But the required
+deficit is $(2/x+x^{-2}-x^{-p})/(1+x^{-1})^2>4/(3x)$
+for $x\ge16$. This first layer would need a second unit.
+
 Suppose $a=2^t$, $t$ is even, $y=2^{2^t}+1$ is prime, and
 the prime split transfer $q>1033$ has no direct seed payment.
 This configuration is impossible. The no-direct condition
