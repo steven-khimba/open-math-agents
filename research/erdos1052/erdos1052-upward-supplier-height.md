@@ -145,6 +145,22 @@ contradicting (1). In particular gaps between groups
 of upward payments cannot support a further increase
 in row size above $B$.
 
+When $w=1$ and the largest row exceeds $B$, this is
+an actual directed chain of growing rows. Consecutive
+intervals covering the range above $B$ must meet at
+an endpoint: overlap is forbidden by $w=1$ and gaps
+are forbidden by (1). The right endpoint of an
+interval is its supplier's largest recipient, and it
+is the supplier of the next interval. Every row on
+that chain after its first supplier has exactly one
+incoming odd supplier from below itself. If it gets no
+binary payment, it must also receive a payment from a
+larger odd row, because its upward supplier cannot pay
+it in full. In particular the largest row must be
+seeded when $w=1$ and it has an upward supplier.
+If $w=1$ and the largest row has no upward supplier,
+it already receives solely from the seed.
+
 ## Separate odd components
 
 Apply the same argument separately to each weak
