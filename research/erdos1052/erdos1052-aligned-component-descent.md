@@ -120,3 +120,92 @@ and it also crosses the cut for $t=6$, whose seed is
 $65$. Consequently Wall's number admits no proper
 aligned descent. These checks use exact prime-power
 products and successor divisibility.
+
+## Descents with unaligned seeds
+
+Write $S_a=2^a+1$. Suppose $2^bM$, with $0<b<a$, is
+formed from $N$ by retaining full odd rows, and write $R$
+for the removed rows. Let $S_R$ and $S_M$ be the parts
+of $S_a$ on the removed and retained bases. A necessary
+and sufficient condition for $2^bM$ to be unitary perfect
+is that no retained odd row pays a removed base and
+$$
+ S_b=S_M\,D_{R\to M},
+$$
+where $D_{R\to M}$ is the odd product paid into retained
+bases from removed rows. Indeed the condition is precisely
+the equality of odd valuations after removal. As before,
+the new abundance must then be an integral power of two
+between 1 and 3. Necessity follows by comparing the
+odd valuations at each retained base and its absence at
+each removed base.
+
+For any such descent, the sum of removed dyadic costs is
+$a-b$ by the binary valuation balance. The removed
+abundance is
+$$
+ A_R=\frac{1+2^{-b}}{1+2^{-a}},
+$$
+so each removed row strictly exceeds $2^b$. Since
+$S_M\mid\gcd(S_a,S_b)$, every seed prime absent from
+$S_b$ must be a removed base.
+
+### Small drops at a power-of-two exponent
+
+If $a$ is a power of two, $S_a$ and every $S_b$ with
+$0<b<a$ are coprime. This follows from
+$\gcd(2^a+1,2^b+1)=1$ when $a$ and $b$ have different
+dyadic parts. Consequently all seed bases are removed.
+If the removed graph is acyclic, one removed row has
+no incoming removed edge. Since it also has no incoming
+retained edge, it is the full seed primary of its base.
+In particular every acyclic descent obeys
+$$
+ 2^b < \max_{p\mid S_a}p^{v_p(S_a)}.
+$$
+
+Suppose now that $a\ge4$ is a power of two and $S_a$ is
+composite. It has at least two distinct prime factors:
+an odd proper prime power $p^e=2^a+1$ with $e$ odd gives
+an odd geometric factor greater than 1 in $p^e-1$;
+if $e$ is even then $p^{e/2}-1$ and $p^{e/2}+1$ are
+powers of two differing by 2, yielding only $2^a+1=9$.
+Every seed prime is $1\pmod{4a}$, so each full seed
+part is at most $S_a/(4a+1)$. If $a-b\le\log_2(4a)$,
+this is strictly less than $2^b$. Therefore each seed
+row needs another supplier among the removed rows and
+is genuinely split in $N$. Every nonseed removed row
+also has an incoming removed edge, since it receives
+neither binary nor retained supply. In particular the
+removed graph has a directed cycle, and every removed
+row is reachable from a cycle in that graph. A single
+nonsplit seed prime rules out all descents in this
+range, regardless of split payments elsewhere.
+
+A drop of one at a power of two $a\ge2$ removes only one
+cost-one row. The row receives solely from the binary
+seed, so this is precisely the nonsplit prime Fermat
+descent. A drop of two from a prime seed $p=S_a$ at
+$a\ge8$ is impossible. The row at $p$ has cost one
+since $p\equiv1\pmod4$, and both removed rows are
+therefore of cost one. Write them as $x=p^e$ and $y$.
+The abundance identity is
+$$
+ p(x+y+1)=3xy.
+$$
+If $e=1$, this forces $y=(p+1)/2=2^{a-1}+1$. This is
+composite since $a-1$ is odd and greater than 1, and
+the preceding prime-power argument excludes a proper
+prime power since $a-1\ne3$. If $e\ge2$, the equation
+gives $y=p(x+1)/(3x-p)<p$. But the removed row $y$ is
+the only row that can pay the missing $p^{e-1}$, so
+$y+1\ge2p^{e-1}\ge2p$, a contradiction.
+
+Across all smaller exponents and retained subsets of the
+five known examples, the descents are $60\to6$,
+$87360\to60$, $87360\to6$, and Wall's number to $6$.
+The last is possible even though Wall's number has no
+proper aligned descent. It retains only the odd row 3,
+whose original supplier is the removed row 11. The
+outgoing factor 3 replaces the entire seed on the
+retained side.
