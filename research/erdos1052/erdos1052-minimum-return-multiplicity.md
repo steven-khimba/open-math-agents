@@ -2,11 +2,11 @@
 
 Let \(p^e\) be an odd prime-power row in a unitary perfect number. Its simple descendants are the odd simple rows reached by following a first outgoing payment from \(p^e\) and then only simple rows. Select \(e-b\) returned valuation units from those descendants, counting multiplicity. Suppose
 \[
- 1\le b\le e/2,\qquad v_2(b)<v_2(e),
+ 1\le b\le e/2,\qquad e\ \text{even},
 \]
 and every row contributing a positive selected amount contributes at least \(b\) units. Then the only possibility is \(b=1,e=2,p=3\), with the selected cycle \(3^2\to5\to3\). In particular, apart from this cycle a repeated row of even exponent needs at least two valuations from outside its simple descendants. The assertion allows arbitrarily many simple roots, branches and unselected payments.
 
-## The full odd successor must be used
+## Exact constant term
 
 Retain the selected rows and their simple ancestors. Selected roots are distinct primes. Their trees are disjoint, since each simple row has only one incoming valuation. Other odd payments, including unselected returns, are folded into even multipliers. For each retained vertex with full value \(x_v\), write
 \[
@@ -24,12 +24,11 @@ Let \(F\) be the product of the root polynomials, \(A\) its leading coefficient,
 \[
  \frac{Ap^{e-b}}R(1+p^{-e})<2,\qquad AW<X.
 \]
-All positive-degree terms of \(F\) have degree at least \(b\), since the recursion makes each such degree a sum containing at least one positive \(h_v\). Hence \(2WC_0\equiv 1\pmod X\). The even integer \(2WC_0\) has absolute value less than \(2X\), so \(2WC_0=1+X\) or \(1-X\). Thus \(W\mid p^b+1\) or \(W\mid p^b-1\). An odd prime dividing \(p^e+1\) has base-\(p\) order of dyadic valuation \(v_2(e)+1\). For a prime dividing \(p^b+1\) that value is \(v_2(b)+1\), and for a prime dividing \(p^b-1\) it is at most \(v_2(b)\). The strict phase assumption therefore forces \(W=1\). In particular every prime factor of the odd successor is a distinct simple retained root, with at least one selected return in its tree. Parity fixes
+All positive-degree terms of \(F\) have degree at least \(b\), since the recursion makes each such degree a sum containing at least one positive \(h_v\). Hence \(2WC_0\equiv 1\pmod X\). The even integer \(2WC_0\) has absolute value less than \(2X\), so \(2WC_0=1+X\) or \(1-X\). The constant is odd, so parity fixes
 \[
- C_0=(X+1)/2\quad(X\equiv1\bmod4),
- \qquad C_0=(1-X)/2\quad(X\equiv3\bmod4).
+ 2W C_0=1+X \quad(X\equiv1\bmod4),\qquad
+ 2W C_0=1-X \quad(X\equiv3\bmod4).
 \]
-
 ## A gap for a branch or two roots
 
 If there are at least two retained roots, then \(A-|C_0|\ge\sqrt A\). Indeed for root leading coefficients \(A_j\), the product bound \(|C_0|\le\prod_j(A_j-1)\) gives a defect of at least \(A/\min_j A_j\ge\sqrt A\).
@@ -44,29 +43,31 @@ where \(C_j,A_j\) are the child constants and leading coefficients. For \(S=\pro
 \]
 Therefore \(A-|C_0|\ge M\sqrt S\ge\sqrt A\) also in this case.
 
-On the other hand every retained row is at least \(2X-1\), since each lies on a path towards a row paying at least \(b\) valuations into \(p\), and simple successors decrease. With \(N\) retained rows we have \(N\le\lfloor\log_2(X-1)\rfloor\), since \(2^N\le A<X\). Their combined abundance is at most \((2X/(2X-1))^N\), and exact cancellation with \(W=1\) gives
+Every retained row is at least \(2X-1\), since each lies on a path towards a row paying at least \(b\) valuations into \(p\), and simple successors decrease. Let \(N\) be the retained row count and \(\mathcal A\) their combined abundance. Exact cancellation gives
 \[
- A=\tfrac X2(1+p^{-e})\,\frac{Ap^{e-b}}R
- \le \tfrac X2(1+X^{-2})\exp(N/(2X-1)).
+ WA=\frac X2(1+p^{-e})\mathcal A,\qquad
+ \mathcal A\le\exp\left(\frac{N}{2X-1}\right).
 \]
-For every integer \(X\ge5\), \(\lfloor\log_2(X-1)\rfloor\le\sqrt X\); this follows from \(k^2\le 2^k+1\) for integers \(k\ge2\). Since \(\sqrt X/(2X-1)<1\) and \(e^t\le1+2t\) on \([0,1]\),
+For \(X\ge5\), use \(N\le\lfloor\log_2(X-1)\rfloor\le\sqrt X\), \(p^{-e}\le X^{-2}\), and \(e^y\le1+2y\) on \([0,1]\). This gives
 \[
- A\le \tfrac X2+\frac{X+X^{-1}}{2X-1}\sqrt X+\frac1{2X}.
+ WA\le\frac X2+\frac{X+X^{-1}}{2X-1}\sqrt X+\frac1{2X}.
 \]
-Also \(A>X/2\) by the exact equality and retained abundance greater than one. If \(X\equiv1\pmod4\), the ratio multiplying \(\sqrt X\) is less than \(3/5\), so \(A-|C_0|<\sqrt{X/2}\). If \(X\equiv3\pmod4\) and \(X\ge11\), the ratio is decreasing and at most \(122/231<0.53\); the additional \((1/2+1/(2X))/\sqrt X\) is at most \((6/11)/\sqrt{11}<0.17\). Thus the defect is less than \(0.70\sqrt X<\sqrt{X/2}\). At \(X=7\), the direct bound \(A\le(7/2)(1+1/49)(14/13)^2=700/169<5\) and evenness give \(A=4\) and defect one. At \(X=3\), \(A<X\) forces \(A=2\) and defect one. Consequently a branch or two roots is impossible in every case.
+The ratio multiplying \(\sqrt X\) is decreasing. For \(X\equiv1\bmod4\) it is at most \(26/45<1/\sqrt2\); subtracting \(W|C_0|=(X+1)/2\) gives \(WA-W|C_0|<\sqrt{X/2}\). For \(X\equiv3\bmod4\) and \(X\ge11\), the ratio is at most \(122/231<0.53\), and the additional \((1/2+1/(2X))/\sqrt X\) is less than \(0.17\), giving the same strict bound. At \(X=7\), \(N\le2\) gives \(WA\le700/169\), so the defect after multiplying by \(W\) is at most \(193/169<\sqrt{7/2}\). At \(X=3\), \(AW<X\) forces \(A=2,W=1\) and the defect is one. In all cases a branch or two roots would give \(W(A-|C_0|)\ge W\sqrt A>\sqrt{X/2}\), a contradiction.
 
 ## The remaining chain
 
-There is one unary path, so its constant is negative: a mark resets the constant to \(-1\) and unmarked unary ancestors preserve negativity. Hence \(X\equiv3\pmod4\) and \(|C_0|=(X-1)/2\). The first mark from the root must be terminal. Otherwise its unmarked prefix, with multiplier product \(M\), gives \(|C_0|<2M\), while that marked vertex and its child give \(A\ge4M\), contradicting \(2M\le A/2\le(X-1)/2\). Thus \(F(Y)=AY^{e-b}-(X-1)/2\). The exact equality \(2F(p)=p^e+1\) becomes
-\[
- (2A-X)p^{e-b}=X=p^b,
-\]
-forcing \(e=2b\) and \(A=(X+1)/2\). Then \(A-|C_0|=1\), so every path multiplier is 2: the endpoint defect is its multiplier minus one, and unwinding a unary edge with multiplier \(m\) maps the defect to \(m\) times the previous defect minus one. It follows that \(X+1\) is a power of two. Since \(X\equiv3\pmod4\), \(b\) is odd, and \(p^b+1\) has the nontrivial odd factor \((p^b+1)/(p+1)\) if \(b>1\). Therefore \(b=1,e=2\) and \(p=2^J-1\). The path contains the prime chain \(1+2^i(p-1)\), \(0\le i\le J-1\), which is `vertex (J-1) i` in the checked Lean theorem [`OMA.Erdos1052PureHalf.no_prime_chain`](erdos1052-pure-half-chain.lean). It excludes \(J\ge3\), leaving \(3^2\to5\to3\).
+A single unary path has negative constant. The first marked vertex from the root must be terminal: for a prefix of unmarked multipliers with product \(M\), a nonterminal mark would give \(|C_0|<2M\), whereas \(A\ge4M\) and \(A\le(X-1)/W=2|C_0|\). Thus \(F(Y)=AY^{e-b}-(X-1)/(2W)\). Evaluation gives \((2WA-X)p^{e-b}=X=p^b\). Because \(e-b\ge b\), divisibility forces \(e=2b\) and \(2WA=X+1\). Since \(W\mid X-1\), the odd \(W\) equals one.
 
-## Repayment scales at a power-of-two exponent
+Then \(A-|C_0|=1\) forces all unary multipliers to be two, by the recurrence sending the deficit to \(m\) times the previous deficit minus one. Hence \(p^b+1=2A\) is a power of two. If \(b\) is even this is impossible modulo 8, and if \(b>1\) is odd then \((p^b+1)/(p+1)\) is a nontrivial odd factor. Thus \(b=1,e=2\). The [square repayment classification](erdos1052-square-repayment.md) leaves only \(3^2\to5\to3\).
 
-Let \(e\) be a power of two and omit the exceptional row \(3^2\to5\). Let \(h_1\le\cdots\le h_m\) be the total repayment valuations per simple row, with actual outside deficit \(b=e-\sum_i h_i\). For any integer \(1\le B\le e/2\), retain only payments with \(h_i\ge B\). The new deficit is \(b'=b+\sum_{h_i<B}h_i\). If it were at most \(B\), then \(e\ge2b'\), \(v_2(b')<v_2(e)\), and every selected return would be at least \(b'\). The theorem excludes this. Consequently
+## Ranked consequence
+
+Outside the exceptional row, order the \(m\ge1\) positive full simple return amounts as \(h_1\le\cdots\le h_m\). Put \(b_j=b+\sum_{i\le j}h_i\), and retain only the last \(m-j\) amounts. If \(b_j\le e/2\) and \(j<m\), the theorem forces \(h_{j+1}<b_j\). If \(b_j>e/2\), the same strict inequality follows from \(h_{j+1}\le e-b_j<b_j\). Hence \(b_{j+1}-1\le2(b_j-1)\) throughout. The final value \(b_m=e\) gives
 \[
- b+\sum_{h_i<B}h_i>B\qquad (1\le B\le e/2).
+ 2^m(b-1)\ge e-1.
 \]
-In particular, put \(b_j=b+\sum_{i\le j}h_i\). Whenever \(b_j\le e/2\), the next selected valuation must satisfy \(h_{j+1}<b_j\), by taking \(B=b_j\). Hence \(b_{j+1}-1\le2(b_j-1)\) until the first prefix exceeding \(e/2\). This yields the uniform lower bound \(2^m(b-1)>e/2-1\).
+In the full retained return forest \(A\ge2^N\ge2^m\) and \(AW<p^b\), so also
+\[
+ p^b>W\,\frac{e-1}{b-1}.
+\]
+An omitted or repeated primitive factor of order \(2e\) then gives \(W\ge2e+1\), regardless of internal topology and vertex congruences.
