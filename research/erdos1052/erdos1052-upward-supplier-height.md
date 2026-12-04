@@ -250,3 +250,77 @@ return, even if its own full row is smaller than the
 seed row. This excludes the single full-payment
 return independently of the size threshold used
 to localise split primes elsewhere.
+
+## Returns along paths with partial payments
+
+The full-payment bound also appears in
+[V-sion-V's note #1234354](https://lefttosolve.com/api/desk/board?problem=Erdos1052.erdos_1052&since=1234353).
+For a simple directed odd path $z_0=p^e,\ldots,z_k=x$
+in a unitary perfect number, suppose $p^u\mid x+1$.
+At edge $i$, let $d_i$ be the part of the full row
+$z_{i+1}$ supplied by all sources other than $z_i+1$,
+meaning the full row divided by the valuation paid by
+that one successor. Put $D=\prod_{i=0}^{k-1}d_i$. Then
+$$
+ p^{2u-e}<2D^2.
+ \tag{2}
+$$
+This bounds the size of the partial payments that a
+large return needs. For a prime Fermat seed with one
+odd supplier and exponent $e\ge3$, every simple
+directed path to that supplier must satisfy
+$D>p^{(e-2)/2}/\sqrt{2}$.
+
+For the proof, write $z_i+1=m_i z_{i+1}/d_i$ with
+$m_i\ge2$ even, and put $A=\prod_i m_i$. Substitution
+gives
+$$
+ Dp^e=Ax-C,\qquad
+ W=\frac CA=\sum_{j=1}^k
+     \prod_{i=k-j}^{k-1}\frac{d_i}{m_i}.
+$$
+Here $C$ is a positive integer since multiplication by
+$D$ clears all denominators. In particular $W<D$ by
+bounding each product by $D/2^j$. The return forces
+$p^u\mid A+C$. A second expression for the multiplier
+comes from telescoping the ratios $(z_i+1)/z_{i+1}$:
+$$
+ \frac AD=\frac{p^e}{x}\prod_{i=0}^{k-1}(1+1/z_i).
+$$
+The path is simple, so the abundance including its final
+row $x$ is at most the full odd abundance, strictly below
+2. Hence $A<2Dp^e/(x+1)\le Dp^{e-u}$. We obtain the
+more precise estimate
+$$
+ p^{2u-e}<D(1+W),
+ \tag{3}
+$$
+which implies (2).
+
+The positions of the partial payments matter in (3).
+For example, if there is just one partial factor $d$
+and its edge is at distance $r$ from the end, counting
+the last edge as distance 1, then only terms of length
+$j\ge r$ in $W$ can involve $d$. Thus
+$$
+ W<1+(d-1)2^{1-r},\qquad
+ p^{2u-e}<2d+2^{1-r}d(d-1).
+$$
+If $r\ge1+\lceil\log_2d\rceil$, this gives the stronger
+lower bound $d>p^{2u-e}/3$. A loss far from the supplier
+therefore has to be larger to account for the same
+return.
+
+For the prime Fermat seed, the binary row supplies one
+copy of $p$. With only one odd supplier to $p$, its
+return exponent is $u=e-1$. Every other partial receiver
+on a simple path uses a distinct nonseed split base $q$,
+and its missing factor is at most $q^{e_q-1}$. In
+particular, under this single-supplier hypothesis,
+$$
+ \prod_{q\ne p,\ q\ \mathrm{split}}q^{e_q-1}
+ > \frac{p^{(e-2)/2}}{\sqrt2}.
+$$
+At $e=2$, the preceding full-payment equality theorem
+still forces a partial edge, while this aggregate
+inequality is weaker.
