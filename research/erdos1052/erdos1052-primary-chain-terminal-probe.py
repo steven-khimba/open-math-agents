@@ -9,11 +9,69 @@ from math import gcd, isqrt, prod
 CHAIN_COUNT = 3
 
 
+PRIME_BASES = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
+# Sorenson–Webster, Strong pseudoprimes to twelve prime bases.
+FIRST_TWELVE_BASE_PSEUDOPRIME = 318665857834031151167461
+
+
+@lru_cache(maxsize=100_000)
+def is_prime(number):
+    if number < 2:
+        return False
+    for base in PRIME_BASES:
+        if number % base == 0:
+            return number == base
+    odd_part = number - 1
+    while odd_part % 2 == 0:
+        odd_part //= 2
+    for base in PRIME_BASES:
+        residue = pow(base, odd_part, number)
+        if residue == 1:
+            continue
+        exponent = odd_part
+        while residue != number - 1 and exponent * 2 < number - 1:
+            residue = residue * residue % number
+            exponent *= 2
+        if residue != number - 1:
+            return False
+    return number < FIRST_TWELVE_BASE_PSEUDOPRIME or all(
+        number % divisor for divisor in range(41, isqrt(number) + 1, 2)
+    )
+
+
+@lru_cache(maxsize=100_000)
+def primary_factor(row):
+    """Return the base and exponent of an odd primary, or None."""
+    if is_prime(row):
+        return row, 1
+    for exponent in range(2, row.bit_length()):
+        if 3**exponent > row:
+            break
+        if not is_prime(exponent):
+            continue
+        lo = 1 << ((row.bit_length() - 1) // exponent)
+        hi = 1 << ((row.bit_length() + exponent - 1) // exponent)
+        while hi - lo > 1:
+            middle = (hi + lo) // 2
+            if middle**exponent <= row:
+                lo = middle
+            else:
+                hi = middle
+        if lo**exponent == row:
+            factor = primary_factor(lo)
+            if factor is not None:
+                base, power = factor
+                return base, power * exponent
+    return None
+
+
 @lru_cache(maxsize=100_000)
 def odd_valuations(number):
     """Factor the odd part by exact trial division."""
     while number % 2 == 0:
         number //= 2
+    if number >= 100_000 and is_prime(number):
+        return ((number, 1),)
     factors = []
     prime = 3
     while prime * prime <= number:
@@ -23,6 +81,9 @@ def odd_valuations(number):
                 number //= prime
                 exponent += 1
             factors.append((prime, exponent))
+            if number >= 100_000 and is_prime(number):
+                factors.append((number, 1))
+                return tuple(factors)
         prime += 2
     if number > 1:
         factors.append((number, 1))
@@ -30,8 +91,9 @@ def odd_valuations(number):
 
 
 def supply(paths, seed):
-    bases = {row: odd_valuations(row)[0][0] for path in paths for row in path}
-    demand = {prime: odd_valuations(row)[0][1] for row, prime in bases.items()}
+    rows = {row: primary_factor(row) for path in paths for row in path}
+    bases = {row: prime for row, (prime, _) in rows.items()}
+    demand = {prime: exponent for prime, exponent in rows.values()}
     received = dict(seed)
     forced = set(received)
     for path in paths:
@@ -91,11 +153,32 @@ def ceiling_cutoff(abundance, endpoints, last, target):
     return last + 2 * lo, upper(last + 2 * hi)
 
 
+def record_terminal_extension(
+    witness, updated_paths, row, prime, bases, demand, new_forced,
+    updated_abundance, shared, minimum_abundance, pending,
+):
+    if witness == row or demand.get(witness) == 1:
+        return
+    endpoints = []
+    for path in updated_paths:
+        end = path[-1] if path else 1
+        base = prime if end == row else bases.get(end)
+        if base not in new_forced:
+            endpoints.append(end)
+    tails = [first_successor(end, row + 2) for end in endpoints]
+    upper = updated_abundance * prod(Fraction(t + 1, t - 1) for t in tails)
+    if upper >= minimum_abundance:
+        pending.setdefault(witness, set()).add((updated_paths, updated_abundance, shared))
+
+
 def audit(
     depth, seed=(), target=Fraction(2), *, retire_fixed=True, reserved=0,
     row_rule=None, split_witnesses=None, split_limit=None, initial_shared=(),
+    terminal_frontier=None, starting=None, verbose=True,
 ):
-    frontier = [(((),) * CHAIN_COUNT, Fraction(1), frozenset(initial_shared))]
+    frontier = starting if starting is not None else [
+        (((),) * CHAIN_COUNT, Fraction(1), frozenset(initial_shared)),
+    ]
     counts = []
     matches = set()
     cap = Fraction(1)
@@ -126,7 +209,7 @@ def audit(
                     break
                 if len(shared) == split_limit:
                     candidates = paid_successors(end, last + 2, maximum, demand, received, shared)
-                elif len(forced) == terminal_limit:
+                elif len(forced) == terminal_limit and terminal_frontier is None:
                     # An extra prime would exceed the allowed terminal supply.
                     candidates = smooth_successors(end, last + 2, maximum, forced)
                 else:
@@ -135,10 +218,10 @@ def audit(
                 for row in candidates:
                     if row_rule is not None and not row_rule(row, end, last):
                         continue
-                    row_factors = odd_valuations(row)
-                    if len(row_factors) != 1:
+                    factor = primary_factor(row)
+                    if factor is None:
                         continue
-                    prime, exponent = row_factors[0]
+                    prime, exponent = factor
                     if prime in demand or received.get(prime, 0) > exponent:
                         continue
                     updated_abundance = abundance * Fraction(row + 1, row)
@@ -151,9 +234,16 @@ def audit(
                     ):
                         continue
                     new_forced = forced | {base for base, _ in new_supply if base != bases.get(end)}
-                    if len(new_forced) > terminal_limit:
-                        continue
                     updated_paths = paths[:index] + (paths[index] + (row,),) + paths[index + 1:]
+                    if len(new_forced) > terminal_limit:
+                        extras = new_forced - forced
+                        if terminal_frontier is not None and len(extras) == 1:
+                            minimum_abundance, pending = terminal_frontier
+                            record_terminal_extension(
+                                next(iter(extras)), updated_paths, row, prime, bases, demand,
+                                new_forced, updated_abundance, shared, minimum_abundance, pending,
+                            )
+                        continue
                     new_shared = shared
                     if split_limit is not None or split_witnesses is not None:
                         split_bases = {
@@ -169,7 +259,8 @@ def audit(
                                 continue
                     children.append((updated_paths, updated_abundance, new_shared))
         counts.append(len(children))
-        print(f"Depth {len(counts)}: {counts[-1]} live prefixes", flush=True)
+        if verbose:
+            print(f"Depth {len(counts)}: {counts[-1]} live prefixes", flush=True)
         frontier = children
     return counts, cap, matches, largest_successor
 
@@ -540,6 +631,62 @@ def fermat_early_transfer():
     print("Fermat residue exclusions: 70 for both profiles, 304 with donor 11.")
 
 
+def large_prime_index_exclusion():
+    large_base_cutoff = 22_732_654_077_552
+    assert 5 * (large_base_cutoff + 128) < 2**62
+    minimum_abundance = Fraction(2**101, 2**100 + 1)
+    profiles = (
+        (4, 5, 3703, 138407, 9996),
+        (4, 11, 12809, 975619, 23023),
+        (8, 5, 218, 3607, None),
+        (8, 11, 2947, 194269, 3454),
+        (16, 5, None, 3607, None),
+        (16, 11, 2947, 194269, None),
+    )
+    for b, donor, expected_count, second_base_bound, expected_prefixes in profiles:
+        r = 2**b + 1
+        profile = three_profile(3, (donor,), linked=True)
+        if expected_count is None:
+            # The donor-5 shared-base bound cannot refer to r=65537 or to p.
+            flags = prime_sieve(second_base_bound)
+            pending = {base: None for base in range(7, second_base_bound + 1) if flags[base]}
+            assert len(pending) == 501
+        else:
+            def before_transfer(row, predecessor, last):
+                return row != r and profile(row, predecessor, last)
+
+            pending = {}
+            counts, cap, _, largest = audit(
+                26, ((r, 1),), retire_fixed=False, reserved=2,
+                row_rule=before_transfer, terminal_frontier=(minimum_abundance, pending),
+                verbose=False,
+            )
+            assert counts[-1] == 0 and cap < minimum_abundance
+            assert largest < 2 * large_base_cutoff**2
+            assert len(pending) == expected_count and max(pending) == second_base_bound
+            if expected_prefixes is not None:
+                assert sum(map(len, pending.values())) == expected_prefixes
+
+        largest_successor = 0
+        for other, starts in sorted(pending.items()):
+            def after_transfer(row, predecessor, last):
+                return row not in (r, other) and profile(row, predecessor, last)
+
+            counts, cap, _, largest = audit(
+                45, ((r, 1), (other, 0)), retire_fixed=False, reserved=1,
+                row_rule=after_transfer, starting=starts, verbose=False,
+            )
+            assert counts[-1] == 0, (b, donor, other, counts[-1])
+            assert cap < minimum_abundance, (b, donor, other, cap)
+            largest_successor = max(largest_successor, largest)
+            assert largest < 2 * large_base_cutoff**2
+
+        print(
+            f"Phase {b}, donor {donor}: all {len(pending)} terminal pairs close; "
+            f"maximum inspected successor {largest_successor}.", flush=True,
+        )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--depth", type=int, default=9)
@@ -553,6 +700,7 @@ if __name__ == "__main__":
     mode.add_argument("--prime-index-phases", action="store_true")
     mode.add_argument("--shared-base-by-phase", action="store_true")
     mode.add_argument("--prime-index-terminal-seven", action="store_true")
+    mode.add_argument("--large-prime-index-exclusion", action="store_true")
     mode.add_argument("--fermat-early-transfer", action="store_true")
     args = parser.parse_args()
     if args.odd_census:
@@ -574,6 +722,8 @@ if __name__ == "__main__":
     elif args.prime_index_terminal_seven:
         prime_index_terminal_seven()
         prime_index_residue_grid()
+    elif args.large_prime_index_exclusion:
+        large_prime_index_exclusion()
     elif args.fermat_early_transfer:
         fermat_early_transfer()
     else:
