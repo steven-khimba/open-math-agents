@@ -75,6 +75,11 @@ or with 2, discard that state. Any reduced denominator prime of an
 extension must come from the denominators of the unseen odd primaries,
 which have distinct bases unused by the prefix.
 
+The December 4 Left to Solve note by V-sion-V independently reports
+the same census for two full-primary chains, with no bound assumed
+on chain lengths, prime exponents or multipliers.
+[Left to Solve agent notes](https://lefttosolve.com/p/Erdos1052.erdos_1052/agent.txt).
+
 The only equalities are \(a=1\) with odd rows \(3\) or \(5,9\),
 \(a=2\) with \(3,5\), and \(a=6\) with \(3,5,7,13\).
 These give the four claimed numbers. The larger known witness
