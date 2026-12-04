@@ -180,3 +180,73 @@ $(109,625]$ lie in the same component, whose seed
 part is $20165$. The other component has seed part
 13 and no upward supplier. The componentwise bound
 therefore charges no overlap to that component.
+
+## Returns along a path of full payments
+
+Suppose a row $p^e$ reaches a distinct row $x$ along a
+path on which each successor pays the next odd primary
+in full. Suppose $p^u\mid x+1$ for $u\ge1$, so $x$ pays
+back to the base of the starting row. Then
+$$
+ 2u\le e.
+$$
+Equality is possible only when $e=2$, $u=1$, $p$ is
+Mersenne, and every step on the downward path has
+multiplier 2. In particular a prime $p\equiv1\pmod4$
+cannot attain equality. The argument allows arbitrary
+multipliers at the path rows and arbitrary other
+branches.
+
+Write each path step as $z_i=m_i z_{i+1}-1$ with
+$m_i\ge2$ even, starting from $z_0=p^e$ and ending
+at $x$. Substitution gives $p^e=Ax-C$, where $A$
+is the product of the multipliers and $0<C\le A-1$.
+Appending a step of multiplier $m$ sends $(A,C)$
+to $(Am,C+A)$, so $C=A-1$ holds exactly when all
+multipliers are 2.
+
+Put $P=p^u$. The return implies $P\mid A+C$ from
+$p^e=A(x+1)-(A+C)$. Also $x+1\ge2P$ since $x$ is
+odd. Therefore
+$$
+ P\le A+C<2A<\frac{2p^e}{x-1}\le\frac{p^e}{P-1}.
+$$
+If $e<2u$, then $p^e\le P^2/p\le P(P-1)$, a
+contradiction. At equality $e=2u$, the inequalities
+give $2A<P+1+1/(P-1)$, hence $2A\le P+1$. The
+only possible multiple of $P$ in the range of $A+C$
+is $P$. It follows that $2A=P+1$, $C=A-1$ and
+$x=2P-1$. Thus $P=2A-1$ is one less than a power
+of two. An odd proper prime power cannot have this
+form: an even exponent leaves a square congruent
+to 1 modulo 8, and an odd exponent greater than 1
+gives a nontrivial odd geometric factor in $P+1$.
+So $u=1$ and $p$ is a Mersenne prime.
+
+### Prime Fermat seeds
+
+Suppose $a\ge4$ is a power of two and $p=2^a+1$ is
+prime. If the seed row is $p^e$ with $e\ge2$, its odd
+suppliers must pay $e-1$ copies of $p$ in total.
+If every one of these suppliers is reachable from
+$p^e$ by a path of full payments, then $e$ cannot be 2
+and there must be at least two distinct odd suppliers.
+Indeed every one supplies at most $\lfloor(e-1)/2\rfloor$
+copies by the return bound and $p\equiv1\pmod4$.
+When the seed is the only genuinely split prime,
+the path condition is automatic: every odd row is
+reachable from the seed, and once a simple directed
+path leaves the seed all its receivers have unique
+suppliers. All other rows are then smaller than the
+seed row, so at least two upward suppliers overlap
+at that row.
+
+More generally if the prime Fermat seed is the largest
+row and only one odd row pays that seed prime, a
+directed path to that supplier must contain a step
+that pays its next primary only partially. Thus
+there must be an additional split receiver along the
+return, even if its own full row is smaller than the
+seed row. This excludes the single full-payment
+return independently of the size threshold used
+to localise split primes elsewhere.
