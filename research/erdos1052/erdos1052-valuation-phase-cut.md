@@ -837,3 +837,142 @@ therefore gives \(t\ll_Q\log(2+\log D)\). When
 This rules out a fixed receiving support throughout
 the logarithmic-budget range, including when there
 are return payments.
+
+## A dominant odd index factor needs many large recipients to take substantial seed payment
+
+Fix an odd prime \(q\), let \(a=u q^h\) with \(q\nmid u\),
+and consider any seed donor \(p\) paying a nonseed \(q\).
+Since \(p\not\equiv1\bmod q\), the order of 2 modulo \(p\)
+has no factor \(q\). Thus \(p\mid2^u+1\), so there are at
+most \(r_q=\omega(2^u+1)\) possible donors. For a row
+\(p^e\), LTE separates its valuation at \(q\) into the
+baseline at the half-order of \(p\) modulo \(q\) and
+the increment \(f=v_q(e)\). The total baseline log mass
+is \(O_q(u+1)\): the half-orders are at most \((q-1)/2\)
+and the product of donor bases divides \(2^u+1\).
+
+By [Bang–Zsigmondy](https://zenodo.org/records/2131326),
+for each \(j=1,\ldots,f\) there is a distinct odd
+successor prime of order \(2^{v_2(e)+1}q^j\) for \(p\).
+These indices are at least six and the index-six
+exception requires base 2. A witness at index \(j\)
+exceeds \(q^j\). At most \(O_q(\sqrt a)\) witnesses
+can be seed bases: any \(k\) witnesses weigh at least
+\(\log_2(q)\,k(k+1)/2\) logarithmic bits, while seed
+bases have product at most \(2^a+1\). If at most \(s\)
+nonseed bases receive any direct seed payments, this
+gives \(f\le s+O_q(\sqrt a)\). If the largest such
+base is \(Y\), only \(j\le\log_q Y\) can be nonseed,
+giving \(f\le\log_qY+O_q(\sqrt a)\) as well.
+
+Consequently direct seed payments into \(q\) carry
+at most \(O_q(u+1+r_q(\sqrt a+\min(s,\log Y)))\)
+logarithmic bits. For fixed \(u,q\) and \(h\to\infty\),
+if \(q\) takes a fixed positive fraction of the
+net seed output, then \(s\gg a\) and \(\log Y\gg a\).
+In fact one donor must have \(f\gg a\), so linearly
+many distinct nonseed witnesses each have size
+exponential in \(a\), by restricting to the top
+half of its primitive indices. In particular \(q\)
+cannot be the sole direct nonseed receiver for all
+sufficiently large \(h\). This allows arbitrary
+recycling, since the total outgoing log mass is
+always at least \(a-O(a/\log a)\).
+
+Similarly a fixed support \(Q\) for all direct
+nonseed receipts is impossible on any unbounded
+sequence for which \(u_q=a/q^{v_q(a)}=o(a)\) and
+\(\omega(2^{u_q}+1)=o(\sqrt a)\) for every \(q\in Q\)
+that receives nonseed supply. The preceding bounds
+would sum to \(o(a)\).
+
+## Terminal high components away from the low bridge
+
+Let \(K\) be a terminal strongly connected component
+of the high graph, with no odd output to the low rows.
+Write \(z=|K|\) and let \(J\) be the total external
+incoming odd product, including seed input. The cut gives
+\[
+1<J=\frac{2^z}{A(K)}<2^z,\qquad J\equiv1\bmod2M.
+\]
+Thus \(z\ge t+2\) and \(2^z-J\ge2M-1\).
+High-base spacing gives
+\(2^z-J<2^z\log A(K)\le2^z H_z/(2M)\),
+where \(H_z=\sum_{i=1}^z1/i\).
+Hence \(z\ge2t-O(\log\log(t+2))\), even without a
+bound on low payments or an assumption of no return.
+
+Suppose \(z\le2t+1\). Then \(J=p\) is prime, since
+\(J<2M^2<(2M+1)^2\) and all receiving bases are high.
+The receiver \(p\) must be repeated, since every simple
+vertex of a nontrivial strongly connected component
+has an internal predecessor. We show that at least
+three bases are repeated. Suppose the only possible
+other repeated base is \(q\). Its full row, if present,
+is at least \(q^2>p\). Any simple row below \(p\)
+can pay only \(q\) or another such simple row.
+This is a descending directed acyclic graph. A
+terminal small simple row must pay \(q\) alone,
+with exponent one since \(q^2>p\), so its value is
+\(2q-1\). All small simple rows lie on one chain:
+they must reach this same terminal and the input to
+each simple row has multiplicity one. No earlier
+chain row can pay \(q\) in addition to its successor,
+since its successor is at least \(2q-1\) and the
+row would exceed \(p\). The abundance of the chain
+telescopes to at most \(q/(q-1)\le1+1/(2M)\).
+If there is no second repeat, there are no small
+simple rows and the same bound holds.
+
+Every other full row exceeds \(p\), so their abundance
+is at most \((1+1/p)^z\). Using \(z/p\le9/33\), this gives
+\[
+p(A(K)-1)
+<\frac{p}{2M}+\left(1+\frac1{2M}\right)\frac{z}{1-z/p}
+\le M+\frac{363}{256}(2t+1)<2M-1,
+\]
+contrary to \(p(A(K)-1)=2^z-p\ge2M-1\).
+Thus the short terminal component contains at least
+three repeated prime powers.
+
+In the small-budget case \(I=1\), \(D=2^b+1\), the
+global high abundance obeys \(A(H)-1<2^{-b}\).
+Hence \(2M-1\le 2^z-J< 2^{z-b}\), giving
+\(z\ge b+t+1\). If \(z\le2t+1\), this forces \(b=t\),
+\(z=2t+1\) and the gap \(2^z-J=2M-1\).
+Its required incoming prime is then
+\(p=2M^2-2M+1\), which is \(1\bmod2M\) but not
+\(1\bmod4M\). It receives nothing from the seed
+and needs one outside high supplier.
+
+### The short no-bridge component is absent through dyadic depth 44,999
+
+If a simple row \(s<2(2M+1)^2-1\) belongs to such
+a terminal component, then its odd successor has
+exactly one high prime factor, once: two factors
+would be at least \((2M+1)^2\). Thus
+\(s=1+4Mj\) with its child \(1+2Mj\) both prime.
+As \(3\nmid M\), either \(j\) is a multiple of 3,
+or one of the two is divisible by 3. Therefore
+these small simple rows, in order, are at least
+\(1+12Mi\) for \(i=1,2,\ldots\). All remaining
+rows have full size at least \((2M+1)^2\).
+Consequently
+\[
+\log A(K)\le \frac{H_z}{12M}+\frac{z}{(2M+1)^2}.
+\]
+On the other hand
+\[
+\log A(K)=-\log\left(1-\frac{2^z-J}{2^z}\right)
+>\frac{2M-1}{2^z}\ge \frac1M-\frac1{2M^2}
+\qquad(z\le2t+1).
+\]
+Combining gives \(H_z>12-(6+3z)/M\). For \(4\le t\le22\),
+the right side is at least \(12-33/16\) and
+\(H_z\le H_{45}<5\). For \(23\le t\le44999\),
+the right side is at least \(12-147/2^{23}\), while
+\(H_z\le H_{89999}<11991/1000\). The latter rational
+bound can be checked by rounding each \(1/i\) upward
+to the next multiple of \(10^{-9}\) before summing.
+This excludes \(z\le2t+1\) in the stated range,
+without the low-budget hypothesis.
