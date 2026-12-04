@@ -6,7 +6,7 @@ The [cyclotomic layer bounds for split transfer](erdos1052-split-transfer-layers
 
 At sufficiently large dyadic part, the [full-primary residue screen](erdos1052-split-transfer-layers.md#the-large-scale-residue-screen-for-full-primaries) forces every uncorrected squarefree and prime-power layer to spend split transfer. The top prime-power layers then recover the odd part of $v_2(N)$ from the charged seed roots and nonsplit overlaps.
 
-The [small split-transfer replay](erdos1052-small-split-transfer.md) admits arbitrary nonsplit prime powers. For genuinely split transfer from 3 through 113 the only solution is 90, including a separate exclusion for transfer 25 with residual rows 7, 13 and 25.
+The [small split-transfer replay](erdos1052-small-split-transfer.md) admits arbitrary nonsplit prime powers. For genuinely split transfer from 3 through 211 the only solutions are 90 and Wall's number. The replay has dedicated arguments for transfer 25 and 125.
 
 The [full-primary mantissa gaps](erdos1052-full-primary-split-intervals.md) bound the dyadic part at fixed genuinely split transfer for 69 explicit mantissa intervals and a small charge-inflation factor. Their union has length 59.30% of the mantissa range and permits arbitrary nonsplit prime powers. For fixed prime transfers in those intervals the odd part is bounded as well, giving finiteness at each such transfer. Outside the intervals, large odd exponents must be prime, and sufficiently large dyadic phases require an odd part of one or a power of one nonsplit overlap prime.
 

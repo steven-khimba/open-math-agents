@@ -14,6 +14,7 @@ factor_counts = RESIDUAL["factor_counts"]
 primary_factor = PRIMARY["primary_factor"]
 MAX_HORIZON = 10**13
 LEDGER_25 = (25, (7, 13, 25))
+LEDGER_125 = (125, (79, 157, 313, 625))
 
 
 def binary_bound(transfer, residual):
@@ -150,11 +151,11 @@ def verify():
         raise RuntimeError("Run without Python optimization.")
     found, special = [], []
     residual_visits = forest_visits = horizon = seeds = 0
-    for transfer in range(3, 114, 2):
+    for transfer in range(3, 212, 2):
         residuals, visits = RESIDUAL["residual_components"](transfer)
         residual_visits += visits
         for residual in residuals:
-            if (transfer, residual) == LEDGER_25:
+            if (transfer, residual) in (LEDGER_25, LEDGER_125):
                 special.append((transfer, residual))
                 continue
             maximum, visits, largest = binary_bound(transfer, residual)
@@ -166,10 +167,12 @@ def verify():
                 if number is not None:
                     found.append((transfer, number))
     assert found == [(3, 90)], found
-    assert special == [LEDGER_25], special
+    assert special == [LEDGER_25, LEDGER_125], special
     print(f"Residual states: {residual_visits}. Full-primary forest states: {forest_visits}.")
     print(f"Largest horizon: {horizon}. Exact seeds checked: {seeds}.")
     verify_transfer_25()
+    replay_125 = run_path(str(DIRECTORY / "erdos1052-split-transfer-125.py"))
+    found.append((125, replay_125["verify"]()))
     print(f"Solutions: {found}.")
 
 

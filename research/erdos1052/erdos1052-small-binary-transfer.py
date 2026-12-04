@@ -6,6 +6,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 from itertools import combinations, product
 from math import gcd, isqrt, prod
 from pathlib import Path
+from runpy import run_path
 
 
 def load_helpers():
@@ -17,7 +18,7 @@ def load_helpers():
 
 
 helpers = load_helpers()
-factor_counts = cache(helpers.factor_counts)
+primary = run_path(str(Path(__file__).with_name("erdos1052-primary-chain-terminal-probe.py")))
 MAX_HORIZON = 10**13
 MAX_A = 40
 MAX_TRANSFER = 113
@@ -28,9 +29,16 @@ def twos(n):
 
 
 @cache
+def factor_counts(n):
+    factors = dict(primary["odd_valuations"](n))
+    if n % 2 == 0:
+        factors[2] = twos(n)
+    return factors
+
+
 def prime_power_base(n):
-    factors = factor_counts(n)
-    return next(iter(factors)) if len(factors) == 1 else None
+    primary_row = primary["primary_factor"](n)
+    return primary_row[0] if primary_row else None
 
 
 def divisors_through_sqrt(value, bases):
@@ -66,18 +74,53 @@ def residual_values(target, width, last, required, factor_bases):
                 yield x
         return
 
-    maximum = int(width * target / (target - 1))
-    if len(required) < width:
+    numerator, denominator = target.as_integer_ratio()
+    minimums = {}
+    for prime in sorted(required):
+        rest, power = denominator, 1
+        while rest % prime == 0:
+            rest //= prime
+            power *= prime
+        minimums[prime] = max(prime, power)
+
+    # Each mandatory base gives one factor with an independent row minimum.
+    low, maximum = last + 2, int(width * target / (target - 1))
+    while low <= maximum:
+        candidate = (low + maximum) // 2
+        rows = [max(candidate, minimum) for minimum in minimums.values()]
+        rows.extend([candidate] * (width - len(required)))
+        if numerator * prod(rows) <= denominator * prod(row + 1 for row in rows):
+            low = candidate + 1
+        else:
+            maximum = candidate - 1
+
+    if len(required) < width - 1:
         yield from range(last + 2, maximum + 1, 2)
         return
 
-    # Each required prime must get its own component.
-    for p in sorted(required):
-        value = p
+    for prime, value in minimums.items():
         while value <= maximum:
             if value > last:
                 yield value
-            value *= p
+            value *= prime
+    if len(required) == width:
+        return
+
+    # A row outside the mandatory bases uses the one spare dyadic unit.
+    # Any new odd prime in its successor must cancel from the numerator.
+    limit = (maximum + 1) // 2
+    products = [1]
+    for prime in sorted((required | factor_bases) - {2}):
+        additions = []
+        power = prime
+        while power <= limit and (prime in required or numerator % power == 0):
+            additions.extend(value * power for value in products if value * power <= limit)
+            power *= prime
+        products.extend(additions)
+    for odd_part in products:
+        row = 2 * odd_part - 1
+        if row > last and all(row % prime for prime in required):
+            yield row
 
 
 def residual_components(transfer):

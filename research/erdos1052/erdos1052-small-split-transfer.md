@@ -1,9 +1,10 @@
 # Small transfer to genuinely split primes
 
 Let $D>1$ be the [binary transfer to genuinely split receivers](erdos1052-split-transfer-layers.md).
-For odd $3\le D\le113$, the replay and layer arguments below leave
-only $N=90$ at $D=3$. This allows every nonsplit odd base to occur
-at an arbitrary exponent.
+For odd $3\le D\le211$, the replay and layer arguments below leave
+only $N=90$ at $D=3$ and [Wall's number](https://doi.org/10.4153/CMB-1975-021-9)
+at $D=125$. This allows every nonsplit odd base to occur at an
+arbitrary exponent.
 
 ## The full-primary replay
 
@@ -32,9 +33,9 @@ descendants uniquely. A second payment to any nonsplit base,
 or a payment to an unavailable residual base, rejects the seed.
 
 Run `python3 erdos1052-small-split-transfer.py` from this directory.
-The replay visited 301,110 residual states and 3,460 binary forest
-states, with largest horizon 1,697. It checked 14 full seeds.
-The only ledger requiring a different proof is $D=25$, with
+The previous replay through 113 visited 301,110 residual states
+and 3,460 binary forest states, with largest horizon 1,697. It
+checked 14 full seeds. Its special ledger was $D=25$, with
 residual rows $7,13,25$. The earlier
 [small-transfer result](erdos1052-small-binary-transfer.py)
 uses transfer to all repeated bases and requires simple binary
@@ -189,3 +190,99 @@ $2/(1+2^{(1-m)/2}+2^{-m})>D/2^{b-1}$, exceeding the
 binary abundance budget. Therefore $m<2b+5$ for prime split
 transfer at $a=2m$, with no bound assumed on the nonsplit
 exponents or count.
+
+## Extending the exact residual search
+
+At remaining abundance $N/M$ and cost $w$, each mandatory
+base $p$ needs its own row of size at least $p^{\max(1,v_p(M))}$.
+If the next row is at least $x$, multiplying the individual
+abundance bounds gives a stronger cutoff than using $x$ for
+every remaining row. If $w-1$ bases are mandatory, a row of
+any other base must use the only spare dyadic unit. It has
+$x+1=2d$. Every factor of $d$ outside the mandatory bases must
+cancel in full against $N$, since it cannot cancel against $x$.
+This permits direct generation of those $d$. The new and old
+enumerators give identical ledgers through 113, with 41,395
+states in the new enumeration versus 301,110 before.
+
+The only new special ledger through 211 is $D=125$ with
+residual rows $(79,157,313,625)$. There is no residual ledger
+at 127. The full run visits 1,320,772 residual states and
+10,521 ordinary binary forest states, with 45 direct seed
+checks before the two special-ledger arguments.
+
+## Transfer 125
+
+The binary odd abundance is $(125/64)/(1+2^{-a})$. Put
+$R=(4/3)(16/15)(64/63)(192/191)$, the pure-forest cap in
+the absence of row 3. Deleting a donor $z$ and all its
+ancestors costs a factor at most $(z+1)/(z-1)$.
+
+For odd $a$, the seed pays the full nonsplit row $3^e$.
+There are three odd units to 5 and all other rows are
+$1\bmod3$. For an ordinary donor spending $c$ of them, its
+dyadic cost has parity $1-c\bmod2$. The smallest rows for
+$c=1,2,3$ are bounded below by $19,49,499$ respectively.
+Among distinct one-unit donors only one can be below 79:
+the next even-cost terminal after 19 is 79, and a donor
+with an odd child other than the reserved 3-row has
+successor at least $20\cdot7$. For any partition of up to
+three units these bounds give inflation at most $(10/9)^2$.
+
+For $4\mid a$, again there is no direct 5 and there are three
+odd units. The unique seed root $y\equiv2\bmod3$ pays $3^e$.
+Seed primes are $1\bmod8$ by their order, and the quadratic
+character of 2 gives the stronger residue $1\bmod16$.
+Thus $y$ has cost one and contributes at most $18/17$ if
+charged. Ordinary donors have the same bounds as above.
+In either phase, if $e\ge3$ then row $3^e$ can charge only
+if $e\equiv2\bmod4$, hence $3^e\ge729$, with inflation at
+most $365/364$. In the four-divisible phase, if both $y$
+and $3^e$ charge, at most one other unit remains. The pure
+cap times these inflation bounds excludes $e\ge3$ in both
+phases.
+
+For twice-odd $a$, at least one unit comes from the seed,
+leaving at most two odd units. If $e\ge3$, the unique
+supplier $y$ to $3^e$ has size at least 53. If $y$ charges,
+its successor includes $3^e\cdot5$ in its odd part. An
+ordinary donor containing $y$ as a child is also large.
+All other donors satisfy the preceding bounds. Each of the
+at most two charged paths therefore inflates by at most
+$10/9$. If the binary group has no row at base 3, all its
+odd rows are $1\bmod3$ and the same bound holds. Thus
+$R(10/9)^2$ excludes both absence of base 3 and $e\ge3$
+when $a\ge6$. At $a=2$ the seed alone cannot pay all three
+units.
+
+The [binary replay](erdos1052-split-transfer-125.py) deletes
+row 3 or 9. Deleting 9 removes one payment to 5 and leaves
+target $225/128$ instead of $375/256$. When there is an
+exceptional supplier to the deleted row, the replay uses the
+fixed factor 3 or 9 in that supplier's successor. It leaves
+no head for this row if it is a seed root. When it can be a
+terminal of the reduced forest, it gets one additional path
+allowance. Ordinary rows are $1\bmod3$, so their cost parity
+follows from the odd factor of their successor. The searches
+give $a\le34$ for odd and four-divisible phases, and exclude
+row 9 in the twice-odd phase above $a=4$.
+
+For $a=2m$ with $m$ odd and simple row 3, take $m\ge83$.
+Neither Sophie Germain half can be pure. The positive half
+would exceed the entire binary abundance, and the negative
+half is excluded by the preceding chain argument. Of the
+three units, one half therefore spends exactly one. Its
+abundance is $(5/4)/(1\pm2^{(1-m)/2}+2^{-m})$, within
+$2^{-40}$ of $5/4$ and below $4/3$. It omits row 3 and its
+supplier. Its full rows are $1\bmod3$, with at most one
+odd unit going to 5. The two exact half-open gap checks
+around $5/4$ exclude both signs. This leaves $a\le162$.
+
+Exact seed closure rejects the remaining odd and
+four-divisible exponents. The twice-odd seeds use
+[PARI/GP proven factorisation](erdos1052-split-transfer-125.gp).
+The only accepted exponent is 18. The check verifies the
+entire unitary-product identity. The transfer supplies three
+units to 5 and residual row 79 supplies its fourth unit, so
+5 is genuinely split. The main verifier invokes this check
+and requires `gp` on the path.
