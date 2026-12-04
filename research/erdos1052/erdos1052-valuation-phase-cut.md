@@ -344,3 +344,196 @@ the simple high bases satisfy \(\sum_{p\in H,\ e_p=1}1/p
 \(\epsilon<1/(2M^2)\). This also ensures \(L\) is nonempty.
 The budget gives \(b\le3t\), \(b+1<a\) and \(I\le M^2\)
 after the residue test forces \(b\ge t\).
+
+## Branching vertices meet every high cycle in the small-budget case
+
+Use the return-payment budget above that forces \(I=1\),
+\(D=2^b+1\), and \(t\le b\le2t-2\). There is exactly one high
+row paying \(L\). If a high terminal row exists, it is this
+row and has prime base \(x=2^{b+1}+1\). Write \(b+1=2^u\),
+where \(u\ge3\). Then \(t>b/2>u\), so the order \(2^{u+1}\)
+of 2 modulo \(x\) prevents the binary row paying \(x\).
+Its unique high payer \(y\) has another high child, because
+otherwise its whole odd output would be \(x\), making its
+row \(2x-1=2^{b+2}+1\), which is not a prime power.
+
+Let \(H'\) be \(H\) with the terminal deleted if one exists.
+Every row of \(H'\) sends at least one unit of valuation to
+\(H'\). Consider a directed cycle of length \(n\ge2\) on
+which every row sends exactly one retained unit. Then each
+row on the cycle obeys \(p_i^{e_i}+1=2p_{i+1}\), except
+possibly one with \(p_i^{e_i}+1=2Wp_{i+1}\). If there is
+an exception, either \(W=D\) from the low payment, or
+\(W=x\) from the payment to the deleted terminal. Thus
+\(W=2^c+1\) for \(c=b\) or \(b+1\).
+
+Write \(q\) for the exceptional row's child if there is
+one. Multiplying the successor identities gives
+\[
+\sum_i(e_i-1)\log_2 p_i<n+\log_2 W.
+\]
+Without an exception, take \(W=1\). Applying LTE to the
+identities after subtracting two then gives
+\(\sum_i v_2(e_i)=n\). With an exception and
+\(v_2(q-1)\le c\), it gives \(\sum_i v_2(e_i)\ge n\),
+since \(v_2(qW-1)\ge v_2(q-1)\). Both contradict the
+real bound: \(\log_2 p_i>t+1\), \(e_i-1\ge v_2(e_i)\)
+and \(\log_2 W<2t\).
+
+In the remaining case let \(v=v_2(q-1)>c\). Put
+\(G_i=(p_i^{e_i}-1)/(p_i-1)\). Following the cycle using
+\(2(p_{i+1}-1)=(p_i-1)G_i\) on pure edges and substituting
+at the exceptional edge gives
+\[
+(q-1)\left(\prod_i G_i-2^n W\right)=2^{n+c}.
+\]
+Thus \(q=2^v+1\) is prime, with \(v\) a power of two.
+LTE gives \(\sum_i v_2(e_i)=n+c-v\), so
+\[
+\prod_i \frac{G_i}{2^{v_2(e_i)}}=q+2^{v-c}\in(q,2q).
+\]
+The row at \(q\) has a pure outgoing edge and \(q\equiv2\bmod3\),
+so its exponent is even. Factoring \(q^{e_q}+1\) at the
+dyadic part of \(e_q\) shows \(e_q\) is a power of two,
+since the odd output is a single prime. If \(e_q\ge4\),
+its normalized geometric sum is already above \(2q\).
+If \(e_q=2\), the factor is \((q+1)/2\); a further repeat
+has normalized factor at least \((p_i+1)/2\ge M+1\),
+taking the product above \(2q\). With no further repeat
+the product is below \(q\). This excludes the cycle.
+
+Every retained cycle therefore contains a row supplying at
+least two retained units. If \(S=2^a+1\), balance gives
+\[
+\sum_{p\in H}(e_p-1)
+=\Omega(S)+\sum_{p\in H'}\bigl(\Omega(\text{output to }H')-1\bigr).
+\]
+Deleting the terminal removed one unit of capacity and one
+unit of internal output. In particular the excess on the
+left is at least \(\Omega(S)\) plus the number of pairwise
+vertex-disjoint retained cycles, and at least \(\Omega(S)+1\).
+Here \(\Omega\) counts prime factors with multiplicity.
+
+## Large odd prime factors at fixed remaining index
+
+Fix positive integers \(u,h\), let \(a=u\ell^h\) with
+\(\ell\) an odd prime tending to infinity, and take \(H\)
+to have bases 1 modulo \(2\ell\). The binary input to the
+complement \(L\) is exactly \(S_0=2^u+1\) for large \(\ell\).
+A seed prime \(q\) whose order for 2 involves \(\ell\) is
+high. Otherwise \(q\mid 2^u+1\), with valuation unchanged by
+LTE since \(\ell>2^u+1\), and is low. The high abundance is
+bounded by spacing \(2\ell\), so with the same definitions
+of \(b,D,I\) the cut gives
+\[
+S_0D=2^b I(1+\epsilon),\quad
+0<\epsilon=O_{u,h}(\log\ell/\ell),\quad
+D\equiv1\bmod\ell,\quad I\equiv1\bmod2\ell .
+\]
+Here \(L\) is nonempty for large \(\ell\), since the high
+abundance tends to 1. If \(D=1\), the fixed left-hand side
+forces \(I=1\), and \(0<S_0-2^b\le S_0\epsilon<1\), impossible.
+In particular \(2^bI\ge S_0(\ell+1)/(1+\epsilon)\).
+
+For fixed \(J>2\), among \(\ell\in[X,2X]\) only
+\(O_{u,h,J}(X/(\log X)^{J-1})\) integers can give solutions
+with \(2^bI\le\ell^2/(\log\ell)^J\). To see this, put
+\(\Delta=S_0D-2^bI>0\). The budget gives \(\Delta=o(\ell)\).
+If \(I>1\), it also gives \(2^b=o(\ell)\). The residues then
+force \(\Delta=S_0-2^b\), so \(b\) is bounded. But \(L\)
+would have at most \(b+1\) rows and its abundance tends to
+2 from below, contrary to the fixed-row rational gap
+proved above. Therefore \(I=1\) for sufficiently large
+\(\ell\) in this budget. Write \(D=1+k\ell\), \(k\ge1\).
+For each \(b\), there are \(O(2^b/X)\) possible \(k\);
+summing geometrically gives \(O(X/(\log X)^J)\) pairs.
+For each pair the allowed \(\ell\) occupy an interval of
+length \(O(\log X)\), since
+\(\Delta=O(2^b\log X/X)\) and \(k\asymp 2^b/X\).
+This gives the count, which is of density zero among the
+prime indices in \([X,2X]\).
+
+The same interval argument covers \(J=2\) for prime
+\(\ell\). Each interval of length \(O(\log X)\) has
+\(o(\log X)\) primes uniformly in \([X,2X]\). Indeed, for
+any fixed primorial \(Q\), such primes lie in the
+\(\varphi(Q)\) reduced residue classes. The interval count
+is at most \(O(\log X)\varphi(Q)/Q+\varphi(Q)\).
+First let \(X\) grow, then let \(Q\) grow. The total
+prime count in the candidate intervals is therefore
+\(o(X/\log X)\), even at budget \(\ell^2/(\log\ell)^2\).
+
+## A dominant seed with polynomial cofactor cannot have few small receivers
+
+Fix \(C>0\). Suppose a seed prime \(p\) obeys
+\(kp=2^a+1\) with \(k\le a^C\), and its row is \(p^e\).
+Write \(d=2^{v_2(e)}\), so \(p^d+1\mid p^e+1\).
+Let \(q_1,\ldots,q_s\) be the distinct nonseed odd
+prime factors of \(p^d+1\), and write \(Y\) for their
+maximum (take \(Y=3\) for an empty set).
+For any fixed \(s\), for large \(a\) one has
+\[
+\log Y \ \ge\ a^{1/(s+1)-o(1)}.
+\]
+If all the nonseed factors are at most \(a^D\) for a
+fixed \(D>0\), there must be at least
+\((1-o(1))\log a/\log\log a\) distinct such factors.
+
+Indeed every odd prime dividing \(p^d+1\) has order
+\(2d\) for \(p\). There is an odd factor: if \(d\) is
+even, the odd part is \((p^d+1)/2>1\). If \(d=1\)
+and \(p+1\) were a power of two, primality of
+\(p=2^j-1>3\) would force \(j\) odd prime, whereas
+the order of 2 modulo \(p\) is even since \(p\) is
+a seed. Thus \(2d<\max(k,Y)\) whenever the right side
+is interpreted as the bound on all odd factors.
+The other odd factors of \(p^d+1\), which are seed
+primes, divide \(k\). If \(Y\ge2^{a/2}\) the height
+claim is immediate. Otherwise \(d=O(2^{a/2})\), and the
+positive rational multiplicative form
+\[
+\Lambda=\frac{k^d(p^d+1)}{2^{ad}}-1
+=(1+2^{-a})^d-1+(k/2^a)^d
+\]
+is \(O((d+k)2^{-a})\); hence \(-\log\Lambda\gg a\).
+
+Use [Matveev's estimate](https://www.mathnet.ru/eng/im314)
+in the [real multiplicative form of Theorem 9.4](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf#page=21).
+The arguments are 2, the primes dividing \(k\), and the
+nonseed factors \(q_i\). All coefficients have size
+\(O_C(ad)\). Write \(j=\omega(k)\). Since \(j!\le k\),
+\(j=O_C(\log a/\log\log a)\). The cofactor height product
+is \(a^{o(1)}\): for \(j>0\) it is at most
+\((C\log a/j)^j\) by arithmetic–geometric mean, with a
+constant factor per replaced height below 1. The dimension
+factor is also \(a^{o(1)}\) for fixed \(s\), or for
+\(s\le2\log a/\log\log a\). Thus
+\[
+a^{1-o(1)}\ \ll_C\ (\log Y)^s (1+\log a+\log Y).
+\]
+For fixed \(s\) this first rules out \(\log Y\le\log a\),
+then yields the stated height bound (and rules out \(s=0\)).
+Under a polynomial height cap, taking logarithms yields
+the stated count. The proof uses the baseline successor
+\(p^d+1\), so later exponent amplification and all
+return payments are allowed.
+
+### A single receiver must be in a deep dyadic phase
+
+At even \(a\), write \(t=v_2(a)\). If a seed row \(p^e\)
+has only one odd receiver \(q\), then \(p^e+1=2q^k\).
+Modulo \(p\) this gives \(2=q^{-k}\), so
+\(t+1=v_2(\operatorname{ord}_p(2))
+\le v_2(p-1)-v_2(k)\).
+Also \(p^e-1=2(q^k-1)\) and \(p\equiv1\bmod4\).
+Applying LTE at 2 to both sides gives
+\(t+1+v_2(e)\le v_2(q^2-1)\). Equivalently
+\(q\equiv\pm1\bmod 2^{t+v_2(e)}\).
+In particular, 3 cannot be the sole receiver if \(8\mid a\).
+
+If all seed rows are simple and \(8\mid a\), at least
+one seed prime is 2 modulo 3 since their product is
+\(2^a+1\equiv2\bmod3\). Its row supplies 3 and must
+have a second odd receiver. Both receivers are nonseed
+because every simple seed was already supplied in full
+by the binary row.
