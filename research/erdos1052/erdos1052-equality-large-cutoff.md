@@ -43,3 +43,94 @@ For larger wheels use cutoff $U=10^7$. Above $U$, every odd class contributes at
 | $36\mid n$ | $5,7,13,19,37,73,109$ | 7,430,965 |
 
 These are uniform necessary conditions on surviving equality sets. The general minimum-size case remains open.
+
+## A bounded number of repeated bases gives a finite depth bound
+
+Let \(S\) be the sum of \(1/k\) over all small simple
+rows \(1+12Mk\) in the equality component.
+The preceding abundance argument gives
+\(6-S<3(z+1)/M\). There is also a strict upper
+bound \(S<6-1/M\). For \(w=12Mk\) one has
+\(\log(1+1/(w+1))\ge 1/w-2/w^2\), so
+\(M\log A(K)\ge S/12-1/(36M)\), using
+\(\sum_{k\ge1}k^{-2}<2\).
+The exact input gives
+\(\log A(K)=-\log(1-\delta)\) with
+\(\delta=(2M-1)/(4M^2)\).
+The series bound \(-\log(1-\delta)\le
+\delta+\delta^2/(2(1-\delta))\) then yields
+\(M\log A(K)<1/2-1/(9M)\) for \(M\ge16\).
+
+The small simple rows lie in disjoint halving
+chains ending at repeats, since a unary predecessor
+of \(q\) can only be \(2q-1\). With at most \(R\)
+repeated bases there are at most \(R\) chains.
+Within a chain the indices \(k\) are consecutive
+doublings of the least \(k=b\). Write \(d\) for
+the odd part of \(b\). Choose an odd prime
+\(\ell\mid1+6d\). Every row on the chain has the
+form \(1+3d\,2^\alpha>\ell\), so no exponent is
+1 modulo \(\operatorname{ord}_{\ell}(2)\).
+This bounds chain length by \(6d\le6b\).
+Its reciprocal mass is at most \(2/b\),
+and its rational denominator divides its largest
+index, at most \(b\,2^{6b}\).
+
+For a quantitative bound set \(L_0=1\), and for
+\(i=1,\ldots,R\) define
+\[
+b_i=4R L_{i-1},\qquad L_i=L_{i-1}b_i\,2^{6b_i}.
+\]
+Suppose \(0<6-S<1/(2L_R)\). Greedily accumulate
+chains. If the denominator of the current
+partial sum is at most \(L_{i-1}\), its deficit
+from 6 is at least \(1/L_{i-1}\), since even the
+whole sum is below 6. The unused chains therefore
+contribute more than \(1/(2L_{i-1})\).
+Some unused chain then has least index \(b<b_i\)
+and adding it leaves a denominator at most \(L_i\).
+This continues until all chains have been used,
+contrary to the final rational deficit being at
+least \(1/L_R\). Thus
+\[
+\frac{3(2t+3)}{2^t}>\frac{1}{2L_R}.
+\]
+This gives a finite depth bound for every fixed
+number of repeats. For example, putting \(X_i=64R L_i\)
+gives \(X_i\le2^{X_{i-1}}\), and \(t\le X_R\)
+for \(t\ge16\). The bound is effective but grows
+as an iterated exponential in \(R\).
+
+The number of *distinct odd parts* \(d\) among
+the small simple rows must also grow in any
+unbounded equality family. Fix a finite nonempty
+set \(F\) of odd parts and write \(D_F=\operatorname{lcm}F\).
+Take \(L\) with \(2^L\ge 2\sum_{d\in F}D_F/d\).
+For each \(d\in F\) and \(0\le i<L\) choose a prime
+\(\ell_{d,i}\mid1+3d\,2^{i+1}\) and put
+\(T=\operatorname{lcm}_{d,i}\operatorname{ord}_{\ell_{d,i}}(2)\).
+Choose \(1\le j\le T\) with \(t+2+j\equiv1\bmod T\).
+Then none of the indices \(k=d2^{j+i}\), \(d\in F\),
+\(0\le i<L\), can occur, since the corresponding
+simple row is divisible by \(\ell_{d,i}\) and
+strictly larger than it. The partial reciprocal
+sum before this gap has denominator dividing
+\(D_F2^{j-1}\) and is less than 6. Its tail
+after the gap is at most \(1/(D_F2^j)\) by the
+choice of \(L\). Thus all the mass from \(F\)
+is at most \(6-1/(D_F2^T)\), uniformly in \(t\).
+
+If there are at most \(r\) distinct odd parts,
+start with \(F=\varnothing\) and a deficit bound
+of 1. Whenever the total deficit is less than
+half the bound for \(F\), some unused odd part
+\(d\) must contribute at least that half divided
+by \(r\). Since its total contribution is at
+most \(2/d\), there are only finitely many
+possibilities for the next \(d\), bounded in
+terms of \(F,r\). Inducting to depth \(r\) gives
+a finite tree of possibilities and a uniform
+positive bound on the deficit. This contradicts
+\(6-S=O(t/2^t)\) as \(t\to\infty\), without
+any cap on repeated exponents or on the number
+of chains per odd part.
