@@ -1392,3 +1392,110 @@ explicit arithmetic example above. The replay covers the known
 Fermat primes, while the descending-tail criterion
 applies to any prime Fermat seed and to arbitrary
 terminal donor exponents.
+
+The [all-exponent replay](erdos1052-fermat-cube-all-suppliers.py)
+extends the finite check to all prime-power supplier pairs
+at $p=3,5,17,257$. After the descending replay, each known
+output to a lower base gives a minimum exponent there.
+Fixed rows pay their exact dyadic cost and every other
+required base pays at least one unit. If $b$ units remain,
+unknown rows can increase the odd abundance by at most
+$(4/3)^b$. Using the lowest allowed exponent at every
+required base bounds the other factors. The resulting
+rational upper bound must reach $2(p-1)/p$, the required
+odd abundance. This excludes the last fourteen pairs
+for $p=257$ after the valuation and budget checks.
+
+### A prime final supplier forces a longer downward return
+
+Suppose the largest odd row is $p^3$, with prime
+Fermat seed $p=2^a+1$, $a=2^v\ge8$, and exactly two
+odd suppliers $x<y$ at overlap at most two. If the
+larger supplier $y$ is prime, there must be at least
+two distinct odd rows strictly between $y$ and $p^3$.
+More precisely, the largest nonseed row $z$ above
+$y$ is supported by both terminal suppliers, and
+there is a descending path from $z$ to $y$ of length
+at least two.
+
+To prove this, let $S$ be the largest odd primary in
+$p^3+1$. We have $S<p$ for all prime Fermat seeds in
+this range. With $R=2^{a/2}$,
+$$
+ p^3+1=(p+1)(p+R)(p-R).
+$$
+The two latter factors are coprime since their
+difference is $2R$. Primes shared with $p+1$ can
+only be $3$, as $p^2-p+1\equiv3\pmod{p+1}$.
+The odd part of $p+1$ is at most $(p+1)/2$, the
+factor $p-R$ is below $p$, and $p+R$ is divisible
+by $3$ because $R\equiv1\pmod3$. Thus a primary
+outside $3$ is below $p$. At $3$, the odd-exponent
+lifting formula gives
+$$
+ 3^{v_3(p^3+1)}=9\cdot 3^{v_3(a-1)}\le9(a-1)<p .
+$$
+
+Since $y$ is prime and $p\mid y+1$, we have
+$y\ge2p-1$. Given $S<p$, the seed row cannot pay
+$y$. Smaller rows cannot pay a prime row in full,
+so some nonseed upper row does pay $y$.
+
+Let $A$ and $B$ be the odd parts of $x+1$ and
+$y+1$ after removing their single copies of $p$.
+Then $A\le(x+1)/(2p)$ and $B\le(y+1)/(2p)$.
+The largest nonseed upper row $z=r^h$ can receive
+only from $x,y,p^3$, by the descending-tail property.
+Neither of the terminal suppliers can support it
+with the seed alone: $SA\le SB<y$. Thus both pay $r$.
+If $r^t$ is the part from $y$, then $t\ge1$ and
+$z/r^t\le SA<(y-1)/2$. If $z$ paid $y$ directly,
+writing $z+1=d y$ and reducing modulo $r^t$ would
+give $d\equiv-1\pmod{r^t}$ and $d\ge r^t-1$.
+Consequently $z/r^t\ge(2y-1)/3$, a contradiction.
+
+If $r^\gamma$ is the part of $z$ supplied by the
+seed, the remaining terminal output product after
+the payments into $z$ is
+$ABr^\gamma/z<Sy/(4p^2)$. Any other upper row
+receiving only from the terminal suppliers and the
+seed would therefore be below $S^2y/(4p^2)<y$.
+Hence every other nonseed upper row has a predecessor
+among larger nonseed upper rows and is reachable from
+$z$. A row paying $y$ gives the asserted path.
+
+Moreover if $r>p$, the largest nonseed upper row
+is a square. The seed has no factor $r$, and
+neither $A$ nor $B$ can be divisible by $r^2$
+since each is below $p^2/2$. Here $y$ pays one
+copy of $r$ to $z=r^2$. The full-payment return
+bound excludes every path back to $y$ consisting
+only of full payments: its equality calculation
+would force $y+1=2r$, whereas $p\mid y+1$ and
+$r\ne p$. Thus in this case every such return
+path contains a split row strictly between $y$
+and $z$, since the prime row $y$ is paid in full.
+There is also a size cost in this square case. Write
+$x+1=M_xpr$ and $y+1=M_ypr$. The multipliers are
+positive even integers with $M_y>M_x$, so $M_y\ge4$.
+The row paying $y$ is at least $2y-1$ and at most
+$r^2$. Thus $r(2M_yp-r)\le3$. As $r>p>3$ is odd
+and $2M_yp$ is even, this forces $r>2M_yp\ge8p$.
+The partial payments along every returning path also
+have growing total size. With the notation $D,A,C,W$
+from (3), we have $r\mid A+C$ and
+$A<2Dr^2/(y+1)$ by the abundance of the path. Since
+$y+1=M_ypr$, these give
+$$
+ D(1+W)>M_y p/2\ge2p .
+$$
+But $W<D$ and $D+1\le 2D$, so $D>\sqrt p$.
+More generally, for $z=r^h$ and terminal contribution
+$r^t$ from $y$, write $y+1=M_ypr^t$. Because $y$
+is prime the final missing factor is one. The suffix
+formula for $W$ then gives $W\le(D+1)/2$, by bounding
+the final term by $1/2$ and all earlier terms in total
+by $D/2$. Consequently
+$$
+ D(D+3)>M_y p\,r^{2t-h}.
+$$

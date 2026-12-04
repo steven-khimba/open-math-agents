@@ -13,6 +13,8 @@ The [upward-supplier height bound](erdos1052-upward-supplier-height.md) bounds a
 The [Fermat seed exclusion](erdos1052-upward-supplier-height.md#large-repeated-prime-fermat-seeds-are-impossible-at-overlap-one) bounds $a\le8$ for repeated prime Fermat seeds when at most one upward supplier crosses each cutoff. The square return is handled in the Gaussian integers, and the remaining finite lift check [runs in Python](erdos1052-fermat-overlap-one-replay.py).
 The [local extension](erdos1052-upward-supplier-height.md#a-local-extension-past-overlap-one) allows overlap at smaller cutoffs when the largest row has a single isolated repeated supplier.
 When the largest row uses the full overlap allowance, the [upper-row replay](erdos1052-upward-supplier-height.md#reconstructing-the-upper-rows-with-two-terminal-suppliers) forces the upper rows in descending order. The [exact check](erdos1052-two-square-supplier-replay.py) rules out two square suppliers to a cube of any known Fermat prime.
+The [dominant composite seed bound](erdos1052-dominant-composite-fermat-seed.md) extends the square-return exclusion to $2^a+1=kp$ with prime $p$ and gives a lower bound on the exponent of the largest row $p^e$ at overlap one.
+The [all-exponent cube replay](erdos1052-fermat-cube-all-suppliers.py) combines the descending tail and an exact abundance bound to rule out two odd suppliers to the largest cube for $p=3,5,17,257$.
 
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 
