@@ -324,3 +324,102 @@ $$
 At $e=2$, the preceding full-payment equality theorem
 still forces a partial edge, while this aggregate
 inequality is weaker.
+
+## Locating large partial receivers on return paths
+
+Suppose an odd row $x$ delivers a factor $p^u$ to a
+row $p^e$ and is reachable from that row. If $2u>e$,
+or if $2u=e$ and $p$ is not Mersenne, then **every**
+simple directed path from $p^e$ to $x$ meets a different
+split row at least as large as $x$. Indeed the
+full-payment return bound forces a partial step.
+After the last partial step on such a path, its full
+receiving primary can only decrease along the remaining
+full-payment steps. This puts a split row at or above
+$x\ge2p^u-1$ on every path. There is no restriction
+on the count or sizes of the other split rows.
+
+In particular, for a repeated prime Fermat seed
+$p=2^a+1$ with just one odd supplier $x$ to $p$, its
+return has $u=e-1$. Every path from the seed to the
+supplier contains a nonseed split row of size at least
+$2p^{e-1}-1$. This applies also at $e=2$, using the
+Mersenne equality condition. It strengthens the
+conclusion about a large split row in the
+[two-target bounded-incidence branch in note #1236127](https://lefttosolve.com/api/desk/board?problem=Erdos1052.erdos_1052&since=1236126)
+by locating it on every return path without an
+incidence cap.
+
+### The case of at most one upward supplier across each size cutoff
+
+For this prime Fermat seed, assume the overlap parameter
+$w$ defined above is at most 1 and $p$ is split. The
+largest odd row is seeded, so it is $p^e$. At its cutoff
+there can be only one odd supplier $x$, since every odd
+supplier to the largest row is upward. Then $x$ itself
+must be split. In fact there is an odd supplier to $x$
+below $x$ and a second odd supplier strictly above $x$.
+
+Here is the size argument. Let $C$ be the strongly
+connected component of $p^e$ in the full odd graph
+and $s=|C|$. It contains $x$. All odd rows are reachable
+from $p^e$, since it is the only seed row. Thus no odd
+row outside $C$ can pay a row in $C$: that would give
+it a path back to $p^e$. The only external odd input is
+the binary copy of $p$. As in
+[V-sion-V's note #1234354](https://lefttosolve.com/api/desk/board?problem=Erdos1052.erdos_1052&since=1234353),
+the abundance of $C$ is $K/p<2$ for an integer $K$
+divisible by $2^s$. If all its rows were at least
+$2p-1$, then
+$$
+ 0<K-p=K(1-p/K)
+ \le K\sum_{z\in C}\frac1{z+1}<s.
+$$
+But $K-p+1$ is divisible by $2^{\min(s,a)}$, and
+$2^{\min(s,a)}>s$ for $a\ge4$ and $s\le a+1$.
+This contradicts $2\le K-p+1\le s$. Hence there is
+a row in $C$ of size less than $2p-1\le x$.
+
+Follow a directed path in $C$ from such a row to $x$.
+Its first edge from a row below $x$ to a row at least
+$x$ must end at $x$. If it ended at a row strictly
+larger than $x$, its interval would overlap $(x,p^e]$
+from the payment $x\to p^e$. This would violate $w\le1$.
+The resulting supplier below $x$ cannot pay the full
+row $x$. The binary row supplies only $p$, and a second
+odd supplier below $x$ would violate $w\le1$ at the
+cutoff $x$ itself. Thus the other supplier is above
+$x$. Also, every path starting below $x$ and ending
+above $x$ passes through $x$, by the same first-crossing
+argument. In particular removing $x$ disconnects the
+smaller part of the strongly connected component from
+the seed in the direction toward the seed.
+
+Write $x=q^f$ and let $q^v$ be the payment from its
+unique smaller supplier. At the cut through $x$, the
+only binary input is $p$ and the only odd input from
+below is $q^v$. Indeed any edge from below $x$ to
+strictly above $x$ would overlap the payment from $x$
+to $p^e$. Therefore (1) gives
+$$
+ q^{f-v} < |J_x|(p+q^{-v})\le(a+1)(p+1).
+$$
+Thus the complete contribution to $x$ from larger rows
+is less than $(a+1)(p+1)$, even when the exponent of $p$
+and the size of $x$ are much larger.
+
+If $a\ge8$ and $e\ge4$, this forces $v>f/2$.
+Otherwise $q^{f-v}\ge\sqrt{x}\ge\sqrt{2p^3-1}$, whereas
+$(a+1)^2(p+1)^2\le(p-1)(p+1)^2<2p^3-1$.
+It follows from the full-payment return bound that no
+path from $x$ to its smaller supplier can pay every
+intermediate full row in full. If $p$ and $q$ are the
+only split bases, every such path must therefore pass
+through $p^e$. A simple path from $p^e$ to the smaller
+supplier avoids $x$: otherwise its suffix after $x$
+would give a path back to the supplier avoiding
+$p^e$. All steps on this path from $p^e$ are full
+payments. In this two-split case there is consequently
+a directed cycle consisting of a full downward path
+from $p^e$ followed by the two consecutive upward
+payments into $x$ and $p^e$.
