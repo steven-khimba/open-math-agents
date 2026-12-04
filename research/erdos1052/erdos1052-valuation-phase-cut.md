@@ -537,3 +537,147 @@ one seed prime is 2 modulo 3 since their product is
 have a second odd receiver. Both receivers are nonseed
 because every simple seed was already supplied in full
 by the binary row.
+
+## A fixed sole seed receiver forces large return payments
+
+Let \(a=Mm\), \(M=2^t\) and \(m\) odd. Suppose the only
+nonseed base receiving a direct payment from the seed
+rows is a fixed odd prime \(q\). Let \(V\) be the total
+valuation paid to \(q\), \(W\) the odd product paid
+back to the seed rows, and \(r\) the number of seed bases.
+For \(t\ge2\) every seed base is 1 modulo \(4M\): the
+order of 2 has dyadic part \(2M\), and quadratic
+reciprocity for 2 places the order in \((p-1)/2\).
+Consequently each row's odd successor, and the part
+paid to other seed rows, are 1 modulo \(2M\).
+Each valuation sent to \(q\) is therefore divisible
+by \(\operatorname{ord}_{2M}(q)\).
+
+Write \(C=2^{v_2(q^2-1)-2}\), a constant. For sufficiently
+large \(t\), LTE gives \(\operatorname{ord}_{2M}(q)=M/C\).
+Put \(j=CV/M\in\mathbb Z\). The exact cut then gives
+\[
+\frac{\log_2 W}{M}=
+\frac{j}{C}\log_2 q-m+\frac rM
+-\frac{\log_2((1+2^{-a})A(R))}{M}.
+\]
+For \(m\) in any fixed finite range, \(r/M=o(1)\) since
+\(r!\le 2^a+1\). The possible main terms on the right
+lie in a lattice shifted by \(m\) and have positive
+distance from zero: \(\log_2 q\) is irrational. Uniformly
+over those finitely many \(m\), this proves
+\(\log_2 W\gg_{q,m} M\) for large \(t\). This allows
+arbitrary payments between seed rows and shows that
+the sole receiver restriction forces return products
+exponential in \(a\) when the odd part is bounded.
+
+In addition, if \(q<M-1\), no seed row can have only
+that receiver, by the dyadic phase condition above.
+Thus every seed row has a seed child. Any resulting
+directed seed cycle has at least two vertices, all
+repeated, since the binary row already pays each
+seed base at least once.
+
+The board's [nonseed absorption bound](https://lefttosolve.com/api/desk/board?problem=Erdos1052.erdos_1052&since=1304119)
+gives a separate restriction on the other side of
+the cut. For any set of nonseed rows their net input is
+less than \(256/161\) times the product of their prime
+bases, each counted once. This follows by comparing
+each row's absorption \(2^{v_2(p^e+1)}/(1+p^{-e})\)
+to \(p\); the only exceptional bases are Mersenne
+primes with odd \(e>1\), whose cumulative correction
+is less than \(256/161\). Thus a single direct receiver
+can concentrate the seed output only if downstream
+rows carry the bulk of the absorption.
+
+## Small terminal high components containing the low bridge
+
+Return to the regime \(I=1\), \(D=2^b+1\),
+\(t\le b\le2t-2\). Let \(K\) be a terminal strongly
+connected component of the high graph that contains
+the unique row paying \(L\). Put \(z=|K|\) and let
+\(J\) be its incoming odd product from all rows
+outside \(K\), including the binary row. If \(z\le
+t+1\) then
+\[
+J=\frac{2^zD}{A(K)},\qquad 2^{b+z}<J<2^{b+z}+2^z,
+\qquad J\equiv1\bmod2M.
+\]
+Use \(1<A(K)<1+2^{-b}\) from the full cut. Therefore
+\(J=2^{b+z}+1\). The Fermat factor
+\(2^{2^{v_2(b+z)}}+1\) must itself be 1 modulo \(2M\),
+since all its prime factors are high. This forces
+\(2^{v_2(b+z)}\ge t+1\). The bound \(b+z\le3t-1\)
+then gives \(b+z\) a power of two. Also \(b+z<M\),
+so no fraction of \(J\) comes directly from the
+binary row, by the order of 2 modulo its prime factors.
+
+If \(z\ge2\), every simple row of \(K\) has an internal
+predecessor and hence receives no external unit. If
+there were only one repeated base \(p\), we would have
+\(J=p^f\). The only odd proper prime power one greater
+than a power of two is 9, so \(p=J\). Each simple base
+has a path through simple rows to \(p\), so exceeds
+\(p\). This gives \(A(K)\le(1+1/p)^z\), strictly below
+the required \(1+(2^z-1)/p\). Hence \(K\) has at least
+two repeated rows.
+
+In fact \(z=2\) is impossible. When \(J\) is prime,
+both rows are repeated and have full values above
+\(J\), the non-\(J\) row because it must supply \(J\).
+This gives the same abundance contradiction. Otherwise
+\(J=pq\) with two distinct high primes, since \(J\) is
+not a proper prime power and is below \((2M+1)^3\).
+Write the bridge row as \(p^e\) and the other row as
+\(q^f\). Each receives one external unit. The internal
+balance gives
+\[
+p^e+1=2Dq^{f-1},\qquad q^f+1=2p^{e-1},\qquad
+4D=pq+3.
+\]
+Eliminating \(p^e\) gives \(p+2=3q^{f-1}\).
+If \(e\ge3\), then \(2p^{e-1}>q^f+1\); if \(e=2\),
+then \(q^{f-1}(q-6)=-5\). Both are impossible.
+
+Finally, if \(J\) is prime and every high row outside
+\(K\) is simple, the outside rows must form a single
+unary chain. Each has one incoming unit and reaches
+\(K\) by strict descent along simple edges. The unique
+external unit into \(K\) is the end of the chain.
+There cannot be another component outside the chain,
+since it would also need to reach that same unit and
+there can be no merge at a simple row. The start of
+the chain is then the only seed base. This base is
+simple, so \(2^a+1\) must be prime. Thus for a composite
+seed, a small nontrivial bridge component with prime
+input forces at least three repeated high rows, at
+least two inside it and one outside.
+
+For \(z=3\) and prime \(J=p\), all three rows must
+be repeated. Suppose instead there is a simple row
+\(s\), and write the other two rows as \(p^f,q^e\).
+The row \(q^e\) is above \(p\): it either pays \(p\)
+or pays \(s\) on a path to \(p\), in which case
+\(s>p\) first. If \(s>p\), the abundance is at most
+\((1+1/p)^3<1+7/p\), contrary to the exact cut.
+Thus \(s<p\), and \(s\) must pay \(q\) and cannot
+pay \(p\). Nor can \(s\) be the bridge, since that
+would give \(s+1\ge2Dq>p+1\), using \(8D=p+7\).
+Write \(s+1=2q^j\), let \(\alpha\) indicate whether
+\(p^f\) pays low, and let \(\eta\) indicate whether
+\(p^f\) pays the sole unit at \(s\). Balance gives
+\[
+p^f+1=2D^\alpha s^\eta q^{e-j},\qquad
+q^e+1=2D^{1-\alpha}s^{1-\eta}p^{f-1}.
+\]
+Eliminating \(q^e\) yields
+\[
+p^{f-1}(7s-p)=s+1+4D^\alpha s^\eta.
+\]
+The positive factor \(7s-p\) is 6 modulo \(2M\), so
+it is at least 6. The right side is below \(6p^2\),
+forcing \(f=2\). If either indicator is zero, the
+right side is below \(6p\), so both are one. But
+then \(q^e=2p-1\), which is divisible by 3 since
+\(p\) is a Fermat prime with even binary exponent.
+This contradicts \(q\) being high.
