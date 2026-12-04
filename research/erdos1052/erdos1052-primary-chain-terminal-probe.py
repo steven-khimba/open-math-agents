@@ -64,6 +64,16 @@ def smooth_successors(predecessor, minimum, maximum, forced):
     return products(2 * predecessor, 0)
 
 
+def paid_successors(end, minimum, maximum, demand, received, shared):
+    unpaid = [prime**exponent for prime, exponent in demand.items()
+              if not received.get(prime) and prime not in shared]
+    for count in range(len(unpaid) + 1):
+        for subset in combinations(unpaid, count):
+            for row in smooth_successors(prod(subset), minimum, maximum, shared):
+                if (row + 1) % end == 0:
+                    yield row
+
+
 def ceiling_cutoff(abundance, endpoints, last, target):
     def upper(minimum):
         next_rows = (first_successor(end, minimum) for end in endpoints)
@@ -83,9 +93,9 @@ def ceiling_cutoff(abundance, endpoints, last, target):
 
 def audit(
     depth, seed=(), target=Fraction(2), *, retire_fixed=True, reserved=0,
-    row_rule=None, split_witnesses=None,
+    row_rule=None, split_witnesses=None, split_limit=None, initial_shared=(),
 ):
-    frontier = [(((),) * CHAIN_COUNT, Fraction(1))]
+    frontier = [(((),) * CHAIN_COUNT, Fraction(1), frozenset(initial_shared))]
     counts = []
     matches = set()
     cap = Fraction(1)
@@ -93,7 +103,7 @@ def audit(
     largest_successor = 0
     while frontier and (depth is None or len(counts) < depth):
         children = []
-        for paths, abundance in frontier:
+        for paths, abundance, shared in frontier:
             bases, demand, received, forced = supply(paths, seed)
             if target < 2:
                 if abundance == target:
@@ -114,7 +124,9 @@ def audit(
             for index, end in open_paths:
                 if index and not paths[index - 1]:
                     break
-                if len(forced) == terminal_limit:
+                if len(shared) == split_limit:
+                    candidates = paid_successors(end, last + 2, maximum, demand, received, shared)
+                elif len(forced) == terminal_limit:
                     # An extra prime would exceed the allowed terminal supply.
                     candidates = smooth_successors(end, last + 2, maximum, forced)
                 else:
@@ -142,15 +154,20 @@ def audit(
                     if len(new_forced) > terminal_limit:
                         continue
                     updated_paths = paths[:index] + (paths[index] + (row,),) + paths[index + 1:]
-                    if split_witnesses is not None:
-                        split_bases = [
+                    new_shared = shared
+                    if split_limit is not None or split_witnesses is not None:
+                        split_bases = {
                             base for base, cost in new_supply
                             if demand.get(base) != cost or received.get(base, 0)
-                        ]
-                        if split_bases:
+                        }
+                        if split_witnesses is not None and split_bases:
                             split_witnesses.add(min(split_bases))
                             continue
-                    children.append((updated_paths, updated_abundance))
+                        if split_limit is not None:
+                            new_shared = shared | split_bases
+                            if len(new_shared) > split_limit:
+                                continue
+                    children.append((updated_paths, updated_abundance, new_shared))
         counts.append(len(children))
         print(f"Depth {len(counts)}: {counts[-1]} live prefixes", flush=True)
         frontier = children
@@ -284,6 +301,17 @@ def shared_supply_bounds():
         print(f"Donor {donor}, a >= {exponent_floor}: a shared base is at most {prime_bound}.")
 
 
+def prime_sieve(largest):
+    prime_flags = bytearray(b"\x01") * (largest + 1)
+    prime_flags[:2] = b"\x00\x00"
+    for prime in range(2, isqrt(largest) + 1):
+        if prime_flags[prime]:
+            start = prime * prime
+            prime_flags[start::prime] = b"\x00" * ((largest - start) // prime + 1)
+
+    return prime_flags
+
+
 def twice_odd_exponent_with_donor_five():
     profile = three_profile(3, (5,), linked=True)
     counts, cap, _, largest = audit(
@@ -294,12 +322,7 @@ def twice_odd_exponent_with_donor_five():
     assert cap / (2 - cap) < 2**25
     assert largest == 738248
 
-    prime_flags = bytearray(b"\x01") * (largest + 1)
-    prime_flags[:2] = b"\x00\x00"
-    for prime in range(2, isqrt(largest) + 1):
-        if prime_flags[prime]:
-            start = prime * prime
-            prime_flags[start::prime] = b"\x00" * ((largest - start) // prime + 1)
+    prime_flags = prime_sieve(largest)
 
     weights = []
     for prime in range(9, largest + 1, 4):
@@ -330,6 +353,94 @@ def twice_odd_exponent_with_donor_five():
     print("No additional three-chain solution with a twice odd and donor 5.")
 
 
+def two_shared_supply_bounds():
+    expectations = (
+        (5, 22, 1_444_820_297_204, 55,
+         Fraction(1463059111203549880266863704801280, 731529555601774967090267077296499)),
+        (11, 24, 22_732_654_077_552, 69,
+         Fraction(263723465977797583831040000000000000, 131861732988898791915823891843593309)),
+    )
+    for donor, depth, successor_bound, floor, expected_cap in expectations:
+        rule = three_profile(3, (donor,), linked=True)
+        counts, cap, _, largest = audit(
+            depth, retire_fixed=False, row_rule=rule, split_limit=1,
+        )
+        assert len(counts) == depth and counts[-1] == 0
+        assert cap == expected_cap and largest == successor_bound
+        assert cap / (2 - cap) < 2**floor
+        print(f"Donor {donor}, a >= {floor}: two shared bases at most {largest // 2}.")
+
+
+def shared_base_by_phase():
+    expected = (
+        (2, 5, 11, 24, 69, 22732654077552),
+        (4, 17, 5, 13, 46, 574108286),
+        (4, 17, 11, 16, 42, 83908272),
+        (8, 257, 5, 13, 29, 1320764),
+        (8, 257, 11, 15, 35, 16715494),
+        (16, 65537, 5, 13, 29, 1320764),
+        (16, 65537, 11, 15, 35, 16715494),
+    )
+    for b, seed_prime, donor, depth, floor, successor_bound in expected:
+        rule = three_profile(3, (donor,), linked=True)
+        counts, cap, _, largest = audit(
+            depth, ((seed_prime, 1),), retire_fixed=False, reserved=1,
+            row_rule=rule, split_limit=1, initial_shared=(seed_prime,),
+        )
+        assert len(counts) == depth and counts[-1] == 0
+        assert cap / (2 - cap) < 2**floor and largest == successor_bound
+        print(f"Phase {b}, donor {donor}: the second bounded shared base is at most {largest // 2}.")
+
+
+def small_fermat_divisors(largest):
+    flags = prime_sieve(largest)
+    divisors = {}
+    for prime in range(3, largest + 1, 2):
+        if not flags[prime]:
+            continue
+        b, residue = 1, 2
+        while 2 * b < prime and residue != 1:
+            if residue == prime - 1:
+                divisors.setdefault(b, []).append(prime)
+                break
+            b *= 2
+            residue = residue * residue % prime
+    return divisors
+
+
+def prime_index_phases():
+    assert small_fermat_divisors(194269) == {
+        1: [3], 2: [5], 4: [17], 8: [257], 16: [65537], 32: [641], 4096: [114689],
+    }
+    for prime in (114689, 26017793, 63766529):
+        assert odd_valuations(prime) == ((prime, 1),)
+        assert pow(2, 4096, prime) == prime - 1
+
+    seed = odd_valuations(2**32 + 1)
+    assert seed == ((641, 1), (6700417, 1))
+    bound = 0
+    for donor in (5, 11):
+        rule = three_profile(3, (donor,), linked=True)
+        counts, cap, _, largest = audit(
+            13, seed, retire_fixed=False, reserved=1, row_rule=rule,
+        )
+        assert len(counts) == 13 and counts[-1] == 0
+        assert cap / (2 - cap) < 2**35
+        bound = max(bound, largest)
+
+        target = Fraction(2**33, 2**32 + 1)
+        counts, _, matches, _ = audit(20, seed, target, retire_fixed=False, row_rule=rule)
+        assert counts[-1] == 0 and not matches
+
+    assert bound == 16_715_494
+    flags = prime_sieve(bound)
+    for prime in range(65, bound + 1, 64):
+        if flags[prime] and prime not in (641, 6700417):
+            assert pow(2, prime - 1, prime**3) != 1
+    assert (2**32 + 1) * bound**2 * 96 < 2**96 + 1
+    print("No three-chain solution with dyadic part 32 in the binary exponent.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--depth", type=int, default=9)
@@ -339,6 +450,9 @@ if __name__ == "__main__":
     mode.add_argument("--three-supply", action="store_true")
     mode.add_argument("--shared-supply", action="store_true")
     mode.add_argument("--twice-odd-donor-five", action="store_true")
+    mode.add_argument("--two-shared-bases", action="store_true")
+    mode.add_argument("--prime-index-phases", action="store_true")
+    mode.add_argument("--shared-base-by-phase", action="store_true")
     args = parser.parse_args()
     if args.odd_census:
         odd_census()
@@ -350,6 +464,12 @@ if __name__ == "__main__":
         shared_supply_bounds()
     elif args.twice_odd_donor_five:
         twice_odd_exponent_with_donor_five()
+    elif args.two_shared_bases:
+        two_shared_supply_bounds()
+    elif args.prime_index_phases:
+        prime_index_phases()
+    elif args.shared_base_by_phase:
+        shared_base_by_phase()
     else:
         counts, _, _, _ = audit(args.depth)
         expected = [3, 10, 17, 31, 84, 554, 3669, 12612, 14160, 14921, 30336]
