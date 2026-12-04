@@ -509,3 +509,50 @@ residue argument excludes any $q\equiv5\pmod8$ as
 the second split base if $p^2$ itself pays $q$: in
 that case $p$ has order 4 modulo $q$ and therefore
 $(p/q)=-1$, which contradicts $(q/p)=+1$.
+
+## The square case also requires a third upward step
+
+Let $p=2^a+1$ be a prime Fermat seed, with $a\ge4$ a
+power of two, and suppose $p$ is split. If at most one
+upward supplier crosses any size cutoff, the upward
+chain ending at $p^e$ has at least three edges for
+**every** $e\ge2$. In particular no such solution can
+have just two genuinely split odd bases, regardless
+of the number of receipts into them.
+
+Use the same rows $p^e,x=q^f,y$ as above. Suppose $y$
+has no smaller supplier. The preceding cut shows
+$x<2p^2-1$, which already forces $e=2$. At the
+cut through $y$ the same remainder satisfies
+$\Delta\ge2C$ for $3\le C\le a+1$: this follows
+from $2^C-1\ge2C$ when $C\le a$ and
+$2^a-1\ge2(a+1)$ otherwise. Hence
+$$
+ y<C(1+p/\Delta)\le a+1+p/2<p.
+$$
+Since $y$ supplies $q$, we have $q\le(y+1)/2$, and
+in particular $q\le p/2$.
+
+Now $q^f\equiv-1\pmod p$ and $p-1$ is a power of
+two. If an odd integer $d>1$ divides $f$, exponentiation
+by $d$ is a bijection on the nonzero residues, so
+$q^{f/d}\equiv-1\pmod p$. This would give
+$q^f\ge(p-1)^d\ge(p-1)^3>2p^2$, contradicting the
+size cut. Thus $f$ is a power of two. Also $f\le a$:
+otherwise $f\ge2a$ and $q^f\ge3^{2a}>2p^2$.
+
+It follows that $q^{2a}\equiv1\pmod p$. The element 2
+has exact order $2a$, since $2^a\equiv-1\pmod p$ and
+$2a$ is a power of two. Its powers give all the roots
+of $Z^{2a}-1$ in the field modulo $p$, by the degree
+bound. The representatives of that subgroup are
+$2^j$ and $p-2^j$ for $0\le j<a$. None of these is
+an odd prime at most $p/2$: the powers of two are
+even except for 1, and the other representatives
+are all at least $p-2^{a-1}=(p+1)/2$. This contradicts
+the bound on $q$.
+
+Therefore $y$ must have an upward supplier into it,
+giving a third split row in addition to $x$ and $p^e$.
+This conclusion uses only the one-supplier overlap
+condition, allowing arbitrary split support elsewhere.
