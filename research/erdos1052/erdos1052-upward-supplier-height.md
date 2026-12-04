@@ -91,3 +91,76 @@ the row 9. In Wall's number they are $19,79,109$,
 all supplying the row 625. The argument still leaves
 both the binary exponent and the number of upward
 suppliers unrestricted.
+
+## Overlap of upward payments
+
+For each upward supplier $x$ put $m_x$ equal to its
+largest full recipient row. Its payments can cross a
+threshold $t$ only while $x<t\le m_x$. Let $w$ be the
+maximum number of these intervals containing the same
+threshold. This counts distinct suppliers, including
+when one pays several larger rows. In the bound above,
+the exponent $2^h$ can be replaced by $F_{h+1}$, where
+$$
+ F_i=1+\sum_{j=\max(1,i-w)}^{i-1}F_j\qquad(i\ge1).
+$$
+In particular at $w=1$ the exponent is $h+1$, and at
+$w=2$ it is the Fibonacci number of index $h+3$ minus
+one, with indexing $0,1,1,2,\ldots$. The exponential
+base in the second case is the golden ratio.
+
+To see this, list the suppliers as $x_1<\cdots<x_h$.
+At $t=x_i$, inequality (1) gives
+$$
+ \log x_i
+ < \log B+\sum_{j<i,\ m_{x_j}\ge x_i}\log x_j .
+$$
+There are at most $w$ summands. Since $F_i$ is
+nondecreasing, induction bounds their total by
+$\log B$ times the sum of the last $w$ preceding
+$F_j$, proving $\log x_i<F_i\log B$. The largest
+physical row satisfies the same estimate with index
+$h+1$ and is never an upward supplier itself.
+
+The actual intervals give a sharper computable exponent
+than $F_{h+1}$. Assign weight
+$$
+ r_i=1+\sum_{j<i,\ m_{x_j}\ge x_i}r_j
+$$
+to the $i$th supplier, and use the same sum over
+intervals containing the largest row for the final
+weight. The weights count directed paths, including the
+trivial path, in the directed acyclic graph that joins
+an earlier supplier to a later cut while the earlier
+interval still crosses it. Thus the growth in the
+bound comes from chains of overlapping payments. This
+is a graph of size intervals and does not require the
+suppliers themselves to be joined by physical edges.
+
+Moreover, if the largest row exceeds $B$, the intervals
+cover the entire range $(B,\max x]$. An uncovered
+threshold in that range would have no incoming odd
+payment from below and hence $I_t\le S$,
+contradicting (1). In particular gaps between groups
+of upward payments cannot support a further increase
+in row size above $B$.
+
+## Separate odd components
+
+Apply the same argument separately to each weak
+component $C$ of the full odd graph. Its only external
+input is its seed part $S_C$. The factor $B$ can be
+replaced by $|C|(S_C+1)$ and the overlap weights can
+be computed inside that component alone. Intervals
+belonging to different components never enter the
+same cut inequality. If a component has no upward
+supplier, its largest row is exactly its own full
+seed part at that prime: every incoming odd edge
+would have to originate at a strictly larger row.
+
+For 90 the one interval is $(5,9]$. In Wall's
+number the intervals $(19,625]$, $(79,625]$ and
+$(109,625]$ lie in the same component, whose seed
+part is $20165$. The other component has seed part
+13 and no upward supplier. The componentwise bound
+therefore charges no overlap to that component.
