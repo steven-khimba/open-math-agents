@@ -1026,13 +1026,13 @@ primes. The
 still gives finiteness for any fixed bound on that
 count under these hypotheses.
 
-### Two consecutive lifts give a linear bound
+### Two consecutive lifts leave logarithmic room outside the chain
 
 The same arithmetic conclusion (5) holds for $M\ge2$
 under the following threshold, with only an additive
 logarithmic term
 $$
- a\ge 2M+4\bigl(\lceil\log_2 M\rceil+1\bigr)+3.
+ a\ge M+2\lceil\log_2 M\rceil+5.
  \tag{8}
 $$
 In the short-lift proof the logarithmic loss came
@@ -1043,22 +1043,27 @@ so a small odd root would require exact equality
 of two binary valuations at both depths.
 
 As in the proof of (7), write $n=e-1$ and let $m$
-be the power of two in $f$. Since $a>2M$, the
-subgroup argument forces $m\le a$ and $q\ge p/2$.
+be the power of two in $f$. If $m>a$, the
+same subgroup argument gives
+$q^f\ge(p/2)^a>p^{a-1}\ge p^M$, since $p>2^a$
+and $a\ge M+1$. Thus $m\le a$ and $q\ge p/2$.
 We have $f\le n+1\le M$: if $f\ge n+2$, then
 $q^f\ge(p/2)^{n+2}>p^{n+1}$ because $p>2^{n+2}$.
 The case $n=1$ gives the same answer directly.
-For $2\le n\le5$, apply (7) with $M_0=n+1$,
-since $q^f<p^{M_0}$. The threshold in (8) is
-at least $M_0(2+\lceil\log_2 M_0\rceil)$ for
-$M_0\le6$. So take $n\ge6$.
-
 As before $q^m\equiv-1\pmod {p^n}$. The case $m=1$
 requires an odd representative larger than $p^n$,
 which violates (5). For $m=2^s\ge2$, write
 $R=2^{a/m}$ and fix the root $\pm R^j$ selected by
 $q$ modulo $p$, with $j$ odd and $1\le j<m$.
-Take both depths
+For $2\le n\le5$, use the short lift at depth
+$t=1+\lfloor(n+1)/f\rfloor$ from (7). Over even
+$2\le f\le n+1$, the maxima of
+$m((s+1)(t-1)+1)$ are respectively $6,16,16,16$.
+Since $M\ge3$ and $a$ is a power of two, (8) gives
+$a\ge16$, enough to make that lift even and exclude
+the root by the argument for (7).
+
+For $n\ge6$, take both depths
 $$
  t=\left\lfloor\frac{n+1}{f}\right\rfloor+2
  \quad\text{and}\quad
@@ -1067,8 +1072,8 @@ $$
 Both are at most $n$ since $n\ge6$ and $f\ge2$,
 and both satisfy $(t-1)f>n+1$.
 
-At depth $t$, write the lift as
-$U=R^j\sum_{i<t}c_i p^i$, with the $c_i$ as above.
+At depth $t$, write $U=WH$, where $W=R^j$ and
+$H=\sum_{i<t}c_i p^i$, with the $c_i$ as above.
 The coefficient $c_i$ has exact denominator
 $2^{si+v_2(i!)}$, since $j$ is odd and all odd
 denominator factors cancel. Those denominator
@@ -1076,27 +1081,29 @@ exponents increase strictly with $i$. Thus if
 $$
  D=2^{s(t-1)+v_2((t-1)!)},
 $$
-then $D\sum_{i<t}c_i p^i$ is odd. Also
+then $DH$ is odd. Also
 $\log_2 D\le(s+1)(t-1)\le M+2(s+1)$, using
 $(s+1)\le m\le f$ and $t-1\le(n+1)/f+2$.
-In particular (8) gives $p>4D^2$.
+In particular (8) gives $p>4D$.
 
-- If $R^j>D$, the lift $U$ is even and satisfies
+- If $W>D$, the lift $U$ is even and satisfies
   $0<U<p^t/2$ as before. Any positive odd root
   is then at least $p^t/2>p^{t-1}$.
-- If $R^j<D$, the lift is nonintegral. Since
-  $0<U\le 2D p^{t-1}<p^t/(2D)$, every positive
-  integer congruent to either $U$ or $-U$ modulo
-  $p^t$ is at least $p^t/D-U>p^t/(2D)>p^{t-1}$.
-  In fact its difference from $\pm U$ is a
-  nonzero integer multiple of $p^t/D$, by
-  multiplying the congruence by $D$.
+- If $W<D$, the reduced denominator of $U$ is
+  $D_0=D/W$, since $DH$ is odd. The coefficient
+  bounds give $D_0U=DH<2Dp^{t-1}<p^t/2$.
+  A positive integer congruent to either $U$ or
+  $-U$ modulo $p^t$ therefore exceeds
+  $p^t/(2D_0)>p^{t-1}$. Indeed its difference from
+  $\pm U$ is a nonzero integer multiple of
+  $p^t/D_0$, and positivity requires a positive
+  multiple because $U<p^t/(2D_0)$.
 
 Either lower bound contradicts
 $q^f<p^{n+1}$ because $(t-1)f>n+1$. Thus
-$R^j=D$ would be necessary at both depths. But
+$W=D$ would be necessary at both depths. But
 the denominator exponent increases strictly
-between consecutive depths, whereas $R^j$ stays
+between consecutive depths, whereas $W$ stays
 fixed by the root modulo $p$. This contradiction
 excludes $n\ge2$ and proves (8).
 
@@ -1106,9 +1113,10 @@ use the same $M=l+\lceil l(v+2)/a\rceil\le l+v+3<2a$
 from the size-cut estimate. For $a\ge16$, (8)
 and the two-square exclusion now imply
 $$
- l>\frac{a-6v-17}{2}.
+ l>a-3v-10.
 $$
-Indeed $2M+4(\lceil\log_2 M\rceil+1)+3\le2l+6v+17$.
-Thus the chain alone uses at least $a/2-O(\log a)$
-distinct split bases and consumes at least that
-many of the $a+1$ dyadic units.
+Indeed $M+2\lceil\log_2 M\rceil+5\le l+3v+10$.
+Each step ends at a distinct split base. Reserving
+one dyadic unit for each of the $l+1$ chain rows
+leaves $a-l<3v+10$ units for all other rows and
+all extra cost on the chain.

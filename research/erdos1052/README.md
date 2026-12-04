@@ -10,6 +10,8 @@ The [aligned component descent](erdos1052-aligned-component-descent.md) characte
 
 The [upward-supplier height bound](erdos1052-upward-supplier-height.md) bounds all odd rows in terms of physical suppliers paying larger full prime powers. Its local version uses only the input crossing a chosen size cutoff and the remaining dyadic budget.
 
+The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
+
 The [small split-transfer replay](erdos1052-small-split-transfer.md) admits arbitrary nonsplit prime powers. For genuinely split transfer from 3 through 211 the only solutions are 90 and Wall's number. The replay has dedicated arguments for transfer 25 and 125.
 
 The [full-primary mantissa gaps](erdos1052-full-primary-split-intervals.md) bound the dyadic part at fixed genuinely split transfer for 69 explicit mantissa intervals and a small charge-inflation factor. Their union has length 59.30% of the mantissa range and permits arbitrary nonsplit prime powers. For fixed prime transfers in those intervals the odd part is bounded as well, giving finiteness at each such transfer. Outside the intervals, large odd exponents must be prime, and sufficiently large dyadic phases require an odd part of one or a power of one nonsplit overlap prime.
