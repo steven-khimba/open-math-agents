@@ -3,7 +3,7 @@
 from argparse import ArgumentParser
 from fractions import Fraction
 from functools import cache
-from math import gcd, lcm, prod
+from math import gcd, isqrt, lcm, prod
 
 from sympy import factorint, isprime
 
@@ -148,7 +148,61 @@ def candidate_rows(required, budget, minimum, maximum):
             row *= base
 
 
-def enumerate_unitary_perfect_numbers(binary_exponent, fixed=(), absent=(), minima=None):
+def small_divisors(factors, limit):
+    divisors = [1]
+    for base, exponent in sorted(factors.items()):
+        previous = divisors
+        divisors = previous[:]
+        power = base
+        for _ in range(exponent):
+            if power > limit:
+                break
+            divisors.extend(value * power for value in previous if value * power <= limit)
+            power *= base
+    return divisors
+
+
+def one_or_two_rows(residual, budget, minimum, known_bases, denominator_factors):
+    """Solve the remaining abundance exactly when at most two rows can fit."""
+    numerator, denominator = residual.numerator, residual.denominator
+    difference = numerator - denominator
+    row, remainder = divmod(denominator, difference)
+    if not remainder and row >= minimum and dyadic_cost(row) == budget:
+        yield (row,)
+    if budget < 2:
+        return
+
+    odd_numerator = numerator >> budget
+    factors = dict(denominator_factors)
+    remaining = odd_numerator
+    for base in known_bases:
+        exponent = 0
+        while remaining % base == 0:
+            exponent += 1
+            remaining //= base
+        if exponent:
+            factors[base] = factors.get(base, 0) + exponent
+    if remaining != 1 or numerator != odd_numerator << budget:
+        raise ArithmeticError("Residual numerator does not match the prefix")
+
+    odd_product = odd_numerator * denominator
+    for divisor in small_divisors(factors, isqrt(odd_product)):
+        other = odd_product // divisor
+        for first_cost in range(1, budget):
+            for first, second in ((divisor, other), (other, divisor)):
+                x, remainder = divmod((first << first_cost) + denominator, difference)
+                if remainder or x < minimum:
+                    continue
+                y, remainder = divmod(
+                    (second << (budget - first_cost)) + denominator, difference
+                )
+                if not remainder and y > x:
+                    yield x, y
+
+
+def enumerate_unitary_perfect_numbers(
+    binary_exponent, fixed=(), absent=(), minima=None, ordered_fixed=False
+):
     binary_row = 2**binary_exponent
     minima = {} if minima is None else dict(minima)
     fixed_factors = [certified_factors(row) for row in fixed]
@@ -172,7 +226,8 @@ def enumerate_unitary_perfect_numbers(binary_exponent, fixed=(), absent=(), mini
         if budget == 0 or any(residual.denominator % base == 0 for base in bases):
             return
 
-        exponents = dict(certified_factors(residual.denominator))
+        denominator_factors = certified_factors(residual.denominator)
+        exponents = dict(denominator_factors)
         for base, minimum_exponent in minima.items():
             if base not in bases:
                 exponents[base] = max(exponents.get(base, 0), minimum_exponent)
@@ -192,6 +247,22 @@ def enumerate_unitary_perfect_numbers(binary_exponent, fixed=(), absent=(), mini
             return upper_bound(required, budget, lower, small_saturated, unavailable, forbidden)
 
         if bound(minimum) < residual:
+            return
+        minimum_compulsory_cost = sum(
+            min(compulsory_options(base, exponent, minimum, small_saturated))
+            for base, exponent in required
+        )
+        if len(required) + budget - minimum_compulsory_cost <= 2:
+            for tail in one_or_two_rows(residual, budget, minimum, bases, denominator_factors):
+                tail_factors = [certified_factors(row) for row in tail]
+                if any(len(factors) != 1 for factors in tail_factors):
+                    continue
+                tail_exponents = dict(factors[0] for factors in tail_factors)
+                if len(tail_exponents) != len(tail) or bases.intersection(tail_exponents):
+                    continue
+                if any(tail_exponents.get(base, 0) < exponent for base, exponent in required):
+                    continue
+                solutions.append(binary_row * prod(fixed) * prod(rows) * prod(tail))
             return
         maximum = last_possible_row(residual, bound, minimum)
 
@@ -222,8 +293,9 @@ def enumerate_unitary_perfect_numbers(binary_exponent, fixed=(), absent=(), mini
 
     residual = Fraction(2 * binary_row, binary_row + 1) / prod(map(abundance, fixed))
     budget = binary_exponent + 1 - sum(map(dyadic_cost, fixed))
-    search(residual, budget, 1, fixed_bases | set(absent), ())
-    return tuple(sorted(solutions)), visited
+    previous = max(fixed, default=1) if ordered_fixed else 1
+    search(residual, budget, previous, fixed_bases | set(absent), ())
+    return tuple(sorted(set(solutions))), visited
 
 
 def verify_stratified():
@@ -249,11 +321,69 @@ def verify_stratified():
         print(f"a={exponent}, {label}: {visited} states, solutions={solutions}", flush=True)
 
 
+def verify_a18_fifths():
+    prefix = (3, 5, 7, 13)
+    budget = 19 - sum(map(dyadic_cost, prefix))
+    residual = Fraction(2**19, 2**18 + 1) / prod(map(abundance, prefix))
+    assert residual == Fraction(4096, 4033)
+
+    def ceiling(value, remaining, used, minimum):
+        required = dict(certified_factors(value.denominator))
+        required[109] = max(required.get(109, 0), 4)
+        saturated = tuple(sorted(base for base in used if value.numerator % base))
+        small_saturated = tuple(base for base in saturated if base <= 13)
+        return upper_bound(
+            tuple(sorted(required.items())), remaining, minimum, small_saturated,
+            prod(used) * prod(required), prod(saturated),
+        )
+
+    used = set(prefix)
+    maximum = last_possible_row(residual, lambda x: ceiling(residual, budget, used, x), 15)
+    assert maximum < 109**4
+    candidates = []
+    for row in range(15, maximum + 1, 2):
+        if gcd(row, prod(used)) != 1 or gcd(row + 1, prod(used)) != 1:
+            continue
+        factors = certified_factors(row)
+        if len(factors) != 1:
+            continue
+        base, exponent = factors[0]
+        # A compulsory 109 row cannot enter below the computed ceiling.
+        if base == 109 and exponent < 4:
+            continue
+        remaining = budget - dyadic_cost(row)
+        value = residual / abundance(row)
+        if remaining > 0 and value > 1 and ceiling(value, remaining, used | {base}, row + 2) >= value:
+            candidates.append(row)
+
+    expected = (
+        67, 73, 121, 127, 151, 157, 163, 193, 211, 241, 271, 277, 283, 313,
+        331, 361, 373, 397,
+    )
+    remaining = (67, 73, 121, 157, 163)
+    assert maximum == 421 and tuple(candidates) == expected, (maximum, candidates)
+    print(f"a=18: fifth-row ceiling {maximum}, {len(candidates)} candidates", flush=True)
+    for row in candidates:
+        if row in remaining:
+            continue
+        solutions, visited = enumerate_unitary_perfect_numbers(
+            18, fixed=(*prefix, row), minima={109: 4}, ordered_fixed=True
+        )
+        if solutions:
+            raise AssertionError((row, solutions))
+        print(f"fifth row {row}: excluded in {visited} states", flush=True)
+    print(f"Still open: {remaining}", flush=True)
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("exponents", nargs="*", type=int, choices=sorted(EXPECTED))
     parser.add_argument("--stratified", action="store_true", help="check the partial cases at 18, 20 and 22")
+    parser.add_argument("--a18-fifths", action="store_true", help="check the remaining exponent-18 prefix")
     arguments = parser.parse_args()
+    if arguments.a18_fifths:
+        verify_a18_fifths()
+        raise SystemExit
     if arguments.stratified:
         verify_stratified()
         raise SystemExit

@@ -24,6 +24,19 @@ would pay 13 again since $109^2\equiv-1\pmod{13}$.
 Consequently the remaining branch has a positive
 exponent divisible by four at $109$.
 
+The `--a18-fifths` replay narrows this branch further.
+For the prefix $(3,5,7,13)$ the remaining abundance
+is $4096/4033$ and the remaining dyadic budget is 12.
+The compulsory base $109$ has minimum exponent four.
+The upper bound puts the fifth row at most 421.
+Testing its own abundance, successor restrictions,
+and the upper bound after it leaves 18 candidates.
+The exact search closes 13 of these. Only
+$$
+                 67,\ 73,\ 121,\ 157,\ 163
+$$
+remain possible as fifth rows.
+
 The historical baseline is Subbarao's classification
 for $a\le10$ as reported in
 [Wall's fifth-number paper](https://doi.org/10.4153/CMB-1975-021-9).
@@ -98,6 +111,28 @@ Run the smaller range with the default command. Use
 excluded from the outset, the fixed row 3 is charged
 at its actual cost when simple, and a required repeated
 base is assigned its minimum exponent two until chosen.
+
+## Exact closure with at most two remaining rows
+
+The least total compulsory cost also bounds the
+number of remaining rows. When at most two can fit,
+write $\rho=A/B$ in lowest terms and $d=A-B$.
+A single row must be $B/d$. For two rows $x<y$,
+the abundance equation is equivalent to
+$$
+ (dx-B)(dy-B)=AB .
+$$
+If $b$ is the remaining dyadic budget, $v_2(A)=b$.
+For a valid pair, putting $c=v_2(x+1)$ gives
+$v_2(dx-B)=c$ since $dx-B=Ax-B(x+1)$ and $c<b$.
+The second factor then has valuation $b-c$. Thus
+we need only split the odd number $(A/2^b)B$ into
+two divisors, allocate $c$ and $b-c$ for
+$1\le c<b$, and recover $x,y$. The odd factors of
+$A$ are all bases from the chosen rows, so no
+additional factorisation of $A$ is needed. The
+final pairs still have to be distinct prime powers
+and meet all compulsory exponents.
 
 ## The simple row at exponent 16
 
