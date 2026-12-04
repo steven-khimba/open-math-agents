@@ -321,13 +321,13 @@ def verify_stratified():
         print(f"a={exponent}, {label}: {visited} states, solutions={solutions}", flush=True)
 
 
-def verify_a18_fifths():
-    prefix = (3, 5, 7, 13)
+def a18_next_rows(prefix):
     budget = 19 - sum(map(dyadic_cost, prefix))
     residual = Fraction(2**19, 2**18 + 1) / prod(map(abundance, prefix))
-    assert residual == Fraction(4096, 4033)
 
     def ceiling(value, remaining, used, minimum):
+        if any(value.denominator % base == 0 for base in used):
+            return Fraction(0)
         required = dict(certified_factors(value.denominator))
         required[109] = max(required.get(109, 0), 4)
         saturated = tuple(sorted(base for base in used if value.numerator % base))
@@ -337,12 +337,16 @@ def verify_a18_fifths():
             prod(used) * prod(required), prod(saturated),
         )
 
-    used = set(prefix)
-    maximum = last_possible_row(residual, lambda x: ceiling(residual, budget, used, x), 15)
+    used = {certified_factors(row)[0][0] for row in prefix}
+    minimum = max(prefix[-1] + 2, (residual.numerator - 1) // (
+        residual.numerator - residual.denominator
+    )) | 1
+    maximum = last_possible_row(residual, lambda x: ceiling(residual, budget, used, x), minimum)
     assert maximum < 109**4
+    saturated = prod(base for base in used if residual.numerator % base)
     candidates = []
-    for row in range(15, maximum + 1, 2):
-        if gcd(row, prod(used)) != 1 or gcd(row + 1, prod(used)) != 1:
+    for row in range(minimum, maximum + 1, 2):
+        if gcd(row, prod(used)) != 1 or gcd(row + 1, saturated) != 1:
             continue
         factors = certified_factors(row)
         if len(factors) != 1:
@@ -355,13 +359,18 @@ def verify_a18_fifths():
         value = residual / abundance(row)
         if remaining > 0 and value > 1 and ceiling(value, remaining, used | {base}, row + 2) >= value:
             candidates.append(row)
+    return maximum, tuple(candidates)
 
+
+def verify_a18_fifths():
+    prefix = (3, 5, 7, 13)
+    maximum, candidates = a18_next_rows(prefix)
     expected = (
         67, 73, 121, 127, 151, 157, 163, 193, 211, 241, 271, 277, 283, 313,
         331, 361, 373, 397,
     )
     remaining = (67, 73, 121, 157, 163)
-    assert maximum == 421 and tuple(candidates) == expected, (maximum, candidates)
+    assert maximum == 421 and candidates == expected, (maximum, candidates)
     print(f"a=18: fifth-row ceiling {maximum}, {len(candidates)} candidates", flush=True)
     for row in candidates:
         if row in remaining:
@@ -375,12 +384,40 @@ def verify_a18_fifths():
     print(f"Still open: {remaining}", flush=True)
 
 
+def verify_a18_sixths():
+    frontiers = {67: (10501, 211), 73: (4561, 113), 121: (997, 30),
+                 157: (673, 22), 163: (661, 15)}
+    open_sixths = {157: (193, 241, 277), 163: (193,)}
+    for fifth, expected in frontiers.items():
+        maximum, sixths = a18_next_rows((3, 5, 7, 13, fifth))
+        assert (maximum, len(sixths)) == expected, (fifth, maximum, sixths)
+        print(f"fifth row {fifth}: {len(sixths)} sixth-row candidates below {maximum + 1}", flush=True)
+        if fifth not in open_sixths:
+            continue
+        assert set(open_sixths[fifth]) <= set(sixths)
+        checked = 0
+        for sixth in sixths:
+            if sixth in open_sixths[fifth]:
+                continue
+            solutions, _ = enumerate_unitary_perfect_numbers(
+                18, fixed=(3, 5, 7, 13, fifth, sixth), minima={109: 4}, ordered_fixed=True
+            )
+            if solutions:
+                raise AssertionError((fifth, sixth, solutions))
+            checked += 1
+        print(f"  excluded {checked}; still open: {open_sixths[fifth]}", flush=True)
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("exponents", nargs="*", type=int, choices=sorted(EXPECTED))
     parser.add_argument("--stratified", action="store_true", help="check the partial cases at 18, 20 and 22")
     parser.add_argument("--a18-fifths", action="store_true", help="check the remaining exponent-18 prefix")
+    parser.add_argument("--a18-sixths", action="store_true", help="count sixth rows for the five remaining prefixes")
     arguments = parser.parse_args()
+    if arguments.a18_sixths:
+        verify_a18_sixths()
+        raise SystemExit
     if arguments.a18_fifths:
         verify_a18_fifths()
         raise SystemExit

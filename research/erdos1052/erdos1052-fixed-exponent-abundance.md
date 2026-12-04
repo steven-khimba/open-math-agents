@@ -37,6 +37,15 @@ $$
 $$
 remain possible as fifth rows.
 
+The `--a18-sixths` replay applies the same conditional
+bound after each of those rows. It retains 211, 113,
+30, 22 and 15 sixth-row candidates respectively.
+For fifth row 157, exhaustive continuation of 19
+of its 22 candidates leaves $193,241,277$. For
+fifth row 163, exhaustive continuation of 14 of
+its 15 candidates leaves only $193$. The other
+three lists have not been exhausted.
+
 The historical baseline is Subbarao's classification
 for $a\le10$ as reported in
 [Wall's fifth-number paper](https://doi.org/10.4153/CMB-1975-021-9).

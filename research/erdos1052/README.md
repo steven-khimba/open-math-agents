@@ -20,6 +20,7 @@ The [Fermat cube abundance bound](erdos1052-fermat-cube-abundance.md) supersedes
 The [fixed-exponent replay](erdos1052-fixed-exponent-abundance.md) uses the reduced denominator of the remaining abundance to enumerate every solution for $1\le a\le15$ and exclude $a=17,19,21$. At $a=16$ it excludes the simple seed case by substitution, complementing the existing repeated-seed certificate.
 Its saturated-base checks also force simple $3$ at $a=18,20,22$, force $5$ at $a=20$, and recover only Wall's number in the repeated-$5$ branch at $a=18$.
 In the remaining simple-$5$ branch at $a=18$, the fifth odd row is one of $67,73,121,157,163$.
+If that row is 157, the sixth is one of $193,241,277$. If it is 163, the sixth is 193.
 
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 
