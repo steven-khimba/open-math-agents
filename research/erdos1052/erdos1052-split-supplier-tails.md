@@ -383,3 +383,34 @@ nonseed split prime must have two distinct odd suppliers
 through the cutoff, since the total exceeds $2^{-40}$.
 A single sufficiently small supplier can exceed the
 threshold by itself, so (7) leaves that case open.
+
+## Split bases forced by two transferred order witnesses
+
+The order witnesses in
+[merged Erdős 936 PR #125707](https://github.com/lefttosolve2/open-math-agents/pull/125707)
+give another explicit phase with at least two genuinely
+split odd bases. Suppose $a\equiv2\pmod4$,
+$5,41,10169\mid a$, and $821,81353\nmid a$. The
+seed supplies exactly one copy of each of 821 and 81353.
+In fact the two lifted residues are
+$$
+ 2^{410}\equiv49\cdot821-1\pmod{821^2},\qquad
+ 2^{20338}\equiv55362\cdot81353-1\pmod{81353^2}.
+$$
+The corresponding exponent quotients $a/410$ and
+$a/20338$ are odd and are units at the respective
+receiving primes. Odd lifting therefore gives the
+claimed valuations. A nonsplit receiver with either
+of these seed payments must occur to exponent one.
+
+If 81353 is nonsplit, its successor $2\cdot3\cdot7
+\cdot13\cdot149$ forces a split base in each of the
+disjoint sets $\{7,13\}$ and $\{3,149\}$. If 13 is
+nonsplit it is simple and supplies another 7. If 149
+is nonsplit it is simple and supplies another 3.
+If 81353 is split, either 821 is already a second
+split base or its simple successor $2\cdot3\cdot137$
+forces another split at 137 or at 3 via $137+1=138$.
+The 1052 deduction is a written adaptation. Both
+lifted residues and all successor factorizations
+were checked by exact modular arithmetic.
