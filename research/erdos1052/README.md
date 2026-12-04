@@ -2,7 +2,7 @@
 
 The [split-supplier tail bounds](erdos1052-split-supplier-tails.md) control the entire odd abundance by the primes paid from multiple rows. Combined with the exact full-primary forest gap, they force a bounded odd donor to a split prime along any unbounded sequence whose truncated split-prime moment is bounded. Nonsplit repeated primes can occur without a bound on their count or exponents.
 
-The [cyclotomic layer bounds for split transfer](erdos1052-split-transfer-layers.md) give explicit lower bounds on binary transfer to genuinely split primes in terms of the distinct factors and many of the multiplicities of the odd part of $v_2(N)$. The negative-layer exclusion now allows nonsplit rows that are proper prime powers.
+The [cyclotomic layer bounds for split transfer](erdos1052-split-transfer-layers.md) bound the total prime-factor multiplicity and divisor count of the odd part of $v_2(N)$ in terms of transfer to genuinely split primes, uniformly in the dyadic part. The negative-layer exclusion allows nonsplit rows that are proper prime powers, and the pure stripped layers for each overlap prime must use distinct terminals from at most two candidates.
 
 The [large prime-index exclusion](erdos1052-three-chain-prime-index-exclusion.md) shows that in the three-chain class every sufficiently large binary exponent must be a power of two with a prime Fermat seed. It closes the remaining four prime-index phases by signed factorization and finite first-payment replays.
 

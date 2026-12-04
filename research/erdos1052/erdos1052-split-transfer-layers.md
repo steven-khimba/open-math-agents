@@ -23,6 +23,15 @@ distinct prime factors of $m$ when the transfer to split
 receivers is bounded, even if the transfer to repeated
 receivers is much larger.
 
+The overlap analysis below extends (2) to all odd prime
+factors of $m$. For $m>1$ it gives
+$$
+ \Omega(m)\le 2J+5w,
+ \qquad \tau(m)\le(3J+6w+2)^{3/2}.                    \tag{3}
+$$
+In particular both counts are bounded in terms of $D$
+alone, uniformly in the dyadic part $k$.
+
 ## Paying each full primary from its assigned layer
 
 Use the cyclotomic factors $F_d=\Phi_d(-2^k)$ for $d\mid m$,
@@ -117,16 +126,71 @@ $\ell\mid2^k+1$. If $h=\lfloor\log_2\ell\rfloor$ then
 the input exceeds $2^{B(\ell-1)-h-1}$, since
 $(1+x^{-\ell})/(1+x^{-1})>1-1/x$ and $x\ge2^{h+1}$.
 It is smaller than $2^{B(\ell-1)}/\ell$. Thus its
-abundance exceeds $\ell/2^h$. Summing the log of these
-lower bounds across all remaining indices costs less than
-$\log 2$. For any fixed overlap prime this bounds its
-valuation in $m$ in terms of $J,w$ and that prime. In
-particular, bounded $k$ and $D$ give a uniform bound on
-$\Omega(m)$, and hence on $\tau(m)$, even with arbitrarily
-many nonsplit repeated rows. When $k$ grows, (1) still
-bounds $\omega(m)$ at bounded $D$, and any unbounded
-multiplicity must occur at an unbounded nonsplit prime
-dividing $2^k+1$.
+cost is exactly $B(\ell-1)-h$. Put $\delta=\ell/2^h-1$,
+so $0<\delta<1$. The layer abundance satisfies
+$$
+ A_d=(1+\delta)\frac{1+1/x}{1+x^{-\ell}},
+ \qquad 1+\delta<A_d\le1+3\delta/2.
+$$
+For the upper bound, $x\ge(\ell-1)^\ell\ge4\cdot2^h$ and
+$\delta\ge2^{-h}$, so $1/x\le\delta/4$. The whole layer
+has log abundance above $\delta\log 2>2\delta/3$ by
+concavity of $\log$.
+
+Each row $t$ in the layer satisfies $t\ge2/(3\delta)$ by
+the upper abundance bound. Suppose every terminal had
+$t+1\ge8/\delta$. Each path above a terminal has log
+abundance at most $2/(t-1)\le8/(3(t+1))$. All terminals
+are Mersenne primes and each terminal can be used once in
+a disjoint path cover. Summing over the distinct powers
+of two $t+1$ above that cutoff gives at most $2\delta/3$.
+This contradicts the strict lower bound. Thus every such
+layer uses a terminal with
+$$
+ \frac{2}{3\delta}<t+1<\frac{8}{\delta}.
+$$
+The ratio of the endpoints is 12, so at most four powers
+of two lie in the interval. Mersenne primes require prime
+exponents, and the only four consecutive integer exponents
+with three possible primes are $2,3,4,5$. If $\delta\ge1/4$,
+the upper endpoint excludes exponent 5. If $\delta<1/4$,
+then $\ell\ge5$ and $x\ge16$, so the sharper bound
+$A_d<(5/4)(17/16)<4/3$ excludes the terminal 3 and hence
+exponent 2. In all cases there are at most two eligible
+Mersenne terminals in the interval. Different layers cannot
+use the same row. Therefore each $\ell$ outside $G$ has at
+most two pure stripped layers after the first index.
+
+For a Fermat prime $\ell=2^h+1$ with $h\ge4$, the interval
+has only the exponents $h,h+1,h+2$. Its only possible
+Mersenne prime is $2^{h+1}-1$, since $h$ is even. This
+allows at most one pure stripped layer, and none when
+$h+1$ is composite.
+
+For the first bound of (3), count the initial and pure
+stripped indices using at most $3(w-|G|)$ slots. For
+the primes in $G$ use at most $3|G|$ initial or unpaired
+slots. Each charged layer or layer gaining copies pays
+for at most two other slots, and there are at most
+$J+w$ such layers in total.
+
+Across all divisor indices, each moved prime $r\mid m$
+corrects at most $1+v_r(m)$ layers. The total number of
+corrected layers is at most $w+\Omega(m)$. An uncorrected
+positive layer, with an even number of distinct prime
+factors in its index, spends a unit of transfer or has
+abundance at least $4/3$. Thus there are at most
+$P_0=3J+6w+2$ positive layers. For any
+$\ell\mid m$, pair each divisor omitting $\ell$ with
+its product by $\ell$. One member of each disjoint pair
+is positive. If $w$ is odd and $w\ge3$, choose $\ell$ of
+smallest exponent. There are $\tau(m)/(1+v_\ell(m))$
+pairs, at least $\tau(m)^{2/3}$. If $w$ is even, at least
+half the divisor indices are positive: the difference of
+the positive and negative counts is $\prod_{\ell\mid m}
+(1-v_\ell(m))\ge0$. If $w=1$, use
+$\tau(m)=1+\Omega(m)\le P_0$. These give the second bound
+of (3).
 
 ## The residual primary rows at fixed split transfer
 
