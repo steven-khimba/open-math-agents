@@ -279,3 +279,101 @@ number 60. Thus if the least new example has a prime Fermat
 seed, that seed is split. At $a=2^t$ with $t\ge56$, (6)
 forces additional genuinely split primes, each supplied by
 two distinct odd rows or more.
+
+## Localising actual odd suppliers
+
+For a cutoff $X$, let $M_X$ be the odd prime-power rows
+$x\le X$ that supply at least one genuinely split prime
+in $T$. Choose one such receiving prime $q(x)$ at each
+row in $M_X$. Then
+$$
+ \sum_{x\in M_X}\frac{2}{x-1}
+ \ge \log(A_{\mathrm{odd}}/G)
+       -\sum_{x>X}\log(1+1/x).
+ \tag{7}
+$$
+This bounds the suppliers themselves, whereas (5) and
+(6) concern their receiving primes.
+
+In the prefix through $X$, keep the edges that pay
+nonsplit receivers. Every child under such an edge is
+the full primary paid by its unique supplier, and is
+strictly smaller than that supplier. Thus this prefix
+contains every nonsplit child of every one of its rows.
+The directed forest has at most one supplier for each row.
+In particular its roots can include split prime powers.
+Delete $M_X$ and their ancestors along the retained edges.
+Every surviving successor then pays all its odd factors
+internally in full. The full-primary cap bounds the
+surviving abundance by $G$. No split primary has to be
+deleted just on account of its own incoming payments.
+For each marked row $x$, its path through its ancestors
+has abundance at most $(x+1)/(x-1)$ by telescoping.
+Its contribution to the logarithm of the removed
+abundance is therefore at most $2/(x-1)$.
+Adding over marked rows may count shared ancestors more
+than once and gives (7).
+
+With no hypothesis on $T$, $X=2^{42}(a+1)$ makes the
+tail in (7) at most $2^{-42}$, since there are at most
+$a+1$ odd rows. At $a\ge40$ the right side is then
+greater than $3\cdot2^{-41}$. More generally any $X$
+with tail at most $2^{-41}$ gives the same strict
+lower bound.
+
+The contribution from rows assigned to seed primes is
+small at high dyadic phase. For each fixed receiver $q$,
+sort the assigned suppliers as $x_j=2qm_j-1$ with
+distinct increasing positive integers $m_j$. If there
+are $b_q$ such rows through $X$, their contribution is
+at most
+$$
+ \sum_{j=1}^{b_q}\frac1{qm_j-1}
+ \le \frac{H_{b_q}}{q-1},\qquad
+ H_b=\sum_{j=1}^b1/j.
+$$
+Since $b_q\le a+1$, the sum over assignments to primes
+dividing $2^a+1$ is at most $H_{a+1}^2/(4k)$ by the
+preceding seed estimate. At $a=k=2^t$ and $t\ge56$ this
+is at most $(t+2)^2/2^{t+2}<2^{-42}$. Consequently for
+any cutoff with the stated tail bound, the rows assigned
+to nonseed split primes contribute more than $2^{-40}$.
+In particular at least one of those primes already
+receives an odd payment from a primary at most
+$2^{42}(a+1)$.
+
+### A cutoff controlled by the number of split primes
+
+If $|T|\le B$, the tail condition above can use a
+cutoff independent of $a$. In (1) choose
+$s=1-1/\log(6B)$ for $B\ge2$. For primes $q\le B^2$,
+$q^{-s}\le e^2/q$, while the sum of $q^{-s}$ on the
+at most $B$ larger primes is bounded by an absolute
+constant. For the smaller primes use the Euler product
+$\sum_{q\le B^2}1/q\le e\log\zeta(1+1/\log(B^2))$
+and the integral bound $\zeta(1+u)\le1+1/u$ for $u>0$.
+This gives
+$$
+ \log P_s(T)\ll 1+\log\log(6B).
+$$
+The prefactor in $K_s$ is bounded since $s$ stays
+bounded away from zero. Therefore a cutoff
+$$
+ X_B=\exp\!ig(C\log(6B)(1+\log\log(6B))\big)
+$$
+with an absolute constant $C$ sufficiently large makes
+$2(X_B+1)^{s-1}K_s(T)\le2^{-41}$. Use $B=2$
+if the actual split count is smaller. A family with
+bounded split count and growing power-of-two $a$ thus
+has a fixed odd supplier to a fixed nonseed split prime
+on a subsequence, with this quantitative dependence
+of the supplier cutoff on the split count.
+
+This also gives a test for a second bounded supplier.
+For every nonseed split prime receiving below the cutoff,
+sum only the contribution of its smallest assigned
+supplier. If that sum is at most $2^{-40}$, then some
+nonseed split prime must have two distinct odd suppliers
+through the cutoff, since the total exceeds $2^{-40}$.
+A single sufficiently small supplier can exceed the
+threshold by itself, so (7) leaves that case open.
