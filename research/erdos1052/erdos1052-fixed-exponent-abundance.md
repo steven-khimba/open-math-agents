@@ -49,6 +49,30 @@ those four sixth-row branches, closing both fifth
 rows 157 and 163. Only fifth rows 67, 73 and 121
 remain.
 
+The [extended frontier replay](erdos1052-a18-frontier.py)
+closes 134 of the 192 sixth rows following 67,
+73 of 109 following 73, and two more following 121.
+After fifth row 121, the sixth therefore belongs to
+$\{157,241\}$. An independent restriction
+from the [four-simple phase bounds](erdos1052-four-simple-phase.md)
+requires at least one further simple odd row in any
+additional example at exponent 18.
+
+When exactly two units remain beyond the compulsory
+row count, an optional row of cost two still has only
+known odd factors in its successor. At cost one it
+can introduce at most one new base $r$, so its
+successor is $2m r^j$ with $m$ supported on the
+known bases. The new row at $r$ must exceed the
+optional row and hence be at least $r^2$. There
+is then one unit per compulsory row, giving an
+abundance ceiling for their cost-one choices.
+This bounds $r$ before enumerating its powers
+in the successor. If 3 is saturated, each
+remaining row contributes $-1\bmod3$, which
+also fixes the parity of the number of remaining
+rows and can remove a possible optional slot.
+
 The historical baseline is Subbarao's classification
 for $a\le10$ as reported in
 [Wall's fifth-number paper](https://doi.org/10.4153/CMB-1975-021-9).

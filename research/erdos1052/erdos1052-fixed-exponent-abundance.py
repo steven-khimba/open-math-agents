@@ -5,7 +5,7 @@ from fractions import Fraction
 from functools import cache
 from math import gcd, isqrt, lcm, prod
 
-from sympy import factorint, isprime
+from sympy import factorint, integer_nthroot, isprime, primerange
 
 
 EXPECTED = {a: () for a in (*range(1, 16), 17, 19, 21)}
@@ -78,7 +78,7 @@ def passes_small_primary_sieve(value):
     return True
 
 
-def optional_products(budget, minimum, unavailable, forbidden):
+def optional_products(budget, minimum, unavailable, forbidden, parity=None):
     """Upper bound for all optional rows, grouped by minimum dyadic cost."""
     prefixes = []
     for residue in (1, 3):
@@ -94,10 +94,17 @@ def optional_products(budget, minimum, unavailable, forbidden):
             row += 4
         prefixes.append(factors)
     ones, twos = prefixes
-    return [
-        max(ones[cost - 2 * count] * twos[count] for count in range(cost // 2 + 1))
-        for cost in range(budget + 1)
-    ]
+    bounds = []
+    for cost in range(budget + 1):
+        bound = Fraction(0)
+        for count in range(cost // 2 + 1):
+            units = cost - 2 * count
+            if parity is not None and (units + count) % 2 != parity:
+                units -= 1
+            if units >= 0:
+                bound = max(bound, ones[units] * twos[count])
+        bounds.append(bound)
+    return bounds
 
 
 @cache
@@ -168,7 +175,7 @@ def optional_supplier_products(optional, minimum, unavailable, forbidden, prime)
     return bounds
 
 
-def upper_bound(required, budget, minimum, saturated, unavailable, forbidden, unpaid=0):
+def upper_bound(required, budget, minimum, saturated, unavailable, forbidden, unpaid=0, parity=None):
     """Upper bound when all remaining odd rows are at least minimum."""
     states = {(0, False): Fraction(1)}
     for base, exponent in required:
@@ -194,7 +201,8 @@ def upper_bound(required, budget, minimum, saturated, unavailable, forbidden, un
         if not states:
             return Fraction(0)
 
-    optional = optional_products(budget, minimum, unavailable, forbidden)
+    optional_parity = None if parity is None else (parity - len(required)) % 2
+    optional = optional_products(budget, minimum, unavailable, forbidden, optional_parity)
     relaxed = max(
         bound * optional[budget - used]
         for (used, supplied), bound in states.items()
@@ -202,7 +210,10 @@ def upper_bound(required, budget, minimum, saturated, unavailable, forbidden, un
     )
     if not unpaid:
         return relaxed
-    with_supplier = optional_supplier_products(optional, minimum, unavailable, forbidden, unpaid)
+    other_optional = optional
+    if optional_parity is not None:
+        other_optional = optional_products(budget, minimum, unavailable, forbidden, 1 - optional_parity)
+    with_supplier = optional_supplier_products(other_optional, minimum, unavailable, forbidden, unpaid)
     reserved = max(
         bound * (optional if supplied else with_supplier)[budget - used]
         for (used, supplied), bound in states.items()
@@ -225,8 +236,21 @@ def last_possible_row(residual, bound, minimum):
     return 2 * lower + 1
 
 
-def candidate_rows(required, budget, minimum, maximum, residual_numerator, bases):
-    if len(required) < budget - 1:
+def extra_prime_powers(lower, upper, prime_limit, excluded):
+    exponent = 1
+    while 3**exponent <= upper:
+        least = max(3, integer_nthroot(lower - 1, exponent)[0] + 1)
+        greatest = min(prime_limit, integer_nthroot(upper, exponent)[0])
+        for prime in primerange(least, greatest + 1):
+            if prime not in excluded:
+                yield prime**exponent
+        exponent += 1
+
+
+def candidate_rows(required, budget, minimum, maximum, residual, bases, saturated, row_limit):
+    spare = budget - len(required)
+    optional_limit = row_limit - len(required)
+    if optional_limit > 1 and (spare > 2 or maximum - minimum < 1000):
         for row in range(minimum, maximum + 1, 2):
             yield row, None
         return
@@ -237,23 +261,52 @@ def candidate_rows(required, budget, minimum, maximum, residual_numerator, bases
             yield row, base
             row *= base
 
-    if len(required) == budget - 1:
-        # An optional row must cost one and cannot create another compulsory base.
-        limit = (maximum + 1) // 2
-        allowed = {base: limit.bit_length() for base, _ in required}
-        for base in bases:
-            exponent = 0
-            value = residual_numerator
-            while value % base == 0:
-                exponent += 1
-                value //= base
-            if exponent:
-                allowed[base] = exponent
+    if optional_limit < 1:
+        return
+    limit = (maximum + 1) // 2
+    allowed = {base: limit.bit_length() for base, _ in required}
+    for base in bases:
+        exponent = 0
+        value = residual.numerator
+        while value % base == 0:
+            exponent += 1
+            value //= base
+        if exponent:
+            allowed[base] = exponent
 
-        compulsory = prod(base for base, _ in required)
-        for product in small_divisors(allowed, limit):
-            row = 2 * product - 1
-            if row >= minimum and gcd(row, compulsory) == 1:
+    compulsory = prod(base for base, _ in required)
+    smooth_parts = small_divisors(allowed, limit)
+    for product in smooth_parts:
+        for cost in range(1, spare + 1):
+            row = (product << cost) - 1
+            if minimum <= row <= maximum and gcd(row, compulsory) == 1:
+                yield row, None
+
+    if optional_limit < 2:
+        return
+    # One new successor base leaves exactly one unit per compulsory row.
+    # Its prime power in the tail is at least the square of its base.
+    ceiling = prod(
+        compulsory_options(base, exponent, minimum + 2, saturated).get(1, 0)
+        for base, exponent in required
+    )
+    if not ceiling:
+        return
+    excluded = set(bases) | allowed.keys()
+    for product in smooth_parts:
+        scale = 2 * product
+        lower = max(3, (minimum + scale) // scale)
+        upper = (maximum + 1) // scale
+        if lower > upper:
+            continue
+        target = residual / abundance(max(minimum, scale * lower - 1))
+        limit = upper
+        if target > ceiling:
+            cap = ceiling / (target - ceiling)
+            limit = min(limit, isqrt(cap.numerator // cap.denominator))
+        for power in extra_prime_powers(lower, upper, limit, excluded):
+            row = scale * power - 1
+            if gcd(row, compulsory) == 1:
                 yield row, None
 
 
@@ -351,13 +404,14 @@ def enumerate_unitary_perfect_numbers(
         forbidden = prod(saturated)
         unavailable = prod(bases) * prod(exponents)
         small_saturated = tuple(base for base in saturated if base <= 13)
+        parity = int(residual.numerator % 3 != residual.denominator % 3) if 3 in saturated else None
         unpaid = max((base for base in bases if residual.numerator % base == 0), default=0)
         if 2 * unpaid - 1 <= minimum:
             unpaid = 0
 
         def bound(lower):
             return upper_bound(
-                required, budget, lower, small_saturated, unavailable, forbidden, unpaid
+                required, budget, lower, small_saturated, unavailable, forbidden, unpaid, parity
             )
 
         if bound(minimum) < residual:
@@ -366,7 +420,10 @@ def enumerate_unitary_perfect_numbers(
             min(compulsory_options(base, exponent, minimum, small_saturated))
             for base, exponent in required
         )
-        if len(required) + budget - minimum_compulsory_cost <= 2:
+        row_limit = len(required) + budget - minimum_compulsory_cost
+        if parity is not None and row_limit % 2 != parity:
+            row_limit -= 1
+        if row_limit <= 2:
             for tail in one_or_two_rows(residual, budget, minimum, bases, denominator_factors):
                 tail_factors = [certified_factors(row) for row in tail]
                 if any(len(factors) != 1 for factors in tail_factors):
@@ -380,7 +437,9 @@ def enumerate_unitary_perfect_numbers(
             return
         maximum = last_possible_row(residual, bound, minimum)
 
-        for row, base in candidate_rows(required, budget, minimum, maximum, residual.numerator, bases):
+        for row, base in candidate_rows(
+            required, budget, minimum, maximum, residual, bases, small_saturated, row_limit
+        ):
             if gcd(row + 1, forbidden) != 1:
                 continue
             cost = dyadic_cost(row)

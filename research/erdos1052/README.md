@@ -21,6 +21,8 @@ The [fixed-exponent replay](erdos1052-fixed-exponent-abundance.md) uses the redu
 Its saturated-base checks also force simple $3$ at $a=18,20,22$, force $5$ at $a=20$, and recover only Wall's number in the repeated-$5$ branch at $a=18$.
 The [fixed-window obstruction](erdos1052-fixed-window-near-examples.md) constructs nonperfect integers with exact local balance at any fixed set of primes and doubly exponentially small abundance error on both sides, along an unbounded progression of binary exponents.
 The unpaid-supplier bound and smooth-successor replay close fifth rows 157 and 163 in the remaining simple-$5$ branch at $a=18$. Its fifth odd row is now one of $67,73,121$.
+The [extended sixth-row replay](erdos1052-a18-frontier.py) excludes 134 of 192 candidates after 67, 73 of 109 after 73, and leaves only $157,241$ after 121.
+The [four-simple phase bound](erdos1052-four-simple-phase.md) forces $4\mid a$ for any new example with exactly four simple odd components. The [valuation-phase cut](erdos1052-valuation-phase-cut.md) gives a growing lower bound on the number of low-phase rows and the supply they receive along power-of-two binary exponents.
 
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 
