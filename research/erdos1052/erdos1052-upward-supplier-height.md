@@ -1440,8 +1440,11 @@ a nontrivial reduction would give $F\ge a=16$.
 The possibility $f=3$ would imply $q\equiv-1\pmod p$
 because cubing is invertible modulo $p$ on units.
 Then the odd base $q$ is at least $2p-1$, too large.
-Thus only the case of two prime suppliers at $p=65537$
-remains in this finite cube analysis.
+The interval replay leaves only the case of two prime
+suppliers at $p=65537$. The later
+[Fermat cube abundance bound](erdos1052-fermat-cube-abundance.md)
+excludes that case and removes the overlap assumption
+for all five known Fermat primes.
 
 ### A prime final supplier forces a longer downward return
 
