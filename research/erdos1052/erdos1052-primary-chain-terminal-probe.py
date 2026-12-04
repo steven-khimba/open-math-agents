@@ -4,7 +4,7 @@ import argparse
 from itertools import combinations
 from fractions import Fraction
 from functools import lru_cache
-from math import gcd, prod
+from math import gcd, isqrt, prod
 
 CHAIN_COUNT = 3
 
@@ -81,7 +81,10 @@ def ceiling_cutoff(abundance, endpoints, last, target):
     return last + 2 * lo, upper(last + 2 * hi)
 
 
-def audit(depth, seed=(), target=Fraction(2), *, retire_fixed=True, reserved=0, row_rule=None):
+def audit(
+    depth, seed=(), target=Fraction(2), *, retire_fixed=True, reserved=0,
+    row_rule=None, split_witnesses=None,
+):
     frontier = [(((),) * CHAIN_COUNT, Fraction(1))]
     counts = []
     matches = set()
@@ -139,6 +142,14 @@ def audit(depth, seed=(), target=Fraction(2), *, retire_fixed=True, reserved=0, 
                     if len(new_forced) > terminal_limit:
                         continue
                     updated_paths = paths[:index] + (paths[index] + (row,),) + paths[index + 1:]
+                    if split_witnesses is not None:
+                        split_bases = [
+                            base for base, cost in new_supply
+                            if demand.get(base) != cost or received.get(base, 0)
+                        ]
+                        if split_bases:
+                            split_witnesses.add(min(split_bases))
+                            continue
                     children.append((updated_paths, updated_abundance))
         counts.append(len(children))
         print(f"Depth {len(counts)}: {counts[-1]} live prefixes", flush=True)
@@ -255,6 +266,70 @@ def three_supply_reduction():
     print("For a >= 20, the simple nonterminal 3 has unique donor 5 or 11.")
 
 
+def shared_supply_bounds():
+    expected = {
+        5: (Fraction(171523813933056, 85761907157507), 3607, 219, 29),
+        11: (Fraction(27122770013847552, 13561385007599975), 194269, 2952, 35),
+    }
+    for donor, (expected_cap, prime_bound, witness_count, exponent_floor) in expected.items():
+        witnesses = set()
+        rule = three_profile(3, (donor,), linked=True)
+        counts, cap, _, _ = audit(
+            None, retire_fixed=False, row_rule=rule, split_witnesses=witnesses,
+        )
+        assert counts[-1] == 0
+        assert cap == expected_cap
+        assert max(witnesses) == prime_bound and len(witnesses) == witness_count
+        assert cap / (2 - cap) < 2**exponent_floor
+        print(f"Donor {donor}, a >= {exponent_floor}: a shared base is at most {prime_bound}.")
+
+
+def twice_odd_exponent_with_donor_five():
+    profile = three_profile(3, (5,), linked=True)
+    counts, cap, _, largest = audit(
+        None, ((5, 1),), retire_fixed=False, reserved=1, row_rule=profile,
+    )
+    assert counts == [1, 1, 2, 4, 14, 27, 25, 7, 2, 1, 0]
+    assert cap == Fraction(5178392576, 2589196415)
+    assert cap / (2 - cap) < 2**25
+    assert largest == 738248
+
+    prime_flags = bytearray(b"\x01") * (largest + 1)
+    prime_flags[:2] = b"\x00\x00"
+    for prime in range(2, isqrt(largest) + 1):
+        if prime_flags[prime]:
+            start = prime * prime
+            prime_flags[start::prime] = b"\x00" * ((largest - start) // prime + 1)
+
+    weights = []
+    for prime in range(9, largest + 1, 4):
+        if not prime_flags[prime]:
+            continue
+        weight = prime
+        while pow(2, prime - 1, weight * prime) == 1:
+            weight *= prime
+        weights.append(weight)
+    weights.sort(reverse=True)
+    assert weights[:2] == [1194649, 738217]
+    coefficient = 5 * weights[0] * weights[1]
+    assert 2**47 + 1 > coefficient * 47 // 2
+
+    checked = []
+    for a in range(22, 47, 4):
+        binary = 2**a
+        seed = odd_valuations(binary + 1)
+        if len(seed) > CHAIN_COUNT or dict(seed).get(5) != 1:
+            continue
+        if a >= 26 and seed[-1][0] > largest:
+            continue
+        target = Fraction(2 * binary, binary + 1)
+        _, _, matches, _ = audit(None, seed, target, retire_fixed=False, row_rule=profile)
+        assert not matches
+        checked.append(a)
+    assert checked == [22]
+    print("No additional three-chain solution with a twice odd and donor 5.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--depth", type=int, default=9)
@@ -262,6 +337,8 @@ if __name__ == "__main__":
     mode.add_argument("--odd-census", action="store_true")
     mode.add_argument("--two-large-seed-primes", action="store_true")
     mode.add_argument("--three-supply", action="store_true")
+    mode.add_argument("--shared-supply", action="store_true")
+    mode.add_argument("--twice-odd-donor-five", action="store_true")
     args = parser.parse_args()
     if args.odd_census:
         odd_census()
@@ -269,6 +346,10 @@ if __name__ == "__main__":
         audit_two_large_seed_primes()
     elif args.three_supply:
         three_supply_reduction()
+    elif args.shared_supply:
+        shared_supply_bounds()
+    elif args.twice_odd_donor_five:
+        twice_odd_exponent_with_donor_five()
     else:
         counts, _, _, _ = audit(args.depth)
         expected = [3, 10, 17, 31, 84, 554, 3669, 12612, 14160, 14921, 30336]
