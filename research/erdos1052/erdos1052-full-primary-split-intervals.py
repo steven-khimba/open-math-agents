@@ -3,7 +3,7 @@
 from argparse import ArgumentParser
 from fractions import Fraction
 from itertools import combinations
-from math import prod
+from math import isqrt, prod
 from pathlib import Path
 from runpy import run_path
 
@@ -42,7 +42,7 @@ NO_3_OR_7_CAP = Fraction(16, 15) * Fraction(64, 63) * Fraction(192, 191)
 NO_ROW_3_CAP = Fraction(4, 3) * NO_3_OR_7_CAP
 
 
-def verify_gap(lower, upper, unavailable):
+def verify_gap(lower, upper, unavailable, *, horizon_limit=10**13):
     stack = [(3, Fraction(1), (), frozenset(unavailable))]
     visited = 0
     while stack:
@@ -52,16 +52,18 @@ def verify_gap(lower, upper, unavailable):
         cutoff = max(last, int(abundance / (upper - abundance)))
         tail_cost = 2 * len(heads) + 8
         horizon = int(Fraction(tail_cost) / (1 - abundance / lower)) + 1
-        assert horizon <= 10**13, (lower, upper, horizon)
+        assert horizon <= horizon_limit, (lower, upper, horizon)
         if horizon <= cutoff:
             continue
         for count in range(len(heads) + 1):
             for children in combinations(heads, count):
                 odd_part = prod(children)
-                successor = odd_part << max(1, ((cutoff + 1) // odd_part).bit_length())
+                # With base 3 unavailable, every pure row and child is 1 mod 3.
+                cost = max(1, ((cutoff + 1) // odd_part).bit_length())
+                successor = odd_part << (cost | 1)
                 while successor <= horizon + 1:
                     row = successor - 1
-                    successor *= 2
+                    successor *= 4
                     primary = primary_factor(row)
                     if primary is None or primary[0] in occupied:
                         continue
@@ -85,11 +87,43 @@ def excluded_intervals(inflation):
     return excluded
 
 
+def verify_odd_prime_census():
+    limit = 1048577
+    primes = bytearray(b"\x01") * (limit + 1)
+    primes[0:2] = b"\x00\x00"
+    for prime in range(2, isqrt(limit) + 1):
+        if primes[prime]:
+            primes[prime * prime::prime] = b"\x00" * ((limit - prime * prime) // prime + 1)
+    coarse = tuple((Fraction(low, 1000), Fraction(high, 1000)) for low, high in PURE_GAPS)
+    tested = visits = 0
+    for q in range(127, limit + 1):
+        if not primes[q] or q % 3 != 2:
+            continue
+        target = Fraction(3 * q, 2 ** (q.bit_length() + 1))
+        if target <= 1 or any(lower < target < upper for lower, upper in coarse):
+            continue
+        tested += 1
+        for bits in range(12, 49, 4):
+            lower = target - Fraction(1, 2**bits)
+            if lower <= 1:
+                continue
+            try:
+                visits += verify_gap(lower, target, (3, q), horizon_limit=10**18)
+            except AssertionError:
+                continue
+            break
+        else:
+            raise AssertionError((q, target))
+    assert (tested, visits) == (8795, 812267)
+    print(f"Odd-exponent census through {limit}: {tested} pointwise gaps in {visits} successful states.")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run without Python optimization.")
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--list", action="store_true", help="Print exact open exclusion intervals")
+    parser.add_argument("--odd-census", action="store_true", help="Check the odd-exponent prime-transfer census")
     args = parser.parse_args()
     visited = sum(verify_gap(Fraction(a, 1000), Fraction(b, 1000), unavailable)
                   for _, unavailable, bounds in FIXED_CASES for a, b in bounds)
@@ -113,6 +147,8 @@ def main():
     if args.list:
         for start, end in intervals:
             print(f"({start}, {end})")
+    if args.odd_census:
+        verify_odd_prime_census()
 
 
 if __name__ == "__main__":

@@ -241,6 +241,37 @@ $a=\ell^j$. If $j\ge2$ then the uncorrected layer $\ell^2$ is
 pure at odd negative scale $B=\ell$. The
 [odd-scale terminal bound](erdos1052-split-transfer-layers.md#consecutive-negative-layers-at-full-prime-powers)
 excludes this for large $\ell$, so $j=1$.
+Also $(2^\ell+1)/3\equiv\ell\bmod3$ by the binomial expansion
+modulo 9. Its entire seed belongs to nonsplit roots that are
+$1\bmod3$, so $\ell\equiv1\bmod6$.
+
+For every fixed prime transfer $q\le1048577$ the argument and
+the optional `--odd-census` replay give a bound on odd $a$.
+The small-transfer classification handles $q\le113$. Of the
+other prime transfers, the preceding criteria and coarse gaps
+leave 8,795 pointwise targets $T=M(3q)$. For each of these the
+replay verifies a half-open gap $[T-2^{-b},T)$ with bases 3
+and $q$ unavailable. The exact pure remainder at large prime
+$\ell$ is $T/((1+2^{-\ell})(1+1/y))$, with $y>2\ell$. It lies
+in that gap for $\ell\ge2^b$. The pointwise verifier allows a
+horizon of $10^{18}$, within the deterministic range of the
+primality test. It uses only odd successor costs, since pure
+rows and their available children are all $1\bmod3$.
+
+A large odd prime exponent needs at least two seed roots besides
+3. If the sole other full root is $y=(2^a+1)/3$, it is the
+charged root and has dyadic cost two by the mod-8 argument.
+Delete it and replace $2^a$ by $2^{a-2}$. The new seed
+$2^{a-2}+1=3(y+1)/4$ supplies the old row 3 and the full odd
+output of $y$, and the identity
+$(1+2^{-a})(1+1/y)=1+2^{-(a-2)}$ preserves the total
+abundance. The resulting solution has the same genuine split
+transfer $q$, now paid directly by the binary row. The other
+supplier to $q$ survives in the residual, since the original
+binary transfer had just one unit. For large odd exponents at
+fixed prime transfer the largest layer spends that unit through
+a root, as proved above. This rules out the new direct payment
+at the large odd exponent $a-2$.
 
 ## The odd part at growing dyadic phase
 
@@ -290,3 +321,97 @@ this union because it uses only that log window and pure
 full-primary closure. At $B=k$, a power of two at least 8,
 the congruences exclude it as above. Thus neither two-prime
 shape survives at growing $k$.
+
+## The prime Fermat seed
+
+Suppose $a=2^t$, $t$ is even, $y=2^{2^t}+1$ is prime, and
+the prime split transfer $q>1033$ has no direct seed payment.
+This configuration is impossible. The no-direct condition
+is automatic for sufficiently large $t$ at fixed $q$.
+It also means that every large binary seed with just one full
+root belongs to the prime Fermat case. Indeed a proper odd
+prime power cannot equal $2^a+1$: an odd exponent greater
+than one leaves an odd geometric factor in $p^e-1$, and an
+even exponent gives two powers of two differing by two,
+forcing $p^e=9$.
+
+The successor of $y$ is $2(2^M+1)$ with $M=2^t-1$ odd.
+It pays a nonsplit full row at 3. Its exponent is
+$1+v_3(M)=2+v_3(t)$. If $3\nmid t$ then the row is 9,
+whose successor gives 5 and hence a second payment at 3.
+Thus $3\mid t$. This implies $7\mid M$. At 43 the order
+of 2 is 14 and $v_{43}(2^7+1)=1$. If $14\nmid t$ then
+$43\nmid M$ and lifting forces the full row 43. The chain
+$43\to11\to3$ gives a second payment to 3, so $14\mid t$.
+
+Now $129\mid M$, since the order of 2 modulo 129 is 14.
+The order modulo 1033 is 258 and $v_{1033}(2^{129}+1)=1$.
+Unless $258\mid t$, lifting gives the full row 1033. Its
+successor pays 47, which pays a second 3. Hence $258\mid t$
+and in particular $43\mid t$. In these forced chains all
+receivers are below $q$, so they get full payment from
+their unique supplier.
+
+Apply the [same cyclotomic allocation](erdos1052-split-transfer-layers.md#paying-each-full-primary-from-its-assigned-layer)
+to the odd factor $2^M+1$ of $y+1$. Its descendant forest
+has at most one unit to send to $q$. For $\ell=3$ or 43 let
+$j=v_\ell(M)$. Lifting gives $j>v_\ell(t)$ in both cases,
+so $j\ge2$. A primitive prime $r$ in the layer $\ell^j$
+has order $2\ell^j$, so $r\nmid M=2^t-1$. Thus this layer
+cannot gain copies. The top 3-power layer loses one copy
+of 3 to the initial layer, and the top 43-power layer
+loses none because $43\nmid 2^1+1$.
+
+The corrected top 3-power layer has input $(x^2-x+1)/3$,
+where $x=2^{3^{j-1}}\ge8$. This lies between $x^2/4$ and
+$x^2/2$. If pure its abundance exceeds $3/2$, contrary
+to the pure full-primary bound $R<3/2$ with row 3 absent.
+The top 43-power layer is an uncorrected negative layer
+at odd scale $B=43^{j-1}\ge43$. It cannot be pure by the
+odd-scale terminal bound. These two disjoint layers each
+need a unit to a split prime, contradicting $D=q$.
+
+For odd $t>1$, the same descendant allocation has no overlap:
+every prime dividing $2^M+1$ has even base-2 order, so it
+cannot divide $M=2^t-1$. Also $3\nmid M$, and the root 3
+is simple in the initial layer. For each prime $\ell\mid M$,
+consider its top layer $\ell^{v_\ell(M)}$. This is an
+uncorrected negative layer. If the exponent is one, its pure
+abundance would be $(3/2)/(1+2^{-\ell})\ge16/11$, above $R$
+because the layer omits row 3. If the exponent is at least
+two then $B=\ell^{v_\ell(M)-1}$ is odd and $x=2^B\ge32$.
+All rows exceed $x$, so all terminal Mersenne exponents
+are odd and at least $B+2$. The sum of the relative deficits
+of their path abundance bounds is at most $2/(3x)$. But
+the required relative deficit for a pure layer is
+$(1-x^{1-\ell})/(x+1)>2/(3x)$. This is impossible.
+
+Thus each distinct prime of $M$ needs one transfer unit.
+It follows that $M$ is an odd prime power one less than a
+power of two, so $M$ is prime. In particular $t$ is prime.
+At fixed $q$, a direct payment by $y$ in this layer bounds
+$M$ because it would require $\operatorname{ord}_q(2)=2M$.
+Otherwise the mod-8 root argument from the odd-exponent
+test applies to this layer of $y+1$. It forces its unique
+charged root to be $3\bmod8$ and $q\equiv2\bmod3$. Deleting
+that root, which exceeds $2M$, leaves a pure abundance tending
+to the mantissa of $3q$. The same one-sided gap tests apply.
+
+If the whole noninitial factor $P=(2^M+1)/3$ is itself
+prime, this last branch is bounded too. For large $t$,
+$P\ne q$, and its residue $3\bmod8$ makes it the charged
+row. Its successor is $4(2^S+1)/3$ with $S=M-2$ odd and
+$3\nmid S$. In the allocation of $2^S+1$, discard the
+initial factor 3. The only possible charge is the direct
+factor $q$ from $P+1$. Its valuation is one, so it only
+occurs in its primitive layer $d_q=\operatorname{ord}_q(2)/2$.
+Let $\ell$ be the largest prime divisor of $S$. Its top
+prime-power layer cannot gain from a larger overlap prime
+or lose a copy to the initial layer, since $\ell\ne3$.
+By the odd-scale or no-3 abundance bounds just used, this
+layer cannot be pure. Its index is therefore $d_q$, bounding
+the largest prime divisor. Any other prime-power index above
+$d_q$ can likewise have no gains or losses, and cannot be
+pure. Thus every prime power dividing $S$ is at most $d_q$,
+so $S$ divides $\operatorname{lcm}(1,\ldots,d_q)$. A growing
+sequence in this branch requires composite $P$.
