@@ -1318,3 +1318,77 @@ valuation requirements to co-supply the row $p^3$,
 while neither is in the individual lift range. This
 is a local arithmetic example, with no claimed unitary
 perfect completion.
+
+### Reconstructing the upper rows with two terminal suppliers
+
+Suppose the largest odd row is the prime Fermat seed
+row $p^e$, its only odd suppliers are $x<y$, and
+$w\le2$. Consider the rows strictly above $y$. For
+every cutoff in $(y,p^e]$, both $x$ and $y$ supply
+the largest row across the cutoff. Thus no other row
+can make an upward payment across any of these cuts.
+In particular, payments inside the upper interval are
+strictly downward, and no row below or equal to $y$
+other than $x,y$ supplies any upper row.
+
+This determines the entire upper interval from
+$x,y,p^e$. Initialise an exponent ledger with the
+odd parts of $x+1$, $y+1$ and $p^e+1$, removing the
+copies of $p$ destined for the already processed seed.
+Only the key of a prime is important at this step:
+if its full row is eventually in the upper interval,
+all factors at this prime in the ledger must go there.
+Among unprocessed bases choose a largest ledger
+prime power. If it is at most $y$, no upper row
+remains. Otherwise it is the next upper row, with its
+full exponent. To see both claims, any ledger primary
+greater than $y$ forces its full row into the upper
+interval. Conversely, if another upper row exists, its
+largest unprocessed member can receive only from the
+processed rows, $x$, and $y$. Its full value therefore
+already occurs in the ledger.
+
+Process a forced row by deleting its base and adding
+the odd factors of its successor. A row outside the
+strictly decreasing order, or a payment to an already
+processed base, is a contradiction. When the replay
+stops, there is a further necessary condition. If
+$y=r^f$, then
+$$
+ r\mid (x+1)\prod_{z>y}(z+1),
+$$
+where the product uses the reconstructed upper rows.
+Indeed, otherwise $y$ can receive only from below and
+its suppliers exclude $x$. At cutoff $y$, the interval
+from $x$ to $p^e$ leaves room for at most one such
+supplier. A single smaller row cannot pay $y$ in full.
+
+The same statements work at any overlap limit $w$
+when the largest row has exactly $w$ odd suppliers.
+Take $y$ to be the largest of them and initialise the
+ledger with the successors of all $w$ suppliers and
+the largest row, as well as binary seed factors not
+already assigned to the largest row. Every row above
+$y$ is again forced. The base of $y$ must then receive
+from one of the other $w-1$ terminal suppliers, from
+the reconstructed upper interval, or directly from the
+binary seed. If all three are absent, the other
+$w-1$ terminal intervals leave only one smaller
+supplier available at the cutoff through $y$.
+
+For $e=3$ and two square suppliers, each successor
+has valuation exactly one at $p$. Their bases are odd
+primes below $p^{3/2}$ in the two residue classes
+$\pm\sqrt{p-1}\pmod p$. The
+[exact replay](erdos1052-two-square-supplier-replay.py)
+finds no valid pair for $p=3,5,17,257,65537$. For the
+last three seeds it rejects respectively $1$, $15$,
+and $496$ pairs, all because the larger square lacks
+the required supplier. In all 512 pairs the upper
+interval consists solely of the seed row. A separate
+direct enumeration of the odd bases and factorisation
+with SymPy gives the same counts, including for the
+explicit arithmetic example above. The replay covers the known
+Fermat primes, while the descending-tail criterion
+applies to any prime Fermat seed and to arbitrary
+terminal donor exponents.
