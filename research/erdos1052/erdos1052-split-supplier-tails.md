@@ -178,3 +178,104 @@ positive reciprocal mass. In particular a sequence
 with bounded $|I|$ and all its indirect receivers
 tending to infinity cannot enter the range, even if
 the seed pays arbitrarily many other split primes.
+
+## Split primes outside the Fermat seed
+
+For any unitary perfect $N$ with $a\ge40$, let
+$Y=2^{45}(a+1)$. The global set $T$ of genuinely split
+primes satisfies
+$$
+ \sum_{q\in T,\ q\le Y}\frac1{q-1}>2^{-50}.
+ \tag{5}
+$$
+This uses the exact full-primary cap $G=2-2^{-37}$,
+without a hypothesis on split multiplicities, the number
+of split primes, or binary-group abundance.
+
+Remove the full primary rows based on $T$, leaving the
+forest of nonsplit rows. A nonsplit row whose unique
+supplier is removed is a root. Mark those nonsplit rows
+which pay a prime in $T$. Delete them and their nonsplit
+ancestors, as in the binary-group argument. The remaining
+forest is closed under full odd payments and has abundance
+at most $G$.
+
+Assume the sum in (5) is at most $\delta=2^{-50}$, and
+put $S=T\cap[3,Y]$. Then every member of $T$ is at least
+$R_0=2^{50}$, since each prime below $R_0$ would itself
+exceed the budget and $Y>R_0$. The deficit on the deleted
+nonsplit paths is again at most the sum of
+$\min(1/R_0,2/(t+1))$ over their distinct terminal
+descendants $t$. Terminals whose successors have odd
+part 1 contribute at most $53/2^{50}$. Those whose
+successors have nontrivial odd part supported on $S$
+contribute at most $2(\prod_{q\in S}q/(q-1)-1)\le4\delta$,
+since the logarithm of the product is at most $\delta$.
+Each remaining terminal successor is divisible by a
+prime greater than $Y$ and has term less than $1/Y$.
+There are at most $a+1$ odd rows by the dyadic valuation
+balance, so these last terminals together contribute at
+most $(a+1)/Y$.
+
+In addition, a discarded split primary on base $q$ is
+at least $q^2$. The total reciprocal abundance deficit
+from split rows with $q\in S$ is at most
+$\sum_{q\in S}q^{-2}\le\delta^2$, and the split rows with
+$q>Y$ contribute at most $(a+1)/Y^2$. All these bounds
+add by $1-\prod_i(1-d_i)\le\sum_i d_i$ for
+$0\le d_i\le1$. Their sum is less than $2^{-42}$.
+But the full odd abundance is $A_{\mathrm{odd}}=2/(1+2^{-a})$,
+and
+$$
+ 1-G/A_{\mathrm{odd}} > 2^{-39}.
+$$
+This contradiction proves (5).
+
+Now write $a=km$ with $k$ a power of two and $m$ odd.
+For $k\ge4$ every prime $q$ dividing $2^a+1$ is
+$1\pmod{4k}$. Indeed its base-2 order has exact dyadic
+part $2k$, so $q\equiv1\pmod{2k}$ and in particular
+$q\equiv1\pmod8$. Thus 2 is a quadratic residue and its
+order divides $(q-1)/2$, forcing the extra factor of two.
+If there are $s$ distinct seed primes, their sorted
+values are at least $4kj+1$ for $j=1,\ldots,s$. There
+are at most $a+1$ by the dyadic valuation budget. Hence
+$$
+ \sum_{q\mid 2^a+1}\frac1{q-1}
+ \le \frac{1+\log(a+1)}{4k}.
+$$
+For $a=k=2^t$ and $t\ge56$ this is less than $2^{-51}$:
+it is at most $(t+2)/2^{t+2}$, decreasing for $t\ge56$.
+Subtracting the seed bound from (5) gives
+$$
+ \sum_{\substack{q\in T,\ q\le 2^{45}(a+1)\\
+                  q\nmid 2^a+1}}\frac1{q-1}>2^{-51}.
+ \tag{6}
+$$
+If the number of nonseed split primes is at most $L$,
+one of them is less than $1+2^{51}L$. Its distinct
+suppliers must both be odd rows, whether the Fermat seed
+is prime or composite.
+
+### The least hypothetical new example
+
+If $p=2^a+1$ is prime and nonsplit, its full row is $p$.
+Using the [Fermat-prime descent](erdos1052-high-phase-low-cost-prefix.md#a-transfer-support-obstruction-for-a-fermat-prime-seed),
+remove that row and lower the binary exponent by one.
+The identity
+$(1+2^{-a})(1+1/p)=1+2^{-(a-1)}$ shows that
+$N/(2p)$ is unitary perfect. This move sends any growing
+family of nonsplit prime Fermat seeds to a growing family
+of odd binary exponents.
+
+For the least unitary perfect number outside the five known
+ones, the descent would have to land on one of those five.
+Their binary exponents are $1,2,1,6,18$. The only value of
+$a$ that is a power of two and one more than an exponent
+in that list is $2$. Its descended value must be 6, since
+the other exponent-one candidate 90 already contains the
+removed prime $p=5$. The extension of 6 is the known
+number 60. Thus if the least new example has a prime Fermat
+seed, that seed is split. At $a=2^t$ with $t\ge56$, (6)
+forces additional genuinely split primes, each supplied by
+two distinct odd rows or more.
