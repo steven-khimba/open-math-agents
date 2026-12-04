@@ -441,6 +441,105 @@ def prime_index_phases():
     print("No three-chain solution with dyadic part 32 in the binary exponent.")
 
 
+def prime_index_terminal_seven():
+    for index, b in enumerate((2, 4, 8, 16), 1):
+        r = 2**b + 1
+        for m in (1, 5):
+            p_mod_seven = (pow(2, b * m, 7) + 1) * pow(r, -1, 7) % 7
+            for v in (2, 3):
+                assert (pow(p_mod_seven, 2**v, 7) == 4) == (m == 5 and index % 2 == v % 2)
+        for donor in (5, 11):
+            if b == 2 and donor == 5:
+                continue
+            profile = three_profile(3, (donor,), linked=True)
+
+            def rule(row, predecessor, last):
+                return row not in (7, r) and profile(row, predecessor, last)
+
+            counts, cap, _, largest = audit(
+                26, ((r, 1), (7, 0)), retire_fixed=False, reserved=1, row_rule=rule,
+            )
+            assert counts[-1] == 0
+            assert cap / (2 - cap) < 2**100
+            assert largest <= 7_689_518_833_998_452
+            print(f"Terminal 7 excluded for phase {b}, donor {donor}.")
+
+
+def prime_index_residue_grid():
+    cutoff = 10**7
+    flags = prime_sieve(cutoff)
+    pool = []
+    for prime in range(5, cutoff + 1, 2):
+        if flags[prime]:
+            even_part = (prime - 1) & -(prime - 1)
+            if (2**24 - 1) % ((prime - 1) // even_part) == 0:
+                pool.append(prime)
+    assert len(pool) == 278
+
+    for b, expected in ((2, 608), (4, 640), (8, 656), (16, 672)):
+        r = 2**b + 1
+        primes = [prime for prime in pool if prime != r and pow(2, 360 * b, prime) == 1]
+        excluded = 0
+        for m in range(1, 360):
+            if gcd(m, 360) != 1:
+                continue
+            seed_residues = [
+                (prime, (pow(2, b * m, prime) + 1) * pow(r, -1, prime) % prime)
+                for prime in primes
+            ]
+            for v in range(24, 48):
+                divisors = [
+                    prime for prime, residue in seed_residues
+                    if residue and (pow(residue, pow(2, v, prime - 1), prime) + 3) % prime == 0
+                ]
+                excluded += len(divisors) >= 2 or 7 in divisors
+        assert excluded == expected
+        print(f"Phase {b}: {excluded} of 2304 residue classes excluded.")
+
+
+def fermat_early_transfer():
+    path_primes = (7, 11, 61, 41, 19, 113, 29, 43)
+    triple_primes = (7, 19, 31, 37, 43, 61, 79, 103, 157, 613, 937, 1021, 1447, 2521, 3061, 8191)
+    for prime in set(path_primes + triple_primes):
+        assert odd_valuations(prime) == ((prime, 1),)
+        even_part = (prime - 1) & -(prime - 1)
+        assert even_part <= 2**24
+        assert (2**24 - 1) % ((prime - 1) // even_part) == 0
+
+    def terminal_mod(prime, u, v):
+        seed = (pow(2, pow(2, u, prime - 1), prime) + 1) % prime
+        if not seed:
+            return None
+        return pow(seed, pow(2, v, prime - 1), prime)
+
+    triples = set()
+    parity = set()
+    for u in range(24, 48):
+        for v in range(24, 48):
+            covered = False
+            for prime in path_primes:
+                terminal = terminal_mod(prime, u, v)
+                if terminal is not None and any(
+                    (terminal + 2**step - 1) % prime == 0 for step in range(2, 7)
+                ):
+                    covered = True
+                    break
+            assert covered, (u, v)
+
+            factors = sum(
+                terminal_mod(prime, u, v) == (-3) % prime for prime in triple_primes
+            )
+            if factors >= 3:
+                triples.add((u, v))
+            if terminal_mod(7, u, v) == 4:
+                parity.add((u, v))
+            assert ((u, v) in parity) == (u % 2 == v % 2)
+
+    assert len(triples) == 70 and len(triples | parity) == 304
+    print("Every large Fermat profile has an odd transfer by index 5.")
+    print("Fermat residue exclusions: 70 for both profiles, 304 with donor 11.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--depth", type=int, default=9)
@@ -453,6 +552,8 @@ if __name__ == "__main__":
     mode.add_argument("--two-shared-bases", action="store_true")
     mode.add_argument("--prime-index-phases", action="store_true")
     mode.add_argument("--shared-base-by-phase", action="store_true")
+    mode.add_argument("--prime-index-terminal-seven", action="store_true")
+    mode.add_argument("--fermat-early-transfer", action="store_true")
     args = parser.parse_args()
     if args.odd_census:
         odd_census()
@@ -470,6 +571,11 @@ if __name__ == "__main__":
         prime_index_phases()
     elif args.shared_base_by_phase:
         shared_base_by_phase()
+    elif args.prime_index_terminal_seven:
+        prime_index_terminal_seven()
+        prime_index_residue_grid()
+    elif args.fermat_early_transfer:
+        fermat_early_transfer()
     else:
         counts, _, _, _ = audit(args.depth)
         expected = [3, 10, 17, 31, 84, 554, 3669, 12612, 14160, 14921, 30336]
