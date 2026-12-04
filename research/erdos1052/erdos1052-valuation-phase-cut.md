@@ -219,3 +219,128 @@ than $a-(a+1)/(t+1)$. This applies even when the
 cut has return payments. A bound on the number of
 receivers still requires control over their
 individual valuations.
+
+## Cyclotomic seed layers force payments away from selected small primes
+
+Take \(a=Mm\), where \(M=2^t\), \(t\ge2\), and \(m\) is odd.
+For \(d\mid m\), write \(F_d=\Phi_{2d}(2^M)\) and let \(R_d\)
+be the seed bases of order \(2Md\) for 2. A prime \(q\) of order
+\(2Mr\) appears in \(F_r\) at its initial valuation and in
+\(F_{rq^j}\) at valuation one for each \(j\ge1\). These are
+the only occurrences. Indeed LTE gives \(v_q(2^{Mc}+1)=0\)
+when \(r\nmid c\), and \(v_q(2^{Mr}+1)+v_q(c/r)\) otherwise.
+Möbius inversion gives the claim.
+
+Fix \(g\mid m\) and select the seed bases in \(R(g)=\bigcup_{g\mid d\mid m}R_d\).
+Write \(r_g=|R(g)|\) and \(S_g\) for their contribution to \(2^a+1\)
+with full multiplicity. These bases are all 1 modulo \(g\)
+and have dyadic cost one. Thus none can pay a prime dividing
+\(g\). If \(O_g,W_g\) are the outgoing and incoming odd-row
+payments for this cut, then \(O_g/W_g=S_g A(R(g))/2^{r_g}\).
+
+The selected cyclotomic factors have logarithmic mass
+\[
+\log_2\prod_{g\mid d\mid m} F_d =
+a\prod_{p\mid g}(1-p^{-(v_p(m)-v_p(g)+1)})+\delta,
+\qquad |\delta|<\frac{2^{1-M}\tau(m)}{\log 2}.
+\]
+Indeed the main terms are \(M\varphi(d)\) and sum by
+multiplicativity. For each \(d\), use
+\(F_d=\prod_{c\mid d}(2^{Mc}+1)^{\mu(d/c)}\) to bound the absolute
+natural-log error by \(\sum_{c\ge1}2^{-Mc}<2^{1-M}\).
+A prime appearing in a selected \(F_d\) but outside \(R(g)\)
+can occur only in a layer \(d=rq^j\) with \(g\mid d\) and
+\(g\nmid r\), so \(q\mid g\). Its loss is at most \(v_q(m)\log_2 q\)
+over all selected layers. Therefore the net outgoing log mass
+to bases outside the prime support of \(g\) is at least the main
+term above minus the stated error, \(r_g\), and
+\(\sum_{q\mid g}v_q(m)\log_2 q\).
+For a fixed \(g\) with \(v_q(m)\to\infty\) for every \(q\mid g\),
+this is \(a-o(a)\). For the error, use \(\tau(m)=O(\sqrt m)\),
+and for the number of seed bases use \(r_g!\le 2^a+1\), which
+gives \(r_g=O(a/\log(a+2))\). The cut allows arbitrary returns.
+
+The same restriction propagates down simple chains. Let \(P\)
+be all odd rows with bases 1 modulo \(2Mg\), and let \(U\)
+be the rows reached from \(R(g)\) by following payments within
+\(P\). The cut of \(U\) has at least \(S_g\) of binary input
+and dyadic cost \(|U|\), so its net odd output exceeds
+\(S_g/2^{|U|}\). Every outgoing payment goes outside \(P\).
+In each source row the full odd successor is 1 modulo \(Mg\),
+as is the part paid within \(P\). Therefore the part paid
+outside \(P\) is 1 modulo \(Mg\). Each nontrivial such product
+is at least \(Mg+1\). If its receiving primes are all at most
+\(Y\), it requires at least \(\log(Mg+1)/\log Y\) valuation
+units. In particular a payment to a sole simple prime below
+\(Mg+1\) cannot be such an exit.
+
+## Amplification at a seed row forces new prime factors
+
+Fix a seed row \(p^e\) at even \(a\). For any set of odd
+receivers \(q\) from this row, write \(k_q=v_q(e)\).
+LTE separates \(k_q\) from the baseline
+\(v_q(p^{\operatorname{ord}_q(p)/2}+1)\) in the payment.
+Put \(U=\prod_q q^{k_q}\), \(h=v_2(e)+1\),
+\(T=\tau(U)\), and \(L=\log_2 U\).
+
+For every \(d\mid U\), [Bang–Zsigmondy](https://zenodo.org/records/2131326)
+gives a prime \(\ell_d\) of order \(2^h d\) for \(p\).
+The index-six exception has base 2. At index two
+the obstruction would be \(p+1\) a power of two,
+impossible for an even-\(a\) seed base \(p\equiv1\bmod4\).
+The indices divide \(2e\) but do not divide \(e\), so all
+these distinct primes divide \(p^e+1\). Each satisfies
+\(\log_2\ell_d>h+\log_2 d\). Pairing divisors with their
+complements sums these lower bounds to \(T(h+L/2)\).
+
+The selected primes that are seed bases have product
+dividing \(2^a+1\). If \(B\) of the selected primes
+are nonseed bases, deleting their lower bounds loses
+at most \(B(h+L)\). Consequently
+\[
+B(h+L)>T(h+L/2)-(a+1).
+\]
+In particular a large LTE contribution spread across several
+target primes incurs a divisor-count constraint. This leaves
+the baseline valuations at the half-orders as a separate
+source of potentially concentrated payments.
+
+## The cycle criterion with returns and sparse simple high rows
+
+Keep \(M=2^t\mid a\), \(t\ge4\), and set \(B=2^b I\) and
+\(\epsilon=(1+2^{-a})A(H)-1\). Suppose \(L\) is nonempty,
+\(B\epsilon<M/2\), \(b+1<a\), and \(I<(2M+1)^{2M}\).
+The gap \(D-B=B\epsilon\) and the residue test force
+\(b\ge t\) and \(D=B+1\), without assuming \(I=1\).
+
+Any high prime power \(p^e=2^k I+1\), \(k\ge1\), must
+be simple under the bound on \(I\). Indeed \(3\nmid I\),
+so even \(e\) is impossible. For odd \(e>1\), the odd
+factor \((p^e-1)/(p-1)\) divides \(I\), so it is 1 modulo
+\(2M\). It is also \(e\) modulo \(2M\) because \(p\) is
+high. Therefore \(e\ge2M+1\), and this factor is at least
+\((2M+1)^{2M}\), a contradiction.
+
+If a high row \(x\) has no high child, then its output to
+\(L\) is \((x+1)/2\). Since \(1/x\le A(H)-1<1/B\), this
+output exceeds half of \(D\). It must be all of \(D\), so
+\(x=2^{b+1}I+1\) is prime by the previous argument. If it
+is the only high row, its input product is \((2^a+1)I\).
+Primality forces \(I=1\), then \(b+1=a\), a contradiction.
+If the high graph is acyclic, a terminal row \(y\) after
+removing \(x\) cannot pay \(L\) or any high row except
+\(x\). Because \(x\) is prime, this gives \(y+1=2x\), hence
+\(y=2^{b+2}I+1\) is also prime. But exactly one of \(x,y\)
+is divisible by 3. Thus there is a directed high cycle.
+If all high rows are repeated, there cannot even be a high
+row with no high child.
+
+For example, the hypotheses hold for \(B\le M^3\) whenever
+the simple high bases satisfy \(\sum_{p\in H,\ e_p=1}1/p
+\le1/(32M^2)\). The repeated high rows contribute at most
+\(\zeta(2)/(4M^2)<7/(16M^2)\) to the log abundance and
+\(2^{-a}\le1/(64M^2)\), so
+\(\log(1+\epsilon)<31/(64M^2)\), yielding
+\(\epsilon<1/(2M^2)\). This also ensures \(L\) is nonempty.
+The budget gives \(b\le3t\), \(b+1<a\) and \(I\le M^2\)
+after the residue test forces \(b\ge t\).
