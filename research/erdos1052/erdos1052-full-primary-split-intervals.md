@@ -210,3 +210,83 @@ $3q\cdot2^{C_\ell-\ell}/(1+2^{-\ell})$, and the requirement
 that it lie in $(1,2)$ eventually fixes $C_\ell-\ell$.
 The certified gaps give the assertion. This provides additional
 odd-exponent exclusions outside the intervals for $q$ itself.
+
+In fact every sufficiently large odd $a$ at fixed prime split
+transfer is itself prime. If $W<4/3$, the mantissa of $3q$ is
+$3W/2>W$, so the charged $\ell$ layer already exceeds the budget
+for large $\ell$. Equality $W=4/3$ is impossible. Otherwise that
+layer has exact abundance $(3W/4)/(1+2^{-\ell})$ eventually.
+If $3\mid a$, the positive layer at $3\ell$ is uncorrected for
+large $\ell$. A loss at 3 would require primitive index $\ell$,
+and a loss at $\ell$ would require it to divide $2^3+1$.
+A gain would come from a prime larger than $\ell$. Since it
+cannot transfer, its abundance is at least $4/3$. The initial
+layer includes $3^e$ with $e\le23$, so these three layers together
+eventually exceed $W$. Therefore $3\nmid a$ and the initial
+layer consists solely of simple 3, with abundance $4/3$.
+
+The product of all layer abundances other than those at 1 and
+$\ell$ is now $(1+2^{-\ell})/(1+2^{-a})$. If another prime
+$p\mid a$ exists, the pure layer at $p$ has input greater than
+one and below $2^\ell$ for sufficiently large $\ell$. Without
+gains its input is less than $2^p$. If it gains copies, the
+overlap prime supplying them has primitive index $p$, hence is
+at least $2p+1$ and at most $\ell$. So $p<\ell/2$. All such gains
+multiply its input by at most $\ell^{22}$ by the multiplicity
+bound, and $2^{\ell/2}\ell^{22}<2^\ell$ eventually. It cannot
+lose a copy, since $p\ne3$ and $2^1+1=3$. The layer has a full
+root at most its input, forcing abundance strictly above
+$1+2^{-\ell}$. This contradicts the combined allowance. Hence
+$a=\ell^j$. If $j\ge2$ then the uncorrected layer $\ell^2$ is
+pure at odd negative scale $B=\ell$. The
+[odd-scale terminal bound](erdos1052-split-transfer-layers.md#consecutive-negative-layers-at-full-prime-powers)
+excludes this for large $\ell$, so $j=1$.
+
+## The odd part at growing dyadic phase
+
+At a fixed prime transfer $q$, for sufficiently large $k$ the
+only possible odd parts are $m=1$ and $m=p^u$ with a nonsplit
+prime $p\mid2^k+1$ and $1\le u\le4$. Indeed each uncorrected
+squarefree index needs a transfer by the
+[high-phase residue and positive-layer bounds](erdos1052-split-transfer-layers.md#consequences-at-fixed-split-transfer).
+There are at most $2\omega(m)$ corrected squarefree indices.
+With a single transfer unit, $2^{\omega(m)}\le1+2\omega(m)$,
+giving at most two distinct odd primes.
+
+If $m=p^u$, there must be overlap at $p$, since otherwise indices
+1 and $p$ are both uncorrected. The initial layer gains the copies
+of $p$ that the higher layers lose. Apart from the first
+prime-power index and at most one charged index, every such
+layer is pure and stripped. At most two of those can occur by
+the [Mersenne terminal bound](erdos1052-split-transfer-layers.md#the-remaining-overlap-primes).
+Hence $u\le4$.
+
+Suppose instead $m=p^u r^v$, $p<r$. At least three of the four
+squarefree indices must be corrected. Both primes must overlap.
+The primitive index of $p$ must be 1, since it is coprime to
+$p$ and less than $p$. That of $r$ must be either 1 or $p$,
+since higher powers of $p$ produce no squarefree correction.
+If both have primitive index 1, every mixed index is positive
+and uncorrected. They all require transfer, so $uv=1$ and the
+unique charged index is $pr$. If $r$ has primitive index $p$,
+the uncorrected negative layers $r^j$ all require transfer, so
+$v=1$ and the charged index is $r$. An index $p^i r$ for $i\ge2$
+would be positive and uncorrected, hence $u=1$ in this case
+as well.
+
+Put $x=2^k$. In both cases group the pure layers together.
+All overlap corrections are internal to that union. If the
+charged index is $r$, the product of the pure inputs is
+$(x^{pr}+1)/F_r$. Relative to its leading power of $x$ it equals
+$(1+x^{-pr})(1+x^{-1})/(1+x^{-r})$, in $(1,1+x^{-1})$.
+Its pure abundance is at least $2/(1+x^{-1})$, above the fixed
+mantissa $W$ eventually. If the charged index is $pr$, the pure
+union has input $F_1F_pF_r$, whose normalized value is
+$(1+x^{-p})(1+x^{-r})/(1+x^{-1})$ in $(1/2,1)$. The pure
+abundance is therefore $(1+x^{-1})/((1+x^{-p})(1+x^{-r}))$.
+Its logarithm lies between $\log(1+1/x)-2/x^3$ and
+$\log(1+1/x)$. The negative-layer terminal test applies to
+this union because it uses only that log window and pure
+full-primary closure. At $B=k$, a power of two at least 8,
+the congruences exclude it as above. Thus neither two-prime
+shape survives at growing $k$.
