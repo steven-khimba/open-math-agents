@@ -100,23 +100,114 @@ def optional_products(budget, minimum, unavailable, forbidden):
     ]
 
 
-def upper_bound(required, budget, minimum, saturated, unavailable, forbidden):
+@cache
+def supplier_congruence(base, prime):
+    """Necessary exponent congruence for a successor divisible by prime."""
+    order = prime - 1
+    if prime <= 10**6:
+        for factor, _ in certified_factors(order):
+            while order % factor == 0 and pow(base, order // factor, prime) == 1:
+                order //= factor
+        return (order // 2, order) if order % 2 == 0 else None
+
+    odd_part = order // (order & -order)
+    residue = pow(base, odd_part, prime)
+    if residue == 1:
+        return None
+    # If the dyadic part of the order is two, the exponent is odd.
+    # Otherwise it is even. Ignore the remaining congruence at large primes.
+    return (int(residue == prime - 1), 2)
+
+
+def compulsory_supplier_options(base, exponent, minimum, saturated, prime):
+    congruence = supplier_congruence(base, prime)
+    if congruence is None:
+        return {}
+    target, modulus = congruence
+    period, residues = permissible_offsets(base, saturated)
+    common = gcd(period, modulus)
+    combined_period = lcm(period, modulus)
+    floor = max(minimum, 2 * prime - 1)
+    row = base**exponent
+    while row < floor:
+        row *= base
+        exponent += 1
+
+    options = {}
+    for residue in residues:
+        if (target - residue) % common:
+            continue
+        multiplier = ((target - residue) // common) * pow(period // common, -1, modulus // common)
+        representative = residue + period * (multiplier % (modulus // common))
+        eligible_exponent = exponent + (representative - exponent) % combined_period
+        cost = dyadic_cost(base) if eligible_exponent % 2 else 1
+        # A lower power still bounds the abundance of an enormous eligible row.
+        eligible_floor = max(floor, row, base**min(eligible_exponent, 64))
+        options[cost] = max(options.get(cost, 0), abundance(eligible_floor))
+    return options
+
+
+def optional_supplier_products(optional, minimum, unavailable, forbidden, prime):
+    """Reserve one optional supplier, ignoring collisions with other optional rows."""
+    bounds = [Fraction(0)] * len(optional)
+    first_multiplier = (minimum + 2 * prime) // (2 * prime)
+    for parity, cost in ((1, 1), (0, 2)):
+        multiplier = first_multiplier + (parity - first_multiplier) % 2
+        while True:
+            row = 2 * multiplier * prime - 1
+            if (
+                gcd(row, unavailable) == 1
+                and gcd(row + 1, forbidden) == 1
+                and passes_small_primary_sieve(row)
+            ):
+                break
+            multiplier += 2
+        factor = abundance(row)
+        for remaining in range(cost, len(optional)):
+            bounds[remaining] = max(bounds[remaining], factor * optional[remaining - cost])
+    return bounds
+
+
+def upper_bound(required, budget, minimum, saturated, unavailable, forbidden, unpaid=0):
     """Upper bound when all remaining odd rows are at least minimum."""
-    states = {0: Fraction(1)}
+    states = {(0, False): Fraction(1)}
     for base, exponent in required:
-        options = compulsory_options(base, exponent, minimum, saturated)
+        options = [
+            (cost, factor, False)
+            for cost, factor in compulsory_options(base, exponent, minimum, saturated).items()
+        ]
+        if unpaid:
+            options.extend(
+                (cost, factor, True)
+                for cost, factor in compulsory_supplier_options(
+                    base, exponent, minimum, saturated, unpaid
+                ).items()
+            )
         updated = {}
-        for used, bound in states.items():
-            for next_cost, factor in options.items():
+        for (used, supplied), bound in states.items():
+            for next_cost, factor, supplies_now in options:
                 total = used + next_cost
                 if total <= budget:
-                    updated[total] = max(updated.get(total, 0), bound * factor)
+                    key = (total, supplied or supplies_now)
+                    updated[key] = max(updated.get(key, 0), bound * factor)
         states = updated
         if not states:
             return Fraction(0)
 
     optional = optional_products(budget, minimum, unavailable, forbidden)
-    return max(bound * optional[budget - used] for used, bound in states.items())
+    relaxed = max(
+        bound * optional[budget - used]
+        for (used, supplied), bound in states.items()
+        if not supplied
+    )
+    if not unpaid:
+        return relaxed
+    with_supplier = optional_supplier_products(optional, minimum, unavailable, forbidden, unpaid)
+    reserved = max(
+        bound * (optional if supplied else with_supplier)[budget - used]
+        for (used, supplied), bound in states.items()
+    )
+    return min(relaxed, reserved)
 
 
 def last_possible_row(residual, bound, minimum):
@@ -134,18 +225,36 @@ def last_possible_row(residual, bound, minimum):
     return 2 * lower + 1
 
 
-def candidate_rows(required, budget, minimum, maximum):
-    if len(required) < budget:
+def candidate_rows(required, budget, minimum, maximum, residual_numerator, bases):
+    if len(required) < budget - 1:
         for row in range(minimum, maximum + 1, 2):
             yield row, None
         return
 
-    # Every remaining row must use one of the compulsory bases.
     for base, exponent in required:
         row = first_eligible_power(base, exponent, minimum)
         while row <= maximum:
             yield row, base
             row *= base
+
+    if len(required) == budget - 1:
+        # An optional row must cost one and cannot create another compulsory base.
+        limit = (maximum + 1) // 2
+        allowed = {base: limit.bit_length() for base, _ in required}
+        for base in bases:
+            exponent = 0
+            value = residual_numerator
+            while value % base == 0:
+                exponent += 1
+                value //= base
+            if exponent:
+                allowed[base] = exponent
+
+        compulsory = prod(base for base, _ in required)
+        for product in small_divisors(allowed, limit):
+            row = 2 * product - 1
+            if row >= minimum and gcd(row, compulsory) == 1:
+                yield row, None
 
 
 def small_divisors(factors, limit):
@@ -242,9 +351,14 @@ def enumerate_unitary_perfect_numbers(
         forbidden = prod(saturated)
         unavailable = prod(bases) * prod(exponents)
         small_saturated = tuple(base for base in saturated if base <= 13)
+        unpaid = max((base for base in bases if residual.numerator % base == 0), default=0)
+        if 2 * unpaid - 1 <= minimum:
+            unpaid = 0
 
         def bound(lower):
-            return upper_bound(required, budget, lower, small_saturated, unavailable, forbidden)
+            return upper_bound(
+                required, budget, lower, small_saturated, unavailable, forbidden, unpaid
+            )
 
         if bound(minimum) < residual:
             return
@@ -266,7 +380,7 @@ def enumerate_unitary_perfect_numbers(
             return
         maximum = last_possible_row(residual, bound, minimum)
 
-        for row, base in candidate_rows(required, budget, minimum, maximum):
+        for row, base in candidate_rows(required, budget, minimum, maximum, residual.numerator, bases):
             if gcd(row + 1, forbidden) != 1:
                 continue
             cost = dyadic_cost(row)
@@ -321,7 +435,7 @@ def verify_stratified():
         print(f"a={exponent}, {label}: {visited} states, solutions={solutions}", flush=True)
 
 
-def a18_next_rows(prefix):
+def a18_next_rows(prefix, reserve_supplier=False):
     budget = 19 - sum(map(dyadic_cost, prefix))
     residual = Fraction(2**19, 2**18 + 1) / prod(map(abundance, prefix))
 
@@ -332,9 +446,10 @@ def a18_next_rows(prefix):
         required[109] = max(required.get(109, 0), 4)
         saturated = tuple(sorted(base for base in used if value.numerator % base))
         small_saturated = tuple(base for base in saturated if base <= 13)
+        unpaid = max((base for base in used if value.numerator % base == 0), default=0)
         return upper_bound(
             tuple(sorted(required.items())), remaining, minimum, small_saturated,
-            prod(used) * prod(required), prod(saturated),
+            prod(used) * prod(required), prod(saturated), unpaid if reserve_supplier else 0,
         )
 
     used = {certified_factors(row)[0][0] for row in prefix}
@@ -385,11 +500,15 @@ def verify_a18_fifths():
 
 
 def verify_a18_sixths():
-    frontiers = {67: (10501, 211), 73: (4561, 113), 121: (997, 30),
-                 157: (673, 22), 163: (661, 15)}
-    open_sixths = {157: (193, 241, 277), 163: (193,)}
+    frontiers = {67: (10273, 192), 73: (4441, 109), 121: (997, 29),
+                 157: (673, 21), 163: (661, 14)}
+    open_sixths = {
+        121: (157, 193, 211, 241),
+        157: (193, 241, 277),
+        163: (193,),
+    }
     for fifth, expected in frontiers.items():
-        maximum, sixths = a18_next_rows((3, 5, 7, 13, fifth))
+        maximum, sixths = a18_next_rows((3, 5, 7, 13, fifth), reserve_supplier=True)
         assert (maximum, len(sixths)) == expected, (fifth, maximum, sixths)
         print(f"fifth row {fifth}: {len(sixths)} sixth-row candidates below {maximum + 1}", flush=True)
         if fifth not in open_sixths:
@@ -405,7 +524,28 @@ def verify_a18_sixths():
             if solutions:
                 raise AssertionError((fifth, sixth, solutions))
             checked += 1
-        print(f"  excluded {checked}; still open: {open_sixths[fifth]}", flush=True)
+        print(f"  excluded {checked}; not replayed at this stage: {open_sixths[fifth]}", flush=True)
+
+
+def verify_a18_sevenths(fifths):
+    seventh_frontiers = {
+        (157, 193): (1381, 31),
+        (157, 241): (1153, 24),
+        (157, 277): (997, 18),
+        (163, 193): (1237, 22),
+    }
+    for pair, expected in seventh_frontiers.items():
+        if pair[0] not in fifths:
+            continue
+        maximum, sevenths = a18_next_rows((3, 5, 7, 13, *pair), reserve_supplier=True)
+        assert (maximum, len(sevenths)) == expected, (pair, maximum, sevenths)
+        for seventh in sevenths:
+            solutions, _ = enumerate_unitary_perfect_numbers(
+                18, fixed=(3, 5, 7, 13, *pair, seventh), minima={109: 4}, ordered_fixed=True
+            )
+            if solutions:
+                raise AssertionError((pair, seventh, solutions))
+        print(f"prefix ends {pair}: all {len(sevenths)} seventh rows excluded", flush=True)
 
 
 if __name__ == "__main__":
@@ -414,7 +554,14 @@ if __name__ == "__main__":
     parser.add_argument("--stratified", action="store_true", help="check the partial cases at 18, 20 and 22")
     parser.add_argument("--a18-fifths", action="store_true", help="check the remaining exponent-18 prefix")
     parser.add_argument("--a18-sixths", action="store_true", help="count sixth rows for the five remaining prefixes")
+    parser.add_argument(
+        "--a18-sevenths", nargs="+", type=int, choices=(157, 163),
+        help="finish the sixth-row branches for these fifth rows",
+    )
     arguments = parser.parse_args()
+    if arguments.a18_sevenths:
+        verify_a18_sevenths(arguments.a18_sevenths)
+        raise SystemExit
     if arguments.a18_sixths:
         verify_a18_sixths()
         raise SystemExit

@@ -37,14 +37,17 @@ $$
 $$
 remain possible as fifth rows.
 
-The `--a18-sixths` replay applies the same conditional
-bound after each of those rows. It retains 211, 113,
-30, 22 and 15 sixth-row candidates respectively.
-For fifth row 157, exhaustive continuation of 19
-of its 22 candidates leaves $193,241,277$. For
-fifth row 163, exhaustive continuation of 14 of
-its 15 candidates leaves only $193$. The other
-three lists have not been exhausted.
+The `--a18-sixths` replay adds the unpaid-prime
+bound below and retains 192, 109, 29, 21 and 14
+sixth-row candidates respectively. It excludes 25
+of the 29 candidates after fifth row 121, leaving sixth rows
+$157,193,211,241$ in that branch.
+After fifth row 157 the sixth must be $193,241,277$.
+After fifth row 163 the sixth must be $193$.
+The `--a18-sevenths 157 163` replay exhausts
+those four sixth-row branches, closing both fifth
+rows 157 and 163. Only fifth rows 67, 73 and 121
+remain.
 
 The historical baseline is Subbarao's classification
 for $a\le10$ as reported in
@@ -99,6 +102,30 @@ bound. This bound permits some composite rows and
 multiple powers of the same base, which only enlarge
 it.
 
+An unpaid prime is a chosen base that still divides
+the residual numerator. At least one remaining
+successor must be divisible by it. To enforce that
+condition for one prime $p$, the bound reserves a
+row in one of two ways:
+
+- At a compulsory base $q$, require the successor to
+  contain $p$. If the order $o$ of $q\bmod p$ is even,
+  this requires the exponent to be $o/2\bmod o$.
+  Intersect this condition with the saturated-prime
+  conditions. For large $p$ the replay relaxes the
+  test to the necessary exponent parity. Odd order
+  rules out that supplier.
+- At an optional base, reserve one row of the form
+  $2kp-1$. Use the smallest eligible value in each
+  of the two dyadic cost classes, then use the
+  ordinary optional bound for the other slots.
+
+The maximum over the two locations is a valid bound.
+This only requires one occurrence of $p$ even if its
+residual valuation is larger than one. The bound is
+intersected with the unreserved bound because the
+optional estimate can count the reserved row again.
+
 The resulting upper bound is nonincreasing with $L$:
 each compulsory parity class can only lose eligible
 powers, and each optional factor decreases. It tends
@@ -110,6 +137,34 @@ search checks every odd prime power between these
 endpoints, retaining distinct bases and the exact
 cost. If the number of compulsory bases equals the
 remaining budget, only their powers can be next.
+If there is just one spare unit, choosing an optional
+row requires cost one and forbids any new compulsory
+base. Its successor must therefore be $2m$ with $m$
+supported on the required bases and the odd primes
+of the residual numerator. At primes outside the
+required bases its exponent in $m$ is at most the
+residual numerator's valuation. Enumerating these
+products replaces a scan over all odd integers.
+
+There is a separate exponent cap when every
+remaining base is compulsory and every row costs
+one unit. Let $P$ be the union of the compulsory
+bases and the unpaid odd primes. For a compulsory
+base $q$, all odd factors of its successor belong
+to $P\setminus\{q\}$. Define
+$$
+ B_q=\prod_{r\in P\setminus\{q\}}r^{v_r(q^{r-1}-1)} .
+$$
+If $r$ divides $q^e+1$, let
+$d=\operatorname{ord}_r(q)/2$. The quotient $e/d$
+is odd and $r\nmid d$. Lifting the exponent gives
+$v_r(q^e+1)=v_r(q^{r-1}-1)+v_r(e)$, since $2d$ divides
+$r-1$ and the remaining multiplier is coprime to $r$.
+The product of the $r^{v_r(e)}$ factors divides $e$.
+Thus $q^e+1\le 2 B_q e$; as $e\le q^{e/2}$ for odd
+$q\ge3$, every candidate satisfies $q^e<(2B_q)^2$.
+This gives a finite exact exponent list for a
+saturated tail without scanning its row heights.
 All comparisons are rational. Each factorisation
 is checked by recomposition and by SymPy's
 [deterministic primality test below $2^{64}$](https://docs.sympy.org/latest/modules/ntheory.html#sympy.ntheory.primetest.isprime).
