@@ -1,6 +1,7 @@
 """Finite-depth exact audit of a three-chain search with terminal supply."""
 
 import argparse
+from itertools import combinations
 from fractions import Fraction
 from functools import lru_cache
 from math import gcd, prod
@@ -80,7 +81,7 @@ def ceiling_cutoff(abundance, endpoints, last, target):
     return last + 2 * lo, upper(last + 2 * hi)
 
 
-def audit(depth, seed=(), target=Fraction(2), *, retire_fixed=True, reserved=0):
+def audit(depth, seed=(), target=Fraction(2), *, retire_fixed=True, reserved=0, row_rule=None):
     frontier = [(((),) * CHAIN_COUNT, Fraction(1))]
     counts = []
     matches = set()
@@ -117,6 +118,8 @@ def audit(depth, seed=(), target=Fraction(2), *, retire_fixed=True, reserved=0):
                     first = first_successor(end, last + 2)
                     candidates = range(first, maximum + 1, 2 * end)
                 for row in candidates:
+                    if row_rule is not None and not row_rule(row, end, last):
+                        continue
                     row_factors = odd_valuations(row)
                     if len(row_factors) != 1:
                         continue
@@ -143,10 +146,16 @@ def audit(depth, seed=(), target=Fraction(2), *, retire_fixed=True, reserved=0):
     return counts, cap, matches, largest_successor
 
 
-def odd_census():
-    counts, cap, _, _ = audit(None, ((3, 1),), retire_fixed=False)
+def external_three_bound():
+    counts, cap, _, largest = audit(None, ((3, 1),), retire_fixed=False)
     assert counts == [3, 5, 7, 4, 2, 0]
     assert cap == Fraction(160, 81)
+    assert largest == 26
+    return cap, largest
+
+
+def odd_census():
+    cap, _ = external_three_bound()
     limit = cap / (2 - cap)
     solutions = set()
     for a in range(1, (limit.numerator // limit.denominator).bit_length(), 2):
@@ -172,7 +181,78 @@ def audit_two_large_seed_primes():
     limit = cap / (2 - cap)
     assert limit < 2**69
     assert (largest + 1)**2 > limit + 1
-    print(f"Two distinct seed primes cannot both exceed {largest}")
+    print(f"For a >= 69, at most one terminal base exceeds {largest}.")
+    print(f"Two distinct seed primes cannot both exceed {largest}.")
+
+
+def three_profile(power, donors, *, linked=False):
+    mandatory = (power, *donors)
+
+    def supports_profile(row, predecessor, last):
+        if any(last < required < row for required in mandatory):
+            return False
+        if row % 3 == 0:
+            return row == power
+        if linked and (row in donors or predecessor == power):
+            return row in donors and predecessor == power
+        return row % 3 != 2 or row in donors
+
+    return supports_profile
+
+
+def three_supply_reduction():
+    external_cap, largest = external_three_bound()
+    assert external_cap / (2 - external_cap) == 80
+    suppliers = {
+        row: dict(odd_valuations(row + 1))[3]
+        for row in range(5, largest, 6)
+        if len(odd_valuations(row)) == 1
+    }
+    assert suppliers == {5: 1, 11: 1, 17: 2, 23: 1}
+
+    terminal_cap = Fraction(1)
+    for count in range(1, len(suppliers) + 1):
+        for donors in combinations(suppliers, count):
+            power = 3**sum(suppliers[row] for row in donors)
+            rule = three_profile(power, donors)
+            counts, cap, _, _ = audit(12, ((3, 0),), retire_fixed=False, row_rule=rule)
+            assert counts[-1] == 0
+            terminal_cap = max(terminal_cap, cap)
+    assert terminal_cap == Fraction(36372480, 18186259)
+    limit = terminal_cap / (2 - terminal_cap)
+    assert limit < 2**20
+
+    solutions = set()
+    for a in range(1, (limit.numerator // limit.denominator).bit_length()):
+        binary = 2**a
+        seed = odd_valuations(binary + 1)
+        if len(seed) > CHAIN_COUNT:
+            continue
+        target = Fraction(2 * binary, binary + 1)
+        _, _, matches, _ = audit(None, seed, target, retire_fixed=False)
+        solutions.update(binary * prod(rows) for rows in matches)
+    assert solutions == {6, 60, 90, 87360}
+    print(f"Three-chain census through a=19: {sorted(solutions)}")
+
+    chain_seven = max(Fraction(32, 27), Fraction(64, 51), Fraction(128, 99))
+    outside_chains = max(Fraction(35, 27), Fraction(112, 81), chain_seven * Fraction(10, 9))
+    assert outside_chains == Fraction(1280, 891)
+    large_target = Fraction(2**21, 2**20 + 1)
+    assert Fraction(140, 81) < large_target
+    assert Fraction(35, 18) < large_target
+    assert Fraction(4, 3) * outside_chains * Fraction(48, 46) < large_target
+    candidates = [
+        row for row in range(5, 47, 6)
+        if len(odd_valuations(row)) == 1 and dict(odd_valuations(row + 1))[3] == 1
+    ]
+    assert candidates == [5, 11, 23, 29, 41]
+    for donor in (23, 29, 41):
+        rule = three_profile(3, (donor,), linked=True)
+        counts, cap, _, _ = audit(12, retire_fixed=False, row_rule=rule)
+        assert counts[-1] == 0
+        assert cap == (Fraction(576, 289) if donor == 41 else Fraction(1024, 513))
+        assert cap < large_target
+    print("For a >= 20, the simple nonterminal 3 has unique donor 5 or 11.")
 
 
 if __name__ == "__main__":
@@ -181,11 +261,14 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--odd-census", action="store_true")
     mode.add_argument("--two-large-seed-primes", action="store_true")
+    mode.add_argument("--three-supply", action="store_true")
     args = parser.parse_args()
     if args.odd_census:
         odd_census()
     elif args.two_large_seed_primes:
         audit_two_large_seed_primes()
+    elif args.three_supply:
+        three_supply_reduction()
     else:
         counts, _, _, _ = audit(args.depth)
         expected = [3, 10, 17, 31, 84, 554, 3669, 12612, 14160, 14921, 30336]

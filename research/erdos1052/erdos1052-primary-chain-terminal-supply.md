@@ -121,7 +121,7 @@ from this directory to reproduce the bound and classification.
 ## Two large binary suppliers are impossible for three chains
 
 Let $L=22{,}732{,}654{,}077{,}552$. In a three-chain cover, at most
-one prime greater than $L$ divides $2^a+1$.
+one prime greater than $L$ divides $2^a+1$. More generally, if $a\ge69$ then at most one terminal base exceeds $L$. The two reserved slots in the replay do not require a supply from the binary component.
 
 To test the contrary, reserve two terminal slots for the two seed
 prime factors greater than $L$. Prefix rows $y$ with $y+1\le L$
