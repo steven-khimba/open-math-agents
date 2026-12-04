@@ -179,15 +179,20 @@ Both factors are at least \((x+1)/2\), and a prime common to them must be \(\ell
 
 ## One branching row and one unsaturated receiver
 
-Suppose exactly one \(D_i>1\), exactly one \(e_i>u_i\), and the branching row pays directly into that unsaturated row \(p^e\). Then \(\log_2D>z/400\) for \(z\le C Q\) and sufficiently large \(Q\), with no restriction on the phase of the selected edge.
-
+Suppose exactly one \(D_i>1\), exactly one \(e_i>u_i\), and the branching row pays directly into that unsaturated row \(p^e\). This forces an exponential lower bound on the omitted log mass.
 Starting at \(p^e\), telescope \(x_r-1=2(x_{r+1}-1)\) along the saturated edges with \(D_r=1\). The final edge gives
 \[
  p^e-1=2^z(Dp^u-1).
 \]
 There are no self-payments, so \(p^e\) itself has a pure outgoing payment. Its exponent \(e>u\ge1\) is therefore an even power of two by the prime-power successor argument above. Since \(p\equiv1\bmod4\), the odd integer \((p+1)/2\) divides \(p^e-1\). It follows that \((p+1)/2\) divides \(D-1\) when \(u\) is even and \(D+1\) when \(u\) is odd. As \(D>1\), this gives \(p\le2D+1\).
 
-The sole possible drop is now at most \(B+2+\log_2 e\). If \(B\le z/400\), then \(z\ge400\log_2(Q+1)\) and (4) gives \(e<3z/T\). Thus \(B+P\le z/200+O(\log z)<z/100\) for large \(Q\), contrary to (11).
+The endpoint relation also gives \(p^u\mid 2^z-1\). Put \(v=v_2(p^u-1)\) and \(t=v_2(Q)\). Since \(p^u\ge2^v+1\), one has \(z>v\), and the quotient \((2^z-1)/p^u\) is \(-1\bmod 2^v\). Thus \(2^z-1\ge(2^v+1)(2^v-1)\) and \(z\ge2v\). The only possible positive drop is at most \(v-t\le z/2-t\). Taking valuations in the endpoint relation therefore gives \(v_2(e)\ge z/2+t\).
+
+The external-supply calculation below gives \(d=e-u>u\), so \(d>e/2\). Since \(d\log_2p<z+B\), this proves
+\[
+B>2^{z/2+t-1}\log_2(2Q+1)-z .
+\]
+This eliminates a nearly pure dominant cycle in the aligned single-branch case.
 
 ## External supply into a mixed cycle
 

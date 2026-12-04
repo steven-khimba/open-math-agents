@@ -31,7 +31,9 @@ The [binary-weight transfer bound](erdos1052-odd-index-binary-weight.md) handles
 The [normalised odd-index budget](erdos1052-odd-index-normalised-budget.md) uses the Subspace Theorem to force descent or an exact affine return below a nearly quadratic transfer budget at fixed odd prime-power index.
 The [affine-return bridge](erdos1052-affine-return-bridge.md) isolates the unique crossing row and gives a descent or a short list of first repeated recipients for the returning prime.
 The [quadratic repayment bound](erdos1052-indirect-repayment-quadratic.md) extends the direct-child estimate to one selected return along each of arbitrarily long disjoint simple paths.
+The [resultant bound for shared roots](erdos1052-same-root-repayment.md) permits several selected returns through the same simple root, and charges their common valuation scales even when the number of returns grows.
 The [Pratt-closure multiplicity bound](erdos1052-pratt-transfer-multiplicity.md) separates the radical of the actual transfer from its repeated-prime multiplicity, with an exact factor for the omitted successors.
+The [Pratt replenishment bound](erdos1052-pratt-replenishment.md) charges virtual overlap with the actual binary forest to outstanding repeated valuations. It also bounds the total cost of high-order residual branches that do not replenish repeated bases.
 
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 
