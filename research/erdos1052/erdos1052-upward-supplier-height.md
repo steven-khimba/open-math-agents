@@ -1406,6 +1406,43 @@ rational upper bound must reach $2(p-1)/p$, the required
 odd abundance. This excludes the last fourteen pairs
 for $p=257$ after the valuation and budget checks.
 
+At $p=65537$, the [mixed replay](erdos1052-fermat-cube-mixed-65537.py)
+excludes every pair consisting of a prime and a square,
+in either order. To avoid a full scan for prime suppliers,
+use that the largest seed-successor odd primary is less
+than $p$. Each individual donor's output after removing
+its payment of $p$ has odd part at most $(y+1)/(2p)$.
+Thus any largest nonseed upper row needs payments from
+both donors. With the square fixed, every possible base
+of that upper row divides the square's successor.
+The minimum needed additional prime power then gives
+a progression for the prime donor. If no upper row
+exists, the largest supplier is the square and the
+prime donor must supply its base. This gives another
+progression and makes generation exhaustive.
+
+The replay checks 153 pairs after primality and valuation
+tests. For the 96 that pass the basic checks, follow the
+prime donor's full payment backwards. An unknown
+parent of a prime row $q$ must have the form $mq-1$
+with $m$ even and be at most $y$, since all rows above
+$y$ have already been reconstructed. Require each
+candidate parent to be a prime power and check the
+known valuations and minimum dyadic cost. If the
+parent is prime and still needs a payment, repeat with
+that larger prime. The search stops permissively at
+a proper power or a known payment and still rejects
+every remaining pair. At $p=65537$, any supplier to
+the cube must be prime or square. Indeed the subgroup
+reduction gives $Q\ge p/2$ and $Q^F<p^3$, hence
+$F\le3$ since $p>16$. This implies $F=f$ because
+a nontrivial reduction would give $F\ge a=16$.
+The possibility $f=3$ would imply $q\equiv-1\pmod p$
+because cubing is invertible modulo $p$ on units.
+Then the odd base $q$ is at least $2p-1$, too large.
+Thus only the case of two prime suppliers at $p=65537$
+remains in this finite cube analysis.
+
 ### A prime final supplier forces a longer downward return
 
 Suppose the largest odd row is $p^3$, with prime

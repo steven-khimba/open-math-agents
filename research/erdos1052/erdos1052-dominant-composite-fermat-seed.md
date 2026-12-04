@@ -263,3 +263,30 @@ excludes $e=2$ as well.
 Thus when the dominant prime of $F_8$ is the base
 of the largest odd row at overlap one, its exponent
 must be one.
+
+## Exact replay for the fifth through seventh Fermat numbers
+
+The [F5–F7 replay](erdos1052-composite-fermat-f5-f7-replay.gp)
+gives the same conclusion for each larger prime factor
+$p$ of $F_5,F_6,F_7$, using
+[the known factorisations](https://www.fermatsearch.org/factors/faclist.php).
+The size cuts give $n\le52,97,239$, respectively.
+For a repeated donor the only reduced lift in each
+replay is again $n=1$, $m'=2$, $Q=p-2^{a/2}$.
+The three values are composite, divisible by
+$3,5,5$ respectively.
+
+For a prime donor $x=2jp-1$, the replay verifies a
+descending chain starting from $p^2$ of respective
+lengths two, three and one, counting rows below $p^2$.
+It checks each exact successor factorisation and that
+the total fixed valuation at every chain base is one.
+All chain bases exceed the allowed bound on $j$ and
+therefore cannot receive from the donor's remaining
+output. All off-chain odd primaries in the combined
+ledger, including the binary cofactor, are below
+$2p-1$. Even multiplied by $j$ they remain below
+$x$. The reconstruction therefore takes just the
+prefix of the chain above $x$, and none of those
+rows can supply $x$: no chain base is $-1\bmod p$
+and every off-chain prime is less than $x$.

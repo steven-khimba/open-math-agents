@@ -88,7 +88,14 @@ def could_force_upper_row(smaller, larger, seed_output, prime):
     return any(base**exponent > larger[0] for base, exponent in ledger.items())
 
 
-def replay_pair(prime, smaller, larger, seed_output, budget):
+def replay_pair(
+    prime,
+    smaller,
+    larger,
+    seed_output,
+    budget,
+    check_lower_closure=True,
+):
     """Return a rejection reason and certificate data for a supplier pair."""
     available = seed_output + smaller[4] + larger[4]
     if available.get(prime) != 2:
@@ -148,7 +155,7 @@ def replay_pair(prime, smaller, larger, seed_output, budget):
 
     fixed_cost = seed_cost + smaller[3] + larger[3]
     fixed_cost += sum(dyadic_cost(row) for row, _, _ in forced_upper)
-    if not lower_closure_exists(
+    if check_lower_closure and not lower_closure_exists(
         prime,
         smaller,
         larger,
@@ -177,7 +184,13 @@ def lower_closure_exists(
     fixed_cost,
     budget,
 ):
-    """Search the remaining at-most-`budget` rows below the larger donor."""
+    """Search the remaining at-most-`budget` rows below the larger donor.
+
+    Every row belongs to this closure. Otherwise the complement of the rows
+    reachable from the binary-seeded prime has no incoming odd supply. Its
+    exact integer cut abundance would then be at least two, while the full odd
+    abundance is strictly below two.
+    """
     fixed_exponents = {smaller[1]: smaller[2], larger[1]: larger[2]}
     forbidden_receivers = {prime, *(base for _, base, _ in forced_upper)}
     row_limit = larger[0]
