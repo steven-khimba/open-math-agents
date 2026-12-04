@@ -346,20 +346,26 @@ $2^{42}(a+1)$.
 
 If $|T|\le B$, the tail condition above can use a
 cutoff independent of $a$. In (1) choose
-$s=1-1/\log(6B)$ for $B\ge2$. For primes $q\le B^2$,
-$q^{-s}\le e^2/q$, while the sum of $q^{-s}$ on the
-at most $B$ larger primes is bounded by an absolute
-constant. For the smaller primes use the Euler product
-$\sum_{q\le B^2}1/q\le e\log\zeta(1+1/\log(B^2))$
-and the integral bound $\zeta(1+u)\le1+1/u$ for $u>0$.
-This gives
-$$
- \log P_s(T)\ll 1+\log\log(6B).
-$$
+$s=1-1/\log(6B)$ for $B\ge2$. The [Lean-checked Erdős 1141 Mertens estimates](https://github.com/lefttosolve2/open-math-agents/blob/157b3caab1877c2245356d2baaece2ce56d5e850/proofs/Erdos1141.erdos_1141.variants.mertens_third.lean)
+give an inverse Euler product of at most $3\log(B^2)$
+at $s=1$, and $\sum_{q\le t}(\log q)/q\le\log t+O(1)$.
+The finitely many $t<64$ can be absorbed in the constant.
+For $q\le B^2$ put $\beta=1-s$ and compare the logs of
+the Euler factors at $s$ and 1. Their difference is at
+most a constant times
+$q^{-1}(e^{\beta\log q}-1)\le e^2\beta(\log q)/q$.
+The sum of these differences is bounded absolutely,
+since $\beta=1/\log(6B)$. The at most $B$ larger primes
+have $\sum q^{-s}\le B(B^2)^{-s}=O(1)$, so their Euler
+factors also contribute only an absolute constant.
+Consequently $P_s(T)=O(\log(6B))$, with logarithmic exponent one. The estimates from
+Erdős 1141 are Lean-checked. The adaptation to varying
+$s$ here is a written argument.
+
 The prefactor in $K_s$ is bounded since $s$ stays
 bounded away from zero. Therefore a cutoff
 $$
- X_B=\exp\!ig(C\log(6B)(1+\log\log(6B))\big)
+ X_B=\exp\!\big(\log(6B)(\log\log(6B)+C)\big)
 $$
 with an absolute constant $C$ sufficiently large makes
 $2(X_B+1)^{s-1}K_s(T)\le2^{-41}$. Use $B=2$
