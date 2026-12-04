@@ -681,3 +681,159 @@ right side is below \(6p\), so both are one. But
 then \(q^e=2p-1\), which is divisible by 3 since
 \(p\) is a Fermat prime with even binary exponent.
 This contradicts \(q\) being high.
+
+Under the small-budget hypothesis \(2^b\le M^2/(4K_0)\),
+where \(K_0\ge1\) is the harmonic-bound parameter, a small
+terminal component containing the bridge cannot consist
+entirely of repeated rows. Its exact abundance gives
+\[
+A(K)-1=\frac{2^z-1}{2^{b+z}+1}>
+\frac{2^{-b}}3\ge\frac{4K_0}{3M^2},
+\]
+whereas repeated high rows have log abundance less than
+\(7/(16M^2)\), hence \(A(K)-1<1/(2M^2)\). Also \(J\)
+must be prime whenever \(2^z\le16K_0\), since then
+\(J\le4M^2+1<(2M+1)^2\). In particular the size-three
+case always has prime input. Its required three repeats
+contradict the required simple row, excluding \(z=3\)
+entirely in this budget.
+
+## Fixed external support forces seed recycling or a large return
+
+Fix a finite set \(Q\) of odd primes and constants
+\(\delta>0\) and \(C>0\). Suppose all direct seed
+payments to nonseed rows go to \(Q\), \(M=2^{v_2(a)}
+\ge a^\delta\), and the return product \(W\le a^C\).
+As \(a\to\infty\), there must be at least
+\[
+(1-o(1))\log_2\log a
+\]
+distinct seed rows with no direct nonseed receiver.
+The argument allows arbitrary payments between seed rows.
+
+For a seed row \(x\) that does export, its external
+odd product \(U>1\) is \(Q\)-smooth. The entire odd
+successor and the seed factors are 1 modulo \(2M\), so
+\(U\equiv1\bmod2M\). For fixed \(Q\),
+[Yu's valuation bound](https://matwbn.icm.edu.pl/ksiazki/aa/aa89/aa8944.pdf#page=2)
+gives \(v_2(U-1)\ll_Q\log(2+\max_{q\in Q} v_q(U))\).
+Indeed the arguments are fixed odd rational primes and
+the valuation is finite as \(U>1\). Since \(U\le(x+1)/2\),
+it follows that \(\log x\gg_Q \exp(c_Q v_2(a))\), hence
+\(\log x\gg_Q a^\eta\) for some \(\eta>0\) depending on
+\(Q,\delta\).
+
+Order the full seed rows by size \(x_1<\cdots<x_r\)
+and use \(P_j=\prod_{i\le j}(1+1/x_i)\). If \(O\)
+is their aggregate external odd product, the exact
+seed cut gives the positive form
+\[
+\Lambda_j=\frac{2^{r-a}O}{W P_j}-1
+=(1+2^{-a})\prod_{i>j}(1+1/x_i)-1.
+\]
+It is \(O(2^{-a}+a/x_{j+1})\) when the tail is
+nonempty, and equals \(2^{-a}\) otherwise. Apply
+[Matveev's real multiplicative bound](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf#page=21)
+with arguments 2, the primes in \(Q\), \(W\) if nontrivial,
+and the \(j\) rational ratios in \(P_j\). The coefficients
+are \(O(a+\log W)=O_C(a)\), and a ratio at \(x_i\) has
+height \(\log(x_i+1)\). Taking logarithms of the resulting
+bound gives, for a constant \(A\) depending on \(Q,C\),
+\[
+\min(a,\log x_{j+1})
+\le \log(Aa)+
+    A^{j+1}(\log(2a))^2\prod_{i\le j}\log(x_i+1),
+\]
+with \(a\) replacing the left side if there is no tail.
+Here the dimension factor is exponential in \(j\), with
+its polynomial part absorbed in \(A^{j+1}\).
+
+For any fixed \(\varepsilon>0\), take
+\(k=\lfloor(1-\varepsilon)\log_2\log a\rfloor\).
+Induction gives \(\log(x_i+1)\le(\log(2a))^{D\,2^{i-1}}\)
+for \(i\le k\), with \(D\) sufficiently large depending on
+\(Q,C\). At step \(j\) the exponent from the earlier
+ratios is \(D(2^j-1)\), and the remaining factors and
+additive term fit inside the unused power \(D\) since
+\(j=O(\log\log a)\). The right-hand side throughout is
+\(a^{o(1)}\). An empty tail before \(k\) is impossible by
+the same bound, and these first \(k\) rows are too small
+to export by Yu's bound. Letting \(\varepsilon\) decrease
+establishes the claimed count.
+
+In particular if all seed rows are simple, there is no
+internal seed payment and every seed row exports. Thus
+fixed \(Q\) is impossible in this dyadic regime, even
+without using that simple seeds also have \(W=1\).
+
+## Many distinct large nonseed primes in the low-budget regime
+
+In the small-budget dyadic regime, the high bases all
+have dyadic cost one. There are exactly \(a-b=a-O(\log a)\)
+such bases, with \(o(a)\) seeds. For each fixed \(c\in(0,1/2)\)
+put \(X=c\,aM\log a\). The [Brun–Titchmarsh bound of Montgomery–Vaughan](https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf)
+in the class 1 modulo \(2M\) gives
+\[
+\pi(X;2M,1)\le \frac{2X}{M\log(X/(2M))}
+=(2c+o(1))a.
+\]
+Thus at least \((1-2c-o(1))a\) distinct nonseed primes
+exceed \(c\,aM\log a\). This complements the board's
+unrestricted order-\(a\log a\) maximum-base estimate,
+with an extra factor \(M\) and a count of large bases
+under the dyadic budget.
+
+## An unrestricted tradeoff between width and largest nonseed base
+
+For an arbitrary set \(T\) of \(k>0\) odd rows with
+prime bases at most \(P\), write \(C(T)\) for its total
+dyadic cost. A row of cost at least \(j\) has base
+\(-1\bmod2^j\): even exponents cost one and for odd
+exponents the cost is \(v_2(p+1)\). Hence
+\[
+C(T)\le\sum_{j\ge1}\min\bigl(k,\lfloor(P+1)/2^j\rfloor\bigr)
+\le k\left(2+\log_2((P+1)/k)\right).
+\]
+The cost is also bounded by
+\[
+C(T)\le Jk+O(2^{-J}X/\log X)+O(\sqrt X)
+\quad(P\le X)
+\]
+for each integer \(1\le J\le\frac12\log_2 X\) and
+large \(X\). Count the first \(J\) levels by \(k\)
+each. For \(J<j\le\frac12\log_2 X\) use the
+[Brun–Titchmarsh bound](https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf)
+in the class \(-1\bmod2^j\), which is at most
+\(8X/(2^j\log X)\). Count the remaining levels by
+\(\lfloor(X+1)/2^j\rfloor\) and sum geometrically.
+
+For fixed \(\beta,\rho>0\), if \(P\le\beta a\log a\)
+and \(C(T)\ge\rho a\), choose \(X=\beta a\log a\)
+and then choose a sufficiently large fixed \(J\).
+The error terms together are below \(\rho a/2\),
+so \(k=\Omega_{\beta,\rho}(a)\).
+In particular all seed rows together cost \(o(a)\):
+each costs at most two and \(r!\le2^a+1\).
+For the cost bound, the order of 2 at a seed prime
+is even. At a prime 7 modulo 8, quadratic reciprocity
+makes 2 a square and every square has odd order.
+Thus no seed base is 7 modulo 8, and
+nonseed rows have total cost \(a-o(a)\). Along any
+sequence with \(o(a)\) nonseed bases their maximum
+must be \(\omega(a\log a)\). This holds for either
+parity of \(a\), with no assumption on return
+payments or multiplicities.
+
+## Fixed low receiving support requires a large payment budget
+
+In the dyadic cut, the outgoing product \(D\) from
+high to low is nontrivial and is 1 modulo \(M=2^t\).
+If its prime support is a fixed finite set \(Q\),
+[Yu's bound](https://matwbn.icm.edu.pl/ksiazki/aa/aa89/aa8944.pdf#page=2)
+therefore gives \(t\ll_Q\log(2+\log D)\). When
+\(M\ge4(1+\log(a+1))\), the cut
+\(D=2^bI(1+\epsilon)\), \(\epsilon<1\), implies
+\(b+\log_2 I+2\ge\exp(c_Q t)\) for some \(c_Q>0\).
+This rules out a fixed receiving support throughout
+the logarithmic-budget range, including when there
+are return payments.
