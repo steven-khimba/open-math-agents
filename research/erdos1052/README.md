@@ -60,6 +60,8 @@ The [perfect-power input cuts](erdos1052-perfect-power-input-cuts.md) constrain 
 
 The [receiver phase budgets](erdos1052-receiver-phase-budgets.md) allow different phases at each receiving base. For a squarefree binary recipient with phase divisor proportional to the binary exponent, almost all required unaligned supply must come from large valuations, mixed outputs or further repeated charges downstream. The same argument gives capacity and spacing inequalities for varying support.
 
+The [effective chain abundance gap](erdos1052-effective-chain-abundance-gap.md) bounds the binary exponent at any fixed transfer when deleting a bounded number of simple rows leaves a single divisibility chain. The same gap excludes bounded chain exceptions near a dyadic transfer ceiling even for unbounded transfer.
+
 The [uniform forest tail](erdos1052-squarefree-binary-uniform-tail.md) bounds log abundance above $T$ by $O(1/\log T)$ when transfer is squarefree or has bounded prime multiplicities. At squarefree transfer near a power-of-two ceiling, this forces an absolutely bounded receiving base with a growing exponent. Bounded receiving demands give a uniform positive relative gap from the ceiling.
 
 On two fixed prime paths, [inverse binary digits](erdos1052-exact-roots-inverse-digits.md) force the step count of each path between large exact seed matches to tend to infinity. The argument applies to every fixed odd seed factor above one and gives explicit finite thresholds for particular factors.
