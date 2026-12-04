@@ -874,3 +874,209 @@ and $w\le1$, a Fermat seed with sufficiently large
 $a$ can occur only when two or more split bases
 lie outside its upward chain. All constants here
 are effective for a specified $M$.
+
+## The cut between the two squares is impossible
+
+Suppose $a\ge16$, $p=2^a+1$ is prime, and the two
+largest rows on the upward chain are
+$p^2$ and $x=q^2$, where $q=p-2^{a/2}$. Assume
+$w\le1$ as before. This configuration is impossible,
+even with no bound on the number of split bases.
+
+Put $r=2^{a/2}$ and $P=(r^2-2r+2)/2$, so
+$p=r^2+1$, $q=p-r$ and $x+1=2pP$. Let $J$ be all
+rows strictly above $x$ and $h=|J|$. It contains
+$p^2$ and $h\le a+1$. The odd input to $J$ is
+$p^2D$ for some $D\mid P$: the binary row supplies
+one copy of $p$, and $x$ supplies the other copy
+and possibly factors of $P$. No smaller row can
+send a payment strictly above $x$, since it
+would overlap the upward payment from $x$ to
+$p^2$. The full row $x$ has an odd supplier above
+it, so the odd output from $J$ is divisible by $q$.
+
+Write the cut abundance as $K/(p^2D)$, where
+$K=2^C O$, $C\ge h$ is the dyadic cost and $O$
+is the odd output. Put $D'=P/D$ and write
+$$
+ K=p^2D+hD+E.
+$$
+This defines a nonnegative integer $E$: each row
+in $J$ is at most $p^2$, so their product of
+abundances is at least $1+h/p^2$. The interval
+$[x,p^2]$ also gives
+$$
+ \begin{aligned}
+ E D'
+ &=p^2 P\left(\prod_{z\in J}(1+1/z)-1-h/p^2\right)\\
+ &\le hP\left(\frac{p^2}{x}(1+1/x)^{h-1}-1\right)
+ <3hr.
+ \end{aligned}
+$$
+Indeed $p^2/x\le1+3/r$, $h/x\le1/r$, and
+$(1+1/x)^{h-1}\le1+2/r$. Their product is
+at most $1+6/r$ for $r\ge6$, and $P<r^2/2$.
+The inequalities hold here since $a\ge16$ gives
+$r-1>7(a+1)$.
+
+Because $q\mid K$, reduce
+$2D'K=2P(p^2+h)+2ED'$ modulo $q$. Using
+$r^2\equiv r-1$, $p\equiv r$, and
+$2P\equiv1-r\pmod q$ gives
+$$
+ 2ED'\equiv(h-1)r-h\pmod q.
+$$
+The bound $ED'<3hr$ and $r-1>7h$ make this
+an exact equality: the absolute difference is
+less than $7hr<q$. Substitution gives
+$$
+ 2D'K
+ =q\left(r^4-r^3+2r^2-r+h+2\right).
+$$
+But $D'$ and $q$ are odd, and $r$ is a power of
+two greater than $h+2$. Taking binary valuations
+therefore gives $C+1=v_2(h+2)<h+1$, contradicting
+$C\ge h$. This excludes the two squares.
+
+### An effective lower bound on chain length
+
+The lifting bound (5) holds explicitly for $M\ge2$
+if
+$$
+ a\ge 8M^3\bigl(2+\lceil\log_2(8M^2)\rceil\bigr).
+$$
+To check the constants, choose the least $k$ with
+$2^k\ge2M$. Then $f<8M^2$ and $n<M$. For
+$m=2^s\mid f$ the power of two in the denominator
+of coefficient $i$ in the lift is at most
+$si+v_2(i!)\le(s+1)i$. The displayed lower bound
+on $a$ ensures $a/m\ge M(s+2)$, so $R^j$ clears
+these denominators with a factor of two to spare.
+Each coefficient is at most 1, since $j/m<1$.
+Thus $U_j\le (p^n-1)/R<p^n/2$. This gives the
+odd-root bound used in (5), and the same threshold
+ensures $p>2^f$, as needed in the final exponent
+comparison.
+
+A chain of $l$ upward steps into any repeated prime
+Fermat seed at $w\le1$ bounds its last supplier by
+$p^{2l}$. Apply (5) with $M=2l$ and use the square
+exclusion. Any such solution with $a\ge16$ must
+therefore satisfy
+$$
+ a<64l^3\bigl(2+\lceil\log_2(32l^2)\rceil\bigr).
+$$
+In particular $l\gg(a/\log(a+1))^{1/3}$, since
+$l\le a+1$. Each edge ends at a distinct split
+row. Thus the same lower bound applies to the
+number of split primes. The [bounded-exponent finiteness
+theorem](https://lefttosolve.com/p/Erdos1052.erdos_1052.R3.H1)
+then gives finiteness in every bounded-split branch
+under these hypotheses.
+
+## The cut between the two squares is impossible
+
+Suppose $a\ge16$ is a power of two, $p=2^a+1$ is a
+prime Fermat seed, and $w\le1$. Then the two-square
+configuration above is impossible, irrespective of
+the count of split bases. In particular with any
+fixed bound on the number of split bases, sufficiently
+large prime Fermat seeds cannot be repeated at
+overlap one.
+
+Put $r=2^{a/2}$, $q=p-r$, $x=q^2$ and let $J$ be the
+rows strictly above $x$. Its largest row is $p^2$.
+The only odd supplier from below this cut is $x$:
+any different supplier below $x$ to a row in $J$
+would overlap the payment $x\to p^2$. The successor
+of $x$ is
+$$
+ x+1=2pP,\qquad P=(r^2-2r+2)/2.
+$$
+The input to $J$ is therefore $p^2D$ for some $D\mid P$:
+one copy of $p$ comes from the binary seed, one from
+$x$, and $D$ represents the other input from $x$.
+Write $D'=P/D$. Both $D$ and $D'$ are odd.
+
+Let $h=|J|$ and let $C$ be its dyadic cost. Write
+$K=2^C O$, where $O$ is the product of its outgoing
+odd payments. Since $x$ is split and can have only
+one supplier below it, $q$ divides $O$. The exact
+cut abundance is $A_J=K/(p^2D)$. Put
+$$
+ K=p^2D+hD+E .
+$$
+Here $E\ge0$, since every row in $J$ is at most $p^2$.
+In fact
+$$
+ ED'=p^2P(A_J-1-h/p^2)<3hr .
+ \tag{6}
+$$
+For this estimate, $h\le a+1$, $r-1>7h$, and each
+row is between $x$ and $p^2$. We have
+$p^2/x\le(1-1/r)^{-2}\le1+3/r$ and
+$(1+1/x)^{h-1}\le1+2/r$, using $h/x\le1/r$.
+Consequently
+$$
+ p^2(A_J-1)\le h(p^2/x)(1+1/x)^{h-1}
+ \le h(1+6/r).
+$$
+Multiplying the error by $P<r^2/2$ proves (6).
+The size comparisons hold starting at $a=16$ and
+persist since $r=2^{a/2}$.
+
+As $q\mid K$, multiply the expression for $K$ by
+$2D'$ and reduce modulo $q=r^2-r+1$. The congruences
+$2P\equiv1-r$ and $p^2\equiv r-1$ yield
+$$
+ 2ED'\equiv(h-1)r-h\pmod q .
+$$
+Both sides are within a total distance less than
+$7hr<q$ by (6). Thus this is equality over the
+integers. Substituting it back gives the exact
+factorisation
+$$
+ 2D'K=(2P)(p^2+h)+(h-1)r-h
+     =q\bigl(h+r^4-r^3+2r^2-r+2\bigr).
+$$
+The bracket is $h+2$ modulo the power of two $r$.
+Since $h+2<r$, its dyadic valuation is $v_2(h+2)$.
+On the left the valuation is $C+1\ge h+1$, which
+is impossible since $2^{h+1}>h+2$.
+
+### An effective lower bound on chain length
+
+The lifting argument for (5) already works whenever
+$M\ge2$ and
+$$
+ a\ge 8M^3\bigl(2+\lceil\log_2(8M^2)\rceil\bigr).
+ \tag{7}
+$$
+Indeed, choosing the least $k$ with $2^k\ge 2M$ gives
+$f\le 2^{k+1}M<8M^2$, and $n<M$. For $m=2^s$ as in
+the lift, the coefficient of index $i$ has a
+denominator dividing $2^{i(s+1)}$. This follows
+from the odd-prime cancellation and
+$v_2(i!)\le i$. Inequality (7) gives enough powers
+of two in $R=2^{a/m}$ to make every $U_j$ even and
+also gives $p>2^f$. Each coefficient in the lift is
+at most 1, since $0<j/m<1$. Thus
+$$
+ U_j\le R^{m-1}\frac{p^n-1}{p-1}
+       =\frac{p^n-1}{R}\le p^n/2.
+$$
+These are the bounds used in (5), with no asymptotic
+constant left to choose.
+
+If the upward chain into a repeated prime Fermat
+seed at overlap one has $l$ edges, then (5) applies
+with $M=2l$ once (7) holds. The resulting two
+squares have just been excluded. Hence every such
+solution with $a\ge16$ must satisfy
+$$
+ a<64l^3\bigl(2+\lceil\log_2(32l^2)\rceil\bigr).
+$$
+In particular its number of successive upward
+steps, and therefore its number of distinct split
+bases, is $\gg (a/\log(a+1))^{1/3}$ with an absolute
+implied constant, since $l\le a+1$.
