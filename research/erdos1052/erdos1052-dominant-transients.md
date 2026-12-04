@@ -172,3 +172,20 @@ Every such output is omitted in the selected internal graph, so \(D_{\mathrm{out
 ## Partial selection in a high block
 
 The same bound applies to any block of high rows, with \(J_0\) the actual input from outside the block, whether from binary or odd rows. At a row with no retained internal edge, set \(D_v=(x_v+1)/2\), so all its output is omitted. The retained graph can now end at sinks as well as cycles. A sink has \(x_v=2D_v-1\), so its base is already controlled by \(B+1\). Each acyclic component has an indegree-zero vertex with input from \(J_0\) or an omitted payment, so there are at most \(s\) such sinks. Mark them as endpoints. The reverse-tree argument and the merge and spine estimates are unchanged, with the sink height replacing the cycle entrance estimate at a terminal spine. There are still \(O(s)\) spines and each spine consumes no more than the total number of rows with omitted payment in the block. The bound also applies if some sinks are deliberately created by omitting every outgoing payment at those rows.
+
+## Separating genuine input from omitted payments
+
+Let \(s_0=\omega(J_0)\), and let \(C\) be the forward closure under the selected edges of the vertices receiving genuine outside input. Here genuine input means input from outside the block, before distinguishing selected edges from omitted payments within the block. The complement \(S=K\setminus C\) receives no genuine input and no selected edge from \(C\). Hence its total input from \(C\) has at most \(B\) bits. Cancelling its internal payments gives
+\[
+ |S|+\log_2 D_{S\to C\ \text{or outside the block}}<B+1
+\]
+when \(S\ne\varnothing\), since its abundance is less than two. In particular every payment from \(S\) into \(C\), including selected ones, lands at a base of bit height at most \(B+1\).
+
+Now process \(C\), treating receipts from \(S\) as extra known-base marks. Every vertex of \(C\) is on one of at most \(s_0\) genuine forward paths. An unknown transient merge can occur only where two such paths meet, and after they meet they share the rest of their trajectory. There are at most \(s_0\) such merges. Similarly at most \(s_0\) cycle entrances can have unknown bases, since an unknown entrance must get its extra selected receipt from one of the genuine transient paths. If a cycle has no known entrance, its initial logarithmic form therefore uses at most \(s_0+2\) logarithms. Known marks may be numerous, but their bit heights are bounded by \(\max(2,B+1,H_0)\) and encountering them only resets the height estimate. In particular the proof of (8) holds with \(s_0\) in place of \(s\) and this adjusted initial height.
+
+There are at most \(O(s_0+B/\log_2 Q+1)\) spines in \(C\). Indeed, each extra mark either receives an omitted high payment, receives a high payment from \(S\), or is among the genuine merges and cycle entrances counted above. The total log mass of those payments from \(S\) is less than \(B+1\). Peeling a spine still uses at most \(r+1\) steps. Adding the size of \(S\) gives the refined estimate
+\[
+ \log(|K|+2)\ll (r+1)(s_0+1)
+ \big[\log(2+B)+\log(2+H_0)+\log\log(N+2)+\log(s_0+2)\big].
+\]
+The bound is useful when omitted payments support many marked rows but the genuine input uses few bases. In particular, if \(Q\asymp a\), the genuine input has bounded support and its bases have polylogarithmic bit heights, then \(B=o((\log a)^2/\log\log a)\) forces the entire high block to have \(a^{o(1)}\) rows.
