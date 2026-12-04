@@ -59,3 +59,24 @@ For few selected sites, the [ranked return bound](erdos1052-return-forest-congru
 ## Exact local replay
 
 Take \(p=3\), \(e=7\), and the root \(547\mid3^7+1\). The path satisfies \(548=4\cdot137\), \(138=2\cdot3\cdot23\) and \(24=8\cdot3\). It returns two selected units through the same root. At scale \(g=1\) the resulting polynomial is \(F(Y)=64Y^2-8Y-5\), with \(F(3)=547\). The resultants with \(Y^7+1\) and \(Y^8+3\) are \(4400690941651\) and \(2533465598064097\), respectively. Both are nonzero and exactly divisible by 547. This is a local supplier tree, with no assertion that these rows extend to a unitary perfect number.
+
+## If the scale divides the donor exponent
+
+Using each resultant separately gives the sharper local inequality
+\[
+ H'_i<
+ \min\left\{(k_i-1)(\log_p A_i+R_i)+D_i s_i,\;
+               k_i(\log_p A_i+R_i)+D_i(g_i-s_i)\right\}
+ +(D_i+1)\log_p2.
+\]
+Indeed the two product bounds use \((A'_i)^{k_i}2^{D_i}p^{D_i s_i}\) and \((A'_i)^{k_i+1}2^{D_i}p^{D_i(g_i-s_i)}\), respectively. If the selected valuations and donor exponent are all divisible by the corresponding scales, this gives
+\[
+ b-w>\frac{\sum_i g_i H_i}{e}-2\log_p2.
+\]
+This covers dyadically clustered returns into a row whose exponent is a power of two.
+
+## A limitation of choosing scales from valuations alone
+
+Comparable large valuations need not admit a common scale with a small remainder. Take \(m=\lceil 3\log L/\log\log L\rceil\) independent integers in \([L,2L)\), for a large integer \(L\). For any integer \(4m\le g\le2L\), the probability of a particular residue at one site is at most \(1/g+1/L\le3/g\). The number of vectors of nonnegative residues with total at most \(g/2\) is at most \(\binom{\lfloor g/2\rfloor+m}{m}\le(3g/4)^m/m!\). The probability of such a low total at some scale in this range is therefore at most \(2L(9/4)^m/m!\), which tends to zero by Stirling's formula. Scales above \(2L\) have degree zero.
+
+These profiles are an obstruction to the scale-selection argument. They impose no prime or supplier-tree relations. A bound for those valuation profiles must exploit additional arithmetic of the rows.
