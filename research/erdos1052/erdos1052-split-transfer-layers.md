@@ -329,40 +329,11 @@ $33075=3^3 5^2 7^2$ divides the primitive index $h$.
 A pure negative singleton likewise has an index divisible
 by 33075.
 
-A three-vertex component with different edge labels has
-both labels to exponent one in $m$. Otherwise the same
-primitive index would have another imprimitive edge and
-the component would be larger. Its three indices have the
-same reduced part $b=d/\operatorname{rad}(d)$. Reduce to
-their squarefree indices at base $Z=X^b$. If the signed
-sum is $-1$, the
-first nonzero coefficient after $-\log(1+1/Z)$ in the log
-expansion is positive. For a star, each prime in the common
-root or among the two labels has coefficient $+1$. For a
-path, the first edge label cancels and the last edge label
-and each prime in the common root have coefficient $+1$.
-No smaller composite term can survive, since it would need
-a prime with a smaller nonzero coefficient or two distinct
-labels with zero coefficients. The later terms are bounded
-by a geometric series with coefficients of magnitude at
-most three. Hence the error $E'$ after the first term obeys
-$$
- 0<E'\le 3/(Z^3(1-Z^{-2}))
-$$
-for large $k$. The pure abundance satisfies
-$\log A=\log(1+1/Z)-E'$, so all its rows exceed $Z$.
-Also $1-1/Z<Z\log A<1$ by the error bound. These
-are the abundance-window hypotheses used in the residue
-replay, so it requires $315\mid b$. This case again has
-an index divisible by 33075.
-
-The positive singleton, star and triple cases have
-normalised input $Q/X^n=1+O(X^{-1})$ uniformly, where
-$Q$ is the product of their initial cyclotomic factors
-and $n$ its degree. Indeed at the reduced base $Z\ge X$
-the log expansion has first coefficient $+1$ and the
-later coefficients have magnitude at most three. For
-large $k$ the log is between 0 and $2/X$. A pure positive
+For a positive singleton or star, let $Q$ be its raw input
+product and $n$ its degree in $X$. At the effective base
+$Z\ge X$, the log of $Q/X^n$ has first coefficient $+1$ and
+all later coefficients have magnitude at most one. For
+large $k$ this log is between 0 and $2/X$. A pure positive
 component would have abundance $A=2X^n/Q$, since $X^n$
 is a power of two and $1<A<2$. Thus $A>2e^{-2/X}$.
 A pure component has distinct prime bases and each odd
@@ -373,29 +344,142 @@ $A>2e^{-2/X}$ for $k\ge40$. The cap is computer-assisted
 and its [independent replay](erdos1052-split-supplier-tails.md#a-bounded-donor-or-escaping-split-prime-mass)
 is described separately.
 
+### Larger correction components
+
+The residue screen can use a relaxed lower bound at scale
+$x=2^B$ if $4\mid B$, all rows exceed $x$, and $x\log A<1$
+tends uniformly to 1 from below. The other terminal paths
+contribute at most $(1/3+o(1))/x$, forcing $2x-1$.
+This terminal contributes $(1/2+o(1))/x$. If its parent
+has successor at least $8(2x-1)$, the rest of the path
+contributes at most $(1/8+o(1))/x$, too little. The smaller
+successors give $4x-3$ by the same full-primary residue
+checks. For the $H=12$ replay, writing $U=2^H$, the strict
+upper bound gives $s<U$. If $s+n+2\le U-1$, the normalized
+upper bound is at most $(1-1/U)x/(x-1)$, bounded away from
+1. The replay still forces $1260\mid B$. In the uses
+below, $x\log A\to1$ already rules out a terminal at most
+$x/2-1$. The terminal $x-1$ is composite for even $B\ge4$,
+so every row exceeds $x$.
+
+All components with exactly two labels are also covered.
+Let the labels be $r<s$, with centres $h,g$ respectively.
+A noncentral index of the $s$-star contains $s$, whereas
+the entire $r$-star has all prime factors at most $r$.
+Connectivity on these two labels therefore means the stars
+meet at $g=hr^j$. Write $v=v_r(m)$, $z=v_s(m)$ and
+$t=h/\operatorname{rad}(h)$. The product of raw factors
+is
+$$
+ \frac{\Phi_{2h}(X^{r^v})\Phi_{2g}(X^{s^z})}{\Phi_{2g}(X)}.
+$$
+After taking out their leading powers of two, the
+denominator dominates at scale $x=X^{g/\operatorname{rad}(g)}$.
+The two numerator factors have effective scales at least
+$x^r$ and $x^s$, including when $j=0$. Hence the first log
+term is $\pm\log(1+1/x)$ with uniform error $O(x^{-3})$.
+A positive term makes the pure abundance tend uniformly to
+2, exceeding the cap. A
+negative term satisfies the relaxed screen. It forces
+$315\mid g/\operatorname{rad}(g)$, and therefore $315\mid t$
+since $r$ is coprime to 315. The index $h$ is then divisible
+by 33075.
+
+A four-vertex component with three labels has all labels
+to exponent one in $m$. Let $h$ be its root index,
+$t=h/\operatorname{rad}(h)$ and $Y=X^t$. Each vertex has the
+same reduced odd part $t$. If the underlying tree is a star,
+the sum of the Möbius signs is $+2$ or $-2$. In the negative
+case the log is $-2\log(1+1/Y)$ with a strictly positive
+correction for large $Y$. To see this, put
+$F=\log(\Phi_{2\operatorname{rad}(h)}(Y)/Y^{\varphi(\operatorname{rad}(h))})$
+and $T_jF(Y)=F(Y^j)$. The rooted star operators are
+$T_a+T_b+T_c-2$ for three children of the root, and
+$2-T_a-T_b-T_c+T_{ab}+T_{ac}$ if the root has child $a$
+with two children $b,c$. The first correction, at the
+least label or root prime, has positive coefficient.
+All later coefficients are uniformly bounded. Purity
+gives $\log A<2\log(1+1/Y)$, excluding terminals at most
+$Y/2-1$. The terminal $Y-1$ is composite. The remaining
+terminal paths have distinct odd offsets $j\ge1$ in
+$2^jY-1$ and total log abundance at most $4/[3(Y-1)]$,
+below the required $(2+o(1))/Y$.
+
+If the four-vertex tree is a path, pair its two end
+edges and telescope their cyclotomic products. For an
+end-rooted path with labels $a,b,c$ in order, the products
+are $\Phi_{2h}(X^a)$ and $\Phi_{2hab}(X^c)$, with the same
+Möbius sign. By primitive order $c\ge2khab+1>2a$.
+At scale $x=Y^a$ the second log is $O(1/(Yx^2))$,
+so in the negative case $x\log A<1$ by the quadratic
+deficit of $\log(1+1/x)$, and $x\log A\to1$ uniformly.
+For an interior-rooted path with root children $a,b$
+and with $c$ attached below $a$, the products are
+$\Phi_{2h}(X^b)$ and $\Phi_{2ha}(X^c)$, with opposite
+signs. Put $x=Y^{\min(b,c)}$. If the dominant factor
+is negative, the other factor contributes positively
+and the dominant factor's first correction also has
+positive sign, if present. Thus $x\log A<1$ and tends
+uniformly to 1. In both paths the residue screen forces
+$315$ to divide $t$ times the leading label, so
+$315\mid t$ and $33075\mid h$. In all positive leading
+cases the pure abundance tends uniformly to 2.
+
+For squarefree $m$, also consider five vertices.
+Their Möbius signs sum to $-3,-1,1$ or $3$, and the
+normalised log input is that multiple of
+$\log(1+1/X)$ with uniform error $O(X^{-3})$. The
+positive cases use the cap, and the sum $-1$ uses the
+relaxed screen at $B=k$. At sum $-3$ the target log
+abundance is $3/X-3/(2X^2)+O(X^{-3})$. A terminal
+at most $X/4-1$ is too costly, $X-1$ is composite, and
+all terminal paths above $X$ contribute at most
+$(4/3+o(1))/X$. Hence $P_1=X/2-1$ must be a terminal.
+Its primality requires $k-1$ prime. Since $k=2^v$,
+this requires $v$ prime and thus odd for large $k$.
+Then $k\equiv2\pmod3$ and $2X-1$ is composite.
+The other terminal paths contribute at most
+$(1/3+o(1))/X$.
+
+The $P_1$ path needs a parent whose successor is
+less than $8P_1$, since otherwise its tail contributes
+at most $(1/2+o(1))/X$. A successor $2P_1$ gives $X-3$,
+and the two rows' log abundance is at least
+$-\log(1-2/X)+1/(X-2)>3/X$. A successor $4P_1$ gives
+$2X-5\equiv3\pmod9$ since $k+1$ is an odd multiple of 3,
+so the parent cannot be a full prime power. A successor
+$6P_1$ would need the row 3, already excluded by its
+abundance. This excludes every pure five-vertex
+squarefree component.
+
+### Counting the forced payments
+
 Every remaining component that could be pure has at
-least three edges and uses at least two overlap primes.
+least four edges and uses at least three overlap primes.
 All edges with a given label are in one component. Let
 $P$ count divisors of $m$ divisible by 33075, so
 $P=\tau(m/33075)$ if $33075\mid m$ and $P=0$ otherwise.
 The pure negative exceptions above account for at most
 $P$ disjoint components. The remaining large components
 account for at most
-$\min(\lfloor E/3\rfloor,\lfloor u/2\rfloor)$.
+$\min(\lfloor E/4\rfloor,\lfloor u/3\rfloor)$.
 This gives the large-$k$ constraint
 $$
- J\ge\tau(m)-E-\min(\lfloor E/3\rfloor,\lfloor u/2\rfloor)-P.
+ J\ge\tau(m)-E-\min(\lfloor E/4\rfloor,\lfloor u/3\rfloor)-P.
 $$
 The threshold for $k$ is independent of both $D$ and $m$.
 
-For squarefree $m$, $E\le w$ and $P=0$, so
-$J\ge2^w-w-\lfloor w/3\rfloor$. This strengthens the
+For squarefree $m$, use $\lfloor E/5\rfloor$ in place of
+$\lfloor E/4\rfloor$. Since $E\le w$ and $P=0$, this gives
+$J\ge2^w-w-\lfloor w/5\rfloor$. This strengthens the
 individual-layer bound $J\ge2^w-2w$. More generally if
-$P=0$, then $J\ge\tau(m)-\Omega(m)-\lfloor w/2\rfloor$.
+$P=0$, then $J\ge\tau(m)-\Omega(m)-\lfloor w/3\rfloor$.
 For $w\ge3$, the difference $\tau(m)-\Omega(m)$ is
 minimised when every exponent is one, since increasing one
 exponent increases $\tau(m)$ by at least $2^{w-1}$.
-This gives $J\ge4$.
+For $w=3$, this gives $J\ge5$ when any multiplicity
+exceeds one, and the squarefree bound also gives $J\ge5$.
+For $w\ge4$, the general bound is larger.
 
 If $33075\mid m$, write $m=m_0m_1$, with $m_0=3^i5^j7^l$
 and $(m_1,105)=1$. Then
@@ -407,9 +491,9 @@ $$
 The bracket increases with each exponent and starts at
 $36-1$. Because 3, 5 and 7 cannot label edges,
 $E\le\Omega(m_1)\le\tau(m_1)-1$. Thus
-$J\ge35\tau(m_1)-(4/3)(\tau(m_1)-1)\ge35$.
-In all cases $J\le3$ implies $w\le2$ at large $k$.
-When $w=2$, the product of the two prime multiplicities
+$J\ge35\tau(m_1)-(5/4)(\tau(m_1)-1)\ge35$.
+In all cases $J\le4$ implies $w\le2$ at large $k$.
+When $w=2$, one plus the product of the two prime multiplicities
 is at most $J$, by the $P=0$ bound.
 
 ## The residual primary rows at fixed split transfer
