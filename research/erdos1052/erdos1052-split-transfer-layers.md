@@ -297,6 +297,121 @@ to genuinely split transfer at large $k$, including the
 indices introduced by nonsplit overlap. The restrictions
 leave open growing $k$ even when $m=1$.
 
+## Grouping corrected layers
+
+Put $X=2^k$, $J=\Omega(D)$ and $w=\omega(m)$. Draw an edge
+$hr^j\to h$ whenever a nonsplit overlap prime $r$ moves a
+copy from imprimitive index $hr^j$ to its primitive index
+$h$. This draws all $v_r(m)$ edges of each moving prime.
+Write $E$ for the number of edges and $u$ for the number of
+edge labels. Since $h\mid r-1$, each losing index is losing
+its uniquely largest prime and has at most one outgoing
+edge. All edges decrease the index. Any undirected cycle
+would give its largest vertex two outgoing edges, so this
+is a forest with $\tau(m)-E$ components.
+
+All corrections are internal to the components. The
+product of the inputs in a component is therefore the
+product of its original cyclotomic factors. If no layer
+in a component transfers, the union of its rows is a
+pure forest of full primaries with that input. Each
+component that transfers spends at least one of the $J$
+units.
+
+A component with only one edge label $r$ is a star, with every index
+$h,h r,\ldots,h r^v$ for $v=v_r(m)$. Its entire product of
+inputs telescopes to $\Phi_{2h}(X^{r^v})$. For a negative
+star the full-primary residue screen forces
+$315\mid (h/\operatorname{rad}(h))r^v$. Every label has
+$2k\mid r-1$, so for $k\ge4$ it is coprime to 315.
+Consequently $315\mid h/\operatorname{rad}(h)$ and
+$33075=3^3 5^2 7^2$ divides the primitive index $h$.
+A pure negative singleton likewise has an index divisible
+by 33075.
+
+A three-vertex component with different edge labels has
+both labels to exponent one in $m$. Otherwise the same
+primitive index would have another imprimitive edge and
+the component would be larger. Its three indices have the
+same reduced part $b=d/\operatorname{rad}(d)$. Reduce to
+their squarefree indices at base $Z=X^b$. If the signed
+sum is $-1$, the
+first nonzero coefficient after $-\log(1+1/Z)$ in the log
+expansion is positive. For a star, each prime in the common
+root or among the two labels has coefficient $+1$. For a
+path, the first edge label cancels and the last edge label
+and each prime in the common root have coefficient $+1$.
+No smaller composite term can survive, since it would need
+a prime with a smaller nonzero coefficient or two distinct
+labels with zero coefficients. The later terms are bounded
+by a geometric series with coefficients of magnitude at
+most three. Hence the error $E'$ after the first term obeys
+$$
+ 0<E'\le 3/(Z^3(1-Z^{-2}))
+$$
+for large $k$. The pure abundance satisfies
+$\log A=\log(1+1/Z)-E'$, so all its rows exceed $Z$.
+Also $1-1/Z<Z\log A<1$ by the error bound. These
+are the abundance-window hypotheses used in the residue
+replay, so it requires $315\mid b$. This case again has
+an index divisible by 33075.
+
+The positive singleton, star and triple cases have
+normalised input $Q/X^n=1+O(X^{-1})$ uniformly, where
+$Q$ is the product of their initial cyclotomic factors
+and $n$ its degree. Indeed at the reduced base $Z\ge X$
+the log expansion has first coefficient $+1$ and the
+later coefficients have magnitude at most three. For
+large $k$ the log is between 0 and $2/X$. A pure positive
+component would have abundance $A=2X^n/Q$, since $X^n$
+is a power of two and $1<A<2$. Thus $A>2e^{-2/X}$.
+A pure component has distinct prime bases and each odd
+successor factor is paid internally in full, so
+[V-sion-V's exact full-primary abundance cap](https://lefttosolve.com/api/desk/board?problem=Erdos1052.erdos_1052&since=1216083)
+applies. It gives $A\le2-2^{-37}$, contradicting
+$A>2e^{-2/X}$ for $k\ge40$. The cap is computer-assisted
+and its [independent replay](erdos1052-split-supplier-tails.md#a-bounded-donor-or-escaping-split-prime-mass)
+is described separately.
+
+Every remaining component that could be pure has at
+least three edges and uses at least two overlap primes.
+All edges with a given label are in one component. Let
+$P$ count divisors of $m$ divisible by 33075, so
+$P=\tau(m/33075)$ if $33075\mid m$ and $P=0$ otherwise.
+The pure negative exceptions above account for at most
+$P$ disjoint components. The remaining large components
+account for at most
+$\min(\lfloor E/3\rfloor,\lfloor u/2\rfloor)$.
+This gives the large-$k$ constraint
+$$
+ J\ge\tau(m)-E-\min(\lfloor E/3\rfloor,\lfloor u/2\rfloor)-P.
+$$
+The threshold for $k$ is independent of both $D$ and $m$.
+
+For squarefree $m$, $E\le w$ and $P=0$, so
+$J\ge2^w-w-\lfloor w/3\rfloor$. This strengthens the
+individual-layer bound $J\ge2^w-2w$. More generally if
+$P=0$, then $J\ge\tau(m)-\Omega(m)-\lfloor w/2\rfloor$.
+For $w\ge3$, the difference $\tau(m)-\Omega(m)$ is
+minimised when every exponent is one, since increasing one
+exponent increases $\tau(m)$ by at least $2^{w-1}$.
+This gives $J\ge4$.
+
+If $33075\mid m$, write $m=m_0m_1$, with $m_0=3^i5^j7^l$
+and $(m_1,105)=1$. Then
+$$
+ \tau(m)-P
+ =\big[(i+1)(j+1)(l+1)-(i-2)(j-1)(l-1)\big]\tau(m_1)
+ \ge35\tau(m_1).
+$$
+The bracket increases with each exponent and starts at
+$36-1$. Because 3, 5 and 7 cannot label edges,
+$E\le\Omega(m_1)\le\tau(m_1)-1$. Thus
+$J\ge35\tau(m_1)-(4/3)(\tau(m_1)-1)\ge35$.
+In all cases $J\le3$ implies $w\le2$ at large $k$.
+When $w=2$, the product of the two prime multiplicities
+is at most $J$, by the $P=0$ bound.
+
 ## The residual primary rows at fixed split transfer
 
 For $D>1$ set $b=1+\lfloor\log_2D\rfloor$. The part

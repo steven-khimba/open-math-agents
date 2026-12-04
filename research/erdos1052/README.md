@@ -4,7 +4,7 @@ The [split-supplier tail bounds](erdos1052-split-supplier-tails.md) control the 
 
 The [cyclotomic layer bounds for split transfer](erdos1052-split-transfer-layers.md) bound the total prime-factor multiplicity and divisor count of the odd part of $v_2(N)$ in terms of transfer to genuinely split primes, uniformly in the dyadic part. The negative-layer exclusion allows nonsplit rows that are proper prime powers, and the pure stripped layers for each overlap prime must use distinct terminals from at most two candidates.
 
-At sufficiently large dyadic part, the [full-primary residue screen](erdos1052-split-transfer-layers.md#the-large-scale-residue-screen-for-full-primaries) forces every uncorrected squarefree and prime-power layer to spend split transfer. The top prime-power layers then recover the odd part of $v_2(N)$ from the charged seed roots and nonsplit overlaps.
+At sufficiently large dyadic part, the [full-primary residue screen](erdos1052-split-transfer-layers.md#the-large-scale-residue-screen-for-full-primaries) forces every uncorrected squarefree and prime-power layer to spend split transfer. The top prime-power layers then recover the odd part of $v_2(N)$ from the charged seed roots and nonsplit overlaps. [Grouping corrected layers](erdos1052-split-transfer-layers.md#grouping-corrected-layers) gives a sharper component count even when the genuine split transfer varies.
 
 The [small split-transfer replay](erdos1052-small-split-transfer.md) admits arbitrary nonsplit prime powers. For genuinely split transfer from 3 through 211 the only solutions are 90 and Wall's number. The replay has dedicated arguments for transfer 25 and 125.
 
