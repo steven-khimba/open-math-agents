@@ -4,7 +4,7 @@ Use the [normalised odd-index budget](erdos1052-odd-index-normalised-budget.md) 
 \[
  p-1=T(D-1),\qquad T=2^d\ge2.
 \]
-Assume there are at least two high seed valuation units, and that \(p\) is the only repeated high base, with row \(p^e\). Then \(e\ge8\) and \(e\equiv0,1\pmod4\). The hypothesis about seed units holds in the full high cut for \(a=2u\ell^j\) with \(u\) odd, by the two nontrivial new signed seed factors. It is not assumed to be automatic for a single-sign cut.
+Assume there are at least two high seed valuation units, and that \(p\) is the only repeated high base, with row \(p^e\). Then \(e\ge8\) and either \(e\equiv0\pmod8\) or \(e\equiv1\pmod4\). The hypothesis about seed units holds in the full high cut for \(a=2u\ell^j\) with \(u\) odd, by the two nontrivial new signed seed factors. It is not assumed to be automatic for a single-sign cut.
 
 ## Roots and low exits
 
@@ -112,4 +112,35 @@ Here \(n\) is even and \(p-1\) is divisible by \(2^{d+1}\). Therefore \(2F_Y(1,1
 
 For \(e\equiv2\pmod4\) we have \(n=2\), so the baseline forest makes no \(p\)-payment. Every terminal needs an event, so the baseline forest must contain the sole low event and be one unary tree. Thus \(R_0-1=2^k(D-1)\), giving \((p+1)/2=2^k/T\), impossible because \(p\equiv1\pmod4\) and \((p+1)/2>1\) is odd. Together with the odd-exponent restriction and the small cases already proved, the first possible exponent is eight.
 
-When \(v_2(e)=2\), the bound allows at most two \(p\)-events in the baseline forest. If the low event is outside this forest, the exponent-four no-low-event calculation above excludes it. If the low event is inside, the exponent-four low-event calculation above excludes zero or one \(p\)-event. The remaining case has exactly two \(p\)-events and one low event in the baseline forest.
+When \(v_2(e)=2\), the bound allows at most two \(p\)-events in the baseline forest. If the low event is outside this forest, the exponent-four no-low-event calculation above excludes it. If the low event is inside, the exponent-four low-event calculation above excludes zero or one \(p\)-event. We now exclude its remaining three-event case.
+
+## The baseline of a fourth-power phase with three events
+
+Suppose the baseline forest at \(n=4\) has exactly two \(p\)-events and one \(D\)-event. It still has root product \((p^4+1)/2\). Its low-paying vertex has inclusive depth \(k\ge d\) by the derivative argument. Its tree cannot have only the \(D\)-event: in that case it is unary and its \(d\)-th row counted upwards from the low-paying vertex would be the simple prime \(1+2^d(D-1)=p\), impossible. More generally the chain of subtrees whose only event is \(D\) has length \(r_D<d\), possibly zero.
+
+Substitute \(D=(X+T-1)/T\) in the root product polynomial, and write
+\[
+ F^*(X)=a_3(X^3+cX^2+d_1X+d_0),\qquad a_3=A/T.
+\]
+All three normalized lower coefficients are \(O(T)\) with absolute constants. To verify uniformity in the tree width, expand the product recursively, either keeping a vertex's multiplier times its child factors or choosing its \(-1\). The latter choices form an antichain of deleted subtrees. After division by \(a_3\), each deletion contributes the reciprocal of the subtree's leading coefficient. A deleted subtree has at least one event, and disjoint deleted subtrees have distinct events. If it contains \(D\), assign it to \(D\); otherwise assign it to one of its \(p\)-events. The assigned subtrees for a fixed event lie on a single ancestor chain, with leading coefficients growing by at least two at each step. The sum of reciprocal weights is at most 1 for a \(p\)-label and at most \(T\) for \(D\). If \(D\) has not been deleted the surviving polynomial also carries a factor \(X+T-1\), of coefficient sum \(T\). These bounds give normalized coefficient sum at most \(8T\).
+
+For each individual \(p\)-event, let \(r_i\) be the number of subtrees whose only event is that event (zero if there is none). A degree-one deletion has precisely one event. The contribution from all deletions of that type, together with the term with no deletions, therefore gives
+\[
+ c=U-1-B,\qquad U=T/2^{r_D},\qquad
+ B=(1-2^{-r_1})+(1-2^{-r_2}).
+\]
+Indeed a singleton path of length \(r_i\) has reciprocal weights \(2^{-1},\ldots,2^{-r_i}\); for the \(D\)-singleton these weights are multiplied by \(T\). Here \(U\) is an even power of two in \([2,T]\).
+
+The equation \(2F^*(p)=p^4+1\) and the uniform coefficient bounds imply \(2a_3=p(1+O(T/p))\), and then
+\[
+ K:=p-2a_3=c+O(T^2/p)=c+o(1).
+\]
+The error tends to zero since \(p-1=T(D-1)\), \(D>g\) and \(p\le g^{2-\eta}\). Also \(a_3\) is a power of two and tends to infinity, so \(K\) is an odd integer.
+
+If exactly one \(r_i\) is positive, \(1/2\le B<1\), and \(c\) is at distance at least \(1/2\) from the odd integers. If both lengths vanish, then \(c=U-1\) is odd, so \(K=c\). In this case \(d_1\le0\): a degree-two deletion contributes negatively to the linear coefficient; two separate singleton deletions are impossible because only \(D\) is a singleton, and a singleton deletion removes \(D\) itself, leaving no constant term from \(X+T-1\). With \(2a_3=p-c\), the full equation becomes
+\[
+ 0=(d_1-c^2)p^2+(d_0-cd_1)p-cd_0-1.
+\]
+The quadratic coefficient is at most \(-1\), whereas the other terms are \(O(T^2p)\) and \(T^2/p=o(1)\). This is impossible.
+
+If both lengths are positive, then \(c=U-3+2^{-r_1}+2^{-r_2}\). Its only possible nearby odd integer is \(K=U-3\), and \(2^{-r_1}+2^{-r_2}=O(T^2/p)\). The two singleton chains are disjoint, so \(2^{r_1+r_2}\le A\ll Tp\). Consequently their reciprocal sum is \(\gg1/\sqrt{Tp}\), giving \(p\ll T^5\) and hence \(T\gg g^{1/4}\). In particular \(T>4\) for large \(g\). Now \(K=U-3\) gives \(p-1=2a_3+U-4\). Both \(T\) and \(2a_3\) are powers of two, and \(2a_3\asymp p\gg T\), so \(T\mid2a_3\). As \(T\mid p-1\), we get \(U\equiv4\pmod T\), forcing \(U=4\). But then \(p-1=2a_3\) is a power of two, contradicting \(g\mid p-1\). This excludes the last three-event case and hence every exponent with \(v_2(e)=2\).
