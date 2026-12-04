@@ -10,6 +10,8 @@ The [aligned component descent](erdos1052-aligned-component-descent.md) characte
 
 The [upward-supplier height bound](erdos1052-upward-supplier-height.md) bounds all odd rows in terms of physical suppliers paying larger full prime powers. Its local version uses only the input crossing a chosen size cutoff and the remaining dyadic budget.
 
+The [Fermat seed exclusion](erdos1052-upward-supplier-height.md#large-repeated-prime-fermat-seeds-are-impossible-at-overlap-one) bounds $a\le8$ for repeated prime Fermat seeds when at most one upward supplier crosses each cutoff. The square return is handled in the Gaussian integers, and the remaining finite lift check [runs in Python](erdos1052-fermat-overlap-one-replay.py).
+
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 
 The [small split-transfer replay](erdos1052-small-split-transfer.md) admits arbitrary nonsplit prime powers. For genuinely split transfer from 3 through 211 the only solutions are 90 and Wall's number. The replay has dedicated arguments for transfer 25 and 125.
