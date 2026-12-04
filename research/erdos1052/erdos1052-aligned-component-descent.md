@@ -75,13 +75,21 @@ greatest common divisor.
 For the least hypothetical new unitary perfect number,
 each proper admissible divisor must lead to one of the
 five known examples, whose binary exponents are
-$1,2,1,6,18$. Consequently, for $k\ge32$ every proper
-divisor cut must be crossed by an odd component, and the
+$1,2,1,6,18$. All five have dyadic part 1 or 2 in the binary exponent.
+Consequently, for $k\ge4$ every proper divisor cut must be crossed by an odd component, and the
 iteration from 1 must reach $m$. In particular if $m>1$
 some odd component containing seed input from the initial
 Fermat layer also contains input from another layer.
 Having split receivers separately within the layers cannot
 meet this requirement.
+
+If each odd component meets just one cyclotomic index, every
+divisor cut is admissible. For the least new example at
+$k=1$ this would force $m$ to be 1 or prime, since 1 is the
+only known odd binary exponent. At $k=2$, each proper
+divisor of $m$ would have to belong to $\{1,3,9\}$,
+so $m$ would be 1, prime, 9 or 27. For $k\ge4$ this
+separation forces $m=1$.
 
 A crossed cut has a concrete witness. Either a seed
 prime occurs on both sides of the layer cut, or seed
