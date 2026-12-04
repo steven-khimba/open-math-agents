@@ -192,6 +192,111 @@ the positive and negative counts is $\prod_{\ell\mid m}
 $\tau(m)=1+\Omega(m)\le P_0$. These give the second bound
 of (3).
 
+## The large-scale residue screen for full primaries
+
+There is an absolute effective threshold $B_0$ with the
+following property. Let an uncorrected negative layer at
+index $d$ have no transfer to split primes, and put
+$B=kd/\operatorname{rad}(d)$. If $B\ge B_0$ and $4\mid k$,
+then $1260\mid B$, or equivalently
+$315\mid d/\operatorname{rad}(d)$. In particular no
+uncorrected prime-power or squarefree negative layer is
+pure at sufficiently large $k$.
+
+The [pure negative-layer profile](erdos1052-pure-prime-square.md#what-the-first-dyadic-scales-must-contain)
+uses terminal paths above $x=2^B$ visible through relative
+dyadic exponent 12. Every visible row before a merge is
+$y=2^{B+j}-c$ for $1\le j\le12$ and $1\le c<2^j$. The
+profile's normalized abundance interval, path-envelope
+bound, and cutoff on mergers use only the full-primary
+inequality $y_{\rm parent}\ge2y_{\rm child}-1$ and the
+product of two full children at any merger. Its two
+compulsory rows $2x-1$ and $4x-3$ also hold for full
+primaries by the negative-layer argument above. That
+argument uses only the log window and purity, so it
+applies to any negative index.
+
+For each fixed odd prime $p$ in the profile's list and
+each fixed nonzero offset $q$ from the finite lists of
+$c$ and $c-1$,
+$$
+ v_p(2^{B+j}-q)\ll_{p,q,j}\log(B+2).
+$$
+If $p\mid q$ the valuation is zero. For $q$ a power of
+two, ordinary lifting gives the estimate. Otherwise apply
+the rational case of [Yu's valuation bound](https://doi.org/10.4064/aa-89-4-337-378)
+to $2^{B+j}q^{-1}-1$, for $B$ large enough that it is
+nonzero. At offset zero the valuation is also zero.
+It follows that the $p$-parts of $y$ and $y+1$ are at
+most $2^B$ beyond a common effective threshold. If $p$
+divided $y$, the full row $y>x$ would have to be a larger
+power of $p$. If $p$ divided $y+1$, purity would force
+its full receiving primary to equal that $p$-part,
+contradicting the strict lower bound $x$ on every row.
+Hence both residues excluded by the existing verifier
+are impossible. In particular every visible row is
+$1\bmod3$, forcing odd costs on visible unary edges.
+Terminal rows are Mersenne primes as before.
+
+Thus the [existing exact residue replay](erdos1052-pure-prime-square.py)
+applies without changing its horizon, moduli or visible
+states. Among the 315 multiples of 4 modulo 1260 only
+zero passes. This proves the claimed screen. The
+effective threshold in this extension has not been
+evaluated.
+
+### Consequences at fixed split transfer
+
+Let $D>1$ and $b=1+\lfloor\log_2D\rfloor$. The odd
+abundance of the full binary group is below $D/2^{b-1}$.
+For $2^k>D$, an uncorrected positive layer with zero
+transfer would exceed this bound, since its abundance
+is at least $2/(1+2^{-k})$. Combining this with the
+negative screen, at sufficiently large $k$ every
+uncorrected squarefree or prime-power index spends at
+least one unit of split transfer, including $d=1$.
+
+If no nonsplit seed prime divides $m$, no layer needs
+correction. Counting the union of squarefree and
+prime-power indices yields
+$$
+ J\ge 2^w+\Omega(m)-w.
+$$
+In particular this overlap-free large-$k$ branch requires
+$m=1$ when $D$ is prime. For arbitrary overlap put
+$e_p=v_p(m)$. An uncorrected layer that spends nothing
+must be negative with $315\mid d/\operatorname{rad}(d)$.
+Counting every index outside that divisibility test gives
+$$
+ \tau(m)\left(1-\frac{\max(0,e_3-2)}{e_3+1}
+                   \frac{\max(0,e_5-1)}{e_5+1}
+                   \frac{\max(0,e_7-1)}{e_7+1}\right)
+ \le J+w+\Omega(m).
+$$
+
+At the same large-$k$ threshold, form the following list
+of odd indices:
+
+- $d_p=\operatorname{ord}_p(2)/(2k)$ for every nonsplit
+  seed prime $p$ whose tree sends a payment to a split
+  receiver.
+- $d_r r^{v_r(m)}$ for every split seed prime $r$, and
+  for every nonsplit seed prime $r$ dividing $m$, with
+  $d_r=\operatorname{ord}_r(2)/(2k)$.
+
+Then $m$ is the least common multiple of this list.
+Each listed index divides $m$. Every charged layer divides
+an index in the list, by its direct split seed factors or
+the roots of its trees. Every corrected layer divides an
+index in the second item, by the allocation rule. In
+particular each top prime-power layer is covered, as the
+negative screen forces it to be charged or corrected.
+This gives the reverse divisibility. It extends the
+[charged-root recovery](erdos1052-charged-layer-determination.md#exact-recovery-from-charged-roots-and-direct-valuations)
+to genuinely split transfer at large $k$, including the
+indices introduced by nonsplit overlap. The restrictions
+leave open growing $k$ even when $m=1$.
+
 ## The residual primary rows at fixed split transfer
 
 For $D>1$ set $b=1+\lfloor\log_2D\rfloor$. The part
