@@ -128,3 +128,78 @@ But the two bases are distinct and congruent to 1 modulo $2Q$. The mean value th
 The left side of the preceding estimate is therefore $\gg (2Q+1)^{3/5}$, a contradiction. This proves (2).
 
 The proof counts logarithmic mass omitted by a minimum-phase (or other no-drop) choice, not necessarily by the maximum-weight choice. Thus an immediate application to dominant payments is the dichotomy: either the dominant choices cannot all be made internal and no-drop, or on every resulting directed cycle their omitted mass is linear in its length.
+
+## Arbitrary selections with phase drops
+
+The same argument gives a version requiring no hypothesis (1). Set
+\[
+P=\sum_i\left[v_2(p_{i+1}^{u_{i+1}}-1)
+              -v_2(D_i p_{i+1}^{u_{i+1}}-1)\right]_+ .
+\]
+Then for fixed $C$, all sufficiently large $Q$, and $z\le CQ$,
+\[
+\log_2D+P>\frac{z}{100}.
+\tag{11}
+\]
+Indeed equation (5) now holds with $z-P$ instead of $z$. If $B+P\le z/100$, the height estimate is unchanged, and the count of unsaturated indices satisfies
+\[
+(z-P)/T\le k\le\sum_i d_i<(z+B)/T .
+\]
+Thus $z\le(100/99)kT$. Each of the two deficit sums for the base height and the dyadic exponent is at most $B+P\le z/100$, the number of excess external units is at most $(B+P)/T$, and the count of rows with omitted payment at most $B/\log_2(Q+1)$. The previous bad-index bound $.13k$ can be replaced by $.14k$, and the arc count still leaves a good path. The endpoint contradiction is identical. If $k=1$, the new count gives $z\le T/.99$; the height estimate still gives $\max_i e_i<3$ and the dyadic inequality forces $z-P\le1$, contradicting the external valuation budget for large $T$.
+
+A positive drop occurs only where $D_i>1$ and
+\[
+v_2(D_i-1)<v_2(p_{i+1}^{u_{i+1}}-1).
+\]
+Its exact size is the difference of these last two valuations. Thus a dominant cycle with sublinear discarded mass has linear total downward phase defect, concentrated at its branching rows. Since $D_i\equiv1\pmod Q$, if $2^t\mid Q$, a drop of size $d$ forces
+\[
+v_2(p_{i+1}-1)\ \ge\ t+d-v_2(u_{i+1}).
+\]
+The bound does not require the selected edges to attain minimum phase.
+
+## Concentration at a large receiver
+
+Let \(L=\log_2(Q+1)\), \(t=v_2(Q)\) and \(B=\log_2D\). If \(B\le z/200\), then (11) gives \(P>z/200\), so \(B>0\). A weighted average over rows with \(D_i>1\) gives a positive drop at some edge \(i\) of size greater than \(z\log_2D_i/(200B)\). Its receiving base \(p\) and full exponent \(e\) satisfy
+\[
+ \log_2 p+\log_2 e>t+\frac{z}{200B}\log_2D_i .
+\]
+This follows from the exact drop formula, \(v_2(D_i-1)\ge t\), and \(v_2(p^u-1)=v_2(p-1)+v_2(u)\le\log_2 p+\log_2 e\).
+
+By (4), for \(z\le CQ\) and large \(Q\), \(\log_2 e\le L\) and \(e\log_2p<3z\). Also \(\log_2D_i\ge L\). If \(B\le z/400\), the same receiver therefore satisfies
+\[
+ \log_2p>t+\frac{zL}{400B},\qquad e<\frac{1200B}{L}.
+\]
+Thus sublinear omitted mass forces some branching edge to point to a base larger than every fixed power of the high cutoff. The receiving exponent is bounded when \(B=O(\log Q)\).
+
+If additionally \(B(B+1)\le zL/400\), this exponent must be a power of two. In fact, if an odd prime \(\ell\) divides \(e\), set \(x=p^{e/\ell}\). The odd successor splits as
+\[
+ \frac{p^e+1}{2}=\frac{x+1}{2}\frac{x^\ell+1}{x+1}.
+\]
+Both factors are at least \((x+1)/2\), and a prime common to them must be \(\ell\). If the selected outgoing prime divides only one factor, the other is omitted in full. If the selected prime divides both, LTE shows that \(\ell\) divides the second factor exactly once. Since \(x+1\ge2\ell\) in this case, the second factor divided by \(\ell\) is at least \((x+1)/2\), by the bound \((x^\ell+1)/(x+1)\ge x^2-x+1\). In either case the outgoing omitted payment is greater than \(p/2\), which contradicts \(\log_2 p>B+1\).
+
+## One branching row and one unsaturated receiver
+
+Suppose exactly one \(D_i>1\), exactly one \(e_i>u_i\), and the branching row pays directly into that unsaturated row \(p^e\). Then \(\log_2D>z/400\) for \(z\le C Q\) and sufficiently large \(Q\), with no restriction on the phase of the selected edge.
+
+Starting at \(p^e\), telescope \(x_r-1=2(x_{r+1}-1)\) along the saturated edges with \(D_r=1\). The final edge gives
+\[
+ p^e-1=2^z(Dp^u-1).
+\]
+There are no self-payments, so \(p^e\) itself has a pure outgoing payment. Its exponent \(e>u\ge1\) is therefore an even power of two by the prime-power successor argument above. Since \(p\equiv1\bmod4\), the odd integer \((p+1)/2\) divides \(p^e-1\). It follows that \((p+1)/2\) divides \(D-1\) when \(u\) is even and \(D+1\) when \(u\) is odd. As \(D>1\), this gives \(p\le2D+1\).
+
+The sole possible drop is now at most \(B+2+\log_2 e\). If \(B\le z/400\), then \(z\ge400\log_2(Q+1)\) and (4) gives \(e<3z/T\). Thus \(B+P\le z/200+O(\log z)<z/100\) for large \(Q\), contrary to (11).
+
+## External supply into a mixed cycle
+
+The presence of any omitted payment gives an additional restriction independently of the size or phase of the bases. Put \(M=2^zD\), so that \(M>J\) and \(M\ge J+1\). Dividing each relation \(x_i-1=2(D_i p_{i+1}^{u_{i+1}}-1)\) by the next selected prime power minus one and multiplying gives
+\[
+ G=\prod_i\frac{p_i^{e_i}-1}{p_i^{u_i}-1}
+   =M\prod_i\left(1+\frac{D_i-1}{D_i(p_{i+1}^{u_{i+1}}-1)}\right)>M .
+\]
+If there is only one unsaturated receiver \(p\) and its external exponent is \(d=e-u\), then \(G=p^d+(p^d-1)/(p^u-1)\). Hence \(d>u\), so the selected cycle supplies strictly less than half of this row's exponent.
+
+In general let \(k\) be the number of unsaturated receivers. Dividing \(G\) by \(J\), taking logarithms and using \(\log(1+x)\le x\) shows
+\[
+ \sum_{d_i>0}\frac{1-p_i^{-d_i}}{p_i^{u_i}-1}>\log(1+1/J).
+\]
+Since \(\log(1+1/J)\ge1/(J+1)\), at least one of the selected prime powers entering an unsaturated row satisfies \(p_i^{u_i}<1+k(J+1)\). Thus a mixed cycle cannot have every selected payment to an externally fed receiver exceed the total outside input by that factor. When there is one receiver, the exponent inequality above gives the stronger exact comparison.
