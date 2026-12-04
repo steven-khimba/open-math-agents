@@ -27,6 +27,7 @@ The [five-simple replay at exponent 18](erdos1052-four-simple-phase.md#five-simp
 The [weighted prime-pair sieve](erdos1052-terminal-prime-pair-sieve.md) excludes closed sets of at most \(2t+1\) high rows at every \(t\ge4\). The [Aurifeuillean seed split](erdos1052-aurifeuillean-seed-layers.md) gives two full-order seed primes per odd divisor layer outside three small indices and bounds how their high rows can distribute the resulting payments.
 The [closed unary-cycle bound](erdos1052-closed-unary-high-cycles.md) forces exponentially many rows in an unbranched high component, and classifies cost-one cycles whose payments have multiplicity one.
 The [binary-weight transfer bound](erdos1052-odd-index-binary-weight.md) handles repeated high rows by counting the valuations paid into them. The [closed-component equality replays](erdos1052-equality-large-cutoff.md) extend the finite depth exclusions and bound how many repeated bases any surviving equality component must contain.
+The [normalised odd-index budget](erdos1052-odd-index-normalised-budget.md) uses the Subspace Theorem to force descent or an exact affine return below a nearly quadratic transfer budget at fixed odd prime-power index.
 
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 
