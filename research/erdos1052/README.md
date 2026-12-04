@@ -1,5 +1,7 @@
 # Erdős 1052 research checkpoint
 
+The [two-chain census](erdos1052-two-primary-chain-census.md) classifies all unitary perfect numbers whose full odd prime-power components can be covered by at most two divisibility chains. An exact abundance gap gives $v_2(N)\le19$, and the only matches are $6,60,90,87360$.
+
 [Binary transfer is bounded through eight residual rows](erdos1052-width8-four-repeats.md#consequence-for-width-eight). At any fixed width, deleting the binary-forest paths supplying growing repeated bases has vanishing log abundance. This reduces both two-row anchors to [exact gap replays](erdos1052-two-anchor-binary-gaps.py) at $3/2$ and $27/16$ and gives the [width-six result](erdos1052-width6-transfer-bound.md). At width seven, the remaining fixed triple reduces to a Mersenne [fork](erdos1052-width7-mersenne-fork.md) or [chain](erdos1052-width7-mersenne-chain.md), and both are excluded. At width eight an unbounded-transfer sequence would need four fixed rows and four growing rows.
 
 At width eight the [one-repeat fixed set](erdos1052-width8-one-repeat.md) is excluded in every topology. Its last chain is excluded by adapting [Mason Hargrave's seed-free forest certificate](https://doi.org/10.5281/zenodo.24734755). The two-repeat and three-repeat fixed sets are also excluded. The four-repeat fixed set is excluded below, removing the previous restriction on the total number of repeated odd bases at width eight.
