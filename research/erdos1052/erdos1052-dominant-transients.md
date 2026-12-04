@@ -160,3 +160,15 @@ O\!\left((r_{\rm spine}+1)
 There are at most \(2s\) transient spines and at most \(s\) cyclic spines. Their edge lengths sum to \(|K|\), since every vertex supplies exactly one retained edge. Sum the length bounds and substitute (8) to obtain (2).
 
 The proof uses the standard coarse effective rational linear-form bound from [Matveev](https://www.mathnet.ru/eng/im314). It does not impose a cycle-cover hypothesis or require a priori height bounds on transient landing bases. The restriction left for the unrestricted problem is quantitative: many binary-supported bases, or secondary transfers large enough to create many extra sources and branches, can evade the resulting bound.
+
+## Consequence for the binary transfer
+
+Let \(D_{\mathrm{out}}\) be the total odd payment from the source component \(K\) to rows outside it. Exact cancellation over all rows gives
+\[
+ J_0 A(K)=2^{|K|}D_{\mathrm{out}}.
+\]
+Every such output is omitted in the selected internal graph, so \(D_{\mathrm{out}}\mid D_{\mathrm{all}}\). Consequently \(\log_2 J_0\le |K|+B\). Under the sparse-input and small-omission hypotheses of (2), a high source component can absorb only \(a^{o(1)}\) bits of the binary transfer. This applies to each such component, and the number with nontrivial binary input is bounded by the size of the binary transfer support. It does not bound binary payments into components outside these hypotheses.
+
+## Partial selection in a high block
+
+The same bound applies to any block of high rows, with \(J_0\) the actual input from outside the block, whether from binary or odd rows. At a row with no retained internal edge, set \(D_v=(x_v+1)/2\), so all its output is omitted. The retained graph can now end at sinks as well as cycles. A sink has \(x_v=2D_v-1\), so its base is already controlled by \(B+1\). Each acyclic component has an indegree-zero vertex with input from \(J_0\) or an omitted payment, so there are at most \(s\) such sinks. Mark them as endpoints. The reverse-tree argument and the merge and spine estimates are unchanged, with the sink height replacing the cycle entrance estimate at a terminal spine. There are still \(O(s)\) spines and each spine consumes no more than the total number of rows with omitted payment in the block. The bound also applies if some sinks are deliberately created by omitting every outgoing payment at those rows.

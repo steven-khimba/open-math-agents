@@ -39,6 +39,7 @@ The [support-gap bound](erdos1052-return-support-gap.md) treats unclustered repa
 The [arbitrary-width fork bound](erdos1052-star-return-quadratic.md) uses shifted divisibility to handle a single fork with any number of returning paths.
 The [high-donor funding bound](erdos1052-high-donor-return-funding.md) gives a uniform outside-funding lower bound for arbitrary return forests above a power-of-two donor cutoff, and a congruence tracking the losses when low rows occur.
 The [square-repayment exclusion](erdos1052-square-repayment.md) classifies repayment of a square through its own simple descendants and also gives an outside-valuation lower bound for odd exponents.
+The [minimum-multiplicity constraint](erdos1052-minimum-return-multiplicity.md) forces at least two outside valuations for even repeated exponents beyond the square cycle at 3 and restricts repayment scales at power-of-two exponents.
 The [Pratt-closure multiplicity bound](erdos1052-pratt-transfer-multiplicity.md) separates the radical of the actual transfer from its repeated-prime multiplicity, with an exact factor for the omitted successors.
 The [Pratt replenishment bound](erdos1052-pratt-replenishment.md) charges virtual overlap with the actual binary forest to outstanding repeated valuations. It also bounds the total cost of high-order residual branches that do not replenish repeated bases.
 The [large primitive-factor bound](erdos1052-stewart-layer-mass.md) uses Stewart’s valuation theorem to charge almost the entire mass of a large eligible cyclotomic layer to distinct simple branches.
