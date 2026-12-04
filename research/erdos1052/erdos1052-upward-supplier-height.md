@@ -423,3 +423,89 @@ payments. In this two-split case there is consequently
 a directed cycle consisting of a full downward path
 from $p^e$ followed by the two consecutive upward
 payments into $x$ and $p^e$.
+
+## The dyadic remainder forces a third upward step at higher Fermat exponents
+
+Keep the prime Fermat seed and $w\le1$ hypotheses
+above. Write $p^e$ for the largest row, $x=q^f$ for its
+unique odd supplier, and $y<x$ for the unique smaller
+supplier to $x$. If $e\ge3$, then $y$ in turn receives
+from an odd row smaller than $y$. In particular, when
+there are just two genuinely split bases, the Fermat
+seed can occur to exponent two only. This restriction
+does not bound the number of suppliers to either base.
+
+Suppose that no smaller odd row pays $y$. No odd
+payment crosses the threshold at $y$: a payment from
+strictly below $y$ to strictly above it would overlap
+the interval from $y$ to $x$. Thus the entire input
+to $J_y$ is the binary copy of $p$. Let $C$ be the
+dyadic cost of $J_y$. It satisfies $3\le C\le a+1$,
+since the cut contains $y,x,p^e$. The exact cut
+abundance has the form $2^C O/p$. Its numerator is
+strictly larger than $p$, and the positive difference
+is at least the least positive residue of $-p$ modulo
+$2^C$. This is the [dyadic remainder form of the size
+cut](erdos1052-ascending-supply-cut.md#size-cuts-count-only-transfers-into-larger-prime-powers).
+Here the residue is explicit:
+$$
+ \Delta=
+ \begin{cases}
+  2^C-1,& C\le a,\\
+  2^a-1,& C=a+1.
+ \end{cases}
+$$
+In both cases $\Delta\ge C(C-1)/2$ by the binomial
+expansion. Comparing log abundance to the number of
+rows gives $y<C(1+p/\Delta)$.
+
+At the cut through $x$, the entire input is $p q^v$,
+where $q^v$ is the payment from $y$ to $x$. Since
+$q^v\le(y+1)/2$ and $J_x$ has at most $C-1$ rows,
+(1) gives
+$$
+ \begin{aligned}
+ x
+ &<(C-1)(1+p(y+1)/2)\\
+ &<(C-1)\left(1+\frac{(C+1)p}{2}
+                         +\frac{Cp^2}{2\Delta}\right)\\
+ &\le p^2+\frac{a(a+2)p}{2}+a
+ <2p^2-1 .
+ \end{aligned}
+$$
+The last comparison follows from $a(a+2)\le2^a$ for
+$a\ge8$ and holds directly at $a=4$, $p=17$. These
+cover all eligible powers of two $a\ge4$. But the
+return from $x$ to $p^e$ requires $x+1\ge2p^{e-1}$.
+For $e\ge3$ this is a contradiction.
+
+Thus the upward chain leading to the repeated prime
+Fermat seed must have at least three edges when
+$e\ge3$. The row $y$ is a third split row: its
+smaller supplier cannot pay it in full, and its base
+is neither $p$ nor $q$. Consequently under $w\le1$
+and exactly two split bases the case $e=2$ is the
+only remaining repeated-seed exponent.
+
+### The second split base in the square case
+
+In the two-split case the same calculation still bounds
+the returning row $x=q^f<2p^2-1$ when $e=2$, since $y$
+has no smaller supplier. Because $p$ divides $q^f+1$
+and $p-1=2^a$, write $\operatorname{ord}_p(q)=2^j$ with
+$j\ge1$. Then $f\ge2^{j-1}$, so
+$$
+ 2^{j-1}\log q <\log(2p^2).
+$$
+In particular $q$ is a quadratic residue modulo $p$.
+A nonresidue would have order $p-1$, making
+$q^f\ge 3^{(p-1)/2}>2p^2$ for $p\ge17$.
+
+This excludes $q=5$: since $4\mid a$, $p\equiv2\pmod5$,
+so quadratic reciprocity gives $(5/p)=(p/5)=-1$.
+But $5\mid p^2+1$, so 5 occurs as a nonsplit base and
+its entire power in $N$ is paid by $p^2$. The same
+residue argument excludes any $q\equiv5\pmod8$ as
+the second split base if $p^2$ itself pays $q$: in
+that case $p$ has order 4 modulo $q$ and therefore
+$(p/q)=-1$, which contradicts $(q/p)=+1$.
