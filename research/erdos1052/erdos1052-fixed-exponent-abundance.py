@@ -5,7 +5,7 @@ from fractions import Fraction
 from functools import cache
 from math import gcd, isqrt, lcm, prod
 
-from sympy import factorint, integer_nthroot, isprime, primerange
+from sympy import factorint, integer_nthroot, isprime, nextprime, primerange
 
 
 EXPECTED = {a: () for a in (*range(1, 16), 17, 19, 21)}
@@ -175,7 +175,22 @@ def optional_supplier_products(optional, minimum, unavailable, forbidden, prime)
     return bounds
 
 
-def upper_bound(required, budget, minimum, saturated, unavailable, forbidden, unpaid=0, parity=None):
+def repeated_optional_products(budget, minimum, unavailable, parity):
+    prefixes = [Fraction(1)]
+    prime = 3
+    while len(prefixes) <= budget:
+        if unavailable % prime:
+            prefixes.append(prefixes[-1] * abundance(max(prime**2, minimum)))
+        prime = int(nextprime(prime))
+    return [
+        prefixes[cost if parity is None else cost - (cost - parity) % 2]
+        if cost or parity != 1 else Fraction(0)
+        for cost in range(budget + 1)
+    ]
+
+
+def upper_bound(required, budget, minimum, saturated, unavailable, forbidden,
+                unpaid=0, parity=None, repeated_only=False):
     """Upper bound when all remaining odd rows are at least minimum."""
     states = {(0, False): Fraction(1)}
     for base, exponent in required:
@@ -202,7 +217,14 @@ def upper_bound(required, budget, minimum, saturated, unavailable, forbidden, un
             return Fraction(0)
 
     optional_parity = None if parity is None else (parity - len(required)) % 2
-    optional = optional_products(budget, minimum, unavailable, forbidden, optional_parity)
+    def optional_bound(required_parity):
+        bound = optional_products(budget, minimum, unavailable, forbidden, required_parity)
+        if repeated_only:
+            repeated = repeated_optional_products(budget, minimum, unavailable, required_parity)
+            bound = list(map(min, bound, repeated))
+        return bound
+
+    optional = optional_bound(optional_parity)
     relaxed = max(
         bound * optional[budget - used]
         for (used, supplied), bound in states.items()
@@ -212,7 +234,7 @@ def upper_bound(required, budget, minimum, saturated, unavailable, forbidden, un
         return relaxed
     other_optional = optional
     if optional_parity is not None:
-        other_optional = optional_products(budget, minimum, unavailable, forbidden, 1 - optional_parity)
+        other_optional = optional_bound(1 - optional_parity)
     with_supplier = optional_supplier_products(other_optional, minimum, unavailable, forbidden, unpaid)
     reserved = max(
         bound * (optional if supplied else with_supplier)[budget - used]
@@ -247,7 +269,19 @@ def extra_prime_powers(lower, upper, prime_limit, excluded):
         exponent += 1
 
 
-def candidate_rows(required, budget, minimum, maximum, residual, bases, saturated, row_limit):
+def candidate_rows(required, budget, minimum, maximum, residual, bases, saturated, row_limit,
+                   repeated_only=False):
+    if repeated_only:
+        exponent = 2
+        while 3**exponent <= maximum:
+            least = max(3, integer_nthroot(minimum - 1, exponent)[0] + 1)
+            greatest = integer_nthroot(maximum, exponent)[0]
+            for base in primerange(least, greatest + 1):
+                if base not in bases:
+                    yield base**exponent, base
+            exponent += 1
+        return
+
     spare = budget - len(required)
     optional_limit = row_limit - len(required)
     if optional_limit > 1 and (spare > 2 or maximum - minimum < 1000):
@@ -363,7 +397,7 @@ def one_or_two_rows(residual, budget, minimum, known_bases, denominator_factors)
 
 
 def enumerate_unitary_perfect_numbers(
-    binary_exponent, fixed=(), absent=(), minima=None, ordered_fixed=False
+    binary_exponent, fixed=(), absent=(), minima=None, ordered_fixed=False, repeated_only=False
 ):
     binary_row = 2**binary_exponent
     minima = {} if minima is None else dict(minima)
@@ -393,6 +427,8 @@ def enumerate_unitary_perfect_numbers(
         for base, minimum_exponent in minima.items():
             if base not in bases:
                 exponents[base] = max(exponents.get(base, 0), minimum_exponent)
+        if repeated_only:
+            exponents = {base: max(2, exponent) for base, exponent in exponents.items()}
         required = tuple(sorted(exponents.items()))
         if len(required) > budget:
             return
@@ -411,7 +447,8 @@ def enumerate_unitary_perfect_numbers(
 
         def bound(lower):
             return upper_bound(
-                required, budget, lower, small_saturated, unavailable, forbidden, unpaid, parity
+                required, budget, lower, small_saturated, unavailable, forbidden,
+                unpaid, parity, repeated_only
             )
 
         if bound(minimum) < residual:
@@ -431,6 +468,8 @@ def enumerate_unitary_perfect_numbers(
                 tail_exponents = dict(factors[0] for factors in tail_factors)
                 if len(tail_exponents) != len(tail) or bases.intersection(tail_exponents):
                     continue
+                if repeated_only and min(tail_exponents.values()) < 2:
+                    continue
                 if any(tail_exponents.get(base, 0) < exponent for base, exponent in required):
                     continue
                 solutions.append(binary_row * prod(fixed) * prod(rows) * prod(tail))
@@ -438,7 +477,8 @@ def enumerate_unitary_perfect_numbers(
         maximum = last_possible_row(residual, bound, minimum)
 
         for row, base in candidate_rows(
-            required, budget, minimum, maximum, residual, bases, small_saturated, row_limit
+            required, budget, minimum, maximum, residual, bases, small_saturated, row_limit,
+            repeated_only
         ):
             if gcd(row + 1, forbidden) != 1:
                 continue
@@ -607,17 +647,31 @@ def verify_a18_sevenths(fifths):
         print(f"prefix ends {pair}: all {len(sevenths)} seventh rows excluded", flush=True)
 
 
+def verify_a18_five_simple():
+    for extra in (67, 73, 157, 241):
+        solutions, visited = enumerate_unitary_perfect_numbers(
+            18, fixed=(3, 5, 7, 13, extra), minima={109: 4}, repeated_only=True
+        )
+        if solutions:
+            raise AssertionError((extra, solutions))
+        print(f"a=18, fifth simple prime {extra}: excluded in {visited} states", flush=True)
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("exponents", nargs="*", type=int, choices=sorted(EXPECTED))
     parser.add_argument("--stratified", action="store_true", help="check the partial cases at 18, 20 and 22")
     parser.add_argument("--a18-fifths", action="store_true", help="check the remaining exponent-18 prefix")
+    parser.add_argument("--a18-five-simple", action="store_true", help="check the exactly-five-simple branch")
     parser.add_argument("--a18-sixths", action="store_true", help="count sixth rows for the five remaining prefixes")
     parser.add_argument(
         "--a18-sevenths", nargs="+", type=int, choices=(157, 163),
         help="finish the sixth-row branches for these fifth rows",
     )
     arguments = parser.parse_args()
+    if arguments.a18_five_simple:
+        verify_a18_five_simple()
+        raise SystemExit
     if arguments.a18_sevenths:
         verify_a18_sevenths(arguments.a18_sevenths)
         raise SystemExit

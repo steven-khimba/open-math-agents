@@ -89,3 +89,71 @@ upper = corrected(H, corrections(H, 500, skip=(11,)), 16)
 upper *= (1 + Q(1, 37**2)) * (1 + Q(1, 109**2))
 assert upper < 2
 print("Remaining phase requires at least one of 17^2, 23^2, 31^2:", float(upper))
+
+# For a >= 20 divisible by four, the seed pays neither 5 nor 13.
+# If neither small 5-supplier occurs, 31^2 supplies and saturates 13.
+# A 5-supplier of value >= 100000 can be removed from the bounded
+# product and reinserted with the following abundance allowance.
+supplier_limit = 100000
+allowance = 1 + Q(1, supplier_limit)
+for p in (29, 41):
+    factors = corrections(H, 500, skip=(11, 31), no_square=(p,))
+    assert corrected(H, factors, 20) * allowance < 2
+assert 41**2 + 1 == 2 * 29**2
+
+
+def rounded_supplier_upper(saturated, skip):
+    """Round all upper bounds upwards using integer arithmetic."""
+    scale = 10**24
+    initial = scale * (1 + Q(1, 2**20)) * U(H) * allowance
+    bound = -(-initial.numerator // initial.denominator)
+    for p, exponent in corrections(saturated, supplier_limit, skip=skip):
+        numerator = p**exponent + 1
+        denominator = p**(exponent - 2) * (p*p + 1)
+        bound = -(-(bound * numerator) // denominator)
+    return Q(bound, scale)
+
+
+saturated = (*H, 29)
+upper = rounded_supplier_upper(saturated, skip=(11, 31, 41))
+for p, exponent, next_exponent in [(17, 4, 8), (89, 2, 4), (149, 2, 4), (251, 2, 4)]:
+    assert all((p**exponent + 1) % q for q in saturated)
+    assert all(
+        any((p**e + 1) % q == 0 for q in saturated)
+        for e in range(2, next_exponent) if e != exponent
+    )
+    assert upper * (1 + Q(1, p**next_exponent)) / (1 + Q(1, p**exponent)) < 2
+
+# These are exactly the four allowed payments into 17^4.
+assert 89**2 + 1 == 2 * 17 * 233
+assert 149**2 + 1 == 2 * 17 * 653
+assert 251**2 + 1 == 2 * 17**2 * 109
+upper = rounded_supplier_upper((*saturated, 17), skip=(11, 31, 41, 89, 149, 251))
+assert upper < 2
+
+supplier_bases = []
+for p in range(17, isqrt(supplier_limit - 1) + 1, 2):
+    if not prime(p):
+        continue
+    exponent, row = 2, p*p
+    while row < supplier_limit:
+        if (row + 1) % 5 == 0 and (row + 1) % 25 and all((row + 1) % q for q in (3, 7)):
+            # 13 is also saturated whenever 17^2 and 23^2 are absent.
+            if (row + 1) % 13 or (p, exponent) in ((17, 2), (23, 2)):
+                assert exponent == 2
+                supplier_bases.append(p)
+        row *= p
+        exponent += 1
+assert supplier_bases == [17, 23, 37, 53, 67, 97, 103, 113, 127, 137, 163, 167, 173,
+                          197, 223, 227, 233, 263, 277, 283, 313]
+print("21 square bases for the unique supplier to 5:", supplier_bases)
+
+# At a=18 with exactly one more simple prime beyond H, absence of 11^2
+# requires that extra prime to be below 127.
+upper = corrected(H, corrections(H, 20000), 18)
+assert upper * (1 + Q(1, 127)) * (1 + Q(1, 11**4)) / (1 + Q(1, 11**2)) < 2
+assert [
+    p for p in range(65, 127)
+    if prime(p) and all((p + 1) % q for q in H)
+] == [67, 73]
+print("At a=18 a fifth simple prime below 127 must be 67 or 73; otherwise 11 is squared.")
