@@ -163,3 +163,78 @@ witness replay checks every divisor and intermediate primality
 claim and certifies the three headline root primes. The
 remaining exclusions are conditional on the displayed
 quotient being a simple row.
+
+## Closing the remaining checks with the exact subtree abundance
+
+The remaining 13 cap checks above can be excluded under the
+strong gap on the full residual abundance,
+\[
+       D/G>\exp(1)P^{P^2}.
+\]
+This is a condition on the global ratio \(D/G\) even if the
+cap \(P\) is imposed only on the selected downstream closure.
+Write \(L=2P^{P^2}\), so \(D/G>L\). The exact cut through
+the singleton's entire simple subtree gives
+\(r A_F=U=2^c T\), with \(T\) supported on repeated
+primes at most \(P\). Consequently
+\[
+  1<U/r<1+1/L .
+\]
+This condition avoids factoring any successor beyond the root.
+For \(P\le5\), enumerate the possible odd parts
+\(3^u5^v<2r\) (omit 5 when \(P=3\)). For each, the
+least dyadic multiple strictly above \(r\) is determined
+by an integer bit length. It already lies outside the interval.
+
+For the other caps let \(A=q+1\), as all the unresolved
+forms have \(h=1\). Then \(Ar=q^e+1\). Each prime of
+\(A\) is at most \(P\) in these cases. Hence
+\[
+  0<\log(AU)-e\log q=\sum_{p\le P} b_p\log p<2/L,
+\]
+with integers \(b_p\) of sum of absolute values at most
+\(\operatorname{bitlen}(2r)+e+\operatorname{bitlen}(A)\).
+The factor 2 allows both the subtree abundance and
+\(\log(1+q^{-e})\), since \(q^e>L\). Lattice reduction
+proposes integers \(m>0\). For each proposed \(m\),
+let \(d_p\) be the nearest integer to \(m\log p\), and
+certify a bound \(\varepsilon\) on all the errors using
+the rational atanh series for \(\log p\).
+If \(B\) is the stated coefficient budget, then
+\[
+  B\varepsilon+2m/L<1\quad\Longrightarrow\quad
+  \sum_{p\le P}b_p d_p=0,
+\]
+since the left-hand linear combination of the \(d_p\)
+is an integer of absolute value below one. Full rank of
+the certified integer rows \((d_p)\) forces \(b=0\),
+contradicting the strict positivity of the form. Lattice
+reduction only proposes the multipliers. The verification
+uses rational inequalities and rational matrix rank.
+
+The same test applies to a whole repeated group with
+baseline \(A=1\), where \(U=2^cT\) and
+\(U/q^e=A_q\). The coefficient budget for any \(e\le e_0\)
+can be taken as \(e_0(\operatorname{bitlen}(P)+1)+2\),
+because \(U<2q^e\). At the same strong global gap the
+certificate excludes **every** repeated exponent in the
+closure through the following bounds, whether or not its
+root is a singleton.
+
+| Cap \(P\) | Exponents excluded |
+|---|---:|
+| 7 | \(e\le10^7\) |
+| 11 | \(e\le10^{20}\) |
+| 13 | \(e\le10^{27}\) |
+
+The [smooth-cut replay](erdos1052-singleton-smooth-cut-replay.py)
+runs the 13 conditional exclusions and the three uniform
+exponent certificates using Python 3 and PARI/GP.
+The 51 earlier successor-factor certificates use the
+physical row height bound alone. Four more of the
+13 checks also have elementary cofactor-size exclusions:
+after removing factors at most \(P\), a composite
+cofactor below \(L^2\) cannot decompose into the simple
+primes at least \(L\) required by closure. The smooth
+certificate disposes of all 13 under the global gap
+without relying on those additional factorizations.
