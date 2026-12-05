@@ -58,7 +58,7 @@ The [complete-layer exclusion](erdos1052-exact-prime-power-layers.md) uses the u
 
 The [split-layer dyadic offset bound](erdos1052-split-layer-dyadic-offset.md) applies to any selected primitive simple seed factors, even when the layer is split. A large retained input forces either a large transfer or a descendant substantially below its input in logarithmic height.
 
-The [direct-layer weights](erdos1052-direct-layer-weight.md) charge primitive orders and imprimitive valuation copies when the whole transfer divides the seed. The [paired signed-layer bound](erdos1052-split-layer-paired-ratio.md) measures the reduced ratio of the two transfers, so repeated payments common to both halves cancel.
+The [direct-layer weights](erdos1052-direct-layer-weight.md) charge primitive orders and imprimitive valuation copies when the whole transfer divides the seed. The [paired signed-layer bound](erdos1052-split-layer-paired-ratio.md) measures the reduced ratio of the two transfers, so repeated payments common to both halves cancel. The [signed direct-mass bound](erdos1052-signed-half-direct-mass.md) quantifies the unmatched ratio in sparse halves and links the certified plus-Pratt replay through index 229.
 
 The [moving-transfer terminal count](erdos1052-moving-terminal-transfer.md) gives logarithmic transfer at least \(2L\log L-O(L\log\log L)\) for \(L\) charged layers at large cyclotomic scales, allowing heterogeneous receivers. The [indirect payment count](erdos1052-indirect-layer-packet-tradeoff.md) charges repeated use of the same receiving products to the forest cost and combines with the residual source-component budget.
 
