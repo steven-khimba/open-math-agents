@@ -60,6 +60,8 @@ The [split-layer dyadic offset bound](erdos1052-split-layer-dyadic-offset.md) ap
 
 The [direct-layer weights](erdos1052-direct-layer-weight.md) charge primitive orders and imprimitive valuation copies when the whole transfer divides the seed. The [paired signed-layer bound](erdos1052-split-layer-paired-ratio.md) measures the reduced ratio of the two transfers, so repeated payments common to both halves cancel.
 
+The [moving-transfer terminal count](erdos1052-moving-terminal-transfer.md) gives logarithmic transfer at least \(2L\log L-O(L\log\log L)\) for \(L\) charged layers at large cyclotomic scales, allowing heterogeneous receivers. The [indirect payment count](erdos1052-indirect-layer-packet-tradeoff.md) charges repeated use of the same receiving products to the forest cost and combines with the residual source-component budget.
+
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 
 The [small split-transfer replay](erdos1052-small-split-transfer.md) admits arbitrary nonsplit prime powers. For genuinely split transfer from 3 through 211 the only solutions are 90 and Wall's number. The replay has dedicated arguments for transfer 25 and 125.
