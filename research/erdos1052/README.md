@@ -247,6 +247,11 @@ The [2 December handoff](handoff-2026-12-02-general-transfer.md) records the str
 - [Singleton descendant costs](erdos1052-singleton-primitive-descendant-cost.md) apply \(p\)-adic valuation bounds along physical paths and bound the required cross-transfer from an entire singleton forest.
 - [Aggregate singleton path costs](erdos1052-aggregate-singleton-path-budget.md) sum the physical spine charges and bound how much output their disjoint side subtrees must return.
 - [The physical packet forest](erdos1052-physical-packet-forest-budget.md) bounds the downstream determinant by actual supplying packets that can coexist in one rooted acyclic choice.
+- [Schur excision](erdos1052-schur-excision-circulation-maxima.md) removes one arbitrary donor from the determinant budget and forces substantial circulation among the other large donors.
+- [The multiway direct-transfer bound](erdos1052-multiway-direct-cross-budget.md) makes direct cross-payments negligible throughout the sublinear cap regime at polynomial gaps.
+- [The two-adic mediated matrix](erdos1052-two-adic-mediated-matrix.md) tracks determinant divisibility through simple descendants and excludes all-even terminal cycles using only repeated rows.
+- [Odd-origin gcd specialization](erdos1052-odd-origin-gcd-specialisation.md) applies Levin's gcd bound without restricting self-returns in fixed-support bounded charged trees.
+- [Bounded component enumeration](erdos1052-scc-cost-search.md) enumerates physical component rows at bounded input or terminal dyadic cost without any prime or exponent cap.
 - [Shared receiving columns](erdos1052-shared-column-singleton-bounds.md) bound how much shallow singleton paths can jointly pay and give a multiplicity restriction when source exponents are synchronized.
 - [Primitive receiving columns](erdos1052-primitive-transfer-forest.md) cancel common valuation scales in the downstream determinant. The resulting forest formula also discounts nearly closed transfer blocks.
 - [The aligned cross-transfer cost](erdos1052-aligned-cross-transfer-cost.md) forces large repeated payments into incompatible receiving columns, or a substantial dyadic cost, when valuations share a large common scale.
