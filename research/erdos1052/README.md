@@ -64,7 +64,7 @@ The [split-layer dyadic offset bound](erdos1052-split-layer-dyadic-offset.md) ap
 
 The [direct-layer weights](erdos1052-direct-layer-weight.md) charge primitive orders and imprimitive valuation copies when the whole transfer divides the seed. The [paired signed-layer bound](erdos1052-split-layer-paired-ratio.md) measures the reduced ratio of the two transfers, so repeated payments common to both halves cancel. The [signed direct-mass bound](erdos1052-signed-half-direct-mass.md) quantifies the unmatched ratio in sparse halves and links the certified plus-Pratt replay through index 229.
 
-The [signed-cut optimiser](erdos1052-signed-layer-optimise.md) determines the two binary forests from a proposed reduced ratio and computes exact relaxed minima for a finite selection of prime indices.
+The [signed-cut optimiser](erdos1052-signed-layer-optimise.md) determines the two binary forests from a proposed reduced ratio and computes exact relaxed minima for a finite selection of prime indices. The [small receiver tests](erdos1052-signed-small-receivers.md) give exact conditional ratio bounds and certified instances where signed routing forces 3 or 5.
 
 The [moving-transfer terminal count](erdos1052-moving-terminal-transfer.md) gives logarithmic transfer at least \(2L\log L-O(L\log\log L)\) for \(L\) charged layers at large cyclotomic scales, allowing heterogeneous receivers. The [indirect payment count](erdos1052-indirect-layer-packet-tradeoff.md) charges repeated use of the same receiving products to the forest cost and combines with the residual source-component budget.
 

@@ -88,7 +88,7 @@ def signed_halves(m):
 
 
 
-def minimise_ratio(plus, minus, factors, closure, dyadic_cap):
+def minimise_ratio(plus, minus, factors, closure, dyadic_cap, forbidden):
     """Minimum height multiplier among relaxed canonical simple ledgers."""
     seed_plus = Counter(dict(factors(plus)))
     seed_minus = Counter(dict(factors(minus)))
@@ -100,9 +100,9 @@ def minimise_ratio(plus, minus, factors, closure, dyadic_cap):
     costs = {p: ((p + 1) & -(p + 1)).bit_length() - 1 for p in primes}
     budget_factor = plus*minus
     budget_numerator = 2*(budget_factor-1)
-    best = max(plus, minus)
-    best_ratio = (plus, minus)
-    best_simple = ((), ())
+    best = None if forbidden else max(plus, minus)
+    best_ratio = None if forbidden else (plus, minus)
+    best_simple = None if forbidden else ((), ())
     visited = 0
 
     def stop(numerator, denominator, p, a, b):
@@ -113,8 +113,9 @@ def minimise_ratio(plus, minus, factors, closure, dyadic_cap):
     def visit(i, numerator, denominator, cost, abundance_num, abundance_den, simple_plus, simple_minus):
         nonlocal best, best_ratio, best_simple, visited
         visited += 1
-        if (max(numerator, denominator) >= best or cost > dyadic_cap
-                or abundance_num * budget_factor >= abundance_den * budget_numerator):
+        if ((best is not None and max(numerator, denominator) >= best) or cost > dyadic_cap
+                or abundance_num * budget_factor >= abundance_den * budget_numerator
+                or any(seed_plus[q] + seed_minus[q] > 1 for q in forbidden)):
             return
         while i < len(primes):
             p = primes[i]
@@ -122,6 +123,7 @@ def minimise_ratio(plus, minus, factors, closure, dyadic_cap):
             i += 1
             if a+b == 0:
                 continue
+            forbid_stop = p in forbidden and (p != 5 or a+b > 1)
             if a+b == 1 and p != 5:
                 target = seed_plus if a else seed_minus
                 for q, e in children[p]:
@@ -134,19 +136,22 @@ def minimise_ratio(plus, minus, factors, closure, dyadic_cap):
                 )
                 for q, e in children[p]:
                     target[q] -= e
+            if forbid_stop:
+                return
             numerator, denominator = stop(numerator, denominator, p, a, b)
-            if max(numerator, denominator) >= best:
+            if best is not None and max(numerator, denominator) >= best:
                 return
         best_ratio = (numerator, denominator)
         best = max(numerator, denominator)
         best_simple = (simple_plus, simple_minus)
 
     visit(0, 1, 1, 0, 1, 1, (), ())
-    validate_ledger(plus, minus, factors, best_ratio, best_simple, dyadic_cap)
+    if best_ratio is not None:
+        validate_ledger(plus, minus, factors, best_ratio, best_simple, dyadic_cap, forbidden)
     return best_ratio, best_simple, visited
 
 
-def validate_ledger(plus, minus, factors, ratio, simple, dyadic_cap):
+def validate_ledger(plus, minus, factors, ratio, simple, dyadic_cap, forbidden):
     """Check a minimising certificate independently using exact cut products."""
     sources = []
     cost_total = 0
@@ -168,11 +173,17 @@ def validate_ledger(plus, minus, factors, ratio, simple, dyadic_cap):
         for p in vertices:
             assert sources[side][1][p] == 1 and sources[1 - side][1][p] == 0
     assert Fraction(sources[0][0], sources[1][0]) == Fraction(*ratio)
+    for p in forbidden:
+        incoming = sources[0][1][p] + sources[1][1][p]
+        if p == 5:
+            assert incoming == 1
+        else:
+            assert incoming == 0 or (incoming == 1 and p in simple[0] + simple[1])
     assert cost_total <= dyadic_cap
     raw_seed = plus * minus
     assert product_abundance < Fraction(2*(raw_seed-1), raw_seed)
 
-def examine(m, gp_path):
+def examine(m, gp_path, receiver_conditions, only_forbidden):
     plus, minus = signed_halves(m)
     assert gcd(plus, minus) == 1 and plus * minus == 2 ** (2 * m) + 1
     hints = {value: HINTS[m, sign] for sign, value in ((1, plus), (-1, minus))
@@ -227,12 +238,30 @@ def examine(m, gp_path):
         difference = weight(plus)
         difference.subtract(weight(minus))
         # Counter.subtract retains all prime keys of both closures, including zero.
-        unrestricted = minimise_ratio(plus, minus, factors, difference, 2*m+1)
-        optimum_cost = sum(((p+1) & -(p+1)).bit_length()-1
-                           for side in unrestricted[1] for p in side)
-        dominant = unrestricted if optimum_cost <= m else minimise_ratio(
-            plus, minus, factors, difference, m
-        )
+        if receiver_conditions or only_forbidden:
+            variants = [(3,), (5,), (3, 5), (3, 5, 7)]
+            if not only_forbidden:
+                variants.insert(0, ())
+            minima = []
+            for forbidden in variants:
+                ratio, _, visited = minimise_ratio(plus, minus, factors, difference, m, forbidden)
+                minima.append([list(forbidden), list(map(str, ratio)) if ratio else None, visited])
+            result_fields = {"conditional_minima_dominant": minima}
+        else:
+            unrestricted = minimise_ratio(plus, minus, factors, difference, 2*m+1, ())
+            optimum_cost = sum(((p+1) & -(p+1)).bit_length()-1
+                               for side in unrestricted[1] for p in side)
+            dominant = unrestricted if optimum_cost <= m else minimise_ratio(
+                plus, minus, factors, difference, m, ()
+            )
+            result_fields = {
+                "minimum_height_ratio": list(map(str, unrestricted[0])),
+                "minimum_height_simple": unrestricted[1],
+                "minimum_height_search_nodes": unrestricted[2],
+                "minimum_height_ratio_dominant": list(map(str, dominant[0])),
+                "minimum_height_simple_dominant": dominant[1],
+                "minimum_height_search_nodes_dominant": dominant[2],
+            }
         gp.stdin.write("\\q\n")
         gp.stdin.flush()
 
@@ -266,18 +295,18 @@ def examine(m, gp_path):
         "terminal_deltas": {q: k for q, k in difference.items() if k and (q + 1) & q == 0},
         "bound_positive": str(max(positive_bands.values(), default=1)),
         "bound_negative": str(max(negative_bands.values(), default=1)),
-        "minimum_height_ratio": list(map(str, unrestricted[0])),
-        "minimum_height_simple": unrestricted[1],
-        "minimum_height_search_nodes": unrestricted[2],
-        "minimum_height_ratio_dominant": list(map(str, dominant[0])),
-        "minimum_height_simple_dominant": dominant[1],
-        "minimum_height_search_nodes_dominant": dominant[2],
+        **result_fields,
     }
 
 
-def scan_one(m, gp_path, timeout):
+def scan_one(m, gp_path, timeout, receiver_conditions, only_forbidden):
+    arguments = [sys.executable, __file__, "--worker", str(m), "--gp", gp_path]
+    if receiver_conditions:
+        arguments.append("--receiver-conditions")
+    if only_forbidden:
+        arguments.append("--only-forbidden")
     with subprocess.Popen(
-        [sys.executable, __file__, "--worker", str(m), "--gp", gp_path],
+        arguments,
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True,
     ) as worker:
         try:
@@ -299,17 +328,23 @@ def main():
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--gp", default=shutil.which("gp"))
     parser.add_argument("--worker", type=int, help=argparse.SUPPRESS)
+    parser.add_argument("--receiver-conditions", action="store_true",
+                        help="include dominant ledgers that forbid selected repeated recipients")
+    parser.add_argument("--only-forbidden", action="store_true",
+                        help="run only the four restricted dominant ledgers")
     options = parser.parse_args()
     if not options.gp:
         parser.error("PARI/GP is required")
     if options.worker is not None:
-        print(json.dumps(examine(options.worker, options.gp)))
+        print(json.dumps(examine(options.worker, options.gp, options.receiver_conditions, options.only_forbidden)))
         return
     indices = [
         m for m in range(max(3, options.floor), options.ceiling + 1)
         if is_small_prime(m)
     ]
-    method = partial(scan_one, gp_path=options.gp, timeout=options.timeout)
+    method = partial(scan_one, gp_path=options.gp, timeout=options.timeout,
+                     receiver_conditions=options.receiver_conditions,
+                     only_forbidden=options.only_forbidden)
     with concurrent.futures.ThreadPoolExecutor(max_workers=options.workers) as executor:
         for record in executor.map(method, indices):
             print(json.dumps(record), flush=True)

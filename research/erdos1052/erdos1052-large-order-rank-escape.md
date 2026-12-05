@@ -204,3 +204,104 @@ Take \(S\) to be the entire set of repeated bases at most
 \(a^\theta\). All escaping good payments go above \(a^\theta\)
 and satisfy (5), now also charging the fixed bounded bases
 when they are present.
+
+## Two-step pressure from one even-exponent receiver
+
+Suppose \(q^e\) is one repeated source with \(e=2^s m\),
+\(s\ge1\). Every immediate odd receiver has base
+\(r\equiv1\bmod2^{s+1}\) and therefore, if \(r\) is simple,
+the cost of \(r+1\) is one. Write
+\[
+ r+1=2q^{h_r}D_r,\qquad (q,D_r)=1,\qquad h_r\ge0.
+\]
+Let \(N\) count the immediate simple recipients and put
+\(u=\operatorname{ord}_{2^s}(q)\), taking the group modulo
+2 to have order one. For each fixed \(D\), the exponents
+\(h_r\) of those recipients with \(D_r=D\) lie in one
+progression modulo \(u\), since \(q^{h_r}D\equiv1\bmod2^s\).
+They are distinct because \(r=2q^{h_r}D-1\).
+If \(n_D\) such exponents have sum \(E_D\), then
+\(E_D\ge u n_D(n_D-1)/2\). The complete incoming
+capacity at \(q\) gives \(\sum_D E_D\le e\). Thus
+Cauchy–Schwarz gives
+\[
+ \#\{r\text{ immediate simple}:D_r\le Y\}
+ \le \lfloor Y\rfloor+\sqrt{2\lfloor Y\rfloor e/u}.
+ \tag{6}
+\]
+If \(Y=\lfloor\min(N/8,N^2u/(128e))\rfloor\ge1\),
+then at least \(3N/4\) immediate simple rows have
+\(D_r>Y\). Each such row pays at least one base other
+than \(q\). At most \(\pi(L)\) of them can pay only simple
+bases at most \(L\) outside \(q\), since no two can pay the
+same simple prime. The rest each supply a distinct simple
+grandchild above \(L\) or make a payment to an external
+repeated prime other than \(q\). Thus for a sufficiently
+small absolute \(c>0\), taking \(L=cN\log(2N)\) gives at
+least \(N/2\) rows of this latter type for large \(N\).
+Deduplicating the repeated primes can lose at most the
+number of available valuation units at those primes.
+For example if the external repeated recipients have
+exponent at most \(E_0\), a family of \(M\) rows of this
+type without a large simple grandchild uses at least
+\(M/E_0\) distinct external repeated bases.
+
+Another estimate controls the log mass of cheap-to-external
+immediate simple rows. For fixed \(D\), the relations
+\(r\mid q^e+1\) and \(2Dq^{h_r}\equiv1\bmod r\) imply
+\(r\mid (2D)^{2e}-1\). Distinct such \(r\) therefore obey
+\[
+ \sum_{\substack{r\text{ immediate simple}\\D_r\le Y}}\log r
+ \le 2e\sum_{1\le D\le Y}\log(2D).
+ \tag{7}
+\]
+For growing \(q\), the fraction of total source log weight in
+such rows is \(O(Y\log(2Y)/\log q)\). Unlike (6), this is a
+mass bound even if there are few immediate simple recipients.
+
+### A linear two-step bound when \(2q\mid e\)
+
+Write \(v=v_q(m)\ge1\). The raw layers \(d\mid m\) with \(q\mid d\)
+have combined leading log degree
+\[
+ 2^s\log q\sum_{\substack{d\mid m\\q\mid d}}\varphi(d)
+ = e\log q(1-q^{-v}).
+\]
+This follows from multiplicativity and
+\(\sum_{i=1}^{v}\varphi(q^i)=q^v-1\).
+By (2) and the raw appearance formula, the total log weight
+\(M\) in primitive copies of these layers is at least
+\[
+ e\log q(1-q^{-v})-\frac{\tau(m)}{q^{2^s}-1}-\log m.
+\]
+Each retained receiving prime \(r\) satisfies \(r\equiv1\bmod q\)
+as well as \(r\equiv1\bmod2^{s+1}\). If \(r\) is repeated,
+count the selected primitive copies delivered to this external
+base at the first step. If \(r\) is simple, the odd part
+\((r+1)/2\) is prime to \(q\), so count its full odd payments
+at the second step. Their log weight is at least
+\(\log r-\log2\). The resulting transfers away from \(q\)
+at these two steps have total log weight at least
+\[
+ e\log q(1-q^{-v})-o(e\log q)\qquad(e\log q\to\infty),
+ \tag{8}
+\]
+uniformly in this phase. For the loss from the simple roots,
+split their count at \(Z=(e\log q)^{1/2}\): there are at most
+\(Z\) below this bound, and at most \(M/\log Z\) above it.
+The other errors are \(o(e\log q)\) by the divisor bound.
+
+Each simple second-step recipient is distinct, and those up
+to \(Y\) contribute at most \(\vartheta(Y)\). Each repeated
+recipient is charged at most its full exponent: if it appears
+at both steps, the two payments have distinct suppliers.
+Consequently large simple second-step rows and the sum of full
+log heights at distinct external repeated recipients together
+account for (8) less \(\vartheta(Y)\). For example, when there
+is no simple second-step row above \(Y=o(e\log q)\), at least
+\((1-q^{-v}-o(1))e\log q\) of capacity is imposed on the
+external repeated set. If there are at most \(K\) of those bases,
+one of their full rows is at least
+\(q^{(1-q^{-v}-o(1))e/K}\). Condition \(2q\mid e\) is not implied
+by middle-mantissa localization and is essential to this version
+of the argument.
