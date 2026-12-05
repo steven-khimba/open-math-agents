@@ -104,3 +104,23 @@ independent cycles with every edge still of weight at
 least \(\sqrt W\). The witnesses use that many distinct
 physical suppliers. Several of the cycles can induce the
 same cycle after contracting the simple forests.
+
+## Contracting the retained union improves the scale loss
+
+When the initial cycle already uses no direct repeated edge, set
+\(A'=J+J_0+\log(2n)\) and \(B'=4m\). The same expansion bound holds
+with \(A',B'\) in place of \(A,B\). In addition, the newly added
+parts can be chosen as directed ears with disjoint internal vertices.
+
+Indeed, the retained union \(U\) is strongly connected. Before
+decomposing the flow, contract it to one vertex and discard internal
+loops. The cut inflow is unchanged. Each simple source-to-sink path
+or simple cycle now enters that vertex at most once, so the path and
+marked-cycle bound is \(J+J_0+mt\). For \(w\ge2A'\), taking
+\(t=w/(4m)\) leaves positive unmarked cycle flow through the contracted
+vertex by (1). Its uncontracted segment is an ear with both ends in
+\(U\) and every internal vertex outside \(U\). Close it using a simple
+path in \(U\) (empty if the two ends coincide). This gives a new cycle
+with no direct repeated edge. Its entering edge is new, so it increases
+the cycle rank. After adding the ear, the union remains strongly
+connected, and a later ear uses entirely new internal vertices.
