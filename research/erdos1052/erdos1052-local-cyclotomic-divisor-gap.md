@@ -180,3 +180,156 @@ remaining low-phase prime-exponent branch: a single large
 root per source can satisfy all the immediate layer and
 no-sharing conditions. Additional restrictions on paths
 after the first generation are necessary to exclude that branch.
+
+## Exact common factors and the singleton's next payment
+
+For each origin \(q\) define the odd baseline \(B_q\) to be
+the odd part of \(q^h+1\) in the low phase and 1 in the high
+phase. The two sides of the split have disjoint support, with
+baseline primes at most \(P\) and simple quotient primes above
+\(P\). Thus for distinct \(q,r\in\mathcal Q\) there is the
+exact identity
+\[
+ \gcd\big((q^{e_q}+1)_{\rm odd},(r^{e_r}+1)_{\rm odd}\big)
+ =\gcd(B_q,B_r).
+\]
+There are no shared high prime factors, including across unequal
+exponent indices, by valuation capacity. The entire direct
+repeat-to-repeat graph inside the closure consequently has at
+most \(O(P^2)\) arcs: each arc spends at least \(\log3\) in the
+direct log budget. In the exponentially near-ceiling regime
+with \(P\le a^\theta\), \(\theta<1/2\), this is
+\(o(a/(\log\log a)^2)\). Any downstream arc demand of that
+latter size must therefore be carried almost entirely by
+simple-mediated payments.
+
+If the low-phase simple quotient is a single prime \(r\),
+then the exact divisor counts force \(m_0=1\) and \(m_1\) to
+be an odd prime. More directly, with \(e_q/h=m_1\) odd,
+the alternating quotient has constant term 1 as a polynomial
+in \(q^h\). Thus \(r\equiv1\bmod q^h\), so \(r+1\) cannot
+return even one copy of \(q\) directly. If \(r\) has any odd
+output, it must pay a simple child or a different repeated
+base. This last assertion is about the next physical row
+only; a longer simple path can still return to \(q\).
+
+In the high phase, a single simple child implies \(m=1\).
+Then \(s\ge1\) and its value is \(r=(q^{2^s}+1)/2\).
+Consequently \(2(r+1)=q^{2^s}+3\), so the child returns
+no copy of \(q\) immediately unless \(q=3\), in which
+case it returns exactly one. This follows by reduction
+modulo \(q\), and modulo 9 when \(q=3\).
+
+## The local cut budget with no exterior cap
+
+For a downstream-closed collection \(\mathcal Q\), let
+\(I_{\mathcal Q}\) be the odd product of all payments entering it
+from outside, including binary receipts, and \(C_{\mathcal Q}\)
+its total dyadic cost. Cancelling internal valuations gives
+\[
+ A_{\mathcal Q}=\frac{2^{C_{\mathcal Q}}}{I_{\mathcal Q}}.
+ \tag{3}
+\]
+Also \(I_{\mathcal Q}\le D\), where \(D\) is the binary transfer
+into all repeated bases. To verify this without bounding the
+outside sources, let \(\mathcal H\) be the complementary repeated
+groups. There are no payments from \(\mathcal Q\) into
+\(\mathcal H\). Cancelling the internal valuations of
+\(\mathcal H\) gives
+\[
+ D_{\mathrm{bin}\to\mathcal H} A_{\mathcal H}
+   = 2^{C_{\mathcal H}} D_{\mathcal H\to\mathcal Q}.
+\]
+Multiplying by the direct binary input to \(\mathcal Q\) gives
+\(I_{\mathcal Q}=D A_{\mathcal H}/2^{C_{\mathcal H}}\).
+Each nonempty outside group has abundance below two and cost
+at least one, proving the bound. The empty complement gives
+equality.
+
+Write \(g_*=\log(D/G_*)\) for the residual log gap, so
+\(1<A_{\mathcal Q}\le1+e^{-g_*}\). The numerator in
+\(A_{\mathcal Q}-1=(2^{C_{\mathcal Q}}-I_{\mathcal Q})/
+ I_{\mathcal Q}\)
+is a positive integer. Hence
+\[
+ I_{\mathcal Q}\ge e^{g_*},\qquad
+ C_{\mathcal Q}>g_*/\log2 .
+ \tag{4}
+\]
+In particular at \(g_*\ge\gamma a\) there are only \(O_\gamma(1)\)
+terminal strongly connected components, because each is
+downstream closed and their physical costs are disjoint.
+More generally any pairwise disjoint nonempty downstream
+closures have this bound on their number.
+
+The input \(I_{\mathcal Q}\) has prime support in \(\mathcal Q\).
+Consequently the
+[rational logarithmic-form bound](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf#page=21)
+applied to \(2^{C_{\mathcal Q}}/I_{\mathcal Q}-1\) requires,
+at \(g_*\ge\gamma a\),
+\[
+ \log a\le r_I\log 30+\sum_{p\mid I_{\mathcal Q}}\log(1+\log p)
+       +O_\gamma(\log(r_I+2)+\log\log(a+3)),
+\]
+where \(r_I\) is the number of distinct primes in \(I_{\mathcal Q}\).
+The coefficient bound is \(O(a+1)\), since \(I_{\mathcal Q}\le D
+\le2^a+1\) and \(C_{\mathcal Q}\le a+1\).
+If \(P\le a^\theta\), this forces
+\[
+ |\mathcal Q|\ge r_I\ge(1-o(1))\frac{\log a}{\log\log a}.
+\]
+Using the prime number theorem for the primes through \(P\)
+also gives \(P\ge(1-o(1))\log a\).
+Both restrictions are local and allow arbitrary repeated bases
+in the exterior. In particular a terminal component of bounded
+rank cannot have all its repeated bases polynomially bounded in
+\(a\) at the exponential gap scale.
+
+## The small-receiver height bound localises
+
+Let the chosen origin be an indirect binary receiver
+\(p_0\le(\log(a+3))^{O(1)}\) and let \(\mathcal Q\) be its
+downstream closure. Such a receiver is supplied by the
+[local receiver sieve](erdos1052-local-receiver-sieve.md)
+when the binary simple abundance is sufficiently close to two;
+\(g_*\ge\gamma a\) ensures that proximity for large \(a\).
+Let \(J_{\mathcal Q}\) be the total log weight paid by simple
+rows in these groups to repeated bases, and \(E=\max_{q\in\mathcal Q}
+e_q\log q\). For any internal direct repeated payment from one
+source \(q^e\) to \(r\ne q\), put \(d=\operatorname{ord}_r(q)/2\).
+Odd lifting gives
+\[
+ v_r(q^e+1)\log r
+ \le (r-1)\log q/2+\log2+\log e .
+\]
+Here \(d\le(r-1)/2\) and \(r\nmid d\) because the order
+divides \(r-1\); the lift part at that receiver is at most
+\(\log e\). The source never pays its own base directly.
+With \(r_0=|\mathcal Q|\), the largest incoming column obeys
+\[
+ E\ll (a+1)+J_{\mathcal Q}+r_0 P\log(3P)+r_0\log(2+E).
+\]
+The term \(a+1\) bounds all exterior input by (3), irrespective
+of exterior prime heights. Absorb the last term as in the
+[height budget](erdos1052-small-receiver-height-budget.md);
+\(E\ll 3+a+J_{\mathcal Q}+r_0P\log(3P)\).
+In the range of (2) above, the entire internal direct term
+can instead be bounded by \(O(P^2)\), with no dependence on \(E\).
+
+The
+[downstream two-logarithm bound](erdos1052-terminal-component-determinant.md#extending-the-bound-across-several-components)
+now gives \(g_*\ll\log p_0(1+r_0\log(2+E))\).
+If \(g_*\ge\gamma a\) and this **local** \(P\le a^\theta\)
+for fixed \(0<\theta<1\), using \(r_0\ll_\theta
+a^\theta/\log a\) yields
+\[
+ \log(3+J_{\mathcal Q})\gg_{\gamma,\theta}
+      \frac{a^{1-\theta}\log a}{\log\log(a+3)} .
+\]
+The other terms of the bound on \(E\) are polynomial in \(a\).
+Thus the large simple-mediated paths occur in the capped closure
+itself and cannot be explained by exterior repeated heights.
+The same input and support localization applies to the
+packet-band estimates for this closure: its groups spend at
+most \(C_{\mathcal Q}\) dyadic units and their receiving supports
+all lie in \(\mathcal Q\).

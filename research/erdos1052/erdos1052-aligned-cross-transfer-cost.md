@@ -84,3 +84,62 @@ coefficient or a logarithm is zero, the remaining nonzero
 term satisfies the same bound directly by rational spacing.
 This estimate also constrains fully aligned cross-transfer
 when \(X_p\) is growing.
+
+## The common alignment of a whole cut is bounded
+
+For any nonempty union of repeated groups, let \(I,O\) be
+the exact exterior odd input and output products, and let
+\(K\) be its dyadic cost. Its abundance is
+\(A=2^K O/I\in(1,1+e^{-g}]\). Since \(K\ge1\) and \(A<2\),
+\(I/O>1\). Let \(L\) be the gcd of the nonzero prime
+valuations of \(I/O\), so \(I/O=(X/Y)^L\) with \(X>Y\)
+coprime odd integers. In particular \(X\ge3\) and \(X^L\le I\).
+
+Write
+\[
+  \log A=(K\bmod L)\log2+L\log(2^{\lfloor K/L\rfloor}Y/X).
+\]
+The rational logarithmic height of the second argument is
+at most \(1+\log X\), since \(A<2\) bounds its numerator by
+\(2^{1/L}X\). The coefficients are at most \(L\), and the
+form is strictly positive. The same two-logarithm bound gives
+\[
+  g\ll (1+\log X)\log(L+2)
+        \ll \frac{\log I}{L}\log(L+2).
+\]
+This holds with any number of prime factors in \(I\) or
+\(O\). For a strongly connected component or a
+downstream-closed union, \(\log I\le\log D\ll a\) by the
+[exterior cut bound](erdos1052-near-ceiling-simple-export-budget.md).
+When \(g\ge\gamma a\) for fixed \(\gamma>0\), \(L\) is
+therefore bounded in terms of \(\gamma\). For an antichain
+of components the sharper aggregate bound
+\(\sum_Q L_Q/\log(L_Q+2)\ll \log D/g\) follows by summing
+their disjoint input budgets. In a downstream-closed
+union \(O=1\), so the result directly constrains the
+gcd of its exterior receiving valuations.
+
+For approximate alignment write \(I=I_0X^L\),
+\(O=O_0Y^L\) with \(I_0,O_0\) the \(L\)-free parts,
+and put \(B=\log I_0+\log O_0\). Then
+\[
+  \log A=(K\bmod L)\log2+\log(O_0/I_0)
+               +L\log(2^{\lfloor K/L\rfloor}Y/X).
+\]
+The height of the last rational is at most
+\(1+(\log I+B)/L\): before reducing, its denominator is
+\(X\) and its numerator is bounded by
+\(X(2I_0/O_0)^{1/L}\).
+Since the cut dissipates, \(B\le 2\log I\). Applying the
+three-logarithm bound, with coincident or trivial arguments
+allowed by merging or dropping them, gives
+\[
+  g\ll (1+B)(1+\log I/L)\log(L+2).
+\]
+Thus for \(2\le L\le\log I\), \(I\le D\) and \(g\ge\gamma a\),
+one has \(1+B\gg_\gamma L/\log(L+2)\). If selected packets
+on each side of the cut have aggregate valuations divisible
+by \(L\) at each prime, the \(L\)-free parts divide the
+corresponding omitted products. Hence the lower bound is
+also a quantitative obstruction to omitting little
+exterior transfer from a large aligned selection.
