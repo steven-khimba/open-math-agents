@@ -47,6 +47,21 @@ If \(j>0\), then \(h\mid r-1\), making \(r\) the largest prime divisor of \(d\) 
 
 At a prime-power index \(\ell^i\), the only possible imprimitive prime is \(\ell\), with primitive index 1. If \(\ell\in B\), it supplies one copy in each such layer and a separate primitive share in \(V_1\). If \(\ell\notin B\), each layer has a primitive repeated prime \(r_{\ell,i}\ge 4k\ell^i+1\). Distinct pairs \((\ell,i)\) have distinct primitive orders and hence different selected primes. No such selected prime is in \(V_1\) or among the primes in \(B\), because the latter primes have primitive index 1. This proves the first inequality of (2). The charges at indices in \(B\) can be combined with a copy of each \(\ell\) in \(V_1\), giving \(\ell^{v_\ell(m)+1}\ge(4k+1)\ell^{v_\ell(m)}\). For \(\ell\notin B\), the top factor \(4k\ell^{v_\ell(m)}+1\) exceeds \(4k\ell^{v_\ell(m)}\). This proves the simpler last bound in (2).
 
+An additional independent factor comes from each mixed squarefree layer. These indices are distinct from the initial and prime-power indices already used in (2), so they contribute new valuations even if an individual charged prime has already appeared. Each adds at least \(4k+1\), giving
+\[
+ D\ge m(4k)^{w}(4k+1)^{2^w-w-1},\qquad w=\omega(m).
+\]
+In particular \(D\ge m(4k+1)^w\): if \(w\ge2\), the additional exponent \(2^w-w-1\ge w-1\) covers the ratio \((1+1/(4k))^w\). If \(w=1\) and its prime is in \(B\), the pooled overlap bound \(\ell^{v_\ell(m)+1}\) already gives the claim. If \(w=1\) and its prime is not in \(B\), the initial factor \(V_1\ge4k+1\) is spare and is sufficient after counting the top primitive prime. The case \(w=0\) is immediate.
+
+### Fixed support with unbounded exponents
+
+If \(D>1\) has support in a fixed finite set \(S\) of odd primes, the condition \(D\mid X^m+1\) bounds \(a\) even if the exponents in \(D\) vary. Indeed some \(r\in S\) divides the seed, so \(2k\mid\operatorname{ord}_r(2)\) and \(k\) is bounded. For each of the finitely many \(k\), use the [all-phase pure prime-power restrictions](erdos1052-charged-layer-determination.md#a-uniform-multiplicity-budget-in-the-odd-binary-exponent). Every prime-power layer is charged, except possibly \(k=2,d=3\). A prime-power index \(d=\ell^i\) above the primitive indices for all seed primes in \(S\) must then have \(V_d=\ell\), with \(\ell\in S\) and primitive index 1. This is the only possible imprimitive factor and has valuation one in that layer. For \(X^{\ell^{i-1}}>4\max S\), its negative ratio \(f_d\) yields
+\[
+ 1<M(\ell)<A_d=M(\ell)/f_d<2,\qquad
+ M(\ell)=\ell/2^{\lfloor\log_2\ell\rfloor}.
+\]
+The cost branch is forced because the middle ratio is in \((1,2)\). The upper bound follows from \(M(\ell)\le2-1/\ell\) and \(f_d>1-X^{-\ell^{i-1}}\). Each such index spends at least the fixed positive log abundance \(\log M(\ell)\), so only boundedly many may occur for any \(\ell\in S\). The excluded finite range of \(X^{\ell^{i-1}}\) allows only bounded \(i\) once \(\ell\in S\), and any prime \(\ell\notin S\) must have its top index at most the maximum of the primitive indices and 3. Thus there are finitely many \(m\).
+
 ## Restrictions on a proper positive cofactor
 
 For any positive layer with \(1<V_d<F_d\), put \(b_d=\lfloor\log_2 V_d\rfloor\) and \(M(V_d)=V_d/2^{b_d}\). Let \(\Delta>0\) be the uniform gap below 2 for closed squarefree configurations. If \(k\) is large enough that \(2\exp(-1/(X-1))>2-\Delta\), then
@@ -132,3 +147,66 @@ In the other case, \((1+\log T)^{-K_S}\le2/[c_S(X-1)]\). Summing both cases and 
  \le (2/c_S)(\log 2+L/(X-1)).
 \]
 The function \(u\mapsto(1+u)^{-K_S}\) is decreasing and convex for \(u\ge0\). Jensen's inequality, together with \(\log D\ge\sum_d\log T_d\), gives (7). When \(L\lesssim X\) and \(S\) is fixed, this forces \(\log D\gg_S L^{1+1/K_S}\) for large \(L\). The bound alone does not give a uniform bound on the binary exponent when the transfer and its receiving support can grow.
+
+### A stronger count from distinct terminal rows
+
+Write \(H=1+\log D\) and again suppose each selected \(T_d>1\) is supported on fixed \(S\). Call an index selected here if the slightly stronger local condition
+\[
+ |\log f_d|<\tfrac12 c_S H^{-K_S}
+ \tag{8}
+\]
+holds. Then the number of these indices is
+\[
+ L\ll_S (1+\log H)^{|S|+1}.
+ \tag{9}
+\]
+One sufficient condition for (8) is \(X^{d/\operatorname{rad}(d)}\gg_S H^{K_S}\), with a sufficiently large constant, since \(|\log f_d|\le X^{-d/\operatorname{rad}(d)}/(1-X^{-1})\). For all prime-power indices \(\ell^i\), one has more directly \(|\log f_{\ell^i}|<X^{-\ell^{i-1}}\). These individual errors also allow an improvement to (7), with \(L/(X-1)\) replaced by \(\sum_d|\log f_d|\). The sum over all prime-power indices is at most \(\omega(m)/X+X^{-3}/(1-X^{-1})\), since the integers \(\ell^{i-1}\), \(i\ge2\), are distinct.
+
+For (9), the logarithmic gap argument shows that every layer satisfying (8) has \(\log A_d>\tfrac12c_S H^{-K_S}\). In particular its forest is nonempty. Every terminal row \(q\) has successor \(q+1\) supported on \(\{2\}\cup S\), because a terminal has no simple children. Assign each row of this forest to any one of its terminal descendants. Rows assigned to one terminal lie on its upward path, and along that path the successive values are at least \(2q-1\) and at least twice the previous value minus one. The standard path telescoping puts its log abundance below
+\[
+ \log\frac{q+1}{q-1}\le\frac4{q+1}.
+\]
+Distinct terminals and disjoint layer forests allow the same possible successor \(q+1\) to be used only once.
+
+Let \(s=|S|+1\). There are \(O_S((1+\log B)^s)\) integers up to \(B\) supported on \(\{2\}\cup S\), by bounding each prime exponent separately. The sum of their reciprocals above \(B\) is \(O_S((1+\log B)^s/B)\), by summing on dyadic intervals above \(B\). Choose \(B=C H^{K_S+1}\) with a sufficiently large constant \(C\) depending on \(S\). Then four times the entire reciprocal tail above \(B\) is less than \((c_S/2)H^{-K_S}\). To see the uniform choice, bound \((1+\log B)^s/H\) by a constant depending on \(K_S,s\) times \((1+\log C)^s\), and then choose \(C\) so \((1+\log C)^s/C\) is sufficiently small. A layer satisfying (8) must therefore have a terminal whose successor is at most \(B\). Those witnesses are distinct between layers, proving (9).
+
+If \(X\) is sufficiently large relative to \(H^{K_S}\), (9) holds for every charged layer supported on \(S\). If \(k\) is fixed, it still holds for all charged prime-power layers \(\ell^i\) with \(k\ell^{i-1}\) above a fixed multiple of \(1+\log H\). This estimate uses no bound on tree shapes or the number of receiving valuations. It depends on fixed receiving support and does not address unbounded support.
+
+
+### Consequences for the binary exponent at fixed support
+
+Suppose \(S\) supports the full repeated transfer. In the high
+phase where \(k\) exceeds the uniform pure-configuration gap
+threshold and \(2^k\) exceeds a sufficiently large
+\(S\)-dependent constant times \((1+a)^{K_S}\), every positive
+squarefree index must charge and satisfies (8). Indeed an
+uncharged raw factor is a closed squarefree configuration,
+and its abundance at a positive index is too near 2. At
+least \(2^{\omega(m)-1}\) indices are positive squarefree
+when \(m>1\). Since \(D\le2^a+1\), (9) now gives
+\[
+  \omega(m)\le (|S|+1)\log_2(1+\log(a+1))+O_S(1).
+\]
+This particular bound allows indirect transfer. It is a count
+on distinct exponent primes, rather than a bound on \(a\).
+
+If the transfer is entirely direct, fixed \(S\) also bounds
+\(a\), without a high-phase assumption. When repeated odd
+rows exist, the exact group balances imply \(D>1\), so some
+\(r\in S\) divides the seed and \(2k\) divides its order
+modulo \(r\). Thus \(k\) has only finitely many possibilities.
+The [prime-power layer exclusions](erdos1052-charged-layer-determination.md#a-uniform-multiplicity-budget-in-the-odd-binary-exponent)
+force all sufficiently large prime-power indices \(\ell^i\)
+to charge. A charged direct index beyond the primitive
+indices of \(S\) can be paid only by its imprimitive prime
+\(\ell\), with valuation one. In particular \(\ell\in S\) and
+the primitive index of \(\ell\) is 1. At all such sufficiently
+large indices, \(f_{\ell^i}<1\) and \(M(\ell)/f_{\ell^i}<2\).
+The closed forest at that index therefore has abundance
+\(M(\ell)/f_{\ell^i}\ge M(\ell)>1\). The minimum of the
+positive numbers \(\log M(\ell)\) over the finite set of
+eligible \(\ell\) bounds how many of these indices can occur,
+because the log abundances sum to less than \(\log 2\).
+The remaining indices are bounded and \(m\) follows. When there
+are no repeated odd rows, Graham's squarefree classification
+already bounds \(a\).

@@ -105,7 +105,7 @@ The product of the abundances on \(S\) is strictly between one and two, so the i
 \]
 If \(S\) is a source strongly connected component of the repeated-donor graph, all its outside receipts are binary. The binary input can then be computed as the product of the factors or valuation units in the split-layer ledger that are assigned to repeated primes in \(S\). This allows separate charges per source component even when a layer splits across components, or different layers pay the same repeated prime.
 
-A cofactor-free factor comes from the phase-free minimum-mark inequality. Set
+A cofactor-free factor comes from the [ranked return bound](erdos1052-minimum-return-multiplicity.md#ranked-consequence). Set
 \[
  R_p=
  \begin{cases}
