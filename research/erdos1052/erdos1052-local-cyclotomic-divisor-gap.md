@@ -181,6 +181,22 @@ root per source can satisfy all the immediate layer and
 no-sharing conditions. Additional restrictions on paths
 after the first generation are necessary to exclude that branch.
 
+The same obstruction occurs with parameters satisfying the
+strong numerical gap hypothesis. Take \(P=7\), \(g=100\), and
+the two source rows \(3^{281}\), \(7^{61}\). Both baselines
+have odd part 1, and each quotient
+\(r=(q^\ell+1)/(q+1)\) is a single prime of exact order
+\(2\ell\), with \(\log r>100\). Here \(100>1+49\log7\).
+The checks can be replayed as follows.
+
+~~~gp
+for(i=1,2,q=[3,7][i];ell=[281,61][i];r=(q^ell+1)/(q+1);print(q," ",ell," prime=",isprime(r)," order=",znorder(Mod(q,r))," logroot=",log(r)));
+~~~
+
+This tests the first-generation arithmetic and the gap only.
+It supplies neither incoming valuation balance nor a closed
+descendant configuration.
+
 ## Exact common factors and the singleton's next payment
 
 For each origin \(q\) define the odd baseline \(B_q\) to be
