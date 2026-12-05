@@ -146,3 +146,75 @@ In particular if at most \(t_0\ge1\) primes lie above
 \(\log q\ge a^{1/t_0-o(1)}\). This allows arbitrarily many
 small receiving primes and isolates a large-prime
 alternative with no upper bound on the other bases.
+
+## Exact bounded frontier scan
+
+The [integer sieve replay](erdos1052-prime-adic-cut-gap-scan.py)
+excludes all \(16{,}648{,}192\) pairs \(64\le K\le8192\),
+\(1\le G'\le4095\) with \(G'\) odd, for which
+\(2^K-G'\) could have every prime factor at most 127.
+For each odd prime \(q\le127\), the sieve marks its
+valuation at all gaps in the progression
+\(G'\equiv2^K\bmod q^j\) for each possible power \(q^j\).
+The integer bit length of \(q^{64}\) is an upper bound
+for \(64\log_2q\). Thus the sieve gives an exact upper
+bound for the small-prime log mass. A smooth candidate
+would need mass greater than \(64(K-1)\) on that scale.
+There are no finalists even before exact trial division.
+
+In particular if \(76\le b\le8192\) and \(G\le4095\),
+every nonempty downstream-closed cut has an exterior
+receiving prime above 127. Its complement spends at
+most 11 dyadic units because \(2^sG_{\rm suf}\le G\)
+with \(G_{\rm suf}\ge1\). Its remaining cost and gap
+therefore lie inside the checked box.
+
+## Common primes at successive frontiers
+
+If two distinct processed prefix costs are \(s<t\), with
+positive suffix gaps \(G_s,G_t\), then
+\[
+  0<2^{t-s}F_t-F_s=G_s-2^{t-s}G_t<G_s.
+\]
+The sign follows because the groups processed between
+the two cuts have abundance greater than one. Hence
+\(\gcd(F_s,F_t)<G_s\le G/2^s\). In particular all prime
+factors of \(F_s\) above \(G_s\) must belong to the next
+component: a prime in any other unprocessed component
+would persist to the next frontier. The same argument
+bounds the whole bypass factor by \(G_s\), since all
+valuation units assigned to other unprocessed components
+remain in the frontier. Across distinct nonempty frontiers
+the prime supports above the global \(G\) are disjoint.
+
+## A near-linear receiving base before the final component
+
+Let a component \(Q\) be processed at cost \(s\) in
+topological order, with at least one component remaining
+after it. Put \(H_s=\log G_s\) and let \(k\) be the cost
+of \(Q\). Applying the remaining integer-gap identity
+after this step gives \(2^k\le G_s\), so
+\(k\le H_s/\log2\). The number of different exterior
+receiving primes of \(Q\) is at most \(k\), because these
+are repeated origins of \(Q\) and each costs at least
+one unit. For a receiving prime \(q\le a\), the individual
+form of (3) bounds its log weight by
+\(O(q(H_s+\log(a+3))\log(a+3))\). Since \(Q\) needs incoming
+log weight at least \(g\), its largest exterior receiving
+prime \(P_Q\) satisfies
+\[
+ P_Q\gg \frac{g}{H_s(H_s+\log(a+3))\log(a+3)}
+\]
+if \(P_Q\le a\); the asserted scale needs no estimate
+when \(P_Q>a\).
+
+In particular, when \(g\ge\gamma a\) and \(G\le a^B\)
+for fixed \(\gamma,B>0\), every component processed
+before the last needs an exterior receiver
+\(\gg_{\gamma,B}a/(\log(a+3))^3\).
+If all repeated bases are bounded by \(a^\theta\) for
+fixed \(\theta<1\), this forces the entire residual
+graph to be strongly connected for sufficiently large
+\(a\). More generally if \(\log G\le a^\eta\) for
+fixed \(\eta>0\), the same conclusion holds when
+\(\theta+2\eta<1\).

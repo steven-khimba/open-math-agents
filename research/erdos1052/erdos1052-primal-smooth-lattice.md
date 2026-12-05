@@ -67,3 +67,31 @@ Then \(0<\log(AU/q^e)\le(\operatorname{bitlen}(2r)+1)/L\).
 The unsigned log coefficients of \(AU\) sum to at most
 \(\operatorname{bitlen}(2(q^e+1))\), since \(A_F<2\).
 Those bounds give the singleton mode in the replay.
+
+## Combining with a real logarithmic upper bound
+
+One can rule out every cost, under the additional hypothesis
+\(g=\log(D/G)\ge a/10^{11}\), for each cap in the table.
+Let \(d=\pi(P)\) and set
+\[
+  M_P=2\cdot30^{d+3}d^5\prod_{p\le P}\operatorname{bitlen}(p).
+\]
+The rational [Matveev estimate](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf#page=21)
+on \(2^C/I-1\) gives \(g<M_P(1+\log C)\), since the
+coefficient bound is \(C\) and its positive value is at
+most \(e^{-g}\). Combined with \(a\ge C-1\), this
+requires \(C-1<10^{11}M_P(1+\log C)\).
+For \(P=13,23,31\) the exact lattice threshold \(C_0\)
+instead satisfies \(C_0-1>10^{11}M_P(1+\operatorname{bitlen}(C_0))\),
+as checked by the replay. The function
+\((C-1)/(1+\log C)\) is increasing for \(C\ge1\),
+so every \(C>C_0\) is excluded as well.
+
+For \(P=7\) the first threshold is
+\(C_0=30{,}302{,}258{,}081{,}474\). It already gives
+\(g>303\), so the gap ratio exceeds \(2^{303}\).
+The stored second certificate, using that stronger floor,
+gives \(C>1{,}161{,}386{,}920{,}711{,}717{,}679{,}937{,}418{,}790{,}945\).
+At that threshold the same exact comparison succeeds.
+These exclusions require both the stated cap-dependent
+gap ratio and the lower bound on \(g/a\).

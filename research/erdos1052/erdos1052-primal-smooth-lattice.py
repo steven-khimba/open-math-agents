@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 from fractions import Fraction
-from math import gcd, isqrt
+from math import isqrt, prod
 
 if hasattr(sys, "set_int_max_str_digits"):
     sys.set_int_max_str_digits(0)
@@ -156,10 +156,11 @@ def certified_size(cap, gap_floor, multiplier, error, bound, mode):
     return lo
 
 
-def exact_record(cap, multiplier, transform, claimed_column=None):
+def exact_record(cap, multiplier, transform, claimed_column=None, gap_floor=None):
     primes = primes_through(cap)
     assert primes[-1] == cap and cap % 2 == 1
-    floor = 2*cap**(cap*cap)
+    floor = 2*cap**(cap*cap) if gap_floor is None else gap_floor
+    assert floor > 1
     column, error = rounded_log_column(primes, multiplier)
     if claimed_column is not None:
         assert column == claimed_column
@@ -169,7 +170,7 @@ def exact_record(cap, multiplier, transform, claimed_column=None):
         mode: certified_size(cap, floor, multiplier, error, bound, mode)
         for mode in modes
     }
-    return {"cap":cap,"rank":len(primes),"multiplier":multiplier,
+    return {"cap":cap,"rank":len(primes),"multiplier":multiplier,"gap_floor":floor,
             "bounds":bounds,"column":column,"transform":transform}
 
 
@@ -199,17 +200,25 @@ def verify(record):
         multiplier = record["multiplier"]
     else:
         multiplier = 2*cap**(cap*cap)//2**record["shift"]
-    exact = exact_record(cap, multiplier, record["transform"], record.get("column"))
+    exact = exact_record(cap, multiplier, record["transform"], record.get("column"), record.get("gap_floor"))
     if "bounds" in record:
         assert exact["bounds"] == record["bounds"]
     if "exponent" in record:
         assert exact["bounds"]["singleton"] == record["exponent"]
+    if "global_cut" in record:
+        assert exact["bounds"]["global-cut"] == record["global_cut"]
     return exact
 
 
 def print_record(record):
     bounds = ", ".join(f"{mode}≤{value}" for mode,value in record["bounds"].items())
     print(f"P={record['cap']}, rank={record['rank']}: excluded {bounds}", flush=True)
+    dimension = record["rank"]
+    height_product = prod(q.bit_length() for q in primes_through(record["cap"]))
+    matveev = 2 * 30**(dimension+3) * dimension**5 * height_product
+    threshold = record["bounds"]["global-cut"]
+    if threshold-1 > 10**11 * matveev * (1+threshold.bit_length()):
+        print("  Also excludes all cut costs when g >= a/10^11 at the given gap floor.")
 
 
 def main():
