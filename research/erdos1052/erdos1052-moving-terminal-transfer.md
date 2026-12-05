@@ -166,7 +166,7 @@ The rough-layer conclusion is
  (L-O_{h,k}(L/\log L+r))\,(2\log L-4\log\log L).
  \tag{5}
 \]
-If all selected \(t\) have odd cardinality, there is no
+If every selected \(t\) has an odd number of prime factors, there is no
 alignment and the \(r\) term is absent. If the selected
 layers come from all charged squarefree combinations of
 a rough prime set, \(r=O(\log L)\) whenever a fixed positive
@@ -180,3 +180,36 @@ all unitary perfect numbers. The high-scale theorem leaves
 small reduced indices outside (1); the rough-layer theorem
 covers some of them but requires a fixed head and a sufficiently
 large least prime in its complementary squarefree factor.
+
+### Uniformity when the dyadic part moves
+
+The fixed-head conclusion is also uniform in \(k\) for rough
+families with \(r=O(\log L)\), provided the condition on the
+least rough prime is strengthened to
+\[
+ X^{vp}\ge K_h B^{1+\varphi(h)}.
+\]
+If \(X\ge8B\), the near-1 result already suffices. Otherwise the
+denominator of either rational centre is at most \(G_h X^{\varphi(h)}
+=O_h(B^{\varphi(h)})\), by the uniform upper bound for
+\(f_h\). The gap between a nonaligned \(R\) and its centre is
+therefore \(\gg_h X^{-\varphi(h)}/T_d\). The stronger least-prime
+condition prevents the correction in (4) from cancelling this
+gap. The resulting terminal cutoff is polynomial in \(B\), with
+an exponent depending on \(h\) only, so the divisor count and its
+\(O_h(\log L)\) witness factor persist.
+
+For an aligned layer, only \(T_d=F_h\le B\) needs to be
+discarded. Formula (3) and the lower bound \(q+1\gg X^{vp}\)
+put its terminal successor in an interval of multiplicative
+ratio \(O(1+\Omega(T_d))\). For each \(p\) the number of such
+successors is
+\[
+ O\!\left(\tau(T_d)\,[1+\log(1+\Omega(T_d))]\right)=B^{o(1)},
+\]
+using the uniform elementary bound \(\tau(n)\ll_\eta n^\eta\)
+for every \(\eta>0\). Multiplying by \(r=O(\log L)\) leaves
+\(o(L/\log L)\) discarded aligned layers. More generally the
+same conclusion holds for \(r\le L^{1-\delta}\) with any fixed
+\(\delta>0\). This gives (2) with \(O_h(L)\) uniformly over
+the moving dyadic part in those rough families.
