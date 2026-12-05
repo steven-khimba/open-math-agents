@@ -250,6 +250,11 @@ The [2 December handoff](handoff-2026-12-02-general-transfer.md) records the str
 - [Schur excision](erdos1052-schur-excision-circulation-maxima.md) removes one arbitrary donor from the determinant budget and forces substantial circulation among the other large donors.
 - [The multiway direct-transfer bound](erdos1052-multiway-direct-cross-budget.md) makes direct cross-payments negligible throughout the sublinear cap regime at polynomial gaps.
 - [Independent heavy cycles](erdos1052-heavy-simple-cycle-rank.md) bound the rank of actual mediated cycles when several large donors have small odd parts in their adjusted exponents.
+- [Physical cycle expansion](erdos1052-heavy-physical-cycle-expansion.md) forces many independent physical cycles and distinct massive simple suppliers, even if the cycles coincide after contraction.
+- [Off-spine returns](erdos1052-dominant-cycle-off-spine-returns.md) quantify the extra self-return required by a cycle whose selected physical payments use almost all cross-output.
+- [Long mediated paths](erdos1052-mediated-run-tariff.md) give exact modular lower bounds on the cost between unit-cost runs, including paths ending in partial payments.
+- [Transfer with a fixed receiving core](erdos1052-local-almost-support-gcd.md) allows moving primes of sublinear total log weight and unbounded trees with transfer concentrated at boundedly many sites.
+- [Singletons at gap one](erdos1052-scc-single-root-gap-one.md) exclude terminal components with one repeated origin at every cost above two, and give a concentration bound at small gaps.
 - [The two-adic mediated matrix](erdos1052-two-adic-mediated-matrix.md) tracks determinant divisibility through simple descendants and excludes all-even terminal cycles using only repeated rows.
 - [Odd-origin gcd specialization](erdos1052-odd-origin-gcd-specialisation.md) applies Levin's gcd bound without restricting self-returns in fixed-support bounded charged trees.
 - [Bounded component enumeration](erdos1052-scc-cost-search.md) enumerates physical component rows at bounded input or terminal dyadic cost without any prime or exponent cap.
