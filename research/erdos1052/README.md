@@ -31,6 +31,8 @@ The [logarithmic-form cycle bound](erdos1052-matveev-reset-cycle.md) bounds leng
 The [transient-tree bound](erdos1052-dominant-transients.md) extends the logarithmic-form argument to whole high source components with few externally supported bases and small omitted payments, without a cycle cover.
 The [nearly prime seed restriction](erdos1052-giant-binary-seed.md) proves that a single prime power carrying almost all of the seed is in the top primitive layer, and restricts the possible binary exponents.
 The [giant-base surrogate](erdos1052-giant-seed-surrogate.md) eliminates a nearly pure power-of-two source inside a sparse high block. The [fixed-support bound](erdos1052-seed-fixed-support.md) restricts payments from the successor of any seed factor into a fixed set of primes.
+
+The [fixed-support telescope](erdos1052-fixed-giant-support-telescope.md) excludes bounded-complexity retained blocks fed by a fixed number of binary seed primes, even when the giant spines merge or reach different cycles.
 The [moving-receiver giant-seed bound](erdos1052-moving-receivers-giant-seed.md) forces substantial omitted output when a giant seed row has a few small-height receiving primes and polynomially bounded exponent.
 The [binary-weight transfer bound](erdos1052-odd-index-binary-weight.md) handles repeated high rows by counting the valuations paid into them. The [closed-component equality replays](erdos1052-equality-large-cutoff.md) extend the finite depth exclusions and bound how many repeated bases any surviving equality component must contain.
 The [normalised odd-index budget](erdos1052-odd-index-normalised-budget.md) uses the Subspace Theorem to force descent or an exact affine return below a nearly quadratic transfer budget at fixed odd prime-power index.
@@ -42,6 +44,8 @@ The [resultant bound for shared roots](erdos1052-same-root-repayment.md) permits
 The [support-gap bound](erdos1052-return-support-gap.md) treats unclustered repayments, with a quadratic exponent bound for one chain and a polynomial bound for fixed total leaf width.
 
 [Ordered truncation](erdos1052-ordered-return-truncation.md) bounds outside funding uniformly for arbitrary return forests. Repayment near this bound forces a small donor prime and few marked ancestor inversions.
+
+The [component repayment budget](erdos1052-local-global-split-budget.md) cancels every inter-group payment and prices the self-returns in each component against its net input.
 The [arbitrary-width fork bound](erdos1052-star-return-quadratic.md) uses shifted divisibility to handle a single fork with any number of returning paths.
 The [high-donor funding bound](erdos1052-high-donor-return-funding.md) gives a uniform outside-funding lower bound for arbitrary return forests above a power-of-two donor cutoff, and a congruence tracking the losses when low rows occur.
 The [square-repayment exclusion](erdos1052-square-repayment.md) classifies repayment of a square through its own simple descendants and also gives an outside-valuation lower bound for odd exponents.
@@ -51,6 +55,10 @@ The [Pratt replenishment bound](erdos1052-pratt-replenishment.md) charges virtua
 The [large primitive-factor bound](erdos1052-stewart-layer-mass.md) uses Stewart’s valuation theorem to charge almost the entire mass of a large eligible cyclotomic layer to distinct simple branches.
 
 The [complete-layer exclusion](erdos1052-exact-prime-power-layers.md) uses the uniform abundance gap for closed squarefree configurations. At a prime-power index, an exact allocation of complete layers must transfer the initial Fermat layer once the dyadic part is at least 64.
+
+The [split-layer dyadic offset bound](erdos1052-split-layer-dyadic-offset.md) applies to any selected primitive simple seed factors, even when the layer is split. A large retained input forces either a large transfer or a descendant substantially below its input in logarithmic height.
+
+The [direct-layer weights](erdos1052-direct-layer-weight.md) charge primitive orders and imprimitive valuation copies when the whole transfer divides the seed. The [paired signed-layer bound](erdos1052-split-layer-paired-ratio.md) measures the reduced ratio of the two transfers, so repeated payments common to both halves cancel.
 
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 
