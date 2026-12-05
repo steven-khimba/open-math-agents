@@ -146,3 +146,40 @@ The replay uses only integer interval operations and rational
 assertions.
 
     python3 erdos1052-near-ceiling-pure-cover.py
+
+## Refining the cover with period 120
+
+The modulus can include the primes
+\(3,5,7,11,13,17,31,41,61,151,241\), since the order of 2
+at each divides 120. Every marked prime exceeds 241, so
+the same coprimality rule is necessary with this modulus.
+Both periods have exactly the prime divisors 2, 3 and 5,
+so the admissible terminal offsets are still those for
+which \(k+d\) is coprime to 60. The rule only changes
+the allowed words.
+
+For example, consider the prefix \(111001\) at
+\(k\equiv41\pmod{60}\). The third and fourth marked states
+would have to be the primes \(2^{k+3}-15\) and
+\(2^{k+6}-121\). The two possible residues of \(k\)
+modulo 24 are 5 and 17. In the first class,
+\(2^{k+3}\equiv15\pmod{241}\). In the second,
+\(2^{k+6}\equiv121\pmod{241}\). One of the marked
+states must therefore be composite in either class.
+
+Running the same interval cover with period 120 gives
+152 intervals and a maximum upper endpoint of
+\(2441924571/2^{30}\). Including the same analytic error
+gives \(2^k\Lambda_F<2.275\). For the actual residual with
+\(\tau\le\Lambda/1000\), the normalising index still equals
+\(k\) by the earlier scale argument, and the refined
+arithmetic excludes all \(z\ge2.277\). The earlier five
+excluded intervals continue to apply. The larger-exponent alternative also
+improves to
+\[
+  \frac{\tau}{\Lambda}>1-\frac{91}{160z}\ge\frac{69}{160}
+  \qquad(k\ge j+2).
+\]
+In particular this stronger lower bound holds for every
+composite normalising index and at the one-unit gap
+\(D=2^b-1\) with odd \(b\ge17\).
