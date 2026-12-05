@@ -249,6 +249,7 @@ The [2 December handoff](handoff-2026-12-02-general-transfer.md) records the str
 - [The physical packet forest](erdos1052-physical-packet-forest-budget.md) bounds the downstream determinant by actual supplying packets that can coexist in one rooted acyclic choice.
 - [Schur excision](erdos1052-schur-excision-circulation-maxima.md) removes one arbitrary donor from the determinant budget and forces substantial circulation among the other large donors.
 - [The multiway direct-transfer bound](erdos1052-multiway-direct-cross-budget.md) makes direct cross-payments negligible throughout the sublinear cap regime at polynomial gaps.
+- [Independent heavy cycles](erdos1052-heavy-simple-cycle-rank.md) bound the rank of actual mediated cycles when several large donors have small odd parts in their adjusted exponents.
 - [The two-adic mediated matrix](erdos1052-two-adic-mediated-matrix.md) tracks determinant divisibility through simple descendants and excludes all-even terminal cycles using only repeated rows.
 - [Odd-origin gcd specialization](erdos1052-odd-origin-gcd-specialisation.md) applies Levin's gcd bound without restricting self-returns in fixed-support bounded charged trees.
 - [Bounded component enumeration](erdos1052-scc-cost-search.md) enumerates physical component rows at bounded input or terminal dyadic cost without any prime or exponent cap.
