@@ -35,6 +35,8 @@ The [giant-base surrogate](erdos1052-giant-seed-surrogate.md) eliminates a nearl
 The [fixed-support telescope](erdos1052-fixed-giant-support-telescope.md) excludes bounded-complexity retained blocks fed by a fixed number of binary seed primes, even when the giant spines merge or reach different cycles. The [height-gap extension](erdos1052-moving-giant-telescope.md) allows an unbounded number of ordinary receipts and replaces the full seed by its exact signed primitive layer.
 
 The [retained-core argument](erdos1052-core-height-gap-and-primitive-resonance.md) supplies a height gap from bounded designated support and small other receipts, and closes the negative top-layer case in the phase one modulo four.
+
+The [receiver export bound](erdos1052-small-indirect-receiver-export.md) applies the retained telescope to an exact successor of a small receiving prime.
 The [moving-receiver giant-seed bound](erdos1052-moving-receivers-giant-seed.md) forces substantial omitted output when a giant seed row has a few small-height receiving primes and polynomially bounded exponent.
 The [binary-weight transfer bound](erdos1052-odd-index-binary-weight.md) handles repeated high rows by counting the valuations paid into them. The [closed-component equality replays](erdos1052-equality-large-cutoff.md) extend the finite depth exclusions and bound how many repeated bases any surviving equality component must contain.
 The [normalised odd-index budget](erdos1052-odd-index-normalised-budget.md) uses the Subspace Theorem to force descent or an exact affine return below a nearly quadratic transfer budget at fixed odd prime-power index.
@@ -68,9 +70,13 @@ The [moving-transfer terminal count](erdos1052-moving-terminal-transfer.md) give
 
 The [Hall capacity bound](erdos1052-away-dyadic-ledger-obstruction.md) charges extra simple rows to residual donors when their direct recipients lack enough capacity, and gives a countermodel to a proof from the earlier budgets alone.
 
+The [small-receiver cycle test](erdos1052-small-receiver-scc-escape.md) distinguishes insufficient direct input, costly self-return, and heavy circulation through simple rows. The [small-receiver height bound](erdos1052-small-receiver-height-budget.md) combines the downstream determinant with a direct valuation budget. The [large-order rank bound](erdos1052-large-order-rank-escape.md) shows that small repeated groups with high exponents must collectively pass substantial weight to larger bases.
+
 The [indirect-support abundance tail](erdos1052-binary-transfer-support-tail.md) bounds the tail of the binary forest using only reciprocal mass of its indirect receivers. Near the upper dyadic endpoint, the least indirectly fed prime \(R\) satisfies \(\log R\ll(\log(a+3))^{2/3}\).
 
 The [local receiver sieve](erdos1052-local-receiver-sieve.md) limits the required support to polylogarithmic cutoffs in certified gaps. The [middle-mantissa coupling](erdos1052-middle-mantissa-coupling.md) identifies which of the binary and residual forests must carry such a charge.
+
+The [relay order test](erdos1052-relay-order-local-sieve.md) quantifies the reciprocal mass that any fixed set of eligible direct relays leaves unexplained.
 
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 
