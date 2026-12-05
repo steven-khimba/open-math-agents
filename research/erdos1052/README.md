@@ -33,6 +33,8 @@ The [nearly prime seed restriction](erdos1052-giant-binary-seed.md) proves that 
 The [giant-base surrogate](erdos1052-giant-seed-surrogate.md) eliminates a nearly pure power-of-two source inside a sparse high block. The [fixed-support bound](erdos1052-seed-fixed-support.md) restricts payments from the successor of any seed factor into a fixed set of primes.
 
 The [fixed-support telescope](erdos1052-fixed-giant-support-telescope.md) excludes bounded-complexity retained blocks fed by a fixed number of binary seed primes, even when the giant spines merge or reach different cycles. The [height-gap extension](erdos1052-moving-giant-telescope.md) allows an unbounded number of ordinary receipts and replaces the full seed by its exact signed primitive layer.
+
+The [retained-core argument](erdos1052-core-height-gap-and-primitive-resonance.md) supplies a height gap from bounded designated support and small other receipts, and closes the negative top-layer case in the phase one modulo four.
 The [moving-receiver giant-seed bound](erdos1052-moving-receivers-giant-seed.md) forces substantial omitted output when a giant seed row has a few small-height receiving primes and polynomially bounded exponent.
 The [binary-weight transfer bound](erdos1052-odd-index-binary-weight.md) handles repeated high rows by counting the valuations paid into them. The [closed-component equality replays](erdos1052-equality-large-cutoff.md) extend the finite depth exclusions and bound how many repeated bases any surviving equality component must contain.
 The [normalised odd-index budget](erdos1052-odd-index-normalised-budget.md) uses the Subspace Theorem to force descent or an exact affine return below a nearly quadratic transfer budget at fixed odd prime-power index.
@@ -60,9 +62,15 @@ The [split-layer dyadic offset bound](erdos1052-split-layer-dyadic-offset.md) ap
 
 The [direct-layer weights](erdos1052-direct-layer-weight.md) charge primitive orders and imprimitive valuation copies when the whole transfer divides the seed. The [paired signed-layer bound](erdos1052-split-layer-paired-ratio.md) measures the reduced ratio of the two transfers, so repeated payments common to both halves cancel. The [signed direct-mass bound](erdos1052-signed-half-direct-mass.md) quantifies the unmatched ratio in sparse halves and links the certified plus-Pratt replay through index 229.
 
+The [signed-cut optimiser](erdos1052-signed-layer-optimise.md) determines the two binary forests from a proposed reduced ratio and computes exact relaxed minima for a finite selection of prime indices.
+
 The [moving-transfer terminal count](erdos1052-moving-terminal-transfer.md) gives logarithmic transfer at least \(2L\log L-O(L\log\log L)\) for \(L\) charged layers at large cyclotomic scales, allowing heterogeneous receivers. The [indirect payment count](erdos1052-indirect-layer-packet-tradeoff.md) charges repeated use of the same receiving products to the forest cost and combines with the residual source-component budget.
 
+The [Hall capacity bound](erdos1052-away-dyadic-ledger-obstruction.md) charges extra simple rows to residual donors when their direct recipients lack enough capacity, and gives a countermodel to a proof from the earlier budgets alone.
+
 The [indirect-support abundance tail](erdos1052-binary-transfer-support-tail.md) bounds the tail of the binary forest using only reciprocal mass of its indirect receivers. Near the upper dyadic endpoint, the least indirectly fed prime \(R\) satisfies \(\log R\ll(\log(a+3))^{2/3}\).
+
+The [local receiver sieve](erdos1052-local-receiver-sieve.md) limits the required support to polylogarithmic cutoffs in certified gaps. The [middle-mantissa coupling](erdos1052-middle-mantissa-coupling.md) identifies which of the binary and residual forests must carry such a charge.
 
 The [supplier overlap bound](erdos1052-supplier-overlap-displacement.md) controls repeated supply within fixed-offset or polynomial families using pairwise differences or resultants.
 
@@ -386,3 +394,5 @@ c++ -O3 -std=c++20 erdos1052-prime-two-terminal.cpp -o /tmp/erdos1052-prime-two-
 ```
 
 The Lean files cover supporting arithmetic and uniqueness for a fixed repeated core and dyadic exponent. The complete forest arguments use the proofs in the notes and the exact certificates above.
+
+The [three-terminal abundance spectrum](erdos1052-three-terminal-abundance-spectrum.md) is compact with Hausdorff dimension below \(24/25\). The congruence certificate allows arbitrary branches within the terminal limit.
