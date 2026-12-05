@@ -19,8 +19,12 @@ through the indicated dyadic costs, rounded down.
 | \(P\) | Excluded \(C\) through |
 |---|---:|
 | 7 | \(3\cdot10^{13}\) |
+| 11 | \(10^{31}\) |
 | 13 | \(2\cdot10^{37}\) |
+| 17 | \(10^{59}\) |
+| 19 | \(5\cdot10^{65}\) |
 | 23 | \(6\cdot10^{89}\) |
+| 29 | \(3\cdot10^{136}\) |
 | 31 | \(10^{143}\) |
 
 Since \(C\le a+1\), these are lower bounds on the required
@@ -81,7 +85,7 @@ on \(2^C/I-1\) gives \(g<M_P(1+\log C)\), since the
 coefficient bound is \(C\) and its positive value is at
 most \(e^{-g}\). Combined with \(a\ge C-1\), this
 requires \(C-1<10^{11}M_P(1+\log C)\).
-For \(P=13,23,31\) the exact lattice threshold \(C_0\)
+For each listed \(P>7\), the exact lattice threshold \(C_0\)
 instead satisfies \(C_0-1>10^{11}M_P(1+\operatorname{bitlen}(C_0))\),
 as checked by the replay. The function
 \((C-1)/(1+\log C)\) is increasing for \(C\ge1\),

@@ -218,3 +218,36 @@ graph to be strongly connected for sufficiently large
 \(a\). More generally if \(\log G\le a^\eta\) for
 fixed \(\eta>0\), the same conclusion holds when
 \(\theta+2\eta<1\).
+
+## Cross-transfer needed at every repeated base
+
+For an individual repeated group at \(q\), cancel its
+self-returns from the exact group abundance. The remaining
+denominator is \(q^{d_q}\), where \(d_q\) is the valuation
+received from the binary group and from other repeated
+groups. Its positive integer gap gives
+\(d_q\log q\ge g\). If \(G\le a^B\), \(g\ge\gamma a\)
+and every repeated base is at most \(a^\theta\) for
+fixed \(\theta<1\), the binary receipt at each \(q\)
+has log weight \(O(q\log^2(a+3))=o(a)\), uniformly
+in \(q\). Thus every repeated base needs at least
+\(g-o(a)\) log weight from other repeated groups.
+The lower bound on binary receiving rank above gives
+a total cross-transfer of
+\(\Omega_{\gamma,B,\theta}(a^{2-\theta}/\log^2(a+3))\).
+Transfers directly from repeated rows account for only
+\(O(P^2)\) when \(\theta<1/2\), by the
+[cyclotomic divisor gap](erdos1052-local-cyclotomic-divisor-gap.md),
+so in that range almost all the cross-transfer has to
+pass through simple rows.
+
+## Extended bounded scan
+
+Running the replay with `--extended` checks
+\(133{,}959{,}680\) pairs, with \(64\le K\le32768\),
+odd \(G'\le8191\) and prime cap 1021. The same integer
+upper-log test has no finalists.
+Thus if \(77\le b\le32768\) and \(G\le8191\), every
+nonempty downstream-closed cut has an exterior receiving
+prime above 1021, since at most 12 dyadic units can have
+been spent before the cut.

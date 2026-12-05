@@ -1,3 +1,4 @@
+import argparse
 from math import isqrt
 from time import perf_counter
 
@@ -45,4 +46,8 @@ def audit(min_b, max_b, max_gap, prime_cap):
     return survivors
 
 if __name__ == "__main__":
-    assert audit(64, 8192, 4095, 127) == []
+    parser = argparse.ArgumentParser(description="Exact bounded scan for smooth dyadic frontiers.")
+    parser.add_argument("--extended", action="store_true", help="scan the larger box through b=32768")
+    options = parser.parse_args()
+    bounds = (64, 32768, 8191, 1021) if options.extended else (64, 8192, 4095, 127)
+    assert audit(*bounds) == []
