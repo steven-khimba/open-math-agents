@@ -39,7 +39,7 @@ primality, and every candidate unitary perfect number is re-verified with
 | E1 | K3-Close | **partial** | `(1,2)` shape: every `e <= 40` with `p^e <= 10^18` excluded at the Fermat primes and at `(a,p)=(3,3)`. `(2,1)` shape: no example with `a <= 30`, components `<= 10^6`. The unbounded one-layer families remain open. |
 | E2 | W9-SAT | **not run** | Needs a residual-row topology enumerator at width 9; the width-9 case list is prose. No technical obstruction, but it is a multi-day implementation. |
 | E3 | W8-Audit | **partial** | Project ledger check passes; exhaustive sieve `n <= 10^6` gives exactly `6, 60, 90, 87360`; 12 exact inequalities from the notes re-derived. Full width-8 topology coverage is not replayed. |
-| E4 | UPN-ILP | **done** | `a <= 30`, box `10^6`: exactly the five known solutions and nothing else. ILP independently cross-checked by a DFS brute force. |
+| E4 | UPN-ILP | **done** | `a <= 30`, boxes `10^6` and `10^7`: exactly the five known solutions and nothing else. ILP independently cross-checked by a DFS brute force. |
 | E5 | EXCHANGE | **done** | Four exact equal-abundance exchanges among the known solutions, all landing on known solutions; no one-move neighbour is unitary perfect. |
 | E6 | ONE-REPEAT | **done** | `a <= 30`, box `10^6`: exactly one repeated odd base only for `90` and Wall's number. |
 | E7 | TWO-TAIL | **not run** | Needs the two-tail overlap machinery (tails, residuals, event density) from the note; not present in this harness. |
