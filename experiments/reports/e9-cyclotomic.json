@@ -1,0 +1,1763 @@
+{
+  "experiment": "E9-cyclotomic-equations",
+  "q_max": 400,
+  "s_max": 24,
+  "l_max": 97,
+  "scan_bits": 20000,
+  "generated_at": "2026-12-07T17:45:21Z",
+  "even_exponent_family": {
+    "family": "Q^(2^s)+1=2P^A",
+    "hits": [
+      {
+        "Q": 3,
+        "s": 1,
+        "P": "5",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "10"
+      },
+      {
+        "Q": 3,
+        "s": 2,
+        "P": "41",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "82"
+      },
+      {
+        "Q": 3,
+        "s": 4,
+        "P": "21523361",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "43046722"
+      },
+      {
+        "Q": 3,
+        "s": 5,
+        "P": "926510094425921",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "1853020188851842"
+      },
+      {
+        "Q": 3,
+        "s": 6,
+        "P": "1716841910146256242328924544641",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "3433683820292512484657849089282"
+      },
+      {
+        "Q": 5,
+        "s": 1,
+        "P": "13",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "26"
+      },
+      {
+        "Q": 5,
+        "s": 2,
+        "P": "313",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "626"
+      },
+      {
+        "Q": 7,
+        "s": 1,
+        "P": "5",
+        "A": 2,
+        "kind": "power",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "50"
+      },
+      {
+        "Q": 7,
+        "s": 2,
+        "P": "1201",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "2402"
+      },
+      {
+        "Q": 11,
+        "s": 1,
+        "P": "61",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "122"
+      },
+      {
+        "Q": 11,
+        "s": 2,
+        "P": "7321",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "14642"
+      },
+      {
+        "Q": 13,
+        "s": 2,
+        "P": "14281",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "28562"
+      },
+      {
+        "Q": 13,
+        "s": 3,
+        "P": "407865361",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "815730722"
+      },
+      {
+        "Q": 17,
+        "s": 2,
+        "P": "41761",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "83522"
+      },
+      {
+        "Q": 19,
+        "s": 1,
+        "P": "181",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "362"
+      },
+      {
+        "Q": 23,
+        "s": 2,
+        "P": "139921",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "279842"
+      },
+      {
+        "Q": 29,
+        "s": 1,
+        "P": "421",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "842"
+      },
+      {
+        "Q": 29,
+        "s": 2,
+        "P": "353641",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "707282"
+      },
+      {
+        "Q": 29,
+        "s": 4,
+        "P": "125123236840173674393761",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "250246473680347348787522"
+      },
+      {
+        "Q": 41,
+        "s": 1,
+        "P": "29",
+        "A": 2,
+        "kind": "power",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "1682"
+      },
+      {
+        "Q": 41,
+        "s": 4,
+        "P": "31879515457326527173216321",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "63759030914653054346432642"
+      },
+      {
+        "Q": 43,
+        "s": 3,
+        "P": "5844100138801",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "11688200277602"
+      },
+      {
+        "Q": 47,
+        "s": 3,
+        "P": "11905643330881",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "23811286661762"
+      },
+      {
+        "Q": 53,
+        "s": 3,
+        "P": "31129845205681",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "62259690411362"
+      },
+      {
+        "Q": 59,
+        "s": 1,
+        "P": "1741",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "3482"
+      },
+      {
+        "Q": 61,
+        "s": 1,
+        "P": "1861",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "3722"
+      },
+      {
+        "Q": 61,
+        "s": 2,
+        "P": "6922921",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "13845842"
+      },
+      {
+        "Q": 71,
+        "s": 1,
+        "P": "2521",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "5042"
+      },
+      {
+        "Q": 71,
+        "s": 2,
+        "P": "12705841",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "25411682"
+      },
+      {
+        "Q": 73,
+        "s": 2,
+        "P": "14199121",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "28398242"
+      },
+      {
+        "Q": 73,
+        "s": 4,
+        "P": "325188939908904785521061417281",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "650377879817809571042122834562"
+      },
+      {
+        "Q": 79,
+        "s": 1,
+        "P": "3121",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "6242"
+      },
+      {
+        "Q": 101,
+        "s": 1,
+        "P": "5101",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "10202"
+      },
+      {
+        "Q": 103,
+        "s": 2,
+        "P": "56275441",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "112550882"
+      },
+      {
+        "Q": 113,
+        "s": 2,
+        "P": "81523681",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "163047362"
+      },
+      {
+        "Q": 113,
+        "s": 4,
+        "P": "353366276339896558409817277595521",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "706732552679793116819634555191042"
+      },
+      {
+        "Q": 113,
+        "s": 7,
+        "P": "31117935065544443624360630321806866135404771057463766973345930211529382742362473444760518365383986257038156742075337936843270451153558198893950966577060788941794932715281310019613666695103036348690953197159344482082259748912559131612304654648921695046640421698561",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "62235870131088887248721260643613732270809542114927533946691860423058765484724946889521036730767972514076313484150675873686540902307116397787901933154121577883589865430562620039227333390206072697381906394318688964164519497825118263224609309297843390093280843397122"
+      },
+      {
+        "Q": 131,
+        "s": 1,
+        "P": "8581",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "17162"
+      },
+      {
+        "Q": 139,
+        "s": 1,
+        "P": "9661",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "19322"
+      },
+      {
+        "Q": 157,
+        "s": 4,
+        "P": "68134087338311652398492776425866401",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "136268174676623304796985552851732802"
+      },
+      {
+        "Q": 163,
+        "s": 5,
+        "P": "30829987260098245753580088994144162519959684083602353131225376263941441",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "61659974520196491507160177988288325039919368167204706262450752527882882"
+      },
+      {
+        "Q": 167,
+        "s": 4,
+        "P": "182992606302133822302202039519035841",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "365985212604267644604404079038071682"
+      },
+      {
+        "Q": 173,
+        "s": 4,
+        "P": "321890125642414371933129862358702881",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "643780251284828743866259724717405762"
+      },
+      {
+        "Q": 181,
+        "s": 1,
+        "P": "16381",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "32762"
+      },
+      {
+        "Q": 181,
+        "s": 5,
+        "P": "880408851326393660961478282810001260853002699219905164898770393898598081",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "1760817702652787321922956565620002521706005398439810329797540787797196162"
+      },
+      {
+        "Q": 191,
+        "s": 5,
+        "P": "4920823139864953644743746358589318012100691106940247408843147324842275841",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "9841646279729907289487492717178636024201382213880494817686294649684551682"
+      },
+      {
+        "Q": 199,
+        "s": 1,
+        "P": "19801",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "39602"
+      },
+      {
+        "Q": 199,
+        "s": 2,
+        "P": "784119601",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "1568239202"
+      },
+      {
+        "Q": 199,
+        "s": 4,
+        "P": "3024260707038777360639558573762398401",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "6048521414077554721279117147524796802"
+      },
+      {
+        "Q": 229,
+        "s": 5,
+        "P": "1635706724932587412412160255270995562856865668119567223517089265224036355521",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "3271413449865174824824320510541991125713731336239134447034178530448072711042"
+      },
+      {
+        "Q": 239,
+        "s": 1,
+        "P": "13",
+        "A": 4,
+        "kind": "power",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "57122"
+      },
+      {
+        "Q": 239,
+        "s": 3,
+        "P": "5322960113892133441",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "10645920227784266882"
+      },
+      {
+        "Q": 251,
+        "s": 2,
+        "P": "1984563001",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "3969126002"
+      },
+      {
+        "Q": 251,
+        "s": 5,
+        "P": "30798466417605921804521726659791198424778348504659940580581176523398140504001",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "61596932835211843609043453319582396849556697009319881161162353046796281008002"
+      },
+      {
+        "Q": 271,
+        "s": 1,
+        "P": "36721",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "73442"
+      },
+      {
+        "Q": 313,
+        "s": 2,
+        "P": "4798962481",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "9597924962"
+      },
+      {
+        "Q": 317,
+        "s": 2,
+        "P": "5049019561",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "10098039122"
+      },
+      {
+        "Q": 331,
+        "s": 8,
+        "P": "595574933498959105837413658020394445220279477528690698866881118320608153664063680954930204522932009400460562473954364882168736704153107728535432589225363404648981708736578606906939157755932173113636545548443519775347803754037105761456761959132167651130023294352914469675733322779057843706553143821200734300540693573165105874660453717971963010579396861204417418861875587554550698776879917439301081495186284114849815601359025312044574160335801444957995326399857650212492478276853774438423521764756148397892681388558172152609186389201194206711725601736939976059643863450937390275526342690220009896012421262655144452295652935042107895128407416010241",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "1191149866997918211674827316040788890440558955057381397733762236641216307328127361909860409045864018800921124947908729764337473408306215457070865178450726809297963417473157213813878315511864346227273091096887039550695607508074211522913523918264335302260046588705828939351466645558115687413106287642401468601081387146330211749320907435943926021158793722408834837723751175109101397553759834878602162990372568229699631202718050624089148320671602889915990652799715300424984956553707548876847043529512296795785362777116344305218372778402388413423451203473879952119287726901874780551052685380440019792024842525310288904591305870084215790256814832020482"
+      },
+      {
+        "Q": 337,
+        "s": 2,
+        "P": "6448958881",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "12897917762"
+      },
+      {
+        "Q": 349,
+        "s": 1,
+        "P": "60901",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "121802"
+      },
+      {
+        "Q": 353,
+        "s": 2,
+        "P": "7763701441",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "15527402882"
+      },
+      {
+        "Q": 353,
+        "s": 6,
+        "P": "5708883087462594479114062960584254293419342378113646774936377319580354024195772623294802915167629655251327784587371906678800512153470754877609238047016816725847041",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "11417766174925188958228125921168508586838684756227293549872754639160708048391545246589605830335259310502655569174743813357601024306941509755218476094033633451694082"
+      },
+      {
+        "Q": 373,
+        "s": 3,
+        "P": "187344375361201003441",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "374688750722402006882"
+      },
+      {
+        "Q": 379,
+        "s": 1,
+        "P": "71821",
+        "A": 1,
+        "kind": "prime",
+        "P_mod_2_pow": "1",
+        "zsigmondy_congruence": true,
+        "Q_pow_2s_plus_1": "143642"
+      }
+    ],
+    "checked": 853,
+    "skipped_bits": 995
+  },
+  "odd_prime_family": {
+    "family": "(Q^L+1)/(Q+1)=P^A",
+    "hits": [
+      {
+        "Q": 3,
+        "L": 3,
+        "P": "7",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": true,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 3,
+        "L": 5,
+        "P": "61",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": true,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 3,
+        "L": 7,
+        "P": "547",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": true,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 3,
+        "L": 13,
+        "P": "398581",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": true,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 3,
+        "L": 23,
+        "P": "23535794707",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": true,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 3,
+        "L": 43,
+        "P": "82064241848634269407",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": true,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 5,
+        "L": 5,
+        "P": "521",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 5,
+        "L": 67,
+        "P": "11293772630057337854244300009061892827351888021",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 7,
+        "L": 3,
+        "P": "43",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": true,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 7,
+        "L": 17,
+        "P": "29078814248401",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": true,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 7,
+        "L": 23,
+        "P": "3421093417510114543",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": true,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 7,
+        "L": 29,
+        "P": "402488219476647465854701",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": true,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 7,
+        "L": 47,
+        "P": "655417289594537954307682339857743931943",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": true,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 7,
+        "L": 61,
+        "P": "444519128147170444656914672945689439050880209231501",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": true,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 11,
+        "L": 5,
+        "P": "13421",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 11,
+        "L": 7,
+        "P": "1623931",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 13,
+        "L": 3,
+        "P": "157",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 13,
+        "L": 11,
+        "P": "128011456717",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 13,
+        "L": 17,
+        "P": "617886851384381281",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 13,
+        "L": 19,
+        "P": "104422877883960436477",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 17,
+        "L": 7,
+        "P": "22796593",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 17,
+        "L": 17,
+        "P": "45957792327018709121",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 17,
+        "L": 23,
+        "P": "1109309383381084655697725873",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 17,
+        "L": 47,
+        "P": "376553596265540610859519781774238300113239103005482631793",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 19,
+        "L": 3,
+        "P": "7",
+        "A": 3,
+        "kind": "power",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 19,
+        "L": 17,
+        "P": "274019342889240109297",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 19,
+        "L": 37,
+        "P": "10300379826060720504760427912621791994517454717",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 23,
+        "L": 11,
+        "P": "39700406579747",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 23,
+        "L": 13,
+        "P": "21001515080686141",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 23,
+        "L": 67,
+        "P": "717057151353059039646350309597665532976870802447684392671629642041234787830243215608372027",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 29,
+        "L": 7,
+        "P": "574995877",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 37,
+        "L": 5,
+        "P": "1824841",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 37,
+        "L": 7,
+        "P": "2498207293",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 41,
+        "L": 17,
+        "P": "62240958750018457814374721",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 43,
+        "L": 5,
+        "P": "3341101",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 43,
+        "L": 7,
+        "P": "6177695707",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 43,
+        "L": 19,
+        "P": "246858439628645832157006697407",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 47,
+        "L": 5,
+        "P": "4778021",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 47,
+        "L": 19,
+        "P": "1226360244664155943905473409283",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 47,
+        "L": 23,
+        "P": "5984246785043033140512604391283377063",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 47,
+        "L": 79,
+        "P": "25971051865517791547788468880259788695950093986088341830711567137587596279922495663944192045270500154859295298647904432578132077983",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 59,
+        "L": 17,
+        "P": "21199857783625129028395239857",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 59,
+        "L": 43,
+        "P": "233606676196163344760904843900138695994368256964291605174186308421131493463",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 61,
+        "L": 7,
+        "P": "50689400581",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 61,
+        "L": 41,
+        "P": "254760179343040585394724919772965278539769280548173566545431025735121201",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 67,
+        "L": 3,
+        "P": "4423",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 71,
+        "L": 5,
+        "P": "25058741",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 71,
+        "L": 37,
+        "P": "4357389737008274104026232514043978597990586432256939351356503787861",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 73,
+        "L": 7,
+        "P": "149289169177",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 79,
+        "L": 3,
+        "P": "6163",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 83,
+        "L": 19,
+        "P": "34530627384261105874265975841719047",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 83,
+        "L": 31,
+        "P": "3690979028324493346974636310707407661286673174317235888827",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 83,
+        "L": 37,
+        "P": "1206730061617558681347644061995664553295156014555153523145142063300861",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 83,
+        "L": 43,
+        "P": "394528776900841011366066045717378352313596906657767891300188529354130524027023407",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 89,
+        "L": 13,
+        "P": "244246065747870338744593",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 89,
+        "L": 59,
+        "P": "114754013174448462987361765754936895711320492042923150848265710343829341732582943779422051573268732446277715174969",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 101,
+        "L": 7,
+        "P": "1051113090301",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 109,
+        "L": 59,
+        "P": "14681508920788060823158955563586846986376212370213442753184036719332981962910805996942797070328586223580173827093324749",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 109,
+        "L": 79,
+        "P": "822812066828976582248637425564058988408423526524128287083024706231242507548617669234197589793834782090375245395634989779247108875916773143300176161197270336069",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 131,
+        "L": 5,
+        "P": "292268861",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 139,
+        "L": 3,
+        "P": "19183",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 139,
+        "L": 17,
+        "P": "19280734247020792831714817410268977",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 139,
+        "L": 47,
+        "P": "376328904526950704154694188660907703428437006840863038263624050711439932450687205690024480439142707",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 149,
+        "L": 17,
+        "P": "58623980602574814493658509657779617",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 151,
+        "L": 3,
+        "P": "22651",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 157,
+        "L": 5,
+        "P": "603727801",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 163,
+        "L": 3,
+        "P": "26407",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 163,
+        "L": 11,
+        "P": "13158906479414390795167",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 163,
+        "L": 31,
+        "P": "2306597879702098290706276297631614732901367954780963125185199481067",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 167,
+        "L": 17,
+        "P": "363806729195908908624615959519987921",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 167,
+        "L": 59,
+        "P": "822171685129643606213093650653480924012819879494691763666456976627018803886019133616767467365637772130512976117017942322123568803",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 173,
+        "L": 7,
+        "P": "26654680037077",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 173,
+        "L": 59,
+        "P": "6370460633510095086797418703472428353129624945522981500881225611039744615242996307087221185100110134142562910175277373553768225037",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 193,
+        "L": 3,
+        "P": "37057",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 193,
+        "L": 11,
+        "P": "71339271343004303365057",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 193,
+        "L": 67,
+        "P": "6990978614055486794263752590714750861792509794009328243718539897066408445572876340338273432887214134661695061052060995071079662518336676148262010661057",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 197,
+        "L": 31,
+        "P": "678871881405501460128708787231684583362853419266361195935663173367373",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 197,
+        "L": 37,
+        "P": "39681234768621614878047391890603918936662256937202818818977059447682151495215899081",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 211,
+        "L": 79,
+        "P": "19587459323207466320726788082936955353323487746919623403399037897667526577102119243624332830486795303525858889341272749538095175740163041198158981611218259144729625679221851782513291",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 223,
+        "L": 5,
+        "P": "2461933381",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 227,
+        "L": 89,
+        "P": "2129935456443346522095861741390559207527049467941723071144151411656189304796507220314535151572655730444804349505978492741305306202955319020096973075501664147219528100994435377071322108927234873882688032607721",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 229,
+        "L": 11,
+        "P": "394877573873228132425861",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 233,
+        "L": 11,
+        "P": "469568844236369455179977",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 239,
+        "L": 59,
+        "P": "881586465800366528440781355378771142323779110403333781413686937111372707927349183045492798305465581662950590281427671372685051115384043819",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 241,
+        "L": 19,
+        "P": "7490459202657469284334209126793895361083761",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 241,
+        "L": 37,
+        "P": "56339788108446410217823225881825221679891156037937498590972662685228858353746655978721",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 251,
+        "L": 5,
+        "P": "3953375501",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 251,
+        "L": 61,
+        "P": "952130482993269722833052628718025419344085787646779301325033637739187790477192358970740674146843282163280586190447112353738148214360254665632501",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 257,
+        "L": 5,
+        "P": "4345561601",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 257,
+        "L": 47,
+        "P": "716534474889072864352945406871912614483797342780432510392632250740458332059050496006834539084496330032984168193",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 263,
+        "L": 13,
+        "P": "109099008447668231028569829661",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 269,
+        "L": 11,
+        "P": "1976565978667784190643661",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 277,
+        "L": 59,
+        "P": "4594746746175854482358073152634330872962892643910597203761090624562017417774522437505943494100683523091903803421000615697919081983918919289813",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 281,
+        "L": 7,
+        "P": "490563386242441",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 283,
+        "L": 37,
+        "P": "18313855127146208497313685607229326104630043023492817126165285994676951002382699024591661",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 293,
+        "L": 47,
+        "P": "298147262564828307855479743244449131731311359072837253305458933127673482972146612066249386167287276721490319186957",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 307,
+        "L": 5,
+        "P": "8854033501",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 317,
+        "L": 97,
+        "P": "1259857179259894285521886977046290081682121321870150573498280656757134764315094300065169107562266513897821431642965735937537021649722636597220294162002956031715143219134004707107226524426079666719418408468170160680619029128776653834085504321",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 331,
+        "L": 31,
+        "P": "3922199891568559588607708804957583785645234884958730815845088877252759552451",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 337,
+        "L": 3,
+        "P": "113233",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 337,
+        "L": 59,
+        "P": "399252322471402574503462479819590135030786929405498878373909551752709257145249496013156690878671754794601760393084198213312792504328171282400806673",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 347,
+        "L": 7,
+        "P": "1740712626676843",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 349,
+        "L": 3,
+        "P": "121453",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 353,
+        "L": 19,
+        "P": "7222975476498297252454753189022110960372101217",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 359,
+        "L": 7,
+        "P": "2134807103728447",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 359,
+        "L": 17,
+        "P": "75910722518927234856037496146145195279057",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 359,
+        "L": 59,
+        "P": "15641196257327525010707145858809313501532319863347594959410055464659836583898535585170638585729245430903953379232684743311215204617545116134605254499",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 379,
+        "L": 3,
+        "P": "143263",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 397,
+        "L": 13,
+        "P": "15289508188037467134172544882761",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      },
+      {
+        "Q": 397,
+        "L": 17,
+        "P": "379800509407787467604266526930545344854881",
+        "A": 1,
+        "kind": "prime",
+        "Q_plus_1_power_of_2": false,
+        "P_mod_2L": "1",
+        "zsigmondy_congruence": true
+      }
+    ],
+    "checked": 1848,
+    "skipped_bits": 0
+  },
+  "all_hits_verified": true
+}

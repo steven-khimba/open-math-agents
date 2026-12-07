@@ -1,0 +1,513 @@
+{
+  "experiment": "E4-upn-ilp-search",
+  "bound": 10000000,
+  "time_limit": 300.0,
+  "max_solutions": 20,
+  "generated_at": "2026-12-07T18:06:19Z",
+  "cases": [
+    {
+      "a": 1,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "OPTIMAL",
+      "immediate_exclusion": null,
+      "solutions_found": 2,
+      "complete_enumeration_in_box": true,
+      "elapsed_seconds": 0.033,
+      "solutions": [
+        {
+          "n": "90",
+          "components": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified_unitary_perfect": true
+        },
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified_unitary_perfect": true
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "OPTIMAL",
+      "immediate_exclusion": null,
+      "solutions_found": 1,
+      "complete_enumeration_in_box": true,
+      "elapsed_seconds": 0.014,
+      "solutions": [
+        {
+          "n": "60",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified_unitary_perfect": true
+        }
+      ]
+    },
+    {
+      "a": 3,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.014,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.015,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.015,
+      "solutions": []
+    },
+    {
+      "a": 6,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "OPTIMAL",
+      "immediate_exclusion": null,
+      "solutions_found": 1,
+      "complete_enumeration_in_box": true,
+      "elapsed_seconds": 0.019,
+      "solutions": [
+        {
+          "n": "87360",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "verified_unitary_perfect": true
+        }
+      ]
+    },
+    {
+      "a": 7,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.017,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.017,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.023,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "bound": 10000000,
+      "closure_size": 331,
+      "columns": 601,
+      "rows": 331,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.021,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "bound": 10000000,
+      "closure_size": 326,
+      "columns": 593,
+      "rows": 326,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "bound": 10000000,
+      "closure_size": 336,
+      "columns": 607,
+      "rows": 336,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.021,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.03,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "bound": 10000000,
+      "closure_size": 326,
+      "columns": 592,
+      "rows": 326,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "bound": 10000000,
+      "closure_size": 326,
+      "columns": 592,
+      "rows": 326,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "OPTIMAL",
+      "immediate_exclusion": null,
+      "solutions_found": 1,
+      "complete_enumeration_in_box": true,
+      "elapsed_seconds": 0.023,
+      "solutions": [
+        {
+          "n": "146361946186458562560000",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              19,
+              1
+            ],
+            [
+              37,
+              1
+            ],
+            [
+              79,
+              1
+            ],
+            [
+              109,
+              1
+            ],
+            [
+              157,
+              1
+            ],
+            [
+              313,
+              1
+            ]
+          ],
+          "verified_unitary_perfect": true
+        }
+      ]
+    },
+    {
+      "a": 19,
+      "bound": 10000000,
+      "closure_size": 327,
+      "columns": 593,
+      "rows": 327,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "bound": 10000000,
+      "closure_size": 330,
+      "columns": 598,
+      "rows": 330,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "bound": 10000000,
+      "closure_size": 326,
+      "columns": 592,
+      "rows": 326,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.019,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "bound": 10000000,
+      "closure_size": 335,
+      "columns": 607,
+      "rows": 335,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "bound": 10000000,
+      "closure_size": 327,
+      "columns": 593,
+      "rows": 327,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "bound": 10000000,
+      "closure_size": 328,
+      "columns": 595,
+      "rows": 328,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "bound": 10000000,
+      "closure_size": 328,
+      "columns": 596,
+      "rows": 328,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.019,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "bound": 10000000,
+      "closure_size": 327,
+      "columns": 593,
+      "rows": 327,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.019,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "bound": 10000000,
+      "closure_size": 0,
+      "columns": 0,
+      "rows": 0,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 15790321 > bound 10000000; no solution with all odd components <= bound",
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.0,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "bound": 10000000,
+      "closure_size": 327,
+      "columns": 593,
+      "rows": 327,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.019,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "bound": 10000000,
+      "closure_size": 325,
+      "columns": 591,
+      "rows": 325,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions_found": 0,
+      "complete_enumeration_in_box": false,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    }
+  ]
+}

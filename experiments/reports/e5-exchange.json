@@ -1,0 +1,101 @@
+{
+  "experiment": "E5-exchange",
+  "generated_at": "2026-12-07T17:53:11Z",
+  "elapsed_seconds": 0.01,
+  "exchanges": [
+    {
+      "from": "6",
+      "to": "60",
+      "X": [
+        [
+          2,
+          1
+        ]
+      ],
+      "Y": [
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "hybrid": "60",
+      "unitary_perfect": true
+    },
+    {
+      "from": "6",
+      "to": "90",
+      "X": [
+        [
+          3,
+          1
+        ]
+      ],
+      "Y": [
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "hybrid": "90",
+      "unitary_perfect": true
+    },
+    {
+      "from": "60",
+      "to": "6",
+      "X": [
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "Y": [
+        [
+          2,
+          1
+        ]
+      ],
+      "hybrid": "6",
+      "unitary_perfect": true
+    },
+    {
+      "from": "60",
+      "to": "87360",
+      "X": [
+        [
+          2,
+          2
+        ]
+      ],
+      "Y": [
+        [
+          2,
+          6
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "hybrid": "87360",
+      "unitary_perfect": true
+    }
+  ],
+  "local_moves": [],
+  "exchange_upn_count": 4
+}
