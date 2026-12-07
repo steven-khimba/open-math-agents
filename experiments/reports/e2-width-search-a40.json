@@ -1,0 +1,5087 @@
+{
+  "experiment": "E2-lite-width-search",
+  "box_floor": 1000000,
+  "generated_at": "2026-12-07T23:26:13Z",
+  "cases": [
+    {
+      "a": 1,
+      "width": 1,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.007,
+      "solutions": [
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "width": 2,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 2,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "90",
+          "components": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "width": 3,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 2,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "90",
+          "components": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "width": 4,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 2,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "90",
+          "components": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "width": 5,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 2,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "90",
+          "components": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "width": 6,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 2,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "90",
+          "components": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "width": 7,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 2,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "90",
+          "components": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "width": 8,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 2,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "90",
+          "components": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "width": 9,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 2,
+      "elapsed_seconds": 0.006,
+      "solutions": [
+        {
+          "n": "90",
+          "components": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "width": 10,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 2,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "90",
+          "components": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "width": 11,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 2,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "90",
+          "components": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 1,
+      "width": 12,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 2,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "90",
+          "components": [
+            [
+              3,
+              2
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        },
+        {
+          "n": "6",
+          "components": [
+            [
+              3,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 2,
+      "width": 2,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "60",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "width": 3,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "60",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "width": 4,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "60",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "width": 5,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "60",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "width": 6,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "60",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "width": 7,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "60",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "width": 8,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "60",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "width": 9,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "60",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "width": 10,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.006,
+      "solutions": [
+        {
+          "n": "60",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "width": 11,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "60",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 2,
+      "width": 12,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.005,
+      "solutions": [
+        {
+          "n": "60",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 3,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 3,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 3,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 3,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 3,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 3,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 3,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 3,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 3,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 3,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 3,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 3,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 6,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 6,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 6,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 6,
+      "width": 4,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.006,
+      "solutions": [
+        {
+          "n": "87360",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 6,
+      "width": 5,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.006,
+      "solutions": [
+        {
+          "n": "87360",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 6,
+      "width": 6,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.006,
+      "solutions": [
+        {
+          "n": "87360",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 6,
+      "width": 7,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.006,
+      "solutions": [
+        {
+          "n": "87360",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 6,
+      "width": 8,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.006,
+      "solutions": [
+        {
+          "n": "87360",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 6,
+      "width": 9,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.006,
+      "solutions": [
+        {
+          "n": "87360",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 6,
+      "width": 10,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.006,
+      "solutions": [
+        {
+          "n": "87360",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 6,
+      "width": 11,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.006,
+      "solutions": [
+        {
+          "n": "87360",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 6,
+      "width": 12,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.006,
+      "solutions": [
+        {
+          "n": "87360",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              13,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 7,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 7,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 7,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 7,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 7,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 7,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 7,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 7,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 7,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 7,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 7,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 7,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.011,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "width": 11,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.015,
+      "solutions": [
+        {
+          "n": "146361946186458562560000",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              19,
+              1
+            ],
+            [
+              37,
+              1
+            ],
+            [
+              79,
+              1
+            ],
+            [
+              109,
+              1
+            ],
+            [
+              157,
+              1
+            ],
+            [
+              313,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 18,
+      "width": 12,
+      "bound": 1000000,
+      "status": "OPTIMAL",
+      "solutions_found": 1,
+      "elapsed_seconds": 0.01,
+      "solutions": [
+        {
+          "n": "146361946186458562560000",
+          "components": [
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              19,
+              1
+            ],
+            [
+              37,
+              1
+            ],
+            [
+              79,
+              1
+            ],
+            [
+              109,
+              1
+            ],
+            [
+              157,
+              1
+            ],
+            [
+              313,
+              1
+            ]
+          ],
+          "verified": true
+        }
+      ]
+    },
+    {
+      "a": 19,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 19,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 19,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 19,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 19,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 19,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 19,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 19,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 19,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 19,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 19,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 19,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.011,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.014,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "width": 1,
+      "bound": 2796203,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "width": 2,
+      "bound": 2796203,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "width": 3,
+      "bound": 2796203,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "width": 4,
+      "bound": 2796203,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "width": 5,
+      "bound": 2796203,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "width": 6,
+      "bound": 2796203,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "width": 7,
+      "bound": 2796203,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.018,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "width": 8,
+      "bound": 2796203,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.014,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "width": 9,
+      "bound": 2796203,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.015,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "width": 10,
+      "bound": 2796203,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.029,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "width": 11,
+      "bound": 2796203,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.019,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "width": 12,
+      "bound": 2796203,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.016,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.038,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.034,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.011,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.022,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.014,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.011,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.011,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "width": 1,
+      "bound": 15790321,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.011,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "width": 2,
+      "bound": 15790321,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.02,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "width": 3,
+      "bound": 15790321,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "width": 4,
+      "bound": 15790321,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "width": 5,
+      "bound": 15790321,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.011,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "width": 6,
+      "bound": 15790321,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.011,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "width": 7,
+      "bound": 15790321,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "width": 8,
+      "bound": 15790321,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "width": 9,
+      "bound": 15790321,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "width": 10,
+      "bound": 15790321,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.014,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "width": 11,
+      "bound": 15790321,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.016,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "width": 12,
+      "bound": 15790321,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.016,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "width": 1,
+      "bound": 3033169,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "width": 2,
+      "bound": 3033169,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "width": 3,
+      "bound": 3033169,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "width": 4,
+      "bound": 3033169,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "width": 5,
+      "bound": 3033169,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "width": 6,
+      "bound": 3033169,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "width": 7,
+      "bound": 3033169,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "width": 8,
+      "bound": 3033169,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "width": 9,
+      "bound": 3033169,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "width": 10,
+      "bound": 3033169,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "width": 11,
+      "bound": 3033169,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "width": 12,
+      "bound": 3033169,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.011,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "width": 1,
+      "bound": 715827883,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.04,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "width": 2,
+      "bound": 715827883,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.041,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "width": 3,
+      "bound": 715827883,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.04,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "width": 4,
+      "bound": 715827883,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.041,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "width": 5,
+      "bound": 715827883,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.041,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "width": 6,
+      "bound": 715827883,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.043,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "width": 7,
+      "bound": 715827883,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.043,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "width": 8,
+      "bound": 715827883,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.047,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "width": 9,
+      "bound": 715827883,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.049,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "width": 10,
+      "bound": 715827883,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.05,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "width": 11,
+      "bound": 715827883,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.051,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "width": 12,
+      "bound": 715827883,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.058,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "width": 1,
+      "bound": 6700417,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "width": 2,
+      "bound": 6700417,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "width": 3,
+      "bound": 6700417,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "width": 4,
+      "bound": 6700417,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "width": 5,
+      "bound": 6700417,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "width": 6,
+      "bound": 6700417,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "width": 7,
+      "bound": 6700417,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "width": 8,
+      "bound": 6700417,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "width": 9,
+      "bound": 6700417,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "width": 10,
+      "bound": 6700417,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "width": 11,
+      "bound": 6700417,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.009,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "width": 12,
+      "bound": 6700417,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.01,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.006,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.007,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.008,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "width": 1,
+      "bound": 25781083,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "width": 2,
+      "bound": 25781083,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "width": 3,
+      "bound": 25781083,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "width": 4,
+      "bound": 25781083,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "width": 5,
+      "bound": 25781083,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "width": 6,
+      "bound": 25781083,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.014,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "width": 7,
+      "bound": 25781083,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.014,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "width": 8,
+      "bound": 25781083,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.014,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "width": 9,
+      "bound": 25781083,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.016,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "width": 10,
+      "bound": 25781083,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.018,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "width": 11,
+      "bound": 25781083,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.018,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "width": 12,
+      "bound": 25781083,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.019,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "width": 1,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "width": 2,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "width": 3,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "width": 4,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "width": 5,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "width": 6,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "width": 7,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "width": 8,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "width": 9,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "width": 10,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.004,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "width": 11,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "width": 12,
+      "bound": 1000000,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.005,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "width": 1,
+      "bound": 22366891,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "width": 2,
+      "bound": 22366891,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "width": 3,
+      "bound": 22366891,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "width": 4,
+      "bound": 22366891,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "width": 5,
+      "bound": 22366891,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "width": 6,
+      "bound": 22366891,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "width": 7,
+      "bound": 22366891,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.012,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "width": 8,
+      "bound": 22366891,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "width": 9,
+      "bound": 22366891,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.013,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "width": 10,
+      "bound": 22366891,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.014,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "width": 11,
+      "bound": 22366891,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.015,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "width": 12,
+      "bound": 22366891,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.017,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "width": 1,
+      "bound": 4278255361,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.075,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "width": 2,
+      "bound": 4278255361,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.076,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "width": 3,
+      "bound": 4278255361,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.075,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "width": 4,
+      "bound": 4278255361,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.076,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "width": 5,
+      "bound": 4278255361,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.077,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "width": 6,
+      "bound": 4278255361,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.077,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "width": 7,
+      "bound": 4278255361,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.079,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "width": 8,
+      "bound": 4278255361,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.08,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "width": 9,
+      "bound": 4278255361,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.085,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "width": 10,
+      "bound": 4278255361,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.087,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "width": 11,
+      "bound": 4278255361,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.093,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "width": 12,
+      "bound": 4278255361,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 0.104,
+      "solutions": []
+    }
+  ]
+}

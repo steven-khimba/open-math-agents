@@ -1,0 +1,37 @@
+{
+  "experiment": "odd-part-sieve",
+  "m_max": 100000000,
+  "sieve_seconds": 51.9,
+  "total_seconds": 52.7,
+  "candidates": [
+    {
+      "m": 3,
+      "a": 1,
+      "n": "6",
+      "deficiency": 2,
+      "verified": true
+    },
+    {
+      "m": 15,
+      "a": 2,
+      "n": "60",
+      "deficiency": 6,
+      "verified": true
+    },
+    {
+      "m": 45,
+      "a": 1,
+      "n": "90",
+      "deficiency": 30,
+      "verified": true
+    },
+    {
+      "m": 1365,
+      "a": 6,
+      "n": "87360",
+      "deficiency": 42,
+      "verified": true
+    }
+  ],
+  "all_verified": true
+}

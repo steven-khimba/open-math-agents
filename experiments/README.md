@@ -37,8 +37,8 @@ primality, and every candidate unitary perfect number is re-verified with
 | # | Experiment | Status | Result |
 |---|---|---|---|
 | E1 | K3-Close | **partial** | `(1,2)` shape: every `e <= 40` with `p^e <= 10^18` excluded at the Fermat primes and at `(a,p)=(3,3)`. `(2,1)` shape: no example with `a <= 30`, components `<= 10^6`. The unbounded one-layer families remain open. |
-| E2 | W9-SAT | **not run** | Needs a residual-row topology enumerator at width 9; the width-9 case list is prose. No technical obstruction, but it is a multi-day implementation. |
-| E3 | W8-Audit | **partial** | Project ledger check passes; exhaustive sieve `n <= 10^6` gives exactly `6, 60, 90, 87360`; 12 exact inequalities from the notes re-derived. Full width-8 topology coverage is not replayed. |
+| E2 | W9-SAT | **partial (solver-driven)** | `e2_width_search.py`: exact ILP over *all* topologies with a component-count cap. For `a <= 40` and width `<= 12`, the only solutions are the five known ones (Wall's appears at width 11); no `UNKNOWN` cases. The full width-9 topology enumeration is still not implemented. |
+| E3 | W8-Audit | **partial** | Project replays pass (`prime-product-gap`: 16632+4360 products; `two-receiver`: 35928 sums, 999 rows, 25 configurations; exact ledger on all five examples); exhaustive sieve `n <= 10^6` gives exactly `6, 60, 90, 87360`; 12 exact inequalities from the notes re-derived. Full width-8 topology coverage is not replayed. |
 | E4 | UPN-ILP | **done** | `a <= 30`, boxes `10^6` and `10^7`: exactly the five known solutions and nothing else. ILP independently cross-checked by a DFS brute force. |
 | E5 | EXCHANGE | **done** | Four exact equal-abundance exchanges among the known solutions, all landing on known solutions; no one-move neighbour is unitary perfect. |
 | E6 | ONE-REPEAT | **done** | `a <= 30`, box `10^6`: exactly one repeated odd base only for `90` and Wall's number. |
@@ -46,6 +46,34 @@ primality, and every candidate unitary perfect number is re-verified with
 | E8 | CORE-ABLATE | **partial** | Theorem 6.1's abstract construction verified exactly for every prime `7 <= L <= 61`: all listed constraints hold, so the single-prime constraints cannot bound `a`. The full constraint hierarchy was not built. |
 | E9 | CYCLO-DIOPH | **done (bounded)** | `A >= 2` solutions: `7^2+1=2*5^2`, `41^2+1=2*29^2`, `239^2+1=2*13^4` in the even family; `(19^3+1)/20 = 7^3` in the odd family but `19` is not Mersenne, so it is excluded by equation (19). `A=1` hits are ordinary prime values. No unbounded classification. |
 | E10 | LEAN-CORE | **done (core)** | Six lemmas compile with no `sorry`; axiom audit: only `propext`, `Classical.choice`, `Quot.sound`. |
+
+## Extra formulations (added 2026-12-07)
+
+### Odd-part sieve (`m_sieve.py`)
+
+For `n = 2^a * m` with `m` odd, unitary perfection is equivalent to
+
+    sigma*(m)/m = T_a = 2 - 2/(2^a + 1).
+
+With `d(m) = 2m - sigma*(m)` this says `m = d(m)(2^a+1)/2`, so `m` is the odd
+part of a unitary perfect number exactly when
+
+    d(m) > 0,   d(m) | 2m,   2m/d(m) - 1 is a power of two.
+
+This is support-free: it needs no bound on the size of individual
+components.  A numpy sieve computes `sigma*(m)` for all odd `m <= M`.
+
+Result: for `M = 10^8` the only candidates are `m = 3, 15, 45, 1365`
+(i.e. `6, 60, 90, 87360`).  Wall's odd part is about `5.6 * 10^14`, outside
+the range.  The sieve takes about 52 seconds at `10^8`.
+
+### Width search (`e2_width_search.py`)
+
+The exact ILP plus a cardinality cap `sum x <= w` searches every topology at
+once.  For `a <= 40`, `w <= 12` and the box `B = max(10^6, largest seed
+prime)` the only solutions are the five known ones, with no `UNKNOWN`
+(solver-timeout) cases.  This is a bounded computational counterpart of the
+width-9 frontier, not a proof.
 
 ## Commands
 
@@ -62,6 +90,8 @@ python3 e5_exchange.py
 python3 e8_abstract_model.py
 python3 e9_cyclotomic.py
 python3 audit_inequalities.py
+python3 m_sieve.py --m-max 100000000
+python3 e2_width_search.py --a-max 40 --w-max 12
 
 # Lean (from the lake project that owns the pinned toolchain)
 cd ../../open-math-agents/.oma/formal-conjectures

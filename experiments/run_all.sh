@@ -34,4 +34,10 @@ python3 e8_abstract_model.py
 echo "== E9: cyclotomic equations =="
 python3 e9_cyclotomic.py
 
+echo "== odd-part sieve =="
+python3 m_sieve.py --m-max 100000000
+
+echo "== width search =="
+python3 e2_width_search.py --a-max 40 --w-max 12
+
 echo "all experiments finished"

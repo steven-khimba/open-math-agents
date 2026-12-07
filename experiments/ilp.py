@@ -154,6 +154,7 @@ def solve_raw(
     excluded_components: Iterable[tuple[int, int]] = (),
     max_solutions: int = 1,
     repeated_count: int | None = None,
+    max_components: int | None = None,
 ) -> tuple[list[list[tuple[int, int]]], str]:
     """Solve the ILP and return (selected component sets, status name)."""
     if inst.immediate_exclusion is not None:
@@ -190,6 +191,11 @@ def solve_raw(
     for pe in excluded_components:
         if pe in x:
             model.Add(x[pe] == 0)
+
+    if max_components is not None:
+        if max_components < 1:
+            raise ValueError("max_components must be positive")
+        model.Add(sum(x.values()) <= max_components)
 
     if repeated_count is not None:
         if repeated_count < 0:
