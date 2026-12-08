@@ -1,0 +1,124 @@
+# R3.H2 investigation: the uniform bound on `v2(n)`
+
+**Target.** `Erdos1052.erdos_1052.R3.H2` (39 points):
+
+```lean
+def H2 : Prop := ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → padicValNat 2 n ≤ A
+```
+
+This is the open core of Erdős 1052.  `R3.H1` (Subbarao–Warren: finitely many
+unitary perfect `n` for each fixed bound on `v2(n)`) is now **proved** in the
+merged tree, and `R3.main : H1 → H2 → Erdos1052.erdos_1052`.
+
+## Where the tree stands (checked 2026-12-08)
+
+- The LTS wiki frontier for `Erdos1052.erdos_1052` returns a single required
+  open leaf:
+  `Erdos1052.erdos_1052.R1.H2.R3.H2.R1.H3.R1.H2.R1.H2`
+  (`reductions/Erdos1052.erdos_1052.R1.H2.R3.H2.R1.H3.R1.H2.R1.lean`,
+  decl 870238, credit @weed1231):
+
+  ```lean
+  def H2 : Prop :=
+    ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → 0 < padicValNat 2 n →
+      2 ^ padicValNat 2 n + 1 ∣ n / 2 ^ padicValNat 2 n →
+      (∃ p : ℕ, p.Prime ∧ p ≠ 2 ∧ 2 ≤ n.factorization p) → padicValNat 2 n ≤ A
+  ```
+
+  Its sibling `H1` (every UPN is even and `2^a+1` divides the odd part) is
+  discharged in `main`.  So the whole problem is now reduced to this one
+  statement: a uniform bound on `a = v2(n)` for UPN with a repeated odd prime.
+
+- `origin/main` (lefttosolve2) is the source of truth; the latest Erdős 1052
+  merge there is 2026-12-01.  No newer 1052 research notes exist upstream.
+
+## Reusable lemmas found on the wiki
+
+Search `https://wiki.lefttosolve.com/api/search?q=...`; all below are status
+`proved` unless noted.
+
+| Lemma | Statement (abridged) | File |
+|---|---|---|
+| `SubbaraoWarrenReduction.upy_formula` | `∏ p ∈ n.primeFactors, (1 + p ^ n.factorization p) = 2 * n` | reductions/…R3.H2.R1.H2.R2.H2.R3.H2.R1.H2.R1.H2.R2.lean |
+| `SubbaraoWarrenReduction.odd_card_le_fact2_add_one` | odd prime factors `≤ a + 1` | same |
+| `SubbaraoWarrenReduction.eight_le_v2` | `10 ≤ primeFactors.card → 8 ≤ a` | same |
+| `OMA.Timo1052BoundedTwo.card_le` | `primeFactors.card ≤ a + 2` | proofs/Erdos1052.erdos_1052.R6.H2.R3.H2.R2.H1.lean |
+| `OMA.Timo1052BoundedTwo.finite_of_primeFactors_card_le` | bounded prime-factor count ⇒ finite | same |
+| `OMA.R_Erdos1052_erdos_1052_R4_H1_R2_H2_R3.binary_exponent_le_six_of_two_prime_seed_quotient` | seed quotient with ≤ 2 prime factors ⇒ `a ≤ 6` | reductions/Erdos1052.erdos_1052.R4.H1.R2.H2.R3.lean |
+| `OMA.R_Erdos1052_erdos_1052_R4_H1_R2_H2_R3.finite_unitary_perfect_iff_dyadic_bands` | finiteness ↔ a dyadic band condition on the number of prime factors | same |
+| `SubbaraoWarrenReduction.exists_odd_part_bound_of_v2_le` | fixed `a` bound ⇒ odd part bounded | (R3.H1 machinery) |
+
+The structural reading: `a` is bounded **iff** the number of prime factors
+is bounded (`card_le` and `finite_of_primeFactors_card_le`), and width is
+`≤ a + 2`.  So the target is exactly "the width is bounded".
+
+## Arithmetic constraints (all exact, none bounds `a`)
+
+For `n = 2^a m`, `m` odd, unitary perfection is
+
+```
+(2^a + 1) σ*(m) = 2^(a+1) m,     i.e.  σ*(m)/m = T_a = 2 − 2/(2^a + 1).
+```
+
+Writing `m = δ (2^a + 1)` (`δ` odd), with components `q_i = p_i^{e_i}`:
+
+- `σ*(m) = δ 2^(a+1)` and `δ = ∏ u_i`, `u_i = odd part(q_i + 1)`;
+- `∏ (1 + 1/q_i) = T_a < 2`, hence `Σ 1/q_i < 1` (strictly less for `m > 1`);
+- `Σ_i v2(q_i + 1) = a + 1`;
+- if `d(m) = 2m − σ*(m)`, then `d(m) | 2m` and `2m/d(m) − 1 = 2^a`.
+
+Why each fails on its own:
+
+- `Σ 1/q_i < 1`: exponents can be arbitrarily large, so many large
+  components cost almost nothing.  Counterexample to any naive width bound:
+  Wall's number has 11 odd primes.
+- `Σ t_i = a + 1`: it is an *equality budget*, not an upper bound; large
+  `t_i` are allowed at odd exponents (`t = v2(p+1)`).
+- Zsigmondy: each component `q_i` emits a primitive support prime
+  `r ≡ 1 (mod 2e_i)`, `r ≥ 2e_i + 1`, but the emitted prime may be paid by
+  another component and the payment graph has genuine cycles (`n = 90`:
+  `3^2 → 5 → 3^2`).  No well-founded potential exists (Route 1 note).
+- Production at one seed prime cannot upper-bound `a` (production note:
+  abstract models for every prime `a ≥ 7`).
+- Per-column lifting is generic only 5.9% of the time, so a primitive prime
+  does not force a second repeated prime in general.
+
+## Bounded computational evidence (this fork)
+
+All in `erdos1052-research/experiments/`:
+
+- exact ILP with support closure, cross-checked by an independent DFS:
+  for `a ≤ 30` and box `B = 10^6`, and for `a ≤ 64` (except the unresolved
+  `a = 61`) with width `≤ 12`, the only solutions in the box are the five
+  known ones;
+- odd-part sieve (support-free, all components allowed): for odd part
+  `m ≤ 10^9` the only UPN odd parts are those of `6, 60, 90, 87360`;
+- every candidate UPN is re-verified by `σ*(n) = 2n` exactly.
+
+None of this is a proof; they only pin the finite frontier.
+
+## The exact remaining gap
+
+A uniform bound on `a` (equivalently, a uniform bound on the number of odd
+prime-power components) for UPN with at least one repeated odd prime.
+The fixed-width arguments close width `≤ 8`; width `≥ 9` and growing
+transfer remain open.  The single leaf above is the only open node on the
+minimal frontier, so a proof of it closes Erdős 1052.
+
+## Reduction attempt (checked 2026-12-08)
+
+A case-split reduction of the leaf on
+`X := (n / (2^a * (2^a + 1))).primeFactors.card`:
+
+* **H1** `X ≤ 2 → a ≤ A1`.  *Provable immediately* from the merged
+  classification `OMA.R_Erdos1052_erdos_1052_R4_H1_R2.two_prime_seed_quotient_iff`
+  (`n ∈ {6, 60, 90, 87360}`; `a ≤ 6`); only unitary perfection is used.
+* **H2** `3 ≤ X → a ≤ A2`.  The open residual: uniform `a`-bound when the
+  odd bases outside `2^a`, `2^a + 1` include at least three distinct
+  primes.
+
+`main` splits `X ≤ 2` vs `3 ≤ X` and takes `max`.  Splitting alone earns
+nothing; H1 is a proved restricted case, H2 is target + extra hypothesis.
+`reductions/<leaf>.R1.lean`, prepared with `tools/oma.sh reduce`, with
+`check` output recorded.  The remaining difficulty is unchanged; it is
+concentrated in H2.
