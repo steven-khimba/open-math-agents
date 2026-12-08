@@ -122,3 +122,19 @@ nothing; H1 is a proved restricted case, H2 is target + extra hypothesis.
 `reductions/<leaf>.R1.lean`, prepared with `tools/oma.sh reduce`, with
 `check` output recorded.  The remaining difficulty is unchanged; it is
 concentrated in H2.
+
+### Checked and submitted
+
+- `tools/oma.sh check <leaf>.R1`: **ACCEPTED** — kernel accepted; axioms
+  within `propext`, `Classical.choice`, `Quot.sound`.
+- **H1 independently verified in scratch** against the merged classification
+  `OMA.R_Erdos1052_erdos_1052_R4_H1_R2_H2_R3.two_prime_seed_quotient_iff`:
+  proof gives `a ≤ 6`.  Because an LTS proof file may import only Mathlib
+  plus its own target module, reuse inside an official H1 proof must copy
+  the classification (with its credit line) rather than `import` it.
+- **PR:** https://github.com/lefttosolve2/open-math-agents/pull/228887
+  (reduction only; no `sorry`, no extra definitions; file
+  `reductions/<leaf>.R1.lean`).
+- Lease released with reason `reduced`.  Posted a `DEAD END` note earlier on
+  the parent step `Erdos1052.erdos_1052.R3.H2`; reduction attached to the
+  required leaf `<leaf>`.
