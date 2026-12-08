@@ -1,0 +1,115 @@
+{
+  "experiment": "E2-lite-width-search",
+  "box_floor": 1000000,
+  "generated_at": "2026-12-08T14:23:17Z",
+  "cases": [
+    {
+      "a": 49,
+      "width": 1,
+      "bound": 4363953127297,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 1.607,
+      "solutions": []
+    },
+    {
+      "a": 49,
+      "width": 2,
+      "bound": 4363953127297,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 1.587,
+      "solutions": []
+    },
+    {
+      "a": 49,
+      "width": 3,
+      "bound": 4363953127297,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 1.586,
+      "solutions": []
+    },
+    {
+      "a": 49,
+      "width": 4,
+      "bound": 4363953127297,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 1.626,
+      "solutions": []
+    },
+    {
+      "a": 49,
+      "width": 5,
+      "bound": 4363953127297,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 1.599,
+      "solutions": []
+    },
+    {
+      "a": 49,
+      "width": 6,
+      "bound": 4363953127297,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 1.592,
+      "solutions": []
+    },
+    {
+      "a": 49,
+      "width": 7,
+      "bound": 4363953127297,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 1.636,
+      "solutions": []
+    },
+    {
+      "a": 49,
+      "width": 8,
+      "bound": 4363953127297,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 1.608,
+      "solutions": []
+    },
+    {
+      "a": 49,
+      "width": 9,
+      "bound": 4363953127297,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 1.644,
+      "solutions": []
+    },
+    {
+      "a": 49,
+      "width": 10,
+      "bound": 4363953127297,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 1.7,
+      "solutions": []
+    },
+    {
+      "a": 49,
+      "width": 11,
+      "bound": 4363953127297,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 1.72,
+      "solutions": []
+    },
+    {
+      "a": 49,
+      "width": 12,
+      "bound": 4363953127297,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 1.758,
+      "solutions": []
+    }
+  ]
+}

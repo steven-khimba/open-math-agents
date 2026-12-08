@@ -82,6 +82,7 @@ def run(a_values, widths, box_floor: int, time_limit: float, workers: int) -> di
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--a-min", type=int, default=1)
     parser.add_argument("--a-max", type=int, default=40)
     parser.add_argument("--w-max", type=int, default=10)
     parser.add_argument("--box-floor", type=int, default=10**6)
@@ -94,7 +95,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     report = run(
-        range(1, args.a_max + 1),
+        range(args.a_min, args.a_max + 1),
         range(1, args.w_max + 1),
         args.box_floor,
         args.time_limit,

@@ -1,0 +1,13 @@
+width <=  1: solutions=0 unknown=0
+width <=  2: solutions=0 unknown=0
+width <=  3: solutions=0 unknown=0
+width <=  4: solutions=0 unknown=0
+width <=  5: solutions=0 unknown=0
+width <=  6: solutions=0 unknown=0
+width <=  7: solutions=0 unknown=0
+width <=  8: solutions=0 unknown=0
+width <=  9: solutions=0 unknown=0
+width <= 10: solutions=0 unknown=0
+width <= 11: solutions=0 unknown=0
+width <= 12: solutions=0 unknown=0
+wrote reports/e2-width-a64.json

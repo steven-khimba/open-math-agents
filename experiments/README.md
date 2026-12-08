@@ -36,7 +36,7 @@ primality, and every candidate unitary perfect number is re-verified with
 
 | # | Experiment | Status | Result |
 |---|---|---|---|
-| E1 | K3-Close | **partial** | `(1,2)` shape: every `e <= 40` with `p^e <= 10^18` excluded at the Fermat primes and at `(a,p)=(3,3)`. `(2,1)` shape: no example with `a <= 30`, components `<= 10^6`. The unbounded one-layer families remain open. |
+| E1 | K3-Close | **partial** | `(1,2)` shape: every `e <= 40` with `p^e <= 10^18` excluded at the Fermat primes and at `(a,p)=(3,3)`. `(2,1)` shape: no example with `a <= 30`, components `<= 10^6`; and for `a <= 60`, `e, f <= 60`, both repeated bases seed primes, 25 tuples pass the local equations but the exact closure check kills every one (0 survivors). The unbounded one-layer families remain open. |
 | E2 | W9-SAT | **partial (solver-driven)** | `e2_width_search.py`: exact ILP over *all* topologies with a component-count cap. For `a <= 40` and width `<= 12`, the only solutions are the five known ones (Wall's appears at width 11); no `UNKNOWN` cases. The full width-9 topology enumeration is still not implemented. |
 | E3 | W8-Audit | **partial** | Project replays pass (`prime-product-gap`: 16632+4360 products; `two-receiver`: 35928 sums, 999 rows, 25 configurations; exact ledger on all five examples); exhaustive sieve `n <= 10^6` gives exactly `6, 60, 90, 87360`; 12 exact inequalities from the notes re-derived. Full width-8 topology coverage is not replayed. |
 | E4 | UPN-ILP | **done** | `a <= 30`, boxes `10^6` and `10^7`: exactly the five known solutions and nothing else. ILP independently cross-checked by a DFS brute force. |
@@ -63,17 +63,27 @@ part of a unitary perfect number exactly when
 This is support-free: it needs no bound on the size of individual
 components.  A numpy sieve computes `sigma*(m)` for all odd `m <= M`.
 
-Result: for `M = 10^8` the only candidates are `m = 3, 15, 45, 1365`
-(i.e. `6, 60, 90, 87360`).  Wall's odd part is about `5.6 * 10^14`, outside
-the range.  The sieve takes about 52 seconds at `10^8`.
+Result: for `M = 10^8` (52 s), `M = 4 * 10^8` (11 min) and `M = 10^9`
+(10 min) the only candidates are `m = 3, 15, 45, 1365` (i.e.
+`6, 60, 90, 87360`).  Wall's odd part is about `5.6 * 10^14`, outside the
+range.
+
+### Dyadic-abundance spot-check (`e6b_dyadic_claim.py`)
+
+Exhaustively checks the low-mass dyadic theorem for all `W <= 10^6`: every
+`W` with dyadic unitary abundance and at most one repeated odd base has
+abundance exactly 2.  Four `W` qualify and none is a counterexample.
 
 ### Width search (`e2_width_search.py`)
 
 The exact ILP plus a cardinality cap `sum x <= w` searches every topology at
 once.  For `a <= 40`, `w <= 12` and the box `B = max(10^6, largest seed
 prime)` the only solutions are the five known ones, with no `UNKNOWN`
-(solver-timeout) cases.  This is a bounded computational counterpart of the
-width-9 frontier, not a proof.
+(solver-timeout) cases.  The same sweep for `41 <= a <= 64` gives no solution
+at all for 23 of the 24 exponents (276 cases, no `UNKNOWN`); `a = 61` is
+inconclusive because the seed factorization `2^61+1` has a huge prime and the
+closure computation exceeded the time cap.  This is a bounded computational
+counterpart of the width-9 frontier, not a proof.
 
 ## Commands
 
