@@ -80,6 +80,33 @@ def main() -> None:
     results.append(check("helper product 4/3*6/5*8/7*12/11*14/13 > 2", helper > 2, str(helper)))
     results.append(check("helper product approx 2.148", 2.14 < float(helper) < 2.15, str(float(helper))))
 
+    # boundary-three note, claim (4): for e = 2^s * m (m odd), the eligible
+    # indices d | e with e/d odd and d >= 2 number exactly two iff
+    # (s >= 1 and m is an odd prime) or (s = 0 and e = l^2 for odd prime l).
+    # This is the divisor-count argument: s >= 1 -> count = tau(m);
+    # s = 0 -> count = tau(e) - 1.
+    from sympy import divisors, factorint
+    def eligible(e):
+        return [d for d in divisors(e) if (e // d) % 2 == 1 and d >= 2]
+    mismatches = []
+    for e in range(1, 2001):
+        s = 0
+        m = e
+        while m % 2 == 0:
+            m //= 2
+            s += 1
+        two = len(eligible(e)) == 2
+        fac = factorint(e)
+        mfac = factorint(m) if m > 1 else {}
+        pred = (s >= 1 and len(mfac) == 1 and list(mfac.values()) == [1]) or (
+            s == 0 and len(fac) == 1 and list(fac.values()) == [2]
+        )
+        if two != pred:
+            mismatches.append(e)
+    results.append(
+        check("boundary-three claim (4) eligible-index count", not mismatches, f"e <= 2000, mismatches={mismatches[:5]}")
+    )
+
     for r in results:
         print(f"[{'OK' if r['ok'] else 'FAIL'}] {r['name']}  ({r['detail']})")
     bad = [r for r in results if not r["ok"]]
