@@ -28,6 +28,7 @@ primality, and every candidate unitary perfect number is re-verified with
 | `e5_exchange.py` | E5: equal-abundance exchanges and one-move neighbourhoods |
 | `e8_abstract_model.py` | E8: replay of the abstract feasibility construction |
 | `e9_cyclotomic.py` | E9: the exponential equations of the `(2,1)` shape |
+| `e11_xc_strata.py` | E11: box search stratified by `Xc`, the seed-quotient prime count |
 | `audit_inequalities.py` | E3: exact audit of numeric inequalities quoted in notes |
 | `lean/Erdos1052PerColumn.lean` | E10: kernel-checked per-column lemmas |
 | `tests/test_upn.py` | unit tests for the arithmetic core |
@@ -84,6 +85,26 @@ at all for 23 of the 24 exponents (276 cases, no `UNKNOWN`); `a = 61` is
 inconclusive because the seed factorization `2^61+1` has a huge prime and the
 closure computation exceeded the time cap.  This is a bounded computational
 counterpart of the width-9 frontier, not a proof.
+
+### `Xc` stratification (`e11_xc_strata.py`)
+
+`Xc = omega(n / (2^a * (2^a + 1)))` counts the odd bases whose exponent
+exceeds the seed's valuation there.  Fixing `Xc` in the exact ILP gives, for
+`a <= 40` and the `10^6` box, exactly the strata `Xc = 0, 1, 2, 8` at
+`a = 1, 2, 1/6, 18` -- the five known solutions, with Wall's number at
+`Xc = 8`.  `Xc = 3..7` is empty in the box (bounded evidence only).
+
+### Dyadic-band long shot (`finite_unitary_perfect_iff_dyadic_bands`)
+
+The merged `R4` lemma `two_small_primes_in_seed_quotient` (for `a >= 8` at
+least two seed-quotient primes below `128(a+1)`) and
+`Timo1052BoundedTwo.card_le` (`primeFactors.card <= a + 2`) do **not**
+bound the number of occupied dyadic bands: they only force small bands to
+be occupied.  A high row costs at least one unit of the exact dyadic budget
+`sum t_i = a + 1`, so the band count is bounded only by `O(a)`, and
+bounding it uniformly is *equivalent* to finiteness by the wiki lemma of the
+same name.  The route is therefore circular as stated; recorded as a dead
+end, not a result.
 
 ## Commands
 

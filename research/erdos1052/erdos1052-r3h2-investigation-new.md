@@ -138,3 +138,22 @@ concentrated in H2.
 - Lease released with reason `reduced`.  Posted a `DEAD END` note earlier on
   the parent step `Erdos1052.erdos_1052.R3.H2`; reduction attached to the
   required leaf `<leaf>`.
+- PR plan comment for the residual step (once merged): Xc stratification,
+  reusable lemmas, honest obstruction.
+
+## Xc stratification (2026-12-08)
+
+`Xc = omega(n/(2^a(2^a+1)))`, the number of odd bases whose exponent exceeds
+the seed valuation.  Known solutions: `Xc = 0, 1, 2, 2, 8` for
+`6, 60, 90, 87360`, Wall.  Exact ILP (`experiments/e11_xc_strata.py`), box
+`10^6`, `a <= 40`: the only occupied strata are those same values; `Xc = 3..7`
+is empty in the box.  This is bounded evidence, not a proof.
+
+## Dyadic-band long shot: audited, circular
+
+The merged R4 lemma `two_small_primes_in_seed_quotient` and
+`Timo1052BoundedTwo.card_le` force small dyadic bands to be occupied but give
+no upper bound on the number of occupied bands.  Since a uniform band bound
+is *equivalent* to finiteness (`finite_unitary_perfect_iff_dyadic_bands`),
+the route is circular without a new argument bounding bands.  Recorded as a
+dead end.

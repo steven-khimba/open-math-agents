@@ -155,6 +155,7 @@ def solve_raw(
     max_solutions: int = 1,
     repeated_count: int | None = None,
     max_components: int | None = None,
+    quotient_prime_count: int | None = None,
 ) -> tuple[list[list[tuple[int, int]]], str]:
     """Solve the ILP and return (selected component sets, status name)."""
     if inst.immediate_exclusion is not None:
@@ -209,6 +210,23 @@ def solve_raw(
             else:
                 model.Add(y[p] == 0)
         model.Add(sum(y.values()) == repeated_count)
+
+    if quotient_prime_count is not None:
+        # Xc = number of distinct prime factors of n / (2^a * (2^a + 1)).
+        # v_p(quotient) = e_p - v_p(2^a + 1), so p occurs iff some selected
+        # exponent of p strictly exceeds the seed valuation s_p.
+        if quotient_prime_count < 0:
+            raise ValueError("quotient_prime_count must be nonnegative")
+        z = {}
+        for p, pes in by_prime.items():
+            sp = inst.seed_valuations.get(p, 0)
+            above = [pe for pe in pes if pe[1] > sp]
+            z[p] = model.NewBoolVar(f"quo_{p}")
+            if above:
+                model.Add(sum(x[pe] for pe in above) == z[p])
+            else:
+                model.Add(z[p] == 0)
+        model.Add(sum(z.values()) == quotient_prime_count)
 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit

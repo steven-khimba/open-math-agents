@@ -1,0 +1,3552 @@
+{
+  "experiment": "E11-xc-stratified",
+  "bound": 1000000,
+  "generated_at": "2026-12-08T19:44:58Z",
+  "strata": [
+    {
+      "a": 1,
+      "Xc": 0,
+      "status": "OPTIMAL",
+      "immediate_exclusion": null,
+      "solutions": [
+        {
+          "n": "6",
+          "verified": true
+        }
+      ],
+      "elapsed_seconds": 0.04
+    },
+    {
+      "a": 1,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 1,
+      "Xc": 2,
+      "status": "OPTIMAL",
+      "immediate_exclusion": null,
+      "solutions": [
+        {
+          "n": "90",
+          "verified": true
+        }
+      ],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 1,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 1,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 1,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 1,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 1,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 1,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 1,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 1,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 2,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 2,
+      "Xc": 1,
+      "status": "OPTIMAL",
+      "immediate_exclusion": null,
+      "solutions": [
+        {
+          "n": "60",
+          "verified": true
+        }
+      ],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 2,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 2,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 2,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 2,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 2,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 2,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 2,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 2,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 2,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 3,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 3,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 3,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 3,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 3,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 3,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 3,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 3,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 3,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 3,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 3,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 4,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 4,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 4,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 4,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 4,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.021
+    },
+    {
+      "a": 4,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 4,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 4,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 4,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 4,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 4,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 5,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 5,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 5,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 5,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 5,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 5,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 5,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 5,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 5,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 5,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 5,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 6,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 6,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 6,
+      "Xc": 2,
+      "status": "OPTIMAL",
+      "immediate_exclusion": null,
+      "solutions": [
+        {
+          "n": "87360",
+          "verified": true
+        }
+      ],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 6,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 6,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 6,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 6,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 6,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 6,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 6,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 6,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 7,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 7,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 7,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 7,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 7,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 7,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 7,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 7,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 7,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 7,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 7,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 8,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 8,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 8,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 8,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 8,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 8,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 8,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 8,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 8,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 8,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 8,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 9,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 9,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 9,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 9,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 9,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 9,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 9,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 9,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 9,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.013
+    },
+    {
+      "a": 9,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 9,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 10,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 10,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 10,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 10,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 10,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 10,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 10,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 10,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 10,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 10,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 10,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 11,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 11,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 11,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 11,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 11,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 11,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 11,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 11,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 11,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 11,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 11,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.012
+    },
+    {
+      "a": 12,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 12,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 12,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 12,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 12,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 12,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 12,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 12,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 12,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.011
+    },
+    {
+      "a": 12,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.013
+    },
+    {
+      "a": 12,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 13,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 13,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 13,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 13,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 13,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 13,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 13,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 13,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 13,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 13,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 13,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 14,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 14,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 14,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 14,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 14,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 14,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 14,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 14,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 14,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 14,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.012
+    },
+    {
+      "a": 14,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.011
+    },
+    {
+      "a": 15,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 15,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 15,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 15,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 15,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 15,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 15,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 15,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 15,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 15,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 15,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.012
+    },
+    {
+      "a": 16,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 16,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 16,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 16,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 16,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 16,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 16,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 16,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 16,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 16,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 16,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 17,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 17,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 17,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 17,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 17,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 17,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 17,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 17,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 17,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 17,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 17,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 18,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 18,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 18,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 18,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 18,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 18,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 18,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 18,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 18,
+      "Xc": 8,
+      "status": "OPTIMAL",
+      "immediate_exclusion": null,
+      "solutions": [
+        {
+          "n": "146361946186458562560000",
+          "verified": true
+        }
+      ],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 18,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.014
+    },
+    {
+      "a": 18,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.011
+    },
+    {
+      "a": 19,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 19,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 19,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 19,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 19,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 19,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 19,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 19,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 19,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 19,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 19,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 20,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 20,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 20,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 20,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 20,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 20,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 20,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 20,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 20,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 20,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 20,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 21,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 21,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 21,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 21,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 21,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 21,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 21,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 21,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 21,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 21,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 21,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.011
+    },
+    {
+      "a": 22,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 22,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 22,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 22,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 22,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 22,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 22,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 22,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 22,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 22,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 22,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 23,
+      "Xc": 0,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 2796203 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 23,
+      "Xc": 1,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 2796203 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 23,
+      "Xc": 2,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 2796203 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 23,
+      "Xc": 3,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 2796203 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 23,
+      "Xc": 4,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 2796203 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 23,
+      "Xc": 5,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 2796203 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 23,
+      "Xc": 6,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 2796203 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 23,
+      "Xc": 7,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 2796203 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 23,
+      "Xc": 8,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 2796203 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 23,
+      "Xc": 9,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 2796203 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 23,
+      "Xc": 10,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 2796203 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 24,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 24,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 24,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 24,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 24,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 24,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 24,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 24,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 24,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 24,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 24,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.013
+    },
+    {
+      "a": 25,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 25,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 25,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 25,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 25,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 25,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 25,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 25,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 25,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 25,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 25,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.011
+    },
+    {
+      "a": 26,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 26,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 26,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 26,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 26,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 26,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 26,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 26,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 26,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 26,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 26,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 27,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 27,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 27,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 27,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 27,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 27,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 27,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 27,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 27,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 27,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 27,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 28,
+      "Xc": 0,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 15790321 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 28,
+      "Xc": 1,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 15790321 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 28,
+      "Xc": 2,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 15790321 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 28,
+      "Xc": 3,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 15790321 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 28,
+      "Xc": 4,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 15790321 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 28,
+      "Xc": 5,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 15790321 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 28,
+      "Xc": 6,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 15790321 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 28,
+      "Xc": 7,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 15790321 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 28,
+      "Xc": 8,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 15790321 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 28,
+      "Xc": 9,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 15790321 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 28,
+      "Xc": 10,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 15790321 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 29,
+      "Xc": 0,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 3033169 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 29,
+      "Xc": 1,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 3033169 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 29,
+      "Xc": 2,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 3033169 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 29,
+      "Xc": 3,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 3033169 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 29,
+      "Xc": 4,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 3033169 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 29,
+      "Xc": 5,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 3033169 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 29,
+      "Xc": 6,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 3033169 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 29,
+      "Xc": 7,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 3033169 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 29,
+      "Xc": 8,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 3033169 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 29,
+      "Xc": 9,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 3033169 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 29,
+      "Xc": 10,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 3033169 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 30,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 30,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 30,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 30,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 30,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 30,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 30,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 30,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 30,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 30,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 30,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 31,
+      "Xc": 0,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 715827883 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 31,
+      "Xc": 1,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 715827883 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 31,
+      "Xc": 2,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 715827883 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 31,
+      "Xc": 3,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 715827883 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 31,
+      "Xc": 4,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 715827883 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 31,
+      "Xc": 5,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 715827883 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 31,
+      "Xc": 6,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 715827883 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 31,
+      "Xc": 7,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 715827883 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 31,
+      "Xc": 8,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 715827883 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 31,
+      "Xc": 9,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 715827883 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 31,
+      "Xc": 10,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 715827883 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 32,
+      "Xc": 0,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 6700417 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 32,
+      "Xc": 1,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 6700417 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 32,
+      "Xc": 2,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 6700417 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 32,
+      "Xc": 3,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 6700417 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 32,
+      "Xc": 4,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 6700417 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 32,
+      "Xc": 5,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 6700417 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 32,
+      "Xc": 6,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 6700417 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 32,
+      "Xc": 7,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 6700417 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 32,
+      "Xc": 8,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 6700417 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 32,
+      "Xc": 9,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 6700417 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 32,
+      "Xc": 10,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 6700417 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 33,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 33,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 33,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 33,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 33,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 33,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 33,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 33,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 33,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 33,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 33,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 34,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 34,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 34,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 34,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 34,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 34,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 34,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 34,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 34,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 34,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 34,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.015
+    },
+    {
+      "a": 35,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 35,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 35,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 35,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 35,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.016
+    },
+    {
+      "a": 35,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 35,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.01
+    },
+    {
+      "a": 35,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.012
+    },
+    {
+      "a": 35,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.012
+    },
+    {
+      "a": 35,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.025
+    },
+    {
+      "a": 35,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.052
+    },
+    {
+      "a": 36,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 36,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 36,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 36,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.008
+    },
+    {
+      "a": 36,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 36,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 36,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 36,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 36,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 36,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 36,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.009
+    },
+    {
+      "a": 37,
+      "Xc": 0,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 25781083 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 37,
+      "Xc": 1,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 25781083 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 37,
+      "Xc": 2,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 25781083 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 37,
+      "Xc": 3,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 25781083 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 37,
+      "Xc": 4,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 25781083 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 37,
+      "Xc": 5,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 25781083 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 37,
+      "Xc": 6,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 25781083 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 37,
+      "Xc": 7,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 25781083 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 37,
+      "Xc": 8,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 25781083 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 37,
+      "Xc": 9,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 25781083 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 37,
+      "Xc": 10,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 25781083 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 38,
+      "Xc": 0,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 38,
+      "Xc": 1,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 38,
+      "Xc": 2,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 38,
+      "Xc": 3,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 38,
+      "Xc": 4,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 38,
+      "Xc": 5,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 38,
+      "Xc": 6,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 38,
+      "Xc": 7,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.006
+    },
+    {
+      "a": 38,
+      "Xc": 8,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 38,
+      "Xc": 9,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 38,
+      "Xc": 10,
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "solutions": [],
+      "elapsed_seconds": 0.007
+    },
+    {
+      "a": 39,
+      "Xc": 0,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 22366891 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 39,
+      "Xc": 1,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 22366891 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 39,
+      "Xc": 2,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 22366891 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 39,
+      "Xc": 3,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 22366891 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 39,
+      "Xc": 4,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 22366891 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 39,
+      "Xc": 5,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 22366891 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 39,
+      "Xc": 6,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 22366891 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 39,
+      "Xc": 7,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 22366891 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 39,
+      "Xc": 8,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 22366891 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 39,
+      "Xc": 9,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 22366891 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 39,
+      "Xc": 10,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 22366891 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 40,
+      "Xc": 0,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 4278255361 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 40,
+      "Xc": 1,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 4278255361 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 40,
+      "Xc": 2,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 4278255361 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 40,
+      "Xc": 3,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 4278255361 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 40,
+      "Xc": 4,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 4278255361 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 40,
+      "Xc": 5,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 4278255361 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 40,
+      "Xc": 6,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 4278255361 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 40,
+      "Xc": 7,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 4278255361 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 40,
+      "Xc": 8,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 4278255361 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 40,
+      "Xc": 9,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 4278255361 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    },
+    {
+      "a": 40,
+      "Xc": 10,
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "seed prime 4278255361 > bound 1000000; no solution with all odd components <= bound",
+      "solutions": [],
+      "elapsed_seconds": 0.0
+    }
+  ]
+}
