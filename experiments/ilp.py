@@ -156,6 +156,7 @@ def solve_raw(
     repeated_count: int | None = None,
     max_components: int | None = None,
     quotient_prime_count: int | None = None,
+    forced_components: Iterable[tuple[int, int]] = (),
 ) -> tuple[list[list[tuple[int, int]]], str]:
     """Solve the ILP and return (selected component sets, status name)."""
     if inst.immediate_exclusion is not None:
@@ -192,6 +193,11 @@ def solve_raw(
     for pe in excluded_components:
         if pe in x:
             model.Add(x[pe] == 0)
+
+    for pe in forced_components:
+        if pe not in x:
+            raise ValueError(f"{pe} is not a column")
+        model.Add(x[pe] == 1)
 
     if max_components is not None:
         if max_components < 1:

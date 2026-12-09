@@ -1,0 +1,23 @@
+== erdos1052-transfer-decomposition-replay.py exit=0
+Wall: D=125, J=3, seed_width=4, W=0, lift=0, M=2, B=1, defect=12, leaves=3, exceptional=5
+Verified five finite ledgers; no general theorem follows from this replay.
+== erdos1052-transfer-density-convolution.py exit=0
+Exactly two factors of 3: 0.1922% (formerly 0.1858%)
+Certified combined density: 33.5665%
+== erdos1052-transfer15-replay.py exit=0
+D=15: uncapped gap verified in 75 states, a<=7, no Pratt candidates
+== erdos1052-transfer243-exponent-shapes.py exit=0
+1 copies of 3, abundance in [25168895/16777216, 24579/16384): 65 states.
+1 copies of 3, abundance in [25165871/16777216, 1572867/1048576): 18 states.
+== erdos1052-transfer243-localisation.py exit=0
+6939/4096, budget 3, width 2^-40, omitting [11, 43, 257], unsupplied prime 7: 3973 states.
+6939/4096, budget 3, width 2^-40, omitting [11, 43, 257], unsupplied prime 31: 30472 states.
+== erdos1052-transfer243-terminal-gap.py exit=0
+exact minimum gap=323412646989073858778448883202932085280934918223897855950161722067/376829843376358876798684255189906249202664162321293357528492956925711884705550464
+binary exponent a<=50
+== erdos1052-transfer243-uncapped-gap.py exit=0
+uncapped D=243 gap of 1e-18 verified
+== erdos1052-transfer441-7203-replay.py exit=0
+D=441: gap of 1/100 verified in 721 states
+D=7203: gap of 1/100 verified in 95 states
+TRANSFER AUDIT DONE

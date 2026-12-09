@@ -31,6 +31,10 @@ primality, and every candidate unitary perfect number is re-verified with
 | `e11_xc_strata.py` | E11: box search stratified by `Xc`, the seed-quotient prime count |
 | `audit_inequalities.py` | E3: exact audit of numeric inequalities quoted in notes |
 | `lean/Erdos1052PerColumn.lean` | E10: kernel-checked per-column lemmas |
+| `lean/Erdos1052LayerCount.lean` | layer count of `2^a+1` |
+| `lean/Erdos1052LayerDecomposition.lean` | full layer decomposition |
+| `lean/Erdos1052LayerPrimeCost.lean` | layer primes have dyadic cost one |
+| `lean/Erdos1052SquareEmission.lean` | even-exponent components emit only to cost-one primes |
 | `tests/test_upn.py` | unit tests for the arithmetic core |
 
 ## Status of the ten experiments
