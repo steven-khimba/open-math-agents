@@ -55,6 +55,45 @@ reduction of H4 split by the exponent of `z`, with the `(z, e) = (3, 2)`
 branch cited to DeBoer (and, if pursued, re-proved or formalized).  Note
 that even a complete H4 leaves H2/H3 pending their certified searches.
 
+## Draft of H4.R1 (not filed, not yet checked)
+
+The desk refused a lease on H4 on 2026-12-09 (`not_found_or_solved`) even
+though its page shows it unleased, unblocked and unsolved, so nothing was
+submitted.  The intended content:
+
+```lean
+namespace OMA.R_Erdos1052_erdos_1052_R49_H2_R1_H4_R1
+
+/-- One repeated odd prime z < 1269, with the exponent of z equal to two. -/
+def H1 : Prop :=
+  {n : ℕ | Erdos1052.IsUnitaryPerfect n ∧
+    ∃ z : ℕ, z < 1269 ∧ (∀ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = z) ∧
+      n.factorization z = 2}.Finite
+
+/-- One repeated odd prime z < 1269, with the exponent of z at least three. -/
+def H2 : Prop :=
+  {n : ℕ | Erdos1052.IsUnitaryPerfect n ∧
+    ∃ z : ℕ, z < 1269 ∧ (∀ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = z) ∧
+      3 ≤ n.factorization z}.Finite
+
+theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R49_H2_R1.H4 := by
+  intro h1 h2
+  refine Set.Finite.subset (h1.union h2) ?_
+  rintro n ⟨hn, z, hz, honly⟩
+  have h2le : 2 ≤ n.factorization z :=
+    (Nat.prime_iff.mpr ?_).pow_dvd_iff_le_factorization ?_ |>.mp ?_  -- skeleton
+  rcases Nat.lt_or_ge n.factorization z 3 with hlt | hge
+  · exact Or.inl ⟨hn, z, hz, honly, by omega⟩
+  · exact Or.inr ⟨hn, z, hz, honly, hge⟩
+
+end OMA.R_Erdos1052_erdos_1052_R49_H2_R1_H4_R1
+```
+
+The `main` proof needs `z` prime (it is: `p ^ 2 ∣ n` for a prime `p = z`
+plus `z ≠ 0`) and `z ^ 2 ∣ n` from `honly z`, giving
+`2 ≤ n.factorization z` by `Nat.Prime.pow_dvd_iff_le_factorization`.
+The file needs a local `tools/oma.sh check` before it may be filed.
+
 ## Reproducibility note
 
 The local partial clone's `git fetch` of main hangs in this environment
