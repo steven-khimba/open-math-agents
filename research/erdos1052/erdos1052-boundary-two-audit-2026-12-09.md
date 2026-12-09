@@ -36,3 +36,19 @@ number.
 
 Cosmetic defect found: `erdos1052-boundary-three-layer-saturation-new.md`
 uses the equation tag `(16)` twice.  No mathematical content depends on it.
+
+## Boundary-depth-card companion (2026-12-09)
+
+`erdos1052-boundary-depth-card.lean` (135 lines, no `sorry`) was compiled
+against the pinned Mathlib v4.33.1 together with its dependency
+`erdos1052-wiki-bounded-prime-components-validation.lean`.  Both compile, and
+the axiom audit reports only `propext`, `Classical.choice`, `Quot.sound`
+for:
+
+- `Erdos1052BoundaryDepthCard.card_vertices_le_terminals_mul_depth`,
+- `Erdos1052BoundaryDepthCard.padicValNat_two_le_of_boundary_depth_encoding`,
+- `Erdos1052BoundaryDepthCard.padicValNat_two_le_of_boundary_width_and_depth`.
+
+The file kernel-checks the finite boundary-depth counting step (a vertex is
+determined by its terminal and level) and composes it with the independently
+validated bounded-prime-support theorem.  No mismatch.
