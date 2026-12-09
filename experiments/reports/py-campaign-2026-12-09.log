@@ -1,0 +1,429 @@
+PASS erdos1052-16651-singleton-tail.py
+PASS erdos1052-17029-ancestor-horizon.py
+PASS erdos1052-17029-compatible-intervals.py
+NEEDS-ARGS erdos1052-a18-frontier.py
+NEEDS-ARGS erdos1052-a55-cached-multi-prune-v2-driver.py
+NEEDS-ARGS erdos1052-a55-checkpointed-support-search.py
+PASS erdos1052-a55-cyclotomic-divisor-diagnostic.py
+PASS erdos1052-a55-cyclotomic-union-replay.py
+PASS erdos1052-a55-derived-upper-bound-closures-replay.py
+NEEDS-ARGS erdos1052-a55-event-dfs-production-v3.py
+NEEDS-ARGS erdos1052-a55-event-dfs-production-v4.py
+NEEDS-ARGS erdos1052-a55-independent-v3-production-caller.py
+NEEDS-ARGS erdos1052-a55-independent-v3-production-wrapper.py
+NEEDS-ARGS erdos1052-a55-independent-v3-suffix-runner.py
+PASS erdos1052-a55-index108-bounded-dfs-closure-replay.py
+PASS erdos1052-a55-index123-bounded-dfs-closure-replay.py
+PASS erdos1052-a55-index134-bounded-dfs-closure-replay.py
+PASS erdos1052-a55-index151-bounded-dfs-closure-replay.py
+PASS erdos1052-a55-index159-bounded-dfs-closure-replay.py
+PASS erdos1052-a55-index60-bounded-dfs-closure-replay.py
+PASS erdos1052-a55-index88-bounded-dfs-closure-replay.py
+PASS erdos1052-a55-low12-preflight.py
+FAIL(1) erdos1052-a55-low12-runner.py
+precommitted tranche not run; explicit --run required
+FAIL(1) erdos1052-a55-new-frontier-short-closure-probe.py
+    main()
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-a55-new-frontier-short-closure-probe.py", line 209, in main
+    assert len(sys.argv) >= 2, "provide frontier indices"
+AssertionError: provide frontier indices
+FAIL(1) erdos1052-a55-next-frontier-bounded-probe.py
+Traceback (most recent call last):
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-a55-next-frontier-bounded-probe.py", line 96, in <module>
+    assert len(sys.argv) >= 2, "provide frontier indices"
+AssertionError: provide frontier indices
+PASS erdos1052-a55-next-saturated-child-exclusion-replay.py
+PASS erdos1052-a55-next-two-bounded-dfs-closures-replay.py
+PASS erdos1052-a55-other-continuations-rigidity-census-replay.py
+PASS erdos1052-a55-parent-continuation-feasibility-replay.py
+NEEDS-ARGS erdos1052-a55-pari-certified-remaining-replay.py
+PASS erdos1052-a55-partial-support-checkpoint.py
+NEEDS-ARGS erdos1052-a55-partial-support-search.py
+PASS erdos1052-a55-prime-cofactor-sieve.py
+TIMEOUT erdos1052-a55-primitive-cofactor-rigidity-replay.py
+PASS erdos1052-a55-primitive-order-saturation-prune-replay.py
+PASS erdos1052-a55-representative-factor-replay.py
+PASS erdos1052-a55-saved-head-terminal-audit-replay.py
+PASS erdos1052-a55-search-shape-audit.py
+PASS erdos1052-a55-short-cursor-state-closure-replay.py
+PASS erdos1052-a55-simple-escape-saturated-child-replay.py
+PASS erdos1052-a55-simple5-cached-timeout2-successor-exclusion.py
+PASS erdos1052-a55-simple5-cached-timeout3-successor-exclusion.py
+PASS erdos1052-a55-simple5-cached-timeout4-successor-exclusion.py
+PASS erdos1052-a55-simple5-later-support-replay.py
+PASS erdos1052-a55-simple5-partial-checkpoint.py
+PASS erdos1052-a55-simple5-support-exclusion.py
+PASS erdos1052-a55-simple5-timeout-support-exclusion.py
+PASS erdos1052-a55-three-group-end-dfs-closures-replay.py
+PASS erdos1052-a55-three-small-dfs-closures-replay.py
+FAIL(1) erdos1052-a55-tranche12-preflight.py
+    main()
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-a55-tranche12-preflight.py", line 168, in main
+    assert not runner["OUTPUT_PATH"].exists()
+AssertionError
+PASS erdos1052-a55-tranche12-results-replay.py
+FAIL(1) erdos1052-a55-tranche12-runner.py
+precommitted tranche not run; explicit --run required
+PASS erdos1052-a55-two-lower-bounded-dfs-closures-replay.py
+PASS erdos1052-a55-two-new-bounded-dfs-closures-replay.py
+PASS erdos1052-a55-uniform-multilayer-sieve-replay.py
+NEEDS-ARGS erdos1052-a55-v2-v3-semantic-bridge.py
+PASS erdos1052-aligned-component-descent.py
+PASS erdos1052-alternating-supplier-fragment.py
+PASS erdos1052-arbitrary-transfer-cap.py
+PASS erdos1052-aurifeuillean-seed-layers.py
+PASS erdos1052-bounded-boundary-depth12-replay.py
+PASS erdos1052-bounded-terminal-transfer.py
+PASS erdos1052-charged-two-root-prefix.py
+PASS erdos1052-component-seed-resultant.py
+PASS erdos1052-cross-transfer-residue.py
+PASS erdos1052-cycle-capacity.py
+PASS erdos1052-defect-four-replay.py
+PASS erdos1052-equality-large-cutoff.py
+PASS erdos1052-equality-repeat-pressure.py
+PASS erdos1052-even-cost-three-return-sieve-replay.py
+PASS erdos1052-even-primitive-cost-three-witness-replay.py
+PASS erdos1052-exact-ledger-check.py
+PASS erdos1052-fermat-641-return-floors.py
+TIMEOUT erdos1052-fermat-budget-five.py
+PASS erdos1052-fermat-cube-abundance.py
+PASS erdos1052-fermat-cube-all-suppliers.py
+PASS erdos1052-fermat-cube-mixed-65537.py
+PASS erdos1052-fermat-downstream-closure-charge-replay.py
+PASS erdos1052-fermat-exponent-horizons.py
+PASS erdos1052-fermat-exponent-layer-budget.py
+FAIL(1) erdos1052-fermat-exponent-phases.py
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-residual-641-square-seventeen.py", line 138, in branch
+    supplied = TWO_SIMPLE['incoming_for'](fixed, factor) + (known_successor or Counter())
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'Counter' and 'dict'
+PASS erdos1052-fermat-exponent-presieve.py
+PASS erdos1052-fermat-exterior-core.py
+NEEDS-ARGS erdos1052-fermat-five-cunningham-small-odd.py
+FAIL(1) erdos1052-fermat-five-cunningham.py
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-fermat-five-cunningham.py", line 416, in verify_two_large_rows
+    recipients = LAYER['FACTOR']((value + 1) // 2) + LAYER['FACTOR']((second + 1) // 2)
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'dict' and 'dict'
+PASS erdos1052-fermat-five-large-odd-source.py
+PASS erdos1052-fermat-five-layer-budget.py
+TIMEOUT erdos1052-fermat-five-proper-five.py
+FAIL(1) erdos1052-fermat-five-two-large.py
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-fermat-five-two-large.py", line 141, in verify_shape
+    recipients = FACTOR((value + 1) // 2) + FACTOR((second + 1) // 2)
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'dict' and 'dict'
+PASS erdos1052-fermat-multivertex-abundance-charge-replay.py
+PASS erdos1052-fermat-origin-determinant-cancellation-replay.py
+PASS erdos1052-fermat-overlap-one-replay.py
+PASS erdos1052-fermat-path-omitted-factor-charge-replay.py
+PASS erdos1052-fermat-phase-ladder-replay.py
+PASS erdos1052-fermat-reciprocal-explicit-path-replay.py
+PASS erdos1052-fifth-core.py
+PASS erdos1052-first-return-frontier.py
+PASS erdos1052-five-high-mantissa.py
+PASS erdos1052-five-odd-forest.py
+PASS erdos1052-fixed-closure-replay.py
+PASS erdos1052-fixed-exponent-abundance.py
+PASS erdos1052-fixed-seed-prefix.py
+PASS erdos1052-fixed-seed-uniform.py
+PASS erdos1052-forty-seven-layer-allocations.py
+PASS erdos1052-forty-seven-uniform-gaps.py
+PASS erdos1052-four-pure-at-three-prefix.py
+PASS erdos1052-four-pure-real-intervals.py
+TIMEOUT erdos1052-four-row-transfer-replay.py
+PASS erdos1052-four-simple-phase.py
+PASS erdos1052-four-terminal-three-gap.py
+PASS erdos1052-full-primary-split-intervals.py
+PASS erdos1052-half-return-depth.py
+PASS erdos1052-high-phase-pure-root-replay.py
+TIMEOUT erdos1052-high-transfer-suppliers.py
+PASS erdos1052-k3-cost-one-primitive-check.py
+PASS erdos1052-k3-nonprimitive-sieve.py
+PASS erdos1052-k3-simple-mersenne-small.py
+PASS erdos1052-k3-simple-supplier-gap.py
+PASS erdos1052-kummer-odd-order-audit.py
+PASS erdos1052-large-repeat-pure-forest.py
+PASS erdos1052-layer-return-replay.py
+PASS erdos1052-layer-strata.py
+PASS erdos1052-low-three-five-binary-phases.py
+PASS erdos1052-low-transfer-exact.py
+PASS erdos1052-low-transfer-exclusions.py
+PASS erdos1052-mersenne-cycle-mod641.py
+PASS erdos1052-mersenne-cycle-scan.py
+PASS erdos1052-moving-support-topology-replay.py
+PASS erdos1052-moving-topology-periodic-replay.py
+PASS erdos1052-near-ceiling-pure-cover.py
+PASS erdos1052-odd-core-divisors.py
+PASS erdos1052-one-chain-effective.py
+PASS erdos1052-one-return-layer-gaps.py
+PASS erdos1052-p3-classification-check.py
+PASS erdos1052-phase-safe-propagation.py
+PASS erdos1052-physical-packet-forest-example.py
+PASS erdos1052-plus-power-collision.py
+PASS erdos1052-pratt-replenishment.py
+PASS erdos1052-prefix-mass-check.py
+PASS erdos1052-primal-smooth-lattice.py
+PASS erdos1052-primary-chain-terminal-probe.py
+PASS erdos1052-prime-adic-cut-gap-scan.py
+PASS erdos1052-prime-product-gap-replay.py
+PASS erdos1052-prime-transfer-131073.py
+PASS erdos1052-prime-transfer-174763.py
+TIMEOUT erdos1052-prime-transfer-262145.py
+PASS erdos1052-prime-transfer-524289.py
+PASS erdos1052-prime-transfer-exact.py
+PASS erdos1052-prime-transfer-intervals.py
+PASS erdos1052-primitive-low-cost-obstruction.py
+PASS erdos1052-primitive-order-saturation-prune-a55-replay.py
+PASS erdos1052-primitive-order-saturation-prune.py
+PASS erdos1052-pure-forest-gap.py
+PASS erdos1052-pure-path-cover.py
+PASS erdos1052-pure-prime-square.py
+PASS erdos1052-pure-ratio-sieve.py
+PASS erdos1052-pure-three-stem.py
+TIMEOUT erdos1052-r257-binary-transfer.py
+PASS erdos1052-rational-scale-returns.py
+PASS erdos1052-reciprocal-bridge-cofactor-charge-replay.py
+PASS erdos1052-reciprocal-bridge-explicit-double-charge-globalproof-replay.py
+PASS erdos1052-reciprocal-bridge-parity-third-charge-replay.py
+PASS erdos1052-reciprocal-q-odd-bridge-replay.py
+PASS erdos1052-reciprocal-scc-single-feeder-replay.py
+PASS erdos1052-reciprocal-scc-unary-connected-search.py
+PASS erdos1052-reciprocal-scc-unary-phase-replay.py
+PASS erdos1052-repeated-mersenne-exclusion-check.py
+PASS erdos1052-residual-4033-1093-support.py
+PASS erdos1052-residual-4033-232681-two.py
+PASS erdos1052-residual-4033-232681.py
+PASS erdos1052-residual-4033-233437-two.py
+PASS erdos1052-residual-4033-233641.py
+PASS erdos1052-residual-4033-233917-40711861.py
+PASS erdos1052-residual-4033-73-997-39601.py
+PASS erdos1052-residual-4033-757-prefixes.py
+PASS erdos1052-residual-4033-841-45244117.py
+PASS erdos1052-residual-4033-coprime-support.py
+PASS erdos1052-residual-4033-eighth-1093.py
+PASS erdos1052-residual-4033-eighth-1201.py
+PASS erdos1052-residual-4033-eighth-361.py
+PASS erdos1052-residual-4033-eighth-397.py
+PASS erdos1052-residual-4033-fifth-73-631.py
+PASS erdos1052-residual-4033-fifth-73-691.py
+PASS erdos1052-residual-4033-fifth-73-823.py
+PASS erdos1052-residual-4033-fifth-73-877.py
+PASS erdos1052-residual-4033-fifth-73-967.py
+PASS erdos1052-residual-4033-fifth-73-997.py
+PASS erdos1052-residual-4033-fifth-73.py
+PASS erdos1052-residual-4033-ninth-1093.py
+PASS erdos1052-residual-4033-prefix.py
+PASS erdos1052-residual-4033-seventh-397.py
+PASS erdos1052-residual-4033-sixth-73-1033.py
+PASS erdos1052-residual-4033-sixth-73-1093.py
+PASS erdos1052-residual-4033-sixth-73-1153.py
+PASS erdos1052-residual-4033.py
+PASS erdos1052-residual-641-source.py
+PASS erdos1052-residual-641-square-count.py
+TIMEOUT erdos1052-residual-641-square-five-seventeen-even.py
+PASS erdos1052-residual-641-square-five-seventeen-layers.py
+FAIL(1) erdos1052-residual-641-square-five-seventeen-source.py
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-residual-641-square-seventeen.py", line 138, in branch
+    supplied = TWO_SIMPLE['incoming_for'](fixed, factor) + (known_successor or Counter())
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'Counter' and 'dict'
+FAIL(1) erdos1052-residual-641-square-five-source.py
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-residual-641-square-thirteen-source.py", line 147, in try_value
+    if exponent < max(floors.get(prime, 2), incoming[prime]):
+                                            ~~~~~~~~^^^^^^^
+KeyError: 7
+PASS erdos1052-residual-641-square-five.py
+PASS erdos1052-residual-641-square-gap.py
+FAIL(1) erdos1052-residual-641-square-pair-13-61.py
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-residual-641-square-seventeen.py", line 138, in branch
+    supplied = TWO_SIMPLE['incoming_for'](fixed, factor) + (known_successor or Counter())
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'Counter' and 'dict'
+PASS erdos1052-residual-641-square-seventeen.py
+FAIL(1) erdos1052-residual-641-square-sixteen.py
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-residual-641-square-sixteen.py", line 140, in visit_value
+    supplied = incoming + factor(successor)
+               ~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'Counter' and 'dict'
+FAIL(1) erdos1052-residual-641-square-thirteen-forty-one.py
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-residual-641-square-seventeen.py", line 138, in branch
+    supplied = TWO_SIMPLE['incoming_for'](fixed, factor) + (known_successor or Counter())
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'Counter' and 'dict'
+FAIL(1) erdos1052-residual-641-square-thirteen-source.py
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-residual-641-square-thirteen-source.py", line 250, in complement_replays
+    outgoing = Counter({p: e - emission[p] for p, e in caps.items() if e > emission[p]})
+                                                                           ~~~~~~~~^^^
+KeyError: 13
+FAIL(1) erdos1052-residual-641-square-thirteen-twentynine.py
+  File "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/research/erdos1052/erdos1052-residual-641-square-seventeen.py", line 138, in branch
+    supplied = TWO_SIMPLE['incoming_for'](fixed, factor) + (known_successor or Counter())
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'Counter' and 'dict'
+PASS erdos1052-residual-641-square-thirteen.py
+PASS erdos1052-residual-641-square-two-simple.py
+PASS erdos1052-residual-65537-109-138637.py
+PASS erdos1052-residual-65537-109-138841-simple.py
+PASS erdos1052-residual-65537-109-138841.py
+PASS erdos1052-residual-65537-109-139021-simple.py
+PASS erdos1052-residual-65537-109-139021.py
+PASS erdos1052-residual-65537-109-139393.py
+PASS erdos1052-residual-65537-109-139753-16349197.py
+PASS erdos1052-residual-65537-109-144961-3191737.py
+PASS erdos1052-residual-65537-109-157-closed.py
+PASS erdos1052-residual-65537-109-157-eight-11-higher.py
+PASS erdos1052-residual-65537-109-157-eight-11.py
+PASS erdos1052-residual-65537-109-157-eight-79.py
+PASS erdos1052-residual-65537-109-157-eight-q.py
+PASS erdos1052-residual-65537-109-157-eight-q15.py
+PASS erdos1052-residual-65537-109-157-eight-q2.py
+PASS erdos1052-residual-65537-109-157-eight-q5.py
+PASS erdos1052-residual-65537-109-157-exact-exponent.py
+PASS erdos1052-residual-65537-109-157-scc.py
+PASS erdos1052-residual-65537-109-157-six-bounds.py
+PASS erdos1052-residual-65537-109-157-six.py
+PASS erdos1052-residual-65537-109-caps.py
+PASS erdos1052-residual-65537-109-first-repeat.py
+PASS erdos1052-residual-65537-109-phases.py
+PASS erdos1052-residual-65537-109-simple-certificate.py
+PASS erdos1052-residual-65537-109-simple.py
+TIMEOUT erdos1052-residual-65537-109-sixth.py
+PASS erdos1052-residual-65537-73-118297.py
+PASS erdos1052-residual-65537-73-1463941.py
+PASS erdos1052-residual-65537-73-187489.py
+PASS erdos1052-residual-65537-73-19256353.py
+PASS erdos1052-residual-65537-73-27361.py
+PASS erdos1052-residual-65537-73-293221.py
+PASS erdos1052-residual-65537-73-383161.py
+PASS erdos1052-residual-65537-73-52201.py
+PASS erdos1052-residual-65537-73-541-closed.py
+PASS erdos1052-residual-65537-73-541-q-high.py
+PASS erdos1052-residual-65537-73-541-six.py
+PASS erdos1052-residual-65537-73-577-six.py
+TIMEOUT erdos1052-residual-65537-73-577.py
+PASS erdos1052-residual-65537-73-91513.py
+PASS erdos1052-residual-65537-73-961-six.py
+TIMEOUT erdos1052-residual-65537-73-961.py
+PASS erdos1052-residual-65537-73-first-repeat.py
+PASS erdos1052-residual-65537-73-frontier.py
+PASS erdos1052-residual-65537-73-simple.py
+PASS erdos1052-residual-65537-73-six.py
+TIMEOUT erdos1052-residual-65537-73-sixths.py
+PASS erdos1052-residual-65537-prefix.py
+PASS erdos1052-residual-65537-suffix-cap.py
+PASS erdos1052-residual-65537.py
+PASS erdos1052-residual-f5-source-cut.py
+PASS erdos1052-residual-omitted-prime-mass.py
+PASS erdos1052-residual-parity.py
+PASS erdos1052-residual-primorial-bound.py
+PASS erdos1052-residual-transfer-nine.py
+PASS erdos1052-reverse-mersenne-lift.py
+PASS erdos1052-root-order-replay.py
+PASS erdos1052-rough-transfer-intervals.py
+PASS erdos1052-scc-cost-search.py
+PASS erdos1052-seed-five-odd-charge.py
+TIMEOUT erdos1052-seed-five-rotation.py
+PASS erdos1052-seed-normalized-gaps.py
+PASS erdos1052-self-coprime-reciprocal-sink-replay.py
+PASS erdos1052-self-coprime-seed-phases-replay.py
+PASS erdos1052-semiprime-shapes.py
+PASS erdos1052-semiprime-three-intervals.py
+PASS erdos1052-seven-layer-allocations.py
+PASS erdos1052-seven-layer-budget.py
+PASS erdos1052-seven-reverse-screen.py
+PASS erdos1052-shifted-forest-return.py
+PASS erdos1052-signed-giant-receivers-replay.py
+PASS erdos1052-signed-layer-optimise-fast.py
+PASS erdos1052-signed-pratt-certified.py
+PASS erdos1052-single-moving-charge.py
+PASS erdos1052-singleton-smooth-cut-replay.py
+PASS erdos1052-six-candidate-3967-orders.py
+PASS erdos1052-six-candidate-binary-budget.py
+PASS erdos1052-six-candidate-binary-seed-cofactors.py
+PASS erdos1052-six-candidate-capping-paths.py
+PASS erdos1052-six-candidate-denominator-sieve.py
+PASS erdos1052-six-candidate-exact-column-match.py
+PASS erdos1052-six-candidate-joint-cuts.py
+PASS erdos1052-six-candidate-layer-budget.py
+PASS erdos1052-six-candidate-repeat-layer-budget.py
+PASS erdos1052-six-candidate-source-phases.py
+PASS erdos1052-six-candidate-three-cuts.py
+PASS erdos1052-small-binary-transfer.py
+PASS erdos1052-small-sole-core.py
+PASS erdos1052-small-split-transfer.py
+PASS erdos1052-sole-core-exponent-phases.py
+PASS erdos1052-sole-large-repeat.py
+PASS erdos1052-sole-repeat-list.py
+PASS erdos1052-source-kernel-checks.py
+PASS erdos1052-split-layer-paired-ratio-replay.py
+PASS erdos1052-split-transfer-125.py
+PASS erdos1052-star-terminal-sieve.py
+PASS erdos1052-stopped-abundance-replay.py
+PASS erdos1052-stopped-closure-replay.py
+PASS erdos1052-stopping-coverage-self-return-replay.py
+PASS erdos1052-stripped-minimum31.py
+PASS erdos1052-stripped-tail.py
+PASS erdos1052-substitution-chains.py
+PASS erdos1052-successor-stopping-output-charge-replay.py
+PASS erdos1052-terminal-mersenne-sieve.py
+PASS erdos1052-terminal-prime-pair-sieve.py
+TIMEOUT erdos1052-three-charged-prefix.py
+PASS erdos1052-three-five-split-layer-prices.py
+TIMEOUT erdos1052-three-root-coupled.py
+PASS erdos1052-three-root-uniform.py
+PASS erdos1052-three-terminal-abundance-spectrum.py
+PASS erdos1052-three-v11-seed.py
+PASS erdos1052-three-v11-small-seed-roots.py
+PASS erdos1052-transfer-decomposition-replay.py
+PASS erdos1052-transfer-density-convolution.py
+PASS erdos1052-transfer15-replay.py
+PASS erdos1052-transfer243-exponent-shapes.py
+PASS erdos1052-transfer243-localisation.py
+PASS erdos1052-transfer243-terminal-gap.py
+PASS erdos1052-transfer243-uncapped-gap.py
+PASS erdos1052-transfer441-7203-replay.py
+PASS erdos1052-two-adic-skeleton-replay.py
+PASS erdos1052-two-anchor-binary-gaps.py
+PASS erdos1052-two-core-terminal-cap.py
+PASS erdos1052-two-primary-chain-census.py
+PASS erdos1052-two-receiver-replay.py
+PASS erdos1052-two-row-exchanges.py
+PASS erdos1052-two-row-modular.py
+PASS erdos1052-two-small-repeats.py
+PASS erdos1052-two-square-supplier-replay.py
+PASS erdos1052-two-tail-seed-order-obstruction-new.py
+PASS erdos1052-two-terminal-cutoff.py
+PASS erdos1052-unbounded-five-unary-gaps.py
+PASS erdos1052-unbounded-return-forests.py
+PASS erdos1052-uncapped-terminal-tail.py
+PASS erdos1052-uncharged-seed-components.py
+PASS erdos1052-width4-limit-forest-probes.py
+PASS erdos1052-width7-mersenne-chain.py
+PASS erdos1052-x9-a55-high-core-targets-replay.py
+PASS erdos1052-x9-a55-residual-pair-exclusion-replay.py
+PASS erdos1052-x9-a55-singleton-exclusion-replay.py
+PASS erdos1052-x9-binary-high-gap-coupling-replay.py
+PASS erdos1052-x9-fixed-residue-seven-fork-replay.py
+PASS erdos1052-x9-odd-simple-five-mod15-replay.py
+PASS erdos1052-x9-singleton-blocks-replay.py
+PASS erdos1052_wild_progressions_replay.py
+SUMMARY pass=314 fail=15 timeout=15 needs_args=12
+
+TRIAGE (2026-12-09):
+- FAIL classes:
+  * harness artifacts (5): a55-low12-runner, a55-tranche12-runner ("explicit --run
+    required"), a55-new-frontier-short-closure-probe, a55-next-frontier-bounded-probe
+    ("provide frontier indices"), a55-tranche12-preflight (asserts the runner output
+    does not exist yet; state-dependent).
+  * real crashes (10, tracked scripts): Counter + dict / dict + dict merges of
+    multiplicity maps in residual-641-square-seventeen.py:138,
+    residual-641-square-sixteen.py:140, fermat-five-cunningham.py:416,
+    fermat-five-two-large.py:141 (fixed by wrapping in Counter, same additive
+    semantics), plus KeyError at residual-641-square-thirteen-source.py:147 (7) and
+    :250 (13), still open.
+- TIMEOUT (15): long-running searches (e.g. four-row-transfer-replay,
+  prime-transfer-262145, r257-binary-transfer); they exceed 120 s by design, not a
+  failure. Run individually with a larger cap if a value is needed.
+- NEEDS-ARGS (12): scripts with a required argument; run with the appropriate case
+  (e.g. a55-pari-certified-remaining-replay passes with "selftest").
