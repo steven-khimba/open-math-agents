@@ -1,6 +1,7 @@
 """Verify the common two-large-recipient exclusion for proper (13, 29) sources."""
 
 from bisect import bisect_left, bisect_right
+from collections import Counter
 from fractions import Fraction
 from math import isqrt, lcm, prod
 from pathlib import Path
@@ -137,8 +138,8 @@ def verify_shape(seed, input_power, residual_width, size, phase):
                 candidates.add((output, value, prime, second, other))
 
     for output, value, prime, second, other in candidates:
-        outgoing = FACTOR(output)
-        recipients = FACTOR((value + 1) // 2) + FACTOR((second + 1) // 2)
+        outgoing = Counter(FACTOR(output))
+        recipients = Counter(FACTOR((value + 1) // 2)) + Counter(FACTOR((second + 1) // 2))
         possible_internal = seeded | {prime, other}
         # A recipient at or below the common floor cannot be a large row.
         # Its multiplicity must be covered by the exact outgoing product.

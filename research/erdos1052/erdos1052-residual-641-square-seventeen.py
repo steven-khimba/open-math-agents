@@ -135,7 +135,7 @@ def branch(fixed, exponent_floors, factor, first_exponent=ONE_SIMPLE['first_expo
         assert relaxed_row is not None and anonymous_row is None
         minimum_total, first_return, second_return = relaxed_return_floors
         assert 0 < minimum_total <= relaxed_row[1] and 0 < first_return <= second_return
-    supplied = TWO_SIMPLE['incoming_for'](fixed, factor) + (known_successor or Counter())
+    supplied = Counter(TWO_SIMPLE['incoming_for'](fixed, factor)) + Counter(known_successor or {})
     target = TARGET / prod(ABUNDANCE(p**e) for p, e in fixed.items())
     if visible_parity:
         assert relaxed_row is None or relaxed_row[0] % 8 == 1

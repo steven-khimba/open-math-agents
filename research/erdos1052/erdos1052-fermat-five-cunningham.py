@@ -2,6 +2,7 @@
 
 from ast import literal_eval
 from bisect import bisect_left, bisect_right
+from collections import Counter
 from fractions import Fraction
 from math import isqrt, prod
 from pathlib import Path
@@ -412,8 +413,8 @@ def verify_two_large_rows():
                         candidates.add((output, value, second, prime, other))
 
     for output, value, second, prime, other in candidates:
-        outgoing = LAYER['FACTOR'](output)
-        recipients = LAYER['FACTOR']((value + 1) // 2) + LAYER['FACTOR']((second + 1) // 2)
+        outgoing = Counter(LAYER['FACTOR'](output))
+        recipients = Counter(LAYER['FACTOR']((value + 1) // 2)) + Counter(LAYER['FACTOR']((second + 1) // 2))
         if any(recipients[p] > outgoing[p] for p in FIXED):
             continue
         unhosted = recipients.keys() - SEEDED - {prime, other} - outgoing.keys()

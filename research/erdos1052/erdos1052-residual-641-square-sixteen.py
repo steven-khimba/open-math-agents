@@ -137,7 +137,7 @@ def verify_search(factor, twos):
         target = remaining / abundance(value)
         if target < 1 or ((target == 1) != (width == 1)):
             return
-        supplied = incoming + factor(successor)
+        supplied = Counter(incoming) + Counter(factor(successor))
         used = occupied | {prime: exponent}
         if any(supplied[p] > e for p, e in used.items()) or len(supplied.keys() - used.keys()) > width - 1:
             return
