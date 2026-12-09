@@ -106,6 +106,16 @@ bounding it uniformly is *equivalent* to finiteness by the wiki lemma of the
 same name.  The route is therefore circular as stated; recorded as a dead
 end, not a result.
 
+## Verification campaigns
+
+- `reports/replay-campaign-2026-12-09.log`: every `*-replay.py` script in
+  `research/erdos1052` (89 files) run with a 300 s cap. 88 pass with no
+  arguments; `erdos1052-a55-pari-certified-remaining-replay.py` passes with
+  its `selftest` argument. No timeouts, no assertion failures.
+- `reports/py-campaign-2026-12-09.log`: every `*.py` in `research/erdos1052`
+  that contains assertions, run with a 120 s cap and classified as
+  PASS / FAIL / TIMEOUT / NEEDS-ARGS.
+
 ## Commands
 
 ```sh
