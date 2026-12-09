@@ -160,6 +160,15 @@ concentrated in H2.
   required leaf `<leaf>`.
 - PR plan comment for the residual step (once merged): Xc stratification,
   reusable lemmas, honest obstruction.
+- **Independent adversarial review of the submitted file (2026-12-09):
+  SOUND.**  `main` proves exactly the target's `H2` from `H1` and `H2`
+  (recompiled with renamed binders against the pinned Mathlib); `H1` is a
+  proper restricted case and follows from the merged classification with
+  `A = 6` (also `binary_exponent_le_six_of_two_prime_seed_quotient`);
+  `H2` is the target plus `2 < card`; the real `tools/lint.py` gives
+  `ok: true`.  The review notes that the eventual `H1` proof must copy the
+  classification's dependency cone (the R4 module is about 255 KB, under
+  the 512 KiB proof cap).
 
 ## Xc stratification (2026-12-08)
 
