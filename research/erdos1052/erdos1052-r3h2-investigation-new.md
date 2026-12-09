@@ -47,6 +47,14 @@ Search `https://wiki.lefttosolve.com/api/search?q=...`; all below are status
 | `OMA.R_Erdos1052_erdos_1052_R4_H1_R2_H2_R3.binary_exponent_le_six_of_two_prime_seed_quotient` | seed quotient with ≤ 2 prime factors ⇒ `a ≤ 6` | reductions/Erdos1052.erdos_1052.R4.H1.R2.H2.R3.lean |
 | `OMA.R_Erdos1052_erdos_1052_R4_H1_R2_H2_R3.finite_unitary_perfect_iff_dyadic_bands` | finiteness ↔ a dyadic band condition on the number of prime factors | same |
 | `SubbaraoWarrenReduction.exists_odd_part_bound_of_v2_le` | fixed `a` bound ⇒ odd part bounded | (R3.H1 machinery) |
+| `OMA.R_Erdos1052_erdos_1052_R4_H1_R2_H2_R3.finite_unitary_perfect_iff_nonseed_weight_bound` | finiteness ↔ `∃ K`, the non-seed dyadic weight `Σ_{p | n, p ∤ 2^a+1} v2(p^{e_p}+1) ≤ K` | reductions/…R4.H1.R2.H2.R3.lean (decl 908696) |
+| `UnitaryPerfectFermatSeed.binary_shift_dvd` | `2^a+1 ∣ 2 * n` (simpler seed divisibility) | reductions/…R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R2.H1.R1.H2.R1.H2.R1.lean (decl 889648) |
+
+The non-seed weight formulation is worth noting: the total dyadic budget is
+`Σ t_i = a+1`, seed rows contribute at most two each, so
+`nonseed weight ≥ a+1 − 2ω(2^a+1)`; with `ω(2^a+1) = O(a/log a)` a bound
+`K` on the non-seed weight would give `a = O(K)`.  That is exactly why the
+formulation is equivalent to finiteness.
 
 The structural reading: `a` is bounded **iff** the number of prime factors
 is bounded (`card_le` and `finite_of_primeFactors_card_le`), and width is
