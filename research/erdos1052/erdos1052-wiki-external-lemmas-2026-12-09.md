@@ -182,3 +182,29 @@ $\exists A\ \forall\,\text{UPN }n\ v_2(n)\le A$; substituting
 $S=S_n$ is not licensed, and $M(S)$ grows with $|S|$, $\max S$, $\prod S$
 in the proof.  Seed primes of $2^a+1$ likewise keep appearing (38 distinct
 odd primes for $a\le30$, max $15{,}790{,}321$ at $a=28$).
+
+## Follow-up: Dickson/WQO and Euler-tail adaptation test (subagent, 2026-12-09)
+
+Dickson dies at its key lemma: the ordinary-multiperfect argument uses
+`m ∣ n → m = n` (decl 537886), but for unitary $\sigma^*$ exact arithmetic
+gives $6\mid60$ and $6\mid90$ with $6,60,90$ all unitary perfect — indeed
+$6$ and $90$ share $a=1$, $T_1=4/3$ and support inside $\{2,3,5\}$, so the
+failure already occurs at fixed $a$, fixed $T_a$ and bounded support.  The
+only salvage (same exact support + coordinatewise exponents ⇒ equality of
+abundances forces equal exponents, then Dickson) proves fixed-support
+finiteness, which is already in the tree in stronger form (decls 98488,
+897810, 99929, 98506; bounded width $\iff$ the missing uniform bound).
+WQO over all primes fails anyway (primes form an antichain).
+
+For Euler tails, testing eq. (5) of
+`erdos1052-binary-transfer-support-tail.md`
+($\sum_{d\in\mathcal U_S} J(d)/d = \prod_{q\in S}(1+1/((1-2/q)(q-1)))\ll e^M$):
+no listed lemma proves it as-is.  Decls 160551/767514 lack the weight
+$J(d)$ (at $q=3$ the eq. (5) local factor is $2.5$ versus their $1.5$) and
+the $e^{O(M)}$ conclusion; a corollary loses $e^M\to e^{3M}$ (harmless for
+that note's qualitative use), while the sharp route is the direct
+multiplicative identity.  Decl 230484 needs $\sigma>1$ (eq. (5) needs
+$\sigma=1$), decl 546387 is large-prime only with $1+O(K/p^2)$ factors, and
+decl 1245547 concludes in terms of $\max P$, not $e^{CM}$.  Even formalized,
+that step assumes $\sum_{q\in S}1/q\le M$ and does not touch the uniform
+leaf.
