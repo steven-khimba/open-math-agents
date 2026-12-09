@@ -1,0 +1,115 @@
+{
+  "experiment": "E2-lite-width-search",
+  "box_floor": 1000000,
+  "generated_at": "2026-12-08T23:50:06Z",
+  "cases": [
+    {
+      "a": 61,
+      "width": 1,
+      "bound": 768614336404564651,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 197.491,
+      "solutions": []
+    },
+    {
+      "a": 61,
+      "width": 2,
+      "bound": 768614336404564651,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 198.207,
+      "solutions": []
+    },
+    {
+      "a": 61,
+      "width": 3,
+      "bound": 768614336404564651,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 197.501,
+      "solutions": []
+    },
+    {
+      "a": 61,
+      "width": 4,
+      "bound": 768614336404564651,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 196.768,
+      "solutions": []
+    },
+    {
+      "a": 61,
+      "width": 5,
+      "bound": 768614336404564651,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 197.329,
+      "solutions": []
+    },
+    {
+      "a": 61,
+      "width": 6,
+      "bound": 768614336404564651,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 197.354,
+      "solutions": []
+    },
+    {
+      "a": 61,
+      "width": 7,
+      "bound": 768614336404564651,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 197.687,
+      "solutions": []
+    },
+    {
+      "a": 61,
+      "width": 8,
+      "bound": 768614336404564651,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 196.807,
+      "solutions": []
+    },
+    {
+      "a": 61,
+      "width": 9,
+      "bound": 768614336404564651,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 197.26,
+      "solutions": []
+    },
+    {
+      "a": 61,
+      "width": 10,
+      "bound": 768614336404564651,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 197.085,
+      "solutions": []
+    },
+    {
+      "a": 61,
+      "width": 11,
+      "bound": 768614336404564651,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 197.561,
+      "solutions": []
+    },
+    {
+      "a": 61,
+      "width": 12,
+      "bound": 768614336404564651,
+      "status": "INFEASIBLE",
+      "solutions_found": 0,
+      "elapsed_seconds": 197.291,
+      "solutions": []
+    }
+  ]
+}

@@ -81,10 +81,10 @@ The exact ILP plus a cardinality cap `sum x <= w` searches every topology at
 once.  For `a <= 40`, `w <= 12` and the box `B = max(10^6, largest seed
 prime)` the only solutions are the five known ones, with no `UNKNOWN`
 (solver-timeout) cases.  The same sweep for `41 <= a <= 64` gives no solution
-at all for 23 of the 24 exponents (276 cases, no `UNKNOWN`); `a = 61` is
-inconclusive because the seed factorization `2^61+1` has a huge prime and the
-closure computation exceeded the time cap.  This is a bounded computational
-counterpart of the width-9 frontier, not a proof.
+at all for every one of the 24 exponents (288 cases, no `UNKNOWN`): `a = 61`
+was the last one, rerun with a larger solver budget and all 12 widths
+`INFEASIBLE`.  This is a bounded computational counterpart of the width-9
+frontier, not a proof.
 
 ### `Xc` stratification (`e11_xc_strata.py`)
 
