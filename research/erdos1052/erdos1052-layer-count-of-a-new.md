@@ -27,7 +27,9 @@ of `x^u + 1` at `x = 2` gives
 *Proof.*  `d | 2a` with `d ∤ a` means `v2(d) = s+1` exactly, so
 `d = 2^(s+1) c` with `c | M`; conversely every such `d` divides `2a` and not
 `a`.  There are `tau(M)` choices of `c`.  Verified for `a <= 200`
-together with (1).
+together with (1).  Kernel-checked as the divisor-count form
+`(Nat.divisors (2*a) \ Nat.divisors a).card = (Nat.divisors M).card` in
+`experiments/lean/Erdos1052LayerCount.lean` (standard axioms only).
 
 **Lemma 2 (primitive primes).**  For every index `d` of (1) the layer
 `Phi_d(2)` has a prime divisor `r` with `ord_r(2) = d`, except for
