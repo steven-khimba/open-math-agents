@@ -105,6 +105,26 @@ The fixed-width arguments close width `≤ 8`; width `≥ 9` and growing
 transfer remain open.  The single leaf above is the only open node on the
 minimal frontier, so a proof of it closes Erdős 1052.
 
+## Fermat leaf probe (2026-12-09)
+
+The tree scan surfaced an open leaf
+`∃ a b, 1 < a ∧ 1 < b ∧ 2^(2^24)+1 = a*b` (module
+`...R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H2.R1`).
+
+- The method would work: with an explicit prime factor `q | F_24`, 24 exact
+  kernel-checked squarings in `ZMod q` give `2^(2^24) = -1`, hence the
+  factorization.
+- But **F_24 has no known prime factor**: prothsearch.com/fermat.html
+  (Keller, status Dec 2025) lists `m = 20, 24` under "Composite Fermat
+  numbers without known factor", and the search limit for `m = 24` is
+  `k < 4.8 * 10^15` for factors `k*2^25+1`.
+- A remembered factor `3317044064679887385961981` was checked and does not
+  divide F_24; a bounded search found no factor for `k < 2000`.
+- Conclusion: the leaf needs a genuinely new factor of F_24 (a large
+  distributed computation) or an infeasible Pépin computation
+  (`2^24-1` squarings of 16-million-bit numbers). Not closable in this
+  setting; the probe is recorded so nobody repeats it.
+
 ## Reduction attempt (checked 2026-12-08)
 
 A case-split reduction of the leaf on
