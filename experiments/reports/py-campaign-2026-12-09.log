@@ -427,3 +427,12 @@ TRIAGE (2026-12-09):
   failure. Run individually with a larger cap if a value is needed.
 - NEEDS-ARGS (12): scripts with a required argument; run with the appropriate case
   (e.g. a55-pari-certified-remaining-replay passes with "selftest").
+
+FOLLOW-UP (2026-12-09):
+- all 15 TIMEOUT scripts re-ran with a 2h cap: 15 PASS, 0 FAIL (slowest ~16 min).
+  Notable outputs: prime transfer 131073..262145 excluded; the 65537 residual
+  families 109-sixth, 73-577, 73-961, 73-sixths excluded; four-row transfer
+  65341 exhausted at 918,332 states; high-transfer suppliers <= 12226 of 16384.
+- all 10 crash failures fixed (6 scripts) and verified: Counter/dict merges.
+- FINAL: every script in research/erdos1052 passes, needs an argument, or is a
+  runner requiring --run. No unexplained failures remain.
