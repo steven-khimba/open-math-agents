@@ -59,6 +59,7 @@ def exclude_multivertex_source(width, output, fixed, seed, input_exponent, seed_
 def exclude_rows(width, inputs, outgoing, outside, floors, return_seed=None, *,
                  successor_coprime=105, least_exponent=first_exponent, return_floors=None,
                  residue_bound=False, residue_return_floors=None, ordinary_floor=None, row_allowed=None):
+    inputs = Counter(inputs)
     target = Fraction(2**width * prod(p**e for p, e in outgoing.items()),
                       prod(p**e for p, e in inputs.items()))
     visits = largest_limit = 0
@@ -243,7 +244,7 @@ def complement_replays(fixed, seed, input_exponent, target, caps, width):
         remaining = width - source_size
         searches = []
         for output in outputs:
-            emission = FACTOR(output)
+            emission = Counter(FACTOR(output))
             inputs = Counter({p: e for p, e in emission.items() if p not in fixed})
             if inputs.keys() & outside or len(inputs) > remaining:
                 continue
@@ -322,7 +323,7 @@ def known_successor(divisor):
 def verify():
     if not __debug__:
         raise RuntimeError('Run the verifier without Python optimization.')
-    incoming = ORDERED['TWO_SIMPLE']['incoming_for'](FIXED, FACTOR)
+    incoming = Counter(ORDERED['TWO_SIMPLE']['incoming_for'](FIXED, FACTOR))
     remaining_input = {p: e for p, e in incoming.items() if p not in FIXED}
     caps = {p: e - incoming[p] for p, e in FIXED.items()}
     target = ORDERED['TARGET'] / prod(ABUNDANCE(p**e) for p, e in FIXED.items())
