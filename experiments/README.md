@@ -72,7 +72,8 @@ range.
 `m_sieve_segmented.py` is the memory-bounded version (segments of 32M odd
 numbers, residual-cofactor split so large primes cost no Python loop).  It
 agrees with `m_sieve.py` at `10^6` and `10^7`, and at `M = 4 * 10^9`
-(93 s of sieving, 12,600 exact sample checks) the candidates are again
+(93 s of sieving, 12,600 exact sample checks) and `M = 10^10`
+(177 s of sieving, 31,400 exact sample checks) the candidates are again
 exactly `3, 15, 45, 1365`, each re-verified by `sigma*(n) = 2n`.
 
 ### Dyadic-abundance spot-check (`e6b_dyadic_claim.py`)
