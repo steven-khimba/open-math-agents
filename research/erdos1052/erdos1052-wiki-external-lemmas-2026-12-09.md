@@ -163,3 +163,22 @@ None of these touches the uniform leaf: each needs the support fixed, and
 the leaf is precisely the statement that no such fixed support exists.
 Closing it still requires a new global argument bounding the width (or the
 non-seed weight) uniformly in `a`.
+
+## Follow-up: S-unit adaptation test (subagent, 2026-12-09)
+
+The S-unit theorem (decls 1240303/1240365) adapts cleanly to fixed-support
+successor equations: for fixed odd prime $q$ and fixed finite $S_0$,
+$q^f+1=2^c\prod_{r\in S_0} r^{A_r}$ encodes as $(s,e)=(q^f,1)$ with
+$S=S_0\cup\{2,q\}$, so $f$ (hence $c,A_r$) is bounded in terms of $(q,S_0)$.
+
+It does *not* adapt to the boundary-three dyadic equation
+$q^{2^t}+1=2p^A$ uniformly: the required support is exactly $\{2,p,q\}$,
+but $p\equiv1\pmod{2^{t+1}}$ forces $p$ (and the support) to move with $t$.
+A check over prime $q\le200$, $t\le3$ found 34 local solutions using 34
+distinct supports, with $p$ up to $31{,}129{,}845{,}205{,}681$.  The
+obstruction is quantifier order: decl 1240365 is
+$\forall\,\text{fixed }S\ \exists M(S)$, while the leaf needs
+$\exists A\ \forall\,\text{UPN }n\ v_2(n)\le A$; substituting
+$S=S_n$ is not licensed, and $M(S)$ grows with $|S|$, $\max S$, $\prod S$
+in the proof.  Seed primes of $2^a+1$ likewise keep appearing (38 distinct
+odd primes for $a\le30$, max $15{,}790{,}321$ at $a=28$).
