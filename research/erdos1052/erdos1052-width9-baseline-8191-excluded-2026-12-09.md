@@ -91,18 +91,55 @@ and both `3` and `6` are nonresidues modulo 17.  So `(a+1)/2` cannot be a
 square.  Contradiction.  (The killer moduli for `t = 8191` are `17, 37, 101`;
 for `t = 127` the same search returns `5`, reproducing the note's argument.)
 
-**Step 4 (case `c = z`).**  The row at `z` receives only from `a`, so, in the
-note's convention (`i + w = g` for the supply into `b`), `f_z = k`.  By the
-table there are exactly two possibilities:
+**Step 4 (case `c = z`).**  Write `a + 1 = 2^alpha z^j`, so `j` is the
+exponent of `z` in the baseline part of `a`'s emission.  By the table there
+are exactly two possibilities, and the order argument of Step 2 gives:
 
-* `Z == 6 (mod 13)`: `z == 63 (mod 8191)`, `ord = 8190 = 13 * 630`.  For
-  `63^k` to lie in the subgroup of order 13 we need `630 | k = f_z`.  But
-  `f_z == 30239 (mod 32760)` and `630 | 32760`, so `f_z == 629 (mod 630)`.
-  Contradiction.
-* `Z == 8 (mod 13)`: `z == 255 (mod 8191)`, `ord = 4095 = 13 * 315`.  For
-  `255^k` to lie in the subgroup of order 13 we need `315 | k = f_z`.  But
-  `f_z == 22639 (mod 32760)` and `315 | 32760`, so `f_z == 274 (mod 315)`.
-  Contradiction.
+* `Z == 6 (mod 13)`: `z == 63 (mod 8191)`, `ord = 8190 = 13 * 630`, so
+  `630 | j`;
+* `Z == 8 (mod 13)`: `z == 255 (mod 8191)`, `ord = 4095 = 13 * 315`, so
+  `315 | j`.
+
+In particular `j >= 315 >= 2`.  It remains to show `f_z = j`; the row at `z`
+is *not* automatically fully supplied, since exterior deficits are allowed.
+
+**Step 4a (which Mersenne base is least).**  The least base is a Mersenne
+base.  It is not `z`: the only Mersenne primes below `8191` are
+`3, 7, 31, 127`, none of which is `63` or `255` modulo `8191`.  It is not
+`y`: the note's own section *"When `y` is least, the branch at `a` cannot
+have baseline `z`"* excludes exactly this configuration.  Hence **`x = 8191`
+is the least base**, so `y, z >= 131071 > 4x`, `a >= 8z - 1` and
+`b >= 8x - 1 = 65527`.
+
+**Step 4b (`b` is fully supplied).**  With `x + 1 = 2^X`, `y + 1 = 2^Y`,
+`z + 1 = 2^Z`, `a + 1 = 2^alpha z^j`, `b + 1 = 2^beta x^k`,
+
+    N/(ab) = (x+1)(1+1/y)(1+1/z)(1+1/a)(1+1/b) / (x^(k-1) z^(j-1))
+           < 8193 / 131071^314  <  1.
+
+If `b` had a positive exterior deficit then `D_S >= ab` (because `a` always
+has one), so `N > D_S >= ab`, contradicting `N/(ab) < 1`.  Hence `b` is
+fully supplied.
+
+**Step 4c (`z` is fully supplied).**  The exact identity for the exterior
+input product is
+
+    D_S = x^(f_x-k) y^(f_y-l) z^(f_z-j) a^(e-u-v) b^(g-w-i),
+
+so with `b` fully supplied and `a` carrying a positive deficit,
+`D_S >= a z^(f_z-j)`.  Since `A_S = N/D_S > 1` and `N/(ab) < 1`,
+
+    a z^(f_z-j) <= D_S < N < ab,
+
+so `z^(f_z-j) < b`.  But `b >= 8x - 1 = 65527 < 131071 <= z`, so
+`f_z - j = 0`, i.e. **`f_z = j`**.
+
+**Step 4d (contradiction).**  Now `630 | f_z` or `315 | f_z`, while
+
+* `f_z == 30239 (mod 32760)` gives `f_z == 629 (mod 630)`, and
+* `f_z == 22639 (mod 32760)` gives `f_z == 274 (mod 315)`.
+
+Both are contradictions.
 
 Hence **`x = 8191` cannot be the baseline recipient of `b`.**
 
@@ -115,10 +152,27 @@ Hence **`x = 8191` cannot be the baseline recipient of `b`.**
   all-high three-singleton graph (five fixed repeated rows, `x, y, z`
   Mersenne, `a, b` non-Mersenne branching bases, `H_{f_x}(x) = a^u`,
   `H_{f_y}(y) = a^v`, `H_{f_z}(z) = b^w`, `b + 1 = 2^beta x^k`), that all five
-  costs are odd, that all five exponents are `7 (mod 8)`, and that the row
-  exponent equals the total supply into that row.
+  costs are odd and at least three, that all five exponents are `7 (mod 8)`,
+  that `a` has a positive exterior deficit, that the least base is a Mersenne
+  base, and the note's exclusion of the configuration "`y` least and `a`'s
+  baseline is `z`".
 * Step 1 uses Bennett–Levin Proposition 1 as published; the statement was
   read from the paper, not from memory.
+
+## A correction to the first version of this note
+
+The first version of Step 4 asserted `f_z = j` directly, on the grounds that
+"the row at `z` receives only from `a`".  That is not justified: exterior
+deficits are allowed, so only `j <= f_z` follows.  The identity
+
+    D_S = x^(f_x-k) y^(f_y-l) z^(f_z-j) a^(e-u-v) b^(g-w-i)
+
+obtained from `A_S = prod (q^{e_q}+1)/q^{e_q}` and `D_S A_S = 2^{C_S}` shows
+that the valuation of `D_S` at each fixed base is exactly that row's remaining
+capacity.  Steps 4a–4c above supply the missing argument: the least base is
+`x`, so `N/(ab) < 1`, which forces `b` to be fully supplied and then forces
+`f_z = j` because `b < z`.  The conclusion is unchanged, but it now rests on
+the deficit identity rather than on an unjustified equality.
 
 ## Correction to `erdos1052-width9-three-singleton-candidates-2026-12-09.md`
 

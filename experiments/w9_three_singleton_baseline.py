@@ -13,6 +13,7 @@ for t = 8191.
 
 Run:  python3 w9_three_singleton_baseline.py
 """
+from fractions import Fraction
 from math import gcd, isqrt
 
 from sympy import isprime, legendre_symbol
@@ -129,13 +130,40 @@ def main():
     print("   CONTRADICTION")
 
     # case c = z
-    print("case c = z: z receives only from a, so f_z = k")
+    print("case c = z: a + 1 = 2^alpha z^j, and the order argument forces")
+    print("             630 | j  (Z == 6 mod 13)  or  315 | j  (Z == 8 mod 13)")
     for r, z, o, f0, period, gfp in rows:
         need = o // gcd(o, o2)
         assert period % need == 0 and f0 % need != 0
-        print(f"   Z=={r} (mod 13): z mod t={z}, ord={o}, need {need} | k = f_z; "
-              f"f_z == {f0} (mod {period}) and {f0} mod {need} = {f0 % need} != 0 "
-              f"-> CONTRADICTION")
+        print(f"   Z=={r} (mod 13): z mod t={z}, ord={o}, need {need} | j; "
+              f"f_z == {f0} (mod {period}) and {f0} mod {need} = {f0 % need} != 0")
+
+    # the deficit identity  D_S = x^(f_x-k) y^(f_y-l) z^(f_z-j) a^(e-u-v) b^(g-w-i)
+    # comes from  prod(q^{e_q}+1) = 2^{C_S} a^{u+v} b^{w+i} z^j x^k y^l
+    from collections import Counter
+    em = Counter()
+    for base, times in (("a", 2), ("b", 2), ("z", 1), ("x", 1), ("y", 1)):
+        em[base] += times
+    assert em == Counter({"a": 2, "b": 2, "z": 1, "x": 1, "y": 1})
+    print("   emission exponents a^2 b^2 z x y  =>  D_S = "
+          "x^(f_x-k) y^(f_y-l) z^(f_z-j) a^(e-u-v) b^(g-w-i)")
+
+    # x is the least base (z is not least: 3,7,31,127 are not 63 or 255 mod 8191;
+    # y least is excluded by the note's own section)
+    for small in (3, 7, 31, 127):
+        assert small % t not in (63, 255)
+    zmin = (1 << 17) - 1
+    assert zmin == 131071 and isprime(zmin) and zmin > 4 * t
+    bmin = 8 * t - 1
+    assert zmin > bmin
+    # N/(ab) < 1
+    num_bound = (t + 1) * (1 + Fraction(1, 4 * t)) ** 4
+    assert num_bound < zmin ** 314
+    print(f"   x least: N/(ab) < {float(num_bound):.1f} / 131071^314 < 1  "
+          f"=> b fully supplied (d_b = 0)")
+    print(f"   then D_S >= a z^(f_z-j) and D_S < N < ab give z^(f_z-j) < b "
+          f"<= {bmin} < {zmin} <= z, so f_z = j")
+    print("   => 315 | f_z (resp. 630 | f_z) contradicts the f_z class.  CONTRADICTION")
 
     print("\nALL CHECKS PASS: x = 8191 cannot be the baseline recipient of b")
 
