@@ -111,11 +111,16 @@ def seed_aware_instance(a: int, bound: int) -> IlpInstance:
 
 
 def main() -> None:
+    import argparse
     import ilp
 
-    bound = 10**6
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repeats", type=int, default=2)
+    ap.add_argument("--bound", type=int, default=10**6)
+    args = ap.parse_args()
+    bound = args.bound
     report = {
-        "experiment": "e14-seed-aware-two-repeated",
+        "experiment": f"e14-seed-aware-repeats-{args.repeats}",
         "bound": bound,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "cases": [],
@@ -128,7 +133,7 @@ def main() -> None:
         else:
             inst = seed_aware_instance(a, bound)
             kind = "seed-aware"
-        res = solve_one(inst, time_limit=120, workers=8, repeated_count=2, max_solutions=5)
+        res = solve_one(inst, time_limit=120, workers=8, repeated_count=args.repeats, max_solutions=5)
         case = {
             "a": a,
             "kind": kind,
@@ -152,7 +157,7 @@ def main() -> None:
             + (f"  [{res['immediate_exclusion']}]" if res["immediate_exclusion"] else ""),
             flush=True,
         )
-    out = Path(__file__).resolve().parent / "reports" / "e14-seed-aware-two-repeated.json"
+    out = Path(__file__).resolve().parent / "reports" / f"e14-seed-aware-repeats-{args.repeats}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2))
     print(f"wrote {out}")

@@ -1,0 +1,367 @@
+{
+  "experiment": "e14-seed-aware-repeats-3",
+  "bound": 1000000,
+  "generated_at": "2026-12-09T21:09:12Z",
+  "cases": [
+    {
+      "a": 1,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 292,
+      "rows": 159,
+      "solutions": []
+    },
+    {
+      "a": 2,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 292,
+      "rows": 159,
+      "solutions": []
+    },
+    {
+      "a": 3,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 292,
+      "rows": 159,
+      "solutions": []
+    },
+    {
+      "a": 4,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 292,
+      "rows": 159,
+      "solutions": []
+    },
+    {
+      "a": 5,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 292,
+      "rows": 159,
+      "solutions": []
+    },
+    {
+      "a": 6,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 292,
+      "rows": 159,
+      "solutions": []
+    },
+    {
+      "a": 7,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 292,
+      "rows": 159,
+      "solutions": []
+    },
+    {
+      "a": 8,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 295,
+      "rows": 161,
+      "solutions": []
+    },
+    {
+      "a": 9,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 292,
+      "rows": 159,
+      "solutions": []
+    },
+    {
+      "a": 10,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 292,
+      "rows": 159,
+      "solutions": []
+    },
+    {
+      "a": 11,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 305,
+      "rows": 167,
+      "solutions": []
+    },
+    {
+      "a": 12,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 297,
+      "rows": 162,
+      "solutions": []
+    },
+    {
+      "a": 13,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 306,
+      "rows": 168,
+      "solutions": []
+    },
+    {
+      "a": 14,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 292,
+      "rows": 159,
+      "solutions": []
+    },
+    {
+      "a": 15,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 292,
+      "rows": 159,
+      "solutions": []
+    },
+    {
+      "a": 16,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 293,
+      "rows": 160,
+      "solutions": []
+    },
+    {
+      "a": 17,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 293,
+      "rows": 160,
+      "solutions": []
+    },
+    {
+      "a": 18,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 292,
+      "rows": 159,
+      "solutions": []
+    },
+    {
+      "a": 19,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 294,
+      "rows": 161,
+      "solutions": []
+    },
+    {
+      "a": 20,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 295,
+      "rows": 162,
+      "solutions": []
+    },
+    {
+      "a": 21,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 293,
+      "rows": 160,
+      "solutions": []
+    },
+    {
+      "a": 22,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 305,
+      "rows": 169,
+      "solutions": []
+    },
+    {
+      "a": 23,
+      "kind": "seed-aware",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 294,
+      "rows": 161,
+      "solutions": []
+    },
+    {
+      "a": 24,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 301,
+      "rows": 165,
+      "solutions": []
+    },
+    {
+      "a": 25,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 296,
+      "rows": 162,
+      "solutions": []
+    },
+    {
+      "a": 26,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 295,
+      "rows": 161,
+      "solutions": []
+    },
+    {
+      "a": 27,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 294,
+      "rows": 161,
+      "solutions": []
+    },
+    {
+      "a": 28,
+      "kind": "seed-aware",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 298,
+      "rows": 164,
+      "solutions": []
+    },
+    {
+      "a": 29,
+      "kind": "seed-aware",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 294,
+      "rows": 161,
+      "solutions": []
+    },
+    {
+      "a": 30,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 293,
+      "rows": 160,
+      "solutions": []
+    },
+    {
+      "a": 31,
+      "kind": "seed-aware",
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "large seed prime 715827883 has a successor factor above 1000000",
+      "columns": 0,
+      "rows": 0,
+      "solutions": []
+    },
+    {
+      "a": 32,
+      "kind": "seed-aware",
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "large seed prime 6700417 has a successor factor above 1000000",
+      "columns": 0,
+      "rows": 0,
+      "solutions": []
+    },
+    {
+      "a": 33,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 307,
+      "rows": 169,
+      "solutions": []
+    },
+    {
+      "a": 34,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 298,
+      "rows": 164,
+      "solutions": []
+    },
+    {
+      "a": 35,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 296,
+      "rows": 162,
+      "solutions": []
+    },
+    {
+      "a": 36,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 299,
+      "rows": 164,
+      "solutions": []
+    },
+    {
+      "a": 37,
+      "kind": "seed-aware",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 300,
+      "rows": 165,
+      "solutions": []
+    },
+    {
+      "a": 38,
+      "kind": "plain",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 304,
+      "rows": 169,
+      "solutions": []
+    },
+    {
+      "a": 39,
+      "kind": "seed-aware",
+      "status": "INFEASIBLE",
+      "immediate_exclusion": null,
+      "columns": 310,
+      "rows": 171,
+      "solutions": []
+    },
+    {
+      "a": 40,
+      "kind": "seed-aware",
+      "status": "IMMEDIATE_EXCLUSION",
+      "immediate_exclusion": "large seed prime 4278255361 has a successor factor above 1000000",
+      "columns": 0,
+      "rows": 0,
+      "solutions": []
+    }
+  ]
+}
