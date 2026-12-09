@@ -1,5 +1,13 @@
 # Width nine: fork box extended, three-singleton candidates narrowed (2026-12-09)
 
+> **Superseded in part.**  The claim below that the surviving candidate least
+> Mersenne bases are `524287` and `2147483647` holds only under the extra
+> hypothesis that the least Mersenne base is a *primitive* recipient, which is
+> not established.  `131071` **can** be a baseline recipient (three viable
+> residue classes), so the residue test does not exclude it.  See
+> `erdos1052-width9-baseline-8191-excluded-2026-12-09.md` for the exact
+> baseline-recipient table and for the new exclusion of `x = 8191`.
+
 ## Fork box extended to total dyadic cost 180
 
 The fork search of `erdos1052-width9-fork-cost-box-2026-12-09.md` is now run
