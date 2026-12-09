@@ -93,6 +93,18 @@ was the last one, rerun with a larger solver budget and all 12 widths
 `INFEASIBLE`.  This is a bounded computational counterpart of the width-9
 frontier, not a proof.
 
+### Near-miss spectrum (`e12_near_miss.py`)
+
+For all odd `m <= 10^10` (473 s), with `d(m) = 2m - sigma*(m)`: only **36** of
+5·10^9 values satisfy the exact integrality `d(m) | 2m`; of these 4 are the
+known UPN odd parts, 1 is trivial (`m = 1`), and 31 fail only the
+power-of-two test on `2m/d - 1`.  Ranking by closeness of `sigma*(m)/d` to a
+power of two is meaningless: the top near-misses have relative distance
+`~ 1/m`, which is just the granularity of the rational grid (it improved
+100-fold from `10^8` to `10^10` exactly as the range did).  The honest
+conclusion: numerical closeness is cheap, the exact dyadic condition is what
+concentrates on the five solutions.
+
 ### `Xc` stratification (`e11_xc_strata.py`)
 
 `Xc = omega(n / (2^a * (2^a + 1)))` counts the odd bases whose exponent

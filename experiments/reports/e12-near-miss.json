@@ -1,0 +1,1183 @@
+{
+  "experiment": "e12-near-miss",
+  "description": "Near-miss spectrum of v(m) = 2m/d(m) - 1 = sigma*(m)/d(m) against powers of two for all odd m <= m_max, d(m) = 2m - sigma*(m) > 0. Unitary perfection of 2^a*m is exactly v(m) = 2^a with a >= 1.",
+  "metric": {
+    "u": "2m/d(m)",
+    "v": "u - 1 = sigma*(m)/d(m)",
+    "relative_distance": "|v - 2^a| / 2^a with a = argmin_b |v - 2^b| / 2^b (exact rational; ties go to the smaller b)",
+    "near_miss_restriction": "a >= 1: a = 0 (v near 1) is not a valid unitary-perfect exponent and is attained trivially by every large prime",
+    "selection": "per segment, entries with a >= 1 and float64 distance at most the 1000-th smallest (1e-9 margin) are re-evaluated exactly; the per-segment top-50 are kept and the global top-50 is their exact sort"
+  },
+  "m_max": 10000000000,
+  "segment_odd_numbers": 32000000,
+  "segments": 157,
+  "runtime": {
+    "sieve_seconds": 179.2,
+    "analysis_seconds": 293.7,
+    "total_seconds": 473.9
+  },
+  "sample_checks_sigma_vs_factorint": 7850,
+  "exact_evaluated_for_ranking": 157001,
+  "counts": {
+    "odd_m_total_including_1": 5000000000,
+    "d_positive": 4998247663,
+    "d_zero": 0,
+    "d_negative": 1752337,
+    "divisible_d_divides_2m": 36,
+    "divisible_and_v_power_of_two_a_ge_1": 4,
+    "divisible_and_v_equals_1_a_0": 1,
+    "divisible_fail_only_power_of_two": 31
+  },
+  "exact_hits": [
+    {
+      "m": 3,
+      "a": 1,
+      "n": "6",
+      "a_valid_for_upn": true,
+      "upn_check_ok": true,
+      "known": true
+    },
+    {
+      "m": 15,
+      "a": 2,
+      "n": "60",
+      "a_valid_for_upn": true,
+      "upn_check_ok": true,
+      "known": true
+    },
+    {
+      "m": 45,
+      "a": 1,
+      "n": "90",
+      "a_valid_for_upn": true,
+      "upn_check_ok": true,
+      "known": true
+    },
+    {
+      "m": 1365,
+      "a": 6,
+      "n": "87360",
+      "a_valid_for_upn": true,
+      "upn_check_ok": true,
+      "known": true
+    }
+  ],
+  "near_misses": [
+    {
+      "m": 3,
+      "sigma_star": 4,
+      "deficiency": 2,
+      "u": "3",
+      "v": "2",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "0",
+      "relative_distance_float": 0.0,
+      "d_divides_2m": true,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 15,
+      "sigma_star": 24,
+      "deficiency": 6,
+      "u": "5",
+      "v": "4",
+      "nearest_exponent_a": 2,
+      "nearest_power_of_two": 4,
+      "relative_distance": "0",
+      "relative_distance_float": 0.0,
+      "d_divides_2m": true,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 45,
+      "sigma_star": 60,
+      "deficiency": 30,
+      "u": "3",
+      "v": "2",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "0",
+      "relative_distance_float": 0.0,
+      "d_divides_2m": true,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 1365,
+      "sigma_star": 2688,
+      "deficiency": 42,
+      "u": "65",
+      "v": "64",
+      "nearest_exponent_a": 6,
+      "nearest_power_of_two": 64,
+      "relative_distance": "0",
+      "relative_distance_float": 0.0,
+      "d_divides_2m": true,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999969,
+      "sigma_star": 13333333296,
+      "deficiency": 6666666642,
+      "u": "3333333323/1111111107",
+      "v": "2222222216/1111111107",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111111107",
+      "relative_distance_float": 9.0000000333e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999957,
+      "sigma_star": 13333333280,
+      "deficiency": 6666666634,
+      "u": "9999999957/3333333317",
+      "v": "6666666640/3333333317",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333333317",
+      "relative_distance_float": 9.0000000441e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999813,
+      "sigma_star": 13333333088,
+      "deficiency": 6666666538,
+      "u": "9999999813/3333333269",
+      "v": "6666666544/3333333269",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333333269",
+      "relative_distance_float": 9.000000173700003e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999771,
+      "sigma_star": 13333333032,
+      "deficiency": 6666666510,
+      "u": "3333333257/1111111085",
+      "v": "2222222172/1111111085",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111111085",
+      "relative_distance_float": 9.000000211500005e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999759,
+      "sigma_star": 13333333016,
+      "deficiency": 6666666502,
+      "u": "9999999759/3333333251",
+      "v": "6666666508/3333333251",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333333251",
+      "relative_distance_float": 9.000000222300005e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999663,
+      "sigma_star": 13333332888,
+      "deficiency": 6666666438,
+      "u": "3333333221/1111111073",
+      "v": "2222222148/1111111073",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111111073",
+      "relative_distance_float": 9.000000308700011e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999591,
+      "sigma_star": 13333332792,
+      "deficiency": 6666666390,
+      "u": "3333333197/1111111065",
+      "v": "2222222132/1111111065",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111111065",
+      "relative_distance_float": 9.000000373500016e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999519,
+      "sigma_star": 13333332696,
+      "deficiency": 6666666342,
+      "u": "3333333173/1111111057",
+      "v": "2222222116/1111111057",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111111057",
+      "relative_distance_float": 9.000000438300021e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999483,
+      "sigma_star": 13333332648,
+      "deficiency": 6666666318,
+      "u": "3333333161/1111111053",
+      "v": "2222222108/1111111053",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111111053",
+      "relative_distance_float": 9.000000470700025e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999453,
+      "sigma_star": 13333332608,
+      "deficiency": 6666666298,
+      "u": "9999999453/3333333149",
+      "v": "6666666304/3333333149",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333333149",
+      "relative_distance_float": 9.000000497700028e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999417,
+      "sigma_star": 13333332560,
+      "deficiency": 6666666274,
+      "u": "9999999417/3333333137",
+      "v": "6666666280/3333333137",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333333137",
+      "relative_distance_float": 9.000000530100031e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999381,
+      "sigma_star": 13333332512,
+      "deficiency": 6666666250,
+      "u": "9999999381/3333333125",
+      "v": "6666666256/3333333125",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333333125",
+      "relative_distance_float": 9.000000562500035e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999357,
+      "sigma_star": 13333332480,
+      "deficiency": 6666666234,
+      "u": "3333333119/1111111039",
+      "v": "2222222080/1111111039",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111111039",
+      "relative_distance_float": 9.000000584100038e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999309,
+      "sigma_star": 13333332416,
+      "deficiency": 6666666202,
+      "u": "9999999309/3333333101",
+      "v": "6666666208/3333333101",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333333101",
+      "relative_distance_float": 9.000000627300044e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999249,
+      "sigma_star": 13333332336,
+      "deficiency": 6666666162,
+      "u": "3333333083/1111111027",
+      "v": "2222222056/1111111027",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111111027",
+      "relative_distance_float": 9.000000681300052e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999183,
+      "sigma_star": 13333332248,
+      "deficiency": 6666666118,
+      "u": "9999999183/3333333059",
+      "v": "6666666124/3333333059",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333333059",
+      "relative_distance_float": 9.000000740700061e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999129,
+      "sigma_star": 13333332176,
+      "deficiency": 6666666082,
+      "u": "9999999129/3333333041",
+      "v": "6666666088/3333333041",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333333041",
+      "relative_distance_float": 9.00000078930007e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999057,
+      "sigma_star": 13333332080,
+      "deficiency": 6666666034,
+      "u": "9999999057/3333333017",
+      "v": "6666666040/3333333017",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333333017",
+      "relative_distance_float": 9.000000854100081e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999999033,
+      "sigma_star": 13333332048,
+      "deficiency": 6666666018,
+      "u": "3333333011/1111111003",
+      "v": "2222222008/1111111003",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111111003",
+      "relative_distance_float": 9.000000875700086e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998997,
+      "sigma_star": 13333332000,
+      "deficiency": 6666665994,
+      "u": "3333332999/1111110999",
+      "v": "2222222000/1111110999",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110999",
+      "relative_distance_float": 9.000000908100092e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998907,
+      "sigma_star": 13333331880,
+      "deficiency": 6666665934,
+      "u": "3333332969/1111110989",
+      "v": "2222221980/1111110989",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110989",
+      "relative_distance_float": 9.000000989100109e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998823,
+      "sigma_star": 13333331768,
+      "deficiency": 6666665878,
+      "u": "9999998823/3333332939",
+      "v": "6666665884/3333332939",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333332939",
+      "relative_distance_float": 9.000001064700126e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998781,
+      "sigma_star": 13333331712,
+      "deficiency": 6666665850,
+      "u": "3333332927/1111110975",
+      "v": "2222221952/1111110975",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110975",
+      "relative_distance_float": 9.000001102500135e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998727,
+      "sigma_star": 13333331640,
+      "deficiency": 6666665814,
+      "u": "3333332909/1111110969",
+      "v": "2222221940/1111110969",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110969",
+      "relative_distance_float": 9.000001151100147e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998517,
+      "sigma_star": 13333331360,
+      "deficiency": 6666665674,
+      "u": "9999998517/3333332837",
+      "v": "6666665680/3333332837",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333332837",
+      "relative_distance_float": 9.0000013401002e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998511,
+      "sigma_star": 13333331352,
+      "deficiency": 6666665670,
+      "u": "3333332837/1111110945",
+      "v": "2222221892/1111110945",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110945",
+      "relative_distance_float": 9.000001345500201e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998499,
+      "sigma_star": 13333331336,
+      "deficiency": 6666665662,
+      "u": "9999998499/3333332831",
+      "v": "6666665668/3333332831",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333332831",
+      "relative_distance_float": 9.000001356300204e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998439,
+      "sigma_star": 13333331256,
+      "deficiency": 6666665622,
+      "u": "3333332813/1111110937",
+      "v": "2222221876/1111110937",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110937",
+      "relative_distance_float": 9.000001410300221e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998391,
+      "sigma_star": 13333331192,
+      "deficiency": 6666665590,
+      "u": "9999998391/3333332795",
+      "v": "6666665596/3333332795",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333332795",
+      "relative_distance_float": 9.000001453500235e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998313,
+      "sigma_star": 13333331088,
+      "deficiency": 6666665538,
+      "u": "3333332771/1111110923",
+      "v": "2222221848/1111110923",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110923",
+      "relative_distance_float": 9.000001523700258e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998157,
+      "sigma_star": 13333330880,
+      "deficiency": 6666665434,
+      "u": "9999998157/3333332717",
+      "v": "6666665440/3333332717",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333332717",
+      "relative_distance_float": 9.000001664100308e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998133,
+      "sigma_star": 13333330848,
+      "deficiency": 6666665418,
+      "u": "3333332711/1111110903",
+      "v": "2222221808/1111110903",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110903",
+      "relative_distance_float": 9.000001685700316e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998097,
+      "sigma_star": 13333330800,
+      "deficiency": 6666665394,
+      "u": "3333332699/1111110899",
+      "v": "2222221800/1111110899",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110899",
+      "relative_distance_float": 9.000001718100328e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998049,
+      "sigma_star": 13333330736,
+      "deficiency": 6666665362,
+      "u": "9999998049/3333332681",
+      "v": "6666665368/3333332681",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333332681",
+      "relative_distance_float": 9.000001761300344e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998013,
+      "sigma_star": 13333330688,
+      "deficiency": 6666665338,
+      "u": "9999998013/3333332669",
+      "v": "6666665344/3333332669",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333332669",
+      "relative_distance_float": 9.000001793700358e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999998007,
+      "sigma_star": 13333330680,
+      "deficiency": 6666665334,
+      "u": "3333332669/1111110889",
+      "v": "2222221780/1111110889",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110889",
+      "relative_distance_float": 9.00000179910036e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999997923,
+      "sigma_star": 13333330568,
+      "deficiency": 6666665278,
+      "u": "9999997923/3333332639",
+      "v": "6666665284/3333332639",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333332639",
+      "relative_distance_float": 9.000001874700391e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999997809,
+      "sigma_star": 13333330416,
+      "deficiency": 6666665202,
+      "u": "3333332603/1111110867",
+      "v": "2222221736/1111110867",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110867",
+      "relative_distance_float": 9.000001977300435e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999997743,
+      "sigma_star": 13333330328,
+      "deficiency": 6666665158,
+      "u": "9999997743/3333332579",
+      "v": "6666665164/3333332579",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333332579",
+      "relative_distance_float": 9.000002036700461e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999997647,
+      "sigma_star": 13333330200,
+      "deficiency": 6666665094,
+      "u": "3333332549/1111110849",
+      "v": "2222221700/1111110849",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110849",
+      "relative_distance_float": 9.000002123100501e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999997611,
+      "sigma_star": 13333330152,
+      "deficiency": 6666665070,
+      "u": "3333332537/1111110845",
+      "v": "2222221692/1111110845",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110845",
+      "relative_distance_float": 9.000002155500517e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999997593,
+      "sigma_star": 13333330128,
+      "deficiency": 6666665058,
+      "u": "3333332531/1111110843",
+      "v": "2222221688/1111110843",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110843",
+      "relative_distance_float": 9.000002171700524e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999997503,
+      "sigma_star": 13333330008,
+      "deficiency": 6666664998,
+      "u": "3333332501/1111110833",
+      "v": "2222221668/1111110833",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110833",
+      "relative_distance_float": 9.000002252700563e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999997467,
+      "sigma_star": 13333329960,
+      "deficiency": 6666664974,
+      "u": "3333332489/1111110829",
+      "v": "2222221660/1111110829",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110829",
+      "relative_distance_float": 9.000002285100581e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999997401,
+      "sigma_star": 13333329872,
+      "deficiency": 6666664930,
+      "u": "9999997401/3333332465",
+      "v": "6666664936/3333332465",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "3/3333332465",
+      "relative_distance_float": 9.000002344500611e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    },
+    {
+      "m": 9999997323,
+      "sigma_star": 13333329768,
+      "deficiency": 6666664878,
+      "u": "3333332441/1111110813",
+      "v": "2222221628/1111110813",
+      "nearest_exponent_a": 1,
+      "nearest_power_of_two": 2,
+      "relative_distance": "1/1111110813",
+      "relative_distance_float": 9.000002414700648e-10,
+      "d_divides_2m": false,
+      "a_valid_for_upn": true
+    }
+  ],
+  "verification": {
+    "reported_near_misses_verified": 50,
+    "additional_random_near_misses_verified": 50,
+    "all_ok": true,
+    "details": [
+      {
+        "m": 3,
+        "factorization": {
+          "3": 1
+        },
+        "sigma_star_factorint": "4",
+        "ok": true,
+        "n": "6",
+        "upn_check_ok": true
+      },
+      {
+        "m": 15,
+        "factorization": {
+          "3": 1,
+          "5": 1
+        },
+        "sigma_star_factorint": "24",
+        "ok": true,
+        "n": "60",
+        "upn_check_ok": true
+      },
+      {
+        "m": 45,
+        "factorization": {
+          "3": 2,
+          "5": 1
+        },
+        "sigma_star_factorint": "60",
+        "ok": true,
+        "n": "90",
+        "upn_check_ok": true
+      },
+      {
+        "m": 1365,
+        "factorization": {
+          "3": 1,
+          "5": 1,
+          "7": 1,
+          "13": 1
+        },
+        "sigma_star_factorint": "2688",
+        "ok": true,
+        "n": "87360",
+        "upn_check_ok": true
+      },
+      {
+        "m": 9999999969,
+        "factorization": {
+          "3": 1,
+          "3333333323": 1
+        },
+        "sigma_star_factorint": "13333333296",
+        "ok": true
+      },
+      {
+        "m": 9999999957,
+        "factorization": {
+          "3": 1,
+          "3333333319": 1
+        },
+        "sigma_star_factorint": "13333333280",
+        "ok": true
+      },
+      {
+        "m": 9999999813,
+        "factorization": {
+          "3": 1,
+          "3333333271": 1
+        },
+        "sigma_star_factorint": "13333333088",
+        "ok": true
+      },
+      {
+        "m": 9999999771,
+        "factorization": {
+          "3": 1,
+          "3333333257": 1
+        },
+        "sigma_star_factorint": "13333333032",
+        "ok": true
+      },
+      {
+        "m": 9999999759,
+        "factorization": {
+          "3": 1,
+          "3333333253": 1
+        },
+        "sigma_star_factorint": "13333333016",
+        "ok": true
+      },
+      {
+        "m": 9999999663,
+        "factorization": {
+          "3": 1,
+          "3333333221": 1
+        },
+        "sigma_star_factorint": "13333332888",
+        "ok": true
+      },
+      {
+        "m": 9999999591,
+        "factorization": {
+          "3": 1,
+          "3333333197": 1
+        },
+        "sigma_star_factorint": "13333332792",
+        "ok": true
+      },
+      {
+        "m": 9999999519,
+        "factorization": {
+          "3": 1,
+          "3333333173": 1
+        },
+        "sigma_star_factorint": "13333332696",
+        "ok": true
+      },
+      {
+        "m": 9999999483,
+        "factorization": {
+          "3": 1,
+          "3333333161": 1
+        },
+        "sigma_star_factorint": "13333332648",
+        "ok": true
+      },
+      {
+        "m": 9999999453,
+        "factorization": {
+          "3": 1,
+          "3333333151": 1
+        },
+        "sigma_star_factorint": "13333332608",
+        "ok": true
+      },
+      {
+        "m": 9999999417,
+        "factorization": {
+          "3": 1,
+          "3333333139": 1
+        },
+        "sigma_star_factorint": "13333332560",
+        "ok": true
+      },
+      {
+        "m": 9999999381,
+        "factorization": {
+          "3": 1,
+          "3333333127": 1
+        },
+        "sigma_star_factorint": "13333332512",
+        "ok": true
+      },
+      {
+        "m": 9999999357,
+        "factorization": {
+          "3": 1,
+          "3333333119": 1
+        },
+        "sigma_star_factorint": "13333332480",
+        "ok": true
+      },
+      {
+        "m": 9999999309,
+        "factorization": {
+          "3": 1,
+          "3333333103": 1
+        },
+        "sigma_star_factorint": "13333332416",
+        "ok": true
+      },
+      {
+        "m": 9999999249,
+        "factorization": {
+          "3": 1,
+          "3333333083": 1
+        },
+        "sigma_star_factorint": "13333332336",
+        "ok": true
+      },
+      {
+        "m": 9999999183,
+        "factorization": {
+          "3": 1,
+          "3333333061": 1
+        },
+        "sigma_star_factorint": "13333332248",
+        "ok": true
+      },
+      {
+        "m": 9999999129,
+        "factorization": {
+          "3": 1,
+          "3333333043": 1
+        },
+        "sigma_star_factorint": "13333332176",
+        "ok": true
+      },
+      {
+        "m": 9999999057,
+        "factorization": {
+          "3": 1,
+          "3333333019": 1
+        },
+        "sigma_star_factorint": "13333332080",
+        "ok": true
+      },
+      {
+        "m": 9999999033,
+        "factorization": {
+          "3": 1,
+          "3333333011": 1
+        },
+        "sigma_star_factorint": "13333332048",
+        "ok": true
+      },
+      {
+        "m": 9999998997,
+        "factorization": {
+          "3": 1,
+          "3333332999": 1
+        },
+        "sigma_star_factorint": "13333332000",
+        "ok": true
+      },
+      {
+        "m": 9999998907,
+        "factorization": {
+          "3": 1,
+          "3333332969": 1
+        },
+        "sigma_star_factorint": "13333331880",
+        "ok": true
+      },
+      {
+        "m": 9999998823,
+        "factorization": {
+          "3": 1,
+          "3333332941": 1
+        },
+        "sigma_star_factorint": "13333331768",
+        "ok": true
+      },
+      {
+        "m": 9999998781,
+        "factorization": {
+          "3": 1,
+          "3333332927": 1
+        },
+        "sigma_star_factorint": "13333331712",
+        "ok": true
+      },
+      {
+        "m": 9999998727,
+        "factorization": {
+          "3": 1,
+          "3333332909": 1
+        },
+        "sigma_star_factorint": "13333331640",
+        "ok": true
+      },
+      {
+        "m": 9999998517,
+        "factorization": {
+          "3": 1,
+          "3333332839": 1
+        },
+        "sigma_star_factorint": "13333331360",
+        "ok": true
+      },
+      {
+        "m": 9999998511,
+        "factorization": {
+          "3": 1,
+          "3333332837": 1
+        },
+        "sigma_star_factorint": "13333331352",
+        "ok": true
+      },
+      {
+        "m": 9999998499,
+        "factorization": {
+          "3": 1,
+          "3333332833": 1
+        },
+        "sigma_star_factorint": "13333331336",
+        "ok": true
+      },
+      {
+        "m": 9999998439,
+        "factorization": {
+          "3": 1,
+          "3333332813": 1
+        },
+        "sigma_star_factorint": "13333331256",
+        "ok": true
+      },
+      {
+        "m": 9999998391,
+        "factorization": {
+          "3": 1,
+          "3333332797": 1
+        },
+        "sigma_star_factorint": "13333331192",
+        "ok": true
+      },
+      {
+        "m": 9999998313,
+        "factorization": {
+          "3": 1,
+          "3333332771": 1
+        },
+        "sigma_star_factorint": "13333331088",
+        "ok": true
+      },
+      {
+        "m": 9999998157,
+        "factorization": {
+          "3": 1,
+          "3333332719": 1
+        },
+        "sigma_star_factorint": "13333330880",
+        "ok": true
+      },
+      {
+        "m": 9999998133,
+        "factorization": {
+          "3": 1,
+          "3333332711": 1
+        },
+        "sigma_star_factorint": "13333330848",
+        "ok": true
+      },
+      {
+        "m": 9999998097,
+        "factorization": {
+          "3": 1,
+          "3333332699": 1
+        },
+        "sigma_star_factorint": "13333330800",
+        "ok": true
+      },
+      {
+        "m": 9999998049,
+        "factorization": {
+          "3": 1,
+          "3333332683": 1
+        },
+        "sigma_star_factorint": "13333330736",
+        "ok": true
+      },
+      {
+        "m": 9999998013,
+        "factorization": {
+          "3": 1,
+          "3333332671": 1
+        },
+        "sigma_star_factorint": "13333330688",
+        "ok": true
+      },
+      {
+        "m": 9999998007,
+        "factorization": {
+          "3": 1,
+          "3333332669": 1
+        },
+        "sigma_star_factorint": "13333330680",
+        "ok": true
+      },
+      {
+        "m": 9999997923,
+        "factorization": {
+          "3": 1,
+          "3333332641": 1
+        },
+        "sigma_star_factorint": "13333330568",
+        "ok": true
+      },
+      {
+        "m": 9999997809,
+        "factorization": {
+          "3": 1,
+          "3333332603": 1
+        },
+        "sigma_star_factorint": "13333330416",
+        "ok": true
+      },
+      {
+        "m": 9999997743,
+        "factorization": {
+          "3": 1,
+          "3333332581": 1
+        },
+        "sigma_star_factorint": "13333330328",
+        "ok": true
+      },
+      {
+        "m": 9999997647,
+        "factorization": {
+          "3": 1,
+          "3333332549": 1
+        },
+        "sigma_star_factorint": "13333330200",
+        "ok": true
+      },
+      {
+        "m": 9999997611,
+        "factorization": {
+          "3": 1,
+          "3333332537": 1
+        },
+        "sigma_star_factorint": "13333330152",
+        "ok": true
+      },
+      {
+        "m": 9999997593,
+        "factorization": {
+          "3": 1,
+          "3333332531": 1
+        },
+        "sigma_star_factorint": "13333330128",
+        "ok": true
+      },
+      {
+        "m": 9999997503,
+        "factorization": {
+          "3": 1,
+          "3333332501": 1
+        },
+        "sigma_star_factorint": "13333330008",
+        "ok": true
+      },
+      {
+        "m": 9999997467,
+        "factorization": {
+          "3": 1,
+          "3333332489": 1
+        },
+        "sigma_star_factorint": "13333329960",
+        "ok": true
+      },
+      {
+        "m": 9999997401,
+        "factorization": {
+          "3": 1,
+          "3333332467": 1
+        },
+        "sigma_star_factorint": "13333329872",
+        "ok": true
+      },
+      {
+        "m": 9999997323,
+        "factorization": {
+          "3": 1,
+          "3333332441": 1
+        },
+        "sigma_star_factorint": "13333329768",
+        "ok": true
+      }
+    ]
+  }
+}
