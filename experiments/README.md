@@ -69,6 +69,12 @@ Result: for `M = 10^8` (52 s), `M = 4 * 10^8` (11 min) and `M = 10^9`
 `6, 60, 90, 87360`).  Wall's odd part is about `5.6 * 10^14`, outside the
 range.
 
+`m_sieve_segmented.py` is the memory-bounded version (segments of 32M odd
+numbers, residual-cofactor split so large primes cost no Python loop).  It
+agrees with `m_sieve.py` at `10^6` and `10^7`, and at `M = 4 * 10^9`
+(93 s of sieving, 12,600 exact sample checks) the candidates are again
+exactly `3, 15, 45, 1365`, each re-verified by `sigma*(n) = 2n`.
+
 ### Dyadic-abundance spot-check (`e6b_dyadic_claim.py`)
 
 Exhaustively checks the low-mass dyadic theorem for all `W <= 10^6`: every

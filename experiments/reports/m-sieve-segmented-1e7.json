@@ -1,0 +1,57 @@
+{
+  "experiment": "odd-part-sieve-segmented",
+  "m_max": 10000000,
+  "segment_odd_numbers": 1000000,
+  "segments": 5,
+  "sieve_seconds": 0.3,
+  "total_seconds": 3.8,
+  "sample_checks": 1000,
+  "candidates": [
+    {
+      "m": 3,
+      "a": 1,
+      "n": "6",
+      "deficiency": 2,
+      "verified": true
+    },
+    {
+      "m": 15,
+      "a": 2,
+      "n": "60",
+      "deficiency": 6,
+      "verified": true
+    },
+    {
+      "m": 45,
+      "a": 1,
+      "n": "90",
+      "deficiency": 30,
+      "verified": true
+    },
+    {
+      "m": 1365,
+      "a": 6,
+      "n": "87360",
+      "deficiency": 42,
+      "verified": true
+    }
+  ],
+  "all_verified": true,
+  "m_sieve_comparison": {
+    "reference": "m_sieve.py",
+    "reference_m": [
+      3,
+      15,
+      45,
+      1365
+    ],
+    "segmented_m": [
+      3,
+      15,
+      45,
+      1365
+    ],
+    "identical": true,
+    "seconds": 3.2
+  }
+}
