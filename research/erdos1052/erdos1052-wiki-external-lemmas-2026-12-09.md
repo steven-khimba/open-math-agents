@@ -208,3 +208,33 @@ $\sigma=1$), decl 546387 is large-prime only with $1+O(K/p^2)$ factors, and
 decl 1245547 concludes in terms of $\max P$, not $e^{CM}$.  Even formalized,
 that step assumes $\sum_{q\in S}1/q\le M$ and does not touch the uniform
 leaf.
+
+## Follow-up: Baker–Feldman adaptation test (subagent, 2026-12-09)
+
+Dependence: in `baker_feldman_core` every parameter except the chosen `u`
+is an explicit function of `(n, α, u)` with `α = 1 + Σ log p_i`; `u` is only
+known to satisfy `C_poly * u^(n+1) <= 2^u`, with no proved upper bound in
+terms of `(n,α)`.  For every admissible `u` the constructed
+`C_core >= α * C_poly^(2n+1)`, `log B_0 ≳ α^(2n+2)`, and the packaged `c` is
+an unquantified finite minimum over small coefficients.  So BH1 proves no
+upper bound on `C(S)` or `-log c(S)` in terms of `(n,α)`.
+
+Fixed-support use works.  In `erdos1052-width5-three-growing-repeated.md`
+the smooth-successor step has a genuinely fixed prime set
+`S = {2} ∪ primes(F_i)`; expanding `Λ*` over `S` gives coefficients
+`O_F(T^4)`, and BH1 yields `c_S B^(-C_S) <= |Λ*| < Δ/p`, hence
+`log p = O_{F,S}(1 + log T)` — the same qualitative conclusion as the cited
+Matveev step, with worse fixed constants.  A Lean interface scratch
+(`width5_fixed_support_interface`, `width5_fixed_support_log_bound`)
+compile-checked with only standard axioms; the expansion/nonvanishing/
+upper-bound inputs remain 1052-side hypotheses.
+
+Moving-prime use does not: if `S` contains a prime `p → ∞`, then
+`α ≳ log p`, and BH1's `∀S ∃C,c` gives no rate; the comparison needed is
+Matveev-shaped control of `C(S_p), -log c(S_p)` in terms of `(r, α)`.
+The missing quantitative lemma is a uniform prime-log bound of the form
+`|Σ b_i log q_i| ≥ exp(-A_r ∏(1+log q_i) · log(2B))` (or
+`C(S), -log c(S) ≤ A_r(1+α(S))^{κ_r}` with explicit `A_r, κ_r`), including a
+quantitative small-coefficient case.  BH1 as stated/constructed does not
+provide it, so it cannot replace the moving-base Matveev steps and does not
+narrow the uniform leaf.
