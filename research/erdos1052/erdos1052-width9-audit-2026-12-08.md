@@ -39,3 +39,8 @@ The width-nine notes reduce an unbounded-transfer sequence to five fixed
 rows and four growing rows and exclude several fixed-set shapes.  The
 unrestricted width-nine case remains open, so this audit checks evidence
 for partial exclusions only; it proves nothing new about the frontier.
+
+A survey on 2026-12-09 found no width-ten material at all: no note, replay
+script or README entry mentions residual width ten except one forward-looking
+sentence in the experiment plan.  Width ten is therefore not auditable yet;
+width nine is still the active frontier.
