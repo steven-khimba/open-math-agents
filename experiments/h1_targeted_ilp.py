@@ -12,9 +12,87 @@ import signal
 import sys
 import time
 
+from math import gcd
+
 from ortools.sat.python import cp_model
+from sympy import isprime, primerange
 
 import upn
+
+_SMALL = list(primerange(3, 10000))
+
+
+def _pollard_brent(n, max_r=1 << 21):
+    if n % 2 == 0:
+        return 2
+    y, c, m = 2, 1, 128
+    g, r, q = 1, 1, 1
+    while g == 1 and r <= max_r:
+        x = y
+        for _ in range(r):
+            y = (y * y + c) % n
+        k = 0
+        while k < r and g == 1:
+            ys = y
+            for _ in range(min(m, r - k)):
+                y = (y * y + c) % n
+                q = q * abs(x - y) % n
+            g = gcd(q, n)
+            k += m
+        r *= 2
+        if g == n:
+            g = 1
+            while g == 1:
+                ys = (ys * ys + c) % n
+                g = gcd(abs(x - ys), n)
+            if g == n:
+                return None
+    return g if 1 < g < n else None
+
+
+_GP_CACHE = {}
+
+
+def factor_fast(n):
+    """Exact factorisation via PARI/GP factor() (C Pollard/ECM), cached.
+    Raises _Timeout if gp fails or times out (instance marked incomplete)."""
+    if n == 1:
+        return {}
+    if n in _GP_CACHE:
+        return dict(_GP_CACHE[n])
+    import re
+    import subprocess
+
+    try:
+        r = subprocess.run(
+            ["gp", "-q", "-s", "1000000000"],
+            input=f"print(factor({n}))\nquit\n",
+            capture_output=True, text=True, timeout=120,
+        )
+    except Exception as exc:
+        raise _Timeout(f"gp factor failed for {len(str(n))}-digit number: {exc}")
+    out = {}
+    txt = r.stdout.strip()
+    if not txt:
+        raise _Timeout(f"gp factor empty output ({len(str(n))}-digit number)")
+    for row in txt.strip("[]").split(";"):
+        nums = re.findall(r"-?\d+", row)
+        if len(nums) == 2:
+            out[int(nums[0])] = int(nums[1])
+    # verify
+    prod = 1
+    for p, e in out.items():
+        prod *= p ** e
+    if prod != n:
+        raise _Timeout(f"gp factor verification failed for {len(str(n))}-digit number")
+    _GP_CACHE[n] = dict(out)
+    return out
+
+
+def dyadic_cost_fast(pe):
+    p, e = pe
+    v = p ** e + 1
+    return (v & -v).bit_length() - 1
 
 
 class _Timeout(Exception):
@@ -25,7 +103,7 @@ def _handler(signum, frame):
     raise _Timeout()
 
 
-def solve_one_timed(z, a, time_limit=30.0, factor_timeout=15.0):
+def solve_one_timed(z, a, time_limit=30.0, factor_timeout=180.0):
     """solve_one with a wall-clock cap on factorisation-heavy phases."""
     old = signal.signal(signal.SIGALRM, _handler)
     signal.setitimer(signal.ITIMER_REAL, factor_timeout)
@@ -39,11 +117,11 @@ def solve_one_timed(z, a, time_limit=30.0, factor_timeout=15.0):
 
 
 def closure_for(z, a):
-    start = {q for q in upn.factorization(2 ** a + 1) if q != 2} | {z}
+    start = {q for q in factor_fast(2 ** a + 1) if q != 2} | {z}
     closed = set(start)
     work = list(start)
     # successors of z^2+1 (exponent-2 component), others exponent 1
-    for r in upn.factorization(z * z + 1):
+    for r in factor_fast(z * z + 1):
         if r != 2 and r not in closed:
             closed.add(r)
             work.append(r)
@@ -53,7 +131,7 @@ def closure_for(z, a):
         if p in seen:
             continue
         seen.add(p)
-        for r in upn.factorization(p + 1):
+        for r in factor_fast(p + 1):
             if r != 2 and r not in closed:
                 closed.add(r)
                 work.append(r)
@@ -63,14 +141,14 @@ def closure_for(z, a):
 def solve_one(z, a, time_limit=30.0):
     closure = closure_for(z, a)
     columns = [(z, 2)] + [(p, 1) for p in closure if p != z]
-    seed_fac = {p: e for p, e in upn.factorization(2 ** a + 1).items() if p != 2}
+    seed_fac = {p: e for p, e in factor_fast(2 ** a + 1).items() if p != 2}
     model = cp_model.CpModel()
     x = {pe: model.NewBoolVar(f"x_{pe[0]}_{pe[1]}") for pe in columns}
     model.Add(x[(z, 2)] == 1)
     # valuation rows
     coeffs = {q: {} for q in closure}
     for (p, e) in columns:
-        for q, v in upn.factorization(p ** e + 1).items():
+        for q, v in factor_fast(p ** e + 1).items():
             if q == 2:
                 continue
             assert q in coeffs, f"closure missed {q} from {p}^{e}+1"
@@ -78,7 +156,7 @@ def solve_one(z, a, time_limit=30.0):
         coeffs[p][(p, e)] = coeffs[p].get((p, e), 0) - e
     for q in closure:
         model.Add(sum(c * x[pe] for pe, c in coeffs[q].items()) == -seed_fac.get(q, 0))
-    model.Add(sum(upn.dyadic_cost(pe) * x[pe] for pe in columns) == a + 1)
+    model.Add(sum(dyadic_cost_fast(pe) * x[pe] for pe in columns) == a + 1)
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit
     solver.parameters.num_search_workers = 8
