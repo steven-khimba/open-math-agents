@@ -1,5 +1,6 @@
-"""Exclude eight square exponents in the saturated odd indirect width-nine case."""
+"""Exclude ten square exponents in the saturated odd indirect width-nine case."""
 from math import prod
+from subprocess import check_output
 
 from sympy import Poly, cyclotomic_poly, gcd, isprime, resultant, symbols
 
@@ -16,11 +17,27 @@ FACTORS = {
          1021: 2, 3169: 2, 25219: 2, 110881: 2, 407700361: 2},
     23: {2: 88, 3: 2, 17: 2, 23: 22, 89: 4, 683: 2, 1153: 2,
          51503: 2, 174659: 2, 344543: 2, 1122529: 2, 1763952284788247137: 2},
+    29: {2: 56, 3: 2, 5: 12, 29: 30, 43: 2, 113: 2, 127: 2, 269: 2,
+         281: 2, 521: 2, 1201: 2, 1709: 2, 4019: 2, 12671: 2, 261241: 2,
+         335609: 2, 376853: 2, 426469: 2, 62428801: 2, 4900538189: 2,
+         2271302630250351009841229: 2},
+    31: {2: 180, 7: 2, 31: 32, 151: 2, 191: 2, 193: 2, 607: 4, 1951: 2,
+         4831: 2, 9601: 2, 17921: 2, 665857: 2, 859361: 2, 24345939120961: 2,
+         264955929387841: 2, 38896066133583459880130881: 2},
 }
 
 
+def prime(n):
+    if n < 2**64:
+        return isprime(n)
+    verdict = check_output(
+        ["gp", "-q", "-f"], input=f"print(isprime({n})); quit\n", text=True,
+    )
+    return verdict.strip() == "1"
+
+
 def mersenne_prime(n):
-    return n >= 3 and n & (n + 1) == 0 and isprime(n)
+    return n >= 3 and n & (n + 1) == 0 and prime(n)
 
 
 def main():
@@ -33,7 +50,7 @@ def main():
             q**v for q, v in factors.items()
         )
         for q in factors:
-            assert q < 2**64 and isprime(q)
+            assert prime(q)
             if q <= 3:
                 continue
             common = gcd(Poly(first, x, modulus=q), Poly(second, x, modulus=q))
@@ -42,7 +59,7 @@ def main():
                     continue
                 a, b = map(int, factor.all_coeffs())
                 p = -b * pow(a, -1, q) % q
-                if p < 3 or not isprime(p):
+                if p < 3 or not prime(p):
                     continue
                 baseline = (p + 1) // ((p + 1) & -(p + 1))
                 if mersenne_prime(baseline):
@@ -52,7 +69,7 @@ def main():
     # An even exponent must be a power of two by the singleton-order bound.
     # Its lowest layer q^2+1 already contains the forbidden recipient 29.
     assert not mersenne_prime(17) and 17**2 + 1 == 2 * 5 * 29
-    print("Saturated indirect least exponent r² excluded for r=3,5,7,11,13,17,19,23.")
+    print("Saturated indirect least exponent r² excluded for r=3,5,7,11,13,17,19,23,29,31.")
 
 
 if __name__ == "__main__":
