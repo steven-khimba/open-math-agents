@@ -105,7 +105,7 @@ def probe_finite(e, phase_rows, last_a, timeout, verbose=False):
         if phase in excluded_phases:
             counts["PHASE_EXCLUDED"] += 1
             continue
-        if a in EXPLICIT_ROOTS:
+        if a in EXPLICIT_ROOTS and a in FIRST_PASS_INCOMPLETE[e]:
             result = phase_witness(
                 e, None, EXPLICIT_ROOTS[a], timeout, seed_exponent=a
             )
@@ -121,6 +121,17 @@ def probe_finite(e, phase_rows, last_a, timeout, verbose=False):
     print(f"e={e} finite counts {dict(counts)}")
     print(f"e={e} unresolved {unresolved}")
     return counts, unresolved
+
+
+def retry_unresolved(e, unresolved, timeout):
+    final = []
+    for a, _old_status, _old_witness in unresolved:
+        status, witness = chase(3, e, a, timeout)
+        print(f"e={e} retry a={a} {status} {witness}", flush=True)
+        if status != "EXCLUDED":
+            final.append((a, status, witness))
+    assert not final, (e, final)
+    print(f"e={e} final unresolved {final}")
 
 
 def main():
@@ -169,7 +180,10 @@ def main():
         } == EXPECTED_OPEN_PHASES[e]
         print(f"e={e} phase counts {dict(summary)}")
         if not args.phases_only:
-            probe_finite(e, phase_rows, args.last_a, args.timeout, args.verbose)
+            _counts, unresolved = probe_finite(
+                e, phase_rows, args.last_a, args.timeout, args.verbose
+            )
+            retry_unresolved(e, unresolved, args.retry_timeout)
 
 
 if __name__ == "__main__":
