@@ -8,20 +8,15 @@
 > `erdos1052-width9-baseline-8191-excluded-2026-12-09.md` for the exact
 > baseline-recipient table and for the new exclusion of `x = 8191`.
 
-## Fork box extended to total dyadic cost 180
+## Rectangular fork box extended to per-coordinate bound 60
 
-The fork search of `erdos1052-width9-fork-cost-box-2026-12-09.md` is now run
-over `c, d, d' <= 60` instead of `45`, using `sympy.perfect_power` for the
-prime-power test.
-
-* candidate values of `N = q^f`: **49,620** (against 34,650 before);
-* valid forks: **none**;
-* coverage: `q^f <= 2^{180} * 27`, i.e. total dyadic cost
-  `C_2 = c + d + d' <= 180`.
-
-So no fork exists up to dyadic cost 180 for the three rows `q^f, s, t`.
-The sub-case is still not closed: the remaining gap is a *bound* on `C_2`,
-not a larger search.
+The search of `erdos1052-width9-fork-cost-box-2026-12-09.md` was run
+over `c,d,d' ≤ 60` instead of 45, using `sympy.perfect_power`. It
+reported 49,620 candidates and no valid fork in that rectangle.
+The bound `C₂ ≤ 180` holds for all tuples tested, but the rectangle
+omits some tuples with total cost at most 180. The
+[later simplex replay](erdos1052-width9-fork-box-270-2026-12-10.md)
+covers the complete total-cost domain through 270.
 
 ## Three-singleton graph: verification and narrowing
 

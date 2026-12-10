@@ -26,24 +26,12 @@ candidate values of `N` and no valid fork.**  The three spurious hits before
 the distinctness filters were `s = 3` (colliding with the anchor base) and
 `q = 7` (colliding with the anchor partner).
 
-## What the box covers
+## Domain of the box
 
-`N = q^f <= 2^{c+d+d'} 3^{delta} <= 2^{135} * 27`, so the search covers all
-`q^f` up to about `10^42`, and equivalently all forks whose three rows have
-total dyadic cost `C_2 = c + d + d' <= 135`.  Since `a + 1` is at least the
-total cost of the five fixed rows, this is effectively a complete check of
-the fork for binary exponents up to roughly `a ~ 135`.
+For each tested tuple, `q^f ≤ 2^{135}·27` and `C₂ ≤ 135`. The search
+imposed `c,d,d' ≤ 45` separately. Those inequalities omit some tuples
+with total cost at most 135. The [later simplex replay](erdos1052-width9-fork-box-270-2026-12-10.md)
+covers the complete total-cost domain through 270.
 
-This is much larger than the earlier box (`q <= 199`, `f <= 19`), because the
-cost parameters are the natural coordinates: `s` and `t` are forced to be
-`2^d 3^v - 1`, a very restricted family, and `q^f` is then determined.
-
-## Honest scope
-
-The box is `c, d, d' <= 45`, not all costs.  The remaining task for the fork
-is to bound `C_2 = c + d + d'` (equivalently the dyadic budget of the three
-rows), which is the obstruction identified in
-`erdos1052-width9-fork-matveev-obstruction-2026-12-09.md`: Matveev on the
-three-logarithm form is vacuous in the unbounded height `log q`.  The
-present search shows that no fork exists up to `C_2 = 135`; closing the
-sub-case needs `C_2` bounded, not merely searched.
+The analytic task remains to bound `C₂ = c+d+d'`, or to exclude the
+unbounded fork directly.
