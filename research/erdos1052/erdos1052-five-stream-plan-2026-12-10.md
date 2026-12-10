@@ -59,6 +59,7 @@ Distinguish rectangular bounds from total-cost bounds. Replay both domains throu
 - 2026-12-10 15:31 UTC — The [tight-anchor congruences](erdos1052-width9-cube-tight-fork-2026-12-10.md) now exclude exponents three and five at arbitrary cost. When both daughters are outside the baseline, the exponent is 1 modulo 8.
 - 2026-12-10 15:45 UTC — The [all-cost fork argument](erdos1052-width9-fork-two-sided-log-bound-2026-12-10.md) excludes the nonreturning fork above both anchors. Its final lift covered 88,184 states with no survivors. The least-origin-reaches-other case and other repeat counts remain open.
 - 2026-12-10 16:07 UTC — The [even-origin argument](erdos1052-width9-even-origin-saturation-2026-12-10.md) excludes three primitive layers when the least repeat reaches the other indirectly. The [odd-origin restrictions](erdos1052-width9-odd-origin-saturation-2026-12-10.md) constrain the corresponding saturated odd case.
+- 2026-12-10 16:11 UTC — Exact [resultant and finite-field replays](erdos1052-width9-indirect-odd-square-resultants-2026-12-10.md) excluded the saturated indirect odd branch with non-Mersenne least base and exponent r² for all odd primes r through 23. The two polynomial conditions reduce each r with a completely factored resultant to a finite set of actual base pairs.
 
 ## 5. Uniform bound through boundary width and depth
 
