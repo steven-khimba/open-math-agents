@@ -20,6 +20,7 @@ Check Hargrave v6 and its dependency closure, rebuild using the pinned toolchain
 - 2026-12-10 15:15 UTC — A separate exact-integer verifier replayed all 265,010 nodes of the archived 5² certificate successfully. This strengthens the computational evidence but is not a Lean kernel or OMA checker verdict.
 - 2026-12-10 15:17 UTC — An independent Python check replayed all five shipped Lean certificate trees, including all 265,010 5² nodes. The square and cube bridges passed in Lean. Upstream kernel packaging remains open. See the [bridge and evidence](erdos1052-h1-hargrave-bridge-2026-12-10.md).
 - 2026-12-10 15:20 UTC — The [low-memory prototype](../../experiments/row6_check_composition_prototype.md) kernel-checked the first archived cut by composing two abstract child proofs. Generating all reached cut-state proofs is still open.
+- 2026-12-10 15:31 UTC — [Generated Row6 shard](erdos1052-row6-compositional-generator-2026-12-10.md) kernel-checked 1,000 actual reached nodes, only propext, in 18 seconds and below 1 GB RSS. Full root assembly and an artefact lifecycle are still needed.
 
 ## 2. Low H2 exponents
 
@@ -29,6 +30,8 @@ Check the archive's hypothesis-free cube theorem against the upstream predicate,
 - 2026-12-10 14:57 UTC — Started the low-exponent evidence review and replay.
 - 2026-12-10 15:03 UTC — Replayed 285 P4 and 1,018 P5–P8 certificate lines. The [low-exponent ledger](erdos1052-h2-low-exponents-2026-12-10.md) records verification grades and the 3¹¹ and 3¹³ cases.
 - 2026-12-10 15:20 UTC — [Exact seed probes](erdos1052-h2-3e11-3e13-probe-2026-12-10.md) excluded every a=1–256 for both 3¹¹ and 3¹³. Their unrestricted cases remain open. The cube shape bridge passes locally.
+- 2026-12-10 15:45 UTC — For 3¹³ in phase `v₂(a)=3`, the [divisor ladder](erdos1052-h2-3e13-phase3-divisor-ladder-2026-12-10.md) excluded all 51 prime-divisor progressions through 239. The least untreated prime index is 241.
+- 2026-12-10 15:47 UTC — [Local Lean cube exclusion](erdos1052-h2-cube-local-kernel-replay-2026-12-10.md) passed after rebuilding 33 archive dependencies. The exact exponent-three subset of H2 is impossible. Upstream packaging remains open.
 
 ## 3. H2 factorisation and certificates
 
@@ -39,6 +42,8 @@ Account for the 134 original pairs, retaining the existing 119 exclusions and 15
 - 2026-12-10 15:03 UTC — The independent 3¹⁹ seed experiment verified 42 excluded classes of v₂(a), with a separate run to close the finite window through a=256.
 - 2026-12-10 15:08 UTC — [Seed replay](erdos1052-h2-3e19-seed-collisions-2026-12-10.md) passed for all a=1–256, using 155 complete chases, 96 Fermat-phase exclusions and five explicit witnesses. Those witnesses also apply to odd multiples. Ledger certification continues.
 - 2026-12-10 15:20 UTC — The [certified ledger](erdos1052-h2-gp-resolve-and-large-e-2026-12-10.md) covers all 134 original pairs, with 119 proved exclusions and 15 replayable incomplete dispositions. Independently proved primality for all 2,467 distinct recorded factors and passed the resume and tampering regressions.
+- 2026-12-10 15:31 UTC — Extended the [3¹⁹ Fermat screen](erdos1052-h2-3e19-fermat-catalogue-2026-12-10.md) from 42 to 102 entire valuation classes. Replayed all 99 partial successor collision certificates from the catalogue scan.
+- 2026-12-10 15:45 UTC — [Partial successor certificates](erdos1052-h2-hard-partial-factor-certificates-2026-12-10.md) excluded 14 of the original 15 timeouts. Only (1201,32) remains from that batch. The remaining composite successor cofactor resisted a 600-second PARI attempt.
 
 ## 4. Width-nine fork and coverage
 
@@ -48,6 +53,8 @@ Distinguish rectangular bounds from total-cost bounds. Replay both domains throu
 - 2026-12-10 14:57 UTC — Implemented the separate total-cost mode and launched both replays.
 - 2026-12-10 14:58 UTC — Both replays passed. The rectangle has 113,130 candidates and the full cost simplex has 361,694. Neither produced a fork. The handover and [replay note](erdos1052-width9-fork-box-270-2026-12-10.md) now give the actual domains and scope of the dyadic bound.
 - 2026-12-10 15:12 UTC — Fixed the exact rational comparison proving C_S ≥ 47 under its stated hypotheses, corrected the logarithmic inequality, and added congruence restrictions for a tight one-baseline fork.
+- 2026-12-10 15:31 UTC — The [tight-anchor congruences](erdos1052-width9-cube-tight-fork-2026-12-10.md) now exclude exponents three and five at arbitrary cost. When both daughters are outside the baseline, the exponent is 1 modulo 8.
+- 2026-12-10 15:45 UTC — The [all-cost fork argument](erdos1052-width9-fork-two-sided-log-bound-2026-12-10.md) excludes the nonreturning fork above both anchors. Its final lift covered 88,184 states with no survivors. The least-origin-reaches-other case and other repeat counts remain open.
 
 ## 5. Uniform bound through boundary width and depth
 
@@ -57,6 +64,7 @@ Start from the checked boundary-depth composition. Expose the width dependence i
 - 2026-12-10 14:57 UTC — Started structural work on fixed receiving capacity and width-independent deletion.
 - 2026-12-10 15:03 UTC — The [structural audit](erdos1052-uniform-bound-gap-audit-2026-12-10.md) replayed 46,233 small labelled forests and a depth-ten seed-compatible closed prime chain. Remaining cases are unbounded boundary width or bounded boundary width with two growing arms.
 - 2026-12-10 15:12 UTC — A [shared-seed two-arm replay](erdos1052-two-arm-common-three-seed-obstruction-2026-12-10.md) forces two extra repeated primes throughout a ≡ 63 (mod 126), excluding this geometry when at most two odd primes repeat.
+- 2026-12-10 15:31 UTC — The [phase-forced repeat theorem](erdos1052-phase-forced-even-repeats-2026-12-10.md) generalises the complementary-root argument to arbitrary supplied simple columns and branching shapes.
 
 ## Completion gates
 

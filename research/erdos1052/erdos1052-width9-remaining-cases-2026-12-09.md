@@ -43,7 +43,7 @@ So the one-repeat width-nine case is excluded.
 | fixed repeated rows | current state |
 |---|---|
 | 1 | excluded (above) |
-| 2 | reduced: when the least repeated origin cannot reach the other, the least origin lies in `(9,5)` or `(27,7)` with spare exponent one or three at 3 (`width9-anchor-odd-repeats.md`); the odd larger origin above a two-row anchor and the case where the least origin reaches the other are open (`width9-two-three-repeats.md`) |
+| 2 | The least-origin-does-not-reach-other branch is exhausted by the existing closure reductions and the [all-cost nonreturning fork exclusion](erdos1052-width9-fork-two-sided-log-bound-2026-12-10.md). The case where the least origin reaches the other remains open. |
 | 3 | reduced: the all-high three-singleton graph has its singleton Mersenne bases constrained (`width9-three-singleton-arithmetic.md`) |
 | 4 | reduced: with four repeats and one simple row there is no three-row terminal component (`width9-many-repeats.md`) |
 | 5 | reduced: with five fixed repeats the supply graph is strongly connected (`width9-many-repeats.md`) |
@@ -63,17 +63,13 @@ contains such a component, and its supply into any prime `P` dividing
 is the same structure that constrains the `R49.H3` leaves, so the width-nine
 work and strategy A share a tool.
 
-## First sub-case to attack
+## Two-repeat frontier
 
-The two-repeat case where the least repeated origin **cannot reach** the
-other is already reduced to the anchor `(9,5)` or `(27,7)` with spare
-exponent one or three at 3, and the two follow-up notes treat the odd chain
-and the returning fork.  The remaining sub-case there is the one named in
-`width9-two-three-repeats.md`: the **odd larger repeated origin above a
-two-row anchor**.  With the high-row consequence above, that origin has odd
-exponent and base `3 mod 4`, so the LTE bound applies to its supply, and the
-anchor's fixed equations pin its base to a short list.  That is the next
-concrete computation.
+The existing reductions for the case where the least origin cannot reach
+the other leave the odd nonreturning fork above the `(9,5)` or `(27,7)`
+anchor. The [all-cost exclusion](erdos1052-width9-fork-two-sided-log-bound-2026-12-10.md)
+now closes that fork. The remaining two-repeat case is the one in which
+the least origin reaches the other.
 
 ## Status
 
