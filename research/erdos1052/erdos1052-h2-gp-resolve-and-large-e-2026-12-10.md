@@ -127,3 +127,9 @@ proved initial factorisations and partial successor factorisations to obtain
 over-cap demand certificates for 14 of the 15 GP timeouts in `19 ≤ e ≤ 36`.
 Thus that range now has one cascade survivor `(3,19)` and one incomplete pair
 `(1201,32)`. The GP ledger is retained unchanged as the record of that method.
+
+The same method in
+`erdos1052-h2-hard-partial-factor-certificates-37-54-2026-12-10.md` excludes
+40 of the 41 GP timeouts in `37 ≤ e ≤ 54`. That range now has no cascade
+survivors and one incomplete pair, `(1201,47)`. Exponents `e ≥ 55` remain
+unchecked.

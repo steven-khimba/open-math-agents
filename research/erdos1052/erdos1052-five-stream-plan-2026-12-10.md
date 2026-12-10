@@ -21,6 +21,7 @@ Check Hargrave v6 and its dependency closure, rebuild using the pinned toolchain
 - 2026-12-10 15:17 UTC — An independent Python check replayed all five shipped Lean certificate trees, including all 265,010 5² nodes. The square and cube bridges passed in Lean. Upstream kernel packaging remains open. See the [bridge and evidence](erdos1052-h1-hargrave-bridge-2026-12-10.md).
 - 2026-12-10 15:20 UTC — The [low-memory prototype](../../experiments/row6_check_composition_prototype.md) kernel-checked the first archived cut by composing two abstract child proofs. Generating all reached cut-state proofs is still open.
 - 2026-12-10 15:31 UTC — [Generated Row6 shard](erdos1052-row6-compositional-generator-2026-12-10.md) kernel-checked 1,000 actual reached nodes, only propext, in 18 seconds and below 1 GB RSS. Full root assembly and an artefact lifecycle are still needed.
+- 2026-12-10 16:07 UTC — The 10,000-node module passed in 520 seconds at 3.20 GB peak RSS. The full retry moved to 2,000-node modules. The first of 133 passed in 26 seconds at 1.01 GB RSS; the second was live at the last check.
 
 ## 2. Low H2 exponents
 
@@ -32,6 +33,7 @@ Check the archive's hypothesis-free cube theorem against the upstream predicate,
 - 2026-12-10 15:20 UTC — [Exact seed probes](erdos1052-h2-3e11-3e13-probe-2026-12-10.md) excluded every a=1–256 for both 3¹¹ and 3¹³. Their unrestricted cases remain open. The cube shape bridge passes locally.
 - 2026-12-10 15:45 UTC — For 3¹³ in phase `v₂(a)=3`, the [divisor ladder](erdos1052-h2-3e13-phase3-divisor-ladder-2026-12-10.md) excluded all 51 prime-divisor progressions through 239. The least untreated prime index is 241.
 - 2026-12-10 15:47 UTC — [Local Lean cube exclusion](erdos1052-h2-cube-local-kernel-replay-2026-12-10.md) passed after rebuilding 33 archive dependencies. The exact exponent-three subset of H2 is impossible. Upstream packaging remains open.
+- 2026-12-10 16:07 UTC — The [3¹³ ladder](erdos1052-h2-3e13-phase3-large-factor-ladder-2026-12-10.md) excluded 28 more infinite progressions and proved the 241 auxiliary cofactor composite. The [3¹¹ LTE lemma](erdos1052-h2-3e11-uniform-fermat-lte-2026-12-10.md) restricts every dyadic phase and independently excludes odd exponents divisible by 3⁸. Both replays passed.
 
 ## 3. H2 factorisation and certificates
 
@@ -44,6 +46,7 @@ Account for the 134 original pairs, retaining the existing 119 exclusions and 15
 - 2026-12-10 15:20 UTC — The [certified ledger](erdos1052-h2-gp-resolve-and-large-e-2026-12-10.md) covers all 134 original pairs, with 119 proved exclusions and 15 replayable incomplete dispositions. Independently proved primality for all 2,467 distinct recorded factors and passed the resume and tampering regressions.
 - 2026-12-10 15:31 UTC — Extended the [3¹⁹ Fermat screen](erdos1052-h2-3e19-fermat-catalogue-2026-12-10.md) from 42 to 102 entire valuation classes. Replayed all 99 partial successor collision certificates from the catalogue scan.
 - 2026-12-10 15:45 UTC — [Partial successor certificates](erdos1052-h2-hard-partial-factor-certificates-2026-12-10.md) excluded 14 of the original 15 timeouts. Only (1201,32) remains from that batch. The remaining composite successor cofactor resisted a 600-second PARI attempt.
+- 2026-12-10 16:07 UTC — The [later hard-pair ledger](erdos1052-h2-hard-partial-factor-certificates-37-54-2026-12-10.md) replayed 40 exclusions, leaving (1201,47) in its batch. For 3¹⁹, [75 divisor certificates](erdos1052-h2-3e19-divisor-progressions-2026-12-10.md) passed, and the [all-phase abundance argument](erdos1052-h2-3e19-forced-terminal-2026-12-10.md) forces simple terminal 17 in every candidate.
 
 ## 4. Width-nine fork and coverage
 
@@ -55,6 +58,7 @@ Distinguish rectangular bounds from total-cost bounds. Replay both domains throu
 - 2026-12-10 15:12 UTC — Fixed the exact rational comparison proving C_S ≥ 47 under its stated hypotheses, corrected the logarithmic inequality, and added congruence restrictions for a tight one-baseline fork.
 - 2026-12-10 15:31 UTC — The [tight-anchor congruences](erdos1052-width9-cube-tight-fork-2026-12-10.md) now exclude exponents three and five at arbitrary cost. When both daughters are outside the baseline, the exponent is 1 modulo 8.
 - 2026-12-10 15:45 UTC — The [all-cost fork argument](erdos1052-width9-fork-two-sided-log-bound-2026-12-10.md) excludes the nonreturning fork above both anchors. Its final lift covered 88,184 states with no survivors. The least-origin-reaches-other case and other repeat counts remain open.
+- 2026-12-10 16:07 UTC — The [even-origin argument](erdos1052-width9-even-origin-saturation-2026-12-10.md) excludes three primitive layers when the least repeat reaches the other indirectly. The [odd-origin restrictions](erdos1052-width9-odd-origin-saturation-2026-12-10.md) constrain the corresponding saturated odd case.
 
 ## 5. Uniform bound through boundary width and depth
 
@@ -65,6 +69,15 @@ Start from the checked boundary-depth composition. Expose the width dependence i
 - 2026-12-10 15:03 UTC — The [structural audit](erdos1052-uniform-bound-gap-audit-2026-12-10.md) replayed 46,233 small labelled forests and a depth-ten seed-compatible closed prime chain. Remaining cases are unbounded boundary width or bounded boundary width with two growing arms.
 - 2026-12-10 15:12 UTC — A [shared-seed two-arm replay](erdos1052-two-arm-common-three-seed-obstruction-2026-12-10.md) forces two extra repeated primes throughout a ≡ 63 (mod 126), excluding this geometry when at most two odd primes repeat.
 - 2026-12-10 15:31 UTC — The [phase-forced repeat theorem](erdos1052-phase-forced-even-repeats-2026-12-10.md) generalises the complementary-root argument to arbitrary supplied simple columns and branching shapes.
+- 2026-12-10 16:07 UTC — The [cycle input bound](erdos1052-physical-cycle-input-inequality-2026-12-10.md) proves that a terminal unary cycle of length L requires exterior input at least (3/2)^L. A separate agent is investigating order intersections and conservation for two unbounded arms.
+
+## Distance to a solution
+
+2026-12-10 16:02 UTC. H1 is closest to a local end-to-end Lean result. The bridge checks and the exact-integer replay covered all 265,010 archived 5² nodes. The first 10,000-node Lean module hit the recursion limit and passed on retry. The full build now uses smaller modules. The full root and exact upstream checker verdict remain pending.
+
+H2 has five outstanding pairs through exponent 54 after incorporating the archive's low-exponent results. They are `(3,11)`, `(3,13)`, `(3,19)`, `(1201,32)` and `(1201,47)`. The first three still require all-binary-exponent arguments. The last two have unresolved composite cofactors in their demand cascades. The [later certificate ledger](erdos1052-h2-hard-partial-factor-certificates-37-54-2026-12-10.md) records 40 of 41 timeout exclusions. The exact acceptance of the low-exponent archive results remains a separate obligation, with a local kernel replay for the cube case. Exponents 55 and higher still need coverage.
+
+At width nine the nonreturning fork is excluded at both anchors for all costs. The two-repeat case in which the least repeated origin reaches the other and the cases with three to five repeats remain open. The [uniform-bound audit](erdos1052-uniform-bound-gap-audit-2026-12-10.md) isolates the general obstacle for the structural route. It needs to handle unbounded boundary size and the bounded-boundary case with two arbitrarily long simple arms. These are open proof obligations; a finite case count gives no estimate of the time remaining.
 
 ## Completion gates
 

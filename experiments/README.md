@@ -42,6 +42,7 @@ primality, and every candidate unitary perfect number is re-verified with
 | `h2_large_e.py` | H2 cascade for e>=19: cyclotomic partial factorisation + partial-K test |
 | `h2_gp_cascade.py` | resumable H2 cascade runs with exact factor-chain certificates and an independent PARI primality verifier |
 | `h2_hard_partial.py` | locally verified partial-factor collision certificates for the 15 hard H2 pairs |
+| `h2_hard_partial_37_54.py` | offline-verifiable partial-factor certificates for the 41 hard pairs in e=37..54 |
 | `h1_targeted_ilp.py` | H1 survivors: exact ILP per (z,a), no box/width cap (a<=160 complete) |
 | `tests/test_upn.py` | unit tests for the arithmetic core |
 
@@ -171,6 +172,7 @@ python3 h2_gp_cascade.py validate-partial reports/h2_partial_37_54.json 37 54
 python3 h2_gp_cascade.py validate-resolve-pari reports/h2_resolve_19_36_certified.json 300
 python3 h2_gp_cascade.py validate-resolve-pari reports/h2_resolve_37_54_certified.json 300
 python3 h2_hard_partial.py verify reports/h2_hard_partial_certificates.json
+python3 h2_hard_partial_37_54.py verify reports/h2_hard_partial_37_54_certificates.json
 
 # Lean (from the lake project that owns the pinned toolchain)
 cd ../../open-math-agents/.oma/formal-conjectures

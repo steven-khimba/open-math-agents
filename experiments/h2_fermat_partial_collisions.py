@@ -40,7 +40,7 @@ def partial(value, timeout):
     )
 
 
-def witness(e, phase, seeds, timeout):
+def witness(e, phase, seeds, timeout, *, odd_divisor=1):
     demand = Counter(seeds)
     pending = deque([3, *seeds])
     seen = set(pending)
@@ -55,7 +55,7 @@ def witness(e, phase, seeds, timeout):
             demand[p] += k
             if demand[p] > (e if p == 3 else 1):
                 return {"e": e, "phase": phase, "seeds": seeds,
-                        "edges": edges, "collision": p}
+                        "odd_divisor": odd_divisor, "edges": edges, "collision": p}
             if p not in seen:
                 seen.add(p)
                 pending.append(p)
@@ -64,11 +64,13 @@ def witness(e, phase, seeds, timeout):
 
 def verify(record):
     e, t = record["e"], record["phase"]
+    odd_divisor = record.get("odd_divisor", 1)
     seeds = record["seeds"]
     assert e >= 2 and t >= 0 and seeds and len(seeds) == len(set(seeds))
+    assert odd_divisor > 0 and odd_divisor % 2 == 1
     for p in seeds:
         assert p > 3 and factors(p, 30) == {p: 1}
-        assert pow(2, 1 << t, p) == p - 1
+        assert pow(2, odd_divisor << t, p) == p - 1
     demand = Counter(seeds)
     seen = set()
     for source, target, weight in record["edges"]:
@@ -94,7 +96,8 @@ def main():
     args = parser.parse_args()
     if args.scan is None:
         records = json.loads(args.ledger.read_text())
-        assert len({(row["e"], row["phase"]) for row in records}) == len(records)
+        assert len({(row["e"], row["phase"], row.get("odd_divisor", 1))
+                    for row in records}) == len(records)
         for record in records:
             verify(record)
         print(f"Verified {len(records)} index certificates")
