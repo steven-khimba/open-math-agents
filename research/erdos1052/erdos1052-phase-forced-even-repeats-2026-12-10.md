@@ -43,10 +43,23 @@ two seeds divides
 and therefore divides (2).  Thus two representatives already give exact
 arbitrary-modulus coverage.  No finite factorisation cutoff is involved.
 
-Both inputs to (2) have their standard cyclotomic factorisations.  Computing
-their integer gcd automatically handles exceptional overlaps between
-cyclotomic values.  Keeping `G` unfactored is still an exact coverage
-certificate; factoring it identifies individual forced bases.
+In fact, (2) gives the full common divisor with multiplicities. Put
+`g = gcd(A,L)`. If `L/g` is odd, raising `2^A = −1 mod G` to
+that power and comparing with `(2^L)^(A/g) = 1 mod G` shows
+that `G` divides 2, hence `G=1`. If `L/g` is even, `A/g`
+is odd and `2^g+1` divides both inputs. Conversely choose Bézout
+coefficients `u,v` with `uA+vL=g`. The coefficient `u` is odd,
+so `2^g = (2^A)^u (2^L)^v = −1 mod G`. Thus `G=2^g+1`.
+
+For a compatible collection of root conditions, each half-order is
+`b_i` and `a/b_i` must be odd. All half-orders have the same
+two-adic valuation. Their least common multiple `h) has that
+valuation too, so the common phase is `a ≡ h mod 2h` and the
+persistent seed divisor is simply `2^h+1`. Every prime power
+in this divisor is mandatory. In particular any prime supplied twice
+by the persistent seed already forces a repeat, even if it is outside
+`F_X`. For a prime in `F_X`, its exponent is at least the least even
+integer at or above its mandatory seed valuation.
 
 ## Collision-to-even-repeat lemma
 

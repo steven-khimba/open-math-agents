@@ -119,3 +119,11 @@ survivors at any `e` in `37..54`**; fully excluded exponents
 
 Neither H2 leaf is proved: `(3,19)`, the eleven `e≤18` pairs, and the
 56 timeout-incomplete pairs above all remain open, plus `e ≥ 55`.
+
+## Independent follow-up on the 15 hard pairs
+
+`erdos1052-h2-hard-partial-factor-certificates-2026-12-10.md` uses locally
+proved initial factorisations and partial successor factorisations to obtain
+over-cap demand certificates for 14 of the 15 GP timeouts in `19 ≤ e ≤ 36`.
+Thus that range now has one cascade survivor `(3,19)` and one incomplete pair
+`(1201,32)`. The GP ledger is retained unchanged as the record of that method.

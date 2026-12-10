@@ -24,7 +24,8 @@ def common_phase(roots: list[int]) -> tuple[int, int]:
 
 
 def persistent_seed_gcd(residue: int, modulus: int) -> int:
-    return gcd(2**residue + 1, 2**modulus - 1)
+    common = gcd(residue, modulus)
+    return 2**common + 1 if modulus // common % 2 == 0 else 1
 
 
 def verify_gcd_identity() -> None:
@@ -32,6 +33,7 @@ def verify_gcd_identity() -> None:
     for residue in range(1, 21):
         for modulus in range(1, 21):
             expected = persistent_seed_gcd(residue, modulus)
+            assert expected == gcd(2**residue + 1, 2**modulus - 1)
             observed = reduce(
                 gcd,
                 (2 ** (residue + k * modulus) + 1 for k in range(6)),

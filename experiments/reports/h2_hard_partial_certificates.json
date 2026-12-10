@@ -1,0 +1,1622 @@
+[
+ {
+  "certificate_version": 1,
+  "z": 853,
+  "e": 29,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000008687371,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "7": 1,
+   "61": 1,
+   "2183737621839072629078607882915263443": 1,
+   "5331673875479069428899340482079386545234059747": 1
+  },
+  "steps": [
+   {
+    "payer": "7",
+    "n": "8",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 3,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "61",
+    "n": "62",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "31",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "2183737621839072629078607882915263443",
+    "n": "2183737621839072629078607882915263444",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 2,
+      "is_prime": true
+     },
+     {
+      "factor": "59",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "103",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "1301",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "69051629562526636738546578293",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "5331673875479069428899340482079386545234059747",
+    "n": "5331673875479069428899340482079386545234059748",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 2,
+      "is_prime": true
+     },
+     {
+      "factor": "17",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "10733",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "15217",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "122231",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3927562722507784108249286603371",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "31",
+    "n": "32",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 5,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "59",
+    "n": "60",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 2,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "5",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "103",
+    "n": "104",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 3,
+      "is_prime": true
+     },
+     {
+      "factor": "13",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "1301",
+    "n": "1302",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "7",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "31",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "3": 2,
+   "7": 2,
+   "31": 2
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 661,
+  "e": 31,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000008496028,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "331": 1,
+   "168573661": 1,
+   "9747028646459676873941730379271": 1,
+   "2453156716825937057443522883005081608372411671": 1
+  },
+  "steps": [
+   {
+    "payer": "331",
+    "n": "332",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 2,
+      "is_prime": true
+     },
+     {
+      "factor": "83",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "168573661",
+    "n": "168573662",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "19",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "313",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "14173",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "9747028646459676873941730379271",
+    "n": "9747028646459676873941730379272",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 3,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 2,
+      "is_prime": true
+     },
+     {
+      "factor": "23",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "1823",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3228681768406008064539569",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "3": 2
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 1063,
+  "e": 31,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000010110281,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 3,
+   "7": 1,
+   "19": 1,
+   "4574468892151": 1,
+   "2709655235891959755376275848683339591": 1,
+   "503888975856092721672988917530158746536887": 1
+  },
+  "steps": [
+   {
+    "payer": "7",
+    "n": "8",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 3,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "19",
+    "n": "20",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 2,
+      "is_prime": true
+     },
+     {
+      "factor": "5",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "4574468892151",
+    "n": "4574468892152",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 3,
+      "is_prime": true
+     },
+     {
+      "factor": "157",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "8039",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "453053",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "2709655235891959755376275848683339591",
+    "n": "2709655235891959755376275848683339592",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 3,
+      "is_prime": true
+     },
+     {
+      "factor": "67",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "211",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "23958895415328214573249945609777",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   },
+   {
+    "payer": "503888975856092721672988917530158746536887",
+    "n": "503888975856092721672988917530158746536888",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 3,
+      "is_prime": true
+     },
+     {
+      "factor": "7",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "283",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "31795114579511151039436453655360849731",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "7": 2
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 227,
+  "e": 32,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000008154304,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "2378592268927925376374861607937": 1,
+   "519370683294817595326187835153905204656940353": 1
+  },
+  "steps": [
+   {
+    "payer": "2378592268927925376374861607937",
+    "n": "2378592268927925376374861607938",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "11",
+      "exponent": 2,
+      "is_prime": true
+     },
+     {
+      "factor": "13",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "61",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "38713",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "2337299",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "136981005205379",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "11": 2
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 337,
+  "e": 32,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000008292780,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "252179709722456219014554277905780097": 1,
+   "1518506627515005352840292960397533187776429953": 1
+  },
+  "steps": [
+   {
+    "payer": "252179709722456219014554277905780097",
+    "n": "252179709722456219014554277905780098",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "7",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "2699999",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "6671423363026013263987829993",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   },
+   {
+    "payer": "1518506627515005352840292960397533187776429953",
+    "n": "1518506627515005352840292960397533187776429954",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "7",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "1036751",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "104619874114627975338360826989972463961",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "7": 2
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 379,
+  "e": 32,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000008348319,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "389303617": 1,
+   "16670116644235121370025329527233": 1,
+   "2530449332985997994921433977259731994605761": 1
+  },
+  "steps": [
+   {
+    "payer": "389303617",
+    "n": "389303618",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "11",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "2341",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "7559",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "16670116644235121370025329527233",
+    "n": "16670116644235121370025329527234",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "31541",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "629401",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "419861212882620584837",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "2530449332985997994921433977259731994605761",
+    "n": "2530449332985997994921433977259731994605762",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "277",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "4567598073981945839208364579891212986653",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "11",
+    "n": "12",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 2,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "2341",
+    "n": "2342",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "1171",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "7559",
+    "n": "7560",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 3,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 3,
+      "is_prime": true
+     },
+     {
+      "factor": "5",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "7",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "3": 4
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 509,
+  "e": 32,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000007593041,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "7957037377": 1,
+   "1334528726781276518093057272001": 1,
+   "19402590341583623872759271222606307712855565633": 1
+  },
+  "steps": [
+   {
+    "payer": "7957037377",
+    "n": "7957037378",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "11981",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "332069",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "1334528726781276518093057272001",
+    "n": "1334528726781276518093057272002",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "592219",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "375572979697622140371793",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "19402590341583623872759271222606307712855565633",
+    "n": "19402590341583623872759271222606307712855565634",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 2,
+      "is_prime": true
+     },
+     {
+      "factor": "3902651",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "5268091",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "52429320027969684916644867284993",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "3": 3
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 541,
+  "e": 32,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000007651720,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "43776927476377092968298857640758800193": 1,
+   "33115949435430989984809352069985314573216441883137": 1
+  },
+  "steps": [
+   {
+    "payer": "43776927476377092968298857640758800193",
+    "n": "43776927476377092968298857640758800194",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "17",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "429185563493893068316655467066262747",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   },
+   {
+    "payer": "33115949435430989984809352069985314573216441883137",
+    "n": "33115949435430989984809352069985314573216441883138",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "17",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "324666170935597941027542667352797201698200410619",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "3": 2,
+   "17": 2
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 641,
+  "e": 32,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000008457339,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "2168884115355594539309079138182266267777": 1,
+   "152121500614160256081164637411288459963155618447233": 1
+  },
+  "steps": [
+   {
+    "payer": "2168884115355594539309079138182266267777",
+    "n": "2168884115355594539309079138182266267778",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "2081",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "10433",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "49948800673177105049323889661793",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   },
+   {
+    "payer": "152121500614160256081164637411288459963155618447233",
+    "n": "152121500614160256081164637411288459963155618447234",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "41",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "1855140251392198244892251675747420243453117298137",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   },
+   {
+    "payer": "2081",
+    "n": "2082",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "347",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "10433",
+    "n": "10434",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "37",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "47",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "3": 2
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 787,
+  "e": 32,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000009426433,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "6010440769": 1,
+   "338383401277676685041163457": 1,
+   "115304449510891873749262693651100806660831206733778630977": 1
+  },
+  "steps": [
+   {
+    "payer": "6010440769",
+    "n": "6010440770",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "5",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "601044077",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "338383401277676685041163457",
+    "n": "338383401277676685041163458",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "7",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "109",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "191",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "1160970409164968418413",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "115304449510891873749262693651100806660831206733778630977",
+    "n": "115304449510891873749262693651100806660831206733778630978",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "751",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "991",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "77464456749152407452198074045303071626550543932529",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   },
+   {
+    "payer": "5",
+    "n": "6",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "601044077",
+    "n": "601044078",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "17",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "199",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "29611",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "3": 2
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 967,
+  "e": 32,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000009185999,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "19554881": 1,
+   "5483798597549086175327953631086397914817": 1,
+   "1593237432394202922281393396640229379391532724353": 1
+  },
+  "steps": [
+   {
+    "payer": "19554881",
+    "n": "19554882",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "173",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "18839",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "5483798597549086175327953631086397914817",
+    "n": "5483798597549086175327953631086397914818",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "457",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "1999926549069688612446372586100072179",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "3": 2
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 1163,
+  "e": 32,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000010803826,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "12803137": 1,
+   "12953921": 1,
+   "1883069316390425041484943937": 1,
+   "200880107431112175536845158135140650875964154554402878209": 1
+  },
+  "steps": [
+   {
+    "payer": "12803137",
+    "n": "12803138",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "6401569",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "12953921",
+    "n": "12953922",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "23",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "37",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "43",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "59",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "1883069316390425041484943937",
+    "n": "1883069316390425041484943938",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "59",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "15958214545681568148177491",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "59": 2
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 1201,
+  "e": 32,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000012347915,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "175527934042117994664658483884920430661867801034162386865636772884131428018830469370115773797139201": 1
+  },
+  "steps": [
+   {
+    "payer": "175527934042117994664658483884920430661867801034162386865636772884131428018830469370115773797139201",
+    "n": "175527934042117994664658483884920430661867801034162386865636772884131428018830469370115773797139202",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "37",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "2371999108677270198171060593039465279214429743704897119805902336272046324578790126623186132393773",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   },
+   {
+    "payer": "37",
+    "n": "38",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "19",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "19",
+    "n": "20",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 2,
+      "is_prime": true
+     },
+     {
+      "factor": "5",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "5",
+    "n": "6",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "3",
+    "n": "4",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 2,
+      "is_prime": true
+     }
+    ]
+   }
+  ],
+  "bad": {},
+  "status": "UNRESOLVED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 1217,
+  "e": 32,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000012390647,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "2746126236673": 1,
+   "58946877394333949129109825249556150319873": 1,
+   "1656102474923786009745247049693220370379461889": 1
+  },
+  "steps": [
+   {
+    "payer": "2746126236673",
+    "n": "2746126236674",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "59",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "283",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "82234121",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "58946877394333949129109825249556150319873",
+    "n": "58946877394333949129109825249556150319874",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 2,
+      "is_prime": true
+     },
+     {
+      "factor": "7",
+      "exponent": 2,
+      "is_prime": true
+     },
+     {
+      "factor": "20719",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "23993",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "134443210392181240449806532671",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "3": 2,
+   "7": 2
+  },
+  "status": "EXCLUDED"
+ },
+ {
+  "certificate_version": 1,
+  "z": 1231,
+  "e": 32,
+  "source": {
+   "name": "FactorDB candidate factorization",
+   "record_id": 1100000000012441596,
+   "accessed": "2026-12-10"
+  },
+  "trial_bound": 10000000,
+  "initial_factors": {
+   "2": 1,
+   "7007503873": 1,
+   "426261600090760782046529": 1,
+   "129416050161926972129851545752012378901654735366736065101394169793": 1
+  },
+  "steps": [
+   {
+    "payer": "7007503873",
+    "n": "7007503874",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "7",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "500535991",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "426261600090760782046529",
+    "n": "426261600090760782046530",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "5",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "13",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "17",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "23",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "2795341334453149597",
+      "exponent": 1,
+      "is_prime": true
+     }
+    ]
+   },
+   {
+    "payer": "129416050161926972129851545752012378901654735366736065101394169793",
+    "n": "129416050161926972129851545752012378901654735366736065101394169794",
+    "factors": [
+     {
+      "factor": "2",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "3",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "53",
+      "exponent": 1,
+      "is_prime": true
+     },
+     {
+      "factor": "406968711201028214244816181610101820445455142662692028620736383",
+      "exponent": 1,
+      "is_prime": false
+     }
+    ]
+   }
+  ],
+  "bad": {
+   "3": 2
+  },
+  "status": "EXCLUDED"
+ }
+]
