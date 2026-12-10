@@ -1,5 +1,12 @@
 # H1 cascade screen: 193 of 204 primes `z < 1269` excluded for every `a` (2026-12-10)
 
+> **Erratum (2026-12-10).**  The section "Residual capacities" below states
+> that residual capacity is zero at `z` itself and that
+> `gcd(2^a+1, z * prod(forced)) = 1`.  That is wrong at `z`: the demand at
+> `z` is `1` for `z = 3` and `0` for the other survivors, so the residual
+> capacity at `z` is `1` resp. `2`.  Coprimality holds only against the
+> forced primes.  See `erdos1052-h1-seed-forest-identity-2026-12-10.md`.
+
 ## Setting
 
 PR #241016 (merged 2026-12-10) split H4 into
