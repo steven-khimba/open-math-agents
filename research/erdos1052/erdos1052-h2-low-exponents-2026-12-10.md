@@ -66,11 +66,10 @@ three local cascade survivors once the upstream factorization hypotheses
 are converted to that decomposition.
 
 The exact specialization `cubeShape_of_unique_repeated` takes the H2
-exponent-three subset verbatim and yields `PowerShape 3 n`.  It checks under
-Lean 4.33.1 with the standard three axioms.  Importing and applying
-`Row6.theoremP3_unconditional`, then passing the exact upstream OMA checker,
-remain outstanding.  Exponent three is externally kernel-checked and now
-has a locally checked shape bridge, with upstream acceptance pending.
+exponent-three subset verbatim and yields `PowerShape 3 n`. The
+[local archive rebuild and composition](erdos1052-h2-cube-local-kernel-replay-2026-12-10.md)
+now applies Hargrave's cube theorem to that subset and derives `False`
+using only the three standard axioms. Upstream packaging remains open.
 
 ### Exponent four
 
@@ -119,7 +118,7 @@ claim.
 
 | Exponents | Status after combining the local and external evidence |
 |:---|:---|
-| `3` | unconditional archived Lean exclusion and checked local shape bridge, pending theorem integration and OMA check |
+| `3` | unconditional Lean exclusion rebuilt and integrated locally, pending OMA acceptance |
 | `4` | only Wall's number, conditional on the three stated computational `a` bounds |
 | `5, 7` | excluded by independently reimplemented computer-assisted gap searches |
 | `6, 8, 9, 10, 12, 14..18` | excluded by the local exact cascade |

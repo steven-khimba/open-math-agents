@@ -51,6 +51,11 @@ Its successor exposes the chain `37 → 19 → 5 → 3`, but the remaining
 97-digit composite cofactor is not resolved and the known partial closure has
 no capacity collision. This pair remains incomplete.
 
+A separate `gp factor(q)` run with a 600-second limit returned no factor, and
+PARI reports that `q` is neither prime nor a perfect power. FactorDB record
+`1100000004591690154` likewise records the 97-digit value as an unfactored
+composite. These are bounded negative results and add no exclusion.
+
 ## Replay
 
 From `experiments/`:
