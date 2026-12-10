@@ -16,7 +16,7 @@ Verified here exactly (756 + 749 checks, zero violations):
 Constraint (B) sharpens the upper bound on the linear form
 `f log q - C_2 log 2 - C_p log p`: instead of `1/4` it is at most
 
-    1/(s + 1) + 1/(t + 1) + 1/q^f  <=  2/(2f + 2) + 1/q^f  ~  1/f
+    1/s + 1/t + 1/q^f  <=  2/(2f + 1) + 1/q^f
 
 when both daughters are non-baseline.
 
@@ -27,9 +27,10 @@ Matveev's three-logarithm bound for
 
     log |Lambda|  >  -C_3 (1 + log B) log q * log 2 * log p,
 
-with `B = max(f, C_2, C_p)`.  Combined with `|Lambda| <= 1/f` this gives
+with `B = max(f, C_2, C_p)`.  Combined with `|Lambda| <= 2/f`, a
+consequence of the displayed bound, this gives
 
-    log f  <  C_3 (1 + log B) log q * log 2 * log p.
+    log(f/2)  <  C_3 (1 + log B) log q * log 2 * log p.
 
 The right side grows like `log q` (the height of the second repeated base),
 so for every fixed `f` the inequality holds for all sufficiently large `q`.

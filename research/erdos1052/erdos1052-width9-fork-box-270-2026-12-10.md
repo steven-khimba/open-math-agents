@@ -55,3 +55,19 @@ is `log f < K·(1+log B)·log q·log 2·log p` with `B = max(f,C₂,C_p)` — st
 growing in `q`, hence no uniform bound. No new ingredient closing the fork
 was found in this stream; the box extension to `C₂ ≤ 270` is the concrete
 progress, and the sub-case remains open beyond it.
+
+## One baseline daughter with a tight budget
+
+Suppose `δ=1`, `s | q+1`, `t ∤ q+1`, and `3 | q+1`.
+By LTE the contribution at 3 is `u = v₃(q+1) + v₃(f)`.
+The budget forces `u=1`, `v₃(q+1)=1`, `f ≠ 3`, and `v=v'=0`.
+Both daughters are therefore Mersenne primes greater than 3,
+`q+1=2^c·3·s`, and `H_f(q) = (q^f+1)/(q+1) = t`. The latter
+uses that the total valuation at the baseline daughter is one.
+
+Modulo 3, `q ≡ -1` gives `H_f(q) ≡ f`, and the odd Mersenne index of
+`t` gives `t ≡ 1`. Hence `f ≡ 1 (mod 3)`. If `c=1`, then
+`q ≡ 1 (mod 4)` and the alternating sum `H_f(q) ≡ 1 (mod 4)`,
+contradicting `t ≡ 3 (mod 4)`. For `c=2` the same sum gives
+`f ≡ 3 (mod 4)`, and for `c≥3` it gives `f ≡ 7 (mod 8)`.
+This leaves the size of `c` open.

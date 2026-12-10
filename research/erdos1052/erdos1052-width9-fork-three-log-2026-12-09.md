@@ -33,9 +33,10 @@ than the five-logarithm one.
 
 From (*),
 
-    |f log q - C_2 log 2 - C_p log p|  <=  1/(s + 1) + 1/(t + 1) + 1/q^f.
+    |f log q - C_2 log 2 - C_p log p|  <=  1/s + 1/t + 1/q^f.
 
-So the form is small exactly when the daughters are large.
+Use `-log(1-x) <= x/(1-x)` for the daughter terms and
+`log(1+x) <= x` for the last term.
 
 ## The gain: one height is bounded
 

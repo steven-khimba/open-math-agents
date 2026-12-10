@@ -39,15 +39,14 @@ exponent is prime and `7 (mod 8)`, hence at least `7`.  Therefore
 
 and so
 
-    2^{C_S} - 1 >= 1/(A_S - 1) >= 127^7 / 5 = 106575172033100.2,
+    2^{C_S} - 1 >= 1/(A_S - 1)
+                 >= 127^35 / ((127^7 + 1)^5 - 127^35).
 
-which forces
+The exact integer comparison
 
-    C_S >= 47.
+    (2^46 - 1) * ((127^7 + 1)^5 - 127^35) < 127^35
 
-Checked directly: `C_S = 46` is infeasible (it would need
-`A_S >= 1.0000000000000142`, above the available `1.0000000000000093`), while
-`C_S = 47` is feasible.
+forces `C_S ≥ 47`. At cost 47 this comparison alone yields no contradiction.
 
 Equivalently the exterior input product satisfies
 
