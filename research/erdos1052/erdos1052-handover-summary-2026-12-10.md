@@ -10,6 +10,15 @@ worktree. Push with:
 
 ## Objective
 
+Follow the [current five-stream plan](erdos1052-five-stream-plan-2026-12-10.md).
+The older next-step list below is historical. In particular, prioritise the
+Lean bridge for Hargrave's exponent-two theorem over extending the H1
+bounded search. For H2, use the [low-exponent evidence ledger](erdos1052-h2-low-exponents-2026-12-10.md)
+and the [3¹⁹ seed replay](erdos1052-h2-3e19-seed-collisions-2026-12-10.md),
+which excludes all binary exponents through 256 and 42 entire classes of
+their two-adic valuations. The [uniform-bound audit](erdos1052-uniform-bound-gap-audit-2026-12-10.md)
+records the remaining width and two-arm alternatives.
+
 Prove/reduce the uniform bound on `v₂(n)` for unitary perfect numbers
 (wiki frontier leaf
 `Erdos1052.erdos_1052.R1.H2.R3.H2.R1.H3.R1.H2.R1.H2`). Still open.

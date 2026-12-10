@@ -63,7 +63,7 @@ if __name__ == "__main__":
     print(f"Verified {len(ROWS)} excluded v2(a) classes for 3^19")
     for row in FINITE_WITNESSES:
         verify(*row)
-        print(f"Verified a={row[0]} via seed prime {row[1]} and collision at {row[2]}")
+        print(f"Verified a={row[0]} times odd via seed prime {row[1]} and collision at {row[2]}")
     if args.finite:
         assert chase(3, 2, 1, 15) == ("SOLUTION", "90")
         assert chase(5, 4, 18, 15) == ("SOLUTION", "146361946186458562560000")

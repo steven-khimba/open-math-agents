@@ -19,6 +19,11 @@ and supplies 11. The Fermat divisor inputs are adapted from the
 [earlier transfer sieve](erdos1052-transfer243-pratt-sieve.gp), with demand
 computed for the new repeated component.
 
+The five additional seed-prime witnesses for `a = 227, 233, 239, 241, 244`
+also exclude all odd multiples of those exponents. The same seed prime
+divides `2^a+1` throughout its progression, and the receiving collision
+uses only odd valuations.
+
 The same replay with `--finite` verifies every `1 ≤ a ≤ 256`, using
 the phase certificates, individual seed-prime witnesses and a complete
 seed chase for the remaining exponents. The chase passes positive controls
