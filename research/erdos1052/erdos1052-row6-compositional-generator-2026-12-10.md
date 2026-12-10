@@ -80,3 +80,41 @@ not currently safe.  Full certification therefore needs deterministic chunk
 boundaries whose exported roots cover the final tree, a small root assembly
 module, and either more disk or a lifecycle that compacts intermediate proof
 artefacts without breaking imports.
+
+## Full compact assembly in progress
+
+The generator now implements that compact lifecycle through `--compact-dir`.
+It contracts the exact postorder tree into complete fragments of at most a
+requested number of original nodes.  Each generated module exports only:
+
+- one `Cert` definition containing its internal original nodes and references
+  to already-built child cuts; and
+- one theorem assembled from local guard decisions and the imported child-cut
+  theorems.
+
+For `--compact-nodes 1000`, the exact 265,010-node 5-squared tree becomes 323
+modules, each containing at most 1,000 original nodes.  The generated source is
+11.7 MB.  Only 646 certificate/theorem declarations are exported, rather than
+the roughly 530,000 declarations of the first per-node chunking prototype.
+The final module is cut 322 and contains `full_run_ok` at the original `run`
+state.
+
+[`build_row6_chunks.py`](../../experiments/build_row6_chunks.py) compiles the
+modules in manifest order, resumes completed oleans, records wall time, peak
+RSS and free disk per module, and stops before a configurable free-space
+floor.  The active full build writes its append-only log to
+`research/erdos1052/row6-full-compact-build-2026-12-10.jsonl`; that changing
+log is intentionally not committed with the stable generator.
+
+First compact checkpoint:
+
+```text
+Row6CompactCut0000: 831 exact reached nodes
+Lean exit: 0
+wall: 14.79 s
+maximum RSS: 1,612,677,120 bytes
+free disk after: 15.97 GiB
+```
+
+The build is not yet a proved root.  It becomes one only when cut 322 prints an
+accepted axiom report for `full_run_ok`.
