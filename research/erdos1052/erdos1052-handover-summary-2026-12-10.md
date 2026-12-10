@@ -39,7 +39,8 @@ Nothing below proves a leaf; everything is verified narrowing.
 ### Width nine (`erdos1052-width9-*.md`)
 
 - One-repeat fixed-set case excluded. Every surviving fixed set has
-  `C_S ≥ 47` (was 11).
+  `C_S ≥ 11`. The bound `C_S ≥ 47` applies to the all-high
+  three-singleton configuration.
 - Three-singleton graph: `x=8191` excluded as baseline recipient of `b`
   (Bennett–Levin Prop. 1, `|x|≥10⁴` outside the four known NL solutions,
   read from arXiv:1312.4037; order-13 subgroup argument; mod-17 killer;
@@ -54,7 +55,8 @@ Nothing below proves a leaf; everything is verified narrowing.
   does not extend past `u=1`. Script: `w9_killer_search.py`.
 - Role `z=8191`: reduced to 558 classes mod 23400; two known Mersenne
   exponents survive (`11213, 82589933`); not excluded.
-- Two-repeat fork: empty only to dyadic cost 180 (`C₂ ≤ 180`). The Matveev
+- Two-repeat fork: the corrected total-cost enumeration found no fork
+  for `C₂ ≤ 270`. See [the corrected replay](erdos1052-width9-fork-box-270-2026-12-10.md). The Matveev
   step is vacuous in `log q`; `C₂ = ⌊log₂(q^f/3^{C_p})⌋+1`, so the missing
   ingredient is a bound on `q^f`.
 - Four- and five-repeat cases: reduced, open.
