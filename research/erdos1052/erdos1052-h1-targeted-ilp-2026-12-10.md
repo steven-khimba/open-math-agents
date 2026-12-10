@@ -30,6 +30,19 @@ The timeouts are identical across `z` because they occur in factoring
 semiprime with both factors `> 10^15`, where sympy's Pollard/ECM does not
 finish in 15s.  These `a` are **not** claimed resolved.
 
+## Update: PARI backend re-run of `161 <= a <= 320` for `z = 3, 5`
+
+The factorisation backend was switched to PARI/GP `factor()` (commit
+`693b4e1`; sympy timed out on seed/successor factorisations where GP
+succeeds instantly).  Re-running `161 <= a <= 320` for `z = 3` and `z = 5`
+with the GP backend (180s per-instance alarm) completed in 640s / 240s:
+**every instance INFEASIBLE except `a = 269` and `a = 312`, which timed out
+at both `z = 3` and `z = 5`** (same `a` values, so the bottleneck is again
+factorisation of `2^a+1` or a successor, now inside GP/alarm limits).
+Spot checks at `a = 227, 233, 239, 257, 311, 313` (previously timeouts under
+sympy) are all INFEASIBLE under GP.  Remaining for this range: `a=269,312`
+at `z=3,5`, and `z in {11,139,181,199,271}` not yet re-run with GP.
+
 ## Status
 
 * H1: 204 primes → cascade → 11 → abundance `K>2` → 7 primes → exact ILP:
