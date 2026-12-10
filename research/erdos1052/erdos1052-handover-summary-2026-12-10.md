@@ -116,13 +116,24 @@ odd-part sieve to `10^10` finds only `m=3,15,45,1365`; width sweep
 conclusive for `a≤64` at width ≤12 (box `10^6`); 28/30 standalone Lean
 files compile clean.
 
-## Background job possibly still running
+## Background job outcome (`h2_resolve_gp.py 32 32`)
 
-`python3 h2_resolve_gp.py 32 32` was launched in the background
-(GP-factorisation resolution of the 44 incomplete `e=32` H2 pairs).
-Check its output / process once; if dead, re-run
-`python3 h2_resolve_gp.py 19 36`. Script committed at `e031b2485bdb`
-(script only — no results claimed at commit time).
+Ran to its 2400s timeout (SIGTERM). Streamed per-pair output (no summary
+line was emitted) shows, in list order through at least `z=967`:
+
+* incomplete (GP factorisation timeout): `z ∈ {337, 541, 641, 787, 967}`;
+* **no survivors printed**;
+* every other processed pair produced no incomplete/survivor line, i.e.
+  was excluded by the exact cascade (inferred from streamed output —
+  treat as such, not as a summary-line result).
+
+Unprocessed at kill: some subset of
+`{983, 991, 1021, 1163, 1201, 1213, 1217, 1223, 1231}` (`983` at least
+started). To finish: re-run
+`python3 h2_resolve_gp.py 32 32` (GP cache is per-process, so resolved
+pairs are recomputed) or edit the `INCOMPLETE[32]` list to the remaining
+values; then run the other exponents
+(`python3 h2_resolve_gp.py 19 36`).
 
 ## Next steps (in order)
 
