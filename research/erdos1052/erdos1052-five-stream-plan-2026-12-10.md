@@ -22,6 +22,7 @@ Check Hargrave v6 and its dependency closure, rebuild using the pinned toolchain
 - 2026-12-10 15:20 UTC — The [low-memory prototype](../../experiments/row6_check_composition_prototype.md) kernel-checked the first archived cut by composing two abstract child proofs. Generating all reached cut-state proofs is still open.
 - 2026-12-10 15:31 UTC — [Generated Row6 shard](erdos1052-row6-compositional-generator-2026-12-10.md) kernel-checked 1,000 actual reached nodes, only propext, in 18 seconds and below 1 GB RSS. Full root assembly and an artefact lifecycle are still needed.
 - 2026-12-10 16:07 UTC — The 10,000-node module passed in 520 seconds at 3.20 GB peak RSS. The full retry moved to 2,000-node modules. The first of 133 passed in 26 seconds at 1.01 GB RSS; the second was live at the last check.
+- 2026-12-10 16:16 UTC — The [compact-cut builder](erdos1052-row6-compositional-generator-2026-12-10.md) generated 323 modules covering all 265,010 nodes with limited exports. Cuts 0–3 passed in the current build, including the cut that previously hit Lean's default heartbeat limit.
 
 ## 2. Low H2 exponents
 
@@ -47,6 +48,7 @@ Account for the 134 original pairs, retaining the existing 119 exclusions and 15
 - 2026-12-10 15:31 UTC — Extended the [3¹⁹ Fermat screen](erdos1052-h2-3e19-fermat-catalogue-2026-12-10.md) from 42 to 102 entire valuation classes. Replayed all 99 partial successor collision certificates from the catalogue scan.
 - 2026-12-10 15:45 UTC — [Partial successor certificates](erdos1052-h2-hard-partial-factor-certificates-2026-12-10.md) excluded 14 of the original 15 timeouts. Only (1201,32) remains from that batch. The remaining composite successor cofactor resisted a 600-second PARI attempt.
 - 2026-12-10 16:07 UTC — The [later hard-pair ledger](erdos1052-h2-hard-partial-factor-certificates-37-54-2026-12-10.md) replayed 40 exclusions, leaving (1201,47) in its batch. For 3¹⁹, [75 divisor certificates](erdos1052-h2-3e19-divisor-progressions-2026-12-10.md) passed, and the [all-phase abundance argument](erdos1052-h2-3e19-forced-terminal-2026-12-10.md) forces simple terminal 17 in every candidate.
+- 2026-12-10 16:16 UTC — The [phase-two terminal 17 replay](erdos1052-h2-3e19-terminal17-phase2-ladder-2026-12-10.md) excluded 20 new infinite divisor progressions. A further exact two-cofactor ECM experiment is running on the remaining (1201,32) and (1201,47) inputs.
 
 ## 4. Width-nine fork and coverage
 
@@ -61,6 +63,7 @@ Distinguish rectangular bounds from total-cost bounds. Replay both domains throu
 - 2026-12-10 16:07 UTC — The [even-origin argument](erdos1052-width9-even-origin-saturation-2026-12-10.md) excludes three primitive layers when the least repeat reaches the other indirectly. The [odd-origin restrictions](erdos1052-width9-odd-origin-saturation-2026-12-10.md) constrain the corresponding saturated odd case.
 - 2026-12-10 16:11 UTC — Exact [resultant and finite-field replays](erdos1052-width9-indirect-odd-square-resultants-2026-12-10.md) excluded the saturated indirect odd branch with non-Mersenne least base and exponent r² for all odd primes r through 23. The two polynomial conditions reduce each r with a completely factored resultant to a finite set of actual base pairs.
 - 2026-12-10 16:12 UTC — PARI proved primality for the larger resultant factors, extending the same exact exclusion through r=31.
+- 2026-12-10 16:16 UTC — The [direct odd proof](erdos1052-width9-direct-odd-low-origin-2026-12-10.md) closes the saturated direct odd case. A separate [Pell reduction](erdos1052-width9-indirect-odd-even-receiver-2026-12-10.md) excludes every odd square least exponent in the saturated indirect case when the receiving exponent is even.
 
 ## 5. Uniform bound through boundary width and depth
 
@@ -72,6 +75,7 @@ Start from the checked boundary-depth composition. Expose the width dependence i
 - 2026-12-10 15:12 UTC — A [shared-seed two-arm replay](erdos1052-two-arm-common-three-seed-obstruction-2026-12-10.md) forces two extra repeated primes throughout a ≡ 63 (mod 126), excluding this geometry when at most two odd primes repeat.
 - 2026-12-10 15:31 UTC — The [phase-forced repeat theorem](erdos1052-phase-forced-even-repeats-2026-12-10.md) generalises the complementary-root argument to arbitrary supplied simple columns and branching shapes.
 - 2026-12-10 16:07 UTC — The [cycle input bound](erdos1052-physical-cycle-input-inequality-2026-12-10.md) proves that a terminal unary cycle of length L requires exterior input at least (3/2)^L. A separate agent is investigating order intersections and conservation for two unbounded arms.
+- 2026-12-10 16:16 UTC — The [shared-seed countermodel](erdos1052-shared-seed-two-deep-arms-countermodel-2026-12-10.md) has two pure arms of depths ten and nine, each root supplied once by the same seed and no internal binary collision. The arbitrary-depth construction establishes this order and visible-supply compatibility without closing all successor cofactors.
 
 ## Distance to a solution
 
