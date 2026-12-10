@@ -19,6 +19,7 @@ Check Hargrave v6 and its dependency closure, rebuild using the pinned toolchain
 - 2026-12-10 15:14 UTC — The [H1 bridge and replay note](erdos1052-h1-hargrave-bridge-2026-12-10.md) records a Lean 4.33.1 exit-zero check of the general exponent shape lemma, the exact exponent-three H2 subset, and the H1 finiteness bridge. The 546.3 GB figure is per module, not aggregate; exact OMA acceptance remains blocked by the absent merged target module and the monolithic 5² kernel check.
 - 2026-12-10 15:15 UTC — A separate exact-integer verifier replayed all 265,010 nodes of the archived 5² certificate successfully. This strengthens the computational evidence but is not a Lean kernel or OMA checker verdict.
 - 2026-12-10 15:17 UTC — An independent Python check replayed all five shipped Lean certificate trees, including all 265,010 5² nodes. The square and cube bridges passed in Lean. Upstream kernel packaging remains open. See the [bridge and evidence](erdos1052-h1-hargrave-bridge-2026-12-10.md).
+- 2026-12-10 15:20 UTC — The [low-memory prototype](../../experiments/row6_check_composition_prototype.md) kernel-checked the first archived cut by composing two abstract child proofs. Generating all reached cut-state proofs is still open.
 
 ## 2. Low H2 exponents
 
@@ -36,6 +37,7 @@ Account for the 134 original pairs, retaining the existing 119 exclusions and 15
 - 2026-12-10 14:57 UTC — Started repair of the validator, certificate ledger and resume path.
 - 2026-12-10 15:03 UTC — The independent 3¹⁹ seed experiment verified 42 excluded classes of v₂(a), with a separate run to close the finite window through a=256.
 - 2026-12-10 15:08 UTC — [Seed replay](erdos1052-h2-3e19-seed-collisions-2026-12-10.md) passed for all a=1–256, using 155 complete chases, 96 Fermat-phase exclusions and five explicit witnesses. Those witnesses also apply to odd multiples. Ledger certification continues.
+- 2026-12-10 15:20 UTC — The [certified ledger](erdos1052-h2-gp-resolve-and-large-e-2026-12-10.md) covers all 134 original pairs, with 119 proved exclusions and 15 replayable incomplete dispositions. Independently proved primality for all 2,467 distinct recorded factors and passed the resume and tampering regressions.
 
 ## 4. Width-nine fork and coverage
 

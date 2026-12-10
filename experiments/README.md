@@ -40,6 +40,7 @@ primality, and every candidate unitary perfect number is re-verified with
 | `h1_cascade.py` | H1 leaf: cascade screen excludes 193 of 204 primes z<1269 for all a |
 | `h2_cascade.py` | H1/H2 screens: K>2 abundance test + H2 cascade for e<=18 |
 | `h2_large_e.py` | H2 cascade for e>=19: cyclotomic partial factorisation + partial-K test |
+| `h2_gp_cascade.py` | resumable H2 cascade runs with exact factor-chain certificates and an independent PARI primality verifier |
 | `h1_targeted_ilp.py` | H1 survivors: exact ILP per (z,a), no box/width cap (a<=160 complete) |
 | `tests/test_upn.py` | unit tests for the arithmetic core |
 
@@ -162,6 +163,12 @@ python3 e9_cyclotomic.py
 python3 audit_inequalities.py
 python3 m_sieve.py --m-max 100000000
 python3 e2_width_search.py --a-max 40 --w-max 12
+
+# H2 certificate controls and validation
+python3 h2_gp_cascade.py --validate19-36 reports/h2_partial_19_36.json
+python3 h2_gp_cascade.py validate-partial reports/h2_partial_37_54.json 37 54
+python3 h2_gp_cascade.py validate-resolve-pari reports/h2_resolve_19_36_certified.json 300
+python3 h2_gp_cascade.py validate-resolve-pari reports/h2_resolve_37_54_certified.json 300
 
 # Lean (from the lake project that owns the pinned toolchain)
 cd ../../open-math-agents/.oma/formal-conjectures
