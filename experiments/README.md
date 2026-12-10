@@ -38,6 +38,7 @@ primality, and every candidate unitary perfect number is re-verified with
 | `w9_three_singleton_baseline.py` | width nine: exact baseline-recipient residue classes (BSGS) and the exclusion of `x = 8191` |
 | `w9_killer_search.py` | width nine: killer moduli for the large candidates; root-killer test fails for general u |
 | `h1_cascade.py` | H1 leaf: cascade screen excludes 193 of 204 primes z<1269 for all a |
+| `h2_cascade.py` | H1/H2 screens: K>2 abundance test + H2 cascade for e<=18 |
 | `tests/test_upn.py` | unit tests for the arithmetic core |
 
 ## Status of the ten experiments
