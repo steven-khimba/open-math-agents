@@ -37,6 +37,7 @@ primality, and every candidate unitary perfect number is re-verified with
 | `lean/Erdos1052SquareEmission.lean` | even-exponent components emit only to cost-one primes |
 | `w9_three_singleton_baseline.py` | width nine: exact baseline-recipient residue classes (BSGS) and the exclusion of `x = 8191` |
 | `w9_killer_search.py` | width nine: killer moduli for the large candidates; root-killer test fails for general u |
+| `h1_cascade.py` | H1 leaf: cascade screen excludes 193 of 204 primes z<1269 for all a |
 | `tests/test_upn.py` | unit tests for the arithmetic core |
 
 ## Status of the ten experiments
