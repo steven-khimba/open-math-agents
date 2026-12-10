@@ -46,8 +46,9 @@ necessary configuration.  It is not a unitary perfect number.
 Every external fixed-power theorem is stated using a decomposition
 `n = 2^a * z^e * m` with `m` odd, squarefree, and coprime to `z`.  The
 upstream leaf states the same mathematical shape through natural-number
-factorizations.  A checked conversion between those presentations is still
-needed before any external theorem can close an upstream subleaf.
+factorizations.  The local theorem `powerShape_of_unique_repeated` in
+`erdos1052-h1-hargrave-bridge.lean` now checks this conversion for arbitrary
+`e >= 2`.
 
 ### Exponent three
 
@@ -64,12 +65,12 @@ The archived `Row6Main.out` reports a successful build and only
 three local cascade survivors once the upstream factorization hypotheses
 are converted to that decomposition.
 
-The remaining upstream integration obligation is explicit.  From
-`n.factorization z = 3` and the unique-repeated-prime equivalence, construct
-`a` and `m` with the decomposition above and translate the two textually
-identical unitary-perfect predicates.  That bridge has not been checked by
-the upstream OMA checker in this stream, so exponent three is externally
-kernel-checked and locally matched, with upstream acceptance still pending.
+The exact specialization `cubeShape_of_unique_repeated` takes the H2
+exponent-three subset verbatim and yields `PowerShape 3 n`.  It checks under
+Lean 4.33.1 with the standard three axioms.  Importing and applying
+`Row6.theoremP3_unconditional`, then passing the exact upstream OMA checker,
+remain outstanding.  Exponent three is externally kernel-checked and now
+has a locally checked shape bridge, with upstream acceptance pending.
 
 ### Exponent four
 
@@ -118,7 +119,7 @@ claim.
 
 | Exponents | Status after combining the local and external evidence |
 |:---|:---|
-| `3` | excluded by an unconditional archived Lean theorem, pending the upstream shape bridge and OMA check |
+| `3` | unconditional archived Lean exclusion and checked local shape bridge, pending theorem integration and OMA check |
 | `4` | only Wall's number, conditional on the three stated computational `a` bounds |
 | `5, 7` | excluded by independently reimplemented computer-assisted gap searches |
 | `6, 8, 9, 10, 12, 14..18` | excluded by the local exact cascade |

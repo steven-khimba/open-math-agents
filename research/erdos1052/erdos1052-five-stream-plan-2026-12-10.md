@@ -28,6 +28,7 @@ Check the archive's hypothesis-free cube theorem against the upstream predicate,
 <!-- stream-2 -->
 - 2026-12-10 14:57 UTC — Started the low-exponent evidence review and replay.
 - 2026-12-10 15:03 UTC — Replayed 285 P4 and 1,018 P5–P8 certificate lines. The [low-exponent ledger](erdos1052-h2-low-exponents-2026-12-10.md) records verification grades and the 3¹¹ and 3¹³ cases.
+- 2026-12-10 15:20 UTC — [Exact seed probes](erdos1052-h2-3e11-3e13-probe-2026-12-10.md) excluded every a=1–256 for both 3¹¹ and 3¹³. Their unrestricted cases remain open. The cube shape bridge passes locally.
 
 ## 3. H2 factorisation and certificates
 
