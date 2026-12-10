@@ -40,6 +40,7 @@ primality, and every candidate unitary perfect number is re-verified with
 | `h1_cascade.py` | H1 leaf: cascade screen excludes 193 of 204 primes z<1269 for all a |
 | `h2_cascade.py` | H1/H2 screens: K>2 abundance test + H2 cascade for e<=18 |
 | `h2_large_e.py` | H2 cascade for e>=19: cyclotomic partial factorisation + partial-K test |
+| `h1_targeted_ilp.py` | H1 survivors: exact ILP per (z,a), no box/width cap (a<=160 complete) |
 | `tests/test_upn.py` | unit tests for the arithmetic core |
 
 ## Status of the ten experiments
