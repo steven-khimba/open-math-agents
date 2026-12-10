@@ -47,4 +47,3 @@ print("common seed exponent decimal digits: ", #digits(a));
 print("common seed root valuations: 1, 1");
 print("extra binary payments to internal arm rows: none");
 print("selected abundance is in (1,2): exact");
-

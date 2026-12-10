@@ -236,4 +236,3 @@ intersection plus conservation of the two visible arms is insufficient.
 
 The exact replay is
 [`erdos1052-shared-seed-two-deep-arms-countermodel-replay.gp`](erdos1052-shared-seed-two-deep-arms-countermodel-replay.gp).
-
