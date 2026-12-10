@@ -15,6 +15,10 @@ Check Hargrave v6 and its dependency closure, rebuild using the pinned toolchain
 <!-- stream-1 -->
 - 2026-12-10 14:57 UTC — Started H1 integration, with priority on the shared Lean toolchain.
 - 2026-12-10 15:03 UTC — The archive's 5² certificate is the resource bottleneck. The exact H1-to-ShapeP2 bridge is under local check.
+- 2026-12-10 15:12 UTC — Lean checked the exact restated H1 hypotheses through the square-shape bridge and the four-element finiteness argument, conditional on the separate classification. The archive's final 5² certificate check used 572,834,832 KiB peak RSS. OMA acceptance and clean replay of the full dependency remain outstanding.
+- 2026-12-10 15:14 UTC — The [H1 bridge and replay note](erdos1052-h1-hargrave-bridge-2026-12-10.md) records a Lean 4.33.1 exit-zero check of the general exponent shape lemma, the exact exponent-three H2 subset, and the H1 finiteness bridge. The 546.3 GB figure is per module, not aggregate; exact OMA acceptance remains blocked by the absent merged target module and the monolithic 5² kernel check.
+- 2026-12-10 15:15 UTC — A separate exact-integer verifier replayed all 265,010 nodes of the archived 5² certificate successfully. This strengthens the computational evidence but is not a Lean kernel or OMA checker verdict.
+- 2026-12-10 15:17 UTC — An independent Python check replayed all five shipped Lean certificate trees, including all 265,010 5² nodes. The square and cube bridges passed in Lean. Upstream kernel packaging remains open. See the [bridge and evidence](erdos1052-h1-hargrave-bridge-2026-12-10.md).
 
 ## 2. Low H2 exponents
 
@@ -40,6 +44,7 @@ Distinguish rectangular bounds from total-cost bounds. Replay both domains throu
 <!-- stream-4 -->
 - 2026-12-10 14:57 UTC — Implemented the separate total-cost mode and launched both replays.
 - 2026-12-10 14:58 UTC — Both replays passed. The rectangle has 113,130 candidates and the full cost simplex has 361,694. Neither produced a fork. The handover and [replay note](erdos1052-width9-fork-box-270-2026-12-10.md) now give the actual domains and scope of the dyadic bound.
+- 2026-12-10 15:12 UTC — Fixed the exact rational comparison proving C_S ≥ 47 under its stated hypotheses, corrected the logarithmic inequality, and added congruence restrictions for a tight one-baseline fork.
 
 ## 5. Uniform bound through boundary width and depth
 
@@ -48,6 +53,7 @@ Start from the checked boundary-depth composition. Expose the width dependence i
 <!-- stream-5 -->
 - 2026-12-10 14:57 UTC — Started structural work on fixed receiving capacity and width-independent deletion.
 - 2026-12-10 15:03 UTC — The [structural audit](erdos1052-uniform-bound-gap-audit-2026-12-10.md) replayed 46,233 small labelled forests and a depth-ten seed-compatible closed prime chain. Remaining cases are unbounded boundary width or bounded boundary width with two growing arms.
+- 2026-12-10 15:12 UTC — A [shared-seed two-arm replay](erdos1052-two-arm-common-three-seed-obstruction-2026-12-10.md) forces two extra repeated primes throughout a ≡ 63 (mod 126), excluding this geometry when at most two odd primes repeat.
 
 ## Completion gates
 
