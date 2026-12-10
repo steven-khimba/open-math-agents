@@ -143,8 +143,8 @@ def main():
     parser.add_argument("--retry-only", action="store_true")
     parser.add_argument("--retry-timeout", type=float, default=30.0)
     args = parser.parse_args()
-    if args.last_a < 1 or args.timeout <= 0:
-        parser.error("require last-a >= 1 and timeout > 0")
+    if args.last_a < 1 or args.timeout <= 0 or args.retry_timeout <= 0:
+        parser.error("require last-a >= 1 and both timeouts > 0")
 
     assert chase(3, 2, 1, 15) == ("SOLUTION", "90")
     assert chase(5, 4, 18, 15) == (

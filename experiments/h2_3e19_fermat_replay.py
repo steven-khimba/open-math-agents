@@ -44,7 +44,7 @@ def verify(a, root, collision):
             if p not in seen:
                 seen.add(p)
                 pending.append(p + 1)
-    raise AssertionError((t, root, collision))
+    raise AssertionError((a, root, collision))
 
 
 FINITE_WITNESSES = (
