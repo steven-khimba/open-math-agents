@@ -1,5 +1,7 @@
 # H2 cascade and factorisation ledger through e = 54 (2026-12-10)
 
+> The [later binary-seed theorem](erdos1052-h2-1201-definitive-exclusions-2026-12-10.md) closes both remaining 1201 pairs. The counts below describe the factorisation methods and their historical dispositions.
+
 Stream 3 of the [current five-stream plan](erdos1052-five-stream-plan-2026-12-10.md). Replay:
 `experiments/h2_gp_cascade.py` modes `partial` / `resolve` /
 `resolve-file`; outputs `experiments/reports/h2_partial_19_36.json`,

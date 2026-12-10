@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "tool": {
+    "name": "GMP-ECM",
+    "version": "7.0.7",
+    "source_url": "https://gitlab.inria.fr/zimmerma/ecm/-/archive/git-7.0.7/ecm-git-7.0.7.tar.gz",
+    "source_sha256": "cfc1c0745694e7b24a8a373d8e854f8ab42cff177dbd98beba3b093e3858ca8a",
+    "binary_sha256": "2c9b66ba132ae4510d0935ff9513c6e6d0d422239d27f201b98a77bb6c223b89",
+    "gmp_version": "6.3.0",
+    "upstream_test_suite": {"total": 5, "pass": 5, "fail": 0},
+    "installation": "temporary local build only"
+  },
+  "targets": [
+    {
+      "z": 1201,
+      "e": 32,
+      "cofactor": "2371999108677270198171060593039465279214429743704897119805902336272046324578790126623186132393773",
+      "identity": "1201^32 + 3 = 148 * cofactor",
+      "factordb_record": 1100000004591690154,
+      "factordb_status": "C",
+      "experiments": [
+        {"method": "P-1", "B1": 10000000, "stage_2": "automatic", "outcome": "NO_FACTOR"},
+        {"method": "P-1", "B1": 100000000, "stage_2": "automatic", "elapsed_seconds": 21, "outcome": "NO_FACTOR"},
+        {"method": "P+1", "B1": 1000000, "stage_2": "automatic", "x0_first": 2, "x0_last": 21, "runs": 20, "outcome": "NO_FACTOR"},
+        {"method": "P+1", "B1": 3000000, "stage_2": "automatic", "x0_first": 22, "x0_last": 31, "runs": 10, "elapsed_seconds": 13, "outcome": "NO_FACTOR"},
+        {"method": "ECM", "B1": 1000000, "stage_2": "automatic", "sigma_first": 1000001, "sigma_last": 1000300, "curves": 300, "elapsed_seconds": 568, "outcome": "NO_FACTOR"},
+        {"method": "ECM", "B1": 3000000, "stage_2": "automatic", "sigma_first": 1100001, "sigma_last": 1100050, "curves": 50, "elapsed_seconds": 277, "outcome": "NO_FACTOR"}
+      ]
+    },
+    {
+      "z": 1201,
+      "e": 47,
+      "cofactor": "4556347931854305528513153645722607808721441271099325377589638334918756640363539923961703462464512250609171757452263724847803072959243065787601",
+      "identity": "1201^47 + 1 = 2 * 601 * cofactor",
+      "factordb_record": 1100000000012348063,
+      "factordb_status": "C",
+      "experiments": [
+        {"method": "P-1", "B1": 10000000, "stage_2": "automatic", "outcome": "NO_FACTOR"},
+        {"method": "P-1", "B1": 100000000, "stage_2": "automatic", "elapsed_seconds": 30, "outcome": "NO_FACTOR"},
+        {"method": "P+1", "B1": 1000000, "stage_2": "automatic", "x0_first": 2, "x0_last": 21, "runs": 20, "outcome": "NO_FACTOR"},
+        {"method": "P+1", "B1": 3000000, "stage_2": "automatic", "x0_first": 22, "x0_last": 31, "runs": 10, "elapsed_seconds": 17, "outcome": "NO_FACTOR"},
+        {"method": "ECM", "B1": 1000000, "stage_2": "automatic", "sigma_first": 2000001, "sigma_last": 2000300, "curves": 300, "elapsed_seconds": 680, "outcome": "NO_FACTOR"},
+        {"method": "ECM", "B1": 3000000, "stage_2": "automatic", "sigma_first": 2100001, "sigma_last": 2100050, "curves": 50, "elapsed_seconds": 345, "outcome": "NO_FACTOR"}
+      ]
+    }
+  ],
+  "interpretation": "Bounded negative computation only; no factor-size lower bound and no H2 exclusion follows."
+}

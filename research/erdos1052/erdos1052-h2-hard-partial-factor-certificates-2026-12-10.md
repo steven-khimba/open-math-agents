@@ -1,5 +1,7 @@
 # H2 hard pairs: 14 of 15 excluded without complete successor factorisation (2026-12-10)
 
+> The [later binary-seed theorem](erdos1052-h2-1201-definitive-exclusions-2026-12-10.md) closes both remaining 1201 pairs. The counts below describe the factorisation methods and their historical dispositions.
+
 The 120-second full-GP cascade left 15 pairs incomplete in `19 ≤ e ≤ 36`.
 An independent partial-factor route now excludes 14 of them. The only pair
 still unresolved from that list is `(z,e) = (1201,32)`.

@@ -1,5 +1,7 @@
 # H2 exponents 37–54: 40 of 41 hard pairs excluded by partial factors (2026-12-10)
 
+> The [later binary-seed theorem](erdos1052-h2-1201-definitive-exclusions-2026-12-10.md) closes both remaining 1201 pairs. The counts below describe the factorisation methods and their historical dispositions.
+
 The full-GP cascade left 41 incomplete pairs after the stronger partial screen
 for `37 ≤ e ≤ 54`. An independent partial-factor route now excludes 40. The
 only pair still unresolved in this exponent range is `(z,e) = (1201,47)`.

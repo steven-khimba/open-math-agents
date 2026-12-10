@@ -23,6 +23,7 @@ Check Hargrave v6 and its dependency closure, rebuild using the pinned toolchain
 - 2026-12-10 15:31 UTC — [Generated Row6 shard](erdos1052-row6-compositional-generator-2026-12-10.md) kernel-checked 1,000 actual reached nodes, only propext, in 18 seconds and below 1 GB RSS. Full root assembly and an artefact lifecycle are still needed.
 - 2026-12-10 16:07 UTC — The 10,000-node module passed in 520 seconds at 3.20 GB peak RSS. The full retry moved to 2,000-node modules. The first of 133 passed in 26 seconds at 1.01 GB RSS; the second was live at the last check.
 - 2026-12-10 16:16 UTC — The [compact-cut builder](erdos1052-row6-compositional-generator-2026-12-10.md) generated 323 modules covering all 265,010 nodes with limited exports. Cuts 0–3 passed in the current build, including the cut that previously hit Lean's default heartbeat limit.
+- 2026-12-10 16:30 UTC — The live compact build has kernel-checked cuts 0000–0029. Cut 0030 is next; the final root and OMA acceptance remain pending.
 
 ## 2. Low H2 exponents
 
@@ -35,6 +36,7 @@ Check the archive's hypothesis-free cube theorem against the upstream predicate,
 - 2026-12-10 15:45 UTC — For 3¹³ in phase `v₂(a)=3`, the [divisor ladder](erdos1052-h2-3e13-phase3-divisor-ladder-2026-12-10.md) excluded all 51 prime-divisor progressions through 239. The least untreated prime index is 241.
 - 2026-12-10 15:47 UTC — [Local Lean cube exclusion](erdos1052-h2-cube-local-kernel-replay-2026-12-10.md) passed after rebuilding 33 archive dependencies. The exact exponent-three subset of H2 is impossible. Upstream packaging remains open.
 - 2026-12-10 16:07 UTC — The [3¹³ ladder](erdos1052-h2-3e13-phase3-large-factor-ladder-2026-12-10.md) excluded 28 more infinite progressions and proved the 241 auxiliary cofactor composite. The [3¹¹ LTE lemma](erdos1052-h2-3e11-uniform-fermat-lte-2026-12-10.md) restricts every dyadic phase and independently excludes odd exponents divisible by 3⁸. Both replays passed.
+- 2026-12-10 16:30 UTC — The [3¹¹ abundance replay](erdos1052-h2-3e11-forced-terminal5-2026-12-10.md) forces simple terminal 5 in every candidate. For 3¹⁹, [Fermat-prime phase exclusions](erdos1052-h2-3e19-fermat-prime-index-progressions-2026-12-10.md) apply on ten index progressions whenever the first Fermat factor is itself prime.
 
 ## 3. H2 factorisation and certificates
 
@@ -49,6 +51,7 @@ Account for the 134 original pairs, retaining the existing 119 exclusions and 15
 - 2026-12-10 15:45 UTC — [Partial successor certificates](erdos1052-h2-hard-partial-factor-certificates-2026-12-10.md) excluded 14 of the original 15 timeouts. Only (1201,32) remains from that batch. The remaining composite successor cofactor resisted a 600-second PARI attempt.
 - 2026-12-10 16:07 UTC — The [later hard-pair ledger](erdos1052-h2-hard-partial-factor-certificates-37-54-2026-12-10.md) replayed 40 exclusions, leaving (1201,47) in its batch. For 3¹⁹, [75 divisor certificates](erdos1052-h2-3e19-divisor-progressions-2026-12-10.md) passed, and the [all-phase abundance argument](erdos1052-h2-3e19-forced-terminal-2026-12-10.md) forces simple terminal 17 in every candidate.
 - 2026-12-10 16:16 UTC — The [phase-two terminal 17 replay](erdos1052-h2-3e19-terminal17-phase2-ladder-2026-12-10.md) excluded 20 new infinite divisor progressions. A further exact two-cofactor ECM experiment is running on the remaining (1201,32) and (1201,47) inputs.
+- 2026-12-10 16:30 UTC — The [binary-three theorem](erdos1052-h2-binary-three-collision-theorem-2026-12-10.md) [definitively excludes both 1201 pairs](erdos1052-h2-1201-definitive-exclusions-2026-12-10.md). The [repeated-exponent screen](erdos1052-h2-repeated-exponent-phases-2026-12-10.md) now excludes 1,670 whole phases. The [uniform forest bound](erdos1052-h2-simple-three-forest-bound-2026-12-10.md) reduces all odd repeated exponents with binary exponent at least ten to five possible repeated bases. An [initial-Fermat conditional screen](erdos1052-h2-initial-fermat-55-64-2026-12-10.md) covers four bases for e=55–64 and leaves three incomplete in that branch.
 
 ## 4. Width-nine fork and coverage
 
@@ -64,6 +67,7 @@ Distinguish rectangular bounds from total-cost bounds. Replay both domains throu
 - 2026-12-10 16:11 UTC — Exact [resultant and finite-field replays](erdos1052-width9-indirect-odd-square-resultants-2026-12-10.md) excluded the saturated indirect odd branch with non-Mersenne least base and exponent r² for all odd primes r through 23. The two polynomial conditions reduce each r with a completely factored resultant to a finite set of actual base pairs.
 - 2026-12-10 16:12 UTC — PARI proved primality for the larger resultant factors, extending the same exact exclusion through r=31.
 - 2026-12-10 16:16 UTC — The [direct odd proof](erdos1052-width9-direct-odd-low-origin-2026-12-10.md) closes the saturated direct odd case. A separate [Pell reduction](erdos1052-width9-indirect-odd-even-receiver-2026-12-10.md) excludes every odd square least exponent in the saturated indirect case when the receiving exponent is even.
+- 2026-12-10 16:30 UTC — The [corrected parity exclusion](erdos1052-width9-direct-even-unsaturated-parity-2026-12-10.md) closes the direct-even topology with 4|e, least repeated base 1 mod 4, and exactly two simple children.
 
 ## 5. Uniform bound through boundary width and depth
 
@@ -76,12 +80,13 @@ Start from the checked boundary-depth composition. Expose the width dependence i
 - 2026-12-10 15:31 UTC — The [phase-forced repeat theorem](erdos1052-phase-forced-even-repeats-2026-12-10.md) generalises the complementary-root argument to arbitrary supplied simple columns and branching shapes.
 - 2026-12-10 16:07 UTC — The [cycle input bound](erdos1052-physical-cycle-input-inequality-2026-12-10.md) proves that a terminal unary cycle of length L requires exterior input at least (3/2)^L. A separate agent is investigating order intersections and conservation for two unbounded arms.
 - 2026-12-10 16:16 UTC — The [shared-seed countermodel](erdos1052-shared-seed-two-deep-arms-countermodel-2026-12-10.md) has two pure arms of depths ten and nine, each root supplied once by the same seed and no internal binary collision. The arbitrary-depth construction establishes this order and visible-supply compatibility without closing all successor cofactors.
+- 2026-12-10 16:30 UTC — The [first Fermat layer](erdos1052-initial-fermat-forced-charge-2026-12-10.md) forces an extra repeated base and another boundary contribution for the exact shared-seed example. This sharpens the necessary conditions for completing the two selected arms.
 
 ## Distance to a solution
 
 2026-12-10 16:02 UTC. H1 is closest to a local end-to-end Lean result. The bridge checks and the exact-integer replay covered all 265,010 archived 5² nodes. The first 10,000-node Lean module hit the recursion limit and passed on retry. The full build now uses smaller modules. The full root and exact upstream checker verdict remain pending.
 
-H2 has five outstanding pairs through exponent 54 after incorporating the archive's low-exponent results. They are `(3,11)`, `(3,13)`, `(3,19)`, `(1201,32)` and `(1201,47)`. The first three still require all-binary-exponent arguments. The last two have unresolved composite cofactors in their demand cascades. The [later certificate ledger](erdos1052-h2-hard-partial-factor-certificates-37-54-2026-12-10.md) records 40 of 41 timeout exclusions. The exact acceptance of the low-exponent archive results remains a separate obligation, with a local kernel replay for the cube case. Exponents 55 and higher still need coverage.
+Through repeated exponent 54, only `3^11`, `3^13` and `3^19` still need all-binary-exponent arguments, taking the archive's low-exponent results into account. Both former `1201` timeouts are excluded by the binary seed theorem. The exact upstream acceptance of the low-exponent archive results remains a separate obligation, with a local kernel replay for the cube case. Exponents 55 and higher still need general coverage.
 
 At width nine the nonreturning fork is excluded at both anchors for all costs. The two-repeat case in which the least repeated origin reaches the other and the cases with three to five repeats remain open. The [uniform-bound audit](erdos1052-uniform-bound-gap-audit-2026-12-10.md) isolates the general obstacle for the structural route. It needs to handle unbounded boundary size and the bounded-boundary case with two arbitrarily long simple arms. These are open proof obligations; a finite case count gives no estimate of the time remaining.
 
