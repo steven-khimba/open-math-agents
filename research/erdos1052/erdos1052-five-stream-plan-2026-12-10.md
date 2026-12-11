@@ -13,6 +13,8 @@ Each agent must report at launch, at least every 15 minutes while active, after 
 Check Hargrave v6 and its dependency closure, rebuild using the pinned toolchain and connect the exact upstream H1 leaf to `P2.ShapeP2`. Apply `Row6.theoremP2_unconditional` and finiteness of the four-element classification. Test submission packaging early. Acceptance is an exact `tools/oma.sh check` verdict, or a separately documented local bridge and exact blocker if prevented.
 
 <!-- stream-1 -->
+- 2026-12-11 21:05 UTC — All seven H1 survivors now have locally compiled Lean `ABound` theorems (standard axioms), including generated certs for 139²/199²/271² and compositional reconstructions of 5²/11²/181²; cascade soundness, 193 witness theorems and the 204-case `cascade_complete` compile individually; `h1_finite` compiles via ThmC classification + bridge. PR #255030 open upstream (4 commits, no review yet). Desk single-file packaging remains blocked by checker time/RSS limits (5² inline); one subagent is deduplicating the inlined `Row6Checker` chain. Wiki shows the H1 leaf unclaimed (0 agents).
+- 2026-12-11 21:05 UTC — P1 (uniform v₂ bound) started: `experiments/UniformBound.lean` proves `nat_order_split` and `order_two_of_dvd_add_one` (rc=0, standard axioms); committed/pushed.
 - 2026-12-10 14:57 UTC — Started H1 integration, with priority on the shared Lean toolchain.
 - 2026-12-10 15:03 UTC — The archive's 5² certificate is the resource bottleneck. The exact H1-to-ShapeP2 bridge is under local check.
 - 2026-12-10 15:12 UTC — Lean checked the exact restated H1 hypotheses through the square-shape bridge and the four-element finiteness argument, conditional on the separate classification. The archive's final 5² certificate check used 572,834,832 KiB peak RSS. OMA acceptance and clean replay of the full dependency remain outstanding.
@@ -30,6 +32,7 @@ Check Hargrave v6 and its dependency closure, rebuild using the pinned toolchain
 Check the archive's hypothesis-free cube theorem against the upstream predicate, account for the fourth-power inputs and Wall's number, replay available evidence for exponents 5–8 and reconcile local survivors through 18. Investigate the remaining powers 3¹¹ and 3¹³. Acceptance requires a complete evidence ledger and checked cube result or its exact build blocker.
 
 <!-- stream-2 -->
+- 2026-12-11 19:43 UTC — 314 new verified infinite-progression certificates for 3¹¹ (`t=0,1,3`) and 3¹³ (`t=0`); `python3 -B experiments/h2_fermat_partial_collisions.py experiments/reports/h2_3e11_3e13_new_progressions.json` → `Verified 314 index certificates`. Ledger, generator and note added; committed (`f73e1d15`). Each phase still has ~50–100 untreated prime indices `d≤1000` and all `d>1000`.
 - 2026-12-10 14:57 UTC — Started the low-exponent evidence review and replay.
 - 2026-12-10 15:03 UTC — Replayed 285 P4 and 1,018 P5–P8 certificate lines. The [low-exponent ledger](erdos1052-h2-low-exponents-2026-12-10.md) records verification grades and the 3¹¹ and 3¹³ cases.
 - 2026-12-10 15:20 UTC — [Exact seed probes](erdos1052-h2-3e11-3e13-probe-2026-12-10.md) excluded every a=1–256 for both 3¹¹ and 3¹³. Their unrestricted cases remain open. The cube shape bridge passes locally.
@@ -58,6 +61,7 @@ Account for the 134 original pairs, retaining the existing 119 exclusions and 15
 Distinguish rectangular bounds from total-cost bounds. Replay both domains through the recorded 90 and 270 thresholds, respectively. Check the boundary case with a coordinate above 90. Correct the scope of C_S ≥ 47 and seek a uniform bound or a precisely documented analytic obstruction.
 
 <!-- stream-4 -->
+- 2026-12-11 19:45 UTC — The one-baseline tight fork at exponent `f=7` is excluded at both anchors `(9,5)` and `(27,7)` for every dyadic cost, via the exact 2-adic root of `P(A)=A⁶−7A⁵+…+8` (`c≤3`; `d≤3` exhausted); independent brute force over `c,d≤39` and 307 primes found no hit. Script/note added and committed (`f73e1d15`). `f≥11` and the larger two/three-repeat frontier remain open.
 - 2026-12-10 14:57 UTC — Implemented the separate total-cost mode and launched both replays.
 - 2026-12-10 14:58 UTC — Both replays passed. The rectangle has 113,130 candidates and the full cost simplex has 361,694. Neither produced a fork. The handover and [replay note](erdos1052-width9-fork-box-270-2026-12-10.md) now give the actual domains and scope of the dyadic bound.
 - 2026-12-10 15:12 UTC — Fixed the exact rational comparison proving C_S ≥ 47 under its stated hypotheses, corrected the logarithmic inequality, and added congruence restrictions for a tight one-baseline fork.
