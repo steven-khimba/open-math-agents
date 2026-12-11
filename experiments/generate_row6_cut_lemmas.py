@@ -296,7 +296,7 @@ def emit_chunked(output_dir: Path, nodes: list[Node], root: Node, prime: int,
                 target.write(f"theorem full_check_ok : check Pc cert_{root.number} "
                              f"{state_args(root.state)} = true := cert_{root.number}_ok\n\n")
                 target.write(f"theorem full_run_ok : run Pc cert_{root.number} = true := by\n"
-                             f"  simpa [run] using full_check_ok\n\n"
+                             f"  exact full_check_ok\n\n"
                              f"#print axioms full_run_ok\n\n")
             target.write("end Row6GeneratedCut\n")
         chunks.append({"module": module, "first": first, "last": last - 1,
@@ -421,7 +421,7 @@ def emit_compact(output_dir: Path, nodes: list[Node], root: Node, prime: int,
                          f"  exact {compact_proof(module.fragment)}\n\n")
             if module.number == final_ref.module:
                 target.write(f"theorem full_run_ok : run Pc cut_{module.number} = true := by\n"
-                             f"  simpa [run] using cut_{module.number}_ok\n\n"
+                             f"  exact cut_{module.number}_ok\n\n"
                              f"#print axioms full_run_ok\n\n")
             target.write("end Row6GeneratedCut\n")
         manifest_modules.append({
