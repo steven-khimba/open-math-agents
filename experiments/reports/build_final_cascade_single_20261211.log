@@ -1,0 +1,163 @@
+/tmp/FinalCascadeSingle.lean:677:12: warning: This simp argument is unused:
+  hpe.factorization
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.lookup_cons, hnone]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/FinalCascadeSingle.lean:677:31: warning: This simp argument is unused:
+  List.lookup_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hpe.factorization, hnone]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/FinalCascadeSingle.lean:684:12: warning: This simp argument is unused:
+  hpe.factorization
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finsupp.single_eq_of_ne hne, hlk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/FinalCascadeSingle.lean:694:50: warning: Variable name `hz2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/FinalCascadeSingle.lean:844:6: warning: `Finsupp.finset_sum_apply` has been deprecated: Use `Finsupp.finsetSum_apply` instead
+/tmp/FinalCascadeSingle.lean:1185:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/FinalCascadeSingle.lean:1214:12: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/FinalCascadeSingle.lean:1324:10: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/tmp/FinalCascadeSingle.lean:1508:0: warning: automatically included section variable(s) unused in theorem `ThmA.below_succ`:
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit h in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/FinalCascadeSingle.lean:1761:19: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/FinalCascadeSingle.lean:1784:5: warning: Variable name `hmin` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmin
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/FinalCascadeSingle.lean:2011:9: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/tmp/FinalCascadeSingle.lean:2355:0: warning: automatically included section variable(s) unused in theorem `Row6.KC.prime`:
+  hz
+  hz2
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hz hz2 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/FinalCascadeSingle.lean:2356:0: warning: automatically included section variable(s) unused in theorem `Row6.KC.ne_two`:
+  hz
+  hz2
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hz hz2 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/FinalCascadeSingle.lean:2357:0: warning: automatically included section variable(s) unused in theorem `Row6.KC.ne_z`:
+  hz
+  hz2
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hz hz2 in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/FinalCascadeSingle.lean:2376:0: warning: automatically included section variable(s) unused in theorem `Row6.KC.dvd_of_sub`:
+  hz
+  hz2
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hz hz2 h in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/FinalCascadeSingle.lean:2417:37: warning: `Finsupp.finset_sum_apply` has been deprecated: Use `Finsupp.finsetSum_apply` instead
+/tmp/FinalCascadeSingle.lean:2442:10: warning: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.factorization_eq_zero_of_not_dvd hzm', Ne.symm hz2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/FinalCascadeSingle.lean:2516:0: warning: automatically included section variable(s) unused in theorem `Row6.below_succ`:
+  hz
+  hz2
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hz hz2 h in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/FinalCascadeSingle.lean:2600:5: warning: Variable name `hmin` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmin
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/tmp/FinalCascadeSingle.lean:2818:0: warning: automatically included section variable(s) unused in theorem `Row6.Inv.advance`:
+  hz
+  hz2
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hz hz2 h in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/tmp/FinalCascadeSingle.lean:2884:10: warning: This simp argument is unused:
+  Finsupp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.factorization_eq_zero_of_not_dvd hzS, Ne.symm hz2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/tmp/FinalCascadeSingle.lean:2909:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Row6GeneratedCut11.full_run_ok' depends on axioms: [propext]
+'Row6GeneratedCut181.full_run_ok' depends on axioms: [propext]
+/tmp/FinalCascadeSingle.lean:6654:8: error(lean.unknownIdentifier): Unknown identifier `ThmA.rho_eq_div`
+/tmp/FinalCascadeSingle.lean:6674:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'Row6.abound_139_2_local' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/tmp/FinalCascadeSingle.lean:8045:20: error: Type mismatch
+  [3, 5, 11, 139, 181, 199, 271]
+has type
+  List ?m.34
+but is expected to have type
+  Set ℕ
+/tmp/FinalCascadeSingle.lean:8044:25: error: unsolved goals
+h5 : Cascade.ABoundLocal 5 2 43
+⊢ H1SetLocal.Finite
+'h1_finite_cascade_of5' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+real 1167.20
+user 1371.15
+sys 1809.26

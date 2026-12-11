@@ -18,6 +18,24 @@ parts = []
 # 1) CascadeSound.lean whole (starts with import Mathlib)
 parts.append((BASE / "bridge/CascadeSound.lean").read_text())
 
+# The cascade file contains the common ThmA statement/checker chain, but the
+# Row6 certificates below also need the generic ThmA soundness lemmas and the
+# Row6 checker/soundness definitions.  Inline only those additional modules so
+# the already-included ThmA declarations are not duplicated.
+for name in ("ThmASound", "Row6Checker", "Row6Sound"):
+    src = (ARCH / f"{name}.lean").read_text()
+    src = re.sub(r"^import .*$", "", src, flags=re.M)
+    parts.append(f"\n-- ===== {name} =====\n{src}\n")
+
+# Row6.abound_of_run uses this quotient form of rho.  CascadeSound keeps only
+# the sigmaStar prefix of ThmAGraham, so add the one later theorem needed by
+# the Row6 bridge without duplicating the rest of that module.
+graham = (ARCH / "ThmAGraham.lean").read_text()
+rho_start = graham.index("theorem rho_eq_div")
+rho_end = graham.index("\n/-! ## The closure chase", rho_start)
+parts.append("\nnamespace ThmA\n\n" + graham[rho_start:rho_end] +
+             "\n\nend ThmA\n")
+
 # 2) witness chunks + abundance witnesses (strip imports; keep set_options of chunk0)
 for i in range(9):
     src = (BASE / f"bridge/CascadeWit{i}.lean").read_text()
@@ -39,14 +57,17 @@ for z in (139, 199, 271):
 
 # 4) compositional sections for 11/181: from Single11/Single181, the
 #    generated-module region between the support marker and the abound block.
-def compact_section(single_path):
+def compact_section(single_path, namespace):
     src = Path(single_path).read_text()
     start = src.index("-- ===== Row6GeneratedSupport.lean =====")
     end = src.index("\nnamespace Row6\n\nopen ThmA (rho)")
-    return src[start:end]
+    section = src[start:end]
+    return section.replace("Row6GeneratedCut", namespace)
 
-parts.append(compact_section(REPO / "experiments/bridge_h1/Single11.lean"))
-parts.append(compact_section(REPO / "experiments/bridge_h1/Single181.lean"))
+parts.append(compact_section(
+    REPO / "experiments/bridge_h1/Single11.lean", "Row6GeneratedCut11"))
+parts.append(compact_section(
+    REPO / "experiments/bridge_h1/Single181.lean", "Row6GeneratedCut181"))
 
 # 5) adapted abound block from Single139Finite (Row6 namespace with
 #    ABoundLocal def + abound_of_run + abound_139_2_local), without prints
@@ -102,13 +123,16 @@ def H1SetLocal : Set ℕ :=
       (∀ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = z) ∧
         n.factorization z = 2}
 
+def H1Survivors : Finset ℕ := {3, 5, 11, 139, 181, 199, 271}
+
 theorem h1_finite_cascade_of5 (h5 : Cascade.ABoundLocal 5 2 43) :
     H1SetLocal.Finite := by
-  have hfin : ∀ z ∈ ([3, 5, 11, 139, 181, 199, 271] : Set ℕ),
+  have hfin : ∀ z ∈ (H1Survivors : Set ℕ),
       {n : ℕ | ThmA.IsUnitaryPerfect n ∧
         (∀ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = z) ∧
           n.factorization z = 2}.Finite := by
     intro z hz
+    change z ∈ H1Survivors at hz
     fin_cases hz
     · exact Cascade.finite_h1_fixed (by norm_num) (by norm_num) Row6.abound_3_2_local
     · exact Cascade.finite_h1_fixed (by norm_num) (by norm_num) h5
@@ -117,11 +141,11 @@ theorem h1_finite_cascade_of5 (h5 : Cascade.ABoundLocal 5 2 43) :
     · exact Cascade.finite_h1_fixed (by norm_num) (by norm_num) Row6.abound_181_2_local
     · exact Cascade.finite_h1_fixed (by norm_num) (by norm_num) Row6.abound_199_2_local
     · exact Cascade.finite_h1_fixed (by norm_num) (by norm_num) Row6.abound_271_2_local
-  have hU : (⋃ z ∈ ([3, 5, 11, 139, 181, 199, 271] : Set ℕ),
+  have hU : (⋃ z ∈ (H1Survivors : Set ℕ),
       {n : ℕ | ThmA.IsUnitaryPerfect n ∧
         (∀ p : ℕ, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = z) ∧
           n.factorization z = 2}).Finite :=
-    Set.Finite.biUnion (Set.finite_memFinset _) hfin
+    Set.Finite.biUnion H1Survivors.finite_toSet hfin
   apply hU.subset
   intro n hn
   obtain ⟨hU', z, hzlt, honly, hfact⟩ := hn
