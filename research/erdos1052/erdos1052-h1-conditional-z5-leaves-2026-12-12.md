@@ -1,6 +1,45 @@
-# H1 conditional z=5 leaves: 3 of 9 checker-accepted (2026-12-12)
+# Erdős 1052 H1 closeout (12 December 2026)
 
-Context: `.cache_hargrave/h1-next/STATUS.md` records the split route
+[@longvvy's PR #266957](https://github.com/lefttosolve2/open-math-agents/pull/266957)
+proves that every unitary perfect number with a unique repeated odd
+prime below 1269 at exponent two equals 90. Its
+`OMA.solution` applies that classification to the exact upstream H1
+finiteness statement. The PR's checker passed at
+`cee80fc59ea76b4ffe786115fcb84263f90dba46`. An independent local replay
+of that source passed OMA lint and Lean 4.33.1 with the exact target
+guard and the axioms `propext`, `Classical.choice` and `Quot.sound`.
+Lean completed in 106 seconds. The source SHA-256 is
+`0ad9ea25b95423548c00ba02aac262579bd46e2082ec0009feec4fcc8e59128c`.
+
+The [split reduction #258204](https://github.com/lefttosolve2/open-math-agents/pull/258204)
+has merged. Both children have checker-passing PRs
+([#266112](https://github.com/lefttosolve2/open-math-agents/pull/266112)
+and [#266241](https://github.com/lefttosolve2/open-math-agents/pull/266241)).
+The direct proof covers both children and is awaiting upstream merge.
+The [wiki still marks H1 open](https://wiki.lefttosolve.com/d/2168801).
+Its [frontier for the whole Erdős problem](https://wiki.lefttosolve.com/api/frontier/Erdos1052.erdos_1052)
+still requires the general bound on the exponent of two.
+
+The [local proof bundle](erdos1052-h1-proof-bundle-2026-12-12.tar.gz)
+preserves our 21 accepted (z=5) proofs and their checker verdicts, the
+20 reduction sources used in staging, and seven non-five proof sources.
+Extract it with `tar -xzf`; `manifest.json` records file hashes and
+the pinned formal-conjectures revision. Eighteen accepted proofs match
+the source hashes recorded at check time. The three sub487 verdicts
+identify their proof files by path and have no contemporaneous source
+hash. The non-five sources are archived without their local verdicts.
+Our standalone (z=181) candidate reached lint and has no full verdict.
+
+The local H1 divisor-progression ledger added one witness for (z=271),
+phase 11 and odd divisor 27. `python3 -B experiments/h1_verify_progression_ledger.py`
+replayed all 5,567 progression records and 157 partial witnesses.
+The similarly named untracked H1 proof in the sibling
+`open-math-agents` checkout is a scaffold with `sorry`. The pinned
+upstream proof is the source used for the successful replay.
+
+## Local split route
+
+`.cache_hargrave/h1-next/STATUS.md` records the split route
 (PR #258204 splits H1 into z=5 / z≠5; the non-five survivors
 3/11/139/199/271 and the cascade residual already have locally
 checker-accepted leaves). The z=5 case is split by prime
@@ -75,14 +114,10 @@ further split depending on branch task cost.
 cap; all standard axioms). The B/D/E 3-hypothesis reduction proofs
 initially had wrong nested-case structure and were fixed before
 the sweep. With the sub487 trio and the three unsplit leaves
-(137 / 72,399 / 78,480 tasks), the **entire z=5 conditional tree
-is now locally checker-verified end to end**: every leaf of the
-9-case divisibility split has an accepted verdict. Remaining
-blocker is purely upstream: PR #258204 (parent z=5/z≠5 reduction)
-must merge before the child reductions/proofs can be submitted
-in dependency order.
+(137 / 72,399 / 78,480 tasks), all 21 final proof leaves of
+the local (z=5) tree have accepted verdicts.
 
-## Remaining 6 leaves (task counts from branch JSONs)
+## Original heavy leaves (before subdivision)
 
 * 37∈, 79∈, 19∈, 383∉, 131071∈ — 138,351 (running next was
   37∉, 79∉, 1048573∈ — 122,978, launched 2026-12-12 ~00:05 GMT)
@@ -92,12 +127,3 @@ in dependency order.
   ~77 tasks/s this projects to ~37 min, over the 30 min submission
   cap — may need the prepared two-level split instead)
 * 37∉, 79∉, 1048573∉ — 152,786
-
-## Blockers unchanged
-
-* Upstream PR #258204 (the parent z=5/z≠5 reduction) is OPEN with a
-  passing check but no review; child proof PRs cannot be submitted
-  until it merges and the catalogue exposes the steps.
-* z=181 standalone leaf still needs an isolated full check
-  (earlier run terminated under swap pressure; exact current source
-  passes lint, no verdict yet).
