@@ -7,3 +7,6 @@
 'SuccessorPower.linked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuccessorPower.exact_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuccessorPower.frontier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuccessorPower.power_transfer_bound' depends on axioms: [propext, Quot.sound]
+'SuccessorPower.nineteen_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuccessorPower.radical_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]

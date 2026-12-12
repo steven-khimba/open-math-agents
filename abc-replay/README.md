@@ -69,3 +69,47 @@ with its dependencies installed, run
 The local check used the classical module and its dependencies in a
 smaller Lake project with Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
 Only the classical theorem is needed. The effective version is unused.
+
+## When combining branches cannot work
+
+[power_transfer_bound](Linked.lean#L708) is independent of abc. Write
+X = a^n > 1 and X+b = a^i M w. The exact test bQ ≤ X and
+X w^d ≤ Q^d, with b,d positive, implies **X < M^d**. Indeed Q > 1,
+so b < X. This rules out i ≥ n by divisibility. Now a^i divides b,
+so a^i Q ≤ bQ ≤ X < a^i M w. Cancelling gives Q < M w.
+
+Consider the simple successor trees of a unitary perfect number with
+only one repeated odd prime power z^e. Stop at 2 and z. A simple prime
+occurs in the successor product just once, because that product is 2N.
+Thus after replacing any ancestor-closed subset of simple rows from one
+source, the remaining ordinary primes form a squarefree product w.
+
+Let J count the copies of z in the binary seed and its simple trees,
+and S the copies of 2 in the odd seed and its simple trees. On the binary
+side M ≤ z^J. On the odd side M ≤ 2^S. These bounds are comparable.
+After all replacements the odd product is 2^S z^(e-J), since there are
+e copies of z in total. Dividing by z^e gives the abundance of the odd
+source and its trees, strictly between one and two because the binary
+source has abundance greater than one. Hence z^J < 2^S < 2 z^J.
+On either side a successful test requires X < (2 z^J)^d.
+
+For example, when z^e = 3^19 and the fixed odd closure consumes at
+least five copies, the binary product has M = 3^j with j ≤ 14.
+[nineteen_ceiling](Linked.lean#L731) gives A < 23d for X = 2^A,
+using 3^14 < 2^23. The closure count is an input to this application.
+
+### Taking the true radical
+
+For cuts with a prime source base and i < n the primitive triple after
+cancelling a^i has output c = M w, since neither M nor w contains a.
+The squarefree w divides the radical R of the triple. Therefore c ≤ M R,
+and [radical_ceiling](Linked.lean#L769) proves c R^d ≤ c^d implies
+c ≤ M^d. For i ≥ n the source cancels completely and the output is at
+most two by the abundance bound. Thus for bounded J, these primitive
+triples already satisfy a linear radical estimate, even when X grows.
+This does not exclude other additive identities or settle bounded J.
+
+The Lean proofs cover the arithmetic inequalities with the displayed
+inputs. The application to the two trees above is a counting argument
+on paper. The test at X = 2^21 remains valid, but cannot establish a
+fixed exponent d across an unbounded family with bounded J.
