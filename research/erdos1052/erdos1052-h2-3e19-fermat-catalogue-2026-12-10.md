@@ -8,6 +8,21 @@ certified 99 of the 122 catalogue indices through 512. The union excludes
 index is 480. The new certificates, including at the largest indices,
 apply to every odd multiple of the corresponding `2^t`.
 
+The 12 December replay adds certificates at
+\(t=14,72,91,94,96,118,133,164,195,201\), covering every previously
+open index through 221 for which the catalogue supplies a prime.
+The discovery pass first removed powers of 2 from each successor,
+then tried to factor the remaining odd part with a bounded PARI
+call. The same pass adds nine more certificates beyond 221, at
+230, 267, 297, 329, 370, 375, 416, 431 and 452.
+The ordinary partial-collision verifier checks the resulting
+118 records. Together with the original 42 phase certificates,
+they cover 121 distinct phases. The four catalogue indices through
+512 whose listed factors still lack a successor certificate are
+259, 301, 380 and 468. Including the separate finite
+replay for \(A\le256\), the pure-power branch \(A=2^t\) has 134
+unresolved indices in \(0\le t\le221\). The first is \(t=20\).
+
 The independence from the full seed factorisation is essential. For a
 certain prime divisor `r` of `2^(2^t)+1`, the seed supplies `r` at
 least once for every `a=2^t m` with `m` odd. The row at `r) is
