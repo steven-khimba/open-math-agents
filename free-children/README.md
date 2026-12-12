@@ -1,3 +1,5 @@
+See [the stronger five-unit exclusion and Lean counting lemmas](high-forest.md) for the latest bounds.
+
 # Bounding the negative children of all binary roots together
 
 Suppose N is unitary perfect with sole repeated odd component 3^19.

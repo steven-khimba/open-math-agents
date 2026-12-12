@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse
 import subprocess
-from h2_3e19_free_children import T, LOW, LIMITS, stats, native_input, reverse_prefixes
+from h2_3e19_free_children import T, LOW, LIMITS, native_input, reverse_prefixes
 from h2_3e19_charge_replay import prefix_states
 
 def build(directory):
@@ -42,22 +42,27 @@ def main():
     parser.add_argument('--build',action='store_true')
     parser.add_argument('--counts',nargs='*',type=int,default=[7,5])
     parser.add_argument('--cross',action='store_true')
+    parser.add_argument('--no-supply',action='store_true',
+                        help='use the reverse enumeration and no earlier supply thresholds')
     args=parser.parse_args()
     if args.build:
         build(args.directory)
-    states=list(prefix_states(4095,13,LOW,T))
+    states=(reverse_prefixes(13,LOW,T,True) if args.no_supply
+            else list(prefix_states(4095,13,LOW,T)))
     if args.cross:
-        reverse=reverse_prefixes(13,LOW,T,True)
+        reverse=(list(prefix_states(4095,13,LOW,T)) if args.no_supply
+                 else reverse_prefixes(13,LOW,T,True))
         if not len(states)==len(reverse)==len(set(states))==82478 or set(states)!=set(reverse):
             raise ValueError('prefix mismatch')
         print('Matched all',len(states),'prefixes')
     for count in args.counts:
-        keep=[s for s in states if stats(s)[0]>=count]
-        request=native_input(keep,2**72-1,2**170-1,LOW,0,False,13,LIMITS,T)
+        keep=[s for s in states if sum(r%3==2 for r in s[0])+s[1]>=count]
+        request=native_input(keep,2**72-1,2**170-1,LOW,0,False,13,[] if args.no_supply else LIMITS,T)
         p=subprocess.run([str(args.directory/f'reserve-{count}')],input=request,
                          text=True,capture_output=True,check=True)
         print('minimum',count,'prefixes',len(keep),'visits/open/refined',p.stdout.strip(),flush=True)
-        if int(p.stdout.split()[1]):
+        visits,unresolved,refined=map(int,p.stdout.split())
+        if visits<len(keep) or unresolved or refined:
             raise RuntimeError('unresolved')
 if __name__=='__main__':
     main()
