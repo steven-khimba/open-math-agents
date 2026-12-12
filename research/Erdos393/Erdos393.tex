@@ -1,63 +1,93 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[width=154mm,top=27mm,bottom=28mm,headheight=14pt,headsep=11mm,footskip=12mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,graphicx}
 \usepackage[unicode,colorlinks=true]{hyperref}
 \definecolor{ink}{RGB}{26,55,96}
-\hypersetup{linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Factorisations of factorials},pdfauthor={Steven Kearney}}
+\hypersetup{linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Steven Kearney},pdftitle={How close can the factors of a factorial be?}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
 \DeclareMathOperator{\rad}{rad}
 \newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
-\newcommand{\eps}{\varepsilon}
+\newcommand{\oai}[2]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/#1}{#2}}
+\newcommand{\lts}[2]{\href{https://github.com/lefttosolve2/open-math-agents/blob/e123e2b36501ac044cc3c7a538c70b62c26bad82/#1}{#2}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\scshape Steven Kearney}\fancyhead[R]{\small\itshape Erd\H os problem 393}
+\fancyhead[L]{\small\scshape Steven Kearney}
+\fancyhead[R]{\small\itshape Erd\H os problem 393 in Lean}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{1.5em}
 \linespread{1.04}\raggedbottom
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
 {\LARGE How close can the factors of a factorial be?\par}
 \vspace{7pt}
-{\large A bound for Erd\H os problem 393\par}
+{\large Factorisation width and Erd\H os problem 393 in Lean\par}
 \vspace{12pt}
-Steven Kearney\quad$\cdot$\quad 12 December 2026
+{\large Steven Kearney\par}
+\vspace{2pt}
+{\small\href{mailto:steven@khimba.ai}{\texttt{steven@khimba.ai}}\par}
+\vspace{5pt}
+12 December 2026
 \end{center}
 \begin{abstract}
-Distinct positive integers with product $n!$ must span an interval of
-length at least $n-O_\varepsilon(n^{1/2+\varepsilon})$. We control the
-product of their radicals using a multinomial coefficient. A shorter
-argument formalised in Lean proves that the minimum width tends to
-infinity. Both proofs use the $abc$ theorem from OpenAI's Lean development.
+We prove that the minimum width of a factorisation of $n!$ into
+at least two distinct positive integers tends to infinity. The proof
+uses $abc$ only at exponent two and is formalised in Lean. A separate
+argument, using the full range of exponents in $abc$, shows that the
+minimum width is $n-O_\varepsilon(n^{1/2+\varepsilon})$. The key step
+bounds the product of the radicals of the factors by means of a
+multinomial coefficient.
 \end{abstract}
 
-\section*{1. The endpoint argument}
-For $n\ge2$ write $n!=a_1\cdots a_t$ with $t\ge2$ and positive integers
-$a_1<\cdots<a_t$. The width is $m=a_t-a_1$. Let $f(n)$ be the minimum
-width. For instance, $7!=70\cdot72$ gives $f(7)\le2$. We use
-$\rad(u)=\prod_{p\mid u}p$, with the product over primes.
+\section{The width of a factorisation}
+For $n\ge2$ consider the factorisations
+\[
+ n!=a_1\cdots a_t,\qquad 1\le a_1<\cdots<a_t,\qquad t\ge2.
+\]
+The width is $m=a_t-a_1$. Let $f(n)$ denote the least possible width.
+For instance, $7!=70\cdot72$ gives $f(7)\le2$. The factorisation
+$1\cdot2\cdots n$ gives $f(n)\le n-1$ for every $n\ge2$.
 
-\begin{theorem}
+Erd\H os and Graham~\cite{eg} asked how $f(n)$ behaves and, in particular,
+whether $f(n)=1$ infinitely often. The formal statement of
+problem 393~\cite{fc} asks whether $f(n)$ tends to infinity.
+
+\begin{theorem}\label{main}
 As $n\to\infty$, $f(n)\to\infty$. In particular, only finitely many
 factorials are products of two consecutive positive integers.
 \end{theorem}
 \begin{proof}
-Take a minimiser, so $1\le m\le n-1$ by the factorisation $1\cdots n$.
-Put $g=\gcd(a_1,m)$ and divide $a_1+m=a_t$ by $g$ to get the coprime
-sum $x+y=z$. Every prime dividing $xyz$ is at most $n$, since $x,z$
-divide $n!$ and $y\le n$. The exponent-two case of $abc$ and the elementary
-primorial bound give an absolute constant $C$ such that
+Choose a factorisation of minimum width $m$. Put $g=\gcd(a_1,m)$
+and divide the identity $a_1+m=a_t$ by $g$. This gives the coprime sum
+\[
+ x+y=z,\qquad x=a_1/g,\quad y=m/g,\quad z=a_t/g.
+\]
+Every prime dividing $xyz$ is at most $n$, since $x$ and $z$ divide
+$n!$ and $y\le n$. Write $\rad(u)=\prod_{p\mid u}p$ for the product
+of the distinct prime divisors of $u$. Applying $abc$~\cite{abc} at
+exponent two and using the primorial bound gives an absolute constant
+$C$ such that
 \[
  z\le C\rad(xyz)^2\le C\Bigl(\prod_{p\le n}p\Bigr)^2\le C16^n.
 \]
-If $m\le B$, then $a_t=gz\le BC16^n$. There are at most $B+1$ distinct
-factors in this interval. Thus $n!\le (BC)^{B+1}(16^{B+1})^n$, impossible
-for all sufficiently large $n$ at each fixed $B\ge1$.
+If $m\le B$ for a fixed positive integer $B$, then $a_t=gz\le BC16^n$.
+There are at most $B+1$ distinct factors in the interval, whence
+\[
+ n!\le (BC)^{B+1}(16^{B+1})^n.
+\]
+The factorial eventually exceeds this bound for every fixed $B$.
 \end{proof}
 
-\section*{2. Counting the factors}
+\newpage
+\section{Counting the factors}
 Put $R=\prod_{i=1}^t\rad(a_i)$. A prime may contribute to several
 factors, so the bound for $\rad(n!)$ alone does not control $R$.
-\begin{lemma}
+\begin{lemma}\label{radicals}
 For $2\le t\le n$ we have $R\le 4^{2n}t^n$.
 \end{lemma}
 \begin{proof}
@@ -68,8 +98,8 @@ in $R$ is at most $v_p(n!)$, which is exactly its exponent in
 $n!/\prod_i b_i!$ since $b_i\le L<p$ for all $i$. This multinomial coefficient counts words of prescribed
 letter counts over $t$ letters, so is at most $t^n$.
 \end{proof}
-\newpage
-\begin{theorem}
+
+\begin{theorem}\label{asymptotic}
 For every $\varepsilon>0$ we have
 $n-f(n)=O_\varepsilon(n^{1/2+\varepsilon})$. In particular $f(n)\sim n$.
 \end{theorem}
@@ -88,7 +118,7 @@ unpaired factor is at most $nC16^n$ by the endpoint argument. Consequently
 \[
  n!\le (1+nC16^n)K_\delta^t (2^m R)^{2q}.
 \]
-Taking logarithms, Lemma 2 and Stirling's formula give
+Taking logarithms and using Lemma~\ref{radicals} and Stirling's formula gives
 \[
  n\log n-O(n)\le 2q n\log t+O_\delta(n),
  \qquad t\gg_\delta n^{1/(2q)}.
@@ -102,26 +132,74 @@ Counting the contributions to $v_2(n!)$ gives
  n-O(\log n)=v_2(n!)\le V+\sum_{r\ge1}\lfloor m/2^r\rfloor\le V+m.
 \]
 As $a_1^t\le n!$, we have $2^V\le a_t\le n^{n/t}+n\le2n^{n/t}$.
-Therefore $n-m\ll(n/t)\log n\ll_\delta n^{1-1/(2q)}\log n$.
-Choose $\delta$ small enough that $1-1/(2q)<1/2+\varepsilon$.
+It follows that
+\[
+ n-m\ll(n/t)\log n\ll_\delta n^{1-1/(2q)}\log n.
+\]
+Choose $\delta$ small enough that $1-1/(2q)<1/2+\varepsilon$ and absorb the logarithm into the remaining power of $n$.
 \end{proof}
 
-\section*{3. Scope and sources}
-\small
-The accompanying \href{https://github.com/steven-khimba/open-math-agents/releases/tag/erdos393-v1.0.0}{Lean project}
-checks Theorem 1 and the width-one corollary. Lemma 2 and Theorem 3
-are paper proofs. Steven Kearney prepared this work with OpenAI Codex.
-No priority claim is intended.
+\newpage
+\section{Formal verification and attribution}
+\paragraph{The endpoint argument.}
+The file \texttt{Erdos393.lean} in the proof archive~\cite{release}
+uses OpenAI's formalisation of $abc$~\cite{abc}. The lemma
+\texttt{smooth\_sum} bounds the largest term of the reduced triple.
+The lemma \texttt{endpoints} then gives
+\[
+ a+m\le Cm16^n
+ \quad\text{if}\quad a\mid n!,\quad a+m\mid n!,\quad 1\le m\le n,
+\]
+for positive $a$. The declaration \texttt{Erdos393.erdos\_393} applies
+this estimate to a factorisation of minimum width.
+The corollary \texttt{finite\_width\_one} proves that the set of indices
+with $f(n)=1$ is finite. Lemma~\ref{radicals} and
+Theorem~\ref{asymptotic} are proved on paper only.
 
-\begin{itemize}\setlength{\itemsep}{2pt}
-\item P. Erd\H os and R. L. Graham, \emph{Old and New Problems and Results
-in Combinatorial Number Theory} (1980), p.~76. See
-\href{https://www.erdosproblems.com/393}{problem 393} and its
-\href{https://www.erdosproblems.com/forum/thread/393}{discussion}, including
-T. Tao's ideas and D. Turturean's stronger proposed $n-O(\log n)$ bound.
-\item F. Luca, \emph{The Diophantine equation $P(x)=n!$ and a result of
+\paragraph{Checks.}
+Lean 4.34.1 with Mathlib~\cite{lean} checked the proof.
+The log \texttt{Audit.log} records only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} for all five
+declarations, including the imported $abc$ theorem.
+A separate comparison in \texttt{Compare393.lean} uses Lean 4.33.1
+to check the main statement and the width-one question against
+the reference types~\cite{fc} by definitional equality.
+
+\paragraph{Contributions.}
+Steven Kearney used OpenAI Codex to develop the proofs and prepare
+this paper. The coprimality and prime divisor arguments adapt work
+on problem 936 by Left to Solve contributors~\cite{lts}.
+Luca's polynomial result~\cite{luca} already gives the implication
+from $abc$ to Theorem~\ref{main}. Veljjanoski~\cite{vel} formalised
+that implication. The discussion of problem 393~\cite{fc} includes
+ideas of Tao and a stronger proposed $n-O(\log n)$ bound by Turturean.
+We make no claim of priority.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{eg} P. Erd\H os and R. L. Graham, \emph{Old and New Problems and Results
+in Combinatorial Number Theory} (1980), p.~76.
+\bibitem{fc} T. F. Bloom (ed.), \href{https://www.erdosproblems.com/393}{Erd\H os problem 393}
+and \href{https://www.erdosproblems.com/forum/thread/393}{discussion}.
+The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/393.lean}{Lean statements}, revision \texttt{9097e2f90e66}.
+\bibitem{luca} F. Luca, \emph{The Diophantine equation $P(x)=n!$ and a result of
 M. Overholt}, Glas. Mat. Ser. III 37 (2002), 269--273.
-D. Veljjanoski \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000011}{formalised the implication from $abc$} via shifted polynomials.
-\item OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean}{\emph{The $abc$ conjecture}}, Lean source, commit \texttt{0a7d702ba75d}.
-\end{itemize}
+\bibitem{vel} D. Veljjanoski,
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000011}{conditional formalisation of Erd\H os problem 393}, Palomar, 2 November 2026.
+\bibitem{abc} OpenAI, \oai{preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\emph{The $abc$ conjecture}},
+OpenAI Math Release preprint, 11 December 2026.
+\oai{lean/OAI/NumberTheory/ABC/Main.lean}{Lean sources}, revision \texttt{0a7d702ba75d}.
+\bibitem{lts} Left to Solve contributors, Erd\H os problem 936,
+\lts{reductions/Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1.lean}{factorial plus one, R1.H3.R1}
+and \lts{proofs/Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1.H3.lean}{R1.H3.R1.H3}, revision \texttt{e123e2b36501}.
+\bibitem{release} S. Kearney,
+\href{https://github.com/steven-khimba/open-math-agents/releases/tag/erdos393-v1.0.0}{\emph{Erd\H os problem 393 in Lean}},
+v1.0.0, 12 December 2026.
+\bibitem{lean} The Lean and Mathlib contributors,
+\href{https://github.com/leanprover/lean4/tree/v4.34.1}{\emph{Lean 4}} and
+\href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{\emph{Mathlib}}, revision \texttt{d13f23b723b8}.
+\end{thebibliography}
+\endgroup
 \end{document}
