@@ -120,3 +120,32 @@ theorem prune {ι κ : Type*} (P : Finset ι) (S : Finset κ)
 
 #print axioms prune
 end PathLoss
+
+namespace PathLoss
+
+/-- The two ceiling divisions in loss. D is the required reciprocal loss.
+A capped demand below the unit necessarily equals the uncapped price. -/
+theorem round_loss {U : ℕ} {D n b r : ℚ}
+    (hd : 0 < D) (hb : 0 < b) (hn : 0 ≤ n) (loss : (1-r)*b ≤ n)
+    (small : min U ⌈n * (⌈(U : ℚ)/D⌉₊ : ℚ) / b⌉₊ < U) :
+    (1-r)*(U : ℚ) ≤ (min U ⌈n * (⌈(U : ℚ)/D⌉₊ : ℚ) / b⌉₊ : ℕ) * D := by
+  have hc := Nat.le_ceil ((U : ℚ)/D)
+  have he := Nat.le_ceil (n * (⌈(U : ℚ)/D⌉₊ : ℚ) / b)
+  rw [min_eq_right (by omega : ⌈n * (⌈(U : ℚ)/D⌉₊ : ℚ) / b⌉₊ ≤ U)]
+  apply (div_le_iff₀ hd).mp
+  apply le_trans _ he
+  rw [mul_div_assoc, ← div_mul_eq_mul_div]
+  exact mul_le_mul ((le_div_iff₀ hb).mpr loss) hc (by positivity) (by positivity)
+
+/-- Raising every participating price by the rounded share covers demand.
+Repeated uses of the same price (charges) count with multiplicity. -/
+theorem raise_price {paid demand count : ℕ} (h : paid < demand) (hc : 0 < count) :
+    demand ≤ paid + ((demand-paid+count-1)/count)*count := by
+  have ht := Nat.mod_add_div (demand-paid+count-1) count
+  have hm := Nat.mod_lt (demand-paid+count-1) hc
+  rw [Nat.mul_comm count] at ht
+  omega
+
+#print axioms round_loss
+#print axioms raise_price
+end PathLoss

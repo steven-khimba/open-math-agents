@@ -27,9 +27,27 @@ Given current abundance a and positive target L, a budget total below
 1−a/L implies a < L times the product of the rᵢ. Thus even including
 all the paths the final abundance is strictly below L.
 
-These lemmas verify the inequalities used in deep.cpp and its reserved
-variant. Applying them to the executable also requires complete row
-generation, a valid partition into paths, correct multiplier exclusions,
-valid resource incidences, and outward rounding. These requirements
-have not been certified by Lean. The checks do not prove the result
-of any exhaustive run on their own.
+## Integer prices
+
+Write U = 2^32 and D = 1−a/L > 0. For a path satisfying
+(1−r)b ≤ n with b > 0 and n ≥ 0, the search uses
+
+    f = ceil(U/D)
+    demand = min(U, ceil(n f/b)).
+
+The cap is safe only in conjunction with the strict pruning test. If
+total < U and the path is covered then demand < U. Thus the cap did
+not reduce the price, and round_loss gives (1−r) U ≤ demand D.
+Multiplying prices by D/U now puts the budget in the units of prune.
+
+When the price already paid is below demand, let t be the number of
+inputs counted with multiplicity. For t > 0 the solver raises each
+participating price by (demand−paid+t−1) div t. The lemma raise_price
+checks that the new payment covers the demand. If a charge price is
+raised, the total budget includes the increase for all available
+charges. An input-free start is paid directly from the total.
+
+These lemmas concern exact arithmetic. Lean has not checked the C++
+implementation, machine word bounds, generation of rows, partition
+into paths, multiplier exclusions or resource incidences. The lemmas
+alone do not certify an exhaustive search.

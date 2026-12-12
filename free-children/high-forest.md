@@ -135,3 +135,24 @@ If there is only one residue-3 root it has one or three negative
 children. The product of its negative children is bounded by the
 three highest supplier thresholds, 2^(96+128+170) = 2^394.
 Thus at A ≥ 2^394 every residue-3 root has a positive child too.
+
+## The 170-bit cut without supply tests
+
+The reserved search also closes at H = 2^170 with L = T/(1+2^(-160)).
+After the standard reserve build, run
+
+    python3 -B h2_3e19_short_cut.py build --minimum 5
+
+The reverse enumeration produced 82,478 prefixes. The 36,837 with
+five or more available units closed in 25,838,927 visits with zero
+open states. No supply thresholds were passed to this run.
+
+For odd prime A ≥ 2^169 or A = 2^t with t ≥ 168 every root exceeds
+this H. There are at most 170 retained Mersenne leaves. With the
+13−c charged leaves and c+1 remaining charges this gives at most
+184 non-Mersenne starts above H. The retained abundance exceeds L
+because T(1−372/H)/(1+2^(-257)) > L and A > 257. Thus |F|+c ≤ 4
+at this cut. In particular the odd one-or-three conclusion here uses
+no earlier supply thresholds. The four-row bound for both branches
+at this cut still uses the separate 13-copy result. The terminal 17
+and the fixed closure remain inputs throughout.
