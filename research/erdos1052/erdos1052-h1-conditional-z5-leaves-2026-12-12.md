@@ -44,7 +44,7 @@ staging in `.cache_hargrave/h1-next/direct-small-enumerator/sub487/staging2/`):
 | Sub-leaf flags (…, 1048573∈, 487, 1951) | Tasks | Result |
 |---|---:|---|
 | 487∈ | 40,883 | **accepted 396s, 10.9 GB RSS, standard axioms** |
-| 487∉, 1951∈ | 51,318 | checking (launched 2026-12-12) |
+| 487∉, 1951∈ | 51,318 | **accepted 925s, standard axioms** |
 | 487∉, 1951∉ | 35,830 | **accepted 1137s, 11.1 GB RSS, standard axioms** |
 
 Generation: `generate_conditional_frontier.py` (required/forbidden,
@@ -69,6 +69,18 @@ frontier task counts in parentheses):
 Kernel checks for these 15 are queued sequentially after the
 1951∈ subleaf; largest (E3 83,654, C1 75,716) may still need a
 further split depending on branch task cost.
+
+**Result (2026-12-12): all 15 accepted** by full `tools/check.sh`
+(120s–1475s each; slowest E1 1474.5s, under the 1800s submission
+cap; all standard axioms). The B/D/E 3-hypothesis reduction proofs
+initially had wrong nested-case structure and were fixed before
+the sweep. With the sub487 trio and the three unsplit leaves
+(137 / 72,399 / 78,480 tasks), the **entire z=5 conditional tree
+is now locally checker-verified end to end**: every leaf of the
+9-case divisibility split has an accepted verdict. Remaining
+blocker is purely upstream: PR #258204 (parent z=5/z≠5 reduction)
+must merge before the child reductions/proofs can be submitted
+in dependency order.
 
 ## Remaining 6 leaves (task counts from branch JSONs)
 
