@@ -43,8 +43,8 @@ staging in `.cache_hargrave/h1-next/direct-small-enumerator/sub487/staging2/`):
 
 | Sub-leaf flags (…, 1048573∈, 487, 1951) | Tasks | Result |
 |---|---:|---|
-| 487∈ | 40,883 | pending |
-| 487∉, 1951∈ | 51,318 | pending |
+| 487∈ | 40,883 | **accepted 396s, 10.9 GB RSS, standard axioms** |
+| 487∉, 1951∈ | 51,318 | checking (launched 2026-12-12) |
 | 487∉, 1951∉ | 35,830 | **accepted 1137s, 11.1 GB RSS, standard axioms** |
 
 Generation: `generate_conditional_frontier.py` (required/forbidden,
@@ -52,6 +52,23 @@ limit 4000, missing-required-guard) → `generate_direct_boolean.py`
 → `assemble_conditional_oma.py` (root argument needs the `.root`
 suffix: `<Namespace>.root.checked`). All three subleaf proofs pass
 OMA lint (181–186 KB).
+
+### Remaining heavy leaves pre-split in staging3 (2026-12-12)
+
+The other five heavy leaves were split in place the same way
+(`.cache_hargrave/h1-next/direct-small-enumerator/suball/staging3/`,
+7 new reductions + 15 proofs, **all 22 files pass OMA lint**;
+frontier task counts in parentheses):
+
+* A (138,351): on 4194271, then 20023 → 51,527 / 49,900 / 51,872 / 49,121
+* B (152,324): on 9397, then 6007 → 65,023 / 42,004 / 55,179
+* C (142,508): on 61 → 75,716 / 67,028
+* D (171,191): on 61, then 19 → 50,689 / 55,178 / 65,611
+* E (152,786): on 1279, then 151 → 62,024 / 11,434 / 83,654
+
+Kernel checks for these 15 are queued sequentially after the
+1951∈ subleaf; largest (E3 83,654, C1 75,716) may still need a
+further split depending on branch task cost.
 
 ## Remaining 6 leaves (task counts from branch JSONs)
 
