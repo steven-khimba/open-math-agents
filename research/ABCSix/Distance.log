@@ -1,0 +1,2 @@
+'ABCUniformGap.radical_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ABCUniformGap.powerful_distance' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,38 @@
+Lean 4.34.1 standalone final-file checks, 12 December 2026
+Each final source was read from its pinned ZIP and checked with cached dependencies.
+The Hall audit was then run against the newly compiled WeakHall module.
+These checks do not rebuild all imports or repeat the Lean 4.33.1 comparisons.
+
+WeakHall/WeakHall.lean
+'OAI.NumberTheory.ABC.abc.variants.lt_constant_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hall.weak_hall_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hall.eventual_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Erdos936/standalone/D936.lean
+'Erdos936.erdos_936.variants.two_pow_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos936.erdos_936.variants.two_pow_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos936.erdos_936.variants.factorial_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos936.erdos_936.variants.factorial_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Erdos935/All935.lean
+'Erdos935.erdos_935.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos935.erdos_935.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos935.erdos_935.parts.iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Erdos367/Erdos367.lean
+'Erdos935.erdos_935.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos367.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos367.integer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos367.erdos_367.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Erdos137/Result137.lean
+'Erdos137.erdos_137.variants.finite_powerful_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos137.erdos_137.variants.multiple_powerful_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos137.erdos_137.variants.inclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Erdos393/Erdos393.lean
+'OAI.NumberTheory.ABC.abc.variants.lt_constant_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos393.smooth_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos393.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos393.erdos_393' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos393.finite_width_one' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,512 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=155mm,top=27mm,bottom=26mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{RGB}{22,57,92}
+\definecolor{teal}{RGB}{8,93,91}
+\hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,pdfauthor={Steven Kearney},pdftitle={Radicals, gaps and consecutive products}}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\step}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\problem}[1]{\href{https://www.erdosproblems.com/#1}{#1}}
+\newcommand{\source}[2]{\href{https://github.com/steven-khimba/open-math-agents/releases/tag/#1-v1.0.0}{#2}}
+\newcommand{\repo}[1]{\href{https://github.com/steven-khimba/open-math-agents/tree/abc-six-consequences/research/ABCSix}{#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Steven Kearney}
+\fancyhead[R]{\small\itshape Radicals, gaps and consecutive products}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.035}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Radicals, gaps and consecutive products\par}
+\vspace{7pt}
+{\large Weak Hall and five problems of Erd\H os via $abc$\par}
+\vspace{12pt}
+{\large Steven Kearney\par}
+\vspace{3pt}
+{\small\href{mailto:steven@khimba.ai}{steven@khimba.ai}\quad$\cdot$\quad 12 December 2026\par}
+\end{center}
+\begin{abstract}
+A single inequality relates the distance between two integers to the
+primes dividing them. We apply it to squares and cubes, to powerful
+numbers near powers and factorials, and to products of consecutive
+integers. A polynomial of degree eight gives a short proof that every sufficiently long block of $L$ consecutive positive integers has $\gg L/\log L$ primes
+occurring exactly once in its product. For factorisations of $n!$ into at least two
+distinct positive factors we obtain a minimum width of at least
+$n-(1+o(1))\log_2 n$ using only the exponent-two case of $abc$.
+We distinguish the paper arguments from the results checked in Lean.
+\end{abstract}
+
+\section{Radicals and separation}\label{separation}
+A gap of nine separates $6^3=216$ from $15^2=225$.
+Their greatest common divisor is nine. Dividing it out gives
+$24+1=25$, a coprime sum in which the only primes are $2,3$ and $5$.
+The proof below keeps track of the common factor so that the estimate
+applies to the original gap.
+
+Write $\rad(m)=\prod_{p\mid m}p$ for the product of the distinct primes
+dividing a positive integer $m$, with $\rad(1)=1$. We use the elementary primorial
+estimate $\prod_{p\le x}p\le4^x$ for $x\ge1$. Small radicals force
+large gaps. The useful point is that the two integers need not be coprime.
+
+We use the constant form of $abc$~\cite{abc}. For each $q>1$ there is
+$K_q>0$ such that pairwise coprime positive integers $a+b=c$ satisfy
+$c\le K_q\rad(abc)^q$. We write $A\ll_q B$ if $A\le C_q B$ with $C_q$
+independent of the varying integers.
+
+\begin{lemma}[Gap inequality]\label{gap}
+For distinct positive integers $u,v$, put $H=\max(u,v)$ and $d=|u-v|$.
+For every $0<\eta<1$,
+\begin{equation}\label{ineq}
+                   H^{1-\eta}\ll_\eta d\,\rad(uv).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $g=\gcd(u,v)$. Dividing $\min(u,v)+d=H$ by $g$ gives a coprime
+triple whose radical is at most $(d/g)\rad(uv)$. Take $q=1/(1-\eta)$
+and raise the $abc$ bound to the power $1/q$. This gives
+\[
+  (H/g)^{1-\eta}\ll_\eta (d/g)\rad(uv).
+\]
+Multiplying by $g^{1-\eta}$ leaves the factor $g^{-\eta}\le1$.
+\end{proof}
+We will use the inequality in three ways. Two perfect powers have small
+radicals by definition. For a block of consecutive integers we construct
+a pair of polynomial values a fixed distance apart. For a factorisation
+of $n!$ we choose two factors whose radicals are smallest.
+
+\newpage
+\subsection{The gap between a square and a cube}
+Hall's original question concerns a lower bound of order $\sqrt{x}$
+for a nonzero difference $y^2-x^3$ with $x>0$~\cite{hall}. The weak
+form allows a loss of an arbitrarily small power~\cite{dd,wald}.
+\begin{theorem}[Weak Hall]\label{hall}
+For each $\eps>0$ and all integers $x,y$ with $x\ne0$ and $y^2\ne x^3$,
+\[
+                 |y^2-x^3|\gg_\eps |x|^{1/2-\eps}.
+\]
+\end{theorem}
+\begin{proof}
+For $x>0$ and $y\ne0$ put $H=\max(x^3,y^2)$. Then
+\[
+ \rad(x^3y^2)\le x|y|\le H^{1/3+1/2}=H^{5/6}.
+\]
+Taking $\eta=\eps/3$ in~\eqref{ineq} gives, for $0<\eps<1/2$,
+\[
+ |y^2-x^3|\gg_\eps H^{1/6-\eps/3}\ge x^{1/2-\eps}.
+\]
+If $x<0$ or $y=0$, the gap is at least $|x|^3$. For $\eps\ge1/2$ use integrality.
+\end{proof}
+Applying the theorem with $\eps/2$ gives any prescribed multiplier of
+$|x|^{1/2-\eps}$ for sufficiently large $|x|$, uniformly in $y$. This
+does not give the exponent $1/2$. The Lean statement includes $x=0$
+using $0^0=1$ and $0^s=0$ for $s\ne0$, where a constant below one suffices.
+
+\subsection{Powerful neighbours and problem \problem{936}}
+An integer $m\ge1$ is powerful if every prime divisor occurs at least
+twice. Define its powerful part $B(m)$ and its complementary factor $d(m)$ by
+\[
+ B(m)=\prod_{v_p(m)\ge2}p^{v_p(m)},\qquad
+ d(m)=\prod_{v_p(m)=1}p=\frac{m}{B(m)}.
+\]
+We will repeatedly use
+\begin{equation}\label{power}
+ B(m)\le (m/\rad(m))^2,
+\end{equation}
+since $e\le2(e-1)$ for $e\ge2$.
+\begin{theorem}\label{near}
+Let $x\to\infty$ through a sequence with $\rad(x)=x^{o(1)}$.
+For each fixed nonzero integer $h$, $B(x+h)=x^{o(1)}$.
+Moreover, uniformly over powerful $y\ne x$, $|x-y|\gg_\eps x^{1/2-\eps}$
+for every $\eps>0$ and sufficiently large $x$.
+\end{theorem}
+\begin{proof}
+For $y=x+h>0$, \eqref{ineq} gives $\rad(y)\gg_{\eta,h}x^{1-\eta}/\rad(x)$.
+Thus $\log\rad(y)/\log x\to1$, and~\eqref{power} proves the first assertion.
+For the second, take $0<\eps<1/2$ and $\eta=\eps/2$. Since
+$\rad(y)\le\sqrt y$ and eventually $\rad(x)\le x^{\eps/2}$,
+\[
+ |x-y|\gg_\eps\frac{\max(x,y)^{1/2-\eps/2}}{\rad(x)}\ge x^{1/2-\eps}.
+\]
+Larger $\eps$ follow by integrality.
+\end{proof}
+Small exceptions include $2^3+1=9$, $4!+1=25$ and $5!+1=121$.
+For $x=2^n$ the radical is $2$. For $x=n!$ use $\rad(n!)\le4^n$ and
+$\log(n!)\sim n\log n$. Thus each of $2^n\pm1$ and $n!\pm1$ is powerful
+only finitely often. Earlier fixed-shift results include~\cite{cp,crowd}.
+
+\newpage
+\section{Polynomial constructions and consecutive products}\label{blocks}
+For $n,k\ge1$ put
+\[
+ M_k(n)=\prod_{i=0}^{k-1}(n+i),\qquad
+ P_k(n)=\prod_{i=0}^{k-1}B(n+i).
+\]
+Problem \problem{935} concerns $B(M_k(n))$ and problem \problem{367}
+concerns $P_k(n)$~\cite{erdos,eg,bloom}. The order of the operations
+matters. For example $B(2\cdot3\cdot4)=8$, whereas $B(2)B(3)B(4)=4$.
+
+\begin{theorem}\label{fixed}
+For fixed $k\ge1$ and $\eps>0$, eventually
+\[
+              P_k(n)\le B(M_k(n))< n^{2+\eps}.
+\]
+For $k\ge3$, $B(M_k(n))/n^k\to0$, yet infinitely often
+$P_k(n)\gg n^2\log n$.
+\end{theorem}
+The exponent two is therefore sharp for every fixed $k\ge3$. Even a
+constant multiple of $n^2$ fails for the smaller of the two products.
+For $k=1,2$ the trivial bound $P_k(n)\le M_k(n)$ already gives $O(n^2)$.
+
+\subsection{A polynomial with at most two critical values}
+For three terms the identity $n(n+2)+1=(n+1)^2$ lets us apply
+Lemma~\ref{gap} to two consecutive integers whose product contains
+exactly the primes of the block. The radical counts the middle factor only once. The following construction uses the same idea at each
+critical point, following the Granville--Langevin method~\cite{rib}.
+
+\begin{lemma}\label{poly}
+For every finite $A\subset\Z$ there are a monic $F\in\Z[X]$ of degree
+$D\ge1$ and $h\in\Z\setminus\{0\}$ such that $F(A)\subset\{0,h\}$
+and every complex critical value of $F$ belongs to $\{0,h\}$.
+The monic squarefree part $U$ of $F(F-h)$ then has degree $D+1$.
+\end{lemma}
+\begin{proof}
+Start with $F=X$ and $h=1$. Consider the points $w$ of $A$ in turn,
+skipping any with $F(w)\in\{0,h\}$. Otherwise order $0,h,F(w)$ as
+$a<b<c$. Define
+\[
+ g(X)=(X-a)^{b-a}(X-c)^{c-b}.
+\]
+Its derivative is
+\[
+ g'(X)=(c-a)(X-a)^{b-a-1}(X-c)^{c-b-1}(X-b).
+\]
+The three points $a,b,c$ map to $0,g(b),0$ with $g(b)\ne0$.
+Every critical point of $g\circ F$ is either a critical point of $F$
+or maps under $F$ to a zero of $g'$. In either case its image under the
+composition is $0$ or $g(b)$. Replacing $(F,h)$ by $(g\circ F,g(b))$
+therefore preserves all the previously treated points and adds $w$.
+
+The two polynomials $F$ and $F-h$ have disjoint roots. A root of
+multiplicity $e$ in either contributes $e-1$ zeros of $F'$, counted with
+multiplicity. The critical-value condition accounts for every zero of
+$F'$, so there are $2D-(D-1)=D+1$ distinct roots in all. By Gauss's lemma
+$U\in\Z[X]$, and $F(F-h)\mid U^D$ since no multiplicity exceeds $D$.
+\end{proof}
+
+\newpage
+\subsection{The upper bound and the exact correction}
+Apply Lemma~\ref{poly} to $A=\{0,-1,\ldots,1-k\}$. As $U$ vanishes on
+$A$, we can write $U(X)=M_k(X)T(X)$ with $\deg T=D+1-k$.
+For large $n$, $F(n)$ and $F(n)-h$ are positive. Their product divides
+$U(n)^D$, so~\eqref{ineq} gives
+\[
+ n^{D(1-\eta)}\ll_{F,h,\eta}\rad(U(n))
+       \le\rad(M_k(n))|T(n)|\ll_F\rad(M_k(n))n^{D+1-k}.
+\]
+Thus $\rad(M_k(n))\gg n^{k-1-D\eta}$. By~\eqref{power},
+\[
+           B(M_k(n))\ll n^{2+2D\eta}.
+\]
+Taking $0<2D\eta<\eps$ absorbs the constant for all sufficiently large $n$.
+For $k\ge3$ choosing $\eps<k-2$ gives $B(M_k(n))/n^k\to0$.
+
+\begin{proposition}\label{correction}
+Let $c_p$ count the multiples of $p$ in the block and $b_p$ the terms with
+$p$-adic valuation one. Then
+\[
+ B(M_k(n))=P_k(n)\prod_{\substack{p<k\\c_p\ge2}}p^{b_p}.
+\]
+In particular the quotient is periodic in $n$ with period $\prod_{p<k}p^2$.
+\end{proposition}
+\begin{proof}
+When $c_p\le1$, both operations retain the same power of $p$.
+Otherwise $B(M_k(n))$ retains every copy of $p$ and $P_k(n)$ discards
+exactly $b_p$ copies. A repeated prime divides a positive difference
+less than $k$. Both counts are determined by $n$ modulo $p^2$.
+\end{proof}
+In three terms the correction is $1$ for odd $n$ and $2$ for even $n$,
+since precisely one of two consecutive even numbers is divisible by four.
+Thus estimates transfer in both directions up to constants~\cite{bloom,period}.
+
+\subsection{One Pell sequence for both lower bounds}
+Following van Doorn's construction~\cite{bloom,pell}, write
+$x_j+y_j\sqrt8=(3+\sqrt8)^{3^j}$ for $j\ge0$. Its norm is one. Cubing
+gives $x_{j+1}=x_j(4x_j^2-3)$, so $x_0=3$ implies $3^{j+1}\mid x_j$.
+For $j\ge1$ put $n=x_j-1$. The powerful number $n(n+2)=8y_j^2$ is
+coprime to the powerful divisor $3^{j+1}$ of $n+1$. Hence, for $k\ge3$,
+\[
+ P_k(n)\ge P_3(n)\ge\tfrac12 B(M_3(n))
+ \ge\tfrac12 n(n+2)3^{j+1}\gg n^2\log n,
+\]
+since $2x_j=(3+\sqrt8)^{3^j}+(3-\sqrt8)^{3^j}$. Already $98,99,100$
+give $B(M_3(98))=88\,200$ and $P_3(98)=44\,100$.
+This completes the proof of Theorem~\ref{fixed}.
+
+\step{From three terms to five.}
+For a block centred at $z$ first use $z\mapsto z^2$, which sends the
+five roots $-2,-1,0,1,2$ to $4,1,0,1,4$. The construction of
+Lemma~\ref{poly} with $a=0$, $b=1$ and $c=4$ now gives
+$g(X)=X(X-4)^3$ and $g(1)=-27$. The resulting pair of values is the
+only polynomial input needed for blocks of growing length.
+
+\newpage
+\subsection{Five terms and the long-block question in problem \problem{137}}
+Let $S_L(X)$ count the primes occurring exactly once in the product of the
+$L$ integers in $(X-L,X]$, where $X\ge L$ is an integer. In Theorem~\ref{fixed}
+the threshold can depend on the block length. To let $L$ grow, we keep
+the polynomial fixed and use it repeatedly on five terms.
+
+\begin{theorem}\label{long}
+Uniformly for $X\ge L$, we have $S_L(X)\gg L/\log L$ as $L\to\infty$.
+\end{theorem}
+\begin{proof}
+For $M=\prod_{i=-2}^2(z+i)$ put $F=z^2(z^2-4)^3$. The identity
+\begin{equation}\label{five}
+ F+27=(z^2-1)^2(z^4-10z^2+27)
+\end{equation}
+gives $\rad(F(F+27))\ll z^4\rad(M)$. Using~\eqref{ineq} with
+$\eta=1/64$ gives $z^{63/8}\ll z^4\rad(M)$. Thus~\eqref{power} gives
+$B(M)\ll z^{9/4}$ and $d(M)\gg z^{11/4}$ for $z\ge3$.
+
+\step{Large endpoints, $X>L^2$.}
+Take $r=\lfloor L/5\rfloor$ disjoint five-term blocks, with products
+$M_1,\ldots,M_r$. Every term exceeds $X/2$ for large $L$, so
+$d(M_i)\ge cX^{11/4}$ with an absolute constant $c>0$.
+A prime $p\le L$ divides at most $\lfloor L/p\rfloor+1$ terms.
+A prime $p>L$ divides at most one term in the entire interval, including
+the unused terms. If it divides any $d(M_i)$, it therefore contributes to
+$S=S_L(X)$. Hence
+\[
+  (cX^{11/4})^r\le\prod_i d(M_i)
+   \le X^S\prod_{p\le L}p^{\lfloor L/p\rfloor+1}
+   \le X^S L!\,4^L .
+\]
+Taking logarithms, the constants cost only $O(L/\log X)$ after division
+by $\log X$. Since $\log X>2\log L$,
+\[
+ S\ge \tfrac{11}{4}r-\tfrac L2-O(L/\log L)
+       =\tfrac L{20}-O(L/\log L).
+\]
+With four terms even the limiting exponent $(4-2)/4$ would only match
+the loss of $1/2$.
+
+\step{Intermediate endpoints, $e^6L\le X\le L^2$.}
+Set $A=\binom XL\ge(X/L)^L$, by comparing each $(X-i)/(L-i)$ with $X/L$.
+In Legendre's formula each power $p^j\le X$ contributes zero or one
+to $v_p(A)$, so $p^{v_p(A)}\le X$. Every prime $p>L$ dividing $A$
+occurs once in the block, since $p^2>X$ and $p\nmid L!$. Thus
+\[
+ S_L(X)\ge\frac{\log A}{\log X}-\pi(L)
+  \ge\frac{3L}{\log L}-\pi(L)\gg\frac{L}{\log L}.
+\]
+
+\step{Small endpoints, $L\le X<e^6L$.}
+Each prime in $((1-e^{-6})X,X]$ lies in the block and has no second
+multiple up to $X$. The prime number theorem supplies
+$\sim e^{-6}X/\log X$ such primes.
+\end{proof}
+For $X=L$ the count is $\pi(L)-\pi(L/2)$, so the order is sharp.
+Venkat~\cite{venkat} determines the exact eventual minimum under $abc$.
+Theorem~\ref{long} bounds the length of any powerful block. For each
+remaining length $k\ge3$, Theorem~\ref{fixed} bounds its starting point.
+This proves finiteness and leaves open whether any such block exists.
+
+\newpage
+\section{Radicals and factorial factorisations}\label{width}
+For $n\ge2$, let $f(n)$ be the least width $m=a_t-a_1$ of a factorisation
+$n!=a_1\cdots a_t$ with $1\le a_1<\cdots<a_t$ and $t\ge2$.
+For example $7!=70\cdot72$ gives $f(7)\le2$. Problem \problem{393}
+asks how $f(n)$ grows~\cite{eg,bloom}. Luca's result~\cite{luca} implies
+divergence under $abc$. We give a short proof of the logarithmic bound
+reported by Turturean following Tao's observations~\cite{tao}, and refine
+the constant by counting the omitted integers.
+
+\begin{theorem}\label{widththm}
+Using only $abc$ at exponent two, we have
+\[
+                n-(1+o(1))\log_2 n\le f(n)\le n-2
+                \qquad(n\to\infty).
+\]
+\end{theorem}
+\begin{proof}
+The upper bound comes from $2\cdot3\cdots n$ for $n\ge3$. Choose a
+minimiser, so $t\le m+1\le n$. Taking $\eta=1/2$ in~\eqref{ineq} gives
+$v\ll(v-u)^2\rad(uv)^2$ for $0<u<v$. Since $a_1a_t\mid n!$,
+$\rad(a_1a_t)\le4^n$ and $a_t\ll n^2 16^n$. From $n!\le a_t^t$ we
+obtain $t\gg\log n$.
+
+\step{Two small radicals.}
+Put $R=\prod_i\rad(a_i)$ and $Y=n/\sqrt t$. A prime $p\le Y$ occurs in
+at most $t$ radicals. For $p>Y$ it occurs in at most
+$v_p(n!)\le n/(p-1)\le2\sqrt t$ of them. Hence
+\[
+ R\le\Big(\prod_{p\le Y}p\Big)^t
+       \Big(\prod_{p\le n}p\Big)^{2\sqrt t}
+   \le 4^{3n\sqrt t}.
+\]
+Choose the two factors $u<v$ with smallest radicals. Their radicals have
+geometric mean at most $R^{1/t}$. The gap inequality gives
+\[
+ a_t\le n+v\ll n^2 R^{4/t},\qquad \log a_t\ll\log n+n/\sqrt t=o(n).
+\]
+
+\step{Count the even factors separately.}
+Let $V=\max_i v_2(a_i)\le\log_2 a_t=o(n)$. At most $t$ factors are
+even. For $r\ge2$, at most $1+\lfloor m/2^r\rfloor$ are multiples of
+$2^r$. Summing up to $V$ gives
+\[
+ n-O(\log n)=v_2(n!)\le t+V+m/2.
+\]
+Thus $t\ge n/2-o(n)$. Now $a_t\le n+(n!)^{1/t}\le n+n^{n/t}$, so
+$V=O(\log n)$. Using the interval bound from $r=1$ gives
+$v_2(n!)\le V+m$, whence $n-m=O(\log n)$.
+
+\step{Count the omissions.}
+Let $E$ be the product of the integers omitted from $[a_1,a_t]$.
+The full product is $n!E$. Counting multiples of $p^r$ as above gives
+\[
+ v_p(E)+v_p(n!)\le v_p(m!)+\lfloor\log_p a_t\rfloor.
+\]
+Since $m\le n$, $v_p(E)\le\lfloor\log_p a_t\rfloor$. Thus only
+$O_p(\log n)$ omitted integers are multiples of any fixed prime $p$.
+For fixed $z$ the proportion omitted is at most
+$\prod_{p\le z}(1-1/p)+o(1)$ by periodicity modulo $\prod_{p\le z}p$.
+First let $n\to\infty$, then $z\to\infty$. The product tends to zero since its reciprocal is at least
+$\sum_{j\le z}1/j$. Thus $t\sim n$ and $a_t\le n^{1+o(1)}$.
+Finally $(n-m)!\mid n!/m!$. Since $n-m=O(\log n)$,
+\[
+ n-m-O(\log\log n)\le v_2((n-m)!)\le\log_2 a_t\le(1+o(1))\log_2 n.
+ \qedhere
+\]
+\end{proof}
+
+\newpage
+\section*{Formal verification and attribution}
+\noindent
+The \repo{companion repository} contains the Lean sources for the shared
+estimates, six standalone proof archives and their verification records.
+The paper uses the constant form of $abc$ throughout. The corresponding
+Lean input is OpenAI's \texttt{abc.variants.lt\_constant\_mul}~\cite{abc}.
+Some archived proofs instead apply the finite obstruction in the same
+development directly.
+
+\step{Shared estimates.}
+In \texttt{UniformGap.lean}, \texttt{ABCUniformGap.uniform\_gap} proves
+Lemma~\ref{gap} in the equivalent form $v\le C_q((v-u)\rad(uv))^q$ for
+$0<u<v$ and $q>1$. The declaration \texttt{five\_term\_identity}
+checks~\eqref{five} over the integers. In \texttt{Distance.lean},
+\texttt{powerful\_distance} proves the pointwise estimate behind
+Theorem~\ref{near}. For $0<\eps<1/2$ and distinct positive integers
+$x,y$ satisfying $\rad(x)\le x^{\eps/2}$ and $\rad(y)^2\le y$, it gives
+$x^{1/2-\eps}\le K_\eps|x-y|$ in both orders. The following paragraphs
+describe the original archives.
+
+\step{\source{weak-hall}{Weak Hall} and \source{erdos936}{936}.}
+The Hall project proves the integer statement and the uniform multiplier
+corollary. It incorporates the reduction and arithmetic lemma of
+\texttt{@tox5tox5} from Left to Solve~\cite{lts}. The 936 project proves
+the four eventual exclusions using a fixed radical cutoff. It adapts
+work by \texttt{@NoahPuckett-IO}, \texttt{@thatoneguy006} and
+\texttt{@sebastianbachmaier}. The estimate $B(x+h)=x^{o(1)}$ in
+Theorem~\ref{near} is a paper consequence.
+
+\step{\source{erdos935}{935} and \href{https://github.com/steven-khimba/open-math-agents/tree/erdos367-upper-bound/research/Erdos367}{367}.}
+The first archive proves all three parts of 935, with $k=\ell+1$.
+It maintains polynomial divisibility throughout the induction and uses
+a separate three-term reduction for the limit. The second proves 367(i)
+by divisibility. Proposition~\ref{correction} and the logarithmic lower
+bound here go beyond that transfer. We credit \texttt{@Oceanswave},
+\texttt{@tox5tox5} and the contributors listed in the sources~\cite{lts},
+van Doorn and Aletheia for the Pell construction, and Veljjanoski for
+its formalisation~\cite{pell}. Prior conditional formal work includes
+Guillabert and Hughes~\cite{prior}.
+
+\step{\source{erdos137}{137}.}
+The archive gives every fixed number of exponent-one primes in sufficiently
+long blocks, uniformly in the starting point, and finiteness of powerful
+blocks of length at least three. Its proof uses three-term blocks and
+quantitative estimates for primes. Theorem~\ref{long} is a separate
+paper proof. The disjoint blocks and binomial estimates draw on work by
+FelixDou and Ciphore, with three-term inputs from \texttt{nathanrblum-lab}
+and \texttt{tox5tox5}. Full credits appear in \texttt{NOTICE137.md}.
+
+\step{\source{erdos393}{393}.}
+The archive proves $f(n)\to\infty$ and finiteness of the set of indices
+of width one by bounding the extreme factors. The quantitative estimate
+in Theorem~\ref{widththm} is proved here on paper. Veljjanoski previously
+formalised the conditional divergence result~\cite{prior}.
+
+\step{Checks.}
+The standalone proofs use Lean 4.34.1 with Mathlib~\cite{lean}. Their
+recorded audits use only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. Separate Lean 4.33.1 comparisons check statement
+types against Formal Conjectures~\cite{fc}. Steven Kearney used OpenAI
+Codex to develop and check the arguments and prepare the manuscript.
+No claim of priority or platform acceptance is made.
+
+\newpage
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}
+\bibitem{abc} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\emph{The $abc$ conjecture}},
+11 December 2026, \S1.3, Theorem D.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean}{Lean sources}, revision \texttt{0a7d702ba75d}.
+\bibitem{hall} M. Hall, Jr., The Diophantine equation $x^3-y^2=k$,
+in \emph{Computers in Number Theory}, Academic Press, London, 1971, 173--198.
+\bibitem{dd} J.-M. De Koninck and N. Doyon,
+\href{https://ac.inf.elte.hu/Vol_027_2007/doi/003_27.pdf}{On the set of Wieferich primes and of its complement},
+\emph{Ann. Univ. Sci. Budapest. Sect. Comput.} \textbf{27} (2007), 3--13, p.~11.
+\bibitem{wald} M. Waldschmidt,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/abcLahoreProceedings.pdf}{Lecture on the $abc$ conjecture and some of its consequences},
+\emph{Springer Proc. Math. Stat.} \textbf{98} (2015), 211--230, Conjectures 6 and 7.
+\bibitem{cp} D. Cushing and J. E. Pascoe,
+\href{https://arxiv.org/abs/1611.01192}{Powerful numbers and the ABC-conjecture},
+arXiv:1611.01192 (2016), Theorem 4.1.
+\bibitem{crowd} P. A. CrowdMath,
+\href{https://arxiv.org/abs/2005.07321}{Applications of the abc conjecture to powerful numbers},
+arXiv:2005.07321 (2020), Theorem 2.3.
+\bibitem{erdos} P. Erd\H os,
+\href{https://combinatorica.hu/~p_erdos/1976-39.pdf}{Problems and results on number theoretic properties of consecutive integers and related questions}
+(1976), 25--44, especially p.~32.
+\bibitem{eg} P. Erd\H os and R. L. Graham, \emph{Old and New Problems and Results
+in Combinatorial Number Theory} (1980), pp.~68, 76.
+\bibitem{bloom} T. F. Bloom (ed.), \emph{Erd\H os Problems},
+\problem{137}, \problem{367}, \problem{393}, \problem{935} and \problem{936}.
+See also W. van Doorn's \href{https://www.erdosproblems.com/forum/thread/367}{construction for 367}
+and the \href{https://www.erdosproblems.com/forum/thread/935}{discussion of 935}.
+\bibitem{rib} P. Ribenboim, \href{https://publi.math.unideb.hu/load_doc.php?p=1093&t=pap}{Finite sets of binary forms},
+\emph{Publ. Math. Debrecen} \textbf{68} (2006), Lemma 4.2.
+\bibitem{period} Erd\H os Problem a Day,
+\href{https://erdosproblemaday.com/report/935}{Powerful part of consecutive product}, working report on 935.
+\bibitem{pell} D. Veljjanoski,
+\href{https://github.com/veljjanoski/formal-conjectures-proofs/blob/03e17cd05ef4d72abf00c889294efcfe9feb0d5f/FcProofs/Erdos935.lean}{Lean proof of 935(ii)}, revision \texttt{03e17cd05ef4}, MIT licence.
+\bibitem{venkat} S. Venkat, \href{https://hexagonmath.org/pdf/2611.00598v1}{Ramanujan primes and primes of exponent one in products of consecutive integers},
+preprint, 18 November 2026, Theorems 1.1 and 3.1.
+\bibitem{luca} F. Luca, The Diophantine equation $P(x)=n!$ and a result of
+M. Overholt, \emph{Glas. Mat. Ser. III} \textbf{37} (2002), 269--273.
+\bibitem{tao} T. Tao and D. Turturean, \href{https://www.erdosproblems.com/forum/thread/393}{comments on problem 393},
+including Turturean's post of 3 May 2026.
+\bibitem{lts} Guillaume Baud and Left to Solve contributors,
+\href{https://github.com/lefttosolve2/open-math-agents/tree/e123e2b36501ac044cc3c7a538c70b62c26bad82}{Open Math Agents},
+revision \texttt{e123e2b36501}. Additional sources and licences are recorded with each proof archive.
+\bibitem{prior} M. Guillabert, \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000057}{935(i) and (iii)},
+S. Hughes, \href{https://github.com/scottdhughes/erdos367}{367}, and D. Veljjanoski,
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000011}{393}, conditional Lean formalisations.
+\bibitem{lean} The Lean and Mathlib contributors,
+\href{https://github.com/leanprover/lean4/tree/v4.34.1}{Lean 4.34.1} and
+\href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{Mathlib}, revision \texttt{d13f23b723b8}.
+\bibitem{fc} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures}{Formal Conjectures},
+revision \texttt{9097e2f90e66}, Hall and Erd\H os problem statements.
+\end{thebibliography}
+\endgroup
+\end{document}
