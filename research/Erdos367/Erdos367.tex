@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=154mm,top=27mm,bottom=28mm,headheight=14pt,headsep=11mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{RGB}{26,55,96}
+\hypersetup{linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={The upper bound in Erdos problem 367},pdfauthor={Steven Kearney}}
+\DeclareMathOperator{\rad}{rad}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Steven Kearney}\fancyhead[R]{\small\itshape The upper bound in Erd\H os problem 367}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.04}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE The upper bound in Erd\H os problem 367\par}
+\vspace{7pt}
+{\large Powerful parts of consecutive integers\par}
+\vspace{13pt}
+{\large Steven Kearney\par}
+{\small\href{mailto:steven@khimba.ai}{\texttt{steven@khimba.ai}}\par}
+\vspace{5pt}
+12 December 2026
+\end{center}
+\begin{abstract}
+We derive the upper bound in Erd\H os problem 367(i) from the corresponding bound in problem 935(i). A divisibility argument transfers the estimate even when distinct terms in the block have common prime factors. We describe the polynomial argument behind the input from $abc$ and the Lean formalisation of the deduction.
+\end{abstract}
+
+\section{The product of powerful parts}
+For a positive integer $m$ write $B(m)=\prod_{p^a\parallel m,\,a\ge2}p^a$.
+For fixed $k\ge1$ put
+\[
+ P_k(n)=\prod_{j=0}^{k-1}B(n+j),\qquad M_k(n)=\prod_{j=0}^{k-1}(n+j).
+\]
+Problem \href{https://www.erdosproblems.com/367}{367} asks about $P_k(n)$,
+whereas \href{https://www.erdosproblems.com/935}{935} asks about $B(M_k(n))$.
+These can differ. For instance, $B(2)B(3)B(4)=4$ while $B(24)=8$.
+
+\begin{theorem}
+For every fixed integer $k\ge1$ there is a real function $e_k(n)\to0$ such that
+$P_k(n)\le n^{2+e_k(n)}$ for all sufficiently large $n$.
+\end{theorem}
+
+\begin{lemma}
+For any positive integers $m_1,\ldots,m_k$,
+$\prod_i B(m_i)$ divides $B(\prod_i m_i)$.
+\end{lemma}
+\begin{proof}
+Fix a prime $p$ and write $a_i=v_p(m_i)$. Its exponent on the left is
+$\sum_{i:a_i\ge2}a_i$. If this is nonzero, the exponent on the right is
+$\sum_i a_i$, which is at least as large. If it vanishes there is nothing to prove.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1]
+For $k\ge3$, apply the bound of Section~2 with $\eps=1/r$ for each positive
+integer $r$. The lemma gives, eventually,
+\[
+ P_k(n)^r\le B(M_k(n))^r < n^{2r+1}.
+\]
+For $k=1,2$ the weak inequality follows from $P_k(n)\le 2n^2$ once $n\ge2^r$.
+For $n\ge2$ define
+\[
+ e_k(n)=\max\left\{0,\frac{\log P_k(n)}{\log n}-2\right\}.
+\]
+Set $e_k(1)=0$. Taking logarithms gives $0\le e_k(n)\le1/r$ eventually for
+each $r$. Thus $e_k(n)\to0$, and the claimed bound follows by definition.
+\end{proof}
+
+\noindent
+The dependence on $n$ matters. Wouter van Doorn's
+\href{https://www.erdosproblems.com/forum/thread/367}{construction}
+shows that $P_3(n)/n^2$ is unbounded, ruling out the stronger estimate
+in part (ii).
+
+\newpage
+\section{The input from problem 935}
+Write $M=M_k(n)$ and $\rad(m)=\prod_{p\mid m}p$. We show that
+$B(M)<n^{2+\eps}$ eventually, for every fixed $\eps>0$.
+The primewise inequality
+\[
+ B(M)\rad(M)^2\le M^2
+\]
+follows from $a+2\le2a$ for $a\ge2$, with equality of the exponents on the
+two sides when $a=1$. It remains to bound $\rad(M)$ from below.
+
+\paragraph{A polynomial construction.}
+We construct integer polynomials $F,U$ and a nonzero integer $h$ such that
+$F$ has positive leading coefficient and degree $D>0$, $U\ne0$ has degree
+at most $D+1$, and $F(F-h)$ divides a power of $U$. We require $U$ to
+vanish at $0,-1,\ldots,-(k-1)$.
+
+Start with $F=X$, $h=1$ and $U=X(X-1)$. To add a point $w$ with
+$U(w)\ne0$, order the three distinct integers $0,h,F(w)$ as $a<b<c$.
+With $d=c-a$, put
+\[
+ g(X)=(X-a)^{b-a}(X-c)^{c-b},\qquad v=g(b)\ne0.
+\]
+The two terms in $g'(b)/g(b)$ are $1$ and $-1$. Thus
+$g-v=(X-b)^2R$ with $\deg R=d-2$. Replace $(F,h,U)$ by
+\[
+ \bigl(g(F),\,v,\,U\cdot(F-F(w))\cdot R(F)\bigr).
+\]
+Indeed the new product $g(F)(g(F)-v)$ has factors drawn from
+$F,F-h,F-F(w),R(F)$, so it divides a power of the new auxiliary polynomial.
+The prescribed roots are retained and $w$ is added. The new degree bound
+is $(D+1)+D+(d-2)D=dD+1$, as required.
+
+\paragraph{Applying $abc$.}
+Factor $U(X)=T(X)\prod_{j=0}^{k-1}(X+j)$ with $t=\deg T\le D+1-k$.
+Apply the \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean}{OpenAI formalisation of $abc$}
+to $F(n)$ and $F(n)-h$, whose common divisor divides $|h|$. For large $n$
+both are positive and $U(n)\ne0$. After dividing by the gcd and absorbing
+the fixed difference into the constant, we obtain for every $\delta>0$
+\[
+ n^D\ll F(n)\ll_\delta \rad(F(n)(F(n)-h))^{1+\delta}
+ \le \rad(|U(n)|)^{1+\delta}\ll_\delta(\rad(M)n^t)^{1+\delta}.
+\]
+Hence $\rad(M)\gg_\delta n^{k-1-D\delta/(1+\delta)}$. Since $M\ll_k n^k$,
+we obtain $B(M)\ll_{k,\delta} n^{2+2D\delta/(1+\delta)}$.
+Choose $2D\delta/(1+\delta)<\eps$ and absorb the constant by taking $n$ large.
+
+\paragraph{Formalisation and credits.}
+\small
+Steven Kearney, assisted by OpenAI Codex, developed the polynomial argument
+in Lean, the transfer and the standalone integration. The radical method
+goes back to Granville and Langevin. See also
+\href{https://github.com/scottdhughes/erdos367}{Scott Hughes's conditional proof}
+and \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000057}{Max Guillabert's work on 935}.
+We use \href{https://github.com/lefttosolve2/open-math-agents/blob/e123e2b36501ac044cc3c7a538c70b62c26bad82/proofs/Erdos367.erdos_367.parts.i.R2.H1.lean}{@Oceanswave's asymptotic argument} for Left to Solve and
+\href{https://github.com/veljjanoski/formal-conjectures-proofs/blob/03e17cd05ef4d72abf00c889294efcfe9feb0d5f/FcProofs/Erdos935.lean}{Daniel Veljjanoski's powerful-divisor lemmas}.
+The accompanying Lean project credits the Formal Conjectures, Mathlib and
+Left to Solve contributors. No mathematical priority is claimed.
+\end{document}

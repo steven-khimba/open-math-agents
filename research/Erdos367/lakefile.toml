@@ -1,0 +1,50 @@
+name = "ABCDownstream"
+defaultTargets = ["Erdos367"]
+
+[[require]]
+name = "mathlib"
+path = ".build/mathlib"
+
+[[lean_lib]]
+name = "OAI"
+[lean_lib.leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Consequences"
+
+[[lean_lib]]
+name = "AllFive"
+
+[[lean_lib]]
+name = "Divide935"
+
+[[lean_lib]]
+name = "Glue935"
+
+[[lean_lib]]
+name = "Shift935"
+
+[[lean_lib]]
+name = "Pell935"
+
+[[lean_lib]]
+name = "Fold935"
+
+[[lean_lib]]
+name = "Poly935"
+
+[[lean_lib]]
+name = "Finish935"
+
+[[lean_lib]]
+name = "Input935"
+
+[[lean_lib]]
+name = "Transfer367"
+
+[[lean_lib]]
+name = "Bridge367"
+
+[[lean_lib]]
+name = "Erdos367"

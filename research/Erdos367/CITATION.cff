@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite this software for the standalone proof composition. See README.md for the contributing proofs and prior work."
+type: software
+title: "Erdős 367(i) in Lean via the powerful part of a consecutive product"
+authors:
+  - family-names: Kearney
+    given-names: Steven
+    email: steven@khimba.ai
+version: "1.0.0"
+date-released: 2026-12-12
+abstract: "A formal derivation by Steven Kearney with OpenAI Codex, using the proof of 935(i), the OpenAI abc formalisation, and arguments by Oceanswave and Daniel Veljjanoski."

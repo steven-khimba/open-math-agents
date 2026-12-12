@@ -1,0 +1,3 @@
+'Erdos935.erdos_935.parts.i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos935.erdos_935.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos935.erdos_935.parts.iii' depends on axioms: [propext, Classical.choice, Quot.sound]
