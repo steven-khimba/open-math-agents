@@ -1,0 +1,14 @@
+name = "ABCDownstream"
+defaultTargets = ["Erdos393"]
+
+[[require]]
+name = "mathlib"
+path = ".build/mathlib"
+
+[[lean_lib]]
+name = "OAI"
+[lean_lib.leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Erdos393"

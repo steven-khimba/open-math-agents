@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=154mm,top=27mm,bottom=28mm,headheight=14pt,headsep=11mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{RGB}{26,55,96}
+\hypersetup{linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Factorisations of factorials},pdfauthor={Steven Kearney}}
+\DeclareMathOperator{\rad}{rad}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Steven Kearney}\fancyhead[R]{\small\itshape Erd\H os problem 393}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.04}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE How close can the factors of a factorial be?\par}
+\vspace{7pt}
+{\large A bound for Erd\H os problem 393\par}
+\vspace{12pt}
+Steven Kearney\quad$\cdot$\quad 12 December 2026
+\end{center}
+\begin{abstract}
+Distinct positive integers with product $n!$ must span an interval of
+length at least $n-O_\varepsilon(n^{1/2+\varepsilon})$. We control the
+product of their radicals using a multinomial coefficient. A shorter
+argument formalised in Lean proves that the minimum width tends to
+infinity. Both proofs use the $abc$ theorem from OpenAI's Lean development.
+\end{abstract}
+
+\section*{1. The endpoint argument}
+For $n\ge2$ write $n!=a_1\cdots a_t$ with $t\ge2$ and positive integers
+$a_1<\cdots<a_t$. The width is $m=a_t-a_1$. Let $f(n)$ be the minimum
+width. For instance, $7!=70\cdot72$ gives $f(7)\le2$. We use
+$\rad(u)=\prod_{p\mid u}p$, with the product over primes.
+
+\begin{theorem}
+As $n\to\infty$, $f(n)\to\infty$. In particular, only finitely many
+factorials are products of two consecutive positive integers.
+\end{theorem}
+\begin{proof}
+Take a minimiser, so $1\le m\le n-1$ by the factorisation $1\cdots n$.
+Put $g=\gcd(a_1,m)$ and divide $a_1+m=a_t$ by $g$ to get the coprime
+sum $x+y=z$. Every prime dividing $xyz$ is at most $n$, since $x,z$
+divide $n!$ and $y\le n$. The exponent-two case of $abc$ and the elementary
+primorial bound give an absolute constant $C$ such that
+\[
+ z\le C\rad(xyz)^2\le C\Bigl(\prod_{p\le n}p\Bigr)^2\le C16^n.
+\]
+If $m\le B$, then $a_t=gz\le BC16^n$. There are at most $B+1$ distinct
+factors in this interval. Thus $n!\le (BC)^{B+1}(16^{B+1})^n$, impossible
+for all sufficiently large $n$ at each fixed $B\ge1$.
+\end{proof}
+
+\section*{2. Counting the factors}
+Put $R=\prod_{i=1}^t\rad(a_i)$. A prime may contribute to several
+factors, so the bound for $\rad(n!)$ alone does not control $R$.
+\begin{lemma}
+For $2\le t\le n$ we have $R\le 4^{2n}t^n$.
+\end{lemma}
+\begin{proof}
+Split $n$ into $t$ integers $b_i$ differing by at most one and set
+$L=\lceil n/t\rceil$. Primes at most $L$ contribute at most
+$(\prod_{p\le L}p)^t\le4^{Lt}\le4^{2n}$. For $p>L$, the exponent of $p$
+in $R$ is at most $v_p(n!)$, which is exactly its exponent in
+$n!/\prod_i b_i!$ since $b_i\le L<p$ for all $i$. This multinomial coefficient counts words of prescribed
+letter counts over $t$ letters, so is at most $t^n$.
+\end{proof}
+\newpage
+\begin{theorem}
+For every $\varepsilon>0$ we have
+$n-f(n)=O_\varepsilon(n^{1/2+\varepsilon})$. In particular $f(n)\sim n$.
+\end{theorem}
+\begin{proof}
+Take a minimiser, for which $t\le m+1\le n$. Fix $\delta>0$ and write
+$q=1+\delta$. For adjacent factors $u<v$, let $d=v-u$ and
+$h=\gcd(u,d)$. Applying $abc$ to $u/h+d/h=v/h$ yields
+\[
+ v\le K_\delta h\bigl(\rad(u)\rad(v)d/h\bigr)^q
+ \le K_\delta \bigl(d\rad(u)\rad(v)\bigr)^q,
+\]
+since $h(d/h)^q=d^q h^{1-q}\le d^q$. Take $K_\delta\ge1$. Pair $a_1,a_2$, then $a_3,a_4$, and so on.
+The paired gaps have sum at most $m$, hence product at most $2^m$
+by $d\le2^d$. Each pair contributes $uv\le v^2$. If $t$ is odd, the
+unpaired factor is at most $nC16^n$ by the endpoint argument. Consequently
+\[
+ n!\le (1+nC16^n)K_\delta^t (2^m R)^{2q}.
+\]
+Taking logarithms, Lemma 2 and Stirling's formula give
+\[
+ n\log n-O(n)\le 2q n\log t+O_\delta(n),
+ \qquad t\gg_\delta n^{1/(2q)}.
+\]
+
+It remains to relate the number of factors to their span. Choose $a_j$
+with maximal $2$-adic valuation $V$. For each $1\le r\le V$, an interval
+of length $m$ contains at most $1+\lfloor m/2^r\rfloor$ multiples of $2^r$.
+Counting the contributions to $v_2(n!)$ gives
+\[
+ n-O(\log n)=v_2(n!)\le V+\sum_{r\ge1}\lfloor m/2^r\rfloor\le V+m.
+\]
+As $a_1^t\le n!$, we have $2^V\le a_t\le n^{n/t}+n\le2n^{n/t}$.
+Therefore $n-m\ll(n/t)\log n\ll_\delta n^{1-1/(2q)}\log n$.
+Choose $\delta$ small enough that $1-1/(2q)<1/2+\varepsilon$.
+\end{proof}
+
+\section*{3. Scope and sources}
+\small
+The accompanying \href{https://github.com/steven-khimba/open-math-agents/releases/tag/erdos393-v1.0.0}{Lean project}
+checks Theorem 1 and the width-one corollary. Lemma 2 and Theorem 3
+are paper proofs. Steven Kearney prepared this work with OpenAI Codex.
+No priority claim is intended.
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item P. Erd\H os and R. L. Graham, \emph{Old and New Problems and Results
+in Combinatorial Number Theory} (1980), p.~76. See
+\href{https://www.erdosproblems.com/393}{problem 393} and its
+\href{https://www.erdosproblems.com/forum/thread/393}{discussion}, including
+T. Tao's ideas and D. Turturean's stronger proposed $n-O(\log n)$ bound.
+\item F. Luca, \emph{The Diophantine equation $P(x)=n!$ and a result of
+M. Overholt}, Glas. Mat. Ser. III 37 (2002), 269--273.
+D. Veljjanoski \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-02-000011}{formalised the implication from $abc$} via shifted polynomials.
+\item OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean}{\emph{The $abc$ conjecture}}, Lean source, commit \texttt{0a7d702ba75d}.
+\end{itemize}
+\end{document}

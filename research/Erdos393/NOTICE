@@ -1,0 +1,11 @@
+Erdős problem 393. Steven Kearney with OpenAI Codex, 2026.
+The width definition and reference signatures are adapted from Formal Conjectures,
+copyright 2026 The Formal Conjectures Authors, Apache 2.0.
+https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/393.lean
+The coprimality and prime-factor arguments adapt elementary steps in the
+Left to Solve Erdős 936 factorial-plus-one reduction and its supporting proof.
+Copyright 2026 Guillaume Baud and the Left to Solve contributors, Apache 2.0.
+https://github.com/lefttosolve2/open-math-agents/blob/e123e2b36501ac044cc3c7a538c70b62c26bad82/reductions/Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1.lean
+https://github.com/lefttosolve2/open-math-agents/blob/e123e2b36501ac044cc3c7a538c70b62c26bad82/proofs/Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1.H3.lean
+The unmodified OAI tree comes from OpenAI's math repository at
+0a7d702ba75db81ba09de7600adeefcd637588c1. See OPENAI-LICENSE.

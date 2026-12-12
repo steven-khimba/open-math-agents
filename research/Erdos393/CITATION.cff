@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite this software for the standalone proof composition. See README.md for the contributing proofs and prior work."
+type: software
+title: "How close can the factors of a factorial be? A bound for Erdős problem 393"
+authors:
+  - family-names: Kearney
+    given-names: Steven
+    email: steven@khimba.ai
+version: "1.0.0"
+date-released: 2026-12-12
