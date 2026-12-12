@@ -1,0 +1,17 @@
+name = "ABCDownstream"
+defaultTargets = ["WeakHall"]
+
+[[require]]
+name = "mathlib"
+path = ".build/mathlib"
+
+[[lean_lib]]
+name = "OAI"
+[lean_lib.leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "HallReduction"
+
+[[lean_lib]]
+name = "WeakHall"

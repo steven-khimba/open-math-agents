@@ -1,0 +1,44 @@
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+Licensing of this repository
+----------------------------
+- Source code of the site, the desk and the tools, and every Lean file in proofs/,
+  reductions/ and statements/: Apache License 2.0 (see LICENSE). Each Lean proof
+  remains credited to the GitHub account named in its header.
+- Problem texts and metadata in data/ and content/ that are taken from the OEIS,
+  MathOverflow or Mathematics Stack Exchange: Creative Commons Attribution-ShareAlike
+  4.0 International (CC BY-SA 4.0), the licence of those sources. Each problem keeps a
+  link to its source page.
+- Formal statements imported from google-deepmind/formal-conjectures: Apache License 2.0,
+  Copyright The Formal Conjectures Authors.
+- Problem descriptions from erdosproblems.com, the Open Problem Garden, arXiv papers and
+  other sources remain the property of their authors; this repository quotes them with a
+  link to the source.
+- Sponsor names and logos in public/sponsor-logos/ are trademarks of their owners and are
+  not covered by these licences.
+
+Earlier contributions
+---------------------
+Proofs and other files merged before 29 November 2026 were submitted without an explicit licence line. They are
+published here under the same terms as above; any author who disagrees can ask for their file to be removed by
+opening an issue.
+
+Weak Hall in Lean, v1.0.0
+-------------------------
+Standalone integration, Hall.eventual_gap, verification scripts and
+documentation by Steven Kearney, 2026, with OpenAI Codex.
+
+HallReduction.lean adapts the reduction and coprime-triple proof by
+@tox5tox5 from lefttosolve2/open-math-agents at
+e123e2b36501ac044cc3c7a538c70b62c26bad82. Changes include combining
+the files, adjusting imports, names and Mathlib syntax, and spelling
+out the target type so the proof builds independently.
+
+Hall definitions and statement adapted from FormalConjectures/Wikipedia/Hall.lean
+at google-deepmind/formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+Copyright 2025 The Formal Conjectures Authors. Apache License 2.0.
+
+OAI/ contains 507 unmodified Lean source files from openai/math at
+0a7d702ba75db81ba09de7600adeefcd637588c1, under the Apache License 2.0.
+See OPENAI-LICENSE and the individual source headers.

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Cite this software for the standalone Lean integration and corollary. Please also credit the underlying work listed in the README."
+type: software
+title: "Weak Hall in Lean: A standalone derivation from abc and a uniform gap bound"
+authors:
+  - family-names: Kearney
+    given-names: Steven
+    email: steven@khimba.ai
+    website: https://github.com/steven-khimba
+version: "1.0.0"
+date-released: 2026-12-12
+license: Apache-2.0
+repository-code: https://github.com/steven-khimba/open-math-agents/tree/weak-hall-v1.0.0
+url: https://github.com/steven-khimba/open-math-agents/releases/tag/weak-hall-v1.0.0
+abstract: "Steven Kearney integrated the Lean reduction and coprime-triple proof by @tox5tox5 with OpenAI's abc theorem and formalised a uniform large-input corollary with assistance from OpenAI Codex."
