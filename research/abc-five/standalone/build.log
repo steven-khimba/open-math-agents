@@ -1,0 +1,14 @@
+ℹ [2058/2229] Replayed Consequences
+info: Consequences.lean:1437:0: 'ABCConsequences.weakHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Consequences.lean:1445:0: 'ABCConsequences.powerPlusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Consequences.lean:1457:0: 'ABCConsequences.factorialPlusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Consequences.lean:1469:0: 'ABCConsequences.factorialMinusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Consequences.lean:1481:0: 'ABCConsequences.consecutivePowerfulPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4579/4580] Built AllFive (14s)
+info: AllFive.lean:9:0: 'Results.abcBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AllFive.lean:12:0: 'Results.weakHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AllFive.lean:15:0: 'Results.powerPlusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AllFive.lean:18:0: 'Results.factorialPlusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AllFive.lean:21:0: 'Results.factorialMinusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AllFive.lean:24:0: 'Results.consecutivePowerfulPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4580 jobs).

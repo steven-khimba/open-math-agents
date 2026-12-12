@@ -1,0 +1,6 @@
+'Results.abcBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Results.weakHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Results.powerPlusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Results.factorialPlusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Results.factorialMinusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Results.consecutivePowerfulPart' depends on axioms: [propext, Classical.choice, Quot.sound]

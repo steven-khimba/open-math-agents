@@ -1,0 +1,9 @@
+Compare.lean:8:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'StandaloneCheck.weakHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandaloneCheck.powerPlusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandaloneCheck.factorialPlusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandaloneCheck.factorialMinusOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandaloneCheck.consecutivePowerfulPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandaloneCheck.abcBound' depends on axioms: [propext, Classical.choice, Quot.sound]
