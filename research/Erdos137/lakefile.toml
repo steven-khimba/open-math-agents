@@ -1,0 +1,42 @@
+name = "Erdos137Proof"
+defaultTargets = ["Result137"]
+
+[[require]]
+name = "mathlib"
+path = ".build/mathlib"
+
+[[lean_lib]]
+name = "OAI"
+[lean_lib.leanOptions]
+autoImplicit = false
+
+
+[[lean_lib]]
+name = "Block137"
+
+[[lean_lib]]
+name = "Window137"
+
+[[lean_lib]]
+name = "Cut137"
+
+[[lean_lib]]
+name = "Inclusive137"
+
+[[lean_lib]]
+name = "Analysis137"
+
+[[lean_lib]]
+name = "Zeta137"
+
+[[lean_lib]]
+name = "Pnt137"
+
+[[lean_lib]]
+name = "Height137"
+
+[[lean_lib]]
+name = "Result137"
+
+[[lean_lib]]
+name = "Finite137"

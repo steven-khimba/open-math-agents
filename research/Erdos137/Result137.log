@@ -1,0 +1,3 @@
+'Erdos137.erdos_137.variants.finite_powerful_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos137.erdos_137.variants.multiple_powerful_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos137.erdos_137.variants.inclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
