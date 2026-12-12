@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this package when using the Lean formalisation. See the README for the underlying mathematical results and source credits."
+type: software
+title: "Erdős Problem 936 in Lean: Four variants from the abc exceptional-range argument"
+authors:
+  - family-names: Kearney
+    given-names: Steven
+    email: steven@khimba.ai
+    website: https://github.com/steven-khimba
+version: "1.0.0"
+date-released: 2026-12-12
+license: Apache-2.0
+repository-code: https://github.com/steven-khimba/open-math-agents
+url: https://github.com/steven-khimba/open-math-agents/releases/tag/erdos936-v1.0.0
+abstract: "A unified Lean formalisation of the four variants of Erdős problem 936 using OpenAI's finite-list theorem. Developed with assistance from OpenAI Codex."

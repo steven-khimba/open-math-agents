@@ -1,3 +1,9 @@
+Erdős 936 · Standalone Lean formalisation and verification package
+Steven Kearney <steven@khimba.ai>, 2026. Developed with OpenAI Codex.
+OpenAI math sources in standalone/OAI are reproduced under Apache-2.0 from
+https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI
+See standalone/D936.lean for attribution of adapted proofs and definitions.
+
 Left to Solve (https://lefttosolve.com)
 Copyright 2026 Guillaume Baud and the Left to Solve contributors.
 

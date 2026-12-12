@@ -1,5 +1,11 @@
 # Erdős 936 · Four Lean proofs
 
+**Lean formalisation by [Steven Kearney](https://github.com/steven-khimba)** · [steven@khimba.ai](mailto:steven@khimba.ai) · 12 December 2026
+
+Steven Kearney used OpenAI Codex to develop and check this unified Lean derivation. The attribution covers the formalisation and verification package. The underlying mathematical results and adapted Lean arguments retain their original credits.
+
+[How to cite this work](CITATION.cff)
+
 For each of 2ⁿ − 1, 2ⁿ + 1, n! − 1 and n! + 1, only finitely many indices give a powerful number. The same exceptional-height argument proves all four statements. The proof uses the finite-list theorem from OpenAI's abc formalisation at a fixed defect of 1/4.
 
 [Lean proof](standalone/D936.lean) · [Argument and reproduction instructions](standalone/D936.md) · [Download the project](Erdos936.zip)

@@ -1,3 +1,8 @@
+/-
+Erdős 936 · Lean formalisation by Steven Kearney <steven@khimba.ai>
+Developed with OpenAI Codex, 12 December 2026. Apache-2.0.
+Adapted definitions from the Formal Conjectures Authors. See D936.lean for source credits.
+-/
 import FormalConjectures.ErdosProblems.«936»
 /-! Compare the four standalone Erdős 936 targets against Formal Conjectures. -/
 open Filter
