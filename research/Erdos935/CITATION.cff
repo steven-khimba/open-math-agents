@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "Erdős Problem 935 in Lean: Powerful parts of consecutive products"
+message: "Please cite this formalisation and the contributing sources listed in README.md."
+type: software
+authors:
+  - family-names: Kearney
+    given-names: Steven
+    website: https://github.com/steven-khimba
+version: "1.0.0"
+date-released: 2026-12-12
+license: Apache-2.0
+repository-code: https://github.com/steven-khimba/open-math-agents
+url: https://github.com/steven-khimba/open-math-agents/releases/tag/erdos935-v1.0.0
