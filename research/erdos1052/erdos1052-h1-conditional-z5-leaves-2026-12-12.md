@@ -27,6 +27,32 @@ generated branch inputs, and all staged proof files (27 files).
 Axiom audit in each accepted log:
 `'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]`.
 
+## Update: 123k leaf times out; further split works (2026-12-12)
+
+The 122,978-task leaf (37∉, 79∉, 1048573∈) was **rejected:
+timeout over 30 minutes** (submission killed at 1800s, 6.1 GB RSS —
+compute-bound, not memory). Kernel task cost is very heterogeneous
+(72k-task leaf: 367s; this branch: >1800s for 123k), so remaining
+leaves ≥123k tasks cannot be single leaves.
+
+`generate_conditional_partitions.py --threshold 90000` gives a
+23-leaf partition (largest 83,654 modelled tasks), but switching
+trees would orphan the accepted leaves. Instead the timed-out leaf
+was split in place (new reduction `.H1.R1` on 487, then 1951;
+staging in `.cache_hargrave/h1-next/direct-small-enumerator/sub487/staging2/`):
+
+| Sub-leaf flags (…, 1048573∈, 487, 1951) | Tasks | Result |
+|---|---:|---|
+| 487∈ | 40,883 | pending |
+| 487∉, 1951∈ | 51,318 | pending |
+| 487∉, 1951∉ | 35,830 | **accepted 1137s, 11.1 GB RSS, standard axioms** |
+
+Generation: `generate_conditional_frontier.py` (required/forbidden,
+limit 4000, missing-required-guard) → `generate_direct_boolean.py`
+→ `assemble_conditional_oma.py` (root argument needs the `.root`
+suffix: `<Namespace>.root.checked`). All three subleaf proofs pass
+OMA lint (181–186 KB).
+
 ## Remaining 6 leaves (task counts from branch JSONs)
 
 * 37∈, 79∈, 19∈, 383∉, 131071∈ — 138,351 (running next was
