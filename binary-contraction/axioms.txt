@@ -1,0 +1,3 @@
+'BinaryContraction.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryContraction.no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryContraction.lift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
