@@ -149,7 +149,7 @@ struct Search {
         // < upper_numerator/upper_denominator.
         const Integer abundance_floor = scaled / upper_deficit;
         const Integer candidate_after = std::max(after, abundance_floor);
-        if (latest <= candidate_after + 1) {
+        if (latest <= candidate_after) {
             return;
         }
 

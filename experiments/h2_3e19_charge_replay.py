@@ -66,7 +66,7 @@ def prefix_states(cutoff, cap, target, upper=MAX_ABUNDANCE, *, terminal_is_seed=
 
 
 def next_rows(endpoints, remaining, after, horizon):
-    if horizon <= after + 1:
+    if horizon <= after:
         return []
     largest_odd_part = (horizon + 1) // 2
     products = [(1, frozenset())]

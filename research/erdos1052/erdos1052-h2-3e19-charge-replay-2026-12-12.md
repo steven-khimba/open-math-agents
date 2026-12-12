@@ -1,5 +1,15 @@
 # Lower bounds on small-prime supply for the sole repeated component 3¹⁹
 
+The native search now includes the final integer when the admissible
+next-prime interval contains a single value. The previous binary could
+skip that value if the strict abundance floor was even. A regression
+for $p=786431=3\cdot2^{18}-1$ reproduces the issue. Native exclusion
+counts below are from before this correction and require a replay
+with the corrected binary. The Python controls at caps 7, 8 and 9
+use an odd lower cutoff at every step, so the change does not affect
+those traversals.
+[Boundary regression](../../experiments/h2_3e19_charge_boundary_replay.py)
+
 Let \(N\) be unitary perfect with \(3^{19}\) its only repeated odd
 component, and write \(A=v_2(N)\). The fixed closure leaves a binary
 forest containing 17 with at most 14 copies of 3 in its successors.
