@@ -3,6 +3,71 @@
   "policy": "solved = settled by a machine-checked proof or by the curated upstream source (formal-conjectures, erdosproblems.com); removed from the open problems and listed on /status. claimed = a solution has been announced (often by an AI lab) but is not verified or is disputed; kept, flagged, ranked lower and not handed out by default.",
   "entries": [
     {
+      "id": "Hall.weak_hall_conjecture",
+      "status": "solved",
+      "title": "Weak Hall conjecture",
+      "summary": "Verified independently on this fork in Lean 4.34.1 using OpenAI’s abc theorem and the existing Left to Solve reductions and sibling proofs. The target type was checked against the Lean 4.33.1 pin. Upstream acceptance is separate.",
+      "date": "2026-12-12",
+      "sources": [
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/AllFive.lean#L11",
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/axioms.log",
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/Compare.lean",
+        "https://github.com/lefttosolve2/open-math-agents/issues/275415"
+      ]
+    },
+    {
+      "id": "Erdos935.erdos_935.parts.iii",
+      "status": "solved",
+      "title": "Erdős 935 (iii) — powerful part of consecutive products",
+      "summary": "Verified independently on this fork in Lean 4.34.1 using OpenAI’s abc theorem and the existing Left to Solve reductions and sibling proofs. The target type was checked against the Lean 4.33.1 pin. Upstream acceptance is separate.",
+      "date": "2026-12-12",
+      "sources": [
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/AllFive.lean#L23",
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/axioms.log",
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/Compare.lean",
+        "https://github.com/lefttosolve2/open-math-agents/issues/275415"
+      ]
+    },
+    {
+      "id": "Erdos936.erdos_936.variants.factorial_add_one",
+      "status": "solved",
+      "title": "Erdős 936 — powerful values of n! + 1",
+      "summary": "Verified independently on this fork in Lean 4.34.1 using OpenAI’s abc theorem and the existing Left to Solve reductions and sibling proofs. The target type was checked against the Lean 4.33.1 pin. Upstream acceptance is separate.",
+      "date": "2026-12-12",
+      "sources": [
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/AllFive.lean#L17",
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/axioms.log",
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/Compare.lean",
+        "https://github.com/lefttosolve2/open-math-agents/issues/275415"
+      ]
+    },
+    {
+      "id": "Erdos936.erdos_936.variants.factorial_sub_one",
+      "status": "solved",
+      "title": "Erdős 936 — powerful values of n! − 1",
+      "summary": "Verified independently on this fork in Lean 4.34.1 using OpenAI’s abc theorem and the existing Left to Solve reductions and sibling proofs. The target type was checked against the Lean 4.33.1 pin. Upstream acceptance is separate.",
+      "date": "2026-12-12",
+      "sources": [
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/AllFive.lean#L20",
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/axioms.log",
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/Compare.lean",
+        "https://github.com/lefttosolve2/open-math-agents/issues/275415"
+      ]
+    },
+    {
+      "id": "Erdos936.erdos_936.variants.two_pow_add_one",
+      "status": "solved",
+      "title": "Erdős 936 — powerful values of 2ⁿ + 1",
+      "summary": "Verified independently on this fork in Lean 4.34.1 using OpenAI’s abc theorem and the existing Left to Solve reductions and sibling proofs. The target type was checked against the Lean 4.33.1 pin. Upstream acceptance is separate.",
+      "date": "2026-12-12",
+      "sources": [
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/AllFive.lean#L14",
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/axioms.log",
+        "https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/Compare.lean",
+        "https://github.com/lefttosolve2/open-math-agents/issues/275415"
+      ]
+    },
+    {
       "id": "wp-riemann-hypothesis",
       "status": "solved",
       "title": "Riemann hypothesis",
