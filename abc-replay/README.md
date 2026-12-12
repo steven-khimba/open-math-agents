@@ -20,7 +20,41 @@ and disallows importing OAI, so the PR keeps weak abc explicit.
   We have no proof that every large unitary perfect number supplies
   a path meeting this last inequality for one fixed d.
 
-Both theorems use only propext, Classical.choice and Quot.sound.
+* [exact_shift_bound](Linked.lean#L615) allows several branches at once.
+  Start at X+1 and repeatedly replace a factor q by q+1. If the result
+  is X+b = 2^i z^j w and b Q ≤ X with X w^d ≤ Q^d, then X is bounded
+  solely in terms of the fixed positive integer d.
+* [frontier_bound](Linked.lean#L641) gives a sufficient condition without
+  computing b. For k replacements, take (k+1)Q ≤ X and require each q
+  to be at least 2(k+1)Q. The induction bounds each increase by
+  2X divided by this threshold. Again require X w^d ≤ Q^d.
+
+### Why combine branches?
+
+Take X = 2^21 and z = 3. Then X+1 = 9 · 43 · 5419.
+The prime successors outside 2 and 3 give two trees. The first takes
+43 to 11. The second takes 5419 to 5 and 271, then 271 to 17.
+For each endpoint q the cofactor w of the single path includes every
+unprocessed sibling, including the other root.
+
+| q | w after stripping 2 and 3 |
+|---|---|
+| 43 | 5419 · 11 |
+| 11 | 5419 |
+| 5419 | 43 · 5 · 271 |
+| 271 | 43 · 5 · 17 |
+| 17 | 43 · 5 |
+| 5 | 43 · 271 |
+
+Each w exceeds q, so no positive d works on these individual paths.
+Replacing all six primes yields 2^12 · 3^6 = X + 888832. Now w = 1,
+Q = 2 and d = 21 work in exact_shift_bound. Lean checks the six
+replacements and the numerical inequalities at the end of the file.
+This uses the exact shift, as the minimum prime 5 is too small for the
+sufficient threshold in frontier_bound. This example tests the criteria
+only. We have no proof of a uniform d for all large candidates.
+
+The theorems use only propext, Classical.choice and Quot.sound.
 See the [local output](axioms.txt). This does not resolve Erdős 1052.
 
 ## Replay

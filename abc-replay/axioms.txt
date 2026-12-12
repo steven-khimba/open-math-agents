@@ -5,3 +5,5 @@
 'SuccessorPower.bounded_of_advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1052Paths.using_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SuccessorPower.linked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuccessorPower.exact_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SuccessorPower.frontier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
