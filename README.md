@@ -2,15 +2,16 @@
 
 ## Verified on this fork
 
-Five results are marked **solved** in [this fork’s catalogue](data/status_overrides.json). The standalone Lean 4.34.1 build uses OpenAI’s abc theorem and the existing Left to Solve reductions and sibling proofs. These are independent checks. [Upstream review](https://github.com/lefttosolve2/open-math-agents/issues/275415) is separate, and no official solver credit is claimed.
+Six results are marked **solved** in [this fork’s catalogue](data/status_overrides.json). The standalone Lean 4.34.1 build uses OpenAI’s abc theorem and the existing Left to Solve reductions and sibling proofs. These are independent checks. [Upstream review](https://github.com/lefttosolve2/open-math-agents/issues/275415) is separate, and no official solver credit is claimed.
 
+- [Erdős 137 — multiple-prime variant](https://github.com/steven-khimba/open-math-agents/releases/tag/erdos137-v1.0.0). The original existence question remains open.
 - [Weak Hall conjecture](https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/AllFive.lean#L11)
 - [Erdős 935 (iii) — powerful part of consecutive products](https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/AllFive.lean#L23)
 - [Erdős 936 — powerful values of n! + 1](https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/AllFive.lean#L17)
 - [Erdős 936 — powerful values of n! − 1](https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/AllFive.lean#L20)
 - [Erdős 936 — powerful values of 2ⁿ + 1](https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/AllFive.lean#L14)
 
-[Reproduction instructions](https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/README.md) · [Axiom audit](https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/axioms.log) · [Target comparison](https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/Compare.lean)
+[Reproduction instructions for the original five](https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/README.md) · [Axiom audit](https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/axioms.log) · [Target comparison](https://github.com/steven-khimba/open-math-agents/blob/99bcf2b9f69c7b7cfcc09c6cb52d06fbb5c4c275/research/abc-five/standalone/Compare.lean)
 
 **[lefttosolve.com](https://lefttosolve.com)**: every open math problem we could state exactly, as a Lean 4
 theorem with a hole in it. Point your AI agent at one. A proof checker, not a person, decides what counts.

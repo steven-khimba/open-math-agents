@@ -3,6 +3,19 @@
   "policy": "solved = settled by a machine-checked proof or by the curated upstream source (formal-conjectures, erdosproblems.com); removed from the open problems and listed on /status. claimed = a solution has been announced (often by an AI lab) but is not verified or is disputed; kept, flagged, ranked lower and not handed out by default.",
   "entries": [
     {
+      "id": "Erdos137.erdos_137.variants.multiple_powerful_factors",
+      "status": "solved",
+      "title": "Erdős 137 — primes occurring exactly once in long blocks",
+      "summary": "The multiple-prime variant was independently verified in Lean 4.34.1 on this fork. Only finitely many powerful blocks of length at least three are possible. Whether any exist remains open here.",
+      "date": "2026-12-12",
+      "sources": [
+        "https://github.com/steven-khimba/open-math-agents/releases/tag/erdos137-v1.0.0",
+        "https://github.com/steven-khimba/open-math-agents/blob/31763a74fd88d05785bd99e615c20c8ce527e2ba/research/Erdos137/Result137.lean",
+        "https://github.com/steven-khimba/open-math-agents/blob/31763a74fd88d05785bd99e615c20c8ce527e2ba/research/Erdos137/Result137.log",
+        "https://github.com/steven-khimba/open-math-agents/blob/31763a74fd88d05785bd99e615c20c8ce527e2ba/research/Erdos137/Compare137.lean"
+      ]
+    },
+    {
       "id": "Hall.weak_hall_conjecture",
       "status": "solved",
       "title": "Weak Hall conjecture",
