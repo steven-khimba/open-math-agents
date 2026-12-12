@@ -96,9 +96,42 @@ do not certify the enumeration or construct the forest from N.
 
 The separate reserve_step theorem checks monotonicity of the available
 count and the protection of retained negative endpoints at equality.
-The five-unit result above uses the stated supply inputs. The following
-variant uses the reverse prefix order and no supply tests in the
-enumeration. A completed run with zero open states is required to remove
-those inputs from the computational step.
+The reverse-order replay used no supply tests. It returned the same
+36,837 prefixes and 25,838,927 visits, with zero open states. Both
+runs use the same path-cover code. This removes the intermediate
+supply inputs from the one-or-three result at A ≥ 2^272. The fixed
+closure and terminal 17 are still needed. The bound of four on all
+high even-cost rows uses the 13-copy input.
 
     python3 -B h2_3e19_reserve.py build --no-supply --counts 5
+
+## Lowering the threshold for odd A
+
+Put B = 2^170. A separate computation, using the earlier supply tests,
+closes 36,837 prefixes in 71,960,408 visits, with zero open states.
+
+    python3 -B h2_3e19_free_children.py build --build --counts 5
+
+For odd prime A ≥ 2^169 the complete forest has 13 charges and its
+abundance exceeds L. Every root exceeds B. The search makes no
+restriction on endpoint use when pricing the future tail. If the
+next-prime bound after the supply tests exceeds B the branch is
+marked open, unless the bound is already below the required minimum.
+Thus a completion having five negative endpoints free through B
+would leave an open state. The count through B is at most four.
+The proof of one or three therefore applies already at A ≥ 2^169,
+and at most four rows above B have even cost.
+
+In the case of three roots of residue 3, each needs an odd number of
+negative children. They cannot use more than four altogether. Each
+therefore has exactly one such child r, and no root of residue 1 can
+have any, since it would require at least two. Write q+1 = 4rD.
+Each prime in D is 1 modulo 3. Since 6A divides q−1, we have
+q ≥ 6A+1. If D = 1 then q < 4B ≤ 8A and necessarily q = 6A+1.
+At most one of the three roots has this form. For A ≥ B even that
+exception is impossible. The other roots each have a positive child.
+
+If there is only one residue-3 root it has one or three negative
+children. The product of its negative children is bounded by the
+three highest supplier thresholds, 2^(96+128+170) = 2^394.
+Thus at A ≥ 2^394 every residue-3 root has a positive child too.

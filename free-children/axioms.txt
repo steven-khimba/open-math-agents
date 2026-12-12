@@ -3,3 +3,7 @@
 'HighForest.one_or_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HighForest.mixed_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HighForest.reserve_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathLoss.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathLoss.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathLoss.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathLoss.prune' depends on axioms: [propext, Classical.choice, Quot.sound]

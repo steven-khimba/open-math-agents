@@ -1,4 +1,4 @@
-See [the stronger five-unit exclusion and Lean counting lemmas](high-forest.md) for the latest bounds.
+See [the lower threshold and the two five-unit replays](high-forest.md) and [the Lean proof of path bounds](path-loss.md).
 
 # Bounding the negative children of all binary roots together
 
