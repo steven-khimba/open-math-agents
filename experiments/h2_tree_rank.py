@@ -1,6 +1,7 @@
 """Check the full transfer tree identity and both rank systems exactly."""
 from itertools import product
-from math import prod
+from fractions import Fraction
+from math import gcd, lcm, prod
 from sympy import Matrix, factorint
 
 
@@ -24,6 +25,10 @@ def check(n):
         count += 1
         extra = {e: w for e, w in edges.items() if e not in selected}
         L = prod(extra.values())
+        parent = dict(zip(odd, parents))
+        den = prod(w for (p, q), w in extra.items() if q not in sub[p])
+        num = prod(w for (p, q), w in extra.items() if p not in sub[parent[q]])
+        ratios = []
         B = [sum(t[q] for q in sub[p]) for p in odd]
         terms = []
         for mask in product((0, 1), repeat=len(odd)):
@@ -34,18 +39,35 @@ def check(n):
             weight = prod(w for (p, q), w in extra.items() if p in below)
             divisor = prod(w for (p, q), w in extra.items() if q in below and not mask[odd.index(q)])
             # Stopping removes all outgoing factors and restores incoming factors of strict descendants.
-            coeff = (-1)**len(cut) * L * divisor
+            ratios.append(Fraction(divisor, weight))
+            coeff = (-1)**len(cut) * den * divisor
             assert coeff % weight == 0
             coeff //= weight
-            assert abs(coeff) <= L**2
+            assert abs(coeff) <= den*num
             coeff *= 2
             if not below:
-                coeff -= L
+                coeff -= den
             if len(below) == len(odd):
-                coeff -= 2*L
+                coeff -= 2*den
             if coeff:
                 power = a+1-sum(b*s for b, s in zip(mask, B))
                 terms.append((power, mask, tuple(int(p in below) for p in odd), coeff))
+        assert lcm(*(r.denominator for r in ratios)) == den
+        assert lcm(*(r.numerator for r in ratios)) == num
+        children = {p: [q for q in odd if parent[q] == p] for p in X}
+
+        def raw(p):
+            outgoing = prod(w for (u, v), w in extra.items() if u == p)
+            incoming = prod(w for (u, v), w in extra.items() if v in children[p])
+            return Fraction(outgoing, incoming)
+
+        def norm(p):
+            return int(p != 2) + raw(p)*prod(norm(q) for q in children[p])
+
+        constant = (-1)**len(children[2])*raw(2)
+        exact = den*(2*norm(2)-1-2*abs(constant)+2*abs(constant-1))
+        assert exact == sum(abs(c) for _, _, _, c in terms)
+        assert gcd(*(c for _, _, _, c in terms)) == 1
         terms.sort()
         h = sum(abs(c) for _, _, _, c in terms).bit_length()-1
         rows = [[], []]
@@ -58,7 +80,7 @@ def check(n):
                 for j in (1, 2):
                     rows[j-1].append([x-y for x, y in zip(terms[i+1][j], term[j])])
         assert all(Matrix(r).rank() == len(odd) for r in rows)
-        print(n, 'extra', L, 'terms', len(terms), 'h', h)
+        print(n, 'extra', L, 'den', den, 'num', num, 'terms', len(terms), 'h', h)
     assert count
     return count
 

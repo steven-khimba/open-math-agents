@@ -100,3 +100,62 @@ contributions. Expansion along this column bounds g by (l+1) H w^l.
 The exact check in experiments/h2_tree_rank.py enumerates all seven
 trees for the five example numbers and checks the identity, block
 cancellations and both ranks. It is a finite check only.
+
+## Exact cost of the transfers
+
+The bound H above can be replaced throughout by the floor of the log
+of the primitive coefficient norm below. It takes only a linear number
+of rational operations on the tree once the off-tree products are known.
+In particular, one can bound it above by floor(log(D(2 N E + 3))),
+where the following products run over off-tree edges p→q with weight w_pq.
+Write T_v for the subtree including v, and b(q) for the parent of q.
+
+    D = ∏_{q outside T_p} w_pq
+    E = ∏_{p outside T_{b(q)}} w_pq.
+
+These are exactly the least common multiples of the reduced denominators
+and absolute numerators, respectively, of the coefficients of G. In
+particular, an edge from an ancestor costs nothing in D. An edge from
+anywhere below the recipient's parent costs nothing in E.
+
+To prove this fix q. Only payments into q affect its valuation. In the
+coefficient for A, an off-tree payment p→q appears to power
+
+    1[b(q) in U] − 1[p in U].
+
+This follows because q is strictly below a cut vertex precisely when
+its parent belongs to U. Different antichains give different monomials,
+as the minimal elements of U recover A. If b(q) is outside U, the
+largest denominator at q comes from including every possible source
+outside the ancestor path through b(q). This is attainable: take U to
+be the complement of that path, a union of whole subtrees. There is
+no self-payment, so these sources are exactly those with q outside T_p.
+If b(q) belongs to U, the largest numerator at q is attained at
+U=T_{b(q)}. For a binary parent that cut is forbidden but the proposed
+numerator at q is then 1 anyway, attained at the empty cut. These
+extrema need not be simultaneous, which is why the statement uses lcm.
+
+Set P₀ = D(2G − ∏ Z_p − 2). Its leading coefficient is D, odd.
+For each prime dividing D there is a coefficient of DG coprime to
+that prime by minimality of D. Doubling and subtracting multiples of
+D preserves this property, so P₀ has content one.
+
+For an exact norm, put R_p = O_p / ∏_{children q} I_q and compute
+
+    M_p = 1[p ≠ 2] + R_p ∏_{children q} M_q,
+    c = (−1)^(number of children of 2) R_2.
+
+Disjoint variables make coefficient norms multiply across children.
+At an odd vertex the subtraction of one introduces a separate monomial
+because the other summand contains Z_p. Thus M_2 is the norm of G,
+whose constant coefficient is c. Adjusting the leading and constant
+terms gives
+
+    ||P₀||₁ = D (2 M_2 − 1 − 2|c| + 2|c−1|).
+
+The checker compares both lcm formulas, content and this recurrence
+against explicit expansion. For the largest example L=125 in all three
+trees, whereas (D,E) is (125,1) once and (25,25) twice. For the latter
+two trees removing the content reduces the actual log floors from
+16 and 14 to 14 and 12 respectively. This still leaves the growth of
+the primitive norm and the number of vertices uncontrolled.
