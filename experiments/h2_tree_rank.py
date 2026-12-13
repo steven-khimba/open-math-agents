@@ -30,6 +30,29 @@ def check(n):
         num = prod(w for (p, q), w in extra.items() if p not in sub[parent[q]])
         ratios = []
         B = [sum(t[q] for q in sub[p]) for p in odd]
+        costs = dict(zip(odd,B))
+        width = sum(len(sub[p]) == 1 for p in odd)
+        h = (2*den*(4*width*num+2)).bit_length()-1
+        path = {}
+        for v in sorted(odd,key=costs.get):
+            k = costs[v]
+            low = {p for p in odd if costs[p]<k}
+            high = set(X)-low
+            F = prod(w for (p,q),w in edges.items() if p in low and q in high)
+            assert den%F == 0
+            s = sum(t[p] for p in low)
+            tail = sum(Fraction(1,X[p]+1) for p in high)
+            assert 1 <= (max(1,Fraction(2**s*F,2))+1)*tail
+            assert tail*2**k <= 4*width*num+2
+            outside = low-sub[v]
+            assert t[v] <= h+sum(t[p] for p in outside)
+            path[v] = 1+sum(path[p] for p in outside)
+            assert t[v] <= h*path[v]
+        seq = []
+        for _ in odd:
+            seq.append(1+sum(seq[-width:]))
+        assert a+1 <= h*sum(path.values()) <= h*(seq[-1]*2-1)
+        assert sum(path.values()) <= sum(seq[-width:])
         terms = []
         for mask in product((0, 1), repeat=len(odd)):
             cut = [sub[p] for p, b in zip(odd, mask) if b]
