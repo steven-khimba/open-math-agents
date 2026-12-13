@@ -88,4 +88,48 @@ theorem gap (m : ℕ) (hm : 0 < m) :
     _ = _ := by rw [mul_pow]; ring
 
 #print axioms gap
+
+/-- List the powers on the high side of a cut. -/
+def up (xs : List ℕ) := (xs.map (fun x => x+1)).prod
+
+lemma high_product (xs : List ℕ) (T : ℕ)
+    (h : ∀ x ∈ xs, T ≤ x+1) :
+    T * up xs ≤ T * xs.prod + xs.length * up xs ∧ xs.prod ≤ up xs := by
+  induction xs with
+  | nil => simp [up]
+  | cons x xs ih =>
+    obtain ⟨hb,hc⟩ := ih (fun y hy => h y (by simp [hy]))
+    have hx := h x (by simp)
+    rw [show up (x :: xs) = (x+1)*up xs by simp [up], List.prod_cons, List.length_cons]
+    refine ⟨?_, Nat.mul_le_mul (by omega) hc⟩
+    nlinarith [Nat.mul_le_mul_left x hb, Nat.mul_le_mul_right (up xs) hx,
+      Nat.zero_le (xs.length * up xs)]
+
+theorem cut_gap (m : ℕ) (hm : 0 < m) :
+    ∃ K : ℕ, ∀ (xs : List ℕ) (A B R T : ℕ), 0 < A → A < B → 0 < R →
+    (∀ p : ℕ, p.Prime → p ∣ A * B → p ∣ R) →
+    A * up xs = B * xs.prod →
+    (∀ x ∈ xs, T * xs.length ≤ x+1) →
+    T ^ (m+1) ≤ K * R ^ (m+1) * B := by
+  obtain ⟨K,hK⟩ := gap m hm
+  refine ⟨K, ?_⟩
+  intro xs A B R T ha hb hr cover he hx
+  have hn : 0 < xs.length := by
+    cases xs with
+    | nil => simp [up] at he; omega
+    | cons => simp
+  have hu : 0 < up xs := by
+    unfold up
+    apply List.prod_pos
+    intro x h
+    obtain ⟨y,_,rfl⟩ := List.mem_map.mp h
+    omega
+  apply hK A B (B-A) R T ha (by omega) (by omega) hr cover
+  apply Nat.le_of_mul_le_mul_right _ (Nat.mul_pos hn hu)
+  have hc := Nat.mul_le_mul_left B (high_product xs (T*xs.length) hx).1
+  rw [Nat.mul_sub_left_distrib, Nat.sub_mul]
+  apply Nat.sub_le_iff_le_add.mpr
+  nlinarith [congrArg (fun z : ℕ => T * xs.length * z) he]
+
+#print axioms cut_gap
 end QuotientGap

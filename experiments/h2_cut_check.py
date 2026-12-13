@@ -1,0 +1,40 @@
+"""Exact checks for high-row cuts, including crossings in known examples."""
+from math import prod
+from sympy import factorint
+
+
+def verify(n):
+    f = factorint(n)
+    rows = {p: p**e for p, e in f.items()}
+    a = f[2]
+    assert prod(x + 1 for x in rows.values()) == 2*n
+    costs = {p: ((x+1) & -(x+1)).bit_length()-1 for p, x in rows.items() if p != 2}
+    assert sum(costs.values()) == a+1
+    crossings = 0
+    for j in range(1, a+1):
+        Y = 2**j
+        high = {p for p,x in rows.items() if x >= Y}
+        low = set(rows)-high
+        incoming = prod(p**factorint(rows[r]+1).get(p,0)
+                        for r in low for p in high if p!=2)
+        outgoing = prod(p**factorint(rows[r]+1).get(p,0)
+                        for r in high for p in low)
+        cross = {p for p in high if p!=2 and p<Y}
+        assert set(factorint(incoming)) <= cross
+        assert prod(rows[p] for p in cross)%incoming == 0
+        crossings += incoming>1
+        L = sum(costs[p] for p in low)
+        A = incoming*2**L
+        B = 2*outgoing
+        xs = [rows[p] for p in high]
+        assert A*prod(x+1 for x in xs) == B*prod(xs)
+        assert A<B<=2*A
+        T = Y//len(xs)
+        assert T*(B-A)<=B
+        assert prod(factorint(A*B)) <= 2*outgoing*prod(cross)
+    return a,crossings
+
+
+if __name__ == '__main__':
+    for n in (6,60,90,87360,146361946186458562560000):
+        print(n,verify(n))
