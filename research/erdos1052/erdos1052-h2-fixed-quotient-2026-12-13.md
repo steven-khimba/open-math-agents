@@ -52,7 +52,8 @@ Bounded support gives finiteness: take the full prime powers including
 2^a in increasing order and pass to a subsequence of constant length
 on which each is constant or tends to infinity. The constant rows
 alone would have abundance product two in the limit, impossible since
-at least one row grows and every row contributes strictly more than one.
+multiplying that constant product by the remaining growing rows
+would give strictly more than two on every member of the sequence.
 
 Index Q in increasing order. Pass to subsequences so each exponent in n
 is constant or tends to infinity. Among the latter take X = p^e of
@@ -92,6 +93,7 @@ Set A = X^L and B = C^L ∏ D_i^h_i. Substitution and hM = Lc give
 In particular A < B, log B = LH + o(1), and for some fixed δ > 0
 we have (B−A)/B ≤ exp(−δH) eventually. Indeed choose δ less than
 half the minimum of 1 and the positive limits f_i log q_i/H.
+With no selected primes take δ = 1/4. All logs here are natural.
 The log of the ratio is then at most (L+Σ h_i) exp(−2δH).
 
 Take R as twice the product of all Q bases with log q = o(H).
