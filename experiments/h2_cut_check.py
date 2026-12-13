@@ -1,5 +1,5 @@
 """Exact checks for high-row cuts, including crossings in known examples."""
-from math import prod
+from math import prod, gcd
 from sympy import factorint
 
 
@@ -29,6 +29,11 @@ def verify(n):
         xs = [rows[p] for p in high]
         assert A*prod(x+1 for x in xs) == B*prod(xs)
         assert A<B<=2*A
+        U = prod(rows[r]+1 for r in low)
+        V = 2*prod(rows[r] for r in low)
+        reduced = U//gcd(U,V)
+        assert reduced == (2**(L-1)*incoming if L else 1)
+        assert min(xs)+1 <= (reduced+1)*len(xs)
         T = Y//len(xs)
         assert T*(B-A)<=B
         assert prod(factorint(A*B)) <= 2*outgoing*prod(cross)
