@@ -17,6 +17,12 @@ most k counted powers.
 | 3 | 24 | 18 |
 | 4 | 48 | 105 |
 | 5 | 92 | 2898 |
+| 6 | 256 | 8224592 |
+
+The six-row run used the weaker bound h unchanged in the last
+two-power test, with prefix counts 8219686, 4642, 219, 40, 5
+at remaining allowances 2 through 6. The current replay can only
+prune earlier within that test, which does not call visit.
 
 ## Certificate logic
 
