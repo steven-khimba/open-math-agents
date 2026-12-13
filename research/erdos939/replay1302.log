@@ -1,0 +1,158 @@
+local 1337 rank survivors 514
+801 1130 355 [(862, (2, -431, -1)), (881, (1, -881, 1)), (904, (8, -1, 113)), (943, (1, -41, -23)), (946, (2, -43, 11)), (1016, (8, -127, -1)), (1045, (11, -95, -1)), (1103, (1, -1103, -1))]
+1131 1302 204 [(1186, (2, -593, 1)), (1186, (2, -1, 593)), (1201, (1, -1, 1201)), (1217, (1, -1, 1217)), (1266, (2, -3, 211)), (1271, (41, -31, -1)), (1297, (1, -1297, 1)), (1298, (2, -11, 59))]
+line -862 rank 1 coeff [337] cert [1723]
+line 1724 rank 1 coeff [162] cert [1723]
+line -371522 rank 2 coeff [303, 266] cert [1723, 5171]
+active (0, 1, 2)
+1723 0 0
+excluded (2, -431, -1)
+line -881 rank 2 coeff [219, 387] cert [21143, 23189]
+line -881 rank 2 coeff [219, 387] cert [21143, 23189]
+active (0, 1)
+21143 20925 20925
+23189 22248 720
+45821 44272 96
+51473 48945 0
+excluded (1, -881, 1)
+line -102152 rank 2 coeff [71, 63] cert [1069, 1873]
+line -7232 rank 2 coeff [84, 64] cert [229, 2711]
+active (0, 1)
+2711 2465 2465
+3163 2891 529
+4519 3717 125
+6779 5233 37
+7121 5705 29
+9491 6793 21
+10847 7325 13
+11299 7621 5
+12203 7737 1
+only zero
+14011 8471 1
+only zero
+14449 8465 1
+only zero
+14797 8424 0
+excluded (8, -1, 113)
+line -21689 rank 2 coeff [3, 36] cert [163, 397]
+line -38663 rank 1 coeff [6] cert [163]
+active (0, 2)
+163 1 1
+only zero
+491 5 1
+only zero
+983 9 1
+only zero
+1321 5 1
+only zero
+2131 21 1
+only zero
+2141 16 0
+excluded (1, -41, -23)
+line -10406 rank 2 coeff [11, 36] cert [859, 1031]
+line -1892 rank 2 coeff [4, 21] cert [859, 1031]
+line 40678 rank 1 coeff [16] cert [859]
+active (0, 1, 2)
+859 20 20
+1031 21 0
+excluded (2, -43, 11)
+line -1016 rank 2 coeff [8, 53] cert [1523, 2539]
+line 8128 rank 1 coeff [16] cert [1523]
+line -129032 rank 1 coeff [123] cert [1523]
+active (0, 1, 2)
+1523 0 0
+excluded (8, -127, -1)
+line 52111 rank 1 coeff [37] cert [163]
+line -39401 rank 2 coeff [3, 4] cert [163, 397]
+active (1, 2)
+163 1 1
+only zero
+491 5 1
+only zero
+983 11 1
+only zero
+2131 13 1
+only zero
+2141 16 0
+excluded (41, -31, -1)
+line -76582 rank 2 coeff [15, 48] cert [3067, 3539]
+line -2596 rank 2 coeff [43, 13] cert [3067, 3539]
+line 14278 rank 1 coeff [53] cert [3067]
+active (0, 1, 2)
+3067 49 49
+3539 57 1
+only zero
+4483 73 1
+only zero
+6607 109 1
+only zero
+7079 113 1
+only zero
+8731 141 1
+only zero
+9203 147 1
+only zero
+9439 128 0
+excluded (2, -11, 59)
+line -1297 rank 2 coeff [1273, 144] cert [5333, 12893]
+line -1297 rank 2 coeff [1273, 144] cert [5333, 12893]
+active (0, 1)
+5333 4896 4896
+12893 12792 32
+23557 22824 0
+excluded (1, -1297, 1)
+line -1186 rank 1 coeff [130] cert [2281]
+line -2372 rank 2 coeff [222, 299] cert [2281, 2341]
+line 703298 rank 2 coeff [417, 558] cert [2371, 10861]
+active (0, 1, 2)
+2371 1 1
+only zero
+forced zero (2, -593, 1) (0, 1, 2)
+line -2372 rank 2 coeff [222, 299] cert [2281, 2341]
+line 1186 rank 2 coeff [451, 149] cert [2281, 2371]
+active (1, 2)
+2281 2369 2369
+2371 2361 29
+16603 16297 1
+only zero
+forced zero (2, -1, 593) (1, 2)
+line -267126 rank 2 coeff [130, 26] cert [2531, 4219]
+line -2532 rank 2 coeff [206, 107] cert [2531, 4219]
+line 3798 rank 1 coeff [55] cert [2531]
+active (0, 1, 2)
+2531 9 9
+4219 17 1
+only zero
+forced zero (2, -3, 211) (0, 1, 2)
+curve -1045 rank 3 mod 38 saturation {2: [3, 17, 29], 19: [151, 227, 379]} tests [(19, 722)]
+curve 11495 rank 3 mod 38 saturation {2: [3, 7, 13], 19: [151, 227, 379]} tests [(19, 722)]
+curve -99275 rank 3 mod 38 saturation {2: [3, 7, 23], 19: [151, 227, 379]} tests [(19, 722)]
+initial 141 221 [361, 361, 361]
+initial intersection 31161
+379 380 1660
+607 581 112
+683 649 12
+911 872 0
+excluded True
+
+curve -1103 rank 1 mod 1441440 saturation {2: [11], 3: [23], 5: [13], 7: [83], 11: [43], 13: [61]} tests [(2, 2)]
+curve 1103 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [5], 7: [83], 11: [131], 13: [103]} tests [(2, 2)]
+empty 19 pass 0
+excluded True
+
+d 1201 N 92313664 sign 1 terms 48040 scale 10000000000000000000000 t bounds 9993462602727509815782 9993462602727509815783 twice tail <= 34418740465562402 central bounds 50391949090266903466512 50392017927747834807518
+positive 3149496818141681466657/625000000000000000000 25196008963873917403759/5000000000000000000000
+d 1217 N 94789696 sign 1 terms 48680 scale 10000000000000000000000 t bounds 9993548522701509130906 9993548522701509130907 twice tail <= 35342069013636770 central bounds 50225498383635901711444 50225569067773929251002
+positive 12556374595908975427861/2500000000000000000000 25112784533886964625501/5000000000000000000000
+
+curve -2372 rank 2 mod 1680 saturation {2: [3, 7], 3: [11, 13], 5: [5, 17], 7: [83, 16603]} tests [(2, 4)]
+curve 1186 rank 2 mod 1680 saturation {2: [3, 7], 3: [11, 23], 5: [13, 19], 7: [83, 16603]} tests [(2, 4)]
+empty 2281 pass 0
+(2, -1, 593) True
+curve -267126 rank 2 mod 240 saturation {2: [5, 11], 3: [11, 13], 5: [19, 37], 7: None} tests [(2, 2), (2, 4)]
+curve -2532 rank 2 mod 240 saturation {2: [7, 11], 3: [11, 71], 5: [5, 13], 7: None} tests [(2, 6), (6, 12)]
+curve 3798 rank 1 mod 1680 saturation {2: [7], 3: [11], 5: [5], 7: [83]} tests [(2, 2), (2, 2)]
+empty 2531 pass 0
+(2, -3, 211) True
+
+all 16 residuals excluded

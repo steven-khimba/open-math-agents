@@ -1,0 +1,131 @@
+rank1 0 -4802 (Fraction(-49, 1), Fraction(343, 1)) {2: 3, 5: 5, 3: 11, 7: 83} bad period 28 cosets 360
+rank1 1 -196 (Fraction(18, 1), Fraction(48, 1)) {2: 5, 3: 11, 5: 17, 7: 83} bad period 14 cosets 720
+rank1 2 98 (Fraction(8, 1), Fraction(36, 1)) {2: 3, 5: 5, 3: 11, 7: 83} bad period 14 cosets 720
+step 11 0 360 240
+step 11 1 720 480
+step 11 2 720 480
+step 17 0 240 192
+step 17 1 480 384
+step 19 0 192 96
+step 19 1 384 192
+step 19 2 480 192
+step 23 2 192 96
+step 31 1 192 96
+step 31 2 96 24
+step 59 0 96 48
+step 59 1 96 48
+step 59 2 24 12
+step 71 0 48 16
+step 71 2 12 4
+step 83 0 16 0
+result (2, -1, 49) True
+rank1 0 -175 (Fraction(16, 1), Fraction(36, 1)) {2: 3, 3: 11, 5: 19, 7: 167} bad period 70 cosets 144
+rank1 1 175 (Fraction(9, 1), Fraction(48, 1)) {2: 11, 3: 11, 5: 13, 7: 83} bad period 70 cosets 144
+step 11 0 144 96
+step 11 1 144 96
+step 13 0 96 0
+result (1, -175, -1) True
+rank1 0 -8575 (Fraction(183184, 121), Fraction(78255948, 1331)) {2: 3, 5: 13, 3: 37, 7: 83} bad period 70 cosets 144
+rank1 1 8575 (Fraction(841, 9), Fraction(34336, 27)) {2: 11, 3: 11, 5: 17, 7: 83} bad period 70 cosets 144
+step 11 0 144 0
+result (1, -8575, -1) True
+rank1 1 700 (Fraction(14, 1), Fraction(112, 1)) {2: 3, 3: 11, 5: 19, 7: 167} bad period 70 cosets 144
+rank1 2 -8750 (Fraction(200, 1), Fraction(2500, 1)) {2: 3, 3: 11, 5: 19, 7: 83} bad period 70 cosets 144
+step 13 1 144 96
+step 19 1 96 0
+result (2, -25, -7) True
+rank1 0 -147 (Fraction(-12, 1), Fraction(6, 1)) {5: 5, 2: 11, 3: 11, 7: 139} bad period 42 cosets 240
+rank1 1 -441 (Fraction(-3, 1), Fraction(36, 1)) {2: 5, 3: 11, 5: 13, 7: 83} bad period 42 cosets 240
+rank1 2 7203 (Fraction(49, 1), Fraction(686, 1)) {5: 5, 3: 11, 2: 31, 7: 83} bad period 84 cosets 120
+step 11 0 240 0
+result (3, -49, 1) True
+rank1 0 -86436 (Fraction(-147, 1), Fraction(3087, 1)) {2: 5, 3: 11, 5: 13, 7: 83} bad period 84 cosets 120
+rank1 2 1764 (Fraction(144, 1), Fraction(1800, 1)) {2: 5, 3: 11, 5: 13, 7: 83} bad period 42 cosets 240
+step 11 0 120 0
+result (36, -1, 49) True
+rank1 0 -15 (Fraction(4, 1), Fraction(2, 1)) {2: 7, 3: 11, 5: 17, 7: 83} bad period 30 cosets 336
+rank1 1 15 (Fraction(1, 1), Fraction(4, 1)) {3: 11, 5: 13, 2: 19, 7: 83} bad period 30 cosets 336
+rank1 2 -225 (Fraction(-9, 1), Fraction(36, 1)) {2: 7, 3: 11, 5: 13, 7: 83} bad period 30 cosets 336
+step 11 0 336 0
+result (1, -15, -1) True
+rank1 2 96468750 (Fraction(3000, 1), Fraction(562500, 1)) {2: 11, 3: 11, 5: 13, 7: 167} bad period 210 cosets 48
+step 13 2 48 0
+result (2, -375, 343) True
+rank1 1 -105 (Fraction(-5, 1), Fraction(20, 1)) {2: 11, 3: 11, 5: 19, 7: 139} bad period 210 cosets 48
+rank1 2 2205 (Fraction(84, 1), Fraction(882, 1)) {2: 11, 3: 13, 5: 19, 7: 83} bad period 210 cosets 48
+step 11 1 48 0
+result (1, -21, 5) True
+rank1 0 -102900 (Fraction(-320, 1), Fraction(400, 1)) {2: 11, 3: 11, 5: 19, 7: 83} bad period 210 cosets 48
+rank1 1 -82320 (Fraction(-20, 1), Fraction(1280, 1)) {2: 11, 5: 13, 3: 23, 7: 83} bad period 210 cosets 48
+step 11 0 48 0
+result (4, -1029, 5) True
+rank1 2 -15876 (Fraction(162, 1), Fraction(1296, 1)) {2: 5, 3: 11, 5: 17, 7: 83} bad period 42 cosets 240
+step 37 2 240 0
+result (4, -63, -1) True
+rank1 0 -441 (Fraction(-3, 1), Fraction(36, 1)) {2: 5, 3: 11, 5: 13, 7: 83} bad period 42 cosets 240
+rank1 2 -567 (Fraction(36, 1), Fraction(162, 1)) {5: 5, 3: 11, 2: 19, 7: 83} bad period 42 cosets 240
+step 11 0 240 0
+result (1, -9, -7) True
+-3150 {2: [11, 13], 3: [11, 23], 5: [13, 19], 7: [83, 139]}
+2 2 2 2 2
+3 6 12 6 3
+5 10 10 30 15
+7 14 28 210 105
+-44100 {2: [23, 29], 3: [11, 23], 5: [13, 19], 7: [83, 167]}
+2 2 12 2 12
+3 6 12 6 9
+5 10 20 30 15
+7 7 14 210 105
+708750 {2: [11, 19], 3: [11, 23], 5: [13, 19], 7: [83, 139]}
+2 2 2 2 2
+3 6 12 6 3
+5 20 40 60 60
+7 7 7 420 420
+step 13 0 105 84
+step 13 1 105 84
+step 13 2 420 336
+step 19 0 84 0
+result (14, -225, 1) True
+rank1 0 -617400 (Fraction(5625, 4), Fraction(349875, 8)) {2: 11, 3: 11, 5: 13, 7: 167} bad period 42 cosets 240
+rank1 2 138915000 (Fraction(38025, 16), Fraction(37513125, 64)) {3: 11, 5: 17, 2: 19, 7: 83} bad period 70 cosets 144
+step 11 2 144 48
+step 13 0 240 0
+result (2744, -225, 1) True
+rank1 0 -15435000 (Fraction(9025, 1), Fraction(771875, 1)) {2: 11, 3: 11, 5: 41, 7: 83} bad period 42 cosets 0
+rank1 2 5556600 (Fraction(3025, 1), Fraction(210925, 1)) {2: 13, 5: 19, 3: 23, 7: 83} bad period 210 cosets 0
+result (2744, -9, 25) True
+rank1 0 -52920 (Fraction(-224, 1), Fraction(784, 1)) {2: 11, 3: 11, 5: 13, 7: 83} bad period 210 cosets 48
+step 13 0 48 0
+result (8, -135, 7) True
+rank1 0 -3375 (Fraction(1156, 9), Fraction(35054, 27)) {2: 7, 3: 11, 5: 13, 7: 139} bad period 10 cosets 1008
+rank1 1 3375 (Fraction(49, 1), Fraction(532, 1)) {3: 11, 5: 17, 2: 19, 7: 139} bad period 30 cosets 336
+rank1 2 -11390625 (Fraction(-2025, 1), Fraction(121500, 1)) {2: 7, 3: 11, 5: 13, 7: 83} bad period 2 cosets 10080
+step 11 0 1008 336
+step 11 2 10080 1680
+step 13 2 1680 336
+step 17 0 336 0
+result (1, -3375, -1) True
+rank1 0 -1350 (Fraction(40, 1), Fraction(100, 1)) {2: 7, 3: 11, 5: 13, 7: 83} bad period 30 cosets 336
+rank1 1 540 (Fraction(10, 1), Fraction(80, 1)) {2: 7, 3: 13, 5: 19, 7: 83} bad period 30 cosets 336
+step 11 0 336 0
+result (2, -27, -5) True
+rank1 0 -11812500 (Fraction(-2000, 1), Fraction(125000, 1)) {2: 11, 5: 13, 3: 37, 7: 139} bad period 210 cosets 48
+rank1 1 -378000 (Fraction(-500, 1), Fraction(8000, 1)) {2: 11, 3: 11, 5: 13, 7: 83} bad period 210 cosets 48
+rank1 2 17860500 (Fraction(3024, 1), Fraction(285768, 1)) {2: 11, 3: 11, 5: 17, 7: 83} bad period 210 cosets 48
+step 11 0 48 0
+result (4, -189, 125) True
+rank1 2 7350 (Fraction(280, 1), Fraction(4900, 1)) {2: 11, 3: 11, 5: 13, 7: 83} bad period 210 cosets 48
+step 17 2 48 0
+result (2, -35, 3) True
+rank1 0 -9000 (Fraction(96, 1), Fraction(144, 1)) {2: 7, 5: 13, 3: 47, 7: 83} bad period 30 cosets 336
+rank1 1 24000 (Fraction(24, 1), Fraction(768, 1)) {2: 7, 3: 11, 5: 13, 7: 83} bad period 30 cosets 336
+step 11 0 336 0
+result (8, -125, -3) True
+rank1 2 -144060 (Fraction(-294, 1), Fraction(4116, 1)) {3: 11, 5: 13, 2: 17, 7: 83} bad period 420 cosets 24
+step 17 2 24 0
+result (4, -49, -15) True
+rank1 0 -2025 (Fraction(-36, 1), Fraction(162, 1)) {2: 7, 3: 11, 5: 13, 7: 83} bad period 30 cosets 336
+rank1 1 -225 (Fraction(-9, 1), Fraction(36, 1)) {2: 7, 3: 11, 5: 13, 7: 83} bad period 30 cosets 336
+rank1 2 5625 (Fraction(100, 1), Fraction(1250, 1)) {3: 11, 5: 13, 2: 29, 7: 83} bad period 30 cosets 336
+step 11 0 336 0
+result (1, -25, 9) True

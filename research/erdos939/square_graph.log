@@ -1,0 +1,6 @@
+path orders 1..80, cycle orders 3..80 verified
+SSTCT cycle only
+CTSST cycle only
+STCTS path
+TSSTC cycle only
+TCTSS cycle only

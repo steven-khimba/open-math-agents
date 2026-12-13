@@ -1,0 +1,10 @@
+-1 rank 0
+1 rank 0
+-2 rank 1
+2 rank 0
+-4 rank 0
+4 rank 0
+-8 rank 0
+8 rank 1
+d=-2 N=512 H8=68970122119586689 digits bound=137119
+d=8 N=512 H8=3710327303892830603933267543025409 digits bound=274177

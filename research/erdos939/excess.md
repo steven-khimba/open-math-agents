@@ -1,0 +1,12 @@
+# A lower bound on the fourth-power-free coefficient product
+
+For a primitive 4-full solution put R = rad(abc), L = abc/R⁴ and D = ∏ p^(vₚ(abc) mod 4). Then D divides L, since each prime valuation is at least four. D is precisely the product of the absolute coefficients on writing the primitive equation in canonical diagonal quartic form. The restriction through 11 implies a prime at least 13 divides D.
+
+**The computer-assisted reductions give D ≥ 39.** For reproduction, run python3 excess.py 38, python3 check17.py and python3 quick.py after the restricted11 check. The first enumerates fourth-power-free D up to 38 with at least one prime above 11, assigns each entire prime power to a single term, places the 2-part in the even term, and orders the two odd coefficients. After local and rank-zero tests the five possibilities are as follows.
+
+* (1,−17,1). The rank-two check excludes this at the good prime 67 after sieve steps at 23, 29 and 53. It uses the same argument as restricted.md with the bad prime 17 included.
+* (31,−1,1) and (37,−1,1). In each case the odd terms are fourth powers. The sole exceptional odd prime must be 1 modulo 16 by the unrestricted argument of descent.md. Neither is.
+* (1,−31,−1). The two rank-one curves with coefficients −31 and 31 already exclude this pattern using 2-adic conditions and reductions at 3 and 5, with modulus 120. The quick.py calculation skips the local condition at 31.
+* (34,−1,1). In the notation of descent.md the sole exceptional odd prime 17 must be in W, and the valuation k of n at 2 is even. In fact k ≡ 2 modulo 4 since E has valuation 1 modulo 4. Thus m² and n² are fourth powers and W is 17 times a fourth power. The smaller solution m²+n²=W is exactly of type (1,−17,1), already excluded. No assumption that the coefficient product always decreases is needed.
+
+Hence c³/R⁴ = c²L/(ab) > 4L ≥ 156, using a+b=c and a≠b. This improves the necessary lower bound for the abc ratio c/R^(4/3), but a global multiplier K for exponent 4/3 would only imply D ≤ L < K³/4. Even an optimal multiplier must accommodate the unrelated coprime identity 2 + 3¹⁰·109 = 23⁵. Here R=15042 and c³/(4R⁴)>1302. Thus using just a universal multiplier and this argument cannot decide the problem at D=39. The actual effective bound is vastly larger. The file excess.log screens D ≤ 1302 and retains 514 patterns after only local and rank-zero checks. It is not a full exclusion in that range.

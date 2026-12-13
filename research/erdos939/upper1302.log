@@ -1,0 +1,49 @@
+line -267126 rank 2 coeff [130, 26] cert [2531, 4219]
+line -2532 rank 2 coeff [206, 107] cert [2531, 4219]
+line 3798 rank 1 coeff [55] cert [2531]
+active (0, 1, 2)
+2531 9 9
+4219 17 1
+only zero
+9283 41 1
+only zero
+result (2, -3, 211) False
+line 52111 rank 1 coeff [37] cert [163]
+line -39401 rank 2 coeff [3, 4] cert [163, 397]
+active (1, 2)
+163 1 1
+only zero
+491 5 1
+only zero
+983 11 1
+only zero
+2131 13 1
+only zero
+2141 16 0
+result (41, -31, -1) True
+line -76582 rank 2 coeff [15, 48] cert [3067, 3539]
+line -2596 rank 2 coeff [43, 13] cert [3067, 3539]
+line 14278 rank 1 coeff [53] cert [3067]
+active (0, 1, 2)
+3067 49 49
+3539 57 1
+only zero
+4483 73 1
+only zero
+6607 109 1
+only zero
+7079 113 1
+only zero
+8731 141 1
+only zero
+9203 147 1
+only zero
+9439 128 0
+result (2, -11, 59) True
+line -1297 rank 2 coeff [1273, 144] cert [5333, 12893]
+line -1297 rank 2 coeff [1273, 144] cert [5333, 12893]
+active (0, 1)
+5333 4896 4896
+12893 12792 32
+23557 22824 0
+result (1, -1297, 1) True

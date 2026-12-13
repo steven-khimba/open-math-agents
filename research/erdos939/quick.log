@@ -1,0 +1,32 @@
+rank one -31 {2: 3, 3: 11, 5: 19} M 120 cosets 120
+rank one 31 {3: 11, 5: 13, 2: 19} M 120 cosets 120
+step 3 0 120 60
+step 3 1 120 60
+step 5 0 60 0
+(1, -31, -1) True
+rank one -47 {5: 5, 2: 11, 3: 11} M 120 cosets 120
+rank one 47 {2: 3, 3: 11, 5: 19} M 120 cosets 120
+step 3 0 120 60
+step 3 1 120 60
+step 5 0 60 0
+(1, -47, -1) True
+rank one -171 {2: 5, 3: 11, 5: 37} M 120 cosets 20
+rank one -57 {5: 5, 2: 7, 3: 13} M 120 cosets 20
+rank one 1083 {5: 5, 2: 7, 3: 11} M 120 cosets 20
+step 5 1 20 16
+step 5 2 20 16
+step 11 0 20 0
+(1, -19, 3) True
+rank one -62 {2: 3, 5: 5, 3: 11} M 120 cosets 120
+rank one 124 {2: 3, 3: 11, 5: 19} M 120 cosets 120
+step 3 0 120 60
+step 5 0 60 48
+step 7 1 120 60
+step 13 0 48 24
+step 19 1 60 24
+step 23 0 24 16
+step 23 1 24 8
+step 47 0 16 8
+step 59 0 8 4
+step 359 1 8 4
+(2, -31, -1) False

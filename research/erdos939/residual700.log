@@ -1,0 +1,12 @@
+auxiliary 629 (4, -629, 1) {17: 1, 37: 1}
+curve -2516 rank 1 mod 906665760 saturation {2: [3], 3: [11], 5: [13], 7: [83], 11: [43], 13: [101], 17: [53], 37: [277]} tests [(17, 2), (37, 2)]
+curve -10064 rank 1 mod 906665760 saturation {2: [3], 3: [13], 5: [29], 7: [83], 11: [43], 13: [61], 17: [67], 37: [337]} tests [(17, 2), (37, 2)]
+curve 1582564 rank 1 mod 906665760 saturation {2: [3], 3: [11], 5: [13], 7: [83], 11: [43], 13: [41], 17: [67], 37: [173]} tests [(17, 2), (37, 2)]
+empty 53 pass 0
+629 excluded
+curve -154587 rank 1 mod 5448 saturation {2: [13], 3: [11], 227: [907]} tests [(1, 1), (2, 2), (227, 2)]
+curve -681 rank 1 mod 5448 saturation {2: [5], 3: [11], 227: [907]} tests [(2, 2), (2, 2), (227, 2)]
+curve 2043 rank 1 mod 5448 saturation {2: [7], 3: [11], 227: [907]} tests [(2, 2), (2, 2), (227, 2)]
+empty 907 pass 0
+681 excluded
+689 requires Sophie Germain split [((4, -689, 1), False)]

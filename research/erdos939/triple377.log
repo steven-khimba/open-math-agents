@@ -1,0 +1,11 @@
+curve -4901 rank 3 mod 58 saturation {2: [3, 5], 29: [293, 347, 463]} tests [(29, 1682)]
+curve -377 rank 3 mod 58 saturation {2: [3, 7, 11], 29: [97, 269, 449]} tests [(29, 1682)]
+curve 10933 rank 3 mod 58 saturation {2: [3, 7, 11], 29: [293, 317, 347]} tests [(29, 1682)]
+initial 345 455 [841, 841, 841]
+initial intersection 156975
+811 805 5177
+2087 2009 429
+2203 2131 25
+2551 2445 5
+293 280 0
+excluded True

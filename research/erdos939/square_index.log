@@ -1,0 +1,20 @@
+curve -2 index 2 forces factor 7
+curve -2 index 14 forces factor 3137
+curve -2 index 4 forces factor 257
+curve -2 index 8 forces factor 2113
+curve -2 index 16 forces factor 127
+curve -2 index 32 forces factor 15359
+curve -2 index 64 forces factor 379903
+curve -2 index 128 forces factor 525313
+curve -2 index 256 forces factor 8191
+curve -2 index >= 512 H(8G) 68970122119586689 c > 10^ 137119
+curve 8 index 2 forces factor 113
+curve 8 index 226 forces factor 14449
+curve 8 index 4 forces factor 2593
+curve 8 index 8 forces factor 8582293451372929
+curve 8 index 16 forces factor 107137
+curve 8 index 32 forces factor 2624513
+curve 8 index 64 forces factor 270201830074369
+curve 8 index 128 forces factor 36566172673
+curve 8 index 256 forces factor 142626817
+curve 8 index >= 512 H(8G) 3710327303892830603933267543025409 c > 10^ 274177

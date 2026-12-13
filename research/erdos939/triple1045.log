@@ -1,0 +1,10 @@
+curve -1045 rank 3 mod 38 saturation {2: [3, 17, 29], 19: [151, 227, 379]} tests [(19, 722)]
+curve 11495 rank 3 mod 38 saturation {2: [3, 7, 13], 19: [151, 227, 379]} tests [(19, 722)]
+curve -99275 rank 3 mod 38 saturation {2: [3, 7, 23], 19: [151, 227, 379]} tests [(19, 722)]
+initial 141 221 [361, 361, 361]
+initial intersection 31161
+379 380 1660
+607 581 112
+683 649 12
+911 872 0
+excluded True

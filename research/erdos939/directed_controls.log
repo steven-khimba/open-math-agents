@@ -1,0 +1,8 @@
+excluded 3 [] [19, 43, 179, 227]
+excluded 3 [17] [19, 43, 179, 211]
+excluded 3 [17, 89] [67, 307, 43, 139]
+excluded 3 [17] [11, 43, 107, 163, 491]
+excluded 3 [17, 73] [59, 19, 139, 107, 547]
+excluded 3 [17, 73, 409] [11, 43, 139, 59, 131, 499]
+compared 504 nonempty 231
+genuine square differences 145

@@ -1,0 +1,5 @@
+curve -382 rank 1 mod 9168 saturation {2: [11], 3: [13], 191: [4583]} tests [(2, 2), (191, 2)]
+curve 764 rank 1 mod 9168 saturation {2: [3], 3: [11], 191: [4583]} tests [(2, 2), (191, 2)]
+curve -72962 rank 2 mod 9168 saturation {2: [3, 11], 3: [11, 13], 191: [4583, 5347]} tests [(2, 2), (191, 382)]
+empty 4583 pass 0
+excluded True

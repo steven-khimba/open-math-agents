@@ -1,0 +1,33 @@
+line -862 rank 1 coeff [337] cert [1723]
+line 1724 rank 1 coeff [162] cert [1723]
+line -371522 rank 2 coeff [303, 266] cert [1723, 5171]
+active (0, 1, 2)
+1723 0 0
+result (2, -431, -1) True
+line -881 rank 2 coeff [219, 387] cert [21143, 23189]
+line -881 rank 2 coeff [219, 387] cert [21143, 23189]
+active (0, 1)
+21143 20925 20925
+23189 22248 720
+45821 44272 96
+51473 48945 0
+result (1, -881, 1) True
+line -102152 rank 2 coeff [71, 63] cert [1069, 1873]
+line -7232 rank 2 coeff [84, 64] cert [229, 2711]
+active (0, 1)
+2711 2465 2465
+3163 2891 529
+4519 3717 125
+6779 5233 37
+7121 5705 29
+9491 6793 21
+10847 7325 13
+11299 7621 5
+12203 7737 1
+only zero
+14011 8471 1
+only zero
+14449 8465 1
+only zero
+14797 8424 0
+result (8, -1, 113) True

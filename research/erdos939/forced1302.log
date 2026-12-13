@@ -1,0 +1,9 @@
+curve -2372 rank 2 mod 1680 saturation {2: [3, 7], 3: [11, 13], 5: [5, 17], 7: [83, 16603]} tests [(2, 4)]
+curve 1186 rank 2 mod 1680 saturation {2: [3, 7], 3: [11, 23], 5: [13, 19], 7: [83, 16603]} tests [(2, 4)]
+empty 2281 pass 0
+(2, -1, 593) True
+curve -267126 rank 2 mod 240 saturation {2: [5, 11], 3: [11, 13], 5: [19, 37], 7: None} tests [(2, 2), (2, 4)]
+curve -2532 rank 2 mod 240 saturation {2: [7, 11], 3: [11, 71], 5: [5, 13], 7: None} tests [(2, 6), (6, 12)]
+curve 3798 rank 1 mod 1680 saturation {2: [7], 3: [11], 5: [5], 7: [83]} tests [(2, 2), (2, 2)]
+empty 2531 pass 0
+(2, -3, 211) True

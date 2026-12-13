@@ -1,0 +1,10 @@
+default(parisizemax,256000000);
+d=3338362;E=ellinit([1*d^2,0]);r=ellrank(E);print(4,"|",d,"|",r[2],"|",r[4],"|",elltors(E)[1])
+d=13082770;E=ellinit([1*d^2,0]);r=ellrank(E);print(4,"|",d,"|",r[2],"|",r[4],"|",elltors(E)[1])
+d=10730;E=ellinit([-1*d^2,0]);r=ellrank(E);print(4,"|",d,"|",r[2],"|",r[4],"|",elltors(E)[1])
+d=84730;E=ellinit([1*d^2,0]);r=ellrank(E);print(6,"|",d,"|",r[2],"|",r[4],"|",elltors(E)[1])
+d=2113810;E=ellinit([1*d^2,0]);r=ellrank(E);print(6,"|",d,"|",r[2],"|",r[4],"|",elltors(E)[1])
+d=2616554;E=ellinit([-1*d^2,0]);r=ellrank(E);print(6,"|",d,"|",r[2],"|",r[4],"|",elltors(E)[1])
+d=2603477;E=ellinit([1*d^2,0]);r=ellrank(E);print(12,"|",d,"|",r[2],"|",r[4],"|",elltors(E)[1])
+d=50780690;E=ellinit([1*d^2,0]);r=ellrank(E);print(12,"|",d,"|",r[2],"|",r[4],"|",elltors(E)[1])
+d=99485;E=ellinit([-1*d^2,0]);r=ellrank(E);print(12,"|",d,"|",r[2],"|",r[4],"|",elltors(E)[1])

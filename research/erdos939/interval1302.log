@@ -1,0 +1,714 @@
+result 801 (801, -1, 1) rank
+result 801 (1, -1, 801) rank
+result 802 (802, -1, 1) rank
+result 803 (803, -1, 1) rank
+result 804 (804, -1, 1) rank
+curve -2412 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [5], 7: [83], 11: [43], 13: [103]} tests [(2, 2), (6, 2)]
+curve -3216 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [19], 7: [83], 11: [43], 13: [17]} tests [(2, 2), (6, 2)]
+curve 53868 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [5], 7: [83], 11: [43], 13: [17]} tests [(2, 2), (3, 1)]
+empty 11 pass 0
+result 804 (4, -67, 3) joint
+result 805 (805, -1, 1) split
+curve -805 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [13], 7: [83], 11: [43], 13: [103]} tests [(2, 2), (10, 2), (7, 1)]
+curve -4025 rank 1 mod 1441440 saturation {2: [11], 3: [71], 5: [13], 7: [83], 11: [43], 13: [37]} tests [(2, 2), (10, 2), (7, 1)]
+curve 129605 rank 1 mod 1441440 saturation {2: [11], 3: [11], 5: [19], 7: [83], 11: [43], 13: [17]} tests [(1, 1), (5, 1), (14, 2)]
+empty 13 pass 0
+result 805 (5, -161, 1) joint
+result 806 (806, -1, 1) rank
+result 807 (807, -1, 1) rank
+result 808 (808, -1, 1) rank
+result 809 (809, -1, 1) rank
+result 811 (811, -1, 1) rank
+result 812 (812, -1, 1) rank
+result 813 (813, -1, 1) rank
+result 814 (814, -1, 1) rank
+result 815 (815, -1, 1) split
+curve -815 rank 1 mod 1441440 saturation {2: [11], 3: [11], 5: [19], 7: [83], 11: [43], 13: [41]} tests [(2, 2), (5, 1)]
+curve 815 rank 1 mod 1441440 saturation {2: [7], 3: [23], 5: [13], 7: [83], 11: [43], 13: [29]} tests [(2, 2), (5, 1)]
+curve -664225 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [19], 7: [83], 11: [43], 13: [103]} tests [(2, 2), (10, 4)]
+empty 3 pass 0
+result 815 (1, -815, -1) joint
+result 817 (817, -1, 1) rank
+result 817 (1, -1, 817) rank
+result 818 (818, -1, 1) rank
+result 819 (819, -1, 1) rank
+result 820 (820, -1, 1) split
+result 821 (821, -1, 1) split
+result 822 (822, -1, 1) rank
+result 823 (823, -1, 1) rank
+result 824 (824, -1, 1) split
+result 826 (826, -1, 1) rank
+result 827 (827, -1, 1) rank
+result 828 (828, -1, 1) rank
+result 829 (829, -1, 1) rank
+result 830 (830, -1, 1) rank
+result 831 (831, -1, 1) split
+curve -831 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [13], 7: [83], 11: [43], 13: [103]} tests [(1, 1), (3, 1)]
+curve 831 rank 1 mod 1441440 saturation {2: [11], 3: [11], 5: [17], 7: [83], 11: [43], 13: [29]} tests [(1, 0), (1, 1)]
+curve -690561 rank 1 mod 1441440 saturation {2: [17], 3: [23], 5: [19], 7: [83], 11: [43], 13: [41]} tests [(2, 2), (2, 4)]
+empty 5 pass 0
+result 831 (1, -831, -1) joint
+result 833 (833, -1, 1) rank
+result 833 (1, -1, 833) rank
+result 834 (834, -1, 1) rank
+result 834 (2, -417, 1) rank
+result 835 (835, -1, 1) rank
+result 836 (836, -1, 1) rank
+auxiliary 837 (2916, -1, 961) {3: 0, 31: 2, 2: 0}
+curve -2692987236 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(18, 2), (2, 1)]
+curve 2802276 rank 1 mod 1441440 saturation {2: [17], 3: [11], 5: [13], 7: [139], 11: [43], 13: [41]} tests [(18, 2), (2, 2)]
+empty 13 pass 0
+result 837 (837, -1, 1) split
+result 838 (838, -1, 1) rank
+result 839 (839, -1, 1) rank
+result 841 (841, -1, 1) rank
+result 842 (842, -1, 1) rank
+result 843 (843, -1, 1) rank
+result 844 (844, -1, 1) rank
+result 845 (845, -1, 1) rank
+result 846 (846, -1, 1) rank
+result 849 (849, -1, 1) rank
+result 849 (1, -1, 849) rank
+result 850 (850, -1, 1) rank
+result 851 (851, -1, 1) rank
+auxiliary 852 (576, -1, 5041) {3: 0, 71: 2, 2: 0}
+curve -14637128256 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(6, 2), (4, 1)]
+curve 2903616 rank 1 mod 1441440 saturation {2: [17], 3: [11], 5: [19], 7: [83], 11: [43], 13: [61]} tests [(6, 2), (2, 2)]
+empty 13 pass 0
+auxiliary 852 (576, -1, 5041) {3: 0, 71: 2}
+curve -14637128256 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(6, 2)]
+curve 2903616 rank 1 mod 1441440 saturation {2: [17], 3: [11], 5: [19], 7: [83], 11: [43], 13: [61]} tests [(6, 2)]
+empty 13 pass 0
+result 852 (852, -1, 1) split
+result 853 (853, -1, 1) split
+result 854 (854, -1, 1) rank
+result 855 (855, -1, 1) split
+result 856 (856, -1, 1) rank
+result 857 (857, -1, 1) rank
+result 858 (858, -1, 1) rank
+result 859 (859, -1, 1) rank
+result 860 (860, -1, 1) rank
+result 861 (861, -1, 1) rank
+curve -6027 rank 1 mod 1441440 saturation {2: [11], 3: [11], 5: [5], 7: [83], 11: [43], 13: [61]} tests [(2, 2), (6, 2), (14, 2)]
+curve 2583 rank 1 mod 1441440 saturation {2: [11], 3: [11], 5: [5], 7: [83], 11: [43], 13: [29]} tests [(2, 2), (6, 2), (14, 2)]
+curve -35301 rank 1 mod 1441440 saturation {2: [5], 3: [13], 5: [17], 7: [83], 11: [43], 13: [29]} tests [(2, 2), (6, 2), (7, 1)]
+empty 11 pass 0
+result 861 (3, -41, -7) joint
+result 862 (862, -1, 1) split
+curve -862 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [5], 7: [139], 11: [43], 13: [17]} tests [(2, 2)]
+curve 1724 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [17], 7: [83], 11: [43], 13: [37]} tests [(2, 2)]
+curve -371522 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 23], 5: [5, 13], 7: [83, 139], 11: [43, 131], 13: [41, 103]} tests [(2, 2)]
+result 862 (2, -431, -1) None
+result 863 (863, -1, 1) split
+curve -863 rank 1 mod 1441440 saturation {2: [11], 3: [11], 5: [19], 7: [83], 11: [43], 13: [41]} tests [(2, 2)]
+curve 863 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [5], 7: [139], 11: [43], 13: [41]} tests [(2, 2)]
+empty 7 pass 0
+result 863 (1, -863, -1) joint
+result 865 (865, -1, 1) rank
+result 865 (1, -1, 865) rank
+pythagorean 866 (16, -1, 187489)
+pythagorean 866 (2999824, -1, 1)
+result 866 (866, -1, 1) split
+result 867 (867, -1, 1) rank
+result 868 (868, -1, 1) rank
+auxiliary 869 (484, -1, 6241) {11: 0, 79: 2, 2: 0}
+curve -18851839204 rank 1 mod 1441440 saturation {2: [13], 3: [23], 5: [17], 7: [83], 11: [43], 13: [41]} tests [(22, 2), (2, 1)]
+curve 3020644 rank 1 mod 1441440 saturation {2: [17], 3: [23], 5: [19], 7: [83], 11: [43], 13: [103]} tests [(22, 2), (2, 2)]
+empty 17 pass 0
+result 869 (869, -1, 1) split
+pythagorean 870 (16, -1, 189225)
+pythagorean 870 (13456, -1, 225)
+pythagorean 870 (400, -1, 7569)
+pythagorean 870 (336400, -1, 9)
+pythagorean 870 (144, -1, 21025)
+pythagorean 870 (121104, -1, 25)
+pythagorean 870 (3600, -1, 841)
+pythagorean 870 (3027600, -1, 1)
+auxiliary 870 (144, -145, 1) {3: 0, 5: 1, 29: 1, 2: 0}
+curve -20880 rank 2 mod 1441440 saturation {2: [7, 11], 3: [11, 13], 5: [19, 37], 7: [83, 139], 11: [43, 131], 13: [103, 193]} tests [(6, 12), (5, 5), (2, 1)]
+curve -3006720 rank 2 mod 1441440 saturation {2: [7, 37], 3: [11, 13], 5: [17, 37], 7: [83, 139], 11: [43, 131], 13: [103, 193]} tests [(6, 12), (5, 5), (4, 12)]
+curve 3027600 rank 1 mod 1441440 saturation {2: [7], 3: [23], 5: [17], 7: [83], 11: [43], 13: [103]} tests [(6, 2), (10, 2), (2, 1)]
+empty 7 pass 0
+auxiliary 870 (144, -145, 1) {3: 0, 5: 1, 29: 1}
+curve -20880 rank 2 mod 1441440 saturation {2: [7, 11], 3: [11, 13], 5: [19, 37], 7: [83, 139], 11: [43, 131], 13: [103, 193]} tests [(6, 12), (5, 5)]
+curve -3006720 rank 2 mod 1441440 saturation {2: [7, 37], 3: [11, 13], 5: [17, 37], 7: [83, 139], 11: [43, 131], 13: [103, 193]} tests [(6, 12), (5, 5)]
+curve 3027600 rank 1 mod 1441440 saturation {2: [7], 3: [23], 5: [17], 7: [83], 11: [43], 13: [103]} tests [(6, 2), (10, 2)]
+empty 11 pass 0
+result 870 (870, -1, 1) split
+result 871 (871, -1, 1) rank
+result 872 (872, -1, 1) rank
+result 873 (873, -1, 1) rank
+result 873 (9, -97, 1) rank
+curve -84681 rank 2 mod 1441440 saturation {2: [5, 7], 3: [11, 23], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [103, 109]} tests [(2, 4), (6, 12)]
+curve -7857 rank 2 mod 1441440 saturation {2: [7, 11], 3: [11, 13], 5: [5, 37], 7: [83, 139], 11: [43, 131], 13: [17, 29]} tests [(2, 4), (6, 12)]
+curve 873 rank 1 mod 1441440 saturation {2: [19], 3: [11], 5: [5], 7: [83], 11: [43], 13: [29]} tests [(2, 2), (6, 2)]
+empty 11 pass 0
+result 873 (9, -1, 97) joint
+result 874 (874, -1, 1) rank
+auxiliary 876 (64, -73, 9) {73: 1, 3: 2, 2: 0}
+curve -378432 rank 2 mod 1441440 saturation {2: [7, 11], 3: [11, 13], 5: [5, 37], 7: [83, 113], 11: [43, 131], 13: [17, 41]} tests [(6, 12), (4, 4)]
+curve -2691072 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [5], 7: [83], 11: [43], 13: [103]} tests [(6, 2), (4, 2)]
+curve 3069504 rank 2 mod 1441440 saturation {2: [5], 3: [23, 47], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [41, 101]} tests [(6, 12), (2, 2)]
+empty 5 pass 0
+auxiliary 876 (64, -73, 9) {73: 1, 3: 2}
+curve -378432 rank 2 mod 1441440 saturation {2: [7, 11], 3: [11, 13], 5: [5, 37], 7: [83, 113], 11: [43, 131], 13: [17, 41]} tests [(6, 12)]
+curve -2691072 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [5], 7: [83], 11: [43], 13: [103]} tests [(6, 2)]
+curve 3069504 rank 2 mod 1441440 saturation {2: [5], 3: [23, 47], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [41, 101]} tests [(6, 12)]
+empty 11 pass 0
+result 876 (876, -1, 1) split
+result 877 (877, -1, 1) rank
+result 878 (878, -1, 1) split
+result 879 (879, -1, 1) split
+curve -879 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [13], 7: [83], 11: [43], 13: [17]} tests [(2, 2), (1, 1)]
+curve 879 rank 1 mod 1441440 saturation {2: [23], 3: [11], 5: [19], 7: [83], 11: [43], 13: [17]} tests [(2, 2), (1, 1)]
+curve -772641 rank 1 mod 1441440 saturation {2: [7], 3: [23], 5: [13], 7: [83], 11: [43], 13: [101]} tests [(2, 2), (6, 4)]
+empty 5 pass 0
+result 879 (1, -879, -1) joint
+result 881 (881, -1, 1) split
+curve -881 rank 2 mod 1441440 saturation {2: [3, 5], 3: [11, 37], 5: [13, 53], 7: [83, 139], 11: [43, 131], 13: [17, 41]} tests [(2, 2)]
+curve -881 rank 2 mod 1441440 saturation {2: [3, 5], 3: [11, 37], 5: [13, 53], 7: [83, 139], 11: [43, 131], 13: [17, 41]} tests [(2, 4)]
+result 881 (1, -881, 1) None
+curve -881 rank 2 mod 1441440 saturation {2: [3, 5], 3: [11, 37], 5: [13, 53], 7: [83, 139], 11: [43, 131], 13: [17, 41]} tests [(2, 4)]
+curve 881 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 23], 5: [19, 37], 7: [83, 167], 11: [43, 131], 13: [17, 29]} tests [(2, 4)]
+empty 47 pass 0
+result 881 (1, -1, 881) joint
+result 883 (883, -1, 1) rank
+result 884 (884, -1, 1) split
+auxiliary 885 (36, -1, 87025) {3: 0, 5: 2, 59: 2, 2: 0}
+curve -272640622500 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(6, 2), (20, 4), (2, 1)]
+curve -112784400 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [17], 7: [167], 11: [43], 13: [61]} tests [(6, 4), (10, 2), (2, 6)]
+curve 3132900 rank 1 mod 1441440 saturation {2: [13], 3: [11], 5: [19], 7: [83], 11: [43], 13: [41]} tests [(6, 2), (10, 2), (1, 1)]
+empty 7 pass 0
+result 885 (885, -1, 1) split
+result 886 (886, -1, 1) rank
+result 887 (887, -1, 1) rank
+result 888 (888, -1, 1) rank
+result 889 (889, -1, 1) rank
+pythagorean 890 (16, -1, 198025)
+pythagorean 890 (126736, -1, 25)
+pythagorean 890 (400, -1, 7921)
+pythagorean 890 (3168400, -1, 1)
+result 890 (890, -1, 1) split
+result 892 (892, -1, 1) split
+result 893 (893, -1, 1) rank
+result 894 (894, -1, 1) rank
+auxiliary 895 (128164, -5, 1) {179: 0, 5: 1}
+curve -640820 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 23], 5: [13, 19], 7: [83, 167], 11: [43, 131], 13: [17, 103]} tests [(10, 20)]
+curve -82130054480 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [19], 7: [83], 11: [43], 13: [17]} tests [(5, 1)]
+curve 3204100 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [17], 7: [83], 11: [43], 13: [41]} tests [(10, 2)]
+empty 19 pass 0
+result 895 (895, -1, 1) split
+curve -895 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [13], 7: [83], 11: [43], 13: [61]} tests [(1, 1), (1, 1)]
+curve 895 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [17], 7: [139], 11: [43], 13: [103]} tests [(1, 0), (1, 1)]
+curve -801025 rank 1 mod 1441440 saturation {2: [7], 3: [23], 5: [17], 7: [83], 11: [43], 13: [41]} tests [(1, 1), (10, 4)]
+empty 3 pass 0
+result 895 (1, -895, -1) joint
+result 897 (897, -1, 1) rank
+curve -20631 rank 2 mod 1441440 saturation {2: [5], 3: [11, 47], 5: [17, 53], 7: [83, 139], 11: [43, 131], 13: [29, 41]} tests [(2, 4), (3, 3), (13, 13)]
+curve -897 rank 2 mod 1441440 saturation {2: [7, 11], 3: [11, 47], 5: [5, 19], 7: [83, 139], 11: [43, 131], 13: [29, 41]} tests [(2, 4), (6, 12), (26, 52)]
+curve 34983 rank 3 mod 1441440 saturation {2: [7, 11, 31], 3: [11, 47, 71], 5: [5, 19, 29], 7: [83, 113, 167], 11: [43, 131, 263], 13: [17, 103, 109]} tests [(2, 4), (6, 72), (26, 1352)]
+empty 61 pass 0
+result 897 (1, -39, 23) joint
+result 897 (1, -1, 897) rank
+pythagorean 898 (16, -1, 201601)
+pythagorean 898 (3225616, -1, 1)
+result 898 (898, -1, 1) split
+result 899 (899, -1, 1) rank
+auxiliary 901 (4, -901, 1) {17: 1, 53: 1}
+curve -3604 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [19], 7: [83], 11: [43], 13: [29]} tests []
+curve -14416 rank 3 mod 1441440 saturation {2: [3, 5, 7], 3: [11, 23, 47], 5: [13, 19, 37], 7: [83, 139, 167], 11: [43, 131, 263], 13: [103, 113, 193]} tests []
+curve 3247204 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [19], 7: [83], 11: [43], 13: [103]} tests []
+empty 7 pass 0
+result 901 (901, -1, 1) split
+result 902 (902, -1, 1) rank
+result 903 (903, -1, 1) split
+result 904 (904, -1, 1) split
+curve -904 rank 2 mod 1441440 saturation {2: [3, 5], 3: [11, 59], 5: [13, 29], 7: [83, 139], 11: [43, 131], 13: [17, 41]} tests [(1, 1)]
+curve -7232 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 23], 5: [5, 13], 7: [83, 139], 11: [43, 263], 13: [103, 109]} tests [(2, 6)]
+curve 102152 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [19], 7: [83], 11: [43], 13: [29]} tests [(2, 2)]
+empty 3 pass 0
+result 904 (8, -113, 1) joint
+curve -102152 rank 2 mod 1441440 saturation {2: [3, 17], 3: [11, 23], 5: [5, 13], 7: [83, 139], 11: [43, 131], 13: [37, 41]} tests [(2, 4)]
+curve -7232 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 23], 5: [5, 13], 7: [83, 139], 11: [43, 263], 13: [103, 109]} tests [(2, 6)]
+curve 904 rank 3 mod 1441440 saturation {2: [3, 5, 11], 3: [11, 13], 5: [19, 29, 53], 7: [83, 139, 167], 11: [43, 131, 263], 13: [17, 41, 101]} tests [(2, 4)]
+result 904 (8, -1, 113) None
+auxiliary 905 (100, -181, 1) {5: 0, 181: 1}
+curve -18100 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [13], 7: [83], 11: [43], 13: [17]} tests [(10, 2)]
+curve -1810000 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [13], 7: [83], 11: [43], 13: [101]} tests [(10, 2)]
+curve 3276100 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 23], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [41, 61]} tests [(10, 10)]
+empty 13 pass 0
+auxiliary 905 (131044, -5, 1) {181: 0, 5: 1}
+curve -655220 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [13], 7: [139], 11: [131], 13: [37]} tests [(10, 2)]
+curve -85862649680 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [19], 7: [83], 11: [43], 13: [17]} tests [(5, 1)]
+curve 3276100 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 23], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [41, 61]} tests [(10, 20)]
+empty 17 pass 0
+result 905 (905, -1, 1) split
+result 906 (906, -1, 1) rank
+result 907 (907, -1, 1) rank
+result 908 (908, -1, 1) rank
+result 909 (909, -1, 1) rank
+pythagorean 910 (16, -1, 207025)
+pythagorean 910 (2704, -1, 1225)
+pythagorean 910 (784, -1, 4225)
+pythagorean 910 (132496, -1, 25)
+pythagorean 910 (400, -1, 8281)
+pythagorean 910 (67600, -1, 49)
+pythagorean 910 (19600, -1, 169)
+pythagorean 910 (3312400, -1, 1)
+auxiliary 910 (16, -65, 49) {5: 1, 13: 1, 7: 2, 2: 0}
+curve -2497040 rank 2 mod 1441440 saturation {2: [3, 29], 3: [11, 23], 5: [19, 41], 7: [83, 139], 11: [43, 131], 13: [17, 61]} tests [(5, 5), (13, 13), (28, 56), (2, 1)]
+curve -815360 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [17], 7: [83], 11: [43], 13: [101]} tests [(5, 1), (13, 1), (14, 2), (4, 2)]
+curve 3312400 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [19], 7: [167], 11: [43], 13: [101]} tests [(10, 2), (26, 2), (7, 1), (2, 1)]
+empty 3 pass 0
+auxiliary 910 (16, -65, 49) {5: 1, 13: 1, 7: 2}
+curve -2497040 rank 2 mod 1441440 saturation {2: [3, 29], 3: [11, 23], 5: [19, 41], 7: [83, 139], 11: [43, 131], 13: [17, 61]} tests [(5, 5), (13, 13), (28, 56)]
+curve -815360 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [17], 7: [83], 11: [43], 13: [101]} tests [(5, 1), (13, 1), (14, 2)]
+curve 3312400 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [19], 7: [167], 11: [43], 13: [101]} tests [(10, 2), (26, 2), (7, 1)]
+empty 17 pass 0
+auxiliary 910 (784, -65, 1) {7: 0, 5: 1, 13: 1, 2: 0}
+curve -50960 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [17], 7: [83], 11: [43], 13: [101]} tests [(14, 2), (5, 1), (13, 1), (2, 1)]
+curve -39952640 rank 2 mod 1441440 saturation {2: [3, 29], 3: [11, 23], 5: [19, 41], 7: [83, 139], 11: [43, 131], 13: [17, 61]} tests [(28, 56), (5, 5), (13, 13), (4, 12)]
+curve 3312400 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [19], 7: [167], 11: [43], 13: [101]} tests [(7, 1), (10, 2), (26, 2), (2, 1)]
+empty 3 pass 0
+auxiliary 910 (784, -65, 1) {7: 0, 5: 1, 13: 1}
+curve -50960 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [17], 7: [83], 11: [43], 13: [101]} tests [(14, 2), (5, 1), (13, 1)]
+curve -39952640 rank 2 mod 1441440 saturation {2: [3, 29], 3: [11, 23], 5: [19, 41], 7: [83, 139], 11: [43, 131], 13: [17, 61]} tests [(28, 56), (5, 5), (13, 13)]
+curve 3312400 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [19], 7: [167], 11: [43], 13: [101]} tests [(7, 1), (10, 2), (26, 2)]
+empty 17 pass 0
+result 910 (910, -1, 1) split
+result 911 (911, -1, 1) split
+curve -911 rank 1 mod 1441440 saturation {2: [5], 3: [23], 5: [17], 7: [139], 11: [43], 13: [29]} tests [(2, 2)]
+curve 911 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [13], 7: [83], 11: [43], 13: [37]} tests [(2, 2)]
+empty 7 pass 0
+result 911 (1, -911, -1) joint
+result 913 (913, -1, 1) rank
+result 913 (1, -1, 913) rank
+result 914 (914, -1, 1) rank
+auxiliary 915 (36, -61, 25) {3: 0, 61: 1, 5: 2}
+curve -1372500 rank 2 mod 1441440 saturation {2: [7, 11], 3: [11, 23], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [17, 103]} tests [(6, 6), (20, 40)]
+curve -1976400 rank 3 mod 1441440 saturation {2: [7, 11, 47], 3: [11, 23, 47], 5: [13, 19, 37], 7: [83, 139, 167], 11: [43, 131, 263], 13: [17, 41, 103]} tests [(6, 72), (10, 100)]
+curve 3348900 rank 2 mod 1441440 saturation {2: [7, 29], 3: [11, 47], 5: [13, 17], 7: [83, 139], 11: [43, 131], 13: [41, 101]} tests [(6, 12), (10, 20)]
+empty 29 pass 0
+result 915 (915, -1, 1) split
+result 916 (916, -1, 1) split
+result 917 (917, -1, 1) split
+result 918 (918, -1, 1) rank
+result 919 (919, -1, 1) rank
+result 920 (920, -1, 1) rank
+result 921 (921, -1, 1) rank
+result 922 (922, -1, 1) rank
+result 923 (923, -1, 1) rank
+result 925 (925, -1, 1) rank
+result 926 (926, -1, 1) split
+result 927 (927, -1, 1) rank
+result 927 (1, -927, -1) rank
+result 929 (929, -1, 1) rank
+result 929 (1, -1, 929) rank
+result 930 (930, -1, 1) rank
+result 931 (931, -1, 1) rank
+result 932 (932, -1, 1) rank
+auxiliary 933 (36, -1, 96721) {3: 0, 311: 2, 2: 0}
+curve -336778266276 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(6, 2), (2, 1)]
+empty 17 pass 0
+result 933 (933, -1, 1) split
+result 934 (934, -1, 1) rank
+result 935 (935, -1, 1) rank
+result 936 (936, -1, 1) rank
+result 937 (937, -1, 1) rank
+result 938 (938, -1, 1) rank
+result 939 (939, -1, 1) rank
+result 940 (940, -1, 1) rank
+result 941 (941, -1, 1) rank
+result 942 (942, -1, 1) rank
+result 943 (943, -1, 1) split
+curve -943 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [13], 7: [83], 11: [43], 13: [29]} tests [(2, 2)]
+curve 943 rank 3 mod 1441440 saturation {2: [3, 7, 11], 3: [11, 13, 47], 5: [5, 17, 19], 7: [83, 113], 11: [43, 131, 263], 13: [103, 109, 229]} tests [(2, 8)]
+curve -889249 rank 1 mod 1441440 saturation {2: [7], 3: [37], 5: [13], 7: [83], 11: [43], 13: [61]} tests [(2, 2)]
+empty 3 pass 0
+result 943 (1, -943, -1) joint
+curve -21689 rank 2 mod 1441440 saturation {2: [3, 5], 3: [13, 47], 5: [19, 37], 7: [83, 167], 11: [43, 131], 13: [17, 29]} tests [(1, 1)]
+curve 943 rank 3 mod 1441440 saturation {2: [3, 7, 11], 3: [11, 13, 47], 5: [5, 17, 19], 7: [83, 113], 11: [43, 131, 263], 13: [103, 109, 229]} tests [(2, 8)]
+result 943 (1, -41, -23) None
+result 946 (946, -1, 1) rank
+curve -10406 rank 2 mod 1441440 saturation {2: [3, 5], 3: [13], 5: [17, 19], 7: [83, 113], 11: [131, 263], 13: [41, 61]} tests [(2, 2), (22, 44)]
+curve -1892 rank 2 mod 1441440 saturation {2: [3, 19], 3: [23, 59], 5: [5, 13], 7: [83, 167], 11: [131, 263], 13: [17, 103]} tests [(2, 6), (22, 44)]
+curve 40678 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [5], 7: [167], 11: [131], 13: [17]} tests [(2, 2), (11, 1)]
+result 946 (2, -43, 11) None
+result 947 (947, -1, 1) rank
+result 948 (948, -1, 1) rank
+auxiliary 949 (4, -949, 1) {13: 1, 73: 1}
+curve -3796 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [37], 7: [83], 11: [43], 13: [17]} tests [(13, 1)]
+curve -15184 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [19], 7: [83], 11: [43], 13: [17]} tests [(13, 1)]
+curve 3602404 rank 1 mod 1441440 saturation {2: [17], 3: [11], 5: [17], 7: [83], 11: [131], 13: [41]} tests [(26, 2)]
+empty 19 pass 0
+result 949 (949, -1, 1) split
+result 950 (950, -1, 1) rank
+result 951 (951, -1, 1) rank
+result 952 (952, -1, 1) split
+result 953 (953, -1, 1) rank
+result 954 (954, -1, 1) rank
+result 955 (955, -1, 1) rank
+result 956 (956, -1, 1) split
+auxiliary 957 (36, -1, 101761) {3: 0, 11: 2, 29: 2, 2: 0}
+curve -372790840356 rank 1 mod 1441440 saturation {2: [5], 3: [23], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(6, 2), (66, 4), (2, 1)]
+curve -131882256 rank 1 mod 1441440 saturation {2: [17], 3: [23], 5: [19], 7: [83], 11: [43], 13: [101]} tests [(6, 4), (22, 2), (2, 6)]
+curve 3663396 rank 1 mod 1441440 saturation {2: [61], 3: [23], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(6, 2), (22, 2), (1, 1)]
+empty 5 pass 0
+result 957 (957, -1, 1) split
+result 958 (958, -1, 1) split
+result 959 (959, -1, 1) split
+curve -959 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [13], 7: [139], 11: [43], 13: [103]} tests [(2, 2), (14, 2)]
+curve 959 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [17], 7: [83], 11: [43], 13: [29]} tests [(2, 2), (14, 2)]
+empty 3 pass 0
+result 959 (1, -959, -1) joint
+result 961 (961, -1, 1) rank
+result 961 (1, -1, 961) rank
+result 962 (962, -1, 1) rank
+result 963 (963, -1, 1) rank
+result 964 (964, -1, 1) rank
+result 964 (4, -241, 1) rank
+auxiliary 965 (4, -965, 1) {5: 1, 193: 1}
+curve -3860 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [13], 7: [139], 11: [43], 13: [103]} tests [(5, 1)]
+curve -15440 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [19], 7: [83], 11: [43], 13: [29]} tests [(1, 1)]
+curve 3724900 rank 1 mod 1441440 saturation {2: [3], 3: [47], 5: [19], 7: [83], 11: [43], 13: [41]} tests [(10, 2)]
+empty 11 pass 0
+result 965 (965, -1, 1) split
+result 966 (966, -1, 1) rank
+result 967 (967, -1, 1) rank
+result 969 (969, -1, 1) rank
+result 970 (970, -1, 1) rank
+result 971 (971, -1, 1) rank
+result 973 (973, -1, 1) rank
+result 974 (974, -1, 1) rank
+auxiliary 975 (36, -25, 169) {3: 0, 5: 1, 13: 2, 2: 0}
+curve -25704900 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [19], 7: [139], 11: [43], 13: [41]} tests [(3, 1), (10, 2), (52, 4), (2, 1)]
+curve -5475600 rank 2 mod 1441440 saturation {2: [7, 23], 3: [11, 23], 5: [17, 19], 7: [83, 139], 11: [43, 131], 13: [41, 101]} tests [(6, 24), (10, 20), (13, 13), (2, 12)]
+curve 3802500 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [17], 7: [83], 11: [43], 13: [103]} tests [(3, 1), (20, 0), (26, 1), (2, 1)]
+empty 7 pass 0
+result 975 (975, -1, 1) split
+curve -975 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [17], 7: [83], 11: [43], 13: [29]} tests [(2, 2), (3, 1), (10, 2), (13, 1)]
+curve 975 rank 1 mod 1441440 saturation {2: [61], 3: [11], 5: [17], 7: [167], 11: [43], 13: [37]} tests [(2, 2), (3, 1), (10, 2), (13, 1)]
+curve -950625 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [17], 7: [83], 11: [43], 13: [103]} tests [(2, 2), (6, 4), (10, 4), (13, 2)]
+empty 7 pass 0
+result 975 (1, -975, -1) joint
+result 977 (977, -1, 1) rank
+curve -977 rank 2 mod 1441440 saturation {2: [3, 11], 3: [11, 13], 5: [5, 17], 7: [83, 113], 11: [43, 263], 13: [37, 101]} tests [(2, 2)]
+curve -977 rank 2 mod 1441440 saturation {2: [3, 11], 3: [11, 13], 5: [5, 17], 7: [83, 113], 11: [43, 263], 13: [37, 101]} tests [(2, 4)]
+empty 23 pass 0
+result 977 (1, -977, 1) joint
+result 977 (1, -1, 977) rank
+result 978 (978, -1, 1) rank
+result 978 (2, -3, 163) rank
+result 979 (979, -1, 1) rank
+result 981 (981, -1, 1) rank
+result 982 (982, -1, 1) rank
+result 983 (983, -1, 1) rank
+result 984 (984, -1, 1) rank
+result 985 (985, -1, 1) rank
+result 986 (986, -1, 1) rank
+result 987 (987, -1, 1) rank
+result 987 (21, -47, -1) rank
+result 988 (988, -1, 1) rank
+result 989 (989, -1, 1) rank
+result 991 (991, -1, 1) split
+curve -991 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [29], 7: [83], 11: [43], 13: [17]} tests [(2, 2)]
+curve 991 rank 1 mod 1441440 saturation {2: [19], 3: [11], 5: [13], 7: [83], 11: [43], 13: [17]} tests [(2, 2)]
+empty 5 pass 0
+result 991 (1, -991, -1) joint
+result 993 (993, -1, 1) rank
+result 993 (1, -1, 993) rank
+result 994 (994, -1, 1) rank
+result 995 (995, -1, 1) rank
+result 996 (996, -1, 1) rank
+curve -82668 rank 1 mod 1441440 saturation {2: [13], 3: [23], 5: [19], 7: [139], 11: [43], 13: [17]} tests [(2, 1), (6, 2)]
+curve -3984 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [17], 7: [139], 11: [43], 13: [61]} tests [(2, 2), (2, 2)]
+curve 2988 rank 1 mod 1441440 saturation {2: [11], 3: [11], 5: [5], 7: [139], 11: [43], 13: [41]} tests [(2, 2), (6, 2)]
+empty 5 pass 0
+result 996 (4, -3, 83) joint
+result 997 (997, -1, 1) split
+result 998 (998, -1, 1) rank
+auxiliary 999 (2916, -37, 1) {3: 0, 37: 1}
+curve -107892 rank 2 mod 1441440 saturation {2: [7, 23], 3: [11, 13], 5: [5, 17], 7: [83, 167], 11: [43, 131], 13: [29, 41]} tests [(18, 18)]
+curve -314613072 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [5], 7: [83], 11: [43], 13: [17]} tests []
+curve 3992004 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(9, 1)]
+empty 11 pass 0
+result 999 (999, -1, 1) split
+result 1001 (1001, -1, 1) rank
+result 1002 (1002, -1, 1) rank
+result 1003 (1003, -1, 1) rank
+result 1004 (1004, -1, 1) rank
+auxiliary 1005 (36, -1, 112225) {3: 0, 5: 2, 67: 2, 2: 0}
+curve -453400222500 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(6, 2), (20, 4), (2, 1)]
+curve -145443600 rank 1 mod 1441440 saturation {2: [7], 3: [37], 5: [19], 7: [83], 11: [43], 13: [41]} tests [(1, 2), (10, 2), (2, 6)]
+curve 4040100 rank 1 mod 1441440 saturation {2: [13], 3: [11], 5: [19], 7: [83], 11: [43], 13: [61]} tests [(1, 1), (2, 2), (2, 2)]
+empty 7 pass 0
+result 1005 (1005, -1, 1) split
+result 1006 (1006, -1, 1) rank
+result 1007 (1007, -1, 1) split
+curve -1007 rank 1 mod 1441440 saturation {2: [23], 3: [11], 5: [5], 7: [113], 11: [43], 13: [103]} tests [(2, 2)]
+curve 1007 rank 1 mod 1441440 saturation {2: [11], 3: [11], 5: [13], 7: [83], 11: [43], 13: [37]} tests [(2, 2)]
+curve -1014049 rank 1 mod 1441440 saturation {2: [23], 3: [11], 5: [13], 7: [83], 11: [43], 13: [61]} tests [(2, 2)]
+empty 3 pass 0
+result 1007 (1, -1007, -1) joint
+result 1009 (1009, -1, 1) rank
+result 1009 (1, -1, 1009) rank
+result 1010 (1010, -1, 1) rank
+result 1011 (1011, -1, 1) rank
+result 1012 (1012, -1, 1) rank
+result 1013 (1013, -1, 1) split
+result 1014 (1014, -1, 1) rank
+auxiliary 1015 (4, -29, 1225) {29: 1, 5: 2, 7: 2}
+curve -174072500 rank 1 mod 1441440 saturation {2: [3], 3: [47], 5: [13], 7: [83], 11: [43], 13: [17]} tests [(10, 2), (28, 2)]
+curve -568400 rank 2 mod 1441440 saturation {2: [3, 11], 3: [11, 23], 5: [19, 37], 7: [83, 113], 11: [43, 131], 13: [17, 103]} tests [(10, 10), (7, 7)]
+curve 4120900 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [17], 7: [83], 11: [43], 13: [101]} tests [(5, 1), (7, 1)]
+empty 3 pass 0
+result 1015 (1015, -1, 1) split
+result 1016 (1016, -1, 1) split
+curve -1016 rank 2 mod 1441440 saturation {2: [3, 5], 3: [11, 13], 5: [19, 37], 7: [83, 167], 11: [43, 131], 13: [41, 103]} tests [(2, 2)]
+curve 8128 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [5], 7: [83], 11: [43], 13: [61]} tests [(2, 2)]
+curve -129032 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [5], 7: [83], 11: [131], 13: [41]} tests [(2, 2)]
+result 1016 (8, -127, -1) None
+result 1017 (1017, -1, 1) rank
+result 1018 (1018, -1, 1) rank
+result 1019 (1019, -1, 1) rank
+auxiliary 1020 (18496, -1, 225) {17: 0, 3: 2, 5: 2, 2: 0}
+curve -936360000 rank 2 mod 1441440 saturation {2: [7, 29], 3: [11, 23], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [41, 103]} tests [(6, 24), (20, 80), (2, 2)]
+curve -76972953600 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(6, 2), (5, 1), (8, 6)]
+curve 4161600 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [13], 7: [83], 11: [43], 13: [61]} tests [(6, 2), (5, 1), (4, 2)]
+empty 7 pass 0
+auxiliary 1020 (18496, -1, 225) {17: 0, 3: 2, 5: 2}
+curve -936360000 rank 2 mod 1441440 saturation {2: [7, 29], 3: [11, 23], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [41, 103]} tests [(6, 24), (20, 80)]
+curve -76972953600 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(6, 2), (5, 1)]
+curve 4161600 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [13], 7: [83], 11: [43], 13: [61]} tests [(6, 2), (5, 1)]
+empty 11 pass 0
+result 1020 (1020, -1, 1) split
+result 1021 (1021, -1, 1) rank
+pythagorean 1022 (16, -1, 261121)
+pythagorean 1022 (85264, -1, 49)
+pythagorean 1022 (784, -1, 5329)
+pythagorean 1022 (4177936, -1, 1)
+result 1022 (1022, -1, 1) split
+curve -1022 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [5], 7: [83], 11: [43], 13: [61]} tests [(2, 2), (7, 1)]
+curve 2044 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [13], 7: [83], 11: [43], 13: [29]} tests [(2, 2), (7, 1)]
+curve -522242 rank 2 mod 1441440 saturation {2: [3, 23], 3: [11, 23], 5: [5, 19], 7: [83, 139], 11: [43, 131], 13: [29, 37]} tests [(2, 2), (14, 28)]
+empty 83 pass 0
+result 1022 (2, -511, -1) joint
+result 1023 (1023, -1, 1) split
+curve -1023 rank 1 mod 1441440 saturation {2: [7], 3: [23], 5: [19], 7: [139], 11: [43], 13: [17]} tests [(1, 1), (3, 1), (11, 1)]
+curve 1023 rank 3 mod 1441440 saturation {2: [7, 23, 43], 3: [23, 47, 71], 5: [5, 13, 19], 7: [83, 139, 167], 11: [43, 131, 307], 13: [17, 41, 61]} tests [(2, 8), (3, 9), (11, 121)]
+curve -1046529 rank 1 mod 1441440 saturation {2: [7], 3: [23], 5: [17], 7: [83], 11: [43], 13: [101]} tests [(2, 2), (2, 4), (22, 4)]
+empty 5 pass 0
+result 1023 (1, -1023, -1) joint
+curve -31713 rank 1 mod 1441440 saturation {2: [7], 3: [23], 5: [17], 7: [113], 11: [43], 13: [41]} tests [(2, 1), (3, 1), (11, 1)]
+curve 1023 rank 3 mod 1441440 saturation {2: [7, 23, 43], 3: [23, 47, 71], 5: [5, 13, 19], 7: [83, 139, 167], 11: [43, 131, 307], 13: [17, 41, 61]} tests [(2, 8), (3, 9), (11, 121)]
+curve -33759 rank 1 mod 1441440 saturation {2: [5], 3: [23], 5: [19], 7: [83], 11: [43], 13: [17]} tests [(1, 1), (6, 2), (22, 2)]
+empty 5 pass 0
+result 1023 (1, -33, -31) joint
+curve -33759 rank 1 mod 1441440 saturation {2: [5], 3: [23], 5: [19], 7: [83], 11: [43], 13: [17]} tests [(1, 1), (6, 2), (22, 2)]
+curve -31713 rank 1 mod 1441440 saturation {2: [7], 3: [23], 5: [17], 7: [113], 11: [43], 13: [41]} tests [(2, 2), (3, 1), (11, 1)]
+curve 1023 rank 3 mod 1441440 saturation {2: [7, 23, 43], 3: [23, 47, 71], 5: [5, 13, 19], 7: [83, 139, 167], 11: [43, 131, 307], 13: [17, 41, 61]} tests [(2, 4), (3, 9), (11, 121)]
+empty 23 pass 0
+result 1023 (31, -1, 33) joint
+auxiliary 1025 (4, -1025, 1) {5: 1, 41: 1, 2: 0}
+curve -4100 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 13], 5: [19, 59], 7: [83, 139], 11: [43, 131], 13: [17, 103]} tests [(10, 10), (2, 2)]
+curve -16400 rank 2 mod 1441440 saturation {2: [3, 23], 3: [11, 23], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [17, 29]} tests [(10, 20), (2, 6)]
+curve 4202500 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 23], 5: [13, 17], 7: [83, 139], 11: [43, 131], 13: [103, 229]} tests [(20, 40), (4, 8)]
+empty 19 pass 0
+result 1025 (1025, -1, 1) split
+curve -25625 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [17], 7: [83], 11: [43], 13: [29]} tests [(2, 2), (10, 2)]
+curve -1025 rank 2 mod 1441440 saturation {2: [3, 23], 3: [11, 23], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [17, 29]} tests [(2, 4), (10, 20)]
+curve 42025 rank 2 mod 1441440 saturation {2: [3, 17], 3: [11, 23], 5: [13, 29], 7: [83, 139], 11: [43, 131], 13: [61, 101]} tests [(2, 4), (10, 20)]
+empty 17 pass 0
+result 1025 (1, -41, 25) joint
+curve -1025 rank 2 mod 1441440 saturation {2: [3, 23], 3: [11, 23], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [17, 29]} tests [(2, 4), (10, 20)]
+curve 1025 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 13], 5: [19, 59], 7: [83, 139], 11: [43, 131], 13: [17, 103]} tests [(2, 4), (10, 20)]
+empty 3 pass 0
+result 1025 (1, -1, 1025) joint
+result 1026 (1026, -1, 1) rank
+curve -1026 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [13], 7: [83], 11: [43], 13: [101]} tests [(2, 2), (3, 1)]
+curve -2052 rank 2 mod 1441440 saturation {2: [7, 11], 3: [11, 23], 5: [5, 29], 7: [83, 167], 11: [43, 131], 13: [17, 41]} tests [(2, 6), (6, 12)]
+curve 526338 rank 2 mod 1441440 saturation {2: [7, 17], 3: [11, 13], 5: [5, 53], 7: [83, 139], 11: [43, 263], 13: [29, 37]} tests [(2, 2), (18, 36)]
+empty 13 pass 0
+result 1026 (2, -513, 1) joint
+result 1027 (1027, -1, 1) rank
+result 1028 (1028, -1, 1) rank
+result 1028 (4, -257, 1) rank
+curve -264196 rank 2 mod 1441440 saturation {2: [5, 7], 3: [11, 23], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [41, 61]} tests [(2, 4)]
+curve -4112 rank 2 mod 1441440 saturation {2: [3, 11], 3: [11, 23], 5: [5, 13], 7: [83, 139], 11: [43, 131], 13: [103, 149]} tests [(2, 4)]
+curve 1028 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 23], 5: [5, 13], 7: [83, 139], 11: [43, 131], 13: [103, 149]} tests [(4, 8)]
+empty 29 pass 0
+result 1028 (4, -1, 257) joint
+result 1030 (1030, -1, 1) rank
+result 1031 (1031, -1, 1) rank
+result 1032 (1032, -1, 1) rank
+curve -1032 rank 2 mod 1441440 saturation {2: [7, 11], 3: [11, 13], 5: [5, 37], 7: [83, 139], 11: [131, 263], 13: [17, 109]} tests [(2, 2), (3, 3)]
+curve -8256 rank 2 mod 1441440 saturation {2: [5], 3: [11, 23], 5: [17, 19], 7: [83, 139], 11: [131, 263], 13: [103, 109]} tests [(4, 12), (6, 12)]
+curve 133128 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [5], 7: [83], 11: [131], 13: [103]} tests [(2, 2), (6, 2)]
+empty 13 pass 0
+result 1032 (8, -129, 1) joint
+result 1033 (1033, -1, 1) rank
+result 1034 (1034, -1, 1) rank
+result 1035 (1035, -1, 1) rank
+result 1036 (1036, -1, 1) rank
+result 1037 (1037, -1, 1) rank
+result 1038 (1038, -1, 1) rank
+result 1039 (1039, -1, 1) split
+curve -1039 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [13], 7: [83], 11: [131], 13: [103]} tests [(2, 2)]
+curve 1039 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [17], 7: [83], 11: [43], 13: [103]} tests [(2, 2)]
+empty 7 pass 0
+result 1039 (1, -1039, -1) joint
+result 1041 (1041, -1, 1) rank
+result 1041 (1, -1, 1041) rank
+result 1042 (1042, -1, 1) rank
+result 1043 (1043, -1, 1) split
+result 1044 (1044, -1, 1) rank
+auxiliary 1045 (4, -5, 43681) {5: 1, 11: 2, 19: 2}
+curve -38160595220 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [13], 7: [83], 11: [43], 13: [17]} tests [(5, 1), (66, 2)]
+curve -3494480 rank 1 mod 1441440 saturation {2: [7], 3: [13], 5: [17], 7: [83], 11: [43], 13: [37]} tests [(10, 2), (22, 1)]
+curve 4368100 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [29], 7: [83], 11: [43], 13: [61]} tests [(10, 2), (11, 1)]
+empty 3 pass 0
+auxiliary 1045 (174724, -5, 1) {11: 0, 19: 0, 5: 1}
+curve -873620 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(11, 1), (5, 1)]
+curve -152642380880 rank 1 mod 1441440 saturation {2: [3], 3: [13], 5: [29], 7: [83], 11: [43], 13: [17]} tests [(66, 0), (5, 1)]
+curve 4368100 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [29], 7: [83], 11: [43], 13: [61]} tests [(11, 1), (10, 2)]
+empty 3 pass 0
+result 1045 (1045, -1, 1) split
+curve -1045 rank 3 mod 1441440 saturation {2: [3, 17, 29], 3: [13, 23], 5: [17, 29, 37], 7: [83, 139, 167], 11: [43, 131, 263], 13: [41, 103, 137]} tests [(2, 4), (22, 968), (10, 200)]
+curve 11495 rank 3 mod 1441440 saturation {2: [3, 7, 13], 3: [23, 47, 59], 5: [13, 37, 41], 7: [83, 139, 167], 11: [43, 131, 263], 13: [17, 29, 101]} tests [(2, 8), (22, 968), (10, 200)]
+curve -99275 rank 3 mod 1441440 saturation {2: [3, 7, 23], 3: [23, 37], 5: [13, 41], 7: [83, 139, 167], 11: [43, 131, 263], 13: [17, 29, 103]} tests [(2, 8), (11, 121), (10, 200)]
+result 1045 (11, -95, -1) None
+result 1046 (1046, -1, 1) rank
+result 1047 (1047, -1, 1) rank
+result 1048 (1048, -1, 1) rank
+result 1049 (1049, -1, 1) rank
+result 1051 (1051, -1, 1) rank
+result 1052 (1052, -1, 1) rank
+pythagorean 1054 (16, -1, 277729)
+pythagorean 1054 (15376, -1, 289)
+pythagorean 1054 (4624, -1, 961)
+pythagorean 1054 (4443664, -1, 1)
+result 1054 (1054, -1, 1) split
+result 1055 (1055, -1, 1) split
+curve -1055 rank 1 mod 1441440 saturation {2: [17], 3: [11], 5: [19], 7: [83], 11: [43], 13: [103]} tests [(1, 1), (1, 1)]
+curve 1055 rank 1 mod 1441440 saturation {2: [3], 3: [23], 5: [13], 7: [83], 11: [43], 13: [29]} tests [(1, 0), (5, 1)]
+curve -1113025 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [29], 7: [83], 11: [43], 13: [61]} tests [(1, 1), (10, 4)]
+empty 3 pass 0
+result 1055 (1, -1055, -1) joint
+result 1057 (1057, -1, 1) rank
+result 1057 (1, -1, 1057) rank
+result 1058 (1058, -1, 1) rank
+curve -559682 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [5], 7: [83], 11: [43], 13: [37]} tests [(2, 1)]
+curve -2116 rank 1 mod 1441440 saturation {2: [5], 3: [47], 5: [13], 7: [83], 11: [43], 13: [103]} tests [(2, 4)]
+curve 1058 rank 1 mod 1441440 saturation {2: [11], 3: [11], 5: [13], 7: [83], 11: [43], 13: [29]} tests [(2, 2)]
+empty 5 pass 0
+result 1058 (2, -1, 529) joint
+result 1059 (1059, -1, 1) rank
+result 1060 (1060, -1, 1) rank
+result 1061 (1061, -1, 1) split
+pythagorean 1062 (16, -1, 281961)
+pythagorean 1062 (55696, -1, 81)
+pythagorean 1062 (1296, -1, 3481)
+pythagorean 1062 (4511376, -1, 1)
+result 1062 (1062, -1, 1) split
+result 1063 (1063, -1, 1) rank
+result 1064 (1064, -1, 1) rank
+result 1065 (1065, -1, 1) rank
+result 1066 (1066, -1, 1) rank
+result 1067 (1067, -1, 1) rank
+result 1068 (1068, -1, 1) rank
+result 1069 (1069, -1, 1) rank
+result 1070 (1070, -1, 1) rank
+curve -5350 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [13], 7: [83], 11: [43], 13: [17]} tests [(2, 2), (10, 2)]
+curve 2140 rank 1 mod 1441440 saturation {2: [7], 3: [11], 5: [17], 7: [83], 11: [43], 13: [41]} tests [(2, 2), (10, 2)]
+curve -114490 rank 2 mod 1441440 saturation {2: [7, 13], 3: [11, 47], 5: [13, 19], 7: [83, 139], 11: [43, 131], 13: [17, 29]} tests [(2, 2), (10, 20)]
+empty 13 pass 0
+result 1070 (2, -107, -5) joint
+result 1071 (1071, -1, 1) rank
+result 1071 (1, -1071, -1) rank
+result 1073 (1073, -1, 1) rank
+result 1073 (1, -1, 1073) rank
+result 1074 (1074, -1, 1) rank
+result 1075 (1075, -1, 1) rank
+result 1076 (1076, -1, 1) rank
+auxiliary 1077 (36, -1, 128881) {3: 0, 359: 2, 2: 0}
+curve -597971237796 rank 1 mod 1441440 saturation {2: [5], 3: [11], 5: [13], 7: [83], 11: [43], 13: [41]} tests [(6, 2), (2, 1)]
+curve 4639716 rank 1 mod 1441440 saturation {2: [29], 3: [23], 5: [17], 7: [83], 11: [43], 13: [41]} tests [(6, 2), (2, 2)]
+empty 13 pass 0
+result 1077 (1077, -1, 1) split
+result 1079 (1079, -1, 1) rank
+result 1081 (1081, -1, 1) rank
+result 1082 (1082, -1, 1) rank
+result 1083 (1083, -1, 1) rank
+result 1084 (1084, -1, 1) split
+result 1085 (1085, -1, 1) split
+result 1086 (1086, -1, 1) rank
+result 1087 (1087, -1, 1) split
+curve -1087 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [5], 7: [83], 11: [43], 13: [37]} tests [(2, 2)]
+curve 1087 rank 1 mod 1441440 saturation {2: [43], 3: [11], 5: [19], 7: [83], 11: [43], 13: [29]} tests [(2, 2)]
+empty 5 pass 0
+result 1087 (1, -1087, -1) joint
+result 1090 (1090, -1, 1) rank
+result 1091 (1091, -1, 1) rank
+result 1092 (1092, -1, 1) rank
+result 1093 (1093, -1, 1) split
+result 1094 (1094, -1, 1) rank
+result 1095 (1095, -1, 1) rank
+result 1096 (1096, -1, 1) rank
+result 1097 (1097, -1, 1) rank
+result 1098 (1098, -1, 1) rank
+result 1099 (1099, -1, 1) rank
+result 1101 (1101, -1, 1) rank
+result 1102 (1102, -1, 1) rank
+result 1103 (1103, -1, 1) split
+curve 1103 rank 1 mod 1441440 saturation {2: [3], 3: [11], 5: [5], 7: [83], 11: [131], 13: [103]} tests [(2, 2)]
+result 1103 (1, -1103, -1) None
+auxiliary 1105 (4, -1105, 1) {5: 1, 13: 1, 17: 1, 2: 0}
+curve -4420 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 23], 5: [19, 53], 7: [83, 139], 11: [43, 131], 13: [29, 41]} tests [(5, 5), (26, 52), (2, 2)]
+curve -17680 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 47], 5: [19, 61], 7: [83, 139], 11: [43, 307], 13: [37, 101]} tests [(5, 5), (13, 13), (2, 6)]
+curve 4884100 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 23], 5: [19, 29], 7: [83, 139], 11: [43, 131], 13: [61, 101]} tests [(10, 20), (26, 52), (4, 8)]
+empty 41 pass 0
+result 1105 (1105, -1, 1) split
+curve -1221025 rank 2 mod 1441440 saturation {2: [7, 31], 3: [11, 23], 5: [19, 29], 7: [83, 139], 11: [43, 131], 13: [61, 101]} tests [(2, 4), (5, 10), (26, 104)]
+curve -1105 rank 2 mod 1441440 saturation {2: [3, 7], 3: [11, 47], 5: [19, 61], 7: [83, 139], 11: [43, 307], 13: [37, 101]} tests [(2, 4), (5, 5), (13, 13)]
+curve 1105 rank 2 mod 1441440 saturation {2: [7, 19], 3: [11, 23], 5: [19, 53], 7: [83, 139], 11: [43, 131], 13: [29, 41]} tests [(2, 4), (5, 5), (13, 13)]
+empty 41 pass 0
+result 1105 (1, -1, 1105) joint
+result 1106 (1106, -1, 1) rank
+result 1107 (1107, -1, 1) rank
+result 1108 (1108, -1, 1) split
+result 1109 (1109, -1, 1) split
+pythagorean 1110 (16, -1, 308025)
+pythagorean 1110 (21904, -1, 225)
+pythagorean 1110 (400, -1, 12321)
+pythagorean 1110 (547600, -1, 9)
+pythagorean 1110 (144, -1, 34225)
+pythagorean 1110 (197136, -1, 25)
+pythagorean 1110 (3600, -1, 1369)
+pythagorean 1110 (4928400, -1, 1)
+result 1110 (1110, -1, 1) split
+result 1111 (1111, -1, 1) rank
+result 1112 (1112, -1, 1) rank
+result 1113 (1113, -1, 1) split
+result 1114 (1114, -1, 1) rank
+result 1115 (1115, -1, 1) rank
+result 1116 (1116, -1, 1) rank
+result 1117 (1117, -1, 1) rank
+result 1118 (1118, -1, 1) rank
+result 1119 (1119, -1, 1) split
+curve -1119 rank 1 mod 1441440 saturation {2: [19], 3: [11], 5: [19], 7: [83], 11: [43], 13: [17]} tests [(1, 1), (3, 1)]
+curve 1119 rank 1 mod 1441440 saturation {2: [5], 3: [23], 5: [13], 7: [83], 11: [43], 13: [17]} tests [(1, 0), (3, 1)]
+curve -1252161 rank 1 mod 1441440 saturation {2: [23], 3: [11], 5: [17], 7: [83], 11: [43], 13: [41]} tests [(2, 2), (6, 4)]
+empty 5 pass 0
+result 1119 (1, -1119, -1) joint
+result 1121 (1121, -1, 1) rank
+result 1121 (1, -1, 1121) rank
+result 1122 (1122, -1, 1) rank
+result 1123 (1123, -1, 1) rank
+result 1124 (1124, -1, 1) rank
+result 1126 (1126, -1, 1) rank
+result 1127 (1127, -1, 1) split
+result 1128 (1128, -1, 1) rank
+result 1129 (1129, -1, 1) rank
+result 1130 (1130, -1, 1) rank
+auxiliary 1131 (3364, -13, 9) {29: 0, 13: 1, 3: 2}
+curve -3542292 rank 3 mod 1441440 saturation {2: [7, 11, 43], 3: [11, 23, 47], 5: [5, 17, 19], 7: [83, 139, 167], 11: [43, 131, 263], 13: [103, 109, 137]} tests [(26, 1352), (6, 72)]
