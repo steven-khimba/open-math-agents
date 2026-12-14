@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Small exact checks for the six-consequences paper.
+"""Exact checks for Radicals, gaps and consecutive products and its companion note.
 
 This is deliberately dependency-free.  It checks the identities and finite
-arithmetic examples used to motivate the paper; it is not a proof of any
+arithmetic examples in the two papers. It is not a proof of any
 asymptotic statement or a replacement for the accompanying Lean archives.
 """
 
 from __future__ import annotations
 
-from math import factorial, isqrt, prod
+from itertools import combinations
+from math import comb, factorial, isqrt, prod
 
 
 def polynomial_mul(left: list[int], right: list[int]) -> list[int]:
@@ -146,36 +147,95 @@ def check_pell_examples() -> None:
 
 
 def check_factorial_width_example() -> None:
-    # The paper's example 7! = 70 * 72 has width m = 2.
-    n, factors = 7, [70, 72]
-    width = factors[-1] - factors[0]
-    maximum_two_adic = max(valuation(value, 2) for value in factors)
-    assert prod(factors) == factorial(n)
-    assert valuation(factorial(n), 2) <= len(factors) + maximum_two_adic + width // 2
-    assert valuation(factorial(n), 2) <= maximum_two_adic + width
-    assert (factorial(n) // factorial(width)) % factorial(n - width) == 0
+    # Equation (4) includes both the omitted product and h! with h = n - m.
+    # Generate every increasing factorisation for n <= 9 with width m <= n.
+    # For t factors, a_1^t <= n! <= a_t^t and a_t - a_1 <= n, so it
+    # suffices to try a_1 within n of the integer t-th root.
+    seen = set()
+    for n in range(2, 10):
+        target = factorial(n)
+        for t in range(2, n + 2):
+            lo, hi = 1, target + 1
+            while lo + 1 < hi:
+                mid = (lo + hi) // 2
+                if mid**t <= target:
+                    lo = mid
+                else:
+                    hi = mid
+            for first in range(max(1, lo - n), lo + 1):
+                for rest in combinations(range(first + 1, first + n + 1), t - 1):
+                    if first * prod(rest) != target:
+                        continue
+                    last = rest[-1]
+                    width = last - first
+                    h = n - width
+                    omitted = prod(set(range(first + 1, last)) - set(rest))
+                    assert prod(range(first, last + 1)) == target * omitted
+                    assert (target // factorial(width)) % factorial(h) == 0
+                    for prime in primes_below(last + 1):
+                        height, power = 0, prime
+                        while power <= last:
+                            height += 1
+                            power *= prime
+                        a = valuation(omitted, prime)
+                        assert (
+                            a + valuation(factorial(h), prime)
+                            <= a + valuation(target, prime) - valuation(factorial(width), prime)
+                            <= height
+                        )
+                    assert h // 2 <= valuation(factorial(h), 2) <= last.bit_length() - 1
+                    seen.add((n, (first, *rest), omitted))
+    # Nontrivial omissions and an empty set of omissions.
+    assert (7, (70, 72), 71) in seen
+    assert (7, (2, 3, 4, 5, 6, 7), 1) in seen
 
-    # Check the omitted-factor valuation inequality from the refinement.
-    omitted = prod(set(range(factors[0], factors[-1] + 1)) - set(factors))
-    for prime in primes_below(factors[-1] + 1):
-        height_term = 0
-        power = prime
-        while power <= factors[-1]:
-            height_term += 1
-            power *= prime
-        assert (
-            valuation(omitted, prime) + valuation(factorial(n), prime)
-            <= valuation(factorial(width), prime) + height_term
+
+def check_two_critical_values() -> None:
+    # The derivative in Lemma 5 and the images of a, b and c.
+    for a, b, c in combinations(range(-5, 6), 3):
+        g = polynomial_mul(polynomial_pow([-a, 1], b-a), polynomial_pow([-c, 1], c-b))
+        derivative = [i * g[i] for i in range(1, len(g))]
+        factored = polynomial_mul(
+            polynomial_pow([-a, 1], b-a-1), polynomial_pow([-c, 1], c-b-1)
         )
+        assert derivative == polynomial_mul(factored, [-b*(c-a), c-a])
+        values = [sum(v * x**i for i, v in enumerate(g)) for x in (a, b, c)]
+        assert values[0] == values[2] == 0 and values[1] != 0
+
+
+def check_shared_primes() -> None:
+    assert radical(prod(range(19, 23))) == radical(prod(range(54, 58))) == 2 * 3 * 5 * 7 * 11 * 19
+    for k in range(1, 8):
+        for length in range(1, 8):
+            t = k + length - 1
+            for gap in range(12):
+                left = range(19, 19 + k)
+                right = range(left.stop + gap, left.stop + gap + length)
+                shared = factorisation(prod(left)).keys() & factorisation(prod(right)).keys()
+                span = right[-1] - left[0]
+                assert prod(range(span - t + 1, span + 1)) % prod(shared) == 0
+                assert comb(span, t) % prod(p for p in shared if p > t) == 0
+
+
+def check_orders() -> None:
+    for n in range(2, 33):
+        single = [p for p, e in factorisation(2**n - 1).items() if e == 1]
+        orders = [next(a for a in range(1, n + 1) if pow(2, a, p) == 1) for p in single]
+        for a in set(orders):
+            assert n % a == 0
+            assert orders.count(a) <= min(a, max(single) // a)
 
 
 def main() -> None:
     if not __debug__:
         raise SystemExit("Run without -O so that all arithmetic checks are active.")
     checks = [
+        check_two_critical_values,
         check_five_term_identity,
         check_periodic_correction,
         check_pell_examples,
+        check_shared_primes,
+        check_orders,
         check_factorial_width_example,
     ]
     for check in checks:

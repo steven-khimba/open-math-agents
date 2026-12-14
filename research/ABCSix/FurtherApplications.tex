@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=159mm,top=25mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{RGB}{22,57,92}
+\definecolor{teal}{RGB}{8,93,91}
+\hypersetup{
+  linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdfauthor={Steven Kearney},
+  pdftitle={Further applications of the radical gap inequality}
+}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\problem}[1]{\href{https://www.erdosproblems.com/#1}{#1}}
+\newcommand{\corepaper}{\href{https://github.com/steven-khimba/open-math-agents/blob/abc-six-consequences/research/ABCSix/Radicals.pdf}{\emph{Radicals, gaps and consecutive products}}}
+\newcommand{\step}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Steven Kearney}
+\fancyhead[R]{\small\itshape Further applications of the radical gap inequality}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.01}\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\Large\bfseries Further applications of the radical gap inequality\par}
+\vspace{5pt}
+{\large Powerful neighbours, simple prime factors and disjoint blocks\par}
+\vspace{9pt}
+{\large Steven Kearney\par}
+\vspace{2pt}
+{\small\href{mailto:steven@khimba.ai}{steven@khimba.ai}\quad$\cdot$\quad 14 December 2026\par}
+\end{center}
+
+\begin{abstract}
+A prime that occurs once in a block of consecutive integers must occur
+again elsewhere if the combined product of several blocks is powerful.
+How far away can we force that second occurrence to be?
+Using $abc$ and a theorem of Guth and Maynard on primes in short intervals,
+we show that two disjoint blocks with powerful combined product must
+span at least $L^{47/34-o(1)}$ integers, where $L$ is the greater length.
+We also give bounds for large prime factors of exponent one in $2^n-1$
+and in fixed translates of $n!$.
+\end{abstract}
+
+\section{Three inputs}
+
+For a positive integer $m$, write
+\[
+ \rad(m)=\prod_{p\mid m}p,\qquad
+ B(m)=\prod_{v_p(m)\ge2}p^{v_p(m)},\qquad
+ d(m)=m/B(m)=\prod_{v_p(m)=1}p .
+\]
+Thus $B(m)$ is the largest powerful divisor of $m$, while $d(m)$ is the
+product of the primes occurring exactly once. We recall three estimates from
+\corepaper~\cite{core}. They follow from the constant form of $abc$.
+
+First, for distinct positive integers $u,v$, with $H=\max(u,v)$ and every
+$0<\eta<1$,
+\begin{equation}\label{gap}
+ H^{1-\eta}\ll_\eta |u-v|\rad(uv).
+\end{equation}
+No coprimality of $u$ and $v$ is required. Second, if
+$\rad(x)=x^{o(1)}$ as $x\to\infty$ along a sequence, then for every fixed
+nonzero integer $h$,
+\begin{equation}\label{neighbour}
+ B(x+h)=x^{o(1)}.
+\end{equation}
+Third, for a fixed block length $k$, with
+$M_k(n)=\prod_{i=0}^{k-1}(n+i)$, we have for every $\delta>0$
+\begin{equation}\label{block}
+ B(M_k(n))<n^{2+\delta},\qquad
+ \rad(M_k(n))\gg_{k,\delta}n^{k-1-\delta}
+\end{equation}
+for all sufficiently large $n$. To see why~\eqref{neighbour} follows, apply~\eqref{gap}
+to $x$ and $x+h$. Then $\rad(x+h)\gg_{h,\eta}x^{1-\eta}/\rad(x)$.
+As $\eta$ can be arbitrarily small, $\log\rad(x+h)\sim\log x$.
+The bound $B(m)\le(m/\rad(m))^2$ gives~\eqref{neighbour}.
+For~\eqref{block}, the polynomial argument of~\cite[\S2]{core} supplies the
+radical bound. Taking the loss there smaller than $\delta/2$ gives the
+strict upper bound for $B(M_k(n))$.
+
+\step{Consecutive full numbers (problem \problem{366}).}
+Call $m$ \emph{$r$-full} if $p^r\mid m$ for every prime $p\mid m$.
+If $u$ is $r$-full and $v$ is $s$-full, then $\rad(uv)\le u^{1/r}v^{1/s}$.
+Thus~\eqref{gap} gives
+\[
+ |u-v|\gg_\eta H^{1-1/r-1/s-\eta}.
+\]
+For $(r,s)=(2,3)$, take $\eta<1/6$. Only finitely many $2$-full $u$
+can have $u+1$ $3$-full. The existence of even one such $u$ remains
+open here. The reverse order occurs already at $8$ and $9$.
+
+\step{A factorial plus one (problem \problem{398}).}
+Since $\rad(n!)\le 4^n$ and $\log(n!)\sim n\log n$, equation~\eqref{neighbour}
+gives $B(n!+1)=(n!)^{o(1)}$. If $n!+1$ were powerful this divisor would
+be $n!+1$ itself. This proves finiteness and recovers Overholt's conclusion
+for $n!+1=y^2$~\cite{over}. Whether $n=4,5,7$ exhaust the solutions
+remains a separate question.
+
+\newpage
+\begingroup
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\section{Large simple prime divisors (problem \problem{977})}
+
+Let $Q(m)$ be the largest prime divisor of $d(m)$, or $1$ when $d(m)=1$.
+We give exponent-one versions of bounds studied by Murty and Wong~\cite{mw}.
+
+\begin{proposition}\label{largeprime}
+For every fixed integer $h\ne0$, as $n\to\infty$,
+\[
+ Q(2^n-1)\ge n^{2-o(1)},\qquad
+ Q(n!+h)\ge(1-o(1))n\log n .
+\]
+\end{proposition}
+
+\begin{proof}
+For $Q=Q(2^n-1)$, group the primes $p\mid d(2^n-1)$ by the order $a$
+of $2$ modulo $p$. Then $a\mid n$. Each group has at most $a$ members
+since their product divides $2^a-1$, and at most $Q/a$ since $p\equiv1\pmod a$.
+Thus~\eqref{neighbour} and $\min(a,Q/a)\le\sqrt Q$ give
+\[
+ n\log2\sim\log d(2^n-1)\le\tau(n)\sqrt Q\log Q.
+\]
+If $Q<n^2$, use $\log Q\le2\log n$ and the divisor bound
+$\tau(n)=n^{o(1)}$. Otherwise the conclusion is immediate.
+For $y=n!+h$, equation~\eqref{neighbour} and the prime number theorem give
+\[
+ n\log n\sim\log d(y)\le\sum_{p\le Q(y)}\log p\sim Q(y).\qedhere
+\]
+\end{proof}
+Stewart~\cite{stewart} proved unconditionally that the greatest prime factor
+of $2^n-1$ divided by $n$ tends to infinity. For $n!+1$, Prizmic~\cite{prizmic}
+reports a related formal result.
+
+\section{Primes shared by disjoint blocks}
+
+A shared prime must divide a difference between the two blocks~\cite{diff}.
+
+\begin{lemma}[Shared primes]\label{shared}
+Let $I,J$ be disjoint blocks of $k,\ell$ consecutive positive integers,
+with $I$ to the left of $J$. Put $D=\max J-\min I$ and $t=k+\ell-1$.
+If $R$ is the product of the primes dividing both block products, then
+\[
+ R\mid D(D-1)\cdots(D-t+1),\qquad
+ \prod_{\substack{p\mid R\\p>t}}p\ \bigg|\ \binom Dt .
+\]
+\end{lemma}
+
+\begin{proof}
+Every shared prime divides a difference $b-a$ with $a\in I$ and $b\in J$.
+All these differences lie in $(D-t,D]$, so the squarefree product $R$
+divides the displayed falling factorial. Division by $t!$ removes no prime
+greater than $t$.
+\end{proof}
+
+For example, the blocks $19,\ldots,22$ and $54,\ldots,57$ share precisely
+$2,3,5,7,11,19$. Their differences run from $32$ to $38$, and both $11$
+and $19$ divide $\binom{38}{7}$.
+
+\step{Equal prime support and problem \problem{931}.}
+Fix $k_1\ge k_2\ge3$. Suppose that the disjoint blocks
+$(n_i,n_i+k_i]$ with $n_2\ge n_1+k_1$ have the same prime divisors.
+Put $\Delta=n_2-n_1$, so $D=\Delta+k_2-1<2\Delta$.
+Now $R$ is the radical of either product. For every $\eta>0$,
+\eqref{block} and Lemma~\ref{shared} give
+\[
+ n_1^{k_1-1-\eta}\ll_{k_1,\eta}R
+ \le\min\{(n_2+k_2)^{k_2},(2\Delta)^{k_1+k_2-1}\}.
+\]
+Thus $\Delta\gg_{k_1,k_2,\eps}n_1^{(k_1-1)/(k_1+k_2-1)-\eps}$ for each $\eps>0$.
+If $n_2\le C(n_1+k_1)$ for fixed $C$ and $k_1\ge k_2+2$, the first
+upper bound gives finiteness by taking $\eta<1$. This recovers one side
+of Venkat's bound~\cite[\S6.1]{venkat931}. The comparison above leaves
+$k_1=k_2$ and $k_1=k_2+1$ undecided.
+
+\newpage
+\endgroup
+\section{Powerful products of several blocks}
+
+Problem \problem{363} shows why a length hypothesis is necessary. Ulas
+constructed infinitely many square products involving blocks of length four,
+including four blocks and every fixed number at least six~\cite{ulas}.
+Bennett and van Luijk constructed infinitely many square products of $r$
+blocks of length five for every fixed $r\ge5$~\cite{bvl}. Problem
+\problem{930} asks whether perfect powers are impossible once all $r$ blocks
+are sufficiently long. Every perfect power of exponent at least two is
+powerful. We obtain a restriction even if some blocks are singletons.
+
+\begin{theorem}\label{span}
+Fix $r\ge2$. Let $L$ be the greatest length of $r$ disjoint blocks of
+consecutive positive integers. Write $H$ for the number of integers from
+the first endpoint to the last, inclusive. If the combined product is
+powerful, then as $L\to\infty$
+\[
+ H\ge L^{1+13/(34(r-1))-o(1)}.
+\]
+In particular, two blocks require $H\ge L^{47/34-o(1)}$.
+\end{theorem}
+
+\begin{proof}
+Fix $1<\beta<1+13/(34(r-1))$, suppose that $H\le L^\beta$, and choose
+\[
+ 1+2(r-1)(\beta-1)<\alpha<30/17 .
+\]
+Write a longest block as $(X-L,X]$. We rule out both ranges of $X$ for large $L$.
+
+\step{Large endpoints.}
+Suppose $X\ge L^\alpha$. Choose a fixed $k$ so large that
+$(1-3/k)\alpha>1+2(r-1)(\beta-1)$. Take $\lfloor L/k\rfloor$ disjoint windows of length $k$, ignoring the
+remainder. Every term exceeds $X/2$ eventually. For each window product
+$M_j$, equation~\eqref{block} with $\delta=1$ gives $B(M_j)\le X^3$.
+Thus, for $W=\prod_j d(M_j)$,
+\[
+ \log W\ge\lfloor L/k\rfloor((k-3)\log X-k\log2).
+\]
+For $p\le2L$, each window contributing $p$ to $W$ uses a different
+multiple of $p$. There are at most $\lfloor L/p\rfloor+1$ such multiples.
+These primes together contribute at most $L!\prod_{p\le2L}p\le L!4^{2L}$. A prime $p>2L$ occurring in $W$
+occurs once in the longest block, so powerfulness forces it into another
+block. Assign it to one such block. Lemma~\ref{shared} puts the product
+assigned to each partner into one binomial coefficient $\binom Dt$ with
+$L\le t\le2L$ and $D\le H$. Using $\binom Dt\le(eD/t)^t$ gives
+\[
+ \log W\le L\log L+O(L)+2(r-1)L\log(eH/L).
+\]
+Dividing by $L\log L$ yields $(1-3/k)\alpha\le1+2(r-1)(\beta-1)+o(1)$,
+contrary to the choice of $k$.
+
+\step{Smaller endpoints.}
+Suppose $X<L^\alpha$. Starting with the longest block, move to any later
+block at least $1/(\log L)^3$ times as long whenever possible. The final
+block $(Y-m,Y]$ satisfies
+\[
+ m\ge L/(\log L)^{3r},\qquad
+ \#\{\text{terms in later blocks}\}<rm/(\log L)^3 .
+\]
+There are fewer than $r$ moves, and every endpoint is at most
+$X+H\le2L^\alpha$. Choose
+$17/30<\theta<\min(1/\alpha,0.99)$.
+Then $m/Y^\theta\to\infty$. Split $(Y-m/2,Y]$ into intervals of length
+$Y^\theta$ and discard the remainder. Their left endpoints are comparable
+to $Y$, so the short-interval prime number theorem of Guth and
+Maynard~\cite[Cor.~1.3]{gm} supplies $\gg m/\log L$ primes in total.
+
+Each prime exceeds $Y/2$, so occurs exactly once up to $Y$.
+Each later term is $O(L^\alpha)=o(m^2)$ and can contain at most one
+of these primes, since they exceed $m/2$. The later blocks contain
+too few terms to provide a second occurrence for every prime.
+\end{proof}
+
+\newpage
+\section*{Scope of the results}
+For two blocks, Theorem~\ref{span} forces a gap that grows faster than
+any constant multiple of the longer length. Indeed, the blocks themselves
+occupy at most $2L$ places in the span. For unrestricted gaps the
+binomial coefficients in Lemma~\ref{shared} can be large enough to contain
+all the required primes. Problem~\problem{930} remains open here.
+
+\step{Where the exponent comes from.}
+The short-interval theorem requires $\alpha<30/17$. The binomial estimate
+requires $1+2(r-1)(\beta-1)<\alpha$. For $r=2$, the two conditions meet
+at $\beta=1+(30/17-1)/2=47/34$. This explains the exponent in the
+bound without asserting it is optimal.
+
+\step{Formal inputs.}
+The companion Lean development~\cite{core} proves~\eqref{gap} in an equivalent
+form using OpenAI's formal $abc$ theorem~\cite{abc}. Its archive for
+problem~\problem{935} proves the powerful-part upper bound in~\eqref{block}
+for $k\ge2$ (the one-term case is immediate). The fixed-shift deduction,
+the arguments in this note and the span bound are presented on paper.
+Steven Kearney used OpenAI Codex to develop and check the arguments and
+prepare the manuscript. No priority claim is made.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}\setlength{\parsep}{0pt}
+\bibitem{core} S. Kearney,
+\corepaper, companion manuscript, 14 December 2026.
+\bibitem{abc} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\emph{The $abc$ conjecture}},
+11 December 2026, \S1.3, Theorem D, with
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean}{Lean sources}.
+\bibitem{over} M. Overholt,
+\href{https://doi.org/10.1112/blms/25.2.104}{The Diophantine equation $n!+1=m^2$},
+\emph{Bull. London Math. Soc.} \textbf{25} (1993), 104.
+\bibitem{stewart} C. L. Stewart,
+\href{https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6781-11511_2013_Article_105.pdf}{On divisors of Lucas and Lehmer numbers},
+\emph{Acta Math.} \textbf{211} (2013), 291--314.
+\bibitem{mw} M. Ram Murty and S. Wong, The ABC conjecture and prime divisors
+of the Lucas and Lehmer sequences, in \emph{Number Theory for the Millennium, III}
+(2002), 43--54.
+\bibitem{prizmic} M. V. Prizmic,
+\href{https://doi.org/10.5281/zenodo.25134529}{\emph{OEIS conjecture proofs and unconditional Lean proofs of abc consequences}},
+software snapshot, 13 December 2026.
+\bibitem{diff} Erd\H os Problem a Day,
+\href{https://erdosproblemaday.com/day/931-same-prime-support}{Same prime support}, discussion of problem 931.
+\bibitem{venkat931} S. Venkat,
+\href{https://hexagonmath.org/pdf/2611.00599v1}{\emph{Equal prime divisors in disjoint blocks of consecutive integers}},
+preprint, 18 November 2026.
+\bibitem{ulas} M. Ulas, On products of disjoint blocks of consecutive integers,
+\emph{Enseign. Math.} \textbf{51} (2005), 331--334.
+\bibitem{bvl} M. A. Bennett and R. van Luijk,
+\href{https://pub.math.leidenuniv.nl/~luijkrmvan/ps/BeVL-Oct18-2011b.pdf}{\emph{Squares from blocks of consecutive integers: a problem of Erd\H os and Graham}},
+\emph{Indag. Math.} \textbf{23} (2012), 123--127.
+\bibitem{gm} L. Guth and J. Maynard,
+\href{https://arxiv.org/abs/2405.20552}{\emph{New large value estimates for Dirichlet polynomials}},
+\emph{Ann. of Math.} \textbf{203} (2026), Corollary 1.3.
+\end{thebibliography}
+\endgroup
+\end{document}
