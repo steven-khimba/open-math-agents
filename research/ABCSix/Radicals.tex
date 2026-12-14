@@ -10,8 +10,8 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\step}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
 \newcommand{\problem}[1]{\href{https://www.erdosproblems.com/#1}{#1}}
-\newcommand{\source}[2]{\href{https://github.com/steven-khimba/open-math-agents/releases/tag/#1-v1.0.0}{#2}}
-\newcommand{\repo}[1]{\href{https://github.com/steven-khimba/open-math-agents/tree/abc-six-consequences/research/ABCSix}{#1}}
+\newcommand{\proofbase}{https://github.com/steven-khimba/open-math-agents/blob/d0499dc7955605f47f6ed872dde394dbacaba407/research/ABCSix}
+\newcommand{\source}[2]{\href{\proofbase/evidence/releases/#1-v1.0.0.zip}{#2}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -65,6 +65,12 @@ We use the constant form of $abc$~\cite{abc}. For each $q>1$ there is
 $K_q>0$ such that pairwise coprime positive integers $a+b=c$ satisfy
 $c\le K_q\rad(abc)^q$. We write $A\ll_q B$ if $A\le C_q B$ with $C_q$
 independent of the varying integers.
+
+Lemma~\ref{gap} and the proofs of Theorems~\ref{hall}, \ref{near}, \ref{long}
+and~\ref{widththm} use this form of $abc$, as do the upper estimate
+$B(M_k(n))<n^{2+\eps}$ and the limit in Theorem~\ref{fixed}.
+The polynomial construction, the exact comparison of powerful parts
+and the Pell lower bound are independent of $abc$.
 
 \begin{lemma}[Gap inequality]\label{gap}
 For distinct positive integers $u,v$, put $H=\max(u,v)$ and $d=|u-v|$.
@@ -128,14 +134,16 @@ We will repeatedly use
 \end{equation}
 since $e\le2(e-1)$ for $e\ge2$.
 \begin{theorem}\label{near}
-Let $x\to\infty$ through a sequence with $\rad(x)=x^{o(1)}$.
+Let $x\to\infty$ through positive integers with $\rad(x)=x^{o(1)}$.
 For each fixed nonzero integer $h$, $B(x+h)=x^{o(1)}$.
 Moreover, uniformly over powerful $y\ne x$, $|x-y|\gg_\eps x^{1/2-\eps}$
 for every $\eps>0$ and sufficiently large $x$.
 \end{theorem}
 \begin{proof}
-For $y=x+h>0$, \eqref{ineq} gives $\rad(y)\gg_{\eta,h}x^{1-\eta}/\rad(x)$.
-Thus $\log\rad(y)/\log x\to1$, and~\eqref{power} proves the first assertion.
+For $y=x+h>0$ and every $0<\eta<1$, \eqref{ineq} gives
+$x^{1-\eta}/\rad(x)\ll_{\eta,h}\rad(y)\le x+h$.
+Letting $\eta\downarrow0$ after $x\to\infty$ gives $\log\rad(y)/\log x\to1$,
+so~\eqref{power} proves the first assertion.
 For the second, take $0<\eps<1/2$ and $\eta=\eps/2$. Since
 $\rad(y)\le\sqrt y$ and eventually $\rad(x)\le x^{\eps/2}$,
 \[
@@ -169,21 +177,23 @@ $P_k(n)\gg n^2\log n$.
 \end{theorem}
 With $k=\ell+1$, the upper bound answers 935(i), the Pell sequence
 gives 935(ii) without $abc$, and the limit gives 935(iii).
-For 367(i), Hughes~\cite{prior} derives the upper bound from a radical
+For the first question in 367, Hughes~\cite{prior} derives the upper bound from a radical
 estimate. We give an explicit polynomial proof of that estimate.
 For $k\ge3$ the lower bound rules out $P_k(n)=O(n^2)$.
 
 \subsection{A polynomial with at most two critical values}
 For three terms, $n(n+2)+1=(n+1)^2$ gives two consecutive integers
 whose product has exactly the primes of the block. To extend this idea
-we follow the Granville--Langevin method~\cite{rib}. The key is to control
-the number of distinct roots as the degree grows.
+we use an elementary version of Belyi's construction in the
+Granville--Langevin method~\cite[\S\S2--3]{granville}.
+For the resulting radical estimate see also Ribenboim~\cite[Lemma~4.2]{rib}.
 
 \begin{lemma}\label{poly}
 For every finite $A\subset\Z$ there are a monic $F\in\Z[X]$ of degree
 $D\ge1$ and $h\in\Z\setminus\{0\}$ such that $F(A)\subset\{0,h\}$
 and every complex critical value of $F$ belongs to $\{0,h\}$.
-The monic squarefree part $U$ of $F(F-h)$ then has degree $D+1$.
+The monic squarefree part $U$ of $F(F-h)$ belongs to $\Z[X]$, has degree
+$D+1$ and satisfies $F(F-h)\mid U^D$.
 \end{lemma}
 \begin{proof}
 Start with $F=X$ and $h=1$. Consider the points $w$ of $A$ in turn,
@@ -205,16 +215,18 @@ therefore preserves all the previously treated points and adds $w$.
 The two polynomials $F$ and $F-h$ have disjoint roots. A root of
 multiplicity $e$ in either contributes $e-1$ zeros of $F'$, counted with
 multiplicity. The critical-value condition accounts for every zero of
-$F'$, so there are $2D-(D-1)=D+1$ distinct roots in all. By Gauss's lemma
-$U\in\Z[X]$, and $F(F-h)\mid U^D$ since no multiplicity exceeds $D$.
+$F'$, so there are $2D-(D-1)=D+1$ distinct roots in all.
+Writing $G=F(F-h)$, we have $U=G/\gcd(G,G')$ with the monic gcd in
+$\mathbb Q[X]$. Gauss's lemma gives $U\in\Z[X]$, and $F(F-h)\mid U^D$ since no multiplicity exceeds $D$.
 \end{proof}
 
 \newpage
 \subsection{The upper bound and the exact correction}
 Apply Lemma~\ref{poly} to $A=\{0,-1,\ldots,1-k\}$. As $U$ vanishes on
 $A$, we can write $U(X)=M_k(X)T(X)$ with $\deg T=D+1-k$.
-For large $n$, $F(n)$ and $F(n)-h$ are positive. Their product divides
-$U(n)^D$, so~\eqref{ineq} gives
+Choose $0<\eta<\min\{1,\eps/(2D)\}$. For large $n$ the monic polynomials
+$F$, $F-h$ and $U$ are positive at $n$. Since $F(n)(F(n)-h)\mid U(n)^D$,
+\eqref{ineq} gives
 \[
  n^{D(1-\eta)}\ll_{F,h,\eta}\rad(U(n))
        \le\rad(M_k(n))|T(n)|\ll_F\rad(M_k(n))n^{D+1-k}.
@@ -227,7 +239,7 @@ we have $M_k(n)/\rad(M_k(n))\ll n^{1+D\eta}$. Squaring in~\eqref{power} gives
 \[
   B(M_k(n))\ll n^{2+2D\eta}.
 \]
-Fix $0<2D\eta<\eps$ to absorb the constant. When $k\ge3$, taking
+Since $2D\eta<\eps$, the extra power of $n$ absorbs the constant. When $k\ge3$, taking
 $\eps<k-2$ proves the limit.
 
 \begin{proposition}\label{correction}
@@ -249,7 +261,9 @@ one of two successive even numbers is divisible by four. See~\cite{bloom,period}
 for the comparison and its periodic form.
 
 \subsection{One Pell sequence for both lower bounds}
-Following van Doorn's construction~\cite{bloom,pell}, write
+Van Doorn~\cite{bloom} and \href{https://arxiv.org/pdf/2601.22401\#page=22}{Aletheia}
+take $n=8y^2$ in the Pell equation $x^2-8y^2=1$.
+We use Veljjanoski's variant~\cite{pell} with $n=x-1$. Write
 $x_j+y_j\sqrt8=(3+\sqrt8)^{3^j}$ for $j\ge0$. Its norm is one. Cubing
 gives $x_{j+1}=x_j(4x_j^2-3)$, so $x_0=3$ implies $3^{j+1}\mid x_j$.
 For $j\ge1$ put $n=x_j-1$. The powerful number $n(n+2)=8y_j^2$ is
@@ -276,7 +290,7 @@ the threshold can depend on the block length. To let $L$ grow, we keep
 the polynomial fixed and use it repeatedly on five terms.
 
 \begin{theorem}\label{long}
-Uniformly for $X\ge L$, we have $S_L(X)\gg L/\log L$ as $L\to\infty$.
+Using only $abc$ at $q=64/63$, uniformly for $X\ge L$ we have $S_L(X)\gg L/\log L$ as $L\to\infty$.
 \end{theorem}
 \begin{proof}
 For $M=\prod_{i=-2}^2(z+i)$ put $F=z^2(z^2-4)^3$. The identity
@@ -291,7 +305,9 @@ $B(M)\ll z^{9/4}$ and $d(M)\gg z^{11/4}$ for $z\ge3$.
 Take $r=\lfloor L/5\rfloor$ disjoint five-term blocks, with products
 $M_1,\ldots,M_r$. Every term exceeds $X/2$ for large $L$, so
 $d(M_i)\ge cX^{11/4}$ with an absolute constant $c>0$.
-A prime $p\le L$ divides at most $\lfloor L/p\rfloor+1$ terms.
+Since the blocks are disjoint and each $d(M_i)$ is squarefree, a prime
+$p\le L$ contributes at most one copy per multiple in the interval,
+hence at most $\lfloor L/p\rfloor+1$ copies.
 A prime $p>L$ divides at most one term in the entire interval, including
 the unused terms. If it divides any $d(M_i)$, it therefore contributes to
 $S=S_L(X)$. Hence
@@ -306,14 +322,16 @@ by $\log X$. Since $\log X>2\log L$,
  S\ge \tfrac{11}{4}r-\tfrac L2-O(L/\log L)
        =\tfrac L{20}-O(L/\log L).
 \]
-With four terms even the limiting exponent $(4-2)/4$ would only match
-the loss of $1/2$.
+With four terms the limiting gain would be $(4-2)L/4=L/2$.
+For $X$ just above $L^2$, the cost $\log(L!)/\log X$ is itself
+asymptotic to $L/2$, leaving no positive linear margin.
 
 \step{Intermediate endpoints, $e^6L\le X\le L^2$.}
 Set $A=\binom XL\ge(X/L)^L$, by comparing each $(X-i)/(L-i)$ with $X/L$.
 In Legendre's formula each power $p^j\le X$ contributes zero or one
 to $v_p(A)$, so $p^{v_p(A)}\le X$. Every prime $p>L$ dividing $A$
-occurs once in the block, since $p^2>X$ and $p\nmid L!$. Thus
+occurs once in the block, since $p^2>X$ and $p\nmid L!$.
+Using $\log(X/L)\ge6$, $\log X\le2\log L$ and the prime number theorem gives
 \[
  S_L(X)\ge\frac{\log A}{\log X}-\pi(L)
   \ge\frac{3L}{\log L}-\pi(L)\gg\frac{L}{\log L}.
@@ -322,7 +340,7 @@ occurs once in the block, since $p^2>X$ and $p\nmid L!$. Thus
 \step{Small endpoints, $L\le X<e^6L$.}
 Each prime in $((1-e^{-6})X,X]$ lies in the block and has no second
 multiple up to $X$. The prime number theorem supplies
-$\sim e^{-6}X/\log X$ such primes.
+$\sim e^{-6}X/\log X$ such primes, and $X/\log X\ge L/\log L$ for large $L$.
 \end{proof}
 For $X=L$ the count is $\pi(L)-\pi(L/2)$, so the order is sharp.
 Venkat~\cite{venkat} proves under $abc$ that for all large $L$ the minimum
@@ -351,8 +369,8 @@ Using only $abc$ at exponent two, we have
 \begin{proof}
 The upper bound comes from $2\cdot3\cdots n$ for $n\ge3$. Choose a
 minimiser, so $t\le m+1\le n$. Taking $\eta=1/2$ in~\eqref{ineq} gives
-$v\ll(v-u)^2\rad(uv)^2$ for $0<u<v$. Since $a_1a_t\mid n!$,
-$\rad(a_1a_t)\le4^n$ and $a_t\ll n^2 16^n$. From $n!\le a_t^t$ we
+$v\ll(v-u)^2\rad(uv)^2$ for $0<u<v$. Apply this to $(a_1,a_t)$. Since $a_1a_t\mid n!$,
+we have $\rad(a_1a_t)\le4^n$ and hence $a_t\ll n^2\cdot16^n$. From $n!\le a_t^t$ we
 obtain $t\gg\log n$.
 
 \step{Two small radicals.}
@@ -364,17 +382,20 @@ $v_p(n!)\le n/(p-1)\le2\sqrt t$ of them. Hence
        \Big(\prod_{p\le n}p\Big)^{2\sqrt t}
    \le 4^{3n\sqrt t}.
 \]
-Choose the two factors $u<v$ with smallest radicals. Their radicals have
-geometric mean at most $R^{1/t}$. The gap inequality gives
+Order the radicals as $r_1\le\cdots\le r_t$ and take $u<v$ to be the
+factors corresponding to the two smallest. Since
+$(r_1r_2)^{t/2}\le r_1r_2^{t-1}\le R$, we have $\rad(uv)\le R^{2/t}$.
+Using $a_1\le v$, $m\le n-2$ and the gap inequality gives
 \[
- a_t\le n+v\ll n^2 R^{4/t},\qquad \log a_t\ll\log n+n/\sqrt t=o(n).
+ a_t=a_1+m\le v+n\ll n^2 R^{4/t},\qquad \log a_t\ll\log n+n/\sqrt t=o(n).
 \]
 
 \step{Count the omissions.}
 Put $h=n-m$ and let $E$ be the product of the integers omitted from
-$[a_1,a_t]$. The full interval has product $n!E$. Each power $p^j\le a_t$
-divides at most $1+\lfloor m/p^j\rfloor$ terms. Summing and using
-$h!\mid n!/m!$ gives
+$[a_1,a_t]$. Each power $p^j\le a_t$ divides at most $1+\lfloor m/p^j\rfloor$
+of the $m+1$ integers in this interval. Their product is $n!E$, so summing
+over $j\ge1$ gives $v_p(n!E)\le\lfloor\log_p a_t\rfloor+v_p(m!)$.
+Since $n!/m!=\binom nh h!$, we obtain
 \begin{equation}\label{omit}
  v_p(E)+v_p(h!)\le v_p(E)+v_p(n!)-v_p(m!)
  \le \lfloor\log_p a_t\rfloor.
@@ -390,8 +411,9 @@ $\prod_{p\le z}p$ gives
 As $z\to\infty$ the right side tends to zero, since its reciprocal is at least
 $\sum_{j\le z}1/j$. Thus $t\sim n$ and
 $a_t=m+a_1\le n+(n!)^{1/t}\le n^{1+o(1)}$.
-Now $\lfloor h/2\rfloor\le\log_2 a_t$ gives $h=O(\log n)$. Legendre's formula
-and~\eqref{omit} therefore give
+Now $\lfloor h/2\rfloor\le\log_2 a_t$ gives $h=O(\log n)$. By Legendre's formula
+$v_2(h!)=h-s_2(h)$, where the binary digit sum $s_2(h)$ is at most
+$1+\lfloor\log_2 h\rfloor$. Thus~\eqref{omit} gives
 \[
  h-O(\log\log n)\le v_2(h!)\le\log_2 a_t\le(1+o(1))\log_2 n.
  \qedhere
@@ -401,7 +423,7 @@ and~\eqref{omit} therefore give
 \newpage
 \section*{What the Lean proofs cover}\label{verification}
 \noindent
-The \repo{companion repository} contains six proof archives and two shared
+The \href{\proofbase/evidence/README.md}{proof index} lists six archives. The repository also contains two shared
 Lean files. The projects use the constant form of $abc$,
 \texttt{abc.variants.lt\_constant\_mul}~\cite{abc}, or the finite obstruction
 from the same development.
@@ -417,7 +439,7 @@ $x,y$ satisfying $\rad(x)\le x^{\eps/2}$ and $\rad(y)^2\le y$, it gives
 $x^{1/2-\eps}\le K_\eps|x-y|$ in both orders. The following paragraphs
 describe the original archives.
 
-\step{\source{weak-hall}{Weak Hall} and \source{erdos936}{936}.}
+\step{\source{WeakHall}{Weak Hall} and \source{Erdos936}{936}.}
 The Hall project proves the integer statement and the uniform multiplier
 corollary. It incorporates the reduction and arithmetic lemma of
 \texttt{@tox5tox5} from Left to Solve~\cite{lts}. The 936 project proves
@@ -426,26 +448,26 @@ work by \texttt{@NoahPuckett-IO}, \texttt{@thatoneguy006} and
 \texttt{@sebastianbachmaier}. The estimate $B(x+h)=x^{o(1)}$ in
 Theorem~\ref{near} is a paper consequence.
 
-\step{\source{erdos935}{935} and \href{https://github.com/steven-khimba/open-math-agents/tree/9affb1b6daed83c5f2d350358cb221c723f51a9a/research/Erdos367}{367}.}
+\step{\source{Erdos935}{935} and \source{Erdos367}{367}.}
 The 935 archive proves all three parts, with $k=\ell+1$. It tracks
 divisibility during polynomial composition and uses a separate three-term
 argument for the limit. The 367 archive proves part (i) by divisibility.
 The critical-value proof, the exact correction and the logarithmic lower
 bound are given here on paper. We credit \texttt{@Oceanswave},
 \texttt{@tox5tox5} and the contributors listed in the sources~\cite{lts},
-van Doorn and Aletheia for the Pell construction, and Veljjanoski for
-its formalisation~\cite{pell}.
+van Doorn and Aletheia for the Pell approach, and Veljjanoski for
+the $n=x-1$ variant and its formalisation~\cite{pell}.
 
-\step{\source{erdos137}{137}.}
+\step{\source{Erdos137}{137}.}
 As the block length grows, the number of primes of exponent one tends
 to infinity uniformly in the starting point.
 Only finitely many blocks of length at least three have powerful product.
 The proofs use three-term blocks and quantitative estimates for primes. Theorem~\ref{long} is a separate
 paper proof. The disjoint blocks and binomial estimates draw on work by
 FelixDou and Ciphore, with three-term inputs from \texttt{nathanrblum-lab}
-and \texttt{tox5tox5}. Full credits appear in \texttt{NOTICE137.md}.
+and \texttt{tox5tox5}. See \texttt{NOTICE137.md} in the \source{Erdos137}{137 archive} for full credits.
 
-\step{\source{erdos393}{393}.}
+\step{\source{Erdos393}{393}.}
 The archive proves $f(n)\to\infty$ and finiteness of the set of indices
 of width one by bounding the extreme factors. The quantitative estimate
 in Theorem~\ref{widththm} is proved here on paper. Veljjanoski previously
@@ -469,7 +491,7 @@ used OpenAI Codex to develop and check the arguments and prepare the paper.
 \begin{thebibliography}{99}
 \setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}
 \bibitem{abc} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{\emph{The $abc$ conjecture}},
-11 December 2026, \S1.3, Theorem D.
+11 December 2026, Theorem A, p.~1.
 \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean}{Lean sources}, revision \texttt{0a7d702ba75d}.
 \bibitem{hall} M. Hall, Jr., The Diophantine equation $x^3-y^2=k$,
 in \emph{Computers in Number Theory}, Academic Press, London, 1971, 173--198.
@@ -494,8 +516,8 @@ in Combinatorial Number Theory} (1980), pp.~68, 76.
 \problem{137}, \problem{367}, \problem{393}, \problem{935} and \problem{936}.
 See also W. van Doorn's \href{https://www.erdosproblems.com/forum/thread/367}{construction for 367}
 and the \href{https://www.erdosproblems.com/forum/thread/935}{discussion of 935}.
-\bibitem{rib} P. Ribenboim, \href{https://publi.math.unideb.hu/load_doc.php?p=1093&t=pap}{Finite sets of binary forms},
-\emph{Publ. Math. Debrecen} \textbf{68} (2006), Lemma 4.2.
+\bibitem{rib} P. Ribenboim, \href{https://publi.math.unideb.hu/paper/1093}{Finite sets of binary forms},
+\emph{Publ. Math. Debrecen} \textbf{68} (2006), 261--282.
 \bibitem{period} Erd\H os Problem a Day,
 \href{https://www.erdosproblemaday.com/report/935}{Powerful part of consecutive product}, working report on 935.
 \bibitem{pell} D. Veljjanoski,
@@ -521,6 +543,9 @@ Zenodo, 13 December 2026, especially \texttt{paper/erdos935\_abc.pdf}.
 \bibitem{fc} The Formal Conjectures Authors,
 \href{https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures}{Formal Conjectures},
 revision \texttt{9097e2f90e66}, Hall and Erd\H os problem statements.
+\bibitem{granville} A. Granville,
+\href{https://dms.umontreal.ca/~andrew/PDF/polysq3.pdf}{ABC allows us to count squarefrees},
+\emph{Int. Math. Res. Not.} (1998), 991--1009.
 \end{thebibliography}
 \endgroup
 \end{document}
