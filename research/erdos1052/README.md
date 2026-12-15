@@ -1,4 +1,12 @@
-# Erdős 1052 research checkpoint
+# Erdős 1052 · 15 December 2026
+
+[Lean proof for every prime-power successor with exponent at least four](dec15/README.md) and [implementation in the successor graph](2026-12-15-graph.md). The [separate signed repunit calculation](2026-12-15-openai.md) uses the manuscript estimates. The graph restrictions leave the uniform exponent bound open.
+
+---
+
+## Historical checkpoint
+
+### Erdős 1052 research checkpoint
 
 The [packet cutoff bound](erdos1052-packet-cutoff-padics.md) forces many distinct physical suppliers when a very large donor sends almost all of its repeated-prime payments to a single receiver. The argument allows arbitrary branching and partial payments.
 

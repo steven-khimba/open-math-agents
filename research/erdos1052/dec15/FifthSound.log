@@ -1,0 +1,5 @@
+'Erdos939.Fifth.fifth_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ smallPrime._native.native_decide.ax_1_1]
+'Erdos939.Fifth.smallExponent' depends on axioms: [propext, Classical.choice, Quot.sound]

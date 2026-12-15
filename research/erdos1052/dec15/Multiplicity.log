@@ -1,0 +1,47 @@
+Multiplicity.lean:64:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Multiplicity.lean:92:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Multiplicity.lean:136:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Multiplicity.lean:162:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Multiplicity.lean:157:31: warning: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Erdos1052Multiplicity.successor_not_threeFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Multiplicity.exists_low_successor_witness_of_not_threeFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Multiplicity.exists_low_successor_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Multiplicity.successor_valuation_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Multiplicity.odd_successor_valuation_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Multiplicity.odd_receiver_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Multiplicity.high_receiver_has_another_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Multiplicity.isolated_source_forces_low_receiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Multiplicity.binary_source_has_odd_witness_of_not_threeFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Multiplicity.binary_source_has_odd_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Multiplicity.high_dyadic_source_has_odd_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Multiplicity.binary_row_receiver_dichotomy_of_not_threeFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Multiplicity.binary_row_receiver_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052Multiplicity.source_receiver_dichotomy_of_not_threeFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos1052Multiplicity.source_receiver_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]

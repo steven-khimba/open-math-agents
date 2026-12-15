@@ -1,0 +1,38 @@
+'Erdos939.witnessPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos939.fifthPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos939.low_successor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ boundedSuccessors._native.native_decide.ax_1_1,
+ checkSmall._native.native_decide.ax_1_1,
+ Fifth.smallPrime._native.native_decide.ax_1_1,
+ Fifth.verified._native.native_decide.ax_1]
+'Erdos939.low_layer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ boundedSuccessors._native.native_decide.ax_1_1,
+ checkSmall._native.native_decide.ax_1_1,
+ Fifth.smallPrime._native.native_decide.ax_1_1,
+ Fifth.verified._native.native_decide.ax_1]
+'Erdos939.residual_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos939.graph_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ boundedSuccessors._native.native_decide.ax_1_1,
+ checkSmall._native.native_decide.ax_1_1,
+ Fifth.smallPrime._native.native_decide.ax_1_1,
+ Fifth.verified._native.native_decide.ax_1]
+'Erdos939.graph_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ boundedSuccessors._native.native_decide.ax_1_1,
+ checkSmall._native.native_decide.ax_1_1,
+ Fifth.smallPrime._native.native_decide.ax_1_1,
+ Fifth.verified._native.native_decide.ax_1]
+'Erdos939.graph_binary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ boundedSuccessors._native.native_decide.ax_1_1,
+ checkSmall._native.native_decide.ax_1_1,
+ Fifth.smallPrime._native.native_decide.ax_1_1,
+ Fifth.verified._native.native_decide.ax_1]

@@ -1,0 +1,44 @@
+OpenAI multiplicity graph replay, 2026-12-15
+
+Environment: Python 3.12.0, SymPy 1.14.0
+Verified fork base: ebfb046ebb92d34c4c9f702c217f55a0b21391ce
+upn.py sha256: cb091da8e091a37af054a2c41b1c3509235b2613a938f530c5760d021921fd95
+h2_cascade.py sha256: 9931f0e84770ec33c6fdf777af3d1650bc9053c9693a945c4f089e31a7e8b972
+
+Provenance: the e=3..18 survivor table is the asserted table in the
+hash-verified h2_cascade.py. Every listed survivor was freshly replayed
+through cascade_general and both the full-successor and quotient filters.
+Rows excluded by the saved table were not freshly re-factored. A live full
+re-factor attempt with the same wrapper was interrupted after 439.23 seconds
+inside SymPy ECM, before it returned the complete table.
+
+Command:
+  /usr/bin/time -p python3 -B openai_multiplicity_graph.py \
+    --h2-saved-replay --h2-max-exponent 18
+
+Known UPN graphs: 5 closed, conserved, none excluded; certified binary rows=2.
+3^19: full successor certified; acceptable witnesses 2^2, 2851^1, 101917^1;
+      H_19(3) quotient witnesses 2851^1 and 101917^1; no new exclusion.
+e=3:  survivors=[3,7,13]   full-certified=1 quotient-certified=0
+e=4:  survivors=[3,5,7,11] full-certified=4 quotient-certified=0
+e=5:  survivors=[3]        full-certified=1 quotient-certified=0
+e=6:  survivors=[]         full-certified=0 quotient-certified=0
+e=7:  survivors=[3]        full-certified=1 quotient-certified=0
+e=8:  survivors=[]         full-certified=0 quotient-certified=0
+e=9:  survivors=[]         full-certified=0 quotient-certified=0
+e=10: survivors=[]         full-certified=0 quotient-certified=0
+e=11: survivors=[3]        full-certified=1 quotient-certified=0
+e=12: survivors=[]         full-certified=0 quotient-certified=0
+e=13: survivors=[3]        full-certified=1 quotient-certified=1
+e=14: survivors=[]         full-certified=0 quotient-certified=0
+e=15: survivors=[]         full-certified=0 quotient-certified=0
+e=16: survivors=[]         full-certified=0 quotient-certified=0
+e=17: survivors=[]         full-certified=0 quotient-certified=0
+e=18: survivors=[]         full-certified=0 quotient-certified=0
+
+Summary: 11 survivor rows replayed; 9 full-successor-certified;
+1 signed-quotient-certified; none excluded. 3^19 separately replayed and
+certified by both restrictions, but remains a survivor.
+real 0.98
+user 0.44
+sys 0.12

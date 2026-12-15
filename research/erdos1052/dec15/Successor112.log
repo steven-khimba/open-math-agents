@@ -1,0 +1,5 @@
+'Erdos939.noFullSuccessor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ boundedSuccessors._native.native_decide.ax_1_1,
+ checkSmall._native.native_decide.ax_1_1]

@@ -1,0 +1,2 @@
+'Erdos1052.GlobalOddIdentity.two_dvd_of_isUnitaryPerfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052.GlobalOddIdentity.global_odd_row_product_identity' depends on axioms: [propext, Classical.choice, Quot.sound]

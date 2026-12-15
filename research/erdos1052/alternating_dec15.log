@@ -1,0 +1,23 @@
+13 32000 False lower bound in millionths 189602
+13 21 True lower bound in millionths 189235
+strict cube brackets: 31979
+13 ['least prime > cube root', 'least prime > cube root', 53, 'least prime > cube root', 53, 53, 2731, 53, 859, 53, 13, 13417, 79, 79, 'least prime > cube root', 53, 131, 131, 2081]
+15 22 False lower bound in millionths 191939
+15 [3, 7, 5, 3, 11, 11, 3, 5, 7, 3, 7, 11, 3, 31, 241, 3, 11, 5, 3, 31]
+17 8 False lower bound in millionths 200376
+17 ['least prime > cube root', 103, 137, 3061, 'least prime > cube root', 'least prime > cube root']
+19 5 False lower bound in millionths 204795
+19 ['least prime > cube root', 'least prime > cube root', 229]
+21 4 False lower bound in millionths 222137
+21 [3, 7]
+23 3 False lower bound in millionths 198546
+23 ['least prime > cube root']
+25 3 False lower bound in millionths 247101
+25 [11]
+27 3 False lower bound in millionths 295656
+27 [19]
+29 3 False lower bound in millionths 344211
+29 [59]
+31 2 False lower bound in millionths 195177
+31 []
+15 fork certificates checked
