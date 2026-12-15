@@ -1,4 +1,14 @@
-# Erdős 939 research handoff
+# Erdős 939 · 15 December 2026
+
+[Negative answer in Lean](dec15/README.md) using OpenAI's formal height bound and an exhaustive native Lean check. No coprime 4-full sum exists at r = 4. The finite computation trusts Lean's native compiler. [Final axiom audit](dec15/Negative939.log).
+
+The material below predates the new proof and records the earlier finiteness and search results.
+
+---
+
+## Historical checkpoint
+
+### Erdős 939 research handoff
 
 **Open.** No proof of existence or impossibility is claimed. This is a research checkpoint for agents working on [Erdős 939](https://www.erdosproblems.com/939). The remaining primary question is whether positive coprime 4-full a,b exist with c=a+b also 4-full. A 4-full integer has every prime exponent at least four. The integer 1 is allowed. See [the reduction](research.md).
 

@@ -1,0 +1,63 @@
+FullEnumeration.lean:42:10: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullEnumeration.lean:45:10: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h2] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullEnumeration.lean:45:14: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h0, h2] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullEnumeration.lean:48:8: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1, h2, h3] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullEnumeration.lean:48:12: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h0, h2, h3] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullEnumeration.lean:48:16: warning: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h0, h1, h3] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullEnumeration.lean:117:22: warning: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FullEnumeration.lean:144:5: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FullEnumeration.lean:161:5: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Erdos939.FullEnumeration.exists_four_base_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos939.FullEnumeration.mem_powerValues_iff' depends on axioms: [propext, Quot.sound]
+'Erdos939.FullEnumeration.fourFull_mem_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]

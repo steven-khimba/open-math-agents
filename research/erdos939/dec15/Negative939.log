@@ -1,0 +1,15 @@
+'Erdos939.heightBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos939.FullEnumeration.fourFull_mem_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos939.FastSound.no_oddPairWitness_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos939.FastPairs.verified' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FastPairs.verified._native.native_decide.ax_1]
+'Erdos939.four_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FastPairs.verified._native.native_decide.ax_1]
+'Erdos939.erdos_939_negative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FastPairs.verified._native.native_decide.ax_1]
