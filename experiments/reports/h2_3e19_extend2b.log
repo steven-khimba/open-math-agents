@@ -1,0 +1,111 @@
+118 targets
+t=0 d=257 Phi factor timeout (256 bits)
+t=0 d=269 Phi factor timeout (268 bits)
+t=0 d=277 Phi factored: 2 roots
+t=0 d=277 EXCLUDED via 131
+t=0 d=281 Phi factored: 2 roots
+t=0 d=281 EXCLUDED via 29
+t=0 d=307 Phi factored: 4 roots
+t=0 d=307 EXCLUDED via 5
+t=0 d=313 Phi factored: 1 roots
+t=0 d=313 EXCLUDED via 5
+t=0 d=317 Phi factored: 3 roots
+t=0 d=317 EXCLUDED via 13
+t=0 d=347 Phi factored: 1 roots
+t=0 d=347 EXCLUDED via 43
+t=0 d=349 Phi factored: 2 roots
+t=0 d=349 EXCLUDED via 7
+t=0 d=353 Phi factor timeout (352 bits)
+t=0 d=359 Phi factored: 4 roots
+t=0 d=359 EXCLUDED via 31
+t=0 d=379 Phi factor timeout (378 bits)
+t=0 d=383 Phi factor timeout (382 bits)
+t=0 d=389 Phi factored: 4 roots
+t=0 d=389 EXCLUDED via 5
+t=0 d=401 Phi factor timeout (400 bits)
+t=0 d=409 Phi factor timeout (408 bits)
+t=0 d=431 Phi factored: 3 roots
+t=0 d=431 EXCLUDED via 5
+t=0 d=457 Phi factor timeout (456 bits)
+t=0 d=463 Phi factor timeout (462 bits)
+t=0 d=467 Phi factor timeout (466 bits)
+t=0 d=487 Phi factored: 2 roots
+t=0 d=487 EXCLUDED via 5
+t=0 d=491 Phi factor timeout (490 bits)
+t=0 d=503 Phi factor timeout (502 bits)
+t=0 d=523 Phi factored: 7 roots
+t=0 d=523 EXCLUDED via 11
+t=0 d=547 Phi factor timeout (546 bits)
+t=0 d=563 Phi factored: 3 roots
+t=0 d=563 EXCLUDED via 23
+t=0 d=571 Phi factor timeout (570 bits)
+t=0 d=599 Phi factored: 2 roots
+t=0 d=599 EXCLUDED via 7
+t=0 d=601 Phi factored: 2 roots
+t=0 d=601 EXCLUDED via 31
+t=0 d=613 Phi factor timeout (612 bits)
+t=0 d=619 Phi factor timeout (618 bits)
+t=0 d=643 Phi factored: 2 roots
+t=0 d=643 EXCLUDED via 11
+t=0 d=673 Phi factored: 3 roots
+t=0 d=673 EXCLUDED via 11
+t=0 d=691 Phi factor timeout (690 bits)
+t=0 d=701 Phi factored: 1 roots
+t=0 d=701 EXCLUDED via 31
+t=0 d=733 Phi factor timeout (732 bits)
+t=0 d=739 Phi factor timeout (738 bits)
+t=0 d=757 Phi factored: 2 roots
+t=0 d=757 EXCLUDED via 19
+t=0 d=761 Phi factor timeout (760 bits)
+t=0 d=811 Phi factor timeout (810 bits)
+t=0 d=827 Phi factor timeout (826 bits)
+t=0 d=829 Phi factor timeout (828 bits)
+t=0 d=839 Phi factor timeout (838 bits)
+t=0 d=857 Phi factor timeout (856 bits)
+t=0 d=863 Phi factor timeout (862 bits)
+t=0 d=907 Phi factor timeout (906 bits)
+t=0 d=953 Phi factor timeout (952 bits)
+t=0 d=983 Phi factor timeout (982 bits)
+t=2 d=37 Phi factored: 1 roots
+t=2 d=37 EXCLUDED via 47
+t=2 d=73 Phi factored: 2 roots
+t=2 d=73 EXCLUDED via 17
+t=2 d=89 Phi factored: 1 roots
+t=2 d=89 EXCLUDED via 5
+t=2 d=101 Phi factor timeout (400 bits)
+t=2 d=131 Phi factor timeout (520 bits)
+t=2 d=137 Phi factor timeout (544 bits)
+t=2 d=139 Phi factor timeout (552 bits)
+t=2 d=167 Phi factor timeout (664 bits)
+t=2 d=191 Phi factor timeout (760 bits)
+t=2 d=193 Phi factor timeout (768 bits)
+t=2 d=199 Phi factor timeout (792 bits)
+t=2 d=211 Phi factored: 2 roots
+t=2 d=211 EXCLUDED via 7
+t=2 d=239 Phi factor timeout (952 bits)
+t=2 d=241 Phi factor timeout (960 bits)
+t=2 d=251 Phi factored: 1 roots
+t=2 d=251 unresolved pass2
+t=2 d=281 Phi factor timeout (1120 bits)
+t=2 d=307 Phi factored: 1 roots
+t=2 d=307 unresolved pass2
+t=2 d=317 Phi factored: 1 roots
+t=2 d=317 unresolved pass2
+t=2 d=353 Phi factor timeout (1408 bits)
+t=2 d=359 Phi factor timeout (1432 bits)
+t=2 d=389 Phi factor timeout (1552 bits)
+t=2 d=419 Phi factor timeout (1672 bits)
+t=2 d=421 Phi factor timeout (1680 bits)
+t=2 d=431 Phi factor timeout (1720 bits)
+t=2 d=433 Phi factored: 2 roots
+t=2 d=433 EXCLUDED via 31
+t=2 d=443 Phi factor timeout (1768 bits)
+t=2 d=457 Phi factor timeout (1824 bits)
+t=2 d=463 Phi factor timeout (1848 bits)
+t=2 d=487 Phi factor timeout (1944 bits)
+t=2 d=491 Phi factor timeout (1960 bits)
+t=2 d=499 Phi factor timeout (1992 bits)
+t=2 d=503 Phi factor timeout (2008 bits)
+t=2 d=509 Phi factor timeout (2032 bits)
+t=2 d=521 Phi factor timeout (2080 bits)
+t=2 d=523 Phi factor timeout (2088 bits)

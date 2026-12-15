@@ -1,0 +1,8 @@
+terminal candidates [(3, 7), (5, 31), (7, 127), (13, 8191), (17, 131071), (19, 524287), (31, 2147483647)]
+cover: exact jumps 1..30; every larger immediate jump retained as a slab; finite nodes refined to depth 16
+
+ODD branch
+  BAND EMPTY: B in [3264407/2478600,16384/12393], Tq in [3264407/1858950,65536/37179], pairs=6/6, boxes=181, large-terminal-arms=1/1
+
+EVEN branch
+  BAND UNRESOLVED: B in [1631839/1312200,8192/6561], Tq in [1631839/820125,65536/32805], pairs=2/6, boxes=440, large-terminal-arms=1/2

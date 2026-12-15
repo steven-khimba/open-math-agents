@@ -1,0 +1,6 @@
+118 targets
+t=0 d=223 Phi factored: 2 roots
+t=0 d=223 EXCLUDED via 23
+t=0 d=241 Phi factored: 3 roots
+t=0 d=241 EXCLUDED via 5
+t=0 d=257 Phi factor timeout (256 bits)

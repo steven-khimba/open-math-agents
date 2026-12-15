@@ -2,6 +2,8 @@
 
 Let \(n\) be unitary perfect with a nonempty repeated odd core, let \(a=v_2(n)=km\) with \(k\) a power of two and \(m\) odd, and let \(D\) be the odd transfer from the binary group to the repeated bases. For \(d\mid m\), write \(F_d\) for the corresponding [cyclotomic seed factor](erdos1052-compressed-suppliers.md#the-budget-of-a-layer) and \(D_d\) for the layer's transfer. The latter counts direct repeated factors in \(F_d\) and returns from all of its simple descendant components. Thus \(D=\prod_{d\mid m}D_d\). Call layer \(d\) charged if \(D_d>1\). These results use no bound on residual width, number of simple roots, depth, or terminal count.
 
+In this setting \(D>1\), by the [strict-loss identity](erdos1052-compressed-suppliers.md#the-outgoing-valuations-determine-the-2-adic-cost). In the least-common-multiple formulas below, \(r\) ranges over prime divisors of \(D\).
+
 ## No distinct solutions at odd-multiple binary exponents
 
 Two solutions with the same repeated odd prime powers cannot have distinct binary exponents \(a<b\) with \(b/a\) an odd integer. For \(a<8\), the [small-exponent certificate](erdos1052-compressed-suppliers.md#exact-searches-on-the-binary-forest) gives only \(90\) with repeated odd part. Inclusion of its seed closure in the larger solution follows from the [odd-multiple comparison](erdos1052-seed-and-mersenne.md#an-odd-multiple-of-the-binary-exponent-forces-a-mersenne-terminal); in particular the larger solution has the same binary transfer \(3\), where the certificate again gives only \(90\). Equivalently, the larger binary forest would add no further repeated output, as all valuations at the repeated core are already full.

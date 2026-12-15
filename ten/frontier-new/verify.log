@@ -1,0 +1,31 @@
+[3] (1, [3], 1, 0)
+[3, 5] (1, [3, 5], 2, 0)
+[5, 9] (2, [5, 9], 2, 1)
+[3, 5, 7, 13] (3, [3, 5, 7, 13], 4, 1)
+[3, 7, 11, 13, 19, 37, 79, 109, 157, 313, 625] (2389, [79, 157, 313, 625, 3, 7, 13, 11, 19, 37, 109], 11, 2)
+[7, 41, 81] (17, [7, 41, 81], 4, 2)
+[41, 49, 81, 125] (89, [41, 81, 49, 125], 4, 1)
+1036 cycles 134 compatible 134 phases checked
+Counter({'coprime prime': 80, 'shared prime': 33, 'composite': 14})
+Maximum admissible 256-bit words per state: 1339633389047985309182030
+Certified one-chain dimension below 8/25 and three-chain dimension below 24/25.
+'Phase.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.return_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.cyclic_cap' depends on axioms: [propext, Quot.sound]
+'Phase.mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.mod_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.shared_mersenne' depends on axioms: [propext, Quot.sound]
+'Phase.virtual_quotient' depends on axioms: [propext, Quot.sound]
+'Ordering.greedy_failure' does not depend on any axioms
+'Ordering.lower_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entry.group_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entry.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entry.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacing.transport' depends on axioms: [propext]
+'Spacing.spaced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.potential' depends on axioms: [propext, Quot.sound]
+'Transfer.node_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Language.propagate' depends on axioms: [propext, Quot.sound]
+'Language.rate' depends on axioms: [propext, Quot.sound]
+'Language.four' depends on axioms: [propext]

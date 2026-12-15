@@ -1,0 +1,53 @@
+{'sets': 7784, 'updates': 44021, 'pairs': 113469, 'group 1': 7997, 'group 2': 1116, 'group 3': 4}
+Checked group factors 2..99 and receiver constants L=3..255
+'Growth.defect_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.overlap' depends on axioms: [propext]
+'Growth.internal' depends on axioms: [propext]
+'Growth.overlap_cap' depends on axioms: [propext, Quot.sound]
+'Growth.group_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.slowdown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prices.exp_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prices.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prices.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dual.differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dual.abc_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dual.two_unproductive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dual.two_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dual.later_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dual.count' depends on axioms: [propext, Quot.sound]
+'Dual.boundary_count' depends on axioms: [propext, Quot.sound]
+'Dual.sharper_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dual.sharper_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dual.sharper_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dual.sharper_recipient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dual.block_penalty' depends on axioms: [propext]
+'Dual.weighted_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dual.weighted_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.index' depends on axioms: [propext, Quot.sound]
+'Escape.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.repayment' depends on axioms: [propext]
+Heights.lean:7:35: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Heights.lean:18:34: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Heights.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heights.one_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heights.spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heights.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heights.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heights.after_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.bound' depends on axioms: [propext, Classical.choice, Quot.sound]

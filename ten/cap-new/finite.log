@@ -1,0 +1,7 @@
+Verified 42 excluded v2(a) classes for 3^19
+Verified a=227 times odd via seed prime 297371 and collision at 5
+Verified a=233 times odd via seed prime 467 and collision at 13
+Verified a=239 times odd via seed prime 340337 and collision at 131
+Verified a=241 times odd via seed prime 10411181203 and collision at 5
+Verified a=244 times odd via seed prime 977 and collision at 7
+Verified a=1..256: {'complete seed chase': 155, 'Fermat phase': 96, 'explicit root': 5}

@@ -1,0 +1,3 @@
+'Prices.exp_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prices.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prices.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]

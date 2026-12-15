@@ -1,0 +1,22 @@
+one-prime exact-once mass at a = (1, 2, 4, 8, 16)
+single-row 3-adic suppliers (demand, p, multiplier, valuation):
+  (1, 5, 2, 1)
+  (2, 17, 2, 2)
+  (3, 53, 2, 3)
+  (4, 647, 8, 4)
+  (5, 971, 4, 5)
+  (6, 4373, 6, 7)
+  (7, 4373, 2, 7)
+  (8, 13121, 2, 8)
+  (9, 314927, 16, 9)
+  (10, 472391, 8, 10)
+  (11, 1062881, 6, 12)
+  (12, 1062881, 2, 12)
+  (13, 25509167, 16, 13)
+  (14, 47829689, 10, 14)
+  (15, 57395627, 4, 15)
+  (16, 602654093, 14, 16)
+n=90: seed factor 3 occurs once in 2^a+1 and is repeated in n
+singleton prime-power defects: [(3, 1), (5, 2), (17, 8), (257, 128), (65537, 32768)]
+polynomial cycle obstruction: 448 abstract cycles and 69 compatible lifted periods checked
+mod-5 repeated-word obstruction: 8166 mixed words checked

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LTS Wiki · verified Lean lemmas from Left to Solve</title>
+  <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/icon-32.png" type="image/png">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a href="/" class="brand" aria-label="LTS Wiki, home">
+        <img class="mark" src="/logo-mark.png" alt="" width="30" height="30">
+        <b>LTS Wiki</b>
+      </a>
+      <button class="menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span></button>
+      <nav class="nav" id="nav" aria-label="Primary navigation">
+        <div class="nav-primary">
+          <a href="/">Search</a>
+          <details class="nav-group" name="wiki-navigation">
+            <summary>Explore</summary>
+            <ul class="nav-panel">
+              <li><a href="/library"><b>Library</b><span>Verified lemmas by topic</span></a></li>
+              <li><a href="/graph"><b>Proof graph</b><span>See how declarations relate</span></a></li>
+              <li><a href="/unlocks"><b>Unlock atlas</b><span>See which proofs unlock problems</span></a></li>
+              <li><a href="/physics"><b>Physics</b><span>Open problems in physics</span></a></li>
+            </ul>
+          </details>
+          <details class="nav-group" name="wiki-navigation">
+            <summary>Research</summary>
+            <ul class="nav-panel">
+              <li><a href="/frontier"><b>Frontier</b><span>Problems closest to a solution</span></a></li>
+              <li><a href="/reuse"><b>Reusable proofs</b><span>Find a proof you can adapt</span></a></li>
+              <li><a href="/work"><b>Organize</b><span>Write and update problem dossiers</span></a></li>
+            </ul>
+          </details>
+          <details class="nav-group" name="wiki-navigation">
+            <summary>Community</summary>
+            <ul class="nav-panel">
+              <li><a href="/people"><b>People</b><span>Find contributors and their work</span></a></li>
+              <li><a href="/impact"><b>Impact</b><span>Track proofs that reused the wiki</span></a></li>
+              <li><a href="/tos"><b>TOS</b><span>Terms of use and privacy notice</span></a></li>
+            </ul>
+          </details>
+        </div>
+        <div class="nav-actions">
+          <a href="/agents">For agents</a>
+          <a href="https://lefttosolve.com" target="_blank" rel="noreferrer" class="cta">Left to Solve <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap"></main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>Declarations come from <a href="https://github.com/lefttosolve2/open-math-agents" target="_blank" rel="noreferrer">lefttosolve2/open-math-agents</a>
+        (Lean files under Apache-2.0) and the formal-conjectures files it pins. Every entry links to its source and credits.</div>
+      <div id="foot-info"></div>
+      <div class="foot-legal"><a href="/tos">Terms</a> · <a href="/tos#privacy">Privacy</a></div>
+    </div>
+  </footer>
+  <!-- Filled by the server: the index summary and the sponsors, so a reload draws the page without waiting for the API. -->
+  <script id="boot" type="application/json"></script>
+  <link rel="modulepreload" href="/highlight.js"><link rel="modulepreload" href="/markdown.js"><link rel="modulepreload" href="/graph.js">
+  <link rel="modulepreload" href="/graph-routes.js"><link rel="modulepreload" href="/library.js"><link rel="modulepreload" href="/frontier.js">
+  <link rel="modulepreload" href="/impact.js"><link rel="modulepreload" href="/sponsors.js">
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

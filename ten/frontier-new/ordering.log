@@ -1,0 +1,2 @@
+'Ordering.greedy_failure' does not depend on any axioms
+'Ordering.lower_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

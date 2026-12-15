@@ -1,0 +1,27 @@
+118 targets
+t=2 d=541 Phi factor timeout (2160 bits)
+t=2 d=557 Phi factored: 3 roots
+t=2 d=557 EXCLUDED via 5
+t=2 d=563 Phi factor timeout (2248 bits)
+t=2 d=569 Phi factor timeout (2272 bits)
+t=2 d=571 Phi factor timeout (2280 bits)
+t=2 d=601 Phi factor timeout (2400 bits)
+t=2 d=619 Phi factored: 3 roots
+t=2 d=619 EXCLUDED via 11
+t=2 d=647 Phi factor timeout (2584 bits)
+t=2 d=677 Phi factor timeout (2704 bits)
+t=2 d=683 Phi factor timeout (2728 bits)
+t=2 d=701 Phi factor timeout (2800 bits)
+t=2 d=709 Phi factor timeout (2832 bits)
+t=2 d=719 Phi factor timeout (2872 bits)
+t=2 d=739 Phi factor timeout (2952 bits)
+t=2 d=751 Phi factor timeout (3000 bits)
+t=2 d=761 Phi factor timeout (3040 bits)
+t=2 d=787 Phi factor timeout (3144 bits)
+t=2 d=809 Phi factor timeout (3232 bits)
+t=2 d=827 Phi factor timeout (3304 bits)
+t=2 d=859 Phi factor timeout (3432 bits)
+t=2 d=863 Phi factor timeout (3448 bits)
+t=2 d=881 Phi factor timeout (3520 bits)
+t=2 d=883 Phi factor timeout (3528 bits)
+t=2 d=887 Phi factor timeout (3544 bits)

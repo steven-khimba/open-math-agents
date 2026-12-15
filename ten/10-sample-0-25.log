@@ -1,0 +1,7 @@
+Cap 13: 82478 prefixes through 4095.
+Restricting to prefix indices 0 through 24.
+Checked prefixes [0, 25): 1126544 visits, 0 unresolved.
+Horizon 4835703278458516698824703: 1126544 visits, 0 unresolved.
+real 29.01
+user 27.44
+sys 0.45

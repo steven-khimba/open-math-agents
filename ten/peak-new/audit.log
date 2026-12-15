@@ -1,0 +1,4 @@
+transition incidences 11264
+wall cuts (262144, 262145, 1) (131072, 132275, 1203) (65536, 67925, 2389)
+peak moves {11: 2141, 13: 3807, 19: 1491}
+relaxed non-dyadic peak (100, 189, 89)

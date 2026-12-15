@@ -1,0 +1,21 @@
+24 [17, 31, 1, 6, 2, 3, 1, 1] 1271
+32 [26, 58, 2, 7, 6, 4, 1, 1, 1] 3544
+40 [29, 93, 2, 12, 9, 4, 1, 1, 1] 6683
+48 [34, 135, 2, 14, 12, 7, 1, 1, 1] 11536
+56 [42, 173, 2, 21, 13, 7, 1, 1, 1] 17881
+64 [49, 210, 2, 26, 15, 7, 1, 1, 1, 1] 25255
+depth 64 grid bits 40 widths [49, 210, 2, 26, 15, 7, 1, 1, 1, 1]
+4 3 pairs 25255 possible grid points 0 []
+8 5 pairs 25255 possible grid points 0 []
+depth 96 grid bits 64 widths [77, 398, 2, 54, 28, 10, 1, 1, 1, 1, 1]
+4 3 pairs 80667 possible grid points 0 []
+8 5 pairs 80667 possible grid points 0 []
+depth 128 grid bits 96 widths [112, 617, 3, 71, 37, 14, 2, 1, 3, 1, 1, 1, 1]
+4 3 pairs 173315 possible grid points 0 []
+8 5 pairs 173315 possible grid points 0 []
+depth 160 grid bits 128 widths [143, 850, 3, 96, 52, 19, 2, 2, 5, 2, 1, 1, 1]
+4 3 pairs 315025 possible grid points 0 []
+8 5 pairs 315025 possible grid points 0 []
+depth 192 grid bits 160 widths [180, 1122, 3, 118, 65, 24, 2, 5, 7, 2, 1, 1, 1]
+4 3 pairs 516929 possible grid points 0 []
+8 5 pairs 516929 possible grid points 0 []

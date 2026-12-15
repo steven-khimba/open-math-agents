@@ -1,0 +1,33 @@
+t=14 d=3 a0=49152 roots<=100000000000: 0 []
+t=14 d=3 unresolved (AP bound 100000000000)
+t=14 d=5 a0=81920 roots<=100000000000: 1 [902430721]
+t=14 d=5 EXCLUDED via 13
+t=14 d=7 a0=114688 roots<=100000000000: 0 []
+t=14 d=7 unresolved (AP bound 100000000000)
+t=14 d=11 a0=180224 roots<=100000000000: 0 []
+t=14 d=11 unresolved (AP bound 100000000000)
+t=14 d=13 a0=212992 roots<=100000000000: 0 []
+t=14 d=13 unresolved (AP bound 100000000000)
+t=14 d=17 a0=278528 roots<=100000000000: 2 [2727346177, 2940141569]
+t=14 d=17 EXCLUDED via 29
+t=14 d=19 a0=311296 roots<=100000000000: 0 []
+t=14 d=19 unresolved (AP bound 100000000000)
+t=14 d=23 a0=376832 roots<=100000000000: 2 [1694236673, 2309226497]
+t=14 d=23 EXCLUDED via 13
+t=14 d=29 a0=475136 roots<=100000000000: 1 [11121983489]
+t=14 d=29 EXCLUDED via 41
+t=14 d=31 a0=507904 roots<=100000000000: 0 []
+t=14 d=31 unresolved (AP bound 100000000000)
+t=20 d=3 a0=3145728 roots<=1000000000000: 0 []
+t=20 d=3 unresolved (AP bound 1000000000000)
+t=20 d=5 a0=5242880 roots<=1000000000000: 0 []
+t=20 d=5 unresolved (AP bound 1000000000000)
+t=20 d=7 a0=7340032 roots<=1000000000000: 1 [201704079361]
+t=20 d=7 EXCLUDED via 7
+t=20 d=9 a0=9437184 roots<=1000000000000: 0 []
+t=20 d=9 unresolved (AP bound 1000000000000)
+t=24 d=3 a0=50331648 roots<=10000000000000: 0 []
+t=24 d=3 unresolved (AP bound 10000000000000)
+t=24 d=9 a0=150994944 roots<=10000000000000: 0 []
+t=24 d=9 unresolved (AP bound 10000000000000)
+total 5

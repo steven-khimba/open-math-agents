@@ -1,0 +1,8 @@
+rows [3] opt (1, [3]) count 1 greedy fwd/rev 1 1 subsets 1 misses {}
+rows [3, 5] opt (1, [3, 5]) count 1 greedy fwd/rev 1 1 subsets 3 misses {}
+rows [5, 9] opt (2, [5, 9]) count 1 greedy fwd/rev 2 2 subsets 3 misses {}
+rows [3, 5, 7, 13] opt (3, [3, 5, 7, 13]) count 2 greedy fwd/rev 3 3 subsets 15 misses {}
+rows [3, 7, 11, 13, 19, 37, 79, 109, 157, 313, 625] opt (2389, [79, 157, 313, 625, 3, 7, 13, 11, 19, 37, 109]) count 2348 greedy fwd/rev 28677 2389 subsets 2047 misses {'forward': 387}
+distinct models 8 largest optimum ((2503, 2503, 2503), (3, 5, 7, 31, 43, 61, 121, 169, 337, 673, 30271, 423793))
+reverse misses 0 first []
+forward misses 0 first []

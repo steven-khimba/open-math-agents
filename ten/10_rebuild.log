@@ -1,0 +1,11 @@
+34f4e88a9c623159bdfb10b9a95366386e7263847e414f2ff61f66a67bd14ecb  .cache_hargrave/h2-charge/ten-rebuild/deep.cpp
+a513732699e974e1bc124801ab4c4953253c65a1840860a22eb58e658768c273  .cache_hargrave/h2-charge/ten-rebuild/deep-full
+a513732699e974e1bc124801ab4c4953253c65a1840860a22eb58e658768c273  .cache_hargrave/h2-charge/deep-full
+66 possible endpoint trees, 21494 forest visits, 36 retained
+At least 8 copies through 2^38, 109 visits, zero unresolved.
+66 possible endpoint trees, 50090 forest visits, 304 retained
+At least 9 copies through 2^50, 3967 visits, zero unresolved.
+66 possible endpoint trees, 109438 forest visits, 1488 retained
+At least 10 copies through 2^64, 89991 visits, zero unresolved.
+66 possible endpoint trees, 225689 forest visits, 5110 retained
+At least 11 copies through 2^96, 1641270 visits, zero unresolved.

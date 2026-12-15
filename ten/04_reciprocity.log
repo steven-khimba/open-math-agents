@@ -1,0 +1,19 @@
+known 6 odd vertices 1 QR nullity 0
+known 60 odd vertices 2 QR nullity 0
+known 90 odd vertices 2 QR nullity 0
+known 87360 odd vertices 4 QR nullity 4
+known 146361946186458562560000 odd vertices 11 QR nullity 45
+abstract graphs, cumulative except matrix vs odd_dyadic {'all': 438976, 'threshold': 178242, 'binary_sign': 121938, 'mutual': 73036, 'matrix': 14927, 'odd_dyadic': 14927, 'higher_rows': 8426, 'dyadic_and_binary': 2262, 'baseline_nonterminal_filter': 1422, 'higher_nonterminal_filter': 1422, 'higher_and_binary': 2238}
+ordered distinct p,q<200, q odd, e,f in 1..12 {'all': 24300, 'threshold': 15885, 'Legendre': 7872, 'higher': 5847, 'exact': 905, 'reverse_trials': 10668, 'forced_reverse': 139, 'true_reverse': 282}
+false positives (p,e,q,r,h) {'odd_part': (2, 1, 11, 1, 1), 'higher': (2, 1, 17, 3, 1)}
+q=9 mod 16, up to 2,000,000. Primes 18519 allowed 273 observed 273 last first occurrence 1299209
+formal family H 3 a 8 k 9 E 3 QR nullity 11
+formal family H 4 a 16 k 17 E 7 QR nullity 19
+formal family H 5 a 32 k 33 E 15 QR nullity 35
+formal family H 6 a 64 k 65 E 31 QR nullity 67
+formal family H 7 a 128 k 129 E 63 QR nullity 131
+higher obstruction H 3 only row 1 fails, h_2 4 h_q 3
+higher obstruction H 4 only row 1 fails, h_2 5 h_q 3
+higher obstruction H 5 only row 1 fails, h_2 6 h_q 3
+higher obstruction H 6 only row 1 fails, h_2 7 h_q 3
+higher obstruction H 7 only row 1 fails, h_2 8 h_q 3

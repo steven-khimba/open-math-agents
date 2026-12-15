@@ -1,0 +1,37 @@
+height 31 eligible 0 tested 0 hits 0
+height 30 eligible 1 tested 1 hits 0
+height 29 eligible 2 tested 1 hits 0
+height 28 eligible 5 tested 1 hits 0
+height 27 eligible 10 tested 2 hits 0
+height 26 eligible 21 tested 5 hits 0
+height 25 eligible 42 tested 17 hits 0
+height 24 eligible 85 tested 30 hits 0
+hit 23 5 167772161
+height 23 eligible 170 tested 60 hits 1
+height 22 eligible 341 tested 118 hits 0
+height 21 eligible 682 tested 228 hits 0
+height 20 eligible 1365 tested 466 hits 0
+height 19 eligible 2730 tested 933 hits 0
+hit 18 13 13631489
+height 18 eligible 5461 tested 1867 hits 1
+height 17 eligible 10922 tested 3732 hits 0
+height 16 eligible 21845 tested 7450 hits 0
+height 15 eligible 43690 tested 14932 hits 0
+height 14 eligible 87381 tested 29865 hits 0
+height 13 eligible 174762 tested 59721 hits 0
+hit 12 7 114689
+hit 12 1588 26017793
+hit 12 3892 63766529
+height 12 eligible 349525 tested 119376 hits 3
+hit 11 119 974849
+height 11 eligible 699050 tested 238817 hits 1
+hit 10 11131 45592577
+height 10 eligible 1398101 tested 477616 hits 1
+hit 9 1184 2424833
+height 9 eligible 2796202 tested 955239 hits 1
+height 8 eligible 5592405 tested 1910358 hits 0
+height 7 eligible 11184810 tested 3820739 hits 0
+height 6 eligible 22369621 tested 7641505 hits 0
+hit 5 5 641
+hit 5 33554432 4294967297
+height 5 eligible 44739242 tested 15283029 hits 2

@@ -1,0 +1,24 @@
+two-factor dyadic positive residue, exhaustive admissible offsets
+N= 4 tested=      3 solutions=  2 minimum=  6 witness=(0x7,0x7)
+N= 6 tested=      8 solutions=  2 minimum= 10 witness=(0x1f,0x1f)
+N= 8 tested=     21 solutions=  2 minimum= 14 witness=(0x7f,0x7f)
+N=10 tested=     55 solutions=  2 minimum= 18 witness=(0x1ff,0x1ff)
+N=12 tested=    144 solutions=  2 minimum= 22 witness=(0x7ff,0x7ff)
+N=14 tested=    377 solutions=  2 minimum= 26 witness=(0x1fff,0x1fff)
+N=16 tested=    987 solutions=  2 minimum= 30 witness=(0x7fff,0x7fff)
+N=18 tested=   2584 solutions=  2 minimum= 34 witness=(0x1ffff,0x1ffff)
+N=20 tested=   6765 solutions=  2 minimum= 38 witness=(0x7ffff,0x7ffff)
+N=22 tested=  17711 solutions=  2 minimum= 42 witness=(0x1fffff,0x1fffff)
+N=24 tested=  46368 solutions=  2 minimum= 46 witness=(0x7fffff,0x7fffff)
+constant-mark counterexample when the mandatory bit at position 1 is removed
+N= 8 factors=2 marks-per-factor=2
+N=16 factors=2 marks-per-factor=2
+N=32 factors=2 marks-per-factor=2
+N=64 factors=2 marks-per-factor=2
+fixed odd denominator periodic-density checks at N=128
+D= 3 plus= 65>= 63 minus= 64>= 64
+D= 5 plus= 65>= 62 minus= 64>= 64
+D= 9 plus= 64>= 60 minus= 65>= 63
+D=13 plus= 64>= 54 minus= 65>= 60
+D=17 plus= 65>= 60 minus= 64>= 64
+D=25 plus= 63>= 50 minus= 66>= 60

@@ -1,0 +1,48 @@
+Experiment 01 reproducibility log
+Date: 2026-12-15
+Repository HEAD at run: db2f5f24b96c8acf1fb01580fb17a692d9575872
+Python: 3.12.0
+Script SHA-256: 5729ede79a4786c32f346735476d8408adda35159980586cea0cd2ef66c55281
+
+Commands:
+  python3 -m py_compile ten/01_low_mass.py
+  python3 -B ten/01_low_mass.py
+  python3 -B experiments/openai_multiplicity_graph.py --h2-saved-replay --h2-max-exponent 18
+
+All commands exited 0.  Full stdout is deterministic JSON after this concise
+header; it can be regenerated with the second command.
+
+Independent base replay:
+  - base hashes matched commit ebfb046ebb92d34c4c9f702c217f55a0b21391ce;
+  - all five known graphs were closed and conserved;
+  - all 11 saved H2 survivors replayed, with none excluded;
+  - 3^19 remained certified and not excluded;
+  - reparsing the JSON and rechecking all 17 exact product identities passed.
+
+EXPERIMENT 01: LOW-MULTIPLICITY LOG MASS, EXACT SHARED CAPACITY
+log base: e; selected edges: odd valuations 1 or 2
+
+known-UPN-6: roots=[] cert=- sources=0 generations=-1 mass-ratio=- deficit=3^1 external=no
+known-UPN-60: roots=[] cert=- sources=0 generations=-1 mass-ratio=- deficit=3^1,5^1 external=no
+known-UPN-90: roots=[] cert=- sources=0 generations=-1 mass-ratio=- deficit=3^2,5^1 external=no
+known-UPN-87360: roots=[2] cert=2 sources=5 generations=2 mass-ratio=1.729334 deficit=1 external=yes
+known-UPN-146361946186458562560000: roots=[2, 5] cert=2,5 sources=12 generations=3 mass-ratio=2.242443 deficit=1 external=yes
+H2-3^3: roots=[3] cert=3 sources=2 generations=1 mass-ratio=1.000000 deficit=3^3 external=yes
+H2-7^3: roots=[7] cert=- sources=4 generations=3 mass-ratio=1.929626 deficit=7^3 external=yes
+H2-13^3: roots=[13] cert=- sources=6 generations=4 mass-ratio=2.010760 deficit=13^3 external=yes
+H2-3^4: roots=[3] cert=3 sources=3 generations=2 mass-ratio=1.819837 deficit=3^3 external=yes
+H2-5^4: roots=[5] cert=5 sources=4 generations=3 mass-ratio=2.920421 deficit=5^3 external=yes
+H2-7^4: roots=[7] cert=7 sources=6 generations=5 mass-ratio=3.200312 deficit=7^3 external=yes
+H2-11^4: roots=[11] cert=11 sources=6 generations=4 mass-ratio=2.862920 deficit=11^3 external=yes
+H2-3^5: roots=[3] cert=3 sources=3 generations=2 mass-ratio=1.835342 deficit=3^5 external=yes
+H2-3^7: roots=[3] cert=3 sources=4 generations=3 mass-ratio=2.626264 deficit=3^5 external=yes
+H2-3^11: roots=[3] cert=3 sources=7 generations=4 mass-ratio=2.710147 deficit=3^8 external=yes
+H2-3^13: roots=[3] cert=3 sources=9 generations=5 mass-ratio=3.121022 deficit=3^9 external=yes
+H2-3^19: roots=[3] cert=3 sources=11 generations=4 mass-ratio=2.612304 deficit=3^14 external=yes
+
+Assertions checked by the script:
+  - every selected receiver belongs to the exact component ledger;
+  - aggregate incoming load never exceeds a shared receiver exponent;
+  - selected_product * deficit_product = receiver_capacity_product exactly;
+  - the corresponding natural-log identity holds numerically;
+  - every H2 demand vector is independently reconstructed from row factors.

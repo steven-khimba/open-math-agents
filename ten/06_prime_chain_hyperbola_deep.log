@@ -1,0 +1,26 @@
+terminal candidates [(3, 7), (5, 31), (7, 127), (13, 8191), (17, 131071), (19, 524287), (31, 2147483647)]
+cover: exact jumps 1..18; every larger immediate jump retained as a slab; finite nodes refined to depth 10
+
+ODD branch
+q=924151 Tq=1.762678146362 B=1.322008609772 smaller-terminal-cap=25.844
+  initial-pairs=6 empty=6 tail-unresolved=0 depth-unresolved=0 boxes=118
+  all omitted terminals t>=4294967295: t=7:EMPTY(boxes=9,tail=0,depth=0)
+q=924139 Tq=1.762655258179 B=1.321991443634 smaller-terminal-cap=25.845
+  initial-pairs=6 empty=6 tail-unresolved=0 depth-unresolved=0 boxes=118
+  all omitted terminals t>=4294967295: t=7:EMPTY(boxes=9,tail=0,depth=0)
+q=924109 Tq=1.762598037720 B=1.321948528290 smaller-terminal-cap=25.849
+  initial-pairs=6 empty=6 tail-unresolved=0 depth-unresolved=0 boxes=118
+  all omitted terminals t>=4294967295: t=7:EMPTY(boxes=9,tail=0,depth=0)
+  BAND EMPTY: B in [16371607/12393000,16384/12393], Tq in [16371607/9294750,65536/37179], pairs=6/6, boxes=118, large-terminal-arms=1/1
+
+EVEN branch
+q=1047391 Tq=1.997739791870 B=1.248587369919 smaller-terminal-cap=33.182
+  initial-pairs=6 empty=6 tail-unresolved=0 depth-unresolved=0 boxes=140
+  all omitted terminals t>=4294967295: t=7:EMPTY(boxes=13,tail=0,depth=0), t=31:EMPTY(boxes=1,tail=0,depth=0)
+q=1047379 Tq=1.997716903687 B=1.248573064804 smaller-terminal-cap=33.184
+  initial-pairs=6 empty=6 tail-unresolved=0 depth-unresolved=0 boxes=140
+  all omitted terminals t>=4294967295: t=7:EMPTY(boxes=13,tail=0,depth=0), t=31:EMPTY(boxes=1,tail=0,depth=0)
+q=1047373 Tq=1.997705459595 B=1.248565912247 smaller-terminal-cap=33.185
+  initial-pairs=6 empty=6 tail-unresolved=0 depth-unresolved=0 boxes=140
+  all omitted terminals t>=4294967295: t=7:EMPTY(boxes=13,tail=0,depth=0), t=31:EMPTY(boxes=1,tail=0,depth=0)
+  BAND EMPTY: B in [8185439/6561000,8192/6561], Tq in [8185439/4100625,65536/32805], pairs=6/6, boxes=140, large-terminal-arms=2/2

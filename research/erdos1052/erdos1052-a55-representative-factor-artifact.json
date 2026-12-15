@@ -1,0 +1,113 @@
+{
+  "schema": "erdos1052-a55-representative-factor-v1",
+  "selection": {
+    "population": "remaining stripped cyclotomic cofactors at most 512 bits",
+    "population_count": 66,
+    "ordered_indices": [0, 16, 32, 49, 65],
+    "method": "bit-length ordered quantiles"
+  },
+  "limits": {
+    "per_component_seconds": 5.0,
+    "shell_datasize_mib": 384,
+    "gp_stack_mib": 256,
+    "subprocesses": 5
+  },
+  "provenance": {
+    "runner_sha256": "d68f0ea09ad7d8dd44a44d05fc319d2fd5453db8925dbf7c77e886c16b67a6df",
+    "runner_status": "post-run exact transcription of executed interactive heredoc",
+    "working_directory": "/Users/stevenkearney/dev/lefttosolve-work/erdos1052-research",
+    "python_version": "3.12.0",
+    "zsh_version": "5.9 (arm64-apple-darwin25.0)",
+    "gp_version": "GP/PARI CALCULATOR Version 2.19.1 (released)",
+    "command": ["zsh", "-c", "limit datasize 384m; exec gp -q -f -s 256M"],
+    "timeout_mechanism": "subprocess.run timeout=5.0; TimeoutExpired; zsh exec makes GP the direct child",
+    "source_pins": {
+      "diagnostic_sha256": "f790537ddb2ef4d250bbfeecb3a767c88ccf6dd49465d672c8d7738b1cd26c51",
+      "uniform_sha256": "ed960689714a178e58f4a56e5270be33d2997e0ad15c82d7f70ace41e079a293",
+      "saved_audit_sha256": "ebcaa6dc95f1ab4dd84da30b8204dc209d75d94ad055da34b1020904e228b4ec",
+      "saved_parent_state_id": "b721430ba19a0990c80f2a4fa610047dea66254ea2b1df7327f02ac49a9aea53"
+    }
+  },
+  "cases": [
+    {
+      "key": [227, 54, 54],
+      "bits": 282,
+      "cofactor": 6560408142273905829843138762273629430012651257743328993564701643336276603157129198793,
+      "status": "timeout",
+      "elapsed_seconds": 5.0042,
+      "program_sha256": "d8d9b6659520fb4d0f3d90c53d624ff5061e933a9f0e797589c026f1e890f148",
+      "returncode": null,
+      "timeout_exception": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "key": [41275621, 17, 17],
+      "bits": 405,
+      "cofactor": 70973765292511547381660588721705906159681218075420436936295303939063791020512183426524350168421290055944279379122467990561,
+      "status": "complete",
+      "elapsed_seconds": 0.5198,
+      "program_sha256": "26eddd3e8fae998f1af7caccfd7720b21f0e745ef354a9da2a68a2ed7059fbf7",
+      "returncode": 0,
+      "timeout_exception": false,
+      "factors": [
+        [11848729, 1],
+        [1107522716701, 1],
+        [5408457688833549230862039673113926793375934190644073445165623799897845846235121344426801853164659847709, 1]
+      ],
+      "stdout": "ROWS 3\n11848729 1\n1107522716701 1\n5408457688833549230862039673113926793375934190644073445165623799897845846235121344426801853164659847709 1\nDONE",
+      "stderr": ""
+    },
+    {
+      "key": [39170694337062518001758950746875173, 6, 6],
+      "bits": 445,
+      "cofactor": 65067558841484004752465680317332317090843315331366086205141032385397521002018590774748577198541029148351271979072663562616287765681973,
+      "status": "timeout",
+      "elapsed_seconds": 5.0038,
+      "program_sha256": "3c8e74a0ce6c9c0998792a325144dbbdc55e5da84a555098200ac09f39453978",
+      "returncode": null,
+      "timeout_exception": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "key": [25391, 40, 40],
+      "bits": 469,
+      "cofactor": 890745783726815912595318438687370258438341423288384867030092354188068461989071937462926680776298480297244366977731795465580802161330407261441,
+      "status": "timeout",
+      "elapsed_seconds": 5.0045,
+      "program_sha256": "8dcaeeb10f3aafd6e2db8516c77986180829bec12ec69b849a19d6a93f3fb1de",
+      "returncode": null,
+      "timeout_exception": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "key": [2971, 46, 46],
+      "bits": 508,
+      "cofactor": 642268511175122220036373477982149556377187268680475601418695087550149975160597228364932540630188177873857393143180622242010125202406181997828331639752841,
+      "status": "timeout",
+      "elapsed_seconds": 5.0051,
+      "program_sha256": "1e6ffd153c12e2917303d57db138a2f4caf24ecc4484a150338cb580c3d741a6",
+      "returncode": null,
+      "timeout_exception": true,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "summary": {
+    "complete": 1,
+    "timeout": 4,
+    "error": 0,
+    "newly_eliminated_keys": [[41275621, 17, 17]],
+    "remaining_components": 189,
+    "remaining_at_most_512_bits": 65,
+    "candidate_prime_power_bound": 114815,
+    "candidate_prime_row_bound": 378
+  },
+  "scope": {
+    "saved_state_mutated": false,
+    "timeouts_are_unknown": true,
+    "full_tranche_run": false
+  }
+}

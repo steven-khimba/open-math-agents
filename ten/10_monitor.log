@@ -1,0 +1,10 @@
+2026-12-15T14:03:23+00:00
+validated chunks 1596 prefixes 39900 of 82478 visits 1405640655 unresolved 0
+missing ranges [[26175, 26200], [30950, 30975], [33750, 33775], [34550, 60000], [65425, 82478]]
+cap 13 INCOMPLETE
+36789 36781    50:32   0:19.05   0.0 /Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python
+60510 36789    18:45  16:16.23  83.4 /Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/.cache_hargrave/h2-charge/deep-full
+65245 36789    06:28   5:17.02  86.0 /Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/.cache_hargrave/h2-charge/deep-full
+67586 36789    02:34   2:11.86  85.8 /Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/.cache_hargrave/h2-charge/deep-full
+68082 36789    01:32   1:22.00  83.5 /Users/stevenkearney/dev/lefttosolve-work/erdos1052-research/.cache_hargrave/h2-charge/deep-full
+41080 41079    46:06   0:00.07   0.0 zsh

@@ -1,0 +1,20 @@
+# Erdős 1052 — ten experiments, 15 December 2026
+
+**All ten experiments finished. Erdős 1052 remains open.** See the [continuation index](frontier-new/SUMMARY.md) for the later results, including the greedy counterexample and the conditional [power saving in the defect reduction](growth/two-radicals.md). The aim is to bound the binary exponent a for all remaining unitary perfect numbers. No experiment establishes this. The fixed-core calculation bounds a only in the sole repeated component 3^19 branch.
+
+| Test | Result | Evidence |
+|---|---|---|
+| 1. Weighted factors | All 12 saved cascades require external contributions to the repeated prime. Shared capacity prevents automatic amplification. | [Analysis](01_low_mass.md) · [run](01_low_mass.log) |
+| 2. Optimal ordering | Reverse greedy matched the exact optimum on all five solutions and 784,971 further subset evaluations across overlapping sets. The largest solution needs peak defect 2389. The rule fails on (7,41,81). Optimality on complete solutions remains open. | [Method](02_order.md) · [controls](02.log) · [stress](02_lattice.log) |
+| 3. Conservation law | Two real cycles disprove strict descent on every low-multiplicity edge. This still permits nonlocal inequalities or exceptions for small rows. | [LP](03_potential_search.md) · [run](03_potential_search.log) |
+| 4. Reciprocity | Of 438,976 labelled graphs, 1,422 survive both sign and terminal checks. The higher logarithm filter eliminated no further graphs among these. | [Analysis](04_reciprocity.md) · [run](04_reciprocity.log) |
+| 5. Counterexample | All five known examples and no others in 6,730,980 exact configurations. A separate paper argument excludes infinite bounded-gap extensions preserving all earlier odd blocks. | [Argument](05_blocks.md) · [run](05.log) |
+| 6. Prime-chain intervals | Two independent computations exclude the limiting equalities at all prime transfers 3 < q < 2^161 in the three-unary-arm reduction. | [Scope and proof](06_result.md) · [count](06_count.log) · [independent replay](06_independent.log) |
+| 7. Binary carries | Two offsets with the specified low marks, odd gaps and product 1 modulo 2^N need at least 2(N−1) marks in total. The low marks are essential. | [Lemma](07_binary_carry_density.md) · [run](07_binary_carry_density.log) |
+| 8. Mersenne suppliers | Odd exponents are necessary for the tested terminal type. A single supplier can cover several targets. | [Bound](08_mersenne_supplier_traffic.md) · [run](08_mersenne_supplier_traffic.log) |
+| 9. Cyclotomic overlaps | Factors supported on primes dividing a have O(√a) bits in total. A complementary abc argument retains a−o(a) bits in exact-once factors away from a. Neither controls how many primes carry those bits. | [Bound](09_divisor_lattice_collisions.md) · [abc deduction](09_clean.md) · [run](09_divisor_lattice_collisions.log) |
+| 10. Sole repeated component 3^19 | The [completed replay](cap-new/RESULT.md) closed 82,478 prefixes with zero unresolved states. With prior reductions and the new sieve this gives a ≤ 2^187 and leaves 105 indices. The existing [cap-12 calculation](../research/erdos1052/erdos1052-h2-3e19-deep-cover-2026-12-12.md) already accounts for 13 of the 14 required factors through 2^170. | [Runbook](10-cap13-replay.md) · [checkpoint snapshot](10_progress.log) · [worker output](10-full-resume-gap1.log) |
+
+Run the linked scripts from the parent research checkout. For a fresh read-only progress audit, run `python3 -B ten/10_progress.py`. It regenerates all requests and checks the checkpoint keys against the native binary and exact request bytes. A checkpoint tally is distinct from a replay of the native searches. Two early attempts to schedule the second interval exited on a screen-list check. The replacement waited on the first driver PID and successfully completed both intervals and the aggregate.
+
+These are local research results. [Twenty individual Lean declarations](frontier-new/verify.log) passed. There is no complete formal solution or external submission.

@@ -28,9 +28,13 @@ def factors(n, timeout):
         f"v=factor({n}); "
         'if(vecprod(vector(matsize(v)[1],i,isprime(v[i,1])))==1,print(v)); quit\n'
     )
+    command = ["gp", "-q"]
+    if n.bit_length() >= 512:
+        # PARI's default stack is too small for some large primality proofs.
+        command.extend(("-s", "64M"))
     try:
         result = subprocess.run(
-            ["gp", "-q"], input=code, capture_output=True, check=True,
+            command, input=code, capture_output=True, check=True,
             text=True, timeout=timeout,
         )
     except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as exc:

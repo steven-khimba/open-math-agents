@@ -1,0 +1,5 @@
+gap 1 did not finish with zero unresolved cases; chain stopped.
+gap 1 did not finish with zero unresolved cases; chain stopped.
+gap 1 verified; starting gap 2 [65425,82478).
+gap 2 verified; starting all-prefix aggregate replay.
+all intervals covered and aggregate replay completed.

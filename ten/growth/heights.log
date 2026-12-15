@@ -1,0 +1,18 @@
+Heights.lean:7:35: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Heights.lean:18:34: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Heights.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heights.one_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heights.spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heights.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heights.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heights.after_spike' depends on axioms: [propext, Classical.choice, Quot.sound]

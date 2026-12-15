@@ -1,0 +1,5 @@
+cap 2388 orders 0 cap 2389 orders 2348
+unique peak (3, 7, 11, 13, 19, 79, 157, 313, 625)
+defect 1 next deletions and order counts {109: 2348}
+defect 1203 next deletions and order counts {37: 2348}
+defect 2389 next deletions and order counts {11: 1250, 19: 1098}

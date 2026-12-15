@@ -1,0 +1,2 @@
+'Envelope.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Envelope.bound' depends on axioms: [propext, Classical.choice, Quot.sound]

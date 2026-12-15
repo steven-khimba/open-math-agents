@@ -1,0 +1,88 @@
+resolving 86 pairs from reports/h2_partial_37_54.json, timeout 120.0s/factor
+z=11 e=37: EXCLUDED {'3': 25, '5': 8, '29': 2} 
+z=31 e=37: EXCLUDED {'3': 20, '5': 16, '29': 2, '107': 2, '13': 2, '7': 3, '17': 3, '47': 2, '19': 2} 
+z=83 e=37: EXCLUDED {'3': 25, '7': 9, '5': 14, '13': 3, '29': 2, '31': 3, '11': 5, '53': 2, '19': 3, '43': 2} 
+z=311 e=37: EXCLUDED {'3': 37, '13': 4, '4591': 2, '5': 11, '23': 3, '7': 10, '19': 3, '53': 2, '17': 5, '29': 2, '11': 4, '41': 2} 
+z=607 e=37: EXCLUDED {'19': 6, '11': 5, '3': 45, '7': 8, '43': 3, '5': 15, '29': 2, '31': 3, '17': 6, '53': 3, '13': 4, '67': 2} 
+z=733 e=37: EXCLUDED {'47': 3, '3': 50, '7': 15, '5': 12, '11': 7, '13': 3, '17': 3, '19': 2, '41': 2, '29': 3, '23': 2} 
+z=157 e=37: EXCLUDED {'3': 32, '5': 17, '19': 3, '17': 4, '7': 8, '11': 6, '13': 3, '23': 3} 
+z=487 e=37: EXCLUDED {'61': 2, '7': 11, '13': 12, '3': 41, '11': 6, '23': 2, '19': 3, '5': 10, '17': 5, '31': 2, '349': 2} 
+z=383 e=37: EXCLUDED {'3': 30, '5': 17, '23': 5, '13': 5, '19': 3, '7': 8, '11': 6, '31': 3, '79': 2, '67': 2, '17': 3, '739': 2, '41': 3} 
+z=5 e=38: EXCLUDED {'13': 2, '17': 3, '3': 8, '7': 3, '11': 3} 
+z=11 e=38: EXCLUDED {'5': 9, '37': 2, '3': 23, '17': 3} 
+z=139 e=38: EXCLUDED {'3': 36, '7': 8, '5': 12, '23': 2, '13': 6, '19': 2, '41': 2, '67': 2, '17': 3, '11': 2} 
+z=271 e=38: EXCLUDED {'17': 2, '37': 2, '3': 31, '19': 4, '59': 2, '157': 2, '79': 2, '5': 7, '53': 2, '7': 12, '13': 3, '31': 5, '83': 2, '11': 5, '61': 2, '43': 3} 
+z=1039 e=37: EXCLUDED {'5': 17, '13': 4, '3': 55, '7': 8, '47': 2, '103': 2, '11': 7, '17': 4, '67': 3, '19': 3, '23': 3} 
+z=239 e=40: EXCLUDED {'7': 14, '29': 5, '199': 2, '3': 35, '23': 3, '11': 7, '31': 4, '5': 19, '19': 3, '13': 4, '17': 2} 
+z=151 e=37: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=223 e=37: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=11 e=41: EXCLUDED {'3': 20, '7': 5, '17': 2, '5': 7, '31': 2} 
+z=619 e=37: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=31 e=41: EXCLUDED {'3': 24, '5': 11, '7': 5, '11': 4, '17': 3, '43': 2, '23': 2, '19': 2} 
+z=743 e=37: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=823 e=37: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=383 e=41: EXCLUDED {'3': 48, '23': 4, '37': 3, '53': 2, '467': 3, '11': 7, '17': 3, '7': 10, '5': 13, '13': 4, '59': 3, '19': 2, '41': 2} 
+z=1213 e=37: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=607 e=41: EXCLUDED {'19': 2, '3': 54, '5': 18, '13': 4, '7': 10, '11': 6, '31': 3, '137': 2, '23': 4, '29': 3, '41': 2, '47': 2, '17': 3} 
+z=1109 e=40: EXCLUDED {'7': 15, '17': 4, '569': 2, '3': 54, '53': 2, '47': 2, '5': 15, '11': 11, '19': 6, '229': 3, '23': 2, '13': 5, '29': 2} 
+z=797 e=40: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=23 e=43: EXCLUDED {'3': 29, '5': 14, '7': 7, '29': 3, '37': 2, '11': 4, '19': 2, '31': 2} 
+z=1223 e=40: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=277 e=41: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=127 e=43: EXCLUDED {'3': 36, '5': 11, '11': 4, '13': 8, '19': 7, '7': 11, '47': 2} 
+z=313 e=41: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=617 e=41: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=619 e=41: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=79 e=43: EXCLUDED {'5': 13, '3': 43, '13': 6, '19': 3, '7': 8, '11': 4, '151': 2, '17': 5, '23': 2} 
+z=1213 e=41: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=139 e=43: EXCLUDED {'5': 21, '7': 12, '3': 46, '11': 3, '113': 2, '19': 2, '17': 2, '13': 2, '53': 4} 
+z=1231 e=41: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=61 e=43: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=823 e=43: EXCLUDED {'3': 40, '19': 5, '271': 2, '7': 7, '17': 4, '29': 2, '157': 2, '5': 24, '59': 2, '43': 2, '11': 6, '37': 3, '41': 2, '23': 2, '31': 4, '13': 4, '109': 2} 
+z=5 e=44: EXCLUDED {'7': 4, '3': 17, '17': 3} 
+z=3 e=46: EXCLUDED {'5': 8} 
+z=433 e=43: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=617 e=43: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=181 e=46: EXCLUDED {'3': 56, '5': 11, '59': 2, '11': 8, '443': 2, '13': 4, '7': 10, '37': 3, '29': 3, '97': 2, '23': 2, '41': 3, '17': 2} 
+z=631 e=43: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=13 e=47: EXCLUDED {'7': 9, '3': 29, '19': 3, '5': 8, '11': 4, '53': 2} 
+z=643 e=43: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=199 e=46: EXCLUDED {'3': 40, '17': 2, '41': 2, '5': 16, '13': 4, '19': 7, '11': 6, '7': 12, '89': 2, '71': 2, '29': 2, '191': 2, '31': 2} 
+z=127 e=47: EXCLUDED {'3': 37, '5': 24, '7': 7, '131': 2, '11': 9, '41': 2, '17': 3, '13': 3, '863': 2, '23': 5, '19': 2} 
+z=103 e=47: EXCLUDED {'13': 5, '7': 15, '3': 47, '29': 2, '5': 19, '107': 2, '11': 4, '23': 2, '37': 2, '349': 2} 
+z=743 e=43: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=23 e=47: EXCLUDED {'3': 34, '5': 7, '31': 4, '29': 6, '37': 2, '13': 3, '11': 6, '7': 3, '17': 3} 
+z=139 e=47: EXCLUDED {'5': 15, '7': 8, '3': 43, '13': 3, '47': 4, '17': 6, '103': 2, '19': 3, '23': 4, '11': 5, '29': 2, '43': 2} 
+z=157 e=47: EXCLUDED {'3': 37, '5': 21, '13': 10, '17': 4, '7': 13, '19': 5, '29': 2, '11': 3} 
+z=751 e=43: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=1039 e=43: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=643 e=47: EXCLUDED {'7': 16, '23': 4, '3': 40, '5': 19, '17': 4, '163': 2, '11': 14, '59': 3, '19': 3, '41': 2, '71': 2, '53': 4, '383': 2, '47': 2, '139': 2} 
+z=53 e=48: EXCLUDED {'5': 13, '3': 29, '7': 12, '109': 2, '47': 2, '17': 4, '11': 8, '13': 3, '19': 2} 
+z=271 e=46: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=601 e=47: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=607 e=47: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=631 e=47: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=1201 e=47: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=1213 e=47: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=1231 e=47: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=3 e=49: EXCLUDED {'5': 3, '23': 2, '11': 2, '7': 2} 
+z=3 e=52: EXCLUDED {'19': 4, '5': 5, '11': 2, '7': 2} 
+z=3 e=53: EXCLUDED {'7': 5, '5': 9} 
+z=19 e=53: EXCLUDED {'5': 11, '7': 9, '3': 27, '11': 3, '13': 4, '79': 2, '17': 3, '23': 2, '37': 2} 
+z=23 e=53: EXCLUDED {'3': 30, '5': 14, '11': 6, '37': 2, '7': 8, '17': 3, '19': 2, '13': 4, '31': 2, '139': 2, '29': 2} 
+z=37 e=53: EXCLUDED {'19': 5, '7': 4, '3': 29, '5': 15, '13': 4, '17': 3, '47': 2, '11': 7, '61': 3, '23': 2, '31': 2} 
+z=47 e=53: EXCLUDED {'3': 44, '5': 13, '7': 11, '257': 2, '43': 2, '11': 7, '17': 3} 
+z=73 e=48: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=167 e=48: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=397 e=48: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=503 e=48: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=743 e=48: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=751 e=48: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=1103 e=48: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=383 e=53: EXCLUDED {'3': 56, '7': 15, '19': 5, '79': 2, '5': 26, '43': 2, '11': 7, '31': 3, '47': 2, '97': 2, '59': 2, '13': 5, '29': 2, '83': 2, '193': 2} 
+z=313 e=53: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=571 e=53: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=643 e=53: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=761 e=53: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+z=1213 e=53: INCOMPLETE  Command '['gp', '-q', '-s', '1000000000']' timed out after 120.0 seconds
+Counter({'EXCLUDED': 45, 'INCOMPLETE': 41}) wrote reports/h2_resolve_37_54.json

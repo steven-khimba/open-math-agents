@@ -1,0 +1,22 @@
+Starting independent accounting
+66 possible endpoint trees, 1467501 forest visits, 82478 retained
+Forward and reverse state sets agree
+3300 chunks, 2479809063 visits
+Rebuilt native sample 4300 1911498
+Rebuilt native sample 8100 1938298
+Rebuilt native sample 10900 1322239
+Rebuilt native sample 19675 1478897
+Rebuilt native sample 22000 1171961
+Rebuilt native sample 25775 1886178
+Rebuilt native sample 30100 1914094
+Rebuilt native sample 39200 1463947
+Rebuilt native sample 40925 1344775
+Rebuilt native sample 46750 1949295
+Rebuilt native sample 53400 1812490
+Rebuilt native sample 56250 1098259
+Rebuilt native sample 60150 1936310
+Rebuilt native sample 66175 1997710
+Rebuilt native sample 70675 138799
+Rebuilt native sample 79575 970443
+Rebuilt native sample 80075 1298232
+Passed all-prefix digest, coverage, aggregate and sampled rebuilt-backend checks. Not a second exhaustive implementation.

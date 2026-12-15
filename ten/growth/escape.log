@@ -1,0 +1,5 @@
+'Escape.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.index' depends on axioms: [propext, Quot.sound]
+'Escape.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.repayment' depends on axioms: [propext]

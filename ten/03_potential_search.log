@@ -1,0 +1,32 @@
+EXPERIMENT 03: local-potential and conservation-law search
+  weighted conservation defect = w(2) = 62/7
+N=6 vertices=2 edges=2 margin=2 low_margin=2
+  odd cycles=none
+  low-multiplicity odd cycles=none
+  weighted conservation defect = w(2) = 79/7
+N=60 vertices=3 edges=4 margin=2 low_margin=2
+  odd cycles=none
+  low-multiplicity odd cycles=none
+  weighted conservation defect = w(2) = 62/7
+N=90 vertices=3 edges=5 margin=-0 low_margin=-0
+  odd cycles=[(3, 5)]
+  low-multiplicity odd cycles=[(3, 5)]
+  cycle certificate: 3^2->5[type=R,v2=1,m=1,bits=2,r8=3] ; 5^1->3[type=S,v2=1,m=1,bits=3,r8=5]
+  weighted conservation defect = w(2) = 21
+N=87360 vertices=5 edges=8 margin=2 low_margin=2
+  odd cycles=none
+  low-multiplicity odd cycles=none
+  weighted conservation defect = w(2) = 351/7
+N=146361946186458562560000 vertices=12 edges=25 margin=-0 low_margin=-0
+  odd cycles=[(5, 313, 157, 79)]
+  low-multiplicity odd cycles=[(5, 313, 157, 79)]
+  cycle certificate: 5^4->313[type=R,v2=1,m=1,bits=3,r8=5] ; 313^1->157[type=S,v2=1,m=1,bits=9,r8=1] ; 157^1->79[type=S,v2=1,m=1,bits=8,r8=5] ; 79^1->5[type=S,v2=4,m=1,bits=7,r8=7]
+synthetic one-repeated-source cycles
+  length= 2 minimum repeated recharge=2
+  length= 3 minimum repeated recharge=3
+  length= 4 minimum repeated recharge=4
+  length= 5 minimum repeated recharge=5
+  length= 8 minimum repeated recharge=8
+  length=13 minimum repeated recharge=13
+  length=21 minimum repeated recharge=21
+  length=34 minimum repeated recharge=34
