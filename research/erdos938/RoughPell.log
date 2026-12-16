@@ -1,0 +1,4 @@
+'E938.Rough.units' depends on axioms: [propext, Quot.sound]
+'E938.Rough.trace_step' depends on axioms: [propext, Quot.sound]
+'E938.Rough.differential' depends on axioms: [propext, Quot.sound]
+'E938.Rough.budget' depends on axioms: [propext, Classical.choice, Quot.sound]

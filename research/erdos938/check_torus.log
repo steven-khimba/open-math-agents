@@ -1,0 +1,2 @@
+Hermite coefficients checked
+{'single': 28, 'pure': 138, 'four': 123, 'quartics': 463, 'full_rank': 13}

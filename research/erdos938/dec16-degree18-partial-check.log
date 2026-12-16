@@ -1,0 +1,14 @@
+pair=1 d=4 rank=34/34 period=1 class=reflection-even
+pair=2 d=4 rank=34/34 period=1 class=reflection-even
+pair=3 d=4 rank=34/34 period=1 class=reflection-even
+pair=4 d=4 rank=34/34 period=1 class=reflection-even
+pair=5 d=6 rank=33/33 period=3 class=nonminimal(gcd>=3)
+pair=6 d=6 rank=33/33 period=3 class=nonminimal(gcd>=3)
+pair=7 d=8 rank=32/32 period=2 class=nonminimal(gcd>=2)
+pair=8 d=8 rank=32/32 period=2 class=nonminimal(gcd>=2)
+pair=9 d=18 rank=27/27 period=9 class=nonminimal(gcd>=9)
+pair=10 d=18 rank=27/27 period=9 class=nonminimal(gcd>=9)
+pair=11 d=24 rank=24/24 period=24 class=nonminimal(gcd>=12)
+classification: 4 even-degree reflections, 7 imprimitive pairs
+excluded odd-part degrees: 4,6,8,10,18,20,22,24
+unresolved odd-part degrees: 12,14,16

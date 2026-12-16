@@ -1,0 +1,6 @@
+X=100000 alpha=4/15 targets=42 clean=1 exact=0
+X=1000000 alpha=4/15 targets=227 clean=12 exact=0
+X=3000000 alpha=4/15 targets=507 clean=27 exact=0
+X=100000 alpha=3/10 targets=27 clean=1 exact=0
+X=1000000 alpha=3/10 targets=142 clean=8 exact=0
+X=3000000 alpha=3/10 targets=311 clean=16 exact=0

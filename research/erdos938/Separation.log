@@ -1,0 +1,2 @@
+'E938.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E938.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]

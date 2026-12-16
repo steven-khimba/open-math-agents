@@ -1,0 +1,13 @@
+49 1 upper 195 need [2, 3] candidates 4 by squares [0, 2, 0]
+182329 79 upper 116 need [2] candidates 9 by squares [0, 4, 0]
+28440882 7 upper 2321704 need [2, 103] candidates 14 by squares [0, 6, 0]
+35271680 41 upper 83930 need [5, 13] candidates 7 by squares [0, 1, 0]
+3487965481 3239 upper 1329 need [2, 5] candidates 7 by squares [0, 3, 0]
+65025555938 45937 upper 123 need [2] candidates 9 by squares [0, 2, 0]
+11541728825344 26819 upper 64186 need [29] candidates 13 by squares [0, 3, 0]
+66471849262729 7404713 upper 4 need [2] candidates 1 by squares [0, 1, 0]
+71039123397841 20641 upper 666954 need [2] candidates 1021 by squares [27, 334, 0]
+1298031843747681 10403681 upper 47 need [2] candidates 5 by squares [0, 2, 0]
+total 385 without squares 27
+least without squares (15344450649475200, 15344450653933656, 15344450658392112, 4458456, 0, 71039123397841, 20641, 216)
+largest (47070238993239211200, 47070239006915855236, 47070239020592499272, 13676644036, 1, 71039123397841, 20641, 662596)

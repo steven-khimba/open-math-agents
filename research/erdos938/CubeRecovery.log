@@ -1,0 +1,3 @@
+'E938.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E938.norm_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E938.norm_valuation' depends on axioms: [propext, Quot.sound]

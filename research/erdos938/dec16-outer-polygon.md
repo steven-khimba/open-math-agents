@@ -1,0 +1,21 @@
+# The first Newton edge and the outer weight
+
+Work on a fixed minimal algebraic cover of the \(D=23\) Pell conic under the homogeneous binary radical hypothesis in [covers.md](covers.md). Suppose the monic polynomial \(W=F^2D^3\) of degree \(4n\) has any nonunit root. Use the original factors over the ramified local field. Scaling the variable by a unit preserves the valuations, so the argument also applies when that scaling requires an extension.
+
+The first edge of the Newton polygon from its right endpoint has horizontal length equal to the aggregate weight of the roots of minimum valuation. The coefficients of degrees \(3n+1,\ldots,4n-1\) vanish. Consequently this outermost layer has weight at least \(n\). Conjugation and inversion pair it with the innermost layer of the same weight. Thus the outermost layer has weight at most \(2n\).
+
+The [weighted moment lemma](dec16-uniform-newton-layers.md) forces that weight to be a multiple of \(23\), and does so separately for every nonzero residue group after scaling the layer. In particular every cover degree \(24\le n\le34\) with nonunit roots has exactly 46 units of outer weight. The possible residue configurations are one group of weight 46 or two groups of weight 23.
+
+The individual negative valuations are also constrained. For the layer in the original local coordinate let \(a\) and \(b\) be the root counts in \(F,D\), with multiplicity. The products of the outer roots in the two factors lie in the ground field since automorphisms preserve valuations. If the common absolute valuation is \(r\), then \(ar\) and \(br\) are integers in the normalisation \(v(\sqrt{23})=1\). With \(2a+3b=46\), the denominator of \(r\) divides \(\gcd(a,b)\), hence divides 46. When \(b>0\), it is at most 2 because \(b\le15\) and \(23\nmid b\). For \(b=0\) the denominator divides \(23\).
+
+There is an extra restriction when \(r\) is half-integral and nonintegral. Choose the scaling factor to be an integer power of the ground uniformiser times its square root. This lies in a totally ramified quadratic extension. The nontrivial automorphism of that extension extends to inertia, so it fixes the residue field and negates the scaling factor. Since it permutes the original roots, it carries the scaled residue group at \(\beta\) to the group at \(-\beta\) and preserves both factor counts. No nonzero residue equals its negative in characteristic 23. Thus this case forces exactly two opposite groups of weight 23, with identical \(F\)- and \(D\)-root counts.
+
+These statements constrain the nonunit geometry. Whether such layers can lift remains open, as do the unit-root cases and the passage from fixed algebraic covers to arbitrary intervening powerful integers.
+
+## Ramified primes for a general Pell parameter
+
+The moment argument also gives a uniform integrality criterion for the other Pell parameters. Suppose \(K=\mathbb Q(\sqrt D)\), \(D\) is odd and squarefree, and a fixed cover of degree \(n\) gives the same gap polynomial with \(d\ge4\). At any odd \(p\mid D\) the prime of \(K\) above \(p\) is unique and the conjugation of \(K\) is an isometry at that place. The Laurent identity under conjugation exchanges roots with their reciprocals, possibly after multiplying by a unit. The multiplier is a unit there because the Pell parameter has norm 2, which is coprime to \(p\). Hence the two opposite valuation layers have the same weight.
+
+In this local field the argument of the weighted moment lemma applies in residue characteristic \(p\). If the outer layer has \(g\) distinct nonzero residues, then \(g\le n\). Equality would use all \(4n\) root weight in paired layers of \(F\)-roots, inconsistent with the degree condition on the odd part. Thus \(g<n\) and the first \(g\) weighted moments force each residue group's weight to be divisible by \(p\). The Newton polygon still gives total outer weight in \([n,2n]\).
+
+In particular, if some odd prime \(p\mid D\) exceeds \(2n\), the factors have unit roots at that place, without a separate \(D\)-specific outside-root analysis. When applying this to the actual Pell conic, the gap factorisation itself still uses the homogeneous binary radical hypothesis. The lemma does not assert that a unit-root reduction at an arbitrary prime \(p\) has the same residual pairs as a reduction at 23.

@@ -1,0 +1,21 @@
+d 4 ranks 34 34 period 1 reflection
+d 4 ranks 34 34 period 1 reflection
+d 4 ranks 34 34 period 1 reflection
+d 4 ranks 34 34 period 1 reflection
+d 6 ranks 33 33 period 3 imprimitive
+d 6 ranks 33 33 period 3 imprimitive
+d 8 ranks 32 32 period 2 imprimitive
+d 8 ranks 32 32 period 2 imprimitive
+d 18 ranks 27 27 period 9 imprimitive
+d 18 ranks 27 27 period 9 imprimitive
+d 24 ranks 24 24 period 24 imprimitive
+d 12 ranks 30 30 period 6 imprimitive
+d 12 ranks 30 30 period 6 imprimitive
+d 12 ranks 30 31 period 1 inconsistent
+d 12 ranks 30 31 period 1 inconsistent
+d 12 ranks 30 30 period 6 imprimitive
+d 12 ranks 30 30 period 6 imprimitive
+d 16 ranks 28 29 period 2 inconsistent
+d 16 ranks 28 29 period 2 inconsistent
+all degrees [(4, 4), (6, 2), (8, 2), (10, 0), (12, 6), (14, 0), (16, 2), (18, 2), (20, 0), (22, 0), (24, 1)]
+classification {'reflection': 4, 'imprimitive': 11, 'inconsistent': 4}

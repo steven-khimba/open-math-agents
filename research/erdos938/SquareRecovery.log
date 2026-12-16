@@ -1,0 +1,3 @@
+'E938.square_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E938.square_difference' depends on axioms: [propext, Quot.sound]
+'E938.square_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]

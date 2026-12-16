@@ -1,0 +1,19 @@
+two centres 1 1 213
+two centres 1 3 0
+two centres 1 5 0
+two centres 1 7 0
+two centres 3 3 0
+two centres 3 5 0
+two centres 3 7 0
+two centres 5 5 0
+two centres 5 7 0
+two centres 7 7 0
+one centre 4 [5, 18]
+one centre 6 [5, 18]
+one centre 8 [5, 18]
+one centre 10 []
+one centre 12 [5, 18]
+one centre 14 [5, 18]
+shift 5 degree 22 coefficients mod p^3 529 6877
+shift -5 degree 22 coefficients mod p^3 529 6877
+P23(5)^2-2 has valuation 3

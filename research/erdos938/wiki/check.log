@@ -1,0 +1,5 @@
+287980 interval tests through 120 passed
+31 recorded triples passed
+X 10000 thin targets 52 consecutive triples 16
+X 100000 thin targets 439 consecutive triples 26
+X 1000000 thin targets 3823 consecutive triples 310

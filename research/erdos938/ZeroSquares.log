@@ -1,0 +1,2 @@
+'E938.Zero.example_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E938.Zero.consecutive_no_squares' depends on axioms: [propext, Classical.choice, Quot.sound]

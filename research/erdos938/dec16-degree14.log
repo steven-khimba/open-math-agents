@@ -1,0 +1,17 @@
+d= 4 residual_pairs=4
+d= 6 residual_pairs=0
+d= 8 residual_pairs=1
+d=10 residual_pairs=0
+d=12 residual_pairs=0
+d=14 residual_pairs=2
+d=16 residual_pairs=0
+d=18 residual_pairs=0
+pair=1 d=4 rank=26/26 aug=26 period=1 class=reflection
+pair=2 d=4 rank=26/26 aug=26 period=1 class=reflection
+pair=3 d=4 rank=26/26 aug=26 period=1 class=reflection
+pair=4 d=4 rank=26/26 aug=26 period=1 class=reflection
+pair=5 d=8 rank=24/24 aug=24 period=8 class=nonminimal(gcd>=4)
+pair=6 d=14 rank=21/21 aug=21 period=7 class=nonminimal(gcd>=7)
+pair=7 d=14 rank=21/21 aug=21 period=7 class=nonminimal(gcd>=7)
+classification: 4 reflection pairs, 3 nonminimal pairs
+conditional conclusion: no minimal fixed algebraic branch of degree 14

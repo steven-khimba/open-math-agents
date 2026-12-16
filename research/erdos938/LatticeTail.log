@@ -1,0 +1,4 @@
+'E938.Lattice.dual_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E938.Lattice.norm_identity' depends on axioms: [propext, Quot.sound]
+'E938.Lattice.coefficient' depends on axioms: [propext]
+'E938.Lattice.cube_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]

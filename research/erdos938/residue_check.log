@@ -1,0 +1,9 @@
+Both searches give the same 52 coefficient pairs
+inconsistent lifting ranks 9 8 14 15
+inconsistent lifting ranks 9 8 14 15
+50 consistent linear systems. Odd n with d>4 requires n=9 and both factors in X^3.
+degree 3 derivative ideal is the unit ideal, centred shifts {1: 1}
+degree 5 derivative ideal is the unit ideal, centred shifts {}
+degree 7 derivative ideal is the unit ideal, centred shifts {1: 1}
+degree 9 derivative ideal is the unit ideal, centred shifts {}
+degree 11 derivative ideal is the unit ideal, centred shifts {1: 1}

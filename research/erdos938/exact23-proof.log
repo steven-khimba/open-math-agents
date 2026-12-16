@@ -1,0 +1,3 @@
+'E938.Exact.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E938.Exact.constants' does not depend on any axioms
+'E938.Exact.clean_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]

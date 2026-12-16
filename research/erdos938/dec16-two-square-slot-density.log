@@ -1,0 +1,6 @@
+independent small check: PASS through x=400
+finite range: x=3..1000000
+exact (a,b) rows: 1158391
+clean slots: 50722/999998 = 0.050722101444
+Euler product terms through 1000000: 607925
+density certified interval: [0.049149736688, 0.049347125190]

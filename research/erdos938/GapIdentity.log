@@ -1,0 +1,5 @@
+'E938.conic_norm' depends on axioms: [propext, Quot.sound]
+'E938.gap_identity' depends on axioms: [propext, Quot.sound]
+'E938.fibre_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E938.gap_degree' depends on axioms: [propext, Quot.sound]
+'E938.gap_margin' depends on axioms: [propext, Classical.choice, Quot.sound]

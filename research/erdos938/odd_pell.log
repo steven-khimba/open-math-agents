@@ -1,0 +1,24 @@
+repeat 7 3 3 45
+repeat 23 5 3 235
+repeat 47 7 3 665
+repeat 7 3 5 717
+repeat 79 9 3 1431
+repeat 119 11 3 2629
+repeat 167 13 3 4355
+repeat 223 15 3 6705
+repeat 287 17 3 9775
+repeat 23 5 5 11275
+repeat 7 3 7 11427
+repeat 359 19 3 13661
+repeat 439 21 3 18459
+repeat 527 23 3 24265
+repeat 623 25 3 31175
+repeat 727 27 3 39285
+repeat 839 29 3 48691
+repeat 959 31 3 59489
+repeat 47 7 5 63833
+repeat 1087 33 3 71775
+repeat 1223 35 3 85645
+odd inputs 49999 primitive seeds 49978
+squarefree seeds avoiding indices divisible by 3, 5 or 7 35079
+norm and index tests 5000

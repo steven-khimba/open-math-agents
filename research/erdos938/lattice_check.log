@@ -1,0 +1,5 @@
+X=3125 H=5 targets=6 clean=0 exact=0
+X=32768 H=8 targets=36 clean=0 exact=0
+X=100000 H=10 targets=89 clean=3 exact=0
+X=248832 H=12 targets=189 clean=10 exact=0
+X=1048576 H=16 targets=594 clean=27 exact=0

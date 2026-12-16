@@ -1,0 +1,8 @@
+'E938.Exact.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E938.Exact.constants' does not depend on any axioms
+'E938.Exact.clean_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+rows 35293708 to 47058279: true
+rows 23529139 to 35293707: true
+rows 11764570 to 23529138: true
+rows 1 to 11764569: true
+PASS: 47058279 pairs of exact row tests

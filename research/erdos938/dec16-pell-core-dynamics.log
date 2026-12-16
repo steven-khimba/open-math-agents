@@ -1,0 +1,3 @@
+t=3 D=7 T=7 C_digits=9 rows=8: recurrence and own-core checks PASS
+t=5 D=23 T=23 C_digits=39 rows=8: recurrence and own-core checks PASS
+t=7 D=47 T=47 C_digits=94 rows=8: recurrence and own-core checks PASS
