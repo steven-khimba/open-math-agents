@@ -1,6 +1,6 @@
 # Exact finite searches for more two-square candidates
 
-The [continued-fraction scan](dec16-scan-squarefree-cores.py) exhausts squarefree endpoint cores \(D\le10^7\) and Pell coordinates \(x\le10^{80}\). Of 342,909 cores surviving the necessary modular conditions, 14 yield a solution of \(x^2-D^3 a^2=2\). The only four cores occurring are \(7,23,31,47\). The interval screen produces an explicit intruder for 13 candidates. The remaining candidate is the [already verified first \(D=23\) progression](exact23.md). See the [complete scan output](dec16-squarefree-core-scan.log).
+The [continued-fraction scan](dec16-scan-squarefree-cores.py) exhausts squarefree endpoint cores \(D\le10^8\) and Pell coordinates \(x\le10^{80}\). Of 3,214,918 cores surviving the necessary modular conditions, the same 14 solutions as at \(D\le10^7\) occur, and the only four cores occurring are \(7,23,31,47\). The interval screen produces an explicit intruder for 13 candidates. The remaining candidate is the [already verified first \(D=23\) progression](exact23.md). See the [complete scan output through \(10^8\)](dec16-squarefree-core-scan-1e8.log) and the [earlier output through \(10^7\)](dec16-squarefree-core-scan.log). The [parallel driver](dec16-scan-squarefree-cores-parallel.py) reproduces the smaller scan exactly.
 
 ## Why the first search is exhaustive
 
