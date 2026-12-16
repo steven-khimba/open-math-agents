@@ -15,7 +15,7 @@ The problem asks whether there are only finitely many three-term arithmetic prog
 - [The primitive-seed census](dec16-primitive-seed-census.md) combines the indexed scan with Reinhart's reported unit-divisibility census to find just one consecutive two-square progression through Pell coordinate \(3\cdot10^{21}\). The wide census is an external computational input. Reinhart's 940,015-digit primitive seed itself fails by an explicit core-557 intruder, checked by two methods.
 - [The growing-window bound](dec16-moving-cube-class-window.md) limits one cube class to at most 15 hit indices in a proportional window of the 23 orbit. [The gcd bounds](dec16-moving-intruder-gcd.md) additionally constrain repeats of large squarefree cores. Neither bounds the number of distinct moving cores an obstruction can use.
 - [The conditional algebraic degree work](dec16-degree20.md) excludes minimal degree 20 and [minimal degree 22](dec16-degree22.md) under the homogeneous binary radical hypothesis. Excluding fixed algebraic components still leaves witnesses outside those components.
-- The separate PARI/GP endpoint search is now recorded through odd square coefficient 6000, with no further solution. A resumed run continues from 6001 using the script's `first` option.
+- The separate PARI/GP endpoint search is now recorded through odd square coefficient 10000, with no further solution. A resumed run can start at 10001 using the script's `first` option.
 
 ## What would resolve the problem
 
