@@ -12,7 +12,7 @@ Credit: @steven-khimba.
 namespace OMA.R_Erdos1052_erdos_1052_R1_H2_R3_H2_R1_H3_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1
 
 def H1 : Prop :=
-  ∃ A : ℕ, ∀ n : ℕ,   ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → 0 < padicValNat 2 n →
+  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → 0 < padicValNat 2 n →
     2 ^ padicValNat 2 n + 1 ∣ n / 2 ^ padicValNat 2 n →
     (∃ p : ℕ, p.Prime ∧ p ≠ 2 ∧ 2 ≤ n.factorization p) →
     2 < (n / (2 ^ padicValNat 2 n * (2 ^ padicValNat 2 n + 1))).primeFactors.card →
@@ -24,7 +24,7 @@ def H1 : Prop :=
     padicValNat 2 n ≤ A
 
 def H2 : Prop :=
-  ∃ A : ℕ, ∀ n : ℕ,   ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → 0 < padicValNat 2 n →
+  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → 0 < padicValNat 2 n →
     2 ^ padicValNat 2 n + 1 ∣ n / 2 ^ padicValNat 2 n →
     (∃ p : ℕ, p.Prime ∧ p ≠ 2 ∧ 2 ≤ n.factorization p) →
     2 < (n / (2 ^ padicValNat 2 n * (2 ^ padicValNat 2 n + 1))).primeFactors.card →
