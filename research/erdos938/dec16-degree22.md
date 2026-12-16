@@ -1,6 +1,6 @@
 # Minimal degree 22 is excluded on the \(D=23\) Pell conic
 
-Assume the homogeneous binary radical hypothesis in [covers.md](covers.md). This calculation concerns fixed algebraic components of intervening powerful integers. The [unit-root theorem](outside.md) applies at \(n=22\). Hence the reduction is an exhaustive reciprocity and coefficient-gap search over \(\mathbf F_{23}\) for each even odd-part degree \(4\le d\le28\), since \(3d\le4n\).
+Assume the homogeneous binary radical hypothesis in [covers.md](covers.md). This calculation concerns fixed algebraic components of intervening powerful integers. The [unit-root theorem](outside.md) applies at \(n=22\). Since it is stated for \(2n<46\), degree 22 is the largest even degree it covers. Hence the reduction is an exhaustive reciprocity and coefficient-gap search over \(\mathbf F_{23}\) for each even odd-part degree \(4\le d\le28\), since \(3d\le4n\).
 
 The complete residual counts are
 
@@ -18,7 +18,7 @@ The exact data are in the `dec16-degree22-d*.log` slices, for example [`d=8`](de
 - Seven \((d=8)\) pairs have full lift rank (40/40) and residual support periods \(2,4\) or \(8\).
 - Two \((d=22)\) pairs have full lift rank (33/33) and residual support period \(11\).
 
-In every case \(g=\gcd(22,\gcd(44,\text{period}))>1\). Root-of-unity substitution and lifting uniqueness force the exact support to have a nontrivial common divisor, contradicting minimal parametrisation. Thus all nine pairs are imprimitive.
+In every case \(\gcd(22,\text{period})>1\). Root-of-unity substitution and lifting uniqueness force the exact support to have a nontrivial common divisor, contradicting minimal parametrisation. Thus all nine pairs are imprimitive.
 
 The quartic odd part \(d=4\) has no residual candidate at all. This is consistent with the [degree-20 and 22 quartic sweep](dec16-even-quartic-sweep.md), where no degree-22 candidate was found, so no ramified lift check is needed.
 
