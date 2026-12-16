@@ -1,0 +1,25 @@
+d=4 enumerated=0 classification={}
+d=6 enumerated=0 classification={}
+d=8 rank=40/40 augmented=40 period=8 imprimitive
+d=8 rank=40/40 augmented=40 period=2 imprimitive
+d=8 rank=40/40 augmented=40 period=2 imprimitive
+d=8 rank=40/40 augmented=40 period=4 imprimitive
+d=8 rank=40/40 augmented=40 period=4 imprimitive
+d=8 rank=40/40 augmented=40 period=4 imprimitive
+d=8 rank=40/40 augmented=40 period=4 imprimitive
+d=8 enumerated=7 classification={'imprimitive': 7}
+d=10 enumerated=0 classification={}
+d=12 enumerated=0 classification={}
+d=14 enumerated=0 classification={}
+d=16 enumerated=0 classification={}
+d=18 enumerated=0 classification={}
+d=20 enumerated=0 classification={}
+d=22 rank=33/33 augmented=33 period=11 imprimitive
+d=22 rank=33/33 augmented=33 period=11 imprimitive
+d=22 enumerated=2 classification={'imprimitive': 2}
+d=24 enumerated=0 classification={}
+d=26 enumerated=0 classification={}
+d=28 enumerated=0 classification={}
+d=4 handled by dec16-quartic-ramified.py
+residual enumeration pending []
+unresolved pairs 0

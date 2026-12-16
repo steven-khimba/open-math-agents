@@ -120,6 +120,13 @@ The [unit-root proof](outside.md) includes the degree-12 case. Two
 separate searches agree on [52 reductions](residue_check.log).
 Higher degrees and witnesses varying outside any fixed list remain open.
 
+[Composite odd-part degrees through 22](dec16-degree22.md).
+Under the same hypothesis the residual search over \(\mathbf F_{23}\) is now
+exhausted for minimal degrees 16, 18, 20 and 22 on the \(D=23\) conic.
+At degree 22 all nine residual pairs are imprimitive and the quartic part has
+no candidate. The checker `dec16-degree22-check.py` audits the retained data.
+The unbounded degree question remains open.
+
 [Prime-degree branches](prime-covers.md). For every minimal prime
 degree p≥17 other than 23, a surviving algebraic branch must have
 exactly four odd roots and cube-factor exponent 2/p. This uses the
