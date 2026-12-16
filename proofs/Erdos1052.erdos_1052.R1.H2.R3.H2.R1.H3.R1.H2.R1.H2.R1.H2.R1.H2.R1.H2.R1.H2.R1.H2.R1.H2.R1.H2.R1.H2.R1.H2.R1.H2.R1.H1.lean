@@ -2364,5 +2364,5 @@ end OMA.Helpers
 
 theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R3_H2_R1_H3_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.H1 := by
   refine ⟨0, fun n hn ha hd hrep hcard hge hcond hn3 heven h50 hprop hprop6 hp h10 hle => ?_⟩
-  have h11 := OMA.Helpers.upz1052_card_ge_11_of_not_three_dvd n hn h10 hn3
+  have h11 := OMA.Helpers.upz1052_card_ge_11_of_not_three_dvd hn h10 hn3
   omega

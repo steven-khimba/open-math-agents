@@ -2393,5 +2393,5 @@ end OMA.Helpers
 theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R3_H2_R1_H3_R1_H2_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R1_H2_R1_H1_R1_H2_R1_H2_R1.H1 := by
   refine ⟨0, fun n hn ha hd hrep hcard hge hcond h3 h6 h7 hp h10 hle => ?_⟩
   obtain ⟨k, hk⟩ := hp
-  have h8 := OMA.Helpers.upz1052_eight_le_v2 n hn h10
+  have h8 := OMA.Helpers.upz1052_eight_le_v2 hn h10
   omega
