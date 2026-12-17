@@ -1,0 +1,20 @@
+Checked odd square coefficients up to 10999
+Checked odd square coefficients up to 11999
+Checked odd square coefficients up to 12999
+Checked odd square coefficients up to 13999
+Checked odd square coefficients up to 14999
+Checked odd square coefficients up to 15999
+Checked odd square coefficients up to 16999
+  ***   at top-level: ...;limit=20000;first=10001;read("dec16-small-squ
+  ***                                             ^---------------------
+  ***   in function read: run_scan(first,limit)
+  ***                     ^---------------------
+  ***   in function run_scan: ...e coefficient ",a));hits=solve_coefficient(a);
+  ***                                                     ^---------------------
+  ***   in function solve_coefficient: ...*t^2+6*Q*t+2*P;solutions=
+  ***   thue(thueinit(form,ce
+  ***   ^---------------------
+  *** thue: the PARI stack overflows !
+  current stack size: 1024000000 (976.562 Mbytes)
+  [hint] set 'parisizemax' to a nonzero value in your GPRC
+
