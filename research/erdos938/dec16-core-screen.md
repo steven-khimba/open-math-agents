@@ -23,7 +23,11 @@ The \(b=1\) representation of the middle square is excluded by starting at \(b=4
 
 ## Current coverage
 
-The seven shard logs `dec16-core-screen-row9-shard*.log` exhaust \(4\le b\le10^{11}\) for the interval with \(m=-26070825378230067\). The corresponding run for the \(m=-2088409215474645372\) interval is queued. A completed run will be summarised here with its exact bound.
+The seven shard logs `dec16-core-screen-row9-shard*.log` exhaust \(4\le b\le10^{11}\) for the interval with \(m=-26070825378230067\), with no hit. Hence every powerful number inside that interval other than the three known terms has \(b>10^{11}\) and
+\[
+a<\frac{\sqrt R}{10^{16.5}}<1.37\cdot10^{15}.
+\]
+The corresponding run for the \(m=-2088409215474645372\) interval is in progress. A completed run will be summarised here with its exact bound.
 
 ## A conditional bound on the cube factor
 
