@@ -23,11 +23,15 @@ int main(int argc, char** argv) {
     mpz_class b2 = b * b;
     mpz_class b3 = b2 * b;
     const mpz_class upper = right - 1;
+    mpz_class root;
+    mpz_sqrt(root.get_mpz_t(), left.get_mpz_t());
+    const mpz_class middle = (root + 1) * (root + 1);
     for (uint64_t i = start; i <= stop; ++i) {
         mpz_class q = upper / b3;
         mpz_class a;
         mpz_sqrt(a.get_mpz_t(), q.get_mpz_t());
-        if (a * a * b3 > left) {
+        mpz_class value = a * a * b3;
+        if (value > left && value != middle) {
             gmp_printf("hit b=%" PRIu64 " a=%Zd\n", i, a.get_mpz_t());
             std::fflush(stdout);
         }
