@@ -1,0 +1,5 @@
+# positive control: known core-42 intruder of the m=-21131647899906 row
+hit b=42 a=1249984968557688070888984
+# verified row m=-51583555, b in [4,10000]
+# unresolved row m=-26070825378230067, b in [4,10000]
+# unresolved row m=-2088409215474645372, b in [4,10000]
