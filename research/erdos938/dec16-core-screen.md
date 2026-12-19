@@ -32,7 +32,7 @@ The seven shard logs `dec16-core-screen-row10-shard*.log` likewise exhaust \(4\l
 
 ## Small square-factor screen
 
-[`dec16-a-screen.cpp`](dec16-a-screen.cpp) is the complementary screen over the square factor: for each \(a\le A\) it computes \(b=\lfloor((R-1)/a^2)^{1/3}\rfloor\) and tests \(a^2b^3>L\). On the control interval \((107,109)\) it returns \(a=2,\ b=3\), recovering \(108=2^2\cdot3^3\). Neither unresolved interval has a hit for \(a\le10^7\), in agreement with [the independent GP scan](parallel-dec19/dec19-one-square-candidates.md). Four shards run \(a\le10^{10}\) for the two intervals.
+[`dec16-a-screen.cpp`](dec16-a-screen.cpp) is the complementary screen over the square factor: for each \(a\le A\) it computes \(b=\lfloor((R-1)/a^2)^{1/3}\rfloor\) and tests \(a^2b^3>L\). On the control interval \((107,109)\) it returns \(a=2,\ b=3\), recovering \(108=2^2\cdot3^3\). Neither unresolved interval has a hit for \(a\le10^7\), in agreement with [the independent GP scan](parallel-dec19/dec19-one-square-candidates.md). Four shards `dec16-a-screen-row{9,10}-1-to-1e10-shard*.log` exhaust \(a\le10^{10}\) for both intervals, with no hit. Hence any remaining powerful number in either interval has \(a>10^{10}\).
 
 ## Two-sided coverage
 
