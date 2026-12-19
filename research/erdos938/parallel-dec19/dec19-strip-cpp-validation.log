@@ -4,3 +4,14 @@ row9 [300000000001,300001000000] H=2500 blocks=400 lanes=21698 checks=34763 hits
 brute_hits=[] seconds=3.088 MATCH
 # C++ port:
 blocks=400 lanes=21698 checks=34763 hits=0
+
+# H tuning, row9, 1e9-wide slices (real seconds, no hits)
+# b~3e11  H=10000: blocks=100000 lanes=331498381 checks=544182279 real 329.34  (bad: H too large)
+# b~4e12  H=10000: blocks=100000 lanes=155707    checks=282958    real 0.75
+# b~1e12  H=10000: blocks=100000 lanes=5061155   checks=8357205   real 5.62
+# b~1e13  H=40000: blocks=25000  lanes=52859     checks=92603     real 0.15
+# b~1e14  H=100000: blocks=10000 lanes=7195      checks=12790     real 0.05
+# On a 1e8 slice at 4e12: H=1000 0.50s, H=2500 0.18s, H=10000 0.05s,
+# H=40000 0.05s, H=160000 0.68s.
+# Conclusion: H must grow slowly with b. A full certificate run for the first
+# interval would need banded H and roughly 10 hours on 8 cores; not launched.

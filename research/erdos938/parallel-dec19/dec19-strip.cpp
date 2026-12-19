@@ -131,17 +131,21 @@ int main(int argc, char** argv) {
         mpz_cdiv_q(z_min.get_mpz_t(), lo.get_mpz_t(), T.get_mpz_t());
         mpz_fdiv_q(z_max.get_mpz_t(), hi.get_mpz_t(), T.get_mpz_t());
         const uint64_t q_small = q.get_ui();
-        const uint64_t positive_p = mod_positive(to_int128(-p), q_small);
-        const uint64_t inv = inverse_mod(positive_p, q_small);
-        if (inv == 0) {
-            std::fprintf(stderr, "no inverse\n");
-            return 1;
+        uint64_t inv = 0;
+        if (q_small > 1) {
+            const uint64_t positive_p = mod_positive(to_int128(-p), q_small);
+            inv = inverse_mod(positive_p, q_small);
+            if (inv == 0) {
+                std::fprintf(stderr, "no inverse\n");
+                return 1;
+            }
         }
         const __int128 p_small = to_int128(p);
         for (mpz_class z = z_min; z <= z_max; ++z) {
             ++lanes;
             const __int128 z_small = to_int128(z);
-            const uint64_t first = (uint64_t)(((__int128)mod_positive(z_small, q_small) * inv) % q_small);
+            const uint64_t first = q_small == 1 ? 0 :
+                (uint64_t)(((__int128)mod_positive(z_small, q_small) * inv) % q_small);
             for (uint64_t i = first; i <= h; i += q_small) {
                 ++checks;
                 const __int128 numerator = z_small + p_small * (__int128)i;
