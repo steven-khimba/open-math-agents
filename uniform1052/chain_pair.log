@@ -1,0 +1,2 @@
+True Counter({'prefix H': 3817, 'prefix': 370}) 162 1907
+True Counter({'max H': 19422551253634879163357, 'gap states': 247648, 'prefix H': 3817, 'prefix': 370, 'search': 188, 'core checks': 5})

@@ -1,0 +1,2 @@
+'Uniform1052.leaf_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform1052.propagate' depends on axioms: [propext, Quot.sound]

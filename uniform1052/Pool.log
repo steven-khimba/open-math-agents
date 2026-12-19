@@ -1,0 +1,2 @@
+'Uniform1052.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform1052.excess' depends on axioms: [propext, Classical.choice, Quot.sound]

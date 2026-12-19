@@ -1,0 +1,26 @@
+True Counter({'prefix H': 1803, 'prefix': 158}) 131 887
+0 7 Counter({'prefix H': 1803, 'prefix': 158})
+match True 7 4 (1201,) 1 0
+match True 7 3 (43,) 0 0
+match True 11 4 (7321,) 1 0
+complete True Counter({'max H': 18855121, 'states': 7882, 'prefix H': 1803, 'prefix': 158, 'matches': 3})
+False Counter({'prefix H': 1329118461479, 'prefix': 1233}) 5386 661480615909
+0 3 Counter({'prefix H': 1329118461479, 'prefix': 1233})
+match False 3 4 (41,) 1 0
+match False 3 3 (7,) 0 0
+match False 5 4 (313,) 1 0
+match False 7 4 (1201,) 1 0
+match False 7 3 (43,) 0 0
+match False 11 4 (7321,) 1 0
+match False 13 3 (7, 157) 0 0
+500 13931 Counter({'prefix H': 1329118461479, 'max H': 1527036338, 'states': 79950, 'prefix': 1233, 'matches': 7})
+1000 1646737 Counter({'prefix H': 1329118461479, 'max H': 157558500718, 'states': 297385, 'prefix': 1233, 'matches': 7})
+1500 13316671 Counter({'prefix H': 1329118461479, 'max H': 834207899644, 'states': 639151, 'prefix': 1233, 'matches': 7})
+2000 44741117 Counter({'max H': 11575764779618, 'prefix H': 1329118461479, 'states': 1101658, 'prefix': 1233, 'matches': 7})
+2500 134217367 Counter({'max H': 51745034914330, 'prefix H': 1329118461479, 'states': 1581201, 'prefix': 1233, 'matches': 7})
+3000 338221469 Counter({'max H': 51745034914330, 'prefix H': 1329118461479, 'states': 2094392, 'prefix': 1233, 'matches': 7})
+3500 892349921 Counter({'max H': 51745034914330, 'prefix H': 1329118461479, 'states': 2767830, 'prefix': 1233, 'matches': 7})
+4000 2272700669 Counter({'max H': 95985089297341, 'prefix H': 1329118461479, 'states': 3449852, 'prefix': 1233, 'matches': 7})
+4500 6891248789 Counter({'max H': 95985089297341, 'prefix H': 1329118461479, 'states': 4156887, 'prefix': 1233, 'matches': 7})
+5000 90660788641 Counter({'max H': 4674385219382388, 'prefix H': 1329118461479, 'states': 5053055, 'prefix': 1233, 'matches': 7})
+complete False Counter({'max H': 4674385219382388, 'prefix H': 1329118461479, 'states': 5812888, 'prefix': 1233, 'matches': 7})

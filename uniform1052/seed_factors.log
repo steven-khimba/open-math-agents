@@ -1,0 +1,12 @@
+5 range
+6 ('gap', 67280421310721, Counter({'max H': 874207867694, 'gap states': 1757}))
+7 ('gap', 59649589127497217, Counter({'max H': 8465540354, 'gap states': 1508}))
+8 ('gap', 1238926361552897, Counter({'max H': 359, 'gap states': 5}))
+9 ('gap', 2424833, Counter({'max H': 3975, 'gap states': 9}))
+10 ('gap', 45592577, Counter({'max H': 2409, 'gap states': 26}))
+11 multiple
+12 multiple
+13 multiple
+15 ('gap', 2327042503868417, Counter({'max H': 108052, 'gap states': 11}))
+16 ('mod3', 3653777)
+18 ('gap', 13631489, Counter({'max H': 40036895636309, 'gap states': 4162}))

@@ -1,0 +1,1 @@
+'Uniform1052.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]

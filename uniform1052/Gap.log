@@ -1,0 +1,3 @@
+'Uniform1052.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform1052.growth_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform1052.clearance' depends on axioms: [propext, Classical.choice, Quot.sound]

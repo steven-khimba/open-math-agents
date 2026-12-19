@@ -1,0 +1,2 @@
+'Uniform1052.packet' depends on axioms: [propext, Quot.sound]
+'Uniform1052.uncross' depends on axioms: [propext, Quot.sound]

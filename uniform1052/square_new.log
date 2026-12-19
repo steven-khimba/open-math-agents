@@ -1,0 +1,4 @@
+pair True max exponent 2 candidates 89 max q 631
+Counter({'max prefix H': 1273, 'max H': 1073, 'gap states': 134, 'prefix': 108, 'core 2': 2})
+pair False max exponent 2 candidates 3252 max q 423254132141
+Counter({'max H': 275511493115651, 'max prefix H': 979350445300, 'gap states': 60683, 'prefix': 882, 'core 2': 6})

@@ -1,0 +1,3 @@
+'Uniform1052.two_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform1052.add_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform1052.derivative_gap' depends on axioms: [propext, Quot.sound]

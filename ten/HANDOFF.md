@@ -1,5 +1,7 @@
 # Erdős 1052 research handoff · 15 December 2026
 
+**[19 December update on determinant bounds and open cases](../uniform1052/HANDOFF.md)** — includes the corrected singleton search and remaining determinant-three tasks.
+
 **Open, partial research.** The [remaining Lean obligation](frontier-new/upstream.lean.txt) is a uniform bound on the binary exponent a for the remaining unitary perfect numbers. This branch is for collaboration. It contains working notes and earlier experiments at different stages of review. No completed proof or upstream acceptance is claimed.
 
 Start with the [continuation summary](frontier-new/SUMMARY.md) and [timeline](frontier-new/PLAN.md). The [ten experiments](README.md) preceded the latest work.

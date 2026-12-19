@@ -1,0 +1,2 @@
+'Uniform1052.sum_le_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform1052.component_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

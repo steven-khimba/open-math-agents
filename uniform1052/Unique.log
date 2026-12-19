@@ -1,0 +1,4 @@
+'Uniform1052.row_format' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform1052.strict_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform1052.compare_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uniform1052.unique_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

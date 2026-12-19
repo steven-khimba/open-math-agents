@@ -1,0 +1,8 @@
+excluded 5 2 (13,) 0
+excluded 11 2 (61,) 0
+excluded 139 2 (9661,) 0
+excluded 181 2 (16381,) 0
+excluded 199 2 (19801,) 0
+excluded 271 2 (36721,) 0
+pair False Counter({'core H': 1240115049715254, 'max H': 275511493115651, 'max prefix H': 1259164858243, 'states': 2008058, 'gap states': 60683, 'bases': 4230, 'prefix': 1169, 'matches': 6})
+pair True Counter({'max H': 19422551253634879163357, 'gap states': 557381, 'max prefix H': 1697, 'prefix': 147, 'searches': 134, 'bases': 114, 'overshoot': 94})

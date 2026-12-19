@@ -1,0 +1,4 @@
+pair True 2-part 1 bases 14 max 751
+pair True 2-part 2 bases 2 max 181
+pair False 2-part 1 bases 33 max 2147483647
+pair False 2-part 2 bases 7 max 271
