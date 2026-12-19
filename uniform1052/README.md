@@ -106,3 +106,5 @@ Finally log(1/η)=O((k+1)²). The three exponentiations defining Z, then the sin
 [Singleton at determinant three](Cube.md) leaves only Wall’s number on the paper argument with [core enumeration](cube.log), [paired cases](cube_pair.log) and [prior certificate replays](cube_replay.log).
 
 [Prime transfer restriction](PrimeTransfer.md) extends the one-entry argument beyond bounded determinant. Apart from 90, a prime binary transfer q must exceed both 16p and p² for the least repeated base p. For determinant-three chains and forks without the pair this forces all repeated exponents to be powers of two. The argument imports earlier prime-transfer results.
+
+[Two entries at determinant three](TwoEntries.md) uses the weighted abundance X²Y to eliminate the larger base from the first search. The [small and paired](two_short_all.log) and [large](two_long_all.log) checks leave no simultaneous completion, allowing every exponent. The single-entry chains and forks remain open.
