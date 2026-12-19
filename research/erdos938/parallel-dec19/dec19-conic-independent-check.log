@@ -1,0 +1,23 @@
+# Independent two-sided check of one certified conic row (parallel agent's 2,11 row)
+
+X = 10527224501106925502
+d = 578831410219185596
+X^2 = 110822455696705956529883682066977952004
+L = X^2 - d = 110822455696705956529304850656758766408
+R = X^2 + d = 110822455696705956530462513477197137600
+K = floor((R-1)^(1/5)) = 40637366
+
+Since K^5 >= R-1, every powerful n = a^2 b^3 <= R has a <= K or b <= K.
+The interval contains the middle square X^2 and no other square, because
+(X-1)^2 < L < X^2 < R < (X+1)^2.
+
+Core-side screen (dec16-core-screen-check), b = 2..K: no hit.
+Square-side screen (dec16-a-screen), a = 1..K: no hit.
+
+Hence the only powerful integer in (L,R) is the middle square X^2, so this
+row is consecutive. Both screens are separate implementations from the
+certifier in parallel-dec19/dec19-conics-cert.cpp.
+
+Commands:
+  e938-core-screen-check $L $R 2 $K
+  e938-a-screen $L $R 1 $K
