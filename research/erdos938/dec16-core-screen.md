@@ -58,3 +58,5 @@ and raising to \(2/(1+\varepsilon)\) yields
 \(b\le K''_\varepsilon d^{2+2\varepsilon/(1+\varepsilon)}X^{4\varepsilon/(1+\varepsilon)}\).
 
 This is a conditional upper bound only. It does not exhibit a branch, and for the unresolved intervals \(d\) is a constant fraction of \(X\), so the bound is far above the computed range.
+
+One consequence: if \(d<x^{1/5}\), then \(d^2<x^{2/5}\), and scanning only \(b\le K_\varepsilon d^{2+\varepsilon}X^\varepsilon\) certifies the whole interval at cost about \(d^2\). For larger \(d\) the balanced scan at \(x^{2/5}\) remains the best available. Both unresolved intervals have \(d\) a constant fraction of \(X\), so neither benefits.
