@@ -32,3 +32,5 @@ Keep the distinction between an exact finite verification, an unconditional lemm
 See the [live local progress note](dec19-progress.md) for prime multipliers, geometric screening and alternative endpoint pairs. These runs are separate from the PARI and cube screens.
 
 [Completed experiments and replay files](parallel-dec19/dec19-results.md) include seven locally unmatched consecutive triples, separate high-core slices and the follow-up prime comparison. These slices do not change contiguous checkpoints.
+
+Two later additions in `parallel-dec19/`: [an independent two-sided recheck](parallel-dec19/dec19-conics-independent.log) of all 14 certified conic rows with separate core-side and square-side implementations, and [a C++ port](parallel-dec19/dec19-strip.cpp) of the exact tangent-strip screen, validated against the Python runner with the recorded \(H\)-tuning caveats.
