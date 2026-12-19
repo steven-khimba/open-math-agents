@@ -29,6 +29,10 @@ a<\frac{\sqrt R}{(2\cdot10^{11})^{3/2}}<4.9\cdot10^{14}.
 \]
 The seven shard logs `dec16-core-screen-row10-shard*.log` likewise exhaust \(4\le b\le10^{11}\) for the interval with \(m=-2088409215474645372\), with no hit. Hence every powerful number inside that interval other than the three known terms has \(b>10^{11}\) and \(a<1.2\cdot10^{19}\).
 
+## Small square-factor screen
+
+[`dec16-a-screen.cpp`](dec16-a-screen.cpp) is the complementary screen over the square factor: for each \(a\le A\) it computes \(b=\lfloor((R-1)/a^2)^{1/3}\rfloor\) and tests \(a^2b^3>L\). On the control interval \((107,109)\) it returns \(a=2,\ b=3\), recovering \(108=2^2\cdot3^3\). Neither unresolved interval has a hit for \(a\le10^7\), in agreement with [the independent GP scan](parallel-dec19/dec19-one-square-candidates.md). Four shards run \(a\le10^{10}\) for the two intervals.
+
 ## A conditional bound on the cube factor
 
 Assume abc over \(\mathbb Q\): for coprime \(u+v=w\) and every \(\varepsilon>0\),
