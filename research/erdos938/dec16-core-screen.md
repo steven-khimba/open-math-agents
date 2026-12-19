@@ -23,9 +23,9 @@ The \(b=1\) representation of the middle square is excluded by starting at \(b=4
 
 ## Current coverage
 
-The seven shard logs `dec16-core-screen-row9-shard*.log` exhaust \(4\le b\le10^{11}\) for the interval with \(m=-26070825378230067\), with no hit. Hence every powerful number inside that interval other than the three known terms has \(b>10^{11}\) and
+The seven shard logs `dec16-core-screen-row9-shard*.log` exhaust \(4\le b\le10^{11}\) for the interval with \(m=-26070825378230067\), with no hit. Three further shards `dec16-core-screen-row9-1e11-to-2e11-shard*.log` exhaust \(10^{11}<b<2\cdot10^{11}\), again with no hit. Hence every powerful number inside that interval other than the three known terms has \(b>2\cdot10^{11}\) and
 \[
-a<\frac{\sqrt R}{10^{16.5}}<1.37\cdot10^{15}.
+a<\frac{\sqrt R}{(2\cdot10^{11})^{3/2}}<4.9\cdot10^{14}.
 \]
 The seven shard logs `dec16-core-screen-row10-shard*.log` likewise exhaust \(4\le b\le10^{11}\) for the interval with \(m=-2088409215474645372\), with no hit. Hence every powerful number inside that interval other than the three known terms has \(b>10^{11}\) and \(a<1.2\cdot10^{19}\).
 
