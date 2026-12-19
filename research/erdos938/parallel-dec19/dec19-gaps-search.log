@@ -1,0 +1,15 @@
+limit_x=2000000 cores=31 pairs=5
+ten smallest gap/x rows
+x=854 gap=316 ratio=0.370023419204 left=10^3*27^2 right=2^3*302^2
+x=721252 gap=367496 ratio=0.50952510357 left=2^3*255001^2 right=6^3*49075^2
+x=590590 gap=323900 ratio=0.548434616231 left=2^3*208805^2 right=5^3*52824^2
+x=42 gap=36 ratio=0.857142857143 left=3^3*8^2 right=2^3*15^2
+x=700302 gap=1329921 ratio=1.89906783074 left=3^3*134773^2 right=5^3*62637^2
+certified_consecutive=7
+CERT x=42 gap=36 left=3^3*8^2 right=2^3*15^2
+CERT x=84 gap=144 left=3^3*16^2 right=2^3*30^2
+CERT x=854 gap=316 left=10^3*27^2 right=2^3*302^2
+CERT x=1708 gap=1264 left=10^3*54^2 right=2^3*604^2
+CERT x=3416 gap=5056 left=10^3*108^2 right=2^3*1208^2
+CERT x=590590 gap=323900 left=2^3*208805^2 right=5^3*52824^2
+CERT x=1181180 gap=1295600 left=2^3*417610^2 right=5^3*105648^2

@@ -21,7 +21,9 @@ n\backslash d&4&6&8&10&12&14&16&18&20&22&24&26&28\\ \hline
 
 Every retained pair has full lift rank and a consistent augmented rank. Every pair with \(d\ge6\) has a support period sharing a factor with \(n\), so it is imprimitive. The \(d=4\) pairs are regular, have primitive support, and are reciprocal: their counts are 2 at \(n=13\), 7 at \(n=15\), 3 at \(n=19\) and 2 at \(n=21\).
 
-For the primes \(13\) and \(19\), these reciprocal \(d=4\) pairs are the four-centre case excluded by [reflection in every prime degree](prime-reflection.md) under the same hypothesis. At \(n=17\) no residual pair occurs at all. The composite degrees \(15\) and \(21\) are not covered by the current tests.
+For the primes \(13\) and \(19\), these reciprocal \(d=4\) pairs are the four-centre case excluded by [reflection in every prime degree](prime-reflection.md) under the same hypothesis. At \(n=17\) no residual pair occurs at all.
+
+The composite degrees \(15\) and \(21\) are not covered by the current tests. The prime-degree reflection proof works in characteristic \(p\) and uses \(h=(p-1)/2\); it does not extend to composite \(n\) as written. Its final projection test allows exactly the known degrees \(7\) and \(15\), so a \(d=4\) configuration at \(n=15\) need not be spurious, whereas no known construction has degree \(21\).
 
 This records an open boundary of the method. No exact factor has been constructed for any of the \(d=4\) pairs, and no branch is claimed.
 

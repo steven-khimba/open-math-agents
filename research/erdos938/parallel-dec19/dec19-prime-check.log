@@ -1,0 +1,13 @@
+25-401 b<=10 prime 9/70 composite 7/82 upper tail 0.27364
+25-401 b<=100 prime 7/70 composite 3/82 upper tail 0.10684
+25-401 b<=10000 prime 6/70 composite 1/82 upper tail 0.03696
+403-1001 b<=10 prime 9/89 composite 8/151 upper tail 0.12715
+403-1001 b<=100 prime 7/89 composite 6/151 upper tail 0.16055
+403-1001 b<=10000 prime 4/89 composite 5/151 upper tail 0.44350
+1003-3001 b<=10 prime 26/263 composite 53/537 upper tail 0.54272
+1003-3001 b<=100 prime 16/263 composite 31/537 upper tail 0.48729
+403-3001 b<=10 prime 35/352 composite 61/688 upper tail 0.32198
+403-3001 b<=100 prime 23/352 composite 37/688 upper tail 0.26629
+1003-1501 b<=10000 prime 5/71 composite 5/129 upper tail 0.25491
+403-1501 b<=10000 prime 9/160 composite 10/280 upper tail 0.21687
+Witness cross-checks 172

@@ -1,0 +1,1 @@
+/Users/stevenkearney/dev/lefttosolve-work/erdos938/dec19-progress.md

@@ -1,0 +1,8 @@
+control42 [4,10000] screened=9997 exact_checks=9997 candidates=9997 hits=[(42, 1249984968557688070888984), (168, 156248121069711008861123)] seconds=0.148
+control42 brute_hits=[(42, 1249984968557688070888984), (168, 156248121069711008861123)] seconds=0.022 MATCH
+row9 [200000000001,200000200000] screened=200000 exact_checks=0 candidates=0 hits=[] seconds=0.403
+row9 brute_hits=[] seconds=0.465 MATCH
+row10 [100000000001,100000200000] screened=200000 exact_checks=0 candidates=0 hits=[] seconds=0.513
+row10 brute_hits=[] seconds=0.560 MATCH
+row9 tangent_lattice [200000000001,200000200000] blocks=68 lattice_points=19862 exact_checks=19862 hits=[] seconds=0.616 MATCH
+row10 tangent_lattice [100000000001,100000200000] blocks=22223 lattice_points=15833 exact_checks=15833 hits=[] seconds=14.730 MATCH
