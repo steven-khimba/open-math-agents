@@ -32,4 +32,16 @@ The shared Erdős Problems wiki page (`powerful_numbers_and_products`, also link
 
 The coefficient-bound, tree and descent arguments in 939 assume a fixed finite support. The squarefree cube factor of a 938 intruder varies, so those methods do not apply directly.
 
+## Effective abc
+
+The 939 height estimate uses \(R^4\mid abc\) for 4-full triples, so the effective abc theorem at \(\eta=1/4\) bounds \(\log c\) explicitly. On the 938 AP triple only \(R^2\le abc/6\) holds, so the same computation gives \(c\le K c^{3(1+\varepsilon)/2}\), i.e. \(c^{-1/2-3\varepsilon/2}\le K\). The exponent is negative for every \(\varepsilon>0\), so no height bound follows.
+
+## Congruent numbers
+
+The congruent-number obstruction in 939 needs a rational right triangle. On the 938 conic,
+\[
+(3\sqrt6\,A)^2+(4C)^2=(2X)^2
+\]
+is a right triangle over \(\mathbb Q(\sqrt6)\) of area \(6\sqrt6\,AC\), not a rational area, so the classical obstruction does not apply.
+
 No finiteness argument for 938 transfers from the 939 work.
