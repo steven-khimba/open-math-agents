@@ -44,4 +44,8 @@ The congruent-number obstruction in 939 needs a rational right triangle. On the 
 \]
 is a right triangle over \(\mathbb Q(\sqrt6)\) of area \(6\sqrt6\,AC\), not a rational area, so the classical obstruction does not apply.
 
+## Chan's consecutive-integer method
+
+The 939 transfer of Tsz Ho Chan's *A note on three consecutive powerful numbers* (`chan-transfer.md`) rests on the factorisations \(x^3\pm1=(x\pm1)(x^2\mp x+1)\), whose two factors have gcd \(1\) or \(3\), and then forces the remaining factors to be squares. The 938 AP has no such factorisation: the one-square terms are \(27A^2,\ X^2,\ 8C^2\), and in the two-square family the outer terms are squares while the middle is \(x^2-2\), already treated in \(\mathbb Z[\sqrt2]\) by the endpoint search. Chan's Theorem 1 also assumes the middle term is a cube and each neighbour has a single odd-valuation prime, which is far from the 938 configuration.
+
 No finiteness argument for 938 transfers from the 939 work.
