@@ -1,0 +1,3 @@
+2 8 Counter({'checked': 1176, 'double root': 12, 'two vertices': 2})
+3 4 Counter({'checked': 13744, 'double root': 90, 'path': 3})
+4 3 Counter({'checked': 266339, 'double root': 720})

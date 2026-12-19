@@ -107,4 +107,16 @@ Finally log(1/η)=O((k+1)²). The three exponentiations defining Z, then the sin
 
 [Prime transfer restriction](PrimeTransfer.md) extends the one-entry argument beyond bounded determinant. Apart from 90, a prime binary transfer q must exceed both 16p and p² for the least repeated base p. For determinant-three chains and forks without the pair this forces all repeated exponents to be powers of two. The argument imports earlier prime-transfer results.
 
-[Two entries at determinant three](TwoEntries.md) uses the weighted abundance X²Y to eliminate the larger base from the first search. The [small and paired](two_short_all.log) and [large](two_long_all.log) checks leave no simultaneous completion, allowing every exponent. The single-entry chains and forks remain open.
+[Two entries at determinant three](TwoEntries.md) uses the weighted abundance X²Y to eliminate the larger base from the first search. The [small and paired](two_short_all.log) and [large](two_long_all.log) checks leave no simultaneous completion, allowing every exponent. The single-entry shapes are treated below.
+
+[Paired chains and forks at determinant three](PairedThree.md) reduce the entry to q<524288. The [binary searches](paired3_shards.log) find no closure in 20,657,233 states.
+
+[Weighted cancellation](WeightedThree.md) and [reciprocal series for self-returns](ReturnSeries.md) bound the unpaired shapes by four chain bases or five fork bases. The series estimate also bounds individual outgoing payments at arbitrary determinant when a self-return occurs.
+
+[Joint search at determinant three](JointThree.md) leaves ten possible unpaired entry primes, all excluded by the [binary replay](joint_binary.log). Together the paper arguments leave only Wall’s number for physical determinant three. The classification depends on earlier prime-transfer and pure-forest results and has no end-to-end Lean verification. Higher determinants and the full finiteness problem remain open.
+
+[Exterior subset counting](EntryCount.md) bounds incoming multiplicity for arbitrary nonunit components with at least two vertices and classifies the multiple-entry shapes at local determinant four. [Finite checks](entry_count.log) support the argument.
+
+[Logarithmic determinant bound](Frontier.md) shows that the least nonunit repeated base is below 10^14 L log₂(2L), L=log₂ Δ. This works at arbitrary Δ≥2. It also bounds the total crossing multiplicity after simple rows are compressed and gives an elementary exponent bound in terms of usable parent copies. [Lean checks](Frontier.log) cover three supporting inequalities and [finite graph checks](frontier_check.log) test the crossing argument.
+
+[Shared supplier product](SupplierProduct.md) bounds the simultaneous product of weighted incoming counts at all odd targets without dividing by the target count. [Synthetic controls](supplier_product.log) check the cut argument with rational potentials. The missing global step is still an upper bound on the complexity of the solution or an exclusion of both bounded and growing determinant escape.

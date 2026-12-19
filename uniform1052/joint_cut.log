@@ -1,0 +1,19 @@
+entry 1196029
+entry 2392057
+entry 606121
+entry 606121
+entry 606121
+entry 1135847
+entry 1135847
+entry 1135847
+entry 1135847
+entry 1135847
+entry 1135847
+complete 3 False Counter({'states': 163472, 'starts': 95173, 'chain cuts': 88, 'possible': 11})
+complete 4 False Counter({'states': 133254, 'starts': 84131, 'chain cuts': 32})
+entry 1744794229
+entry 1744794229
+entry 1744794229
+complete 3 True Counter({'states': 191364, 'starts': 95173, 'fork cuts': 6228, 'finish': 1006, 'leaves': 747, 'passed': 159, 'stem cuts': 40, 'possible': 3})
+complete 4 True Counter({'states': 151061, 'starts': 84131, 'fork cuts': 2278, 'finish': 83, 'leaves': 46, 'passed': 25})
+complete 5 True Counter({'states': 106427, 'starts': 65654, 'fork cuts': 711, 'leaves': 6, 'finish': 6})

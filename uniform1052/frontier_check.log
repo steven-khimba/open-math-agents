@@ -1,0 +1,9 @@
+6 1 1
+60 1 2
+90 1 2
+87360 1 4
+146361946186458562560000 3 11
+1 Counter({'cuts': 4, 'graphs': 2, 'sharp': 2})
+2 Counter({'cuts': 160, 'graphs': 45, 'sharp': 17})
+3 Counter({'cuts': 22302, 'graphs': 3645, 'sharp': 443})
+4 Counter({'cuts': 7493752, 'graphs': 714504, 'sharp': 27235})
