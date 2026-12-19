@@ -33,6 +33,16 @@ The seven shard logs `dec16-core-screen-row10-shard*.log` likewise exhaust \(4\l
 
 [`dec16-a-screen.cpp`](dec16-a-screen.cpp) is the complementary screen over the square factor: for each \(a\le A\) it computes \(b=\lfloor((R-1)/a^2)^{1/3}\rfloor\) and tests \(a^2b^3>L\). On the control interval \((107,109)\) it returns \(a=2,\ b=3\), recovering \(108=2^2\cdot3^3\). Neither unresolved interval has a hit for \(a\le10^7\), in agreement with [the independent GP scan](parallel-dec19/dec19-one-square-candidates.md). Four shards run \(a\le10^{10}\) for the two intervals.
 
+## Two-sided coverage
+
+Screens on both factors combine exactly. If every \(a\le A\) and every \(b\le B\) has been tested and
+\[
+A^2B^3\ge R,
+\]
+then the interval contains no powerful number other than the known terms: any \(n=a^2b^3\le R\) with \(a>A\) and \(b>B\) would exceed \(A^2B^3\).
+
+With the committed or running coverage of the first interval, \(B=3\cdot10^{11}\) requires \(A\ge2.63\cdot10^{14}\) to certify it, while \(A=10^{10}\) requires \(B\ge2.65\cdot10^{14}\). For the second interval, \(B=2\cdot10^{11}\) requires \(A\ge4.13\cdot10^{18}\), and \(A=10^{10}\) requires \(B\ge1.11\cdot10^{17}\). The cheapest split is near \(A\approx3.5\cdot10^{12}\), \(B\approx5.3\cdot10^{12}\) for the first and \(A\approx1.3\cdot10^{14}\), \(B\approx2.0\cdot10^{14}\) for the second, at cost of order \(x^{2/5}\). This is why the finite screens stop far short of a certificate.
+
 ## A conditional bound on the cube factor
 
 Assume abc over \(\mathbb Q\): for coprime \(u+v=w\) and every \(\varepsilon>0\),
