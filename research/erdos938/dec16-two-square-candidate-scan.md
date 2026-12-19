@@ -2,6 +2,20 @@
 
 The [continued-fraction scan](dec16-scan-squarefree-cores.py) exhausts squarefree endpoint cores \(D\le10^8\) and Pell coordinates \(x\le10^{80}\). Of 3,214,918 cores surviving the necessary modular conditions, the same 14 solutions as at \(D\le10^7\) occur, and the only four cores occurring are \(7,23,31,47\). The interval screen produces an explicit intruder for 13 candidates. The remaining candidate is the [already verified first \(D=23\) progression](exact23.md). See the [complete scan output through \(10^8\)](dec16-squarefree-core-scan-1e8.log) and the [earlier output through \(10^7\)](dec16-squarefree-core-scan.log). The [parallel driver](dec16-scan-squarefree-cores-parallel.py) reproduces the smaller scan exactly.
 
+## Exact fractional criterion
+
+The following is [van Doorn's Lemma 2](https://arxiv.org/abs/2605.06697), specialised to the \(D=23\) family. For \(x\ge3\), the number of powerful integers in \(\big((x-2)^2,x^2\big)\) equals the number of squarefree \(m\) with
+\[
+\left\{\frac{x}{m^{3/2}}\right\}<\frac{2}{m^{3/2}}.
+\]
+Indeed every powerful integer is uniquely \(l^2m^3\) with \(m\) squarefree, and \((x-2)^2<l^2m^3<x^2\) is equivalent to an integer \(l\) lying in \(\big((x-2)/m^{3/2},\,x/m^{3/2}\big)\). That interval has length \(2/m^{3/2}\), and equality at its endpoint would force \(m\) to be a square, hence \(m=1\).
+
+For the \(D=23\) solution \(x^2-2=23^3y^2\), the progression \((x-2)^2,(x-1)^2,x^2-2\) is consecutive precisely when
+\[
+\left\{\frac{x}{m^{3/2}}\right\}>\frac{2}{m^{3/2}}
+\]
+for every squarefree \(m\notin\{1,23\}\). Van Doorn's Theorem 4 proves that for each fixed squarefree \(m\ge648560\) this holds for infinitely many \(k\) along the recurrence, but it does not exchange the quantifiers: simultaneous avoidance over all \(m\) remains open.
+
 ## Why the first search is exhaustive
 
 Powerfulness forces \(x\) odd. The squarefree core \(D\) of \(x^2-2\) must then be \(7\bmod 8\). Every divisor of \(D\) is odd, and \(2\) has Jacobi symbol \(+1\) at each such divisor because \(2\) is a square modulo it and is coprime to it. In particular no divisor congruent to \(3\) or \(5\bmod8\) can occur. The sieve drops only cores forbidden by these facts or by squarefreeness.
