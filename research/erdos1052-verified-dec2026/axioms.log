@@ -1,0 +1,3 @@
+'Erdos1052ThreePrime.reciprocal_sum_le_harmonic_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052ThreePrime.reciprocal_sum_le_one_add_log_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1052ThreePrime.power_of_two_odd_part_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
