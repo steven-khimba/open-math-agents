@@ -19,7 +19,7 @@ The problem asks whether there are only finitely many three-term arithmetic prog
 - [The odd-degree survey](dec16-odd-degrees.md) records the residual boundary at \(n=13,15,17,19,21\). Only reciprocal \(d=4\) pairs survive, and the \(n\mid m_0\) exclusion applies to them only for even \(n\).
 - [The fractional criterion](dec16-two-square-candidate-scan.md#exact-fractional-criterion) makes consecutiveness exact: \(\{x/m^{3/2}\}>2/m^{3/2}\) for every squarefree \(m\notin\{1,23\}\). Fixed \(m\) is solved infinitely often, but simultaneous avoidance over all \(m\) is open.
 - [The 939 cross-check](dec16-939-crosscheck.md) records that no finiteness argument transfers from the 4-full sum work: the gap inequality gives exponent \(2-2q\), effective abc gives no height bound, the congruent-number test needs a rational area, and the S-unit machinery needs fixed support.
-- The separate PARI/GP endpoint search is now recorded through odd square coefficient 25999, with no further solution. A sharded run continues from 26001 using the script's `first` option.
+- The separate PARI/GP endpoint search is recorded contiguously through odd square coefficient 31599, with no further solution. Reruns at 4 GB continue the higher ranges using the script's `first` option.
 
 ## What would resolve the problem
 
