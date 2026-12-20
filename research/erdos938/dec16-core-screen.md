@@ -23,11 +23,11 @@ The \(b=1\) representation of the middle square is excluded by starting at \(b=4
 
 ## Current coverage
 
-The seven shard logs `dec16-core-screen-row9-shard*.log` exhaust \(4\le b\le10^{11}\) for the interval with \(m=-26070825378230067\), with no hit. Three further shards `dec16-core-screen-row9-1e11-to-2e11-shard*.log` exhaust \(10^{11}<b<2\cdot10^{11}\), again with no hit. The exact tangent-strip screen of [`dec19-strip-run.py`](parallel-dec19/dec19-strip-run.py) then exhausts \(3\cdot10^{11}<b\le10^{13}\) in ten chunks, with 10,798,764,865 exact product checks in total and no hit; it was validated against brute force on \(10^6\) values near \(3\cdot10^{11}\). The brute-force range \(2\cdot10^{11}<b<3\cdot10^{11}\) also completed with no hit. Hence every powerful number inside the interval other than the three known terms has \(b>10^{13}\) and
+The seven shard logs `dec16-core-screen-row9-shard*.log` exhaust \(4\le b\le10^{11}\) for the interval with \(m=-26070825378230067\), with no hit. Three further shards `dec16-core-screen-row9-1e11-to-2e11-shard*.log` exhaust \(10^{11}<b<2\cdot10^{11}\), again with no hit. The exact tangent-strip screen of [`dec19-strip-run.py`](parallel-dec19/dec19-strip-run.py) then exhausts \(3\cdot10^{11}<b\le4\cdot10^{13}\) in eleven chunks, with 12,906,425,778 exact product checks in total and no hit; it was validated against brute force on \(10^6\) values near \(3\cdot10^{11}\). The brute-force range \(2\cdot10^{11}<b<3\cdot10^{11}\) also completed with no hit. Hence every powerful number inside the interval other than the three known terms has \(b>4\cdot10^{13}\) and
 \[
-a<\frac{\sqrt R}{(10^{13})^{3/2}}<1.4\cdot10^{12}.
+a<\frac{\sqrt R}{(4\cdot10^{13})^{3/2}}<5.4\cdot10^{11}.
 \]
-The strip queue continues above \(10^{13}\).
+The strip queue continues above \(4\cdot10^{13}\).
 The seven shard logs `dec16-core-screen-row10-shard*.log` likewise exhaust \(4\le b\le10^{11}\) for the interval with \(m=-2088409215474645372\), with no hit, and three further shards `dec16-core-screen-row10-1e11-to-2e11-shard*.log` exhaust \(10^{11}<b<2\cdot10^{11}\). Hence every powerful number inside that interval other than the three known terms has \(b>2\cdot10^{11}\) and \(a<4.2\cdot10^{18}\).
 
 ## Small square-factor screen
