@@ -28,7 +28,7 @@ The seven shard logs `dec16-core-screen-row9-shard*.log` exhaust \(4\le b\le10^{
 a<\frac{\sqrt R}{(2\cdot10^{12})^{3/2}}<1.6\cdot10^{13}.
 \]
 In the meantime the unscreened ranges are \(\big(2\cdot10^{11},3\cdot10^{11}\big]\), running, and \(b>2\cdot10^{12}\).
-The seven shard logs `dec16-core-screen-row10-shard*.log` likewise exhaust \(4\le b\le10^{11}\) for the interval with \(m=-2088409215474645372\), with no hit. Hence every powerful number inside that interval other than the three known terms has \(b>10^{11}\) and \(a<1.2\cdot10^{19}\).
+The seven shard logs `dec16-core-screen-row10-shard*.log` likewise exhaust \(4\le b\le10^{11}\) for the interval with \(m=-2088409215474645372\), with no hit, and three further shards `dec16-core-screen-row10-1e11-to-2e11-shard*.log` exhaust \(10^{11}<b<2\cdot10^{11}\). Hence every powerful number inside that interval other than the three known terms has \(b>2\cdot10^{11}\) and \(a<4.2\cdot10^{18}\).
 
 ## Small square-factor screen
 
