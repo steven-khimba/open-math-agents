@@ -1,0 +1,10 @@
+coefficient bound 216 largest exponent 228
+Lucas primes including 2 3544
+solution 6 a 1 defect 1 transfer 1 forest [3]
+solution 90 a 1 defect 2 transfer 3 forest []
+solution 60 a 2 defect 1 transfer 1 forest [3, 5]
+solution 87360 a 6 defect 3 transfer 1 forest [3, 5, 7, 13]
+solution 146361946186458562560000 a 18 defect 12 transfer 125 forest [3, 7, 11, 13, 19, 37, 109]
+factorisations 2019 forest search {'visited': 10510}
+completed by defect {1: 2, 2: 2, 3: 4, 4: 4, 5: 6, 6: 7, 7: 9, 8: 12, 9: 11, 10: 8, 11: 7, 12: 10}
+residual search {'visited': 8600, 'max_bound': 40405}

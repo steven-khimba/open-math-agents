@@ -1,0 +1,3 @@
+forced to 1 [3, 5, 11, 13, 19, 29, 37, 53, 59, 61]
+possible exception ('511115555555555555155115151563', 3) exponent classes {5: [1], 11: [3], 13: [5, 11], 19: [5], 29: [25], 37: [13, 31], 53: [3], 59: [9], 61: [19, 29, 49, 59]}
+first empty level 143 total nonempty prefixes 82415

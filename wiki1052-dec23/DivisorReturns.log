@@ -1,0 +1,5 @@
+'DivisorReturns1052.strip_input' depends on axioms: [propext]
+'DivisorReturns1052.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorReturns1052.factor_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorReturns1052.factor_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorReturns1052.layer_charge' depends on axioms: [propext, Classical.choice, Quot.sound]

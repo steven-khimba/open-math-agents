@@ -1,0 +1,5 @@
+'PathPeriod1052.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathPeriod1052.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathPeriod1052.rounding' depends on axioms: [propext, Quot.sound]
+'PathPeriod1052.periodic' depends on axioms: [propext, Quot.sound]
+'PathPeriod1052.forbidden_average' depends on axioms: [propext, Classical.choice, Quot.sound]

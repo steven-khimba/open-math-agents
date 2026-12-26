@@ -1,0 +1,3 @@
+quartic remainder -C*x**2 + 4*C*x - 10*C - 15*x**5 + 15*x**4 - 6*x**3 + 10*x**2 - 4*x + 1
+49 subdivisions and 390 inverse root pairs
+500 surplus inequalities including sole exceptional index

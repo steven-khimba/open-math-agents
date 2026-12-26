@@ -1,0 +1,6 @@
+'LatticeBudget1052.chain_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeBudget1052.chain_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeBudget1052.fork_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeBudget1052.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeBudget1052.all_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeBudget1052.outside_two_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]

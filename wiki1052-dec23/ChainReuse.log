@@ -1,0 +1,4 @@
+'ChainReuse1052.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainReuse1052.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainReuse1052.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainReuse1052.strip_level' depends on axioms: [propext, Classical.choice, Quot.sound]

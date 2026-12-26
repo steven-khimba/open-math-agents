@@ -1,0 +1,2 @@
+'ThreeDispersion1052.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeDispersion1052.one_loss' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+a 1 seeds [3] B []
+a 2 seeds [5] B [3]
+a 1 seeds [3] B []
+a 6 seeds [5, 13] B [3, 7]
+a 18 seeds [5, 13, 37, 109] B [3, 7, 11, 19, 79]
+8000 weight cases and 4997 exponent checks passed

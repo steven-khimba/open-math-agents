@@ -1,0 +1,6 @@
+'LayerRectangles1052.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerRectangles1052.signed_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerRectangles1052.leading_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerRectangles1052.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerRectangles1052.equal_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerRectangles1052.separation' depends on axioms: [propext, Classical.choice, Quot.sound]

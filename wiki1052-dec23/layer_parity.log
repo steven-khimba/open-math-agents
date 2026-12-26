@@ -1,0 +1,6 @@
+lift 2 55 11
+lift 4 5 5
+lift 10 11 11
+{'layers': 840, 'negative': 3, 'strict': 231, 'binary': 28}
+direct exclusions 893
+indirect exclusions [19, 109, 139, 157]

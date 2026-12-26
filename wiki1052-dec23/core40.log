@@ -1,0 +1,7 @@
+small growth checked (3, 5, 7)
+prefixes by number of extra chains [(0, 9210), (1, 201117), (2, 13380)]
+reverse extensions discarded at product >= 2 174
+largest head cutoff 205345
+maximum prefix 1475739525896764129280/737869891662235082491
+inactive blocks and reverse path ((3, 5, 7, 13, 127, 8191, 131071, 524287, 1048573), ((199, 397),))
+upper bound 396140847122683516331529076736/198070440099152780685434118405 1.9999998330108115

@@ -1,0 +1,5 @@
+oriented adjacent pairs 480
+odd divisors 11185 returns 91
+exceptions [(3, 2, 5), (5, 3, 9), (5, 7, 449)]
+equality [(3, 4, 41), (3, 8, 17), (43, 4, 8857), (67, 4, 937)]
+recurrence and divisibility identities verified

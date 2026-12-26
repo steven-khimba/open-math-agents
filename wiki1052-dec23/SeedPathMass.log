@@ -1,0 +1,4 @@
+'SeedPathMass1052.coefficient' depends on axioms: [propext, Quot.sound]
+'SeedPathMass1052.odd_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedPathMass1052.order_power' depends on axioms: [propext]
+'SeedPathMass1052.payment_cut' depends on axioms: [propext, Classical.choice, Quot.sound]

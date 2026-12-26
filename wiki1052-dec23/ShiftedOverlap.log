@@ -1,0 +1,4 @@
+'ShiftedOverlap1052.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedOverlap1052.path_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftedOverlap1052.residue' depends on axioms: [propext]
+'ShiftedOverlap1052.tail' depends on axioms: [propext, Classical.choice, Quot.sound]

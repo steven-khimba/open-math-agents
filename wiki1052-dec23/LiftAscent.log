@@ -1,0 +1,2 @@
+'LiftAscent1052.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftAscent1052.layer' depends on axioms: [propext, Classical.choice, Quot.sound]

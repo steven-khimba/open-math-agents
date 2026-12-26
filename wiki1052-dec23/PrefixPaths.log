@@ -1,0 +1,8 @@
+'PrefixPaths1052.height_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPaths1052.whole_decrease' depends on axioms: [propext, Quot.sound]
+'PrefixPaths1052.prefix_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPaths1052.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPaths1052.series_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPaths1052.no_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPaths1052.rate_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixPaths1052.separate_depths' depends on axioms: [propext, Quot.sound]

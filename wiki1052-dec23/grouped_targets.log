@@ -1,0 +1,5 @@
+{'ordered families': 1200, 'distinct codes checked across families': 1102}
+{'blocks': 1, 'prime': 3, 'graphs': 27, 'unmatched codes': 18}
+{'blocks': 2, 'prime': 5, 'graphs': 125, 'unmatched codes': 100}
+{'blocks': 3, 'prime': 7, 'graphs': 343, 'unmatched codes': 294}
+{'blocks': 4, 'prime': 11, 'graphs': 1331, 'unmatched codes': 1210}

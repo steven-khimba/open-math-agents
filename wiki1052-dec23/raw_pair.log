@@ -1,0 +1,5 @@
+admissible words [3, 7, 11, 15, 19, 23, 31, 35, 39, 47, 51, 63, 67, 71, 79, 83, 95, 115, 127, 131, 135, 143, 147, 159, 179, 191, 195, 243, 255]
+inverse pairs [(63, 191), (95, 159), (127, 127), (255, 255)]
+four unit-run vertices modulo 3 [1]
+four unit-run vertices modulo 5 [1]
+Signed factorisation checked at all odd d below 1000 and four extension ratios for d >= 7

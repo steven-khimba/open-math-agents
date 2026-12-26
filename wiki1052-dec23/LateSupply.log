@@ -1,0 +1,4 @@
+'LateSupply1052.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateSupply1052.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateSupply1052.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LateSupply1052.constants' depends on axioms: [propext, Classical.choice, Quot.sound]

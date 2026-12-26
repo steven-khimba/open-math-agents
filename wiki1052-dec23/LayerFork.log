@@ -1,0 +1,7 @@
+'LayerFork1052.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerFork1052.rounded' depends on axioms: [propext, Quot.sound]
+'LayerFork1052.factor' depends on axioms: [propext, Quot.sound]
+'LayerFork1052.witness' depends on axioms: [propext, Quot.sound]
+'LayerFork1052.resultant' depends on axioms: [propext, Quot.sound]
+'LayerFork1052.square_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerFork1052.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'UpwardMatching1052.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardMatching1052.next_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardMatching1052.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardMatching1052.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UpwardMatching1052.price' depends on axioms: [propext, Classical.choice, Quot.sound]

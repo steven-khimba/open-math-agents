@@ -1,0 +1,2 @@
+'PowerPath1052.cost' depends on axioms: [propext, Quot.sound]
+'PowerPath1052.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]

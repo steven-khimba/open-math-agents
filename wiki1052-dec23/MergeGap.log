@@ -1,0 +1,3 @@
+'MergeGap1052.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeGap1052.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeGap1052.separation' depends on axioms: [propext, Classical.choice, Quot.sound]

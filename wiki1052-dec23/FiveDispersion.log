@@ -1,0 +1,2 @@
+'FiveDispersion1052.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveDispersion1052.chain' depends on axioms: [propext, Classical.choice, Quot.sound]

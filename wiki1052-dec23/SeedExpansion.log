@@ -1,0 +1,3 @@
+'SeedExpansion1052.child_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedExpansion1052.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedExpansion1052.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

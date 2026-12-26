@@ -1,0 +1,2 @@
+'DivisorPacking1052.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DivisorPacking1052.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]

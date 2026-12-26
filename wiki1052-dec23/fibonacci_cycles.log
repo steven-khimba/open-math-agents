@@ -1,0 +1,12 @@
+excluded start 17 by divisor 37
+excluded start 23 by divisor 5
+excluded start 29 by divisor 557
+excluded start 35 by divisor 5
+excluded start 41 by divisor 2789
+excluded start 47 by divisor 13
+excluded start 53 by divisor 953
+excluded start 59 by divisor 353
+excluded start 65 by divisor 5
+tail upper bound 187072209578355573530071658587684226824020886671057/14407437362841348650964317438153068973019775670836114371198844928
+residual forest prefixes, largest cutoff (29, 128)
+pair 5,13 deletion bound verified

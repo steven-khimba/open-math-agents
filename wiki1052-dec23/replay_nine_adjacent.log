@@ -1,0 +1,14 @@
+p=7 live=4 left=2 right=0 depth=2 cost=3
+p=11 live=32 left=2 right=0 depth=2 cost=5
+p=13 live=273 left=5 right=2 depth=5 cost=12
+p=17 live=2192 left=25 right=11 depth=25 cost=48
+p=19 live=22156 left=33 right=27 depth=33 cost=108
+p=23 live=192127 left=64 right=84 depth=83 cost=256
+p=31 live=1294710 left=189 right=215 depth=202 cost=660
+p=29 live=18683 left=1802 right=1748 depth=1240 cost=3140
+p=37 live=11819 left=189 right=189 depth=95 cost=3330
+period witness 1 cycles 48
+period witness 47 cycles 1
+period witness 71 cycles 5
+period witness 8191 cycles 4
+total 3330 + 8191 = 11521

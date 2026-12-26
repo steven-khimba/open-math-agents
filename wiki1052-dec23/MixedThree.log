@@ -1,0 +1,4 @@
+'MixedThree1052.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedThree1052.choose_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedThree1052.uneven' depends on axioms: [propext, Quot.sound]
+'MixedThree1052.spacing' depends on axioms: [propext, Quot.sound]

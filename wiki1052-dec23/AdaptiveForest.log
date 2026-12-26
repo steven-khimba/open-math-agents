@@ -1,0 +1,3 @@
+'AdaptiveForest1052.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveForest1052.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdaptiveForest1052.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]

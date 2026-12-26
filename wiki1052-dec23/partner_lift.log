@@ -1,0 +1,2 @@
+All b below 2^4096 covered through t=4096
+Maximum floor(2^(t-1)/j) 3592 at t 1854

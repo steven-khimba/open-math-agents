@@ -1,0 +1,4 @@
+'FiveInputs1052.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveInputs1052.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveInputs1052.nonbranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveInputs1052.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]

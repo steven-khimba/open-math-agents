@@ -1,0 +1,3 @@
+actual examples {'covers': 571, 'links': 696, 'nonunit ratios': 479, 'cutoffs with >=2 active chains': 0, 'signed choices': 9763, 'cutoffs': 9762}
+synthetic products {'links': 100, 'nonunit ratios': 100, 'covers': 5, 'cutoffs with >=2 active chains': 9442, 'signed choices': 74913, 'cutoffs': 22259}
+{'exact reuse transitions': 19899}

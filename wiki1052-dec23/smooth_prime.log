@@ -1,0 +1,11 @@
+reverse obstruction 1 1 13
+reverse obstruction 2 1 17
+reverse obstruction 3 2 37
+reverse obstruction 4 1 97
+reverse obstruction 5 3 113
+reverse obstruction 6 2 61
+head 17 2 (5, 29) prefixes 537490
+head 17 8 (18913, 184417) prefixes 89965
+head 257 2 (5, 1321) prefixes 103180
+head 257 4 (17, 128307953) prefixes 132517
+internal 17^4 100906

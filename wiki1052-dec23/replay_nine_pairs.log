@@ -1,0 +1,23 @@
+1,9 p=7 live=5 left=1 right=0 depth=1 cost=1
+1,9 p=11 live=30 left=3 right=9 depth=8 cost=13
+1,9 p=13 live=150 left=25 right=15 depth=25 cost=53
+1,9 p=19 live=1244 left=44 right=58 depth=56 cost=155
+1,9 p=23 live=989 left=281 right=398 depth=338 cost=831
+1,9 p=29 live=181 left=287 right=287 depth=144 cost=1119
+1,9 p=37 live=660 left=107 right=107 depth=58 cost=1235
+period witness 1 cycles 4
+period witness 137 cycles 1
+period witness 73 cycles 11
+period witness 8191 cycles 1
+total 1235 + 8191 = 9426
+5,9 p=7 live=5 left=1 right=0 depth=1 cost=1
+5,9 p=11 live=43 left=2 right=1 depth=2 cost=4
+5,9 p=13 live=325 left=12 right=5 depth=12 cost=21
+5,9 p=17 live=2962 left=24 right=29 depth=29 cost=74
+5,9 p=19 live=26191 left=49 right=56 depth=56 cost=179
+5,9 p=23 live=156403 left=144 right=155 depth=155 cost=478
+5,9 p=29 live=1054971 left=279 right=287 depth=287 cost=1044
+5,9 p=43 live=113326 left=3825 right=2475 depth=3644 cost=7344
+5,9 p=31 live=720 left=177 right=177 depth=89 cost=7522
+5,9 p=47 live=0 left=109 right=109 depth=55 cost=7632
+total 7632 + 0 = 7632

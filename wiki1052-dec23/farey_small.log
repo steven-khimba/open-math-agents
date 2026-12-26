@@ -1,0 +1,11 @@
+2 3 5 7 13 17 19 31 61 89 107 127 521 607 1279 2203 2281 3217 
+K=4253 BITS=1414 PREC=3500
+checked 32768 failed 0
+checked 65536 failed 0
+checked 98304 failed 0
+checked 131072 failed 0
+checked 163840 failed 0
+checked 196608 failed 0
+checked 229376 failed 0
+checked 262144 failed 0
+subsets 262144 steps 135070971 failed 0

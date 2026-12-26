@@ -1,0 +1,3 @@
+unmarked ((Fraction(1, 3), Fraction(1, 3), Fraction(1, 9), Fraction(1, 9)), 0) 0.9839804580872978 0.9840344433
+marked 0.9857612107999636 vs 0.9862327044 double self 0.9862797635808505 vs 0.98677224362
+curve endpoints and margins passed

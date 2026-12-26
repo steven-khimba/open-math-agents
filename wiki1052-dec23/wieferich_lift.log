@@ -1,0 +1,22 @@
+r=3 j=1 cases=40
+r=3 j=2 cases=40
+r=3 j=3 cases=40
+r=3 j=4 cases=3
+r=5 j=1 cases=48
+r=5 j=2 cases=48
+r=5 j=3 cases=1
+r=7 j=1 cases=52
+r=7 j=2 cases=7
+r=11 j=1 cases=55
+r=11 j=2 cases=1
+r=13 j=1 cases=56
+r=17 j=1 cases=57
+r=19 j=1 cases=57
+r=23 j=1 cases=58
+r=29 j=1 cases=36
+r=31 j=1 cases=28
+r=37 j=1 cases=14
+r=41 j=1 cases=9
+r=43 j=1 cases=8
+r=47 j=1 cases=6
+total 664

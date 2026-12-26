@@ -1,0 +1,3 @@
+'FrozenBranch1052.survives' depends on axioms: [propext, Quot.sound]
+'FrozenBranch1052.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrozenBranch1052.gap' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'LiftAscent1052.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftAscent1052.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replacement1052.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replacement1052.persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Replacement1052.five_seven' depends on axioms: [propext, Classical.choice, Quot.sound]

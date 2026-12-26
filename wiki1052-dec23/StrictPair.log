@@ -1,0 +1,4 @@
+'StrictPair1052.seedTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPair1052.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPair1052.seeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictPair1052.unseeded' depends on axioms: [propext, Classical.choice, Quot.sound]

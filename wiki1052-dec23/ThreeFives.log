@@ -1,0 +1,4 @@
+'ThreeFives1052.constellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFives1052.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFives1052.peel_bound' depends on axioms: [propext, Quot.sound]
+'ThreeFives1052.block_cap' depends on axioms: [propext, Classical.choice, Quot.sound]

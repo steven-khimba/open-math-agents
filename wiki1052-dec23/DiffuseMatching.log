@@ -1,0 +1,4 @@
+'DiffuseMatching1052.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffuseMatching1052.rotateCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffuseMatching1052.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffuseMatching1052.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]

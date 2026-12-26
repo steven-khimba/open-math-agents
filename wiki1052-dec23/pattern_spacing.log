@@ -1,0 +1,3 @@
+{'determinants': 214, 'composite': 45, 'no_single_difference': 0, 'seed_orders': 62, 'second_collisions': 17}
+composite control 21 [1, 2, 8] [1, 7, 6]
+rectangles 4000 cross offsets 16605

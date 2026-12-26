@@ -1,0 +1,4 @@
+'BlockReturns1052.fork' depends on axioms: [propext, Quot.sound]
+'BlockReturns1052.chain' depends on axioms: [propext, Quot.sound]
+'BlockReturns1052.power_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockReturns1052.sum_lift' depends on axioms: [propext, Classical.choice, Quot.sound]

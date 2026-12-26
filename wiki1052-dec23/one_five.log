@@ -1,0 +1,25 @@
+ 1 0 p=7 n=5 both=3 one=4 five=4
+ 2 1 p=11 n=43 both=23 one=30 five=36
+ 6 3 p=13 n=384 both=158 one=251 five=291
+ 10 14 p=17 n=3995 both=1214 one=2432 five=2777
+ 20 18 p=19 n=50130 both=10898 one=28293 five=32735
+ 27 36 p=23 n=675413 both=101756 one=360376 five=416793
+ 44 79 p=29 n=9374244 both=907476 one=4771811 five=5509909
+ 116 216 p=31 n=81371096 both=3842283 one=39601786 five=45611593
+compression nodes 7500272 edges 11342555 maximum 107 isolated 16 have 5 0
+prime 37
+input 7500272 nodes 11342547 edges
+round 100 158
+rounds 159 live 48813772 branch 10223239 both 5148339 original edges 350919028
+paths 15371578 maxlen 371 isolated 2 mixed 0
+prime 41
+input 10223239 nodes 15359137 edges
+rounds 73 live 22565 branch 4 both 2 original edges 225202
+isolated mixed 62 witness 43 turns 2 11515115555511115551515511111555551515111511551555155515555551
+isolated mixed 100 witness 47 turns 1 1115555551111555555111155555511115555551111555555111155555511115555551111555555111155555511115555551
+isolated mixed 22 witness 47 turns 6 5551515551155111555555
+paths 6 maxlen 1320 isolated 402 mixed 3
+prime 43
+input 4 nodes 4 edges
+rounds 1 live 116 branch 0 both 0 original edges 127600
+paths 0 maxlen 0 isolated 20 mixed 0

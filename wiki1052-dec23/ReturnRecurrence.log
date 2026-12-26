@@ -1,0 +1,3 @@
+'Return1052.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return1052.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Return1052.growth' depends on axioms: [propext, Classical.choice, Quot.sound]

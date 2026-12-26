@@ -1,0 +1,31 @@
+First-zero depths at lengths 9 through 180 [18, 24, 18, 15, 13, 13, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+b=128 direct rejection depth 167
+Final prefixes, tagged states 2582 1995
+Checkpoint 0 1995 94609
+Checkpoint 50 554 101242
+Checkpoint 100 9942 105845
+Position, exponents, states, accepts 104 [8] 9583 False
+Checkpoint 150 3302 131261
+Checkpoint 200 1553 133964
+Checkpoint 250 3879 135349
+Checkpoint 300 11008 140590
+Checkpoint 350 6340 146872
+Position, exponents, states, accepts 360 [9] 9800 False
+Checkpoint 400 9176 162160
+Checkpoint 450 2686 163414
+Position, exponents, states, accepts 452 [18] 4299 False
+Position, exponents, states, accepts 456 [11] 10279 False
+Position, exponents, states, accepts 464 [20] 16188 False
+Position, exponents, states, accepts 480 [13] 12556 False
+Checkpoint 500 9488 348326
+Position, exponents, states, accepts 512 [10] 8040 False
+Position, exponents, states, accepts 516 [19] 8889 False
+Position, exponents, states, accepts 524 [12] 6873 False
+Position, exponents, states, accepts 540 [21] 11093 False
+Checkpoint 550 4946 447227
+Position, exponents, states, accepts 572 [14] 5408 False
+Position, exponents, states, accepts 576 [15] 6963 False
+Position, exponents, states, accepts 584 [16] 8758 False
+Position, exponents, states, accepts 600 [17] 3957 False
+Checkpoint 600 3957 475537
+Equal sets at 429 609 peak 16999

@@ -1,0 +1,6 @@
+states 8388608 updates 12 min -392458 max 0 slack 0
+fraction 1/4 loss 2/25 weight 4/25 low fraction allowance 0
+states 8388608 updates 10 min -305258 max 0 slack 0
+fraction 1/4 loss 21/200 weight 29/200 low fraction allowance 1/10
+states 8388608 updates 10 min -244658 max 0 slack 0
+fraction 1/5 loss 12/125 weight 33/250 low fraction allowance 49/500

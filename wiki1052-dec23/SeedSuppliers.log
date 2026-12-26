@@ -1,0 +1,4 @@
+'SeedSuppliers1052.residual_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedSuppliers1052.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedSuppliers1052.resultant_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedSuppliers1052.count_trees' depends on axioms: [propext, Classical.choice, Quot.sound]

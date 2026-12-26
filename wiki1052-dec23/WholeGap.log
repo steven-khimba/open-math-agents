@@ -1,0 +1,4 @@
+'WholeGap1052.chain_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeGap1052.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeGap1052.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WholeGap1052.gap' depends on axioms: [propext, Classical.choice, Quot.sound]

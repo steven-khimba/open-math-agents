@@ -1,0 +1,1 @@
+{'whole trees': 9, 'loops': 2, 'acyclic cuts': 8, 'choices': 9, 'internal divisions': 2, 'reached trees': 18, 'unreached vertices': 6, 'cyclic cuts rejected': 5, 'fixed merges': 237, 'common modulus with divisor': 644, 'modulus transfers': 60, 'two cuts': 432, 'synthetic directed acyclic graphs': 500}

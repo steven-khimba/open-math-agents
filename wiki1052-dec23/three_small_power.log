@@ -1,0 +1,7 @@
+Even powers: 494 reverse obstructions using primes through 139.
+b=2: rejected at 206 bits (peak 25,802 states).
+b=4: rejected at 111 bits (peak 3,212 states).
+b=8: rejected at 116 bits (peak 7,047 states).
+b=16: rejected at 84 bits (peak 1,104 states).
+b=32: rejected at 121 bits (peak 2,296 states).
+b=64: rejected at 160 bits (peak 2,310 states).

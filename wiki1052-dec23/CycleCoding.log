@@ -1,0 +1,5 @@
+'CycleCoding1052.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCoding1052.label_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCoding1052.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCoding1052.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCoding1052.representative' depends on axioms: [propext, Classical.choice, Quot.sound]

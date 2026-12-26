@@ -1,0 +1,3 @@
+modulus 105 states 48 step bound 4 penalty 0 maximum excess after penalty 13
+modulus 3255 states 4320 step bound 6 penalty 120 maximum excess after penalty 129
+{'abundance cuts': 1479, 'covers': 315, 'two hits': 351}

@@ -1,0 +1,5 @@
+'BalancedLayers1052.round_robin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedLayers1052.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedLayers1052.private_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedLayers1052.first_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedLayers1052.combine' depends on axioms: [propext, Classical.choice, Quot.sound]

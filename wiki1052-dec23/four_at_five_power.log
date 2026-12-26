@@ -1,0 +1,5 @@
+Even powers: 494 reverse obstructions using primes through 139.
+Primitive primes (3, 5, 11, 13, 19, 29, 67) give period 13860.
+Tops in scaled factor = 1, first empty precision = 9, peak states = 1.
+Tops in scaled factor = 2, first empty precision = 25, peak states = 13.
+Tops in scaled factor = 3, first empty precision = 205, peak states = 5,692.

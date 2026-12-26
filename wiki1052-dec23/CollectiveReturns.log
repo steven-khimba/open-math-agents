@@ -1,0 +1,3 @@
+'CollectiveReturns1052.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollectiveReturns1052.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollectiveReturns1052.sum_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

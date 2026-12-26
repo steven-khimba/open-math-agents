@@ -1,0 +1,23 @@
+1,9 p=7 live=5 branches=3 rounds=1 loss=2
+1,9 p=11 live=30 branches=10 rounds=8 loss=18
+1,9 p=13 live=150 branches=24 rounds=25 loss=68
+1,9 p=19 live=1244 branches=116 rounds=56 loss=180
+1,9 p=23 live=989 branches=15 rounds=338 loss=856
+1,9 p=29 live=181 branches=1 rounds=144 loss=1144
+1,9 p=37 live=660 branches=0 rounds=58 loss=1260
+count 4 word 1 free
+count 11 word 11111999191199919 p 73 turns 72 cost 584
+count 1 word 11119 p 8191 turns 8190 cost 8191
+count 1 word 119991199919 p 137 turns 136 cost 959
+bound 1260 + 8191 = 9451
+5,9 p=7 live=5 branches=3 rounds=1 loss=2
+5,9 p=11 live=43 branches=23 rounds=2 loss=6
+5,9 p=13 live=325 branches=95 rounds=12 loss=30
+5,9 p=17 live=2962 branches=543 rounds=29 loss=88
+5,9 p=19 live=26191 branches=3177 rounds=56 loss=200
+5,9 p=23 live=156403 branches=8299 rounds=155 loss=510
+5,9 p=29 live=1054971 branches=28463 rounds=287 loss=1084
+5,9 p=43 live=113326 branches=0 rounds=3644 loss=8372
+5,9 p=31 live=720 branches=0 rounds=89 loss=8550
+5,9 p=47 live=0 branches=0 rounds=55 loss=8660
+bound 8660 + 0 = 8660

@@ -1,0 +1,4 @@
+covers, components with multiple occupied groups, low genus 56 476 11
+numerical exceptions [(4, 3, 2, 1), (6, 5, 2, 1)]
+4 Poly((2*A**2 + 2*A*B**2)*x + 2*A**2*B + 2*A*B**3, x, domain='ZZ[A,B]') Poly(4*A*B**3 + 4*B**5, x, domain='ZZ[A,B]')
+6 Poly(2*A*B*x**2 + 2*A**2*x + 2*A*B**2, x, domain='ZZ[A,B]') Poly(3*B**3*x + 3*A*B**2, x, domain='ZZ[A,B]')

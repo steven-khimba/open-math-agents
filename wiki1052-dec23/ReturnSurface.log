@@ -1,0 +1,7 @@
+'ReturnSurface1052.positive_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnSurface1052.rr_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnSurface1052.negative_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnSurface1052.pole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnSurface1052.log_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnSurface1052.euler_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnSurface1052.unpaid' depends on axioms: [propext, Classical.choice, Quot.sound]

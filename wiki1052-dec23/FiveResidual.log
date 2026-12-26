@@ -1,0 +1,6 @@
+'FiveResidual1052.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveResidual1052.next_deficit' depends on axioms: [propext, Quot.sound]
+'FiveResidual1052.tail_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveResidual1052.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveResidual1052.exponent_step' depends on axioms: [propext, Quot.sound]
+'FiveResidual1052.final_row' does not depend on any axioms

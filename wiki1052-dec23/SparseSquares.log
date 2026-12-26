@@ -1,0 +1,6 @@
+'SparseSquares1052.positive_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseSquares1052.size_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseSquares1052.reciprocal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseSquares1052.geometric_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseSquares1052.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseSquares1052.positive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

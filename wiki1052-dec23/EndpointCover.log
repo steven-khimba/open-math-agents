@@ -1,0 +1,3 @@
+'EndpointCover1052.next_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointCover1052.cover_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointCover1052.mod_three' depends on axioms: [propext, Quot.sound]

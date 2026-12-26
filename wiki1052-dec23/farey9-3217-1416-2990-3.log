@@ -1,0 +1,14 @@
+2 3 5 7 13 17 19 31 61 89 107 127 521 607 1279 2203 2281 
+K=3217 BITS=1416 PREC=2990
+checked 4 failed 0
+failure mask 24579 S 1891
+failure mask 24583 S 1896
+failure mask 24587 S 1898
+failure mask 24591 S 1903
+failure mask 24595 S 1904
+failure mask 24599 S 1909
+failure mask 24603 S 1911
+failure mask 24607 S 1916
+failure mask 24611 S 1908
+failure mask 24615 S 1913
+subsets 32768 steps 1419296 failed 587

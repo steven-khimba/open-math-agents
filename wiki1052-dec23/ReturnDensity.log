@@ -1,0 +1,3 @@
+'ReturnDensity1052.affine_compress' depends on axioms: [propext, Quot.sound]
+'ReturnDensity1052.exact_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnDensity1052.offset_size' depends on axioms: [propext, Classical.choice, Quot.sound]

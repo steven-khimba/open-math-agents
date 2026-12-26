@@ -1,0 +1,5 @@
+'EntropyGap1052.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyGap1052.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyGap1052.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyGap1052.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EntropyGap1052.leak' depends on axioms: [propext, Classical.choice, Quot.sound]

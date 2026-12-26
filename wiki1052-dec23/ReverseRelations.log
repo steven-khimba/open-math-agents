@@ -1,0 +1,6 @@
+'ReverseRelations1052.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseRelations1052.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseRelations1052.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseRelations1052.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseRelations1052.nullity' depends on axioms: [propext, Quot.sound]
+'ReverseRelations1052.globalBound' depends on axioms: [propext, Classical.choice, Quot.sound]

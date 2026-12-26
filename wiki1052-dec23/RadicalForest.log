@@ -1,0 +1,6 @@
+'RadicalForest1052.finiteRounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalForest1052.singleCopyCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalForest1052.maxPayment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalForest1052.firstBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalForest1052.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadicalForest1052.unused' depends on axioms: [propext, Classical.choice, Quot.sound]

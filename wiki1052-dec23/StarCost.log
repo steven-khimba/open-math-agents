@@ -1,0 +1,6 @@
+'StarCost1052.pair_digit' depends on axioms: [propext, Quot.sound]
+'StarCost1052.second_digit' depends on axioms: [propext, Quot.sound]
+'StarCost1052.opposite_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarCost1052.repeated_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarCost1052.cheap_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarCost1052.price' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+omit 7 upper ppm 1774474 lower ppm 1939175
+f=2 upper ppm 1973746 lower ppm 1991993
+f=3 upper ppm 1971990 lower ppm 1991993
+omit 11 upper ppm 1931834 lower ppm 1991993
+omit 13 upper ppm 1974486 lower ppm 1997823
+f=4 upper ppm 1978752 lower ppm 1998799
+omit 31 upper ppm 1924467 lower ppm 1998799
+at most five copies of 3 upper ppm 1978269 lower ppm 1999744
+omit 17 upper ppm 1928036 lower ppm 1999744
+omit 23 upper ppm 1959057 lower ppm 1999744
+omit 29 upper ppm 1977030 lower ppm 1999744
+omit 43 upper ppm 1994286 lower ppm 1999744
+omit 61 upper ppm 1991720 lower ppm 1999744
+omit 79 upper ppm 1977948 lower ppm 1999744
+omit 67 upper ppm 1996125 lower ppm 1999744
+omit 103 upper ppm 1995846 lower ppm 1999744
+omit 127 upper ppm 1998322 lower ppm 1999744
+omit 157 upper ppm 1998625 lower ppm 1999744
+omit both 47 and 59 upper ppm 1984913 lower ppm 1999744

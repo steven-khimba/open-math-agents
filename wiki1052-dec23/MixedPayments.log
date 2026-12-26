@@ -1,0 +1,3 @@
+'MixedPayments1052.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPayments1052.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPayments1052.total' depends on axioms: [propext, Classical.choice, Quot.sound]

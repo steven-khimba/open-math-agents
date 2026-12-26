@@ -1,0 +1,7 @@
+'DyadicSquare1052.conic' depends on axioms: [propext, Quot.sound]
+'DyadicSquare1052.local_obstruction' depends on axioms: [propext]
+'DyadicSquare1052.complete_square' depends on axioms: [propext, Quot.sound]
+'DyadicSquare1052.aligned_discriminant' depends on axioms: [propext, Quot.sound]
+'DyadicSquare1052.path_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicSquare1052.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicSquare1052.local_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

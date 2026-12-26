@@ -1,0 +1,6 @@
+6 split [] (rows, selections, indirect paths) {}
+60 split [] (rows, selections, indirect paths) {}
+90 split [3] (rows, selections, indirect paths) {3: (0, 1, 0)}
+87360 split [] (rows, selections, indirect paths) {}
+146361946186458562560000 split [5] (rows, selections, indirect paths) {5: (1, 1, 1)}
+local forest (5, 4, 4)

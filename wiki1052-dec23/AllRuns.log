@@ -1,0 +1,4 @@
+'AllRuns1052.square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllRuns1052.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllRuns1052.fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllRuns1052.down_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

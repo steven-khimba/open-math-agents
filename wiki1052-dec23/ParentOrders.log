@@ -1,0 +1,4 @@
+'ParentOrders1052.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParentOrders1052.firstHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParentOrders1052.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParentOrders1052.halfCase' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'Follow1052.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Follow1052.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Follow1052.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]

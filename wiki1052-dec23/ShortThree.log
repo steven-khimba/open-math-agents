@@ -1,0 +1,3 @@
+'ShortThree1052.parity_gain' depends on axioms: [propext, Quot.sound]
+'ShortThree1052.no_return' depends on axioms: [propext, Quot.sound]
+'ShortThree1052.spill' depends on axioms: [propext, Quot.sound]

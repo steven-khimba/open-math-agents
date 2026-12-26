@@ -1,0 +1,4 @@
+'ReverseDepth1052.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseDepth1052.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseDepth1052.amplification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseDepth1052.layer' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+Periods, disjoint nonempty runs, distinct windows within periods: 1450 13646 89429
+5000 fractional allocations, overlapping recipients and used loops: 13575 3762
+Local cost inequalities: 375000
+Exact unitary identities and copy availability on all five known examples
+Long-period integral, excess coefficient, joint coefficient: 0.04578096033358576 1.9084380793328284 1.3455421218727166

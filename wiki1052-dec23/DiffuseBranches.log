@@ -1,0 +1,5 @@
+'DiffuseBranches1052.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffuseBranches1052.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffuseBranches1052.fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffuseBranches1052.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffuseBranches1052.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]

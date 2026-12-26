@@ -1,0 +1,2 @@
+q 200005/147748 threshold 36937/200005 0.18468038299042525
+{'actual chain': 15, 'nonempty top run': 2422, 'synthetic chain': 25550, 'synthetic fork': 75318, 'vanishing join constant': 24, 'reciprocal candidates': 14, 'positive divisibility tests': 1, 'index tuples': 729, 'negative divisibility tests': 52}

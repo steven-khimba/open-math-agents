@@ -1,0 +1,5 @@
+'PairedTransfer1052.lower_composition' depends on axioms: [propext]
+'PairedTransfer1052.quotient_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedTransfer1052.small_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairedTransfer1052.elimination' depends on axioms: [propext, Quot.sound]
+'PairedTransfer1052.term_positive' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+five examples {'excess': 0, 'corrected': 0, 'shared': 31, 'pruned': 42, 'layers': 68, 'forest partitions': 68, 'balanced': 4}
+extra local tests {'excess': 29, 'corrected': 2488, 'shared': 12278, 'pruned': 12219, 'layers': 14179, 'balanced': 97}
+terminals {'nonempty': 13554, 'walks': 9, 'shared': 12309}
+{'binary': 720, 'odd': 2160}

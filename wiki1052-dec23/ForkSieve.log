@@ -1,0 +1,4 @@
+'ForkSieve1052.fork_det' depends on axioms: [propext, Quot.sound]
+'ForkSieve1052.chain_det' depends on axioms: [propext, Quot.sound]
+'ForkSieve1052.graph_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkSieve1052.one_hit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,26 @@
+p 7 0 1 junctions 3 arcs 6 letters 8
+width 2 isolated 0 mixed 0 losses 1
+p 11 0 1 junctions 27 arcs 50 letters 66
+width 2 isolated 0 mixed 0 losses 5
+p 13 2 13 junctions 229 arcs 387 letters 542
+width 6 isolated 0 mixed 0 losses 37
+p 17 16 15 junctions 1968 arcs 3182 letters 5209
+width 9 isolated 0 mixed 0 losses 233
+p 19 16 21 junctions 19027 arcs 29925 letters 61028
+width 13 isolated 0 mixed 0 losses 582
+p 23 23 30 junctions 185712 arcs 287468 letters 777169
+width 25 isolated 0 mixed 0 losses 1295
+p 31 44 48 junctions 1935442 arcs 2958588 letters 11371319
+width 51 isolated 6 mixed 0 losses 3643
+p 29 96 86 junctions 7500272 arcs 11342555 letters 85213235
+width 107 isolated 10 mixed 0 losses 13025
+p 37 164 140 junctions 10223239 arcs 15371578 letters 350919028
+width 371 isolated 2 mixed 0 losses 45765
+p 41 151 72 junctions 4 arcs 6 letters 225202
+mixed length 22 witness 47 turns 6
+mixed length 62 witness 43 turns 2
+mixed length 100 witness 47 turns 1
+width 1320 isolated 402 mixed 3 losses 129778
+p 43 0 0 junctions 0 arcs 0 letters 127600
+width 0 isolated 20 mixed 0 losses 132416
+bound on five-steps 132416

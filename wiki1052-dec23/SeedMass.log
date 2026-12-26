@@ -1,0 +1,4 @@
+'SeedMass1052.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedMass1052.unsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedMass1052.three_cost' depends on axioms: [propext, Quot.sound]
+'SeedMass1052.dyadic' depends on axioms: [propext, Quot.sound]

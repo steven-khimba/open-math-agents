@@ -1,0 +1,7 @@
+101 rational transition bounds and induction margin passed
+6 a 1 b 1 K 1 exact final deficit 0
+60 a 2 b 1 K 1 exact final deficit 0
+90 a 1 b 1 K 1 exact final deficit 0
+87360 a 6 b 2 K 3 exact final deficit 0
+146361946186458562560000 a 18 b 6 K 11 exact final deficit 0
+663210 long transition gap checks passed

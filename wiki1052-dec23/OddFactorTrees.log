@@ -1,0 +1,3 @@
+'OddFactorTrees1052.omitted_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddFactorTrees1052.split_loss' depends on axioms: [propext, Quot.sound]
+'OddFactorTrees1052.near_error' depends on axioms: [propext, Classical.choice, Quot.sound]

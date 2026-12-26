@@ -1,0 +1,5 @@
+'PrimeLedger1052.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLedger1052.cost_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLedger1052.priced_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLedger1052.end_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLedger1052.AA' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'LayerForest1052.product_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerForest1052.undershoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerForest1052.unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerForest1052.gap' depends on axioms: [propext, Classical.choice, Quot.sound]

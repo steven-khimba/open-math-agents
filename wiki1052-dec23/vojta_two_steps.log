@@ -1,0 +1,3 @@
+{'irreducible binomials': 612, 'paths with an arbitrary omitted edge': 4000, 'fractional offsets': 3581, 'homogeneous specialisations': 4000, 'increasing trees': 874, 'trees allowing two losses': 196}
+first permissible abstract tree (size, parents, maximum losses per path): (6, (0, 0, 1, 1, 2), [0, 1, 1, 2, 2, 1])
+joint products: 400 with overlaps: 400

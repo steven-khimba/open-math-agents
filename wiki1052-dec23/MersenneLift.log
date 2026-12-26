@@ -1,0 +1,4 @@
+'MersenneLift1052.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MersenneLift1052.squareStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MersenneLift1052.exception' depends on axioms: [propext, Quot.sound]
+'MersenneLift1052.twice' depends on axioms: [propext]

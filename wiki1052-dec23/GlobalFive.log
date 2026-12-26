@@ -1,0 +1,4 @@
+'GlobalFive1052.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalFive1052.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalFive1052.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalFive1052.small_edge' depends on axioms: [propext, Classical.choice, Quot.sound]

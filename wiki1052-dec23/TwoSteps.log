@@ -1,0 +1,6 @@
+'TwoSteps1052.mod_three' depends on axioms: [propext]
+'TwoSteps1052.mod_five' depends on axioms: [propext]
+'TwoSteps1052.shift' depends on axioms: [propext, Quot.sound]
+'TwoSteps1052.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSteps1052.path_count' depends on axioms: [propext, Quot.sound]
+'TwoSteps1052.charge' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+Even powers: 494 reverse obstructions using primes through 139.
+{1: [3], 2: [5], 4: [17], 8: [257], 32: [641, 6700417], 16: [65537], 4096: [114689], 64: [274177], 2048: [319489, 974849], 512: [2424833], 262144: [13631489]}
+pair 641 6700417
+pair 274177 67280421310721
+cofactor 512 2424833 largest auxiliary 311
+cofactor 2048 319489 largest auxiliary 1571
+cofactor 4096 114689 largest auxiliary 5449
+cofactor 262144 13631489 largest auxiliary 542599
+surviving first step 17 2 16
+surviving first step 257 5 256
+not a power, largest auxiliary 5449
+surviving first step 65537 4 256
+not a power, largest auxiliary 5449

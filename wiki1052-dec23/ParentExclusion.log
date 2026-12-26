@@ -1,0 +1,2 @@
+'ParentExclusion1052.pairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParentExclusion1052.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]

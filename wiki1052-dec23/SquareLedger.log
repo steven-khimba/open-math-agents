@@ -1,0 +1,6 @@
+'SquareLedger1052.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareLedger1052.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareLedger1052.predecessor_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareLedger1052.AF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareLedger1052.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquareLedger1052.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+Known examples {'odd cuts': 2069, 'quotient layers': 5, 'shifted layers': 0, 'cut ratios': 35, 'private coordinates': 34, 'partial inputs': 0, 'interior crossings': 19}
+Synthetic stars {'quotient layers': 604, 'shifted layers': 128, 'cut ratios': 2753, 'private coordinates': 2979, 'partial inputs': 2979, 'interior crossings': 0}
+Weight controls {'trimmed': 84, 'balanced lists': 1440}
+Volume bounds checked 300

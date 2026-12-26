@@ -1,0 +1,3 @@
+'PatternSpacing1052.determinant' depends on axioms: [propext, Quot.sound]
+'PatternSpacing1052.common' depends on axioms: [propext, Quot.sound]
+'PatternSpacing1052.reduction' depends on axioms: [propext, Quot.sound]

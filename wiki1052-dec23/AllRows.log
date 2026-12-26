@@ -1,0 +1,3 @@
+'AllRows1052.charge' depends on axioms: [propext, Quot.sound]
+'AllRows1052.cost' depends on axioms: [propext, Quot.sound]
+'AllRows1052.five' depends on axioms: [propext, Classical.choice, Quot.sound]

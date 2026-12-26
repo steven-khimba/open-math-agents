@@ -1,0 +1,15 @@
+293 tested 1230 largest bits 226 reserved bits 2146
+21317 tested 1228 largest bits 264 reserved bits 2510
+1556069 tested 1228 largest bits 244 reserved bits 2314
+1753 tested 1227 largest bits 217 reserved bits 2080
+756249049 tested 1221 largest bits 452 reserved bits 4414
+65298837553 tested 1219 largest bits 415 reserved bits 4014
+141371889937 tested 1226 largest bits 608 reserved bits 5946
+total distinct primes including core 8583
+groups 1 layers exponent 1200 double exponential index 560
+groups 2 layers exponent 2400 double exponential index 1160
+groups 3 layers exponent 3600 double exponential index 1760
+groups 4 layers exponent 4800 double exponential index 2360
+groups 5 layers exponent 6000 double exponential index 2960
+groups 6 layers exponent 7200 double exponential index 3560
+groups 7 layers exponent 8400 double exponential index 4160

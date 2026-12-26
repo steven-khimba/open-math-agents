@@ -1,0 +1,13 @@
+L 4 cutoff 1 discarded 55721 retained 32753
+L 4 cutoff 50 discarded 26500 retained 61974
+L 4 cutoff 1000 discarded 10888 retained 77586
+L 8 cutoff 1 discarded 67041 retained 21433
+L 8 cutoff 50 discarded 35273 retained 53201
+L 8 cutoff 1000 discarded 16799 retained 71675
+L 16 cutoff 1 discarded 71259 retained 17215
+L 16 cutoff 50 discarded 35274 retained 53200
+L 16 cutoff 1000 discarded 14409 retained 74065
+L 32 cutoff 1 discarded 75967 retained 12507
+L 32 cutoff 50 discarded 36840 retained 51634
+L 32 cutoff 1000 discarded 10181 retained 78293
+Passed 160000 divisor products and 12 source/target filter runs.

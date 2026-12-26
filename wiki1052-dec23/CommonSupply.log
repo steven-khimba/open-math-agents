@@ -1,0 +1,3 @@
+'CommonSupply1052.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSupply1052.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CommonSupply1052.common' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+unitary perfect examples {'identities': 2051, 'gained copies': 0, 'lost copies': 0, 'extra input groups': 902, 'forests and decompositions': 1034}
+synthetic counts {'identities': 3, 'gained copies': 1, 'lost copies': 2, 'extra input groups': 0, 'forests and decompositions': 1, 'paired choices': 40, 'discarded losses': 1, 'synthetic indices': 720, 'dyadic intervals': 54867, 'exceptional integer pairs': 31616}

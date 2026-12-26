@@ -1,0 +1,3 @@
+'BinaryDensity1052.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDensity1052.noCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDensity1052.room' depends on axioms: [propext, Classical.choice, Quot.sound]

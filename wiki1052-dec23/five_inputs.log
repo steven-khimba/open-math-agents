@@ -1,0 +1,5 @@
+5 False 0.9983893281548318 ((Fraction(7, 20), Fraction(3, 10), Fraction(3, 20), Fraction(1, 10), Fraction(1, 20)), 0) 0.998391856538
+3 True 0.9985280729928053 ((Fraction(1, 2), Fraction(1, 6), Fraction(1, 6)), 0) 0.998614666101
+small leading residual 0.9984967461471369 double self 0.9986151455574144 vs 0.9986687654964
+3 446 vertex occurrences matched
+5 2770 vertex occurrences matched

@@ -1,0 +1,4 @@
+'MovingPrefix1052.elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingPrefix1052.one_change' depends on axioms: [propext, Quot.sound]
+'MovingPrefix1052.no_cancel' depends on axioms: [propext]
+'MovingPrefix1052.prefixBound' depends on axioms: [propext, Classical.choice, Quot.sound]

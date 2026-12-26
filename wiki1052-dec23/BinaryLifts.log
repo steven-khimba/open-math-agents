@@ -1,0 +1,6 @@
+'BinaryLifts1052.residue_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryLifts1052.local_counts' depends on axioms: [propext, Quot.sound]
+'BinaryLifts1052.lower_bound' depends on axioms: [propext, Quot.sound]
+'BinaryLifts1052.q41' depends on axioms: [propext]
+'BinaryLifts1052.collisions' depends on axioms: [propext]
+'BinaryLifts1052.gap' depends on axioms: [propext]

@@ -1,0 +1,4 @@
+'FiveTransfer1052.leftover' depends on axioms: [propext, Quot.sound]
+'FiveTransfer1052.quadratic_identity' depends on axioms: [propext, Quot.sound]
+'FiveTransfer1052.derivative_unit' depends on axioms: [propext, Quot.sound]
+'FiveTransfer1052.cost' depends on axioms: [propext, Classical.choice, Quot.sound]

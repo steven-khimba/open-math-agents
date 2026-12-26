@@ -1,0 +1,3 @@
+{'signed_truncations': 220248, 'negative': 105424, 'no_wrap': 4285, 'unique_minimum': 975}
+{'carry_tests': 117, 'coincident_minima': 117}
+{'pure_rows': 255}

@@ -1,0 +1,3 @@
+'Height1052.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Height1052.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Height1052.area' depends on axioms: [propext, Classical.choice, Quot.sound]

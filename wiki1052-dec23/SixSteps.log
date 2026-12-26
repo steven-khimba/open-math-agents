@@ -1,0 +1,4 @@
+'SixSteps1052.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSteps1052.impossible_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSteps1052.exact_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixSteps1052.exception' depends on axioms: [propext, Quot.sound]

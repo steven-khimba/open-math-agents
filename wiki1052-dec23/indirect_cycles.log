@@ -1,0 +1,7 @@
+5 13 () ()
+5 13 () (17, 9)
+89 233 () ()
+3499 20681 (6121501, 82723) (213851881,)
+22483 567961 () (246998237,)
+path counts by intermediate lengths {(0, 0): 2, (0, 2): 1, (2, 1): 1, (0, 1): 1}
+binary transitions, exponent bounds and square-root checks passed

@@ -1,0 +1,5 @@
+'LayerRadicals1052.cancel_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerRadicals1052.radical_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerRadicals1052.geometric_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerRadicals1052.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerRadicals1052.stable_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

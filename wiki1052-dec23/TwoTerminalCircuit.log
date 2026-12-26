@@ -1,0 +1,5 @@
+'TwoTerminalCircuit1052.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerminalCircuit1052.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerminalCircuit1052.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerminalCircuit1052.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoTerminalCircuit1052.commonInput' depends on axioms: [propext, Classical.choice, Quot.sound]

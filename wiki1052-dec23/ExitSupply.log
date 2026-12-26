@@ -1,0 +1,4 @@
+'ExitSupply1052.odd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExitSupply1052.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExitSupply1052.chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExitSupply1052.label_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

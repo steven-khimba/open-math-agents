@@ -1,0 +1,5 @@
+'DenseDivisibility1052.power_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseDivisibility1052.variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DenseDivisibility1052.path_start' depends on axioms: [propext]
+'DenseDivisibility1052.step_update' depends on axioms: [propext]
+'DenseDivisibility1052.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

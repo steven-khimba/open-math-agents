@@ -1,0 +1,3 @@
+'BranchedReturns1052.single_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchedReturns1052.threshold' depends on axioms: [propext, Quot.sound]
+'BranchedReturns1052.doubling' depends on axioms: [propext, Quot.sound]

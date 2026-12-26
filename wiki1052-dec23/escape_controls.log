@@ -1,0 +1,5 @@
+1133 checkpoints, 121434426 prefix tuples, 5063 at the deletion test
+28 reverse descents to a composite quotient
+All multiplicity patterns with tau at most 8 checked
+2040 comparisons of omission before and after deletion
+957 odd-power checks for the Mersenne exception

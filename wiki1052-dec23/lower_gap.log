@@ -1,0 +1,4 @@
+Limiting upper 0.26612119, lower 0.29378667
+Five examples, 15 transitions and 15 odd divisibilities
+10000 synthetic transitions and 30000 completed square identities passed
+10000 all-prime prefix tests for n = 2 through 10001 passed

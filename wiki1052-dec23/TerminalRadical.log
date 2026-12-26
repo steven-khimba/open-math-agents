@@ -1,0 +1,5 @@
+'TerminalRadical1052.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalRadical1052.onePole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalRadical1052.rationalPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalRadical1052.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalRadical1052.third' depends on axioms: [propext, Classical.choice, Quot.sound]

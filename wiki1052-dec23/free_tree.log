@@ -1,0 +1,2 @@
+r 100000/36937 transition 36937/400015 exponent 136942/400015 0.34234216216891866
+{'real decompositions': 20, 'interior omission of one': 3439, 'multiple side roots': 19357, 'only large step omitted': 102, 'known examples': 5, 'known trees': 9, 'synthetic decompositions': 19971, 'synthetic trees': 600}

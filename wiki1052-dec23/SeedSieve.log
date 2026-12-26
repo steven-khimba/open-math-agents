@@ -1,0 +1,4 @@
+'SeedSieve1052.path_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedSieve1052.clean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedSieve1052.payment' depends on axioms: [propext, Quot.sound]
+'SeedSieve1052.block_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

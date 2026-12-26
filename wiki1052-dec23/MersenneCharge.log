@@ -1,0 +1,2 @@
+MersenneCharge1052.roundIndex (m l : ℕ) (hl : l % 4 = 3) (hm : m % 8 = 0) (h : 1120 * m < 1512 + 2187 * l) :
+  m ≤ 2 * (l - 1)

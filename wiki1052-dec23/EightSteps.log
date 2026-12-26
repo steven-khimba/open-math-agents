@@ -1,0 +1,5 @@
+'EightSteps1052.triple' depends on axioms: [propext, Quot.sound]
+'EightSteps1052.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightSteps1052.path_loss' depends on axioms: [propext, Quot.sound]
+'EightSteps1052.cost_bound' depends on axioms: [propext, Quot.sound]
+'EightSteps1052.step_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

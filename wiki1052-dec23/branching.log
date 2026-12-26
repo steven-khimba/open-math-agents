@@ -1,0 +1,5 @@
+two-child prime cases 27 nonconstant gcd 0
+synthetic order dividing 2 gcd 2*X**2 - 1
+synthetic order dividing 3 gcd 4*X**4 - 4*X**3 + 2*X**2 - 2*X + 1
+synthetic order dividing 4 gcd 2*X**2 - 2*X + 1
+principal-unit lifts 267 coordinates losing precision 305

@@ -1,0 +1,3 @@
+'ThreeChains1052.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeChains1052.bands' depends on axioms: [propext, Quot.sound]
+'ThreeChains1052.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

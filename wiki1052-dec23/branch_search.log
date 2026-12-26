@@ -1,0 +1,25 @@
+Mersenne 13 Mersenne oeis-a294200
+orderOf_two 17 oeis-a006694 oeis-a217835 oeis-a220020 oeis-a221855 oeis-a220019 Erdos977 None oeis-a344146 wp-lenstra-pomerance-wagstaff-conjectu
+ord_two 14 oeis-a006694 oeis-a351889 mo-486766 mo-314495 oeis-a019442 Erdos1160 oeis-a217835 oeis-a220020 oeis-a221855 Erdos11 oeis-a220019 S
+orderOf_dvd 24 Erdos977 oeis-a217835 oeis-a396456 mo-237783 Arxiv oeis-a307244 Erdos1160 oeis-a084013 OeisA117545 mo-509986 oeis-a000215 OeisA232
+primitive_root 44 ArtinPrimitiveRootsConjecture mo-245346 mo-64939 oeis-a366410
+powers_of_two 24 oeis-a394432 OeisA212844 oeis-a319940 oeis-a248029 OeisA109671 Erdos60 oeis-a340801 oeis-a010048 oeis-a270360 mo-389815 PartitionP
+sum_two_powers 24 None oeis-a320574 oeis-a217499 oeis-a230366 Erdos1182 ErdosMoser PartitionParity mo-504200 ChowlaLiouvilleConjecture EulerSumOfPow
+binary_expansion 2 oeis-a350520 opg-a-discrete-iteration-related-to-pierce-expansions
+additive_energy 25 Erdos142 Erdos1132 Erdos40 Erdos323 Erdos101 Erdos52 Erdos785 Erdos500 erdos-201 Erdos657
+sum_product 11 mo-207688 mo-453529 oeis-a277411 mo-392513 oeis-a182750 Erdos940 oeis-a357638 erdos-1039 mo-315279
+Sidon 18 Erdos757 Erdos156 Erdos329 Erdos1191 None erdos-530
+multiplicative_subgroup 25 CongruentNumber mse-3925067 mo-165301 mo-111508 mo-488946 mo-235376 mo-178643 mo-349926 Erdos1160 mo-406799 mo-86237 mo-242299 mo-
+exponential_sum 18 mo-459833 OeisA41 None wpc-exponential-closedness mo-204459 Erdos312 TarskiExponentialFunctionProblem Erdos687 Erdos375 oeis-a3005
+large_sieve 24 Erdos1109 oeis-a085265 oeis-a345128 Erdos11 oeis-a214016 mo-338963 Erdos653 Erdos396 opg-2-accessibility-of-primes
+disjoint_paths 11 mo-370310 mo-103442 arxiv-2502 mo-313558 Erdos743 opg-edge-disjoint-hamilton-cycles LovaszConjecture Erdos64 arxiv-2402
+prime_pairs 17 oeis-a400541 oeis-a075594 oeis-a389789 oeis-a117351 oeis-a284049 mse-5150281 oeis-a387940 oeis-a002145 oeis-a188934 oeis-a279419 o
+sum_of_powers 7 EulerSumOfPowers
+order_mod 9 oeis-a178612 oeis-a394432 mo-64939 Erdos1160 oeis-a107360 mse-3587363
+shifted_prime 1 oeis-a069931
+two_powers 22 oeis-a394432 oeis-a068206 oeis-a177111 oeis-a156552 None mo-389815 oeis-a064377 oeis-a001570 oeis-a320574 oeis-a349325 oeis-a01004
+sparse_polynomial 8 arxiv-1803 mo-324714 Erdos517 arxiv-2402 oeis-a048963 Erdos95 Green82 Erdos396
+prime_divisors 12 oeis-a297844 oeis-a160686 oeis-a220848 oeis-a247077 oeis-a357601 oeis-a093892 oeis-a093504 oeis-a356850 oeis-a377879 Erdos470 Oeis
+prime_factors 11 oeis-a211337 Erdos1057 oeis-a353917 oeis-a084091 oeis-a375281 oeis-a255679 arxiv-1803 oeis-a182167 arxiv-2604 mo-507228
+sieve_bound 16 oeis-a263427 Erdos980 Erdos950 oeis-a049591 oeis-a265733 oeis-a397683 Erdos396 oeis-a308728 Erdos143 Erdos782
+power_residue 10 oeis-a330423 oeis-a396969 oeis-a000166 oeis-a214797 mo-176296 Erdos940 mo-386881 mse-537719 mo-466144

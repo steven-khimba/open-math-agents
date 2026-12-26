@@ -1,0 +1,4 @@
+'SeedWeights1052.cheap' depends on axioms: [propext, Quot.sound]
+'SeedWeights1052.forbidden' depends on axioms: [propext, Quot.sound]
+'SeedWeights1052.oddCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedWeights1052.evenCost' depends on axioms: [propext, Classical.choice, Quot.sound]

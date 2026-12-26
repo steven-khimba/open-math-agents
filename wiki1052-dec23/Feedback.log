@@ -1,0 +1,3 @@
+'Feedback1052.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feedback1052.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Feedback1052.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]

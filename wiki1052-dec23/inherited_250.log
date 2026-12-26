@@ -1,0 +1,3 @@
+Index limit 250 distinct roots 663 verified factorizations 1158
+Shape counts {'single': 1, 'pair': 4, 'excluded': 649, 'chain': 4, 'fork': 5}
+Survivors [(1, 3, 1, 'single'), (2, 5, 1, 'pair'), (5, 11, 1, 'pair'), (6, 13, 1, 'pair'), (7, 43, 1, 'chain'), (9, 19, 1, 'chain'), (10, 41, 1, 'fork'), (26, 53, 1, 'chain'), (30, 61, 1, 'pair'), (36, 433, 1, 'fork'), (37, 1777, 1, 'fork'), (41, 83, 1, 'fork'), (53, 107, 1, 'chain'), (190, 761, 1, 'fork')]

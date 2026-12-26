@@ -1,0 +1,2 @@
+'RadicalPacking1052.spacing' depends on axioms: [propext, Quot.sound]
+'RadicalPacking1052.packing' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Cumulative1052.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cumulative1052.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cumulative1052.odd_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cumulative1052.small_case' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+{'layers': 21, 'returns': 55, 'indices': 50, 'internal': 5, 'five tests': 17}
+7 43
+13 2731
+19 174763
+31 715827883
+37 1777
+43 2932031007403
+61 768614336404564651
+67 7327657
+73 1753
+79 201487636602438195784363
+97 971
+Exact prime certificates checked through index 102

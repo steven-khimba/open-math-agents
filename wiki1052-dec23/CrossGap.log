@@ -1,0 +1,4 @@
+'CrossGap1052.odd_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossGap1052.odd_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossGap1052.even_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossGap1052.even_both' depends on axioms: [propext, Classical.choice, Quot.sound]

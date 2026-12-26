@@ -1,0 +1,4 @@
+'PairSpacing1052.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSpacing1052.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSpacing1052.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSpacing1052.packing' depends on axioms: [propext, Classical.choice, Quot.sound]

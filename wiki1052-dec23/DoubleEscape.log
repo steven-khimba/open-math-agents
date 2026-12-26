@@ -1,0 +1,4 @@
+'DoubleEscape1052.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleEscape1052.column_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleEscape1052.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleEscape1052.gap_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

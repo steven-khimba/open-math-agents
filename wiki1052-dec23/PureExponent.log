@@ -1,0 +1,4 @@
+'PureExponent1052.mixed' depends on axioms: [propext, Quot.sound]
+'PureExponent1052.squareStep' depends on axioms: [propext, Quot.sound]
+'PureExponent1052.exactBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureExponent1052.impossible' depends on axioms: [propext, Quot.sound]

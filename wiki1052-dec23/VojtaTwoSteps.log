@@ -1,0 +1,6 @@
+'VojtaTwoSteps1052.form_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VojtaTwoSteps1052.affine_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VojtaTwoSteps1052.affine_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VojtaTwoSteps1052.child_dvd' does not depend on any axioms
+'VojtaTwoSteps1052.shift_specialise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VojtaTwoSteps1052.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]

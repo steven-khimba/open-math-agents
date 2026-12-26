@@ -1,0 +1,4 @@
+'TreeRamification1052.tensor_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeRamification1052.no_unramified_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeRamification1052.crossing_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeRamification1052.zero_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]

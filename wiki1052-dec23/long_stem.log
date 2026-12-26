@@ -1,0 +1,9 @@
+Base screen primes [3, 5, 7, 11, 13, 19, 29, 31, 37, 41, 43, 61, 71, 73, 109, 113, 127, 151, 181, 211, 281, 331, 337, 421, 631, 1321, 1429]
+Initial residues [0]
+Second residues and profile counts {1: 15, 1259: 74}
+Through 1259 primitive root primes 79 odd factors 41
+Excluded t=1.. 285 by gcd 150 by row 135
+Through 360000 primitive root primes 11467 odd factors 3629
+Excluded t=1.. 10000 by gcd 7156 by row 2844
+Through 12600000 primitive root primes 308514 odd factors 77926
+All checks passed

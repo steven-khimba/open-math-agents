@@ -1,0 +1,4 @@
+'RawFour1052.divide_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawFour1052.precision_step' depends on axioms: [propext, Quot.sound]
+'RawFour1052.shift_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RawFour1052.endpoint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

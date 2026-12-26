@@ -1,0 +1,3 @@
+'Routing1052.transfer' depends on axioms: [propext]
+'Routing1052.order_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routing1052.three_sets' depends on axioms: [propext, Classical.choice, Quot.sound]

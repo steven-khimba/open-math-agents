@@ -1,0 +1,3 @@
+'OrderGap1052.overlap' depends on axioms: [propext, Quot.sound]
+'OrderGap1052.spacing' depends on axioms: [propext, Quot.sound]
+'OrderGap1052.gap' depends on axioms: [propext, Classical.choice, Quot.sound]

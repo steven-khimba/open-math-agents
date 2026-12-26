@@ -1,0 +1,2 @@
+{'forests': 652, 'partial inputs': 360, 'tied': 646, 'partial': 186, 'paths': 1988, 'partial paths': 270, 'multiple steps': 1018, 'folded at parent': 1068, 'folded at origin': 920, 'three-site inequalities': 1788, 'surviving ancestor': 452}
+entropy lower bound 2.0316830246856328

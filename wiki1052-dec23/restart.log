@@ -1,0 +1,12 @@
+Residues and counts {0: 59, 430: 1244, 1150: 4491, 1258: 212}
+Through 12600000 primitive root primes 308514 odd factors 77926
+First missing odd prime 58379
+Through 430 primitive root primes 34 odd factors 20
+Excluded in 430 1257 2
+Through 1258 primitive root primes 78 odd factors 41
+Excluded in 1258 4999 12
+Through 5000 primitive root primes 255 odd factors 110
+Excluded in 5000 58349 170
+Through 58350 primitive root primes 2205 odd factors 811
+Final period bit length 9495
+All checks passed

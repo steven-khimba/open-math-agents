@@ -1,0 +1,3 @@
+primes in [5,100000], successive survivor counts {'primes': 9590, 'square': 4786, 'period': 3301, 'auxiliary': 3094, 'small': 1227}
+all (p,h,q) with p in [5,10000] [(5, 1, 11), (53, 3, 107), (97, 5, 971), (4373, 7, 8747)]
+shape counts q in [11,200000], (t,h mod 2,v2(order)) {(2, 1, 1): 4, (1, 0, 3): 2, (1, 1, 2): 2}

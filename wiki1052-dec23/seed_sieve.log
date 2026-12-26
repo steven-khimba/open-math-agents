@@ -1,0 +1,3 @@
+mode 1 witnesses 15 cases 5031 vertices covered [(0, 4905), (2, 118), (3, 8)]
+mode 2 witnesses 28 cases 5028 vertices covered [(0, 4963), (2, 65)]
+Finite tests use only source primes below 120.

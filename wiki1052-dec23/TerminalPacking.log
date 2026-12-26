@@ -1,0 +1,2 @@
+'TerminalPacking1052.packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalPacking1052.lower' depends on axioms: [propext, Classical.choice, Quot.sound]

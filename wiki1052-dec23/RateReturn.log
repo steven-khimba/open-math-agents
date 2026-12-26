@@ -1,0 +1,3 @@
+'RateReturn1052.trace_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RateReturn1052.finite_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RateReturn1052.rate_line' depends on axioms: [propext, Classical.choice, Quot.sound]

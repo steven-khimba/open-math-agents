@@ -1,0 +1,9 @@
+{'groups': 442, 'with imprimitive factor': 50, '>=4 events': 65, 'rows checked': 2580, 'processed corrections': 226} distinct encodings 1376
+prime factors 4 partitions 3 largest inclusion probability 1/3
+prime factors 5 partitions 10 largest inclusion probability 1/10
+prime factors 6 partitions 15 largest inclusion probability 1/5
+prime factors 7 partitions 105 largest inclusion probability 2/21
+prime factors 8 partitions 105 largest inclusion probability 1/7
+prime factors 9 partitions 1260 largest inclusion probability 1/12
+prime factors 10 partitions 945 largest inclusion probability 1/9
+prime factors 11 partitions 17325 largest inclusion probability 4/55

@@ -1,0 +1,2 @@
+unitary perfect examples {'forests and decompositions': 1034, 'extra inputs': 902, 'empty layers': 6179, 'cuts': 6874, 'boundary roots': 10712, 'nonempty path layers': 4844, 'forked layers': 2688}
+synthetic checks {'rounded unit': 9789, 'rounded with multiplier': 19575, 'negative block digits': 37968, 'even exception': 9789, 'mod 29': 109, 'coprime factorisations': 4}

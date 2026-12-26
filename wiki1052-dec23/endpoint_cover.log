@@ -1,0 +1,15 @@
+r>=5 bound below 903554 /10^6
+1 maximum row sum <= 1244131 /10^6
+2 maximum row sum <= 1134632 /10^6
+3 maximum row sum <= 1091811 /10^6
+4 maximum row sum <= 1055625 /10^6
+5 maximum row sum <= 991383 /10^6
+6 maximum row sum <= 949701 /10^6
+7 maximum row sum <= 905187 /10^6
+8 maximum row sum <= 861068 /10^6
+9 maximum row sum <= 821287 /10^6
+10 maximum row sum <= 782214 /10^6
+11 maximum row sum <= 745184 /10^6
+12 maximum row sum <= 710054 /10^6
+two odd bases >=5 bound below 992360 /10^6
+3 and extra alphabet mass <=1/80 bound below 855195 /10^6

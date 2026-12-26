@@ -1,0 +1,4 @@
+'OddExponent1052.difference' depends on axioms: [propext, Quot.sound]
+'OddExponent1052.odd_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddExponent1052.bound' depends on axioms: [propext, Quot.sound]
+'OddExponent1052.exceptional' depends on axioms: [propext]

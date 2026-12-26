@@ -1,0 +1,4 @@
+'SeedLayers1052.kept' depends on axioms: [propext, Quot.sound]
+'SeedLayers1052.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedLayers1052.lift' depends on axioms: [propext]
+'SeedLayers1052.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]

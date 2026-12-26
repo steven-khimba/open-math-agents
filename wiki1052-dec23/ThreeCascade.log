@@ -1,0 +1,3 @@
+'ThreeCascade1052.force' depends on axioms: [propext]
+'ThreeCascade1052.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCascade1052.count' depends on axioms: [propext, Quot.sound]

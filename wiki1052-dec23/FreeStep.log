@@ -1,0 +1,7 @@
+'FreeStep1052.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeStep1052.substituted_gap' depends on axioms: [propext, Quot.sound]
+'FreeStep1052.three_terms' depends on axioms: [propext, Quot.sound]
+'FreeStep1052.degree_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeStep1052.double_gap' depends on axioms: [propext, Quot.sound]
+'FreeStep1052.tree_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeStep1052.trade' depends on axioms: [propext, Classical.choice, Quot.sound]

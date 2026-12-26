@@ -1,0 +1,4 @@
+'Ascent1052.quotient' depends on axioms: [propext, Quot.sound]
+'Ascent1052.terminal_count' depends on axioms: [propext, Quot.sound]
+'Ascent1052.five_residue' depends on axioms: [propext, Quot.sound]
+'Ascent1052.single_base' depends on axioms: [propext, Quot.sound]

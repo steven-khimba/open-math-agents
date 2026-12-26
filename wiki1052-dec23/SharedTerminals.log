@@ -1,0 +1,6 @@
+'SharedTerminals1052.deficientColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedTerminals1052.productCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedTerminals1052.shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedTerminals1052.allTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedTerminals1052.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedTerminals1052.closed' depends on axioms: [propext, Classical.choice, Quot.sound]

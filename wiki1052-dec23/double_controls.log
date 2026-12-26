@@ -1,0 +1,4 @@
+A: 1543 levels, 1480322604 tuples, 7122 checked at precision 450
+B: 320 levels, 143638 tuples, 873 at relative length 225, 11 final shapes
+77 insertions verified against the full integer product and the run lengths
+Boundary step inequalities checked for all offsets 322 through 599 at six starting distances

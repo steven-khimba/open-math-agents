@@ -1,0 +1,5 @@
+'OrdinaryRows1052.forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryRows1052.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryRows1052.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryRows1052.ratio_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrdinaryRows1052.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]

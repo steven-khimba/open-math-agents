@@ -1,0 +1,3 @@
+'LayerDensity1052.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerDensity1052.small_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerDensity1052.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

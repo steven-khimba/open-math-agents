@@ -1,0 +1,4 @@
+'EffectiveInputs1052.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveInputs1052.smallDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveInputs1052.largeDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveInputs1052.margin' depends on axioms: [propext, Classical.choice, Quot.sound]

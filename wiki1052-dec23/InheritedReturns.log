@@ -1,0 +1,2 @@
+'InheritedReturns1052.clip' depends on axioms: [propext]
+'InheritedReturns1052.fourth_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

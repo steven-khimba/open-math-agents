@@ -1,0 +1,11 @@
+Both graph transcripts agree on final junction and arc counts
+Every starting residue excluded on all three mixed cycles
+Total letter allowance 132416
+Nonunit step bound for one path with arbitrary odd anchor 5507425
+Numerical coefficients 0.3504402252257389 0.2569122901767645 0.6610435172091815
+n 6 D0 1 anchors [1]
+n 60 D0 1 anchors [1]
+n 90 D0 3 anchors []
+n 87360 D0 1 anchors [1, 1]
+n 146361946186458562560000 D0 5 anchors [1, 5, 55]
+abundance prefix checks 5095 path covers 1275

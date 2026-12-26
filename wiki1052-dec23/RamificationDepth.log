@@ -1,0 +1,4 @@
+'RamificationDepth1052.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamificationDepth1052.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamificationDepth1052.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamificationDepth1052.index' depends on axioms: [propext, Classical.choice, Quot.sound]

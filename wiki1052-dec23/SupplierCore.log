@@ -1,0 +1,3 @@
+'SupplierCore1052.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupplierCore1052.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SupplierCore1052.noCover' depends on axioms: [propext, Classical.choice, Quot.sound]

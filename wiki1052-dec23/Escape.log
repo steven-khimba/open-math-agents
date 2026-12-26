@@ -1,0 +1,4 @@
+'Escape1052.low_terms' depends on axioms: [propext, Quot.sound]
+'Escape1052.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape1052.remove_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape1052.same_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]

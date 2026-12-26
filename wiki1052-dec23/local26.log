@@ -1,0 +1,18 @@
+2 -1 [2]
+2 1 [2]
+4 -1 [2, 1]
+4 1 [1, 2]
+8 -1 [1, 2]
+8 1 [1, 2]
+16 -1 [1, 2]
+16 1 [1, 2]
+32 -1 [1, 2]
+32 1 [1, 2]
+64 -1 [1, 2]
+64 1 [1, 2]
+128 -1 [1, 2]
+128 1 [1, 2]
+48 norm identities passed
+H 2 odd J up to 50000 factor pairs 106661 no integral D
+H 4 odd J up to 500 factor pairs 713 no integral D
+H 8 odd J up to 40 factor pairs 91 no integral D

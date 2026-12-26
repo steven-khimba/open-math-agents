@@ -1,0 +1,6 @@
+'BoundaryCovers1052.new_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCovers1052.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCovers1052.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCovers1052.centre_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCovers1052.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryCovers1052.cover' depends on axioms: [propext, Classical.choice, Quot.sound]

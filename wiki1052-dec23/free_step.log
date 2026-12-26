@@ -1,0 +1,3 @@
+r 100000/51381 transition 4671/36365 exponent 151386/400015 0.37845080809469644
+common-root path [31, 61, 121, 241] a 12
+{'omissions': 75379, 'after interior omission': 50052, 'nonempty run': 29010, 'omitted branch': 31441, 'known covers': 57, 'synthetic words': 12500, 'derivative resultants': 140, 'nontrivial derivative gcd': 10, 'balanced common phases': 22, 'common factors': 140, 'resultants': 3384, 'proper shared factors': 118, 'double roots': 28}

@@ -1,0 +1,4 @@
+'CubeGap1052.exact_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeGap1052.cube' depends on axioms: [propext, Quot.sound]
+'CubeGap1052.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeGap1052.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

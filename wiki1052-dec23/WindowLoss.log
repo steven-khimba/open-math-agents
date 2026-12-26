@@ -1,0 +1,4 @@
+'WindowLoss1052.medium_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowLoss1052.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowLoss1052.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowLoss1052.sieve_error' depends on axioms: [propext, Classical.choice, Quot.sound]

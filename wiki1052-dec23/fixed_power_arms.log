@@ -1,0 +1,25 @@
+Direct b, rejection precision 2 48
+Direct b, rejection precision 4 107
+Direct b, rejection precision 8 64
+Direct b, rejection precision 16 61
+Direct b, rejection precision 32 85
+First-zero rejection depths for L=7..36 [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+Prefix pairs, distinct tagged states 76 68
+Equal reachable sets at 316 496
+Largest reachable set 172
+Rejected exponent, representative position 6 2
+Rejected exponent, representative position 7 66
+Rejected exponent, representative position 8 194
+Rejected exponent, representative position 9 450
+Rejected exponent, representative position 10 422
+Rejected exponent, representative position 11 366
+Rejected exponent, representative position 12 434
+Rejected exponent, representative position 13 390
+Rejected exponent, representative position 14 482
+Rejected exponent, representative position 15 486
+Rejected exponent, representative position 16 494
+Rejected exponent, representative position 17 330
+Rejected exponent, representative position 18 362
+Rejected exponent, representative position 19 426
+Rejected exponent, representative position 20 374
+All checks passed

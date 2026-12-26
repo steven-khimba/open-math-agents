@@ -1,0 +1,2 @@
+'ReverseColumns1052.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReverseColumns1052.grow' depends on axioms: [propext, Classical.choice, Quot.sound]

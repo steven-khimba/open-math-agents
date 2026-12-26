@@ -1,0 +1,2 @@
+actual examples {'parent selections': 51, 'selections with partial inputs': 7, 'selections with multiple terminal returns': 0, 'trimmed selections': 57, 'trimmed with multiple marks': 0, 'skipped even positions': 18, 'rounding rows': 44, 'binary paths': 28, 'paths with extra inputs': 14}
+period tests {'arc membership tests': 193819, 'odd ratios': 10201, 'noncoprime ratios': 1918, 'r divides C': 2502, 'delayed odd witness': 4343, 'shared odd order factor': 162}

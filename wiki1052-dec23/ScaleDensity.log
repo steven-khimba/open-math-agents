@@ -1,0 +1,3 @@
+'ScaleDensity1052.powBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleDensity1052.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScaleDensity1052.count' depends on axioms: [propext, Classical.choice, Quot.sound]

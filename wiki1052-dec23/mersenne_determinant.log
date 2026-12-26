@@ -1,0 +1,3 @@
+Direct divisibility against half-order prediction: 1071 prime/base cases x 180 exponents
+Nonzero determinants passing both bounds for N=3,5,7: [86, 73, 72]
+Dyadic bands passing the stronger varying-cofactor margin: 5600

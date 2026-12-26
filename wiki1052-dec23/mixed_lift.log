@@ -1,0 +1,12 @@
+revived r=3 j=2 m=7 x=3 E=6
+revived r=3 j=2 m=7 x=9 E=6
+revived r=3 j=2 m=7 x=15 E=6
+revived r=3 j=2 m=7 x=21 E=6
+revived r=3 j=2 m=13 x=3 E=3
+595 mixed products; including pure cases: 338 zero, 55 removed factors, 5 nonzero only at higher precision
+1093 level 1 quotient mod n 0
+1093 level 2 quotient mod n 532291
+1093 level 3 quotient mod n 207206568
+3511 level 1 quotient mod n 0
+3511 level 2 quotient mod n 179061
+3511 level 3 quotient mod n 35674867235

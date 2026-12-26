@@ -1,0 +1,5 @@
+'MixedNine1052.inverse_update' depends on axioms: [propext]
+'MixedNine1052.gap' depends on axioms: [propext, Quot.sound]
+'MixedNine1052.adjacent' depends on axioms: [propext, Quot.sound]
+'MixedNine1052.triple' depends on axioms: [propext, Quot.sound]
+'MixedNine1052.triple_mod' depends on axioms: [propext, Classical.choice, Quot.sound]

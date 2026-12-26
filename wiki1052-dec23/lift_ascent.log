@@ -1,0 +1,65 @@
+6 [601, 7] requires multiplier divisible by 601
+8 [17] requires multiplier divisible by 17
+10 [41] requires multiplier divisible by 41
+12 [390001, 109, 11] requires multiplier divisible by 390001
+14 [234750601, 5953, 13] requires multiplier divisible by 234750601
+16 [29423041, 11] requires multiplier divisible by 29423041
+18 [37] requires multiplier divisible by IMPOSSIBLE
+20 [632133361, 7] requires multiplier divisible by 632133361
+22 [89] requires multiplier divisible by 89
+24 [17] requires multiplier divisible by 17
+26 [13] requires multiplier divisible by IMPOSSIBLE
+28 [59509429687890001, 29754714843945001, 83] requires multiplier divisible by 59509429687890001
+30 [41] requires multiplier divisible by 41
+32 [641] requires multiplier divisible by 641
+34 [1973] requires multiplier divisible by 1973
+36 [1503418321, 7] requires multiplier divisible by 1503418321
+38 [4885168129, 33149] requires multiplier divisible by 4885168129
+40 [17] requires multiplier divisible by 17
+42 [601, 7] requires multiplier divisible by 601
+44 [9080418348371887359375390001, 4540209174185943679687695001, 7] requires multiplier divisible by 9080418348371887359375390001
+46 [5465713352000770660547109750601, 2732856676000385330273554875301, 13] requires multiplier divisible by 5465713352000770660547109750601
+48 [97, 7] requires multiplier divisible by 97
+50 [41] requires multiplier divisible by 41
+52 [537181587281] requires multiplier divisible by 537181587281
+54 [37] requires multiplier divisible by IMPOSSIBLE
+56 [17] requires multiplier divisible by 17
+58 [1334402673828313149547634216455312875601, 163, 41] requires multiplier divisible by 1334402673828313149547634216455312875601
+60 [632133361, 7] requires multiplier divisible by 632133361
+62 [8124604717965111529, 7] requires multiplier divisible by 8124604717965111529
+64 [769, 7] requires multiplier divisible by 769
+66 [89] requires multiplier divisible by 89
+68 [137] requires multiplier divisible by 137
+70 [41] requires multiplier divisible by 41
+72 [17] requires multiplier divisible by 17
+74 [9769, 977] requires multiplier divisible by 9769
+76 [21363981507860375753] requires multiplier divisible by 21363981507860375753
+78 [13] requires multiplier divisible by IMPOSSIBLE
+80 [131349761] requires multiplier divisible by 131349761
+82 [6355001] requires multiplier divisible by 6355001
+84 [6553, 29] requires multiplier divisible by 6553
+86 [173] requires multiplier divisible by 173
+88 [17] requires multiplier divisible by 17
+90 [37] requires multiplier divisible by IMPOSSIBLE
+92 [150220315444217] requires multiplier divisible by 150220315444217
+94 [12409, 17] requires multiplier divisible by 12409
+96 [641] requires multiplier divisible by 641
+98 [197] requires multiplier divisible by 197
+100 [4001] requires multiplier divisible by 4001
+verified paths 48 recursive primality checks 105
+fraction excluded among even exponents, rounded down 762826 / 1000000
+v2 1 indices 682 excluded ppm 797450
+v2 2 indices 653 excluded ppm 768669
+v2 3 indices 0 excluded ppm 1000000
+v2 4 indices 571 excluded ppm 1000000
+v2 5 indices 0 excluded ppm 1000000
+v2 6 indices 1 excluded ppm 1000000
+v2 7 indices 0 excluded ppm 1000000
+v2 8 indices 511 excluded ppm 999999
+v2 9 indices 0 excluded ppm 1000000
+v2 10 indices 0 excluded ppm 0
+v2 11 indices 0 excluded ppm 1000000
+v2 12 indices 0 excluded ppm 0
+v2 13 indices 0 excluded ppm 1000000
+even exponents excluded ppm 839549
+synthetic rows 292 layers 21 internal 1

@@ -1,0 +1,5 @@
+'ReturnResidues1052.pole_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnResidues1052.second_pole' depends on axioms: [propext, Quot.sound]
+'ReturnResidues1052.local_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnResidues1052.pole_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReturnResidues1052.product_units' depends on axioms: [propext, Quot.sound]

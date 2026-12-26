@@ -1,0 +1,5 @@
+6 {'trees': 1, 'max vertices': 1, 'max leaves': 1, 'extra inputs': 0, 'systems': 2, 'positive root': 2}
+60 {'trees': 2, 'max vertices': 2, 'max leaves': 1, 'extra inputs': 0, 'systems': 4, 'positive root': 4}
+90 {'trees': 2, 'max vertices': 2, 'max leaves': 1, 'extra inputs': 2, 'systems': 4, 'positive root': 4}
+87360 {'trees': 4, 'max vertices': 2, 'max leaves': 1, 'extra inputs': 0, 'systems': 32, 'positive root': 28}
+146361946186458562560000 {'trees': 27, 'max vertices': 7, 'max leaves': 2, 'extra inputs': 20, 'systems': 622, 'positive root': 561}

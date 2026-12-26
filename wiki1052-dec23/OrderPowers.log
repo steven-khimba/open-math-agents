@@ -1,0 +1,3 @@
+'OrderPowers1052.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderPowers1052.third' depends on axioms: [propext]
+'OrderPowers1052.outside' depends on axioms: [propext, Classical.choice, Quot.sound]

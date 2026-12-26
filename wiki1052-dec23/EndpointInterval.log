@@ -1,0 +1,2 @@
+'EndpointInterval1052.interval_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointInterval1052.unique' depends on axioms: [propext, Classical.choice, Quot.sound]

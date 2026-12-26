@@ -1,0 +1,3 @@
+'ForkRigidity1052.unit_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkRigidity1052.collapse' depends on axioms: [propext, Quot.sound]
+'ForkRigidity1052.trunk' depends on axioms: [propext, Quot.sound]

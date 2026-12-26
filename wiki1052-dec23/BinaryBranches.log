@@ -1,0 +1,3 @@
+'BinaryBranches1052.subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryBranches1052.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryBranches1052.spacing' depends on axioms: [propext]

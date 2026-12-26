@@ -1,0 +1,4 @@
+'UnitExponent1052.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitExponent1052.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitExponent1052.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitExponent1052.split' depends on axioms: [propext, Quot.sound]

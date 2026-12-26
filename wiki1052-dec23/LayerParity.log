@@ -1,0 +1,4 @@
+'LayerParity1052.layer' depends on axioms: [propext, Quot.sound]
+'LayerParity1052.lift' depends on axioms: [propext, Quot.sound]
+'LayerParity1052.increment' depends on axioms: [propext, Quot.sound]
+'LayerParity1052.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]

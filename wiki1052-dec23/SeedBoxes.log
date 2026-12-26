@@ -1,0 +1,4 @@
+'SeedBoxes1052.det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedBoxes1052.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedBoxes1052.low_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedBoxes1052.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]

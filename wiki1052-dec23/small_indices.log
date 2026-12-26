@@ -1,0 +1,4 @@
+PARI isprime checks 122 largest bit length 288
+Directly checked indices 112
+Excluded 11 and 19 independently of larger factors
+All primes below 1500 covered by the certificate or the residue restrictions

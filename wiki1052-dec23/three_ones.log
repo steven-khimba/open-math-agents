@@ -1,0 +1,8 @@
+7 states 18 edges 25 cyclic states 9 cyclic edges 13
+31 states 270 edges 377 cyclic states 223 cyclic edges 313
+11 states 2230 edges 2817 cyclic states 1759 cyclic edges 2400
+13 states 21108 edges 26400 cyclic states 9633 cyclic edges 11717
+17 states 154128 edges 175755 cyclic states 54039 cyclic edges 59835
+19 states 972702 edges 1017195 cyclic states 134799 cyclic edges 139188
+23 states 2965578 edges 2922948 cyclic states 0 cyclic edges 0
+unpruned state bound 410572800

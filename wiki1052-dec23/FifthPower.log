@@ -1,0 +1,5 @@
+'FifthPower1052.deep_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthPower1052.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthPower1052.descend' depends on axioms: [propext, Quot.sound]
+'FifthPower1052.repeat_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifthPower1052.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]

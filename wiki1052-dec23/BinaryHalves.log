@@ -1,0 +1,4 @@
+'BinaryHalves1052.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryHalves1052.signs' depends on axioms: [propext, Quot.sound]
+'BinaryHalves1052.count' depends on axioms: [propext, Quot.sound]
+'BinaryHalves1052.multipliers' depends on axioms: [propext, Quot.sound]

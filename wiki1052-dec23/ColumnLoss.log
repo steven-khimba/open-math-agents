@@ -1,0 +1,2 @@
+'ColumnLoss1052.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColumnLoss1052.two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]

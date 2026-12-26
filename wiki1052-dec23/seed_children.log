@@ -1,0 +1,10 @@
+odd, twice odd, multiple of four, divisor checks [79, 48, 12, 1666]
+6 1 1 []
+60 2 1 []
+90 1 1 []
+87360 6 2 []
+146361946186458562560000 18 4 []
+necessary pair sieve through 8191 [7, 607, 3217]
+7 Euler criterion for base two True
+607 Euler criterion for base two False
+3217 Euler criterion for base two False

@@ -1,0 +1,6 @@
+'LayerPayments1052.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerPayments1052.collision' depends on axioms: [propext, Quot.sound]
+'LayerPayments1052.sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerPayments1052.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerPayments1052.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerPayments1052.quotient_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

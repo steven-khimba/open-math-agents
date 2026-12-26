@@ -1,0 +1,7 @@
+'TerminalCost1052.path_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalCost1052.next_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalCost1052.shift_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalCost1052.two_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalCost1052.one_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalCost1052.two_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TerminalCost1052.exponents' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'SecondaryTail1052.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondaryTail1052.branches' depends on axioms: [propext, Quot.sound]
+'SecondaryTail1052.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]

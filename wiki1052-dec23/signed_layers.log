@@ -1,0 +1,4 @@
+{'exact shortest signed weights': 19, 'signed multiples': 5472, 'formal expansion nodes': 11854, 'actual forest and interval pairs': 16, 'nonempty actual forests': 12, 'partial actual forests': 0}
+{'unrestricted selections': 3, 'reached partial powers': 0, 'reached forks': 0}
+Local signed expansion 5 11 [61] (11, [(0, -10), (1, 60)])
+Local signed expansion 7 43 [25, 37] (43, [(0, -42), (1, 36), (1, 24), (1, 864)])

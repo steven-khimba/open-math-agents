@@ -1,0 +1,6 @@
+n 6 a 1 path vertices 1 payments [3]
+n 60 a 2 path vertices 2 payments [5]
+n 90 a 1 path vertices 2 payments [3]
+n 87360 a 6 path vertices 4 payments [5, 13]
+n 146361946186458562560000 a 18 path vertices 9 payments [5, 13, 37, 109]
+{'tiny equality': 4, 'whole': 1035, 'strict collision': 1459, 'split': 428, 'spacing checks': 8706}

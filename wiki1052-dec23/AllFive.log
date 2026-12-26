@@ -1,0 +1,3 @@
+'AllFive1052.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFive1052.unit_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllFive1052.cost' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'LayerPatterns1052.marker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerPatterns1052.first_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerPatterns1052.rank_trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerPatterns1052.volume_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

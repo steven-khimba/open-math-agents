@@ -1,0 +1,5 @@
+'CubicParents1052.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicParents1052.noSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicParents1052.degreeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicParents1052.noLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicParents1052.unionBound' depends on axioms: [propext, Classical.choice, Quot.sound]

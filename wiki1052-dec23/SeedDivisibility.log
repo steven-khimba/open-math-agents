@@ -1,0 +1,3 @@
+'SeedDivisibility1052.lift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedDivisibility1052.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeedDivisibility1052.geom_error' depends on axioms: [propext, Classical.choice, Quot.sound]

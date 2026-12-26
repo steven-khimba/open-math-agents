@@ -1,0 +1,5 @@
+'SkipPayments1052.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkipPayments1052.reverseSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkipPayments1052.positiveTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkipPayments1052.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SkipPayments1052.exceptions' depends on axioms: [propext, Quot.sound]

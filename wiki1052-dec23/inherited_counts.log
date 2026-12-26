@@ -1,0 +1,19 @@
+a 60 lower bound 4
+a 90 lower bound 5
+a 105 lower bound 7
+a 126 lower bound 8
+a 180 lower bound 7
+a 210 lower bound 10
+a 225 lower bound 7
+a 231 lower bound 9
+a 240 lower bound 7
+a 250 lower bound 9
+2-adic class 0 compatible exclusions 275
+2-adic class 1 compatible exclusions 221
+2-adic class 2 compatible exclusions 77
+2-adic class 3 compatible exclusions 40
+2-adic class 4 compatible exclusions 22
+2-adic class 5 compatible exclusions 7
+2-adic class 6 compatible exclusions 4
+2-adic class 7 compatible exclusions 2
+Odd-multiple comparisons 2000

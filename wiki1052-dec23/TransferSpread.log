@@ -1,0 +1,4 @@
+'TransferSpread1052.positiveStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransferSpread1052.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransferSpread1052.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TransferSpread1052.largeCase' depends on axioms: [propext, Classical.choice, Quot.sound]

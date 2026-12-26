@@ -1,0 +1,4 @@
+'FourInputs1052.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourInputs1052.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourInputs1052.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourInputs1052.amount' depends on axioms: [propext, Classical.choice, Quot.sound]

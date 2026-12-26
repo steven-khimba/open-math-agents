@@ -1,0 +1,4 @@
+'SeparatedSupply1052.pure_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeparatedSupply1052.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeparatedSupply1052.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SeparatedSupply1052.outside' depends on axioms: [propext, Classical.choice, Quot.sound]

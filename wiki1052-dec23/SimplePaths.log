@@ -1,0 +1,4 @@
+'SimplePaths1052.square_split' depends on axioms: [propext, Quot.sound]
+'SimplePaths1052.square_gap' depends on axioms: [propext, Quot.sound]
+'SimplePaths1052.square_product' depends on axioms: [propext, Quot.sound]
+'SimplePaths1052.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'EndpointSupply1052.terminal_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointSupply1052.distinct_endpoint' depends on axioms: [propext, Quot.sound]
+'EndpointSupply1052.same_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EndpointSupply1052.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]

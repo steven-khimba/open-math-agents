@@ -1,0 +1,4 @@
+'ChainWidth1052.normalise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainWidth1052.cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainWidth1052.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChainWidth1052.double_centres' depends on axioms: [propext, Classical.choice, Quot.sound]

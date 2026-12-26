@@ -1,0 +1,8 @@
+'KummerOrder1052.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KummerOrder1052.flip_i' depends on axioms: [propext]
+'KummerOrder1052.sign_pair' depends on axioms: [propext]
+'KummerOrder1052.exceptional' depends on axioms: [propext]
+'KummerOrder1052.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KummerOrder1052.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KummerOrder1052.base41' depends on axioms: [propext]
+'KummerOrder1052.base17' depends on axioms: [propext]

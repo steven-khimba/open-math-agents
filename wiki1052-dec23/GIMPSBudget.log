@@ -1,0 +1,2 @@
+'GIMPSBudget1052.err_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GIMPSBudget1052.charge' depends on axioms: [propext, Classical.choice, Quot.sound]

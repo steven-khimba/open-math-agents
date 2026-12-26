@@ -1,0 +1,4 @@
+'Capacity1052.product_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity1052.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity1052.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity1052.absorbed' depends on axioms: [propext, Classical.choice, Quot.sound]

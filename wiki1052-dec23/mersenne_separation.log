@@ -1,0 +1,2 @@
+distinct residues [(3, 4), (6, 16), (12, 32), (32, 512), (90, 2048), (128, 4096)]
+246016 valuation tests passed

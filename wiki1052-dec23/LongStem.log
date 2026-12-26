@@ -1,0 +1,5 @@
+'LongStem1052.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongStem1052.unit_step' depends on axioms: [propext, Quot.sound]
+'LongStem1052.second_step' depends on axioms: [propext, Quot.sound]
+'LongStem1052.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongStem1052.parity_power' depends on axioms: [propext]

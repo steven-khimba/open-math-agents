@@ -1,0 +1,3 @@
+'DoubleLabels1052.reduced_factor' depends on axioms: [propext, Quot.sound]
+'DoubleLabels1052.two_roundings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleLabels1052.cost' depends on axioms: [propext, Classical.choice, Quot.sound]

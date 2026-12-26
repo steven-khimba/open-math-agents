@@ -1,0 +1,3 @@
+'TwoReturns1052.vertices' depends on axioms: [propext, Quot.sound]
+'TwoReturns1052.subset_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReturns1052.cube' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'ThirdReturn1052.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdReturn1052.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdReturn1052.spread' depends on axioms: [propext, Classical.choice, Quot.sound]

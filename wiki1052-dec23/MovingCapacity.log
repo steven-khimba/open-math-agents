@@ -1,0 +1,3 @@
+'MovingCapacity1052.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingCapacity1052.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingCapacity1052.tail' depends on axioms: [propext, Classical.choice, Quot.sound]

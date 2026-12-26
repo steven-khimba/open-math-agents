@@ -1,0 +1,4 @@
+'PathDivisors1052.reduced_divisor' depends on axioms: [propext]
+'PathDivisors1052.terminal_unique' does not depend on any axioms
+'PathDivisors1052.prefix_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathDivisors1052.transition' depends on axioms: [propext]

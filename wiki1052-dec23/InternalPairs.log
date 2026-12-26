@@ -1,0 +1,3 @@
+'InternalPairs1052.mod_eight' depends on axioms: [propext, Quot.sound]
+'InternalPairs1052.following' depends on axioms: [propext, Quot.sound]
+'InternalPairs1052.no_square' depends on axioms: [propext]

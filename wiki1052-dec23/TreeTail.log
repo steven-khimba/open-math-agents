@@ -1,0 +1,4 @@
+'TreeTail1052.affine_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTail1052.negative_at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTail1052.height_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeTail1052.tail_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]

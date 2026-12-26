@@ -1,0 +1,4 @@
+'StrictReturn1052.size_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictReturn1052.seed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictReturn1052.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrictReturn1052.positive_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

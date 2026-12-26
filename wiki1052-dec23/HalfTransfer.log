@@ -1,0 +1,4 @@
+'HalfTransfer1052.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfTransfer1052.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfTransfer1052.surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfTransfer1052.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
