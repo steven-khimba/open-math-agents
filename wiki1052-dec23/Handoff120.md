@@ -1,0 +1,46 @@
+# Erdős 1052 research handoff, 27 December 2026
+
+**Open.** We need finiteness of the unitary perfect numbers.
+For the live reduction see the [public desk summary](online-112/Status.md).
+The outstanding repeated-prime branch needs a uniform bound on the
+exponent of two. The public three-path classification is a reported
+computer-assisted claim that we have not reproduced.
+
+## Where to start
+
+1. For a finite-search attack, read [Uniform56](Uniform56.md),
+   [Tree57](Tree57.md) and [Reserve57](Reserve57.md). Audit the
+   completeness of the pruning rules separately from replay counts.
+2. For the structural attack, read [Entropy](Entropy.md),
+   [Layers64](Layers64.md), [Top64](Top64.md), [Distance66](Distance66.md)
+   and [Floor75](Floor75.md). This branch assumes a hypothetical
+   sequence with peak log height much larger than the binary exponent
+   and entropy ratio tending to two. The later arguments use only
+   the unconditional flow conclusions of section 1 of EntropyGap.
+   Even excluding equality would leave a gap to finiteness.
+3. [Strict116](Strict116.md) excludes x=1/8 in the draft.
+   [Spread117](Spread117.md), [Conic118](Conic118.md) and
+   [Residue119](Residue119.md) restrict the largest incoming row.
+   [Transfer120](Transfer120.md) is the newest calculation. These are
+   informal arguments awaiting independent review. Heights in the
+   last four notes are rescaled by sixteen in the calculations.
+
+## Useful next checks
+
+* Test the reduction in Transfer120 for e<8/9 against the exact
+  prefix definitions. The additional factor I in the numerator
+  of the short comparison is important. For the short placement,
+  combine j≤p and the improved inequalities at the end with the
+  cut below two. Treat l≤2 separately.
+* Independently audit the simultaneous physical cuts and the
+  distinction between a row product and a single payment. One
+  large limiting jump may consist of several payments.
+* To connect to the path-count search, control paths made wholly
+  from small blocks. The bounds on large rows alone give no
+  uniform bound on the number of these paths.
+
+From this directory with Python and SymPy installed, run
+`python3 check_transfer120.py | diff - transfer120.log`.
+Repeat with spread117, conic118 and residue119. The scripts verify
+specific algebraic identities and inequalities only. No Lean proof
+of the endpoint, the spread bounds or the full problem is claimed.

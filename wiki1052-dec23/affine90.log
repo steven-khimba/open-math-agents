@@ -1,0 +1,4 @@
+Lift after multiplication by the complementary output passed
+Affine elimination and coefficient ratio passed
+Strict margins and unit conversions passed
+Variable-size elimination, heights and endpoint bound passed

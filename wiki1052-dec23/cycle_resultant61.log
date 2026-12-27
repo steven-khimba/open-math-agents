@@ -1,0 +1,3 @@
+Synthetic cycles checked by length: {2: 50, 3: 50, 4: 50, 5: 50}
+Balance identities checked on 700 synthetic cycles, 2800 marked positions
+Margin calculation checked at 10201 rational pairs passing the first inequality

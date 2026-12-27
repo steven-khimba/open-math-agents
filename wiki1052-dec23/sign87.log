@@ -1,0 +1,3 @@
+Cleared quadratic comparison and reduction modulo I passed
+Cut, sign separation, error and unit conversions passed
+Uniform bound and rescaling passed

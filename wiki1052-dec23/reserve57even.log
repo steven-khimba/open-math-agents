@@ -1,0 +1,4 @@
+order comparisons 7200
+bits 24 cutoff 8388607 blocks 564665
+case 1 states 681198 max upper 2554822
+case 2 states 113229 max upper 703640

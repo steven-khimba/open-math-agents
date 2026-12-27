@@ -102,9 +102,10 @@ All groups are nonempty since F_i/P_i≥2^(g−77).
 
 Use the [finite prefix argument](EffectiveFour55.md) with the
 following checks. Initially equality Af=1 is only possible for
-a quotient with f<1 and implies P=1, U=J. Every vertex is then
-at least 1/x. A least prime r of J has log r≤136 and r>3,
-since three, if present, belongs to the first group. At even
+a quotient with f<1 and implies P=1, U=J. Here A=1/f=(1+x)/(1+x^l)<1+x, so every vertex X satisfies
+1+1/X≤A and X>1/x. A least prime r of J has log r≤136 and
+r>3. Indeed three occurs only for odd a, and then all its copies
+are allocated to the first, pure Y group where f>1. At even
 exponent its odd output or a leaf output is too large for U≤2^120
 by the square criterion. At odd exponent h(r)>1 since a Mersenne
 prime above three has odd order for two. Every prime of h(r)
@@ -193,9 +194,12 @@ nonseed, separate from the copies paid by selected leaves. Each
 earns an additional factor three. At a repeated nonseed p≥5
 with exponent e≥2, h(p^e)≥3^e. For p≥11 use p^e/(p+1)≥3^e
 at e≥2, for five use (5^e+1)/2, and for seven use 25 at
-e=2 and 7^e/8 at e≥3. A repeated seven therefore pays three
-per copy even for the l selected copies, more than required
-for the displayed odd bound. It follows that
+e=2 and 7^e/8 at e≥3. At a repeated nonseed use this three-per-copy estimate for
+both streams together. In detail, for j selected leaf payments
+and k other root payments, j+k≤e by incoming multiplicity.
+The leaf outputs and the receiver then give at least
+p^j 3^(j+k) ≥ 15^j 3^k. This replaces the earlier estimate
+at this receiver and avoids charging its output twice. It follows that
 
     log R+s > W−c ≥ r(log 9−1)−1−log(9/7) > 22.50.
 

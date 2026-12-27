@@ -1,0 +1,4 @@
+Both reductions of the ninth-power congruence passed
+Strict separation, first jump, merge and rescaling arithmetic passed
+Normalised common input and matching exponents passed
+Residual placement and cancellation margins passed

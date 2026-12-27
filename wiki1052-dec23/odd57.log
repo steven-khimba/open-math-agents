@@ -1,0 +1,2 @@
+bits 20 cutoff 524287 blocks 43560
+case 0 states 36047 max upper 1168

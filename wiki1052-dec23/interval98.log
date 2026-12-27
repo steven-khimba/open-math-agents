@@ -1,0 +1,4 @@
+Lower affine elimination and merge heights passed
+Odd coefficient and conjugate products passed
+Same-prime exponents and linear cost bounds passed
+Three polynomial costs passed: 197, 1093, 6269

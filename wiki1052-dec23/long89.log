@@ -1,0 +1,5 @@
+Path elimination and cancellation passed
+Expansion and isolation of the departure passed
+Height arithmetic passed
+Signed affine reduction passed
+Zero-input boundary estimates and rescaling passed
