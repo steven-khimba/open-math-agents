@@ -1,5 +1,23 @@
 # Erdős 1052 · Wiki search, 23 December 2026
 
+**[Many divisors and the cost of their leaves](Breadth145.md)**. The draft extends the cubic logarithmic bound to some squarefree odd parts. [Finite checks](breadth145.log) cover the counting steps. See the [handoff](Handoff120.md) for hypotheses, review priorities and replay commands.
+
+**[High multiplicity in the binary exponent](Prefix144.md)**. For D=ν_p(a) growing at an odd prime, the proposed lower bound on log(VH) is asymptotically at least half D(log D)², rising to order D(log D)³ for fixed p. [Checks](prefix144.log) cover local arithmetic. The bounds permit growing costs and leave finiteness open.
+
+**[Local cost at one lost prime](Local143.md)**. For D groups losing the same prime, either half have a small terminal or the proposed total cost is at least of order D^(4/3)/(log D)^(2/3). The [checks](local143.log) cover interval separation and denominator arithmetic. This leaves small terminals and general finiteness open.
+
+**[Separating groups by prime moments](Moments142.md)**. For T divisors of the odd part of the binary exponent and L=log T, the proposed bound log(VH) ≫ T L log L log log L removes factorisation restrictions at this scale. [Finite checks](moments142.log) cover parts of the argument. Independent review is needed. General finiteness remains open.
+
+**[Two common prefixes and a second use of the departure](Pair141.md)**. The conditional share bound is now 89/108. The [checks](pair141.log) cover both eliminations and their numerical margins. The limiting arguments await review. Finiteness remains open.
+
+**[A positive square using both cut equations](Square140.md)**. The draft bound under entropy equality is now 33/40 of the incoming mass. The [checks](square140.log) verify algebra and linear implications. Physical cut arguments await review and general finiteness remains open.
+
+**[Match the whole long prefix](Match139.md)**. The conditional share bound improves from 24/29 to 19/23. The [checks](match139.log) cover the residue, parity cases and strict height estimates. The limiting reductions await review and finiteness remains open.
+
+**[The unit departure must be late](Offset138.md)**. At the conditional 24/29 boundary, the long leg must spend 18/29 in sixteenth units before the departure row and zero limiting mass afterwards. The [checks](offset138.log) cover the residue and linear implications. The boundary remains open.
+
+**[The original core supplies a second factor](Core137.md)**. A zero requires n > (3/16) 2^(5a−3β). Under n≤8^a this forces 3β≥2a−2 outside the cut. The [size replay](core137.log) excludes all 624 pairs. Finiteness remains open.
+
 **[Size and odd divisors forced by a zero](Global136.md)**. Full coverage requires n > (9/2) 8^a for a zero and rules one out entirely for a singleton upper interior. The [replay](global136.log) tests the two obstructions separately. Finiteness remains open.
 
 **[A power condition on the upper path inputs](Power135.md)**. The reduced cut defects prescribe all incoming valuations for a possible zero. The [replay](power135.log) checks the correction for shared defect primes and excludes zero on all 624 equal-valuation pairs in the supplied example. Finiteness remains open.

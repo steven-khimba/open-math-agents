@@ -6,6 +6,35 @@ The outstanding repeated-prime branch needs a uniform bound on the
 exponent of two. The public three-path classification is a reported
 computer-assisted claim that we have not reproduced.
 
+## Update through 145
+
+* Start with [Breadth145](Breadth145.md) for many distinct factors
+  and [Prefix144](Prefix144.md) for high multiplicity. For a=bc,
+  c odd with at least two primes, τ(c)≥ηT, b≥T^ρ and log c≥T^δ,
+  the proposed cost is log(VH) ≫ T(log T)³ for fixed positive
+  η,ρ,δ and T=τ(oddpart(a)). Check the initial no-equality argument
+  in ManySeed2 and the use of ScaleDensity before the first root.
+  For unrestricted T use [Moments142](Moments142.md). The open
+  step is to rule out large VH or otherwise bound a.
+* [Pair141](Pair141.md) gives a conditional cap of 89/108 under
+  entropy equality. Review the physical placement of returns in
+  138–141 separately from the solver checks on inequalities.
+* [Core137](Core137.md) strengthens the size requirement for a
+  zero in Global136. The finite sample does not settle all cores.
+
+Replay locally from this directory in Bash with uv installed.
+
+```bash
+set -eo pipefail
+for name in core137 offset138 match139 square140 pair141 moments142 local143 prefix144 breadth145
+do
+  uv run --with z3-solver --with sympy python "check_$name.py" | diff - "$name.log"
+done
+```
+
+These are informal drafts with reproducible component checks. No
+full proof or platform acceptance is claimed.
+
 ## Update through 136
 
 * [Complement132](Complement132.md) gives the latest draft cap of

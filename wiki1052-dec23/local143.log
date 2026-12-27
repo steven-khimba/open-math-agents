@@ -1,0 +1,9 @@
+Boundary-loaded annuli and interval widths 149
+M, K, prime count 16 6400 834
+M, K, prime count 32 16000 1862
+M, K, prime count 64 38400 4052
+M, K, prime count 128 89600 8677
+M, K, prime count 256 204800 18367
+M, K, prime count 512 460800 38516
+Disjoint rational intervals 484
+Central lattice and preceding integer separation passed
