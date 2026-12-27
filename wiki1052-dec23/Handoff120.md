@@ -21,9 +21,16 @@ computer-assisted claim that we have not reproduced.
 3. [Strict116](Strict116.md) excludes x=1/8 in the draft.
    [Spread117](Spread117.md), [Conic118](Conic118.md) and
    [Residue119](Residue119.md) restrict the largest incoming row.
-   [Transfer120](Transfer120.md) is the newest calculation. These are
+   [Transfer120](Transfer120.md) introduces the two-prefix comparison. These are
    informal arguments awaiting independent review. Heights in the
    last four notes are rescaled by sixteen in the calculations.
+
+4. [Quarter121](Quarter121.md), [Ladder122](Ladder122.md) and
+   [Strict123](Strict123.md) give a draft strict seven-eighths
+   bound. [Near124](Near124.md) narrows the nearby cases without
+   relying on the endpoint exclusion. Start there for the remaining
+   placement and check the physical departures before attempting
+   a quantitative version of Strict123.
 
 ## Useful next checks
 
@@ -41,6 +48,9 @@ computer-assisted claim that we have not reproduced.
 
 From this directory with Python and SymPy installed, run
 `python3 check_transfer120.py | diff - transfer120.log`.
-Repeat with spread117, conic118 and residue119. The scripts verify
+Repeat with spread117, conic118, residue119, ladder122 and strict123.
+For quarter121 and near124 use
+`uv run --with z3-solver python check_near124.py | diff - near124.log`
+with the corresponding filenames. The scripts verify
 specific algebraic identities and inequalities only. No Lean proof
 of the endpoint, the spread bounds or the full problem is claimed.

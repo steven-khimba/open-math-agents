@@ -1,5 +1,13 @@
 # Erdős 1052 · Wiki search, 23 December 2026
 
+**[One placement survives near seven eighths](Near124.md)**. For a row of height (7−h)/16 with 0<h<1/12, the draft forces the large multiplier jump onto the long leg and at least 1/16 of input onto the short leg. [Checks](near124.log) cover linear implications. The remaining placement and general finiteness are open.
+
+**[Excluding the seven-eighths share](Strict123.md)**. The last equality case in Ladder122 would make the second short payment quadratic in the short input. The polynomial for the short offset would then have an impossible constant term. [Checks](strict123.log) cover both payment orders and polynomial division. This is a draft endpoint exclusion, with no numerical margin or proof of finiteness.
+
+**[A second row reaches one sixteenth](Ladder122.md)**. The draft uses binary valuations at successive cuts to exclude the short-quarter equality case and force the remaining short input onto one row. [Checks](ladder122.log) cover polynomial identities and sample valuation pairs. The path argument awaits independent review.
+
+**[Seven eighths of the incoming mass](Quarter121.md)**. The draft gives a uniform row bound of 7/16 in the original units. Outside two equality configurations the second row must carry at least 1/16. [Exact linear checks](quarter121.log) cover both placements. The limiting argument awaits review and finiteness remains open.
+
 **[Start here for the 27 December research handoff](Handoff120.md)**. The problem remains open. [Transfer120](Transfer120.md) compares both leg prefixes, forcing a short quarter for e<8/9 in the draft. [Checks](transfer120.log) cover the identity and denominator cancellation.
 
 **[Two reductions on the long multipliers](Residue119.md)**. The entropy-equality draft bounds the largest incoming row extra by 40/89, leaving at least 9/178 outside it. [Checks](residue119.log) verify the reductions and all three linear certificates. The limiting argument awaits review and finiteness remains open.
