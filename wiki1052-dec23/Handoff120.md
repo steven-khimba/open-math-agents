@@ -6,6 +6,22 @@ The outstanding repeated-prime branch needs a uniform bound on the
 exponent of two. The public three-path classification is a reported
 computer-assisted claim that we have not reproduced.
 
+## Update through 136
+
+* [Complement132](Complement132.md) gives the latest draft cap of
+  24/29 of incoming mass under entropy equality. Notes 125–131
+  record the intermediate improvements. Check the physical matching
+  of payments before relying on the cap.
+* [Nested133](Nested133.md), [Factor134](Factor134.md),
+  [Power135](Power135.md) and [Global136](Global136.md) work at
+  finite size without entropy equality. Start with the reduced
+  abundance identity in Power135. Check which cuts force a nonzero
+  evaluation small enough to contradict the divisor in Factor134.
+  Nonvanishing alone is compatible with every supplied example.
+* Replay notes 125–136 with SymPy and z3-solver. For example run
+  `uv run --with sympy --with z3-solver python check_global136.py | diff - global136.log`.
+  Preserve the neighbouring check_nested133.py module for imports.
+
 ## Where to start
 
 1. For a finite-search attack, read [Uniform56](Uniform56.md),

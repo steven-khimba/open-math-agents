@@ -1,0 +1,6 @@
+Difference factorisation checked through degree 32
+146361946186458562560000 pairs 12798 strict 12174 strict with prefix 2430 degree tests 146088
+equal valuation degree tests 7488 zero evaluations 0
+minimum ratio, paths, cores, degree, F, evaluation, L, gcd: (Fraction(49, 1), (79, 5, 313), (37, 19, 5), [79, 157, 313], [5, 37, 79, 157, 313], 1, 128, 6272, 256, 128)
+{'all tests': 153576, 'improved general divisor': 40392, 'strict minimal core tests': 2304, 'improved minimal bound': 2304, 'degree tests': 7488, 'nontrivial t': 7488, 'all-degree pairs': 624, 'pairs excluded by length inequality': 624, 'excluded by binary test': 6624, 'excluded by marked prime': 240}
+{'one': (1, (19, 5, 313), (157, 79, 5), 1, 153, 32, 16, 78336), 'higher': (2049, (19, 5, 313, 157), (157, 79, 5), 2, 153, 32, 16, -10031904)}

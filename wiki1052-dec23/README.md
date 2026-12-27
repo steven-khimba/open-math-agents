@@ -1,5 +1,25 @@
 # Erdős 1052 · Wiki search, 23 December 2026
 
+**[Size and odd divisors forced by a zero](Global136.md)**. Full coverage requires n > (9/2) 8^a for a zero and rules one out entirely for a singleton upper interior. The [replay](global136.log) tests the two obstructions separately. Finiteness remains open.
+
+**[A power condition on the upper path inputs](Power135.md)**. The reduced cut defects prescribe all incoming valuations for a possible zero. The [replay](power135.log) checks the correction for shared defect primes and excludes zero on all 624 equal-valuation pairs in the supplied example. Finiteness remains open.
+
+**[A stronger finite divisor and one candidate degree](Factor134.md)**. The marked prime and the lower path length give a necessary condition for a zero evaluation. The [replay](factor134.log) rules out every degree for the enumerated pairs on the largest supplied example. The general finiteness problem remains open.
+
+**[Finite divisibility at nested cuts](Nested133.md)**. The binary argument works without an entropy assumption and applies to all even degrees. [Replay](nested133.log) checks 12,798 labelled path and cut pairs in the largest supplied example. The bound depends on shared outputs and defects and does not settle finiteness.
+
+**[The complementary output keeps all binary factors](Complement132.md)**. The new integer lemma excludes the five-sixths boundary and gives a draft maximum share of 24/29 under entropy equality. [Checks](complement132.log) cover linear bounds and polynomial subtraction. The physical matching and earlier limiting arguments await review. Finiteness remains open.
+
+**[One remaining placement at five sixths](Boundary131.md)**. [Common130](Common130.md) excludes a common jump of four using the signed correction to the transfer. The draft forces the short placement for 0<h<3/8 and fixes its main parameters at h=1/3. [Algebra](common130.log) and [linear checks](boundary131.log) do not verify the physical cuts. Equality and general finiteness remain open.
+
+**[Five sixths via binary valuation](Binary129.md)**. The draft bounds each incoming row by 5/12 in original units under entropy equality. [Four128](Four128.md) uses the entire physical output at four. [Binary129 checks](binary129.log) and [Four128 checks](four128.log) cover the stated linear and algebraic implications. The limiting argument awaits independent review and finiteness is open.
+
+**[Opposite signs at the physical return](Sign127.md)**. The draft limits one row to 17/40 in original units, or 85% of incoming mass, under entropy equality. The output of the core and the short multipliers give residues of opposite sign. [Checks](sign127.log) cover inequalities, cancellation and error signs. The physical matching needs independent review and general finiteness remains open.
+
+**[Two residues replace polynomial division](Parity126.md)**. The draft reduces the maximum share of all incoming mass to 59/68 under entropy equality. The limiting case for this estimate is a departure outside the short leg. [Checks](parity126.log) cover both reductions and height arithmetic. The physical cuts await independent review and general finiteness remains open.
+
+**[An explicit margin below seven eighths](Margin125.md)**. The draft bounds each incoming row by 979/2240 in original units under entropy equality. One payment order fails by signs, the other by polynomial divisibility. [Checks](margin125.log) cover symbolic identities and height arithmetic. The physical cut argument awaits review and finiteness remains open.
+
 **[One placement survives near seven eighths](Near124.md)**. For a row of height (7−h)/16 with 0<h<1/12, the draft forces the large multiplier jump onto the long leg and at least 1/16 of input onto the short leg. [Checks](near124.log) cover linear implications. The remaining placement and general finiteness are open.
 
 **[Excluding the seven-eighths share](Strict123.md)**. The last equality case in Ladder122 would make the second short payment quadratic in the short input. The polynomial for the short offset would then have an impossible constant term. [Checks](strict123.log) cover both payment orders and polynomial division. This is a draft endpoint exclusion, with no numerical margin or proof of finiteness.

@@ -1,0 +1,4 @@
+146361946186458562560000 pairs 12798 strict 12174 strict with prefix 2430 degree tests 146088
+equal valuation degree tests 7488 zero evaluations 0
+minimum ratio, paths, cores, degree, F, evaluation, L, gcd: (Fraction(49, 1), (79, 5, 313), (37, 19, 5), [79, 157, 313], [5, 37, 79, 157, 313], 1, 128, 6272, 256, 128)
+{'pairs': 624, 'coprime defects': 592, 'no power cancellation': 612, 'residual nonsquare': 624, 'fails denominator size': 624, 'no even exponent fits': 624, 'denominator tests': 6864, 'actual power cancellations': 132}

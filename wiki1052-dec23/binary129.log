@@ -1,0 +1,21 @@
+Residual long alternatives
+Later long group fails E
+Later long group forces unit truncation
+Earlier return long placement needs short drop
+Earlier return cut bounds
+Combined mass forces a long drop
+Double truncation comparison
+Locations and small bounds
+Product separation
+Full short error negligible
+Long jump impossible by separation
+Short placement forces a long unit jump
+Unit jump gives contradiction
+Short jump required
+Short error dominates or ties
+Surviving ranges
+Physical locations
+Outside sign contradicts size
+Short sign contradicts size
+Retained offset reduction passed
+Odd error given odd retained offset passed

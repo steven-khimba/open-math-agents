@@ -1,0 +1,7 @@
+6 pairs 0 strict 0 strict with prefix 0 degree tests 0
+60 pairs 0 strict 0 strict with prefix 0 degree tests 0
+90 pairs 0 strict 0 strict with prefix 0 degree tests 0
+87360 pairs 0 strict 0 strict with prefix 0 degree tests 0
+146361946186458562560000 pairs 12798 strict 12174 strict with prefix 2430 degree tests 146088
+equal valuation degree tests 7488 zero evaluations 0
+minimum ratio, paths, cores, degree, F, evaluation, L, gcd: (Fraction(49, 1), (79, 5, 313), (37, 19, 5), [79, 157, 313], [5, 37, 79, 157, 313], 1, 128, 6272, 256, 128)
